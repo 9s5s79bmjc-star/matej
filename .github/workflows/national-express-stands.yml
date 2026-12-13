@@ -1,0 +1,44 @@
+name: Import National Express stop stands
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/national-express-stands.yml'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch official stop indicators
+        run: |
+          curl -fL --retry 2 --max-time 180 'https://naptan.api.dft.gov.uk/v1/access-nodes?dataFormat=csv' -o /tmp/naptan.csv
+          python3 - <<'PY'
+          import csv,json,re,datetime
+          from pathlib import Path
+          data=json.loads(Path('national-express-data.json').read_text())
+          ids={k.upper():k for m in data['models'] for k in m['stops']}
+          result={}
+          with open('/tmp/naptan.csv',encoding='utf-8-sig',newline='') as f:
+              rows=csv.DictReader(f)
+              assert 'ATCOCode' in rows.fieldnames and 'Indicator' in rows.fieldnames, rows.fieldnames
+              for r in rows:
+                  k=ids.get(r['ATCOCode'].strip().upper())
+                  if not k: continue
+                  v=r['Indicator'].strip()
+                  if re.fullmatch(r'(?:stand|bay|gate|stance|platform|stop)\s+(?:[A-Z]?\d+[A-Z]?|[A-Z]{1,2})',v,re.I):
+                      result[k]=v
+          print('Matched stand indicators:',len(result),'of',len(ids))
+          assert result, 'No matching stand indicators'
+          Path('national-express-stands.json').write_text(json.dumps({'source':'DfT NaPTAN, OGL v3.0','generated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'stands':result},ensure_ascii=False))
+          PY
+      - name: Save stand data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add national-express-stands.json
+          git commit -m "Import official stop stand indicators" || exit 0
+          git pull --rebase
+          git push
