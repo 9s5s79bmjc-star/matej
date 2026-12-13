@@ -1,3 +1,4 @@
+import gzip
 import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, collections, re, tempfile
 from zoneinfo import ZoneInfo
 OUT=pathlib.Path("london-data")
@@ -107,10 +108,12 @@ for (date,w),trips in shards.items():
         seen.add(key)
         for sid,a,d in st:stations[feed+":"+sid]=stops[sid]
         items.append([service,n,m,agency,[[feed+":"+sid,a,d] for sid,a,d in st]])
-    filename=f"{date}-{w}.json"
-    (OUT/filename).write_text(json.dumps({"stops":stations,"trips":items},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    filename=f"{date}-{w}.json.gz"
+    with gzip.open(OUT/filename,"wt",encoding="utf-8",compresslevel=5) as f:
+        json.dump({"stops":stations,"trips":items},f,ensure_ascii=False,separators=(",",":"))
     files.append(filename)
 (OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"errors":errors,"counts":dict(counts),"files":files}),encoding="utf-8")
-for p in OUT.glob("????-??-??-?.json"):
-    if p.name not in files:p.unlink()
+for pattern in ("????-??-??-?.json","????-??-??-?.json.gz"):
+    for p in OUT.glob(pattern):
+        if p.name not in files:p.unlink()
 print(counts,errors,flush=True)
