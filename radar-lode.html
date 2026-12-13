@@ -1,1 +1,14 @@
-<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar lodí a trajektů</title><style>body{margin:0;font:16px system-ui;background:#eef5fa;color:#123}header{padding:10px;background:white}iframe{width:100%;height:calc(100dvh - 135px);border:0}button,a{display:inline-block;padding:8px;margin:3px;color:#075985}small{display:block}</style><header><b>🚢 Světový radar lodí a trajektů</b><br><button onclick="go(20,0,2)">Svět</button><button onclick="go(55,12,5)">Evropa</button><button onclick="go(43,16,6)">Jadran</button><button onclick="go(25,121,5)">Asie</button><button onclick="go(47,-123,6)">Amerika</button><a href="https://www.vesselfinder.com/" target="_blank">Otevřít plnou mapu</a><small>Mapa VesselFinder • dostupné polohy AIS, mohou být zpožděné. Typy lodí a detaily podle poskytovatele.</small></header><iframe id="map" title="Mapa lodí" src="https://www.vesselfinder.com/aismap?zoom=2&lat=20&lon=0&names=true"></iframe><script>function go(lat,lon,zoom){document.getElementById('map').src='https://www.vesselfinder.com/aismap?zoom='+zoom+'&lat='+lat+'&lon='+lon+'&names=true'}</script></html>
+<!doctype html><html lang="cs"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Radar lodí a trajektů</title><style>body{margin:0;font:16px system-ui;background:#eef5fa;color:#123}header{padding:10px;background:white}iframe{width:100%;height:calc(100dvh - 135px);border:0}button,a{display:inline-block;padding:8px;margin:3px;color:#075985}small{display:block}</style><header><b>🚢 Světový radar lodí a trajektů</b><br><button onclick="go(20,0,3)">Svět</button><button onclick="go(55,12,5)">Evropa</button><button onclick="go(43,16,6)">Jadran</button><button onclick="go(25,121,5)">Asie</button><button onclick="go(47,-123,6)">Amerika</button><a href="https://www.vesselfinder.com/" target="_blank" rel="noopener">Otevřít plnou mapu</a><small>Mapa VesselFinder • dostupné polohy AIS, mohou být zpožděné. Typy lodí a detaily podle poskytovatele.</small></header><iframe id="map" title="Mapa lodí"></iframe>
+<script>
+function go(lat,lon,z){
+ const map = document.getElementById('map');
+ const h = Math.max(300,Math.round(map.getBoundingClientRect().height));
+ map.srcdoc = '<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}</style>' +
+ '<scr' + 'ipt>var width="100%", height=' + JSON.stringify(String(h)) +
+ ', latitude=' + JSON.stringify(Number(lat).toFixed(2)) +
+ ', longitude=' + JSON.stringify(Number(lon).toFixed(2)) +
+ ', zoom=' + JSON.stringify(String(z)) +
+ ', names=true;</scr' + 'ipt><scr' + 'ipt src="https://www.vesselfinder.com/aismap.js"></scr' + 'ipt>';
+}
+go(20,0,3);
+</script></html>
