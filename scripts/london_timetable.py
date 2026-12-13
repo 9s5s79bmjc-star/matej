@@ -58,7 +58,7 @@ for feed,url in feeds:
                     ds=d.strftime("%Y%m%d");e=ex.get(s,{}).get(ds);c=cal.get(s,{})
                     return e=="1" or (e!="2" and c.get("start_date","")<=ds<=c.get("end_date","") and c.get(d.strftime("%A").lower())=="1")
                 svc={s:[d for d in dates if active(s,d)] for s in set(cal)|set(ex)}
-                trips={r["trip_id"]:(routes[r["route_id"]],svc[r["service_id"]]) for r in rows(z,"trips.txt") if r.get("route_id") in routes and svc.get(r.get("service_id"))}
+                trips={r["trip_id"]:(routes[r["route_id"]],svc[r["service_id"]],r.get("shape_id","")) for r in rows(z,"trips.txt") if r.get("route_id") in routes and svc.get(r.get("service_id"))}
                 localtrips=set()
                 for r in rows(z,"stop_times.txt"):
                     if r["trip_id"] in trips and r["stop_id"] in local:localtrips.add(r["trip_id"])
@@ -73,10 +73,28 @@ for feed,url in feeds:
                     try:q=int(r["stop_sequence"])
                     except:continue
                     seq[k].append((q,r["stop_id"],a,d))
+                shape_ids={trips[k][2] for k in seq if trips[k][2]}
+                shapes=collections.defaultdict(list)
+                for r in rows(z,"shapes.txt"):
+                    sid=r.get("shape_id")
+                    if sid not in shape_ids:continue
+                    try:
+                        q=int(r["shape_pt_sequence"]);lat=round(float(r["shape_pt_lat"]),5);lon=round(float(r["shape_pt_lon"]),5)
+                        if not (-90<=lat<=90 and -180<=lon<=180):continue
+                    except (ValueError,TypeError,KeyError):continue
+                    shapes[sid].append((q,lat,lon))
+                for sid,pts in list(shapes.items()):
+                    coords=[]
+                    for _,lat,lon in sorted(pts):
+                        p=[lat,lon]
+                        if not coords or p!=coords[-1]:coords.append(p)
+                    if len(coords)>=2:shapes[sid]=coords
+                    else:del shapes[sid]
+                print(feed,"usable shapes",len(shapes),flush=True)
                 for k,st in seq.items():
                     st.sort()
                     if len(st)<2:continue
-                    (name,m,agency),days=trips[k]
+                    (name,m,agency),days,shape=trips[k]
                     if st[-1][2]<st[0][3]:continue
                     # Include only chunks where a trip is near London; retain full stops for detail.
                     windows=set()
@@ -85,13 +103,13 @@ for feed,url in feeds:
                             lo=st[max(i-1,0)][3];hi=st[min(i+1,len(st)-1)][2]
                             if hi>=lo:windows.update(range(max(0,lo//10800),min(16,hi//10800)+1))
                     if not windows:continue
-                    record=[name,m,agency,[[sid,a,d] for _,sid,a,d in st]]
+                    record=[name,m,agency,[[sid,a,d] for _,sid,a,d in st],shape if shape in shapes else ""]
                     for day in days:
                         for w in windows:
                             actual=day+dt.timedelta(days=w//8)
                             if actual<today or actual>today+dt.timedelta(days=2):continue
                             key=(actual.isoformat(),w%8)
-                            shards[key].append((day.isoformat(),record,stops,feed))
+                            shards[key].append((day.isoformat(),record,stops,feed,shapes))
                     counts[m]+=1
                 success.append(feed)
                 print(feed,"done",len(seq),flush=True)
@@ -100,19 +118,21 @@ for feed,url in feeds:
 if not success:raise SystemExit("No usable source")
 files=[]
 for (date,w),trips in shards.items():
-    stations={};items=[];seen=set()
-    for service,record,stops,feed in trips:
-        n,m,agency,st=record
+    stations={};items=[];seen=set();geometries={}
+    for service,record,stops,feed,shapes in trips:
+        n,m,agency,st,shape=record
         key=(service,m,n,st[0][0],st[0][2],st[-1][0],st[-1][1])
         if key in seen:continue
         seen.add(key)
         for sid,a,d in st:stations[feed+":"+sid]=stops[sid]
-        items.append([service,n,m,agency,[[feed+":"+sid,a,d] for sid,a,d in st]])
+        shape_key=feed+":"+shape if shape else ""
+        if shape_key:geometries[shape_key]=shapes[shape]
+        items.append([service,n,m,agency,[[feed+":"+sid,a,d] for sid,a,d in st],shape_key])
     filename=f"{date}-{w}.json.gz"
     with gzip.open(OUT/filename,"wt",encoding="utf-8",compresslevel=5) as f:
-        json.dump({"stops":stations,"trips":items},f,ensure_ascii=False,separators=(",",":"))
+        json.dump({"stops":stations,"trips":items,"shapes":geometries},f,ensure_ascii=False,separators=(",",":"))
     files.append(filename)
-(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"errors":errors,"counts":dict(counts),"files":files}),encoding="utf-8")
+(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"errors":errors,"counts":dict(counts),"files":files,"geometry_version":1}),encoding="utf-8")
 for pattern in ("????-??-??-?.json","????-??-??-?.json.gz"):
     for p in OUT.glob(pattern):
         if p.name not in files:p.unlink()
