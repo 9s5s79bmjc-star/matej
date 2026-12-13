@@ -90,7 +90,7 @@ for feed,url in feeds:
                             actual=day+dt.timedelta(days=w//8)
                             if actual<today or actual>today+dt.timedelta(days=2):continue
                             key=(actual.isoformat(),w%8)
-                            shards[key].append((day.isoformat(),record,stops))
+                            shards[key].append((day.isoformat(),record,stops,feed))
                     counts[m]+=1
                 success.append(feed)
                 print(feed,"done",len(seq),flush=True)
@@ -100,13 +100,13 @@ if not success:raise SystemExit("No usable source")
 files=[]
 for (date,w),trips in shards.items():
     stations={};items=[];seen=set()
-    for service,record,stops in trips:
+    for service,record,stops,feed in trips:
         n,m,agency,st=record
         key=(service,m,n,st[0][0],st[0][2],st[-1][0],st[-1][1])
         if key in seen:continue
         seen.add(key)
-        for sid,a,d in st:stations[sid]=stops[sid]
-        items.append([service,n,m,agency,st])
+        for sid,a,d in st:stations[feed+":"+sid]=stops[sid]
+        items.append([service,n,m,agency,[[feed+":"+sid,a,d] for sid,a,d in st]])
     filename=f"{date}-{w}.json"
     (OUT/filename).write_text(json.dumps({"stops":stations,"trips":items},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
     files.append(filename)
