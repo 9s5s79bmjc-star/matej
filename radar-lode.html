@@ -3,12 +3,15 @@
 function go(lat,lon,z){
  const map = document.getElementById('map');
  const h = Math.max(300,Math.round(map.getBoundingClientRect().height));
- map.srcdoc = '<!doctype html><meta charset="utf-8"><style>body{margin:0;overflow:hidden}</style>' +
- '<scr' + 'ipt>var width="100%", height=' + JSON.stringify(String(h)) +
- ', latitude=' + JSON.stringify(Number(lat).toFixed(2)) +
- ', longitude=' + JSON.stringify(Number(lon).toFixed(2)) +
- ', zoom=' + JSON.stringify(String(z)) +
- ', names=true;</scr' + 'ipt><scr' + 'ipt src="https://www.vesselfinder.com/aismap.js"></scr' + 'ipt>';
+ map.src = '?ais=1&lat='+lat+'&lon='+lon+'&z='+z+'&h='+h;
 }
-go(20,0,3);
+if(new URLSearchParams(location.search).has('ais')){
+ const p=new URLSearchParams(location.search);
+ function n(k,a,b,d){const v=Number(p.get(k));return p.has(k)&&Number.isFinite(v)&&v>=a&&v<=b?v:d}
+ window.width="100%";window.height=String(Math.round(n('h',300,3000,600)));
+ window.latitude=n('lat',-85,85,20).toFixed(2);window.longitude=n('lon',-180,180,0).toFixed(2);
+ window.zoom=String(Math.round(n('z',3,18,3)));window.names=true;
+ document.querySelector('header').remove();document.getElementById('map').remove();
+ document.write('<scr'+'ipt src="https://www.vesselfinder.com/aismap.js"></scr'+'ipt>');
+}else go(20,0,3);
 </script></html>
