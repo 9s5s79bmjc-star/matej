@@ -53,7 +53,7 @@ def dayset(label):
     return out or None
 clock=r'(?<!\d)(?:[01]?\d|2[0-3]):[0-5]\d(?!\d)'
 def cell_times(s):
-    if re.fullmatch(r'[\s–—-]+',s):return []
+    if re.fullmatch(r'[\s–—-]*',s):return []
     times=re.findall(clock,s)
     if not 1<=len(times)<=2:return None
     if re.sub(clock,'',s).strip():return None
@@ -67,7 +67,7 @@ def getrows(table):
         name=text(cells[0])
         values=[cell_times(text(c)) for c in cells[1:]]
         if not name or not any(v for v in values):continue
-        if any(v is None for v in values):raise ValueError('Unrecognized timetable cell')
+        if any(v is None for v in values):raise ValueError('Unrecognized timetable cell: '+repr([text(c) for c,v in zip(cells[1:],values) if v is None][:3]))
         if any(int(c.get('colspan',1))!=1 or int(c.get('rowspan',1))!=1 for c in cells):
             raise ValueError('Merged timetable cells')
         rows.append((name,values))
@@ -163,7 +163,7 @@ for i,url in enumerate(urls):
     except Exception as e:
         errors.append({'url':url,'error':str(e)})
         print(i+1,url,str(e),flush=True)
-    if len(errors)>=12 and not success:break
+    if len(errors)>=24 and not success:break
 if not trips:raise SystemExit('No safely parsed route pages; previous board untouched')
 seen=set();unique=[]
 for t in trips:
