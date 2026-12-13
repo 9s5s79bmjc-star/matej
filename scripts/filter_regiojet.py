@@ -1,6 +1,6 @@
 import csv, io, json, zipfile, urllib.request, re, os, datetime
 from collections import defaultdict
-urls=[("CZ","https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip"),("SK","https://transiq.xhyrom.dev/gtfs/sk/regiojet-as.zip"),("RAIL","https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip")]
+urls=[("CZ","https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip"),("SK","https://transiq.xhyrom.dev/gtfs/sk/regiojet-as.zip"),("RAIL","https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip"),("RAIL_SK","https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip"),("RAIL_PL","https://mkuran.pl/gtfs/polish_trains.zip")]
 def rows(z,n):
     if n not in z.namelist(): return
     with z.open(n) as f:
@@ -24,10 +24,10 @@ def process(key,url):
     def bus(r):
         try: t=int(r["route_type"])
         except (ValueError,KeyError): return False
-        return (t==2 or 100<=t<200) if key=="RAIL" else (t==3 or 200<=t<300 or 700<=t<800)
+        return (t==2 or 100<=t<200) if key.startswith("RAIL") else (t==3 or 200<=t<300 or 700<=t<800)
     routes={r["route_id"]:r.get("route_short_name") or r.get("route_long_name") or r["route_id"] for r in rows(z,"routes.txt") if r.get("agency_id","") in agencies and bus(r)}
     if not routes: raise ValueError("No matching routes")
-    trips={r["trip_id"]:{"id":r["trip_id"],"route":(r.get("trip_short_name") or routes[r["route_id"]]) if key=="RAIL" else routes[r["route_id"]],"service":r["service_id"],"st":[]} for r in rows(z,"trips.txt") if r["route_id"] in routes}
+    trips={r["trip_id"]:{"id":r["trip_id"],"route":(r.get("trip_short_name") or routes[r["route_id"]]) if key.startswith("RAIL") else routes[r["route_id"]],"service":r["service_id"],"st":[]} for r in rows(z,"trips.txt") if r["route_id"] in routes}
     needed=set()
     bad=set()
     for r in rows(z,"stop_times.txt"):
@@ -53,6 +53,17 @@ def process(key,url):
     ex=defaultdict(dict)
     for r in rows(z,"calendar_dates.txt"):
         if r["service_id"] in svc: ex[r["service_id"]][r["date"]]=r["exception_type"]
+    if key.startswith("RAIL_"):
+        today=datetime.datetime.now(datetime.timezone.utc).date()
+        end=(today+datetime.timedelta(days=45)).strftime("%Y%m%d")
+        begin=(today-datetime.timedelta(days=2)).strftime("%Y%m%d")
+        eligible={k for k,c in cal.items() if c.get("end_date","")>=begin and c.get("start_date","")<=end}
+        eligible.update(k for k,ds in ex.items() if any(begin<=d<=end and x=="1" for d,x in ds.items()))
+        trips={k:t for k,t in trips.items() if t["service"] in eligible}
+        if not trips: raise ValueError("No current or upcoming RegioJet services in feed")
+        svc={t["service"] for t in trips.values()}
+        cal={k:v for k,v in cal.items() if k in svc}
+        ex={k:v for k,v in ex.items() if k in svc}
     used={s["sid"] for t in trips.values() for s in t["st"]}
     return {"key":key,"source":url,"stops":{k:stops[k] for k in used},"trips":list(trips.values()),"cal":cal,"ex":dict(ex),"info":next(rows(z,"feed_info.txt"),{})}
 try:
