@@ -1,6 +1,6 @@
 import csv, io, json, zipfile, urllib.request, re, os, datetime
 from collections import defaultdict
-urls=[("CZ","https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip"),("SK","https://transiq.xhyrom.dev/gtfs/sk/regiojet-as.zip")]
+urls=[("CZ","https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip"),("SK","https://transiq.xhyrom.dev/gtfs/sk/regiojet-as.zip"),("RAIL","https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip")]
 def rows(z,n):
     if n not in z.namelist(): return
     with z.open(n) as f:
@@ -24,10 +24,10 @@ def process(key,url):
     def bus(r):
         try: t=int(r["route_type"])
         except (ValueError,KeyError): return False
-        return t==3 or 200<=t<300 or 700<=t<800
+        return (t==2 or 100<=t<200) if key=="RAIL" else (t==3 or 200<=t<300 or 700<=t<800)
     routes={r["route_id"]:r.get("route_short_name") or r.get("route_long_name") or r["route_id"] for r in rows(z,"routes.txt") if r.get("agency_id","") in agencies and bus(r)}
-    if not routes: raise ValueError("No matching bus routes")
-    trips={r["trip_id"]:{"id":r["trip_id"],"route":routes[r["route_id"]],"service":r["service_id"],"st":[]} for r in rows(z,"trips.txt") if r["route_id"] in routes}
+    if not routes: raise ValueError("No matching routes")
+    trips={r["trip_id"]:{"id":r["trip_id"],"route":(r.get("trip_short_name") or routes[r["route_id"]]) if key=="RAIL" else routes[r["route_id"]],"service":r["service_id"],"st":[]} for r in rows(z,"trips.txt") if r["route_id"] in routes}
     needed=set()
     bad=set()
     for r in rows(z,"stop_times.txt"):
@@ -55,6 +55,9 @@ def process(key,url):
         if r["service_id"] in svc: ex[r["service_id"]][r["date"]]=r["exception_type"]
     used={s["sid"] for t in trips.values() for s in t["st"]}
     return {"key":key,"source":url,"stops":{k:stops[k] for k in used},"trips":list(trips.values()),"cal":cal,"ex":dict(ex),"info":next(rows(z,"feed_info.txt"),{})}
+try:
+    with open("regiojet-data.json",encoding="utf-8") as f: previous={m["key"]:m for m in json.load(f).get("models",[])}
+except (OSError,ValueError,KeyError): previous={}
 out={"generated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"models":[],"errors":[]}
 for key,url in urls:
     try:
@@ -64,5 +67,8 @@ for key,url in urls:
     except Exception as e:
         out["errors"].append(key+": "+str(e))
         print(key,str(e))
+        if key in previous:
+            out["models"].append(previous[key])
+            out["errors"].append(key+": previous snapshot retained")
 if not out["models"]: raise SystemExit("No usable data; keeping previous snapshot")
 with open("regiojet-data.json","w",encoding="utf-8") as f: json.dump(out,f,ensure_ascii=False,separators=(",",":"))
