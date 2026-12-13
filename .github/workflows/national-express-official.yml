@@ -1,0 +1,29 @@
+name: Import official National Express timetables
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/national-express-official.yml'
+      - 'scripts/import_national_express_official.py'
+permissions:
+  contents: write
+concurrency:
+  group: national-express-official
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install beautifulsoup4
+      - run: python3 scripts/import_national_express_official.py
+      - name: Save successfully parsed timetables
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add national-express-official.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Import official National Express timetable snapshot"
+          git pull --rebase
+          git push
