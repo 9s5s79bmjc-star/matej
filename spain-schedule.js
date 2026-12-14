@@ -1,0 +1,27 @@
+/* National timetable layer: estimated positions, not GPS. */
+(function(){
+'use strict';
+let cfg=null,index=null,cache=new Map(),pending=new Set(),failed=new Map(),layer=null,visible=[],timer=null,gen=0;
+const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clocks=new Map(),h=(s)=>String(Math.floor(((s%86400)+86400)%86400/3600)).padStart(2,'0')+':'+String(Math.floor(((s%3600)+3600)%3600/60)).padStart(2,'0');
+function clock(tz){if(!clocks.has(tz))clocks.set(tz,new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));let p=Object.fromEntries(clocks.get(tz).formatToParts(new Date()).map(x=>[x.type,x.value]));return {d:p.year+'-'+p.month+'-'+p.day,s:(+p.hour%24)*3600+(+p.minute)*60+(+p.second)}}
+function prev(d){let t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()-1);return t.toISOString().slice(0,10)}
+async function get(name){let err;for(let u of [new URL('spain-data/'+name,location.href).href,'https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/spain-data/'+name])try{let r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){err=e}throw err}
+const overlap=(b,v)=>b[0]<=v.getNorth()&&b[2]>=v.getSouth()&&b[1]<=v.getEast()&&b[3]>=v.getWest();
+function select(){if(!index)return [];let b=cfg.map.getBounds(),list=index.feeds.filter(f=>f.status==='ok'&&overlap(f.bounds,b));if(cfg.map.getZoom()<8&&!cfg.all.checked)list=list.slice(0,16);return list}
+async function load(force=false){if(!cfg||!cfg.enabled.checked)return;if(!index||force){try{index=await get('index.json')}catch(e){cfg.status('Španělsko JŘ: import zatím nedostupný');return}}
+const mine=++gen;visible=select();let wanted=new Set(visible.map(f=>f.id));for(let id of cache.keys())if(!wanted.has(id))cache.delete(id);
+render();let queue=visible.filter(f=>!cache.has(f.id)&&!pending.has(f.id)&&(!failed.has(f.id)||Date.now()-failed.get(f.id)>180000));
+await Promise.all(Array.from({length:3},async()=>{while(queue.length&&mine===gen){let f=queue.shift();pending.add(f.id);try{let d=await get(f.id+'.json');if(mine===gen||visible.some(x=>x.id===f.id))cache.set(f.id,d);failed.delete(f.id)}catch(e){failed.set(f.id,Date.now())}finally{pending.delete(f.id)}render()}}));}
+function detail(f,d,p,start){let r=d.routes[p[0]],s=p[2];cfg.panel('<h2>'+esc(r[0]+' · '+(p[1]||r[1]))+'</h2><p>'+esc(r[3]||f.provider)+' · JŘ (odhad) · Zpoždění: —</p><table><thead><tr><th>Zastávka</th><th>Příj.</th><th>Odj.</th></tr></thead><tbody>'+s.map(x=>'<tr><td>'+esc(d.stops[x[0]]?.[0])+'</td><td>'+h(start+x[1])+'</td><td>'+h(start+x[2])+'</td></tr>').join('')+'</tbody></table>')}
+function render(){if(!cfg||!layer)return;layer.clearLayers();if(!cfg.enabled.checked){cfg.status('');return}if(!index)return;let bounds=cfg.map.getBounds(),q=cfg.query.value.toLowerCase().trim(),count=0,dedup=new Set(),loaded=0,modeSet=cfg.modes();
+for(let f of visible){let d=cache.get(f.id);if(!d)continue;loaded++;let c=clock(d.tz),di=d.dates.indexOf(c.d),pi=d.dates.indexOf(prev(c.d));if(di<0&&pi<0)continue;
+for(let dep of d.departures){let [pid,start,mask]=dep,p=d.patterns[pid];if(!p)continue;let r=d.routes[p[0]],seq=p[2];if(!r||!modeSet.has(r[2]))continue;if(q&&![...r,p[1],f.name].join(' ').toLowerCase().includes(q))continue;
+for(let [idx,offset] of [[di,0],[pi,86400]]){if(idx<0||!(mask&(1<<idx)))continue;let sec=c.s+offset-start;if(sec<seq[0][1]||sec>seq[seq.length-1][2])continue;let i=0;while(i+1<seq.length&&seq[i+1][1]<=sec)i++;let s=d.stops[seq[i][0]];if(!s||!bounds.contains([s[1],s[2]]))continue;
+let key=[r[2],r[0],p[1],start-offset,s[1].toFixed(4),s[2].toFixed(4)].join('|');if(dedup.has(key))continue;dedup.add(key);let col=cfg.colors[r[2]]||'#2563eb';let m=L.circleMarker([s[1],s[2]],{radius:cfg.map.getZoom()>=11?7:4,color:col,weight:1.6,fillColor:col,fillOpacity:.42,dashArray:'2 2'}).addTo(layer);m.bindTooltip(esc((r[3]||f.provider)+' '+r[0]+' · JŘ'));m.on('click',()=>detail(f,d,p,start));count++;
+}}}
+let ok=index.feeds.filter(x=>x.status==='ok').length;cfg.status(count+' JŘ · '+loaded+'/'+visible.length+' zdrojů v oblasti · '+ok+'/'+index.feeds.length+' importováno'+(cfg.map.getZoom()<8&&!cfg.all.checked?' · přibliž pro více':'')+(pending.size?' · načítám':''));
+}
+function coverage(){if(!index){cfg.panel('<h2>Španělsko – pokrytí</h2><p>Import katalogu ještě není k dispozici.</p>');return}cfg.panel('<h2>Španělsko – zdroje jízdních řádů</h2><p>Aktualizace: '+esc(index.updated)+' · JŘ ≠ GPS. Zdroj: Mobility Database, původní dopravci, NAP – Powered by MITRAMS.</p><table><thead><tr><th>Dopravce / oblast</th><th>Stav</th></tr></thead><tbody>'+index.feeds.map(f=>'<tr><td>'+esc(f.name)+' · '+esc(f.region||f.city||'')+'</td><td>'+esc(f.status==='ok'?f.trips+' plán. odjezdů':f.reason||'nedostupné')+'</td></tr>').join('')+'</tbody></table>')}
+window.SpainSchedule={init(c){cfg=c;layer=L.layerGroup().addTo(c.map);c.enabled.onchange=()=>{if(c.enabled.checked)load();else render()};c.all.onchange=()=>load();c.map.on('moveend',()=>{clearTimeout(timer);timer=setTimeout(()=>load(),250)});load();setInterval(()=>{if(!document.hidden){render();if(!index)load()}},30000)},render,load,coverage};
+})();
