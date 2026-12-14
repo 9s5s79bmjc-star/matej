@@ -53,6 +53,13 @@ def priority(f):
     n=(f['name']+' '+f['provider']+' '+f['region']).lower()
     return (0 if re.search(r'alsa|renfe|madrid|barcelona|valencia|sevilla|mallorca|tenerife|gran canaria|flixbus|catalu|bilbao|málaga|malaga|iryo|ouigo',n) else 1,f['id'])
 feeds.sort(key=priority)
+ALTERNATES={
+ 'mdb-2653':['https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip'],
+ 'mdb-3455':['https://api.arroyobus.net/riobus-4d55e050cef1/gtfs.zip'],
+ 'mdb-2779':['https://gtfs-source-feeds.transit.land/es-nap-2160.zip'],
+ 'mdb-3081':['https://gtfs-source-feeds.transit.land/es-nap-1788.zip'],
+ 'mdb-2785':['https://gtfs-source-feeds.transit.land/es-nap-1766.zip'],
+}
 def convert(f):
     # Spool large archives to disk instead of keeping the compressed archive in RAM.
     with tempfile.TemporaryFile() as tmp:
@@ -78,7 +85,7 @@ def convert_zip(f,z):
         delim=';' if first.count(';')>first.count(',') else ','
         headers=[x.strip().strip('\ufeff').lower() for x in next(csv.reader([first],delimiter=delim))]
         if n.startswith('calendar'):print('Calendar headers',n,headers,flush=True)
-        return csv.DictReader(f,fieldnames=headers,delimiter=delim)
+        return ({k:(v.strip() if isinstance(v,str) else v) for k,v in row.items()} for row in csv.DictReader(f,fieldnames=headers,delimiter=delim))
     agencies=list(rows('agency.txt'));tz=next((x.get('agency_timezone') for x in agencies if x.get('agency_timezone')), 'Europe/Madrid')
     if tz not in ('Europe/Madrid','Atlantic/Canary','Africa/Ceuta','Europe/Paris','Europe/Lisbon'):tz='Europe/Madrid'
     masks=collections.defaultdict(int)
@@ -113,6 +120,8 @@ def convert_zip(f,z):
         t=trips.get(s['trip_id'])
         if not t or s['stop_id'] not in ss:continue
         a,b=secs(s.get('arrival_time','')),secs(s.get('departure_time',''))
+        if a is None:a=b
+        if b is None:b=a
         if a is None or b is None:continue
         t[3].append([int(s['stop_sequence']),ss[s['stop_id']],a,b])
     # Deduplicate identical stop and relative time patterns; retain dated departures.
@@ -126,7 +135,7 @@ def convert_zip(f,z):
         if key not in pidx:pidx[key]=len(patterns);patterns.append([r,head,rel])
         dep=(pidx[key],start,mask)
         if dep not in dedup:dedup.add(dep);departures.append(dep)
-    if not departures or not stops:raise ValueError('no current scheduled services')
+    if not departures or not stops:raise ValueError('no current scheduled services; stops='+str(len(stops))+' routes='+str(len(routes))+' trips='+str(len(trips))+' with times='+str(sum(bool(t[3]) for t in trips.values())))
     data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     if len(blob)>35000000:raise ValueError('feed output exceeds 35 MB')
@@ -135,7 +144,14 @@ def convert_zip(f,z):
 def task(f):
     try:
         if 'AECFA' in f['provider']:raise ValueError('air transport excluded from ground transport radar')
-        return f,convert(f),None
+        errors=[]
+        for url in list(dict.fromkeys(ALTERNATES.get(f['id'],[])+[f['url']])):
+            try:
+                item=dict(f,url=url)
+                return f,convert(item),None
+            except Exception as e:
+                errors.append(str(e));print(f['id'],url,str(e),flush=True)
+        raise ValueError(' / '.join(errors))
     except Exception as e:return f,None,str(e)[:160]
 index=[];total=0
 # Reuse successful feeds during retries on the same calendar days.
