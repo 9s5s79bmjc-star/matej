@@ -1,0 +1,53 @@
+name: Prepare shared Usti route geometry
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/usti-shapes.yml'
+      - 'cz-radar-data/pid.json'
+      - 'cz-radar-data/duk.json'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Match published route segments by mode and stop coordinates
+        run: |
+          python3 - <<'PY'
+          import json, math
+          from collections import defaultdict
+          def load(k):
+              with open('cz-radar-data/'+k+'.json',encoding='utf-8') as f:return json.load(f)
+          def key(d,p,i):
+              a,b=(d['stops'][j][1:3] for j in p[3][i:i+2])
+              if not all(50.05<=x[0]<=51.08 and 12.88<=x[1]<=14.76 for x in (a,b)):return None
+              return p[1]+'|'+'|'.join(','.join(f'{v:.4f}' for v in x) for x in (a,b))
+          duk=load('duk')
+          wanted={key(duk,p,i) for p in duk['patterns'] for i in range(len(p[3])-1)}
+          wanted.discard(None)
+          pid=load('pid')
+          candidates={}; ambiguous=set()
+          for p in pid['patterns']:
+              if not p[4]:continue
+              for i,leg in enumerate(p[4]):
+                  if not leg or len(leg)<2:continue
+                  k=key(pid,p,i)
+                  if k not in wanted:continue
+                  if k in candidates and candidates[k]!=leg:ambiguous.add(k)
+                  else:candidates[k]=leg
+          out={k:v for k,v in candidates.items() if k not in ambiguous}
+          with open('cz-radar-data/usti-shapes.json','w',encoding='utf-8') as f:json.dump(out,f,separators=(',',':'))
+          print('Shared matching segments:',len(out),'of',len(wanted),'stop pairs; ambiguous excluded:',len(ambiguous))
+          PY
+      - name: Publish derived geometry
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cz-radar-data/usti-shapes.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Add matching published Usti route segments"
+          git pull --rebase
+          git push
