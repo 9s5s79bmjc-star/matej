@@ -1,0 +1,34 @@
+name: Toledo public arrival snapshots
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/toledo-arrivals.yml'
+      - 'scripts/toledo_arrivals.py'
+  schedule:
+    - cron: '*/10 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: toledo-arrivals
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            toledo-data
+            scripts/toledo_arrivals.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/toledo_arrivals.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add toledo-data/realtime.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Update public Toledo arrival snapshot"
+          git pull --rebase
+          git push
