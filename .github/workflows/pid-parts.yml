@@ -52,7 +52,7 @@ jobs:
                       if i not in remap:remap[i]=len(part['stops']);part['stops'].append(d['stops'][i])
                       ids.append(remap[i])
                   pi=len(part['patterns'])
-                  part['patterns'].append([*p[:3],ids,[simplify(g) if g else None for g in p[4]] if p[4] else None])
+                  part['patterns'].append([*p[:3],ids,[simplify(g) if g else None for g in p[4]] if p[4] else None,*p[5:]])
                   part['trips'].extend([[pi,*t[1:]] for t in trips[j]])
               name=f'pid-part-{len(files):02d}.json'
               with open(root+name,'w',encoding='utf-8') as f:json.dump(part,f,separators=(',',':'),ensure_ascii=False)
