@@ -23,55 +23,28 @@ jobs:
           def clean(u):
               p=urllib.parse.urlsplit(u)
               return urllib.parse.urlunsplit((p.scheme,p.netloc,p.path,'',''))
-          ids=set()
-          for url in ['https://www.toledo.es/mapa-de-movilidad/','https://www.toledo.es/nuevo-mapa-de-movilidad/']:
+          for sid in ['25','1','172']:
               try:
-                  h=html.unescape(get(url))
-                  for u in re.findall(r'https?://[^\s"<>]+',h):
-                      if any(x in u.lower() for x in ('arcgis','esri','movilidad','gis.toledo')):
-                          print('PUBLIC LINK',clean(u))
-                          ids.update(re.findall(r'(?<![a-f0-9])[a-f0-9]{32}(?![a-f0-9])',u))
-              except Exception as e: print('Page error',type(e).__name__,str(e))
-          for q in ['title:"Movilidad Toledo"','Toledo AND (autobus OR movilidad)']:
-              try:
-                  d=json.loads(get('https://www.arcgis.com/sharing/rest/search?'+urllib.parse.urlencode({'q':q,'f':'json','num':60})))
-                  for i in d.get('results',[]):
-                      if 'toledo' in (i.get('title','')+' '+i.get('snippet','')).lower():
-                          print('PUBLIC ITEM',i.get('id'),i.get('title'),i.get('type'),clean(i.get('url') or ''))
-                          ids.add(i['id'])
-              except Exception as e: print('Search error',type(e).__name__,str(e))
-          for i in sorted(ids)[:25]:
-              for suffix in ['','/data']:
-                  try:
-                      d=json.loads(get('https://www.arcgis.com/sharing/rest/content/items/'+i+suffix+'?f=json'))
-                      if 'error' in d: continue
-                      print('ITEM',i,suffix,d.get('title'),d.get('type'),clean(d.get('url') or ''))
-                      for u in sorted(set(re.findall(r'https?://[^\s"<>]+',json.dumps(d)))):
-                          if re.search(r'FeatureServer|MapServer|StreamServer|/sharing/rest/',u,re.I):
-                              print('PUBLIC SERVICE',clean(u))
-                  except Exception as e: print('Item error',type(e).__name__,str(e))
-          base='https://services5.arcgis.com/ZtTabuipHvzs3IEe/arcgis/rest/services/Paradas_bus_vista_2/FeatureServer/0'
-          for u in [base+'?f=json',base+'/query?'+urllib.parse.urlencode({'where':'1=1','outFields':'*','returnGeometry':'false','resultRecordCount':3,'f':'json'})]:
-              try:
-                  d=json.loads(get(u))
-                  print('STOP FIELDS',[(f.get('name'),f.get('alias')) for f in d.get('fields',[])])
-                  for f in d.get('features',[])[:3]:
-                      print('STOP ATTRIBUTES',json.dumps(f.get('attributes',{}),ensure_ascii=False)[:4000])
-                  if 'error' in d:print('STOP ERROR',d['error'].get('message'))
-              except Exception as e: print('STOP ERROR',type(e).__name__,str(e))
-          for item in ['b55c6378bc6b40b9b0926298ecdfea34','8b6b1a7662604661bc8c64ddb7879c13']:
-              try:
-                  d=json.loads(get('https://www.arcgis.com/sharing/rest/content/items/'+item+'/data?f=json'))
-                  def scan(x,path=''):
-                      if isinstance(x,dict):
-                          for k,v in x.items():scan(v,path+'/'+k)
-                      elif isinstance(x,list):
-                          for j,v in enumerate(x):scan(v,path+'/'+str(j))
-                      elif isinstance(x,str):
-                          if re.search(r'bus|autob|espera|llegada|yurni|unauto|grupo.ruiz|tiempo.real|arrival|webmap',x,re.I):
-                              if len(x)<600 and not re.search(r'token|password|secret|api.key',path,re.I):print('MAP CONFIG',path,x[:600])
-                          for u in re.findall(r'https?://[^\s"<>]+',x):
-                              if re.search(r'bus|autob|yurni|unauto|grupo.ruiz|movilidad|arcgis',u,re.I):print('MAP URL',clean(u))
-                  scan(d)
-              except Exception as e:print('CONFIG ERROR',type(e).__name__,str(e))
+                  u='https://www.toledo.es/lineas-bus-mapa/?idparada='+sid
+                  req=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=20) as r:
+                      h=r.read(1000000).decode('utf-8','replace')
+                      print('ARRIVAL PAGE',sid,r.status,'frame',r.headers.get('X-Frame-Options'),'CSP',r.headers.get('Content-Security-Policy'),'CORS',r.headers.get('Access-Control-Allow-Origin'))
+                  from html.parser import HTMLParser
+                  class P(HTMLParser):
+                      def __init__(self):super().__init__();self.inbody=False;self.skip=0;self.words=[]
+                      def handle_starttag(self,t,a):
+                          a=dict(a)
+                          if t=='body':self.inbody=True
+                          if t in ('iframe','script') and a.get('src'):print('PAGE RESOURCE',t,clean(urllib.parse.urljoin(u,a['src'])))
+                          if t in ('style','script'):self.skip+=1
+                      def handle_endtag(self,t):
+                          if t in ('style','script'):self.skip=max(0,self.skip-1)
+                      def handle_data(self,d):
+                          if self.inbody and not self.skip and d.strip():self.words.append(d.strip())
+                  p=P();p.feed(h);print('VISIBLE ARRIVALS',sid,' | '.join(p.words)[:4000])
+                  for line in h.splitlines():
+                      if re.search(r'ajax|fetch\(|\.getJSON|\.post\(|idparada|tiempo|espera|llegada',line,re.I) and not re.search(r'token|secret|password|api.key|nonce',line,re.I):
+                          if len(line)<1500:print('ARRIVAL DETAIL',line.strip()[:900])
+              except Exception as e: print('ARRIVAL ERROR',sid,type(e).__name__,str(e))
           PY
