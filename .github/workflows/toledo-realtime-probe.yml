@@ -50,4 +50,28 @@ jobs:
                           if re.search(r'FeatureServer|MapServer|StreamServer|/sharing/rest/',u,re.I):
                               print('PUBLIC SERVICE',clean(u))
                   except Exception as e: print('Item error',type(e).__name__,str(e))
+          base='https://services5.arcgis.com/ZtTabuipHvzs3IEe/arcgis/rest/services/Paradas_bus_vista_2/FeatureServer/0'
+          for u in [base+'?f=json',base+'/query?'+urllib.parse.urlencode({'where':'1=1','outFields':'*','returnGeometry':'false','resultRecordCount':3,'f':'json'})]:
+              try:
+                  d=json.loads(get(u))
+                  print('STOP FIELDS',[(f.get('name'),f.get('alias')) for f in d.get('fields',[])])
+                  for f in d.get('features',[])[:3]:
+                      print('STOP ATTRIBUTES',json.dumps(f.get('attributes',{}),ensure_ascii=False)[:4000])
+                  if 'error' in d:print('STOP ERROR',d['error'].get('message'))
+              except Exception as e: print('STOP ERROR',type(e).__name__,str(e))
+          for item in ['b55c6378bc6b40b9b0926298ecdfea34','8b6b1a7662604661bc8c64ddb7879c13']:
+              try:
+                  d=json.loads(get('https://www.arcgis.com/sharing/rest/content/items/'+item+'/data?f=json'))
+                  def scan(x,path=''):
+                      if isinstance(x,dict):
+                          for k,v in x.items():scan(v,path+'/'+k)
+                      elif isinstance(x,list):
+                          for j,v in enumerate(x):scan(v,path+'/'+str(j))
+                      elif isinstance(x,str):
+                          if re.search(r'bus|autob|espera|llegada|yurni|unauto|grupo.ruiz|tiempo.real|arrival|webmap',x,re.I):
+                              if len(x)<600 and not re.search(r'token|password|secret|api.key',path,re.I):print('MAP CONFIG',path,x[:600])
+                          for u in re.findall(r'https?://[^\s"<>]+',x):
+                              if re.search(r'bus|autob|yurni|unauto|grupo.ruiz|movilidad|arcgis',u,re.I):print('MAP URL',clean(u))
+                  scan(d)
+              except Exception as e:print('CONFIG ERROR',type(e).__name__,str(e))
           PY
