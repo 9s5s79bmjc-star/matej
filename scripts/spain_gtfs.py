@@ -57,7 +57,8 @@ ALTERNATES={
  'mdb-2653':['https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip'],
  'mdb-3455':['https://api.arroyobus.net/riobus-4d55e050cef1/gtfs.zip'],
  'mdb-2779':['https://gtfs-source-feeds.transit.land/es-nap-2160.zip'],
- 'mdb-3081':['https://gtfs-source-feeds.transit.land/es-nap-1788.zip'],
+ 'mdb-3081':['https://api.sparelabs.com/v1/gtfs/generate/organization/78112279-c065-4987-be69-bc18ab604142'],
+ 'mdb-2807':['https://gtfs-source-feeds.transit.land/es-nap-2554.zip'],
  'mdb-2785':['https://gtfs-source-feeds.transit.land/es-nap-1766.zip'],
 }
 def convert(f):
@@ -174,6 +175,26 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         print(f['id'],item['name'],item['trips'],flush=True)
 ok=[x for x in index if x['status']=='ok']
 if not ok:raise RuntimeError('No verified feed imported')
+# Verify whether individual operators are already present in regional combined datasets.
+targets={'mdb-2779':r'autocorb','mdb-3081':r'reus transport|transport.*reus','mdb-2807':r'albarrac[ií]n|serran[ií]a de albarrac','mdb-2785':r'ouigo','mdb-2765':r'iberconsa|\baisa\b','mdb-2814':r'bale[aàá]ria'}
+for f in index:
+    if f.get('status')!='ok' and f['id'] in targets:
+        matches=[]
+        for item in ok:
+            p=root/(item['id']+'.json')
+            data=json.loads(p.read_text())
+            routeids={i for i,r in enumerate(data['routes']) if re.search(targets[f['id']],r[3],re.I)}
+            if f['id']=='mdb-2765':
+                # AISA elsewhere does not establish Ciudad Real urban coverage.
+                routeids={i for i in routeids if re.search(r'ciudad real|seseña|sesena',data['routes'][i][1],re.I)}
+            if not routeids:continue
+            pids={i for i,patt in enumerate(data['patterns']) if patt[0] in routeids}
+            todaybit=1<<data['dates'].index(days[1].isoformat()) if days[1].isoformat() in data['dates'] else 0
+            active=[dep for dep in data['departures'] if dep[0] in pids and dep[2]&todaybit]
+            if active:matches.append({'id':item['id'],'today':len(active),'operators':sorted({data['routes'][i][3] for i in routeids})})
+        if matches:
+            f['covered_by']=matches
+            print('COVERED ELSEWHERE',f['id'],matches,flush=True)
 write(root/'index.json',{'updated':now.isoformat(),'feeds':index,'dates':[d.isoformat() for d in days],'source':'Mobility Database / original publishers; Spanish NAP Powered by MITRAMS'})
 for p in root.glob('*.json'):
     if p.name!='index.json' and p.stem not in {x['id'] for x in ok}:p.unlink()
