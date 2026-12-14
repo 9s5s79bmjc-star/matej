@@ -4,7 +4,11 @@ from zoneinfo import ZoneInfo
 SOURCES={
  "pid":("https://data.pid.cz/PID_GTFS.zip","PID / ROPID a IDSK – CC BY, upravený výřez"),
  "jmk":("https://kordis-jmk.cz/gtfs/gtfs.zip","KORDIS JMK / otevřená data IDS JMK – upravený výřez"),
- "duk":("https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip","Spojenka / CIS JŘ a SŽ – nekomerční geografický výřez")}
+ "duk":("https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip","Spojenka / CIS JŘ a SŽ – nekomerční geografický výřez"),
+ "plzen":("https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip","Spojenka / CIS JŘ a SŽ – Plzeňský kraj, přibližný nekomerční výřez"),
+ "jih":("https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip","Spojenka / CIS JŘ a SŽ – Jihočeský kraj, přibližný nekomerční výřez"),
+ "pmdp":("https://jizdnirady.pmdp.cz/jr/gtfs","PMDP – CC BY 4.0, upravený výřez")}
+BOUNDS={"plzen":(48.93,50.12,12.32,14.03),"jih":(48.55,49.70,13.50,15.65)}
 def rows(z,n):
     if n not in z.namelist(): return
     with z.open(n) as f:
@@ -62,7 +66,10 @@ def prepare(key):
                 stops[k]=[r.get("stop_name",""),*p,r.get("platform_code","")]
                 if re.search(r"(?:^|[,;| /])U\d",r.get("zone_id","")) or (50.0<=p[0]<=51.08 and 12.88<=p[1]<=14.95): region.add(k)
             trips={r["trip_id"]:[r["route_id"],masks[r["service_id"]],r.get("shape_id",""),r.get("trip_headsign",""),r.get("trip_short_name","")] for r in rows(z,"trips.txt") if masks.get(r["service_id"],0) and r["route_id"] in routes}
-            if key=="duk":
+            if key in BOUNDS:
+                a,b,c,d=BOUNDS[key]
+                region={k for k,s in stops.items() if a<=s[1]<=b and c<=s[2]<=d}
+            if key in ("duk","plzen","jih"):
                 hit=set()
                 for r in rows(z,"stop_times.txt"):
                     if r["stop_id"] in region and r["trip_id"] in trips: hit.add(r["trip_id"])
