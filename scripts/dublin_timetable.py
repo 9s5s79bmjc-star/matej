@@ -24,7 +24,7 @@ def mode(t,agency,feed):
     if t==2 or 100<=t<200:return "rail"
     if t==3 or t==11 or 200<=t<300 or 700<=t<800:return "coach" if t==200 or 200<t<300 or any(x in agency.lower() for x in ("aircoach","dublin express","citylink","expressway","airport hopper","wexford bus","go bus")) else "bus"
     return None
-def inside(p):return 53.10<=p[0]<=53.63 and -6.65<=p[1]<=-5.98
+def inside(p):return 51<=p[0]<=56 and -11<=p[1]<=-5
 shards=collections.defaultdict(list);counts=collections.Counter();errors=[];success=[]
 for feed,url in feeds:
     try:
@@ -93,7 +93,7 @@ for feed,url in feeds:
                     if len(st)<2:continue
                     (name,m,agency),days,shape=trips[k]
                     if st[-1][2]<st[0][3]:continue
-                    # Include only chunks where a trip is near London; retain full stops for detail.
+                    # Include active chunks across the TFI coverage area; retain full stops for detail.
                     windows=set()
                     for i,(_,sid,a,d) in enumerate(st):
                         if sid in local:
@@ -108,7 +108,7 @@ for feed,url in feeds:
                             key=(actual.isoformat(),w%8)
                             shards[key].append((day.isoformat(),record,stops,feed,shapes))
                     counts[m]+=1
-                if not seq: raise ValueError('No Dublin trips in feed')
+                if not seq: raise ValueError('No usable Irish trips in feed')
                 success.append(feed)
                 print(feed,"done",len(seq),flush=True)
     except Exception as e:
@@ -131,7 +131,7 @@ for (date,w),trips in shards.items():
     with gzip.open(OUT/filename,"wt",encoding="utf-8",compresslevel=5) as f:
         json.dump({"stops":stations,"trips":items,"shapes":geometries},f,ensure_ascii=False,separators=(",",":"))
     files.append(filename)
-(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"errors":errors,"counts":dict(counts),"files":files,"geometry_version":1}),encoding="utf-8")
+(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"errors":errors,"counts":dict(counts),"files":files,"geometry_version":1,"coverage":"tfi_ireland"}),encoding="utf-8")
 for pattern in ("????-??-??-?.json","????-??-??-?.json.gz"):
     for p in OUT.glob(pattern):
         if p.name not in files:p.unlink()
