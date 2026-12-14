@@ -1,4 +1,4 @@
-import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures
+import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, shutil, os
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 root=pathlib.Path('spain-data');root.mkdir(exist_ok=True)
@@ -25,7 +25,8 @@ def mode(t):
     except:return None
     if n==0 or 900<=n<1000:return 'tram'
     if n==1 or 400<=n<500:return 'metro'
-    if n==2 or 100<=n<200 or 300<=n<400:return 'rail'
+    if n in (2,7) or 100<=n<200 or 300<=n<400 or 1400<=n<1500:return 'rail'
+    if n==4 or 1000<=n<1100 or 1200<=n<1300:return 'ferry'
     if n==11 or n==800:return 'trolley'
     if n==3 or 200<=n<300 or 700<=n<800:return 'bus'
     return None
@@ -53,25 +54,45 @@ def priority(f):
     return (0 if re.search(r'alsa|renfe|madrid|barcelona|valencia|sevilla|mallorca|tenerife|gran canaria|flixbus|catalu|bilbao|málaga|malaga|iryo|ouigo',n) else 1,f['id'])
 feeds.sort(key=priority)
 def convert(f):
-    z=zipfile.ZipFile(io.BytesIO(fetch(f['url'],65000000)))
-    if sum(x.file_size for x in z.infolist())>300000000:raise ValueError('unpacked size limit')
+    # Spool large archives to disk instead of keeping the compressed archive in RAM.
+    with tempfile.TemporaryFile() as tmp:
+        req=urllib.request.Request(f['url'],headers={'User-Agent':'Spain public transport timetable importer/1.0'})
+        with urllib.request.urlopen(req,timeout=90) as r:
+            total=0
+            while True:
+                chunk=r.read(1024*1024)
+                if not chunk:break
+                total+=len(chunk)
+                if total>250000000:raise ValueError('download exceeds 250 MB')
+                tmp.write(chunk)
+        tmp.seek(0)
+        with zipfile.ZipFile(tmp) as z:return convert_zip(f,z)
+def convert_zip(f,z):
+    if sum(x.file_size for x in z.infolist() if x.filename.rsplit('/',1)[-1] in ('agency.txt','routes.txt','stops.txt','trips.txt','stop_times.txt','calendar.txt','calendar_dates.txt'))>1800000000:raise ValueError('required tables exceed 1.8 GB')
     names={x.rsplit('/',1)[-1]:x for x in z.namelist() if not x.endswith('/')}
     def rows(n):
         if n not in names:return iter(())
-        return csv.DictReader(io.TextIOWrapper(z.open(names[n]),encoding='utf-8-sig',errors='replace'))
+        f=io.TextIOWrapper(z.open(names[n]),encoding='utf-8-sig',errors='replace',newline='')
+        first=f.readline()
+        if not first:return iter(())
+        delim=';' if first.count(';')>first.count(',') else ','
+        headers=[x.strip().strip('\ufeff').lower() for x in next(csv.reader([first],delimiter=delim))]
+        if n.startswith('calendar'):print('Calendar headers',n,headers,flush=True)
+        return csv.DictReader(f,fieldnames=headers,delimiter=delim)
     agencies=list(rows('agency.txt'));tz=next((x.get('agency_timezone') for x in agencies if x.get('agency_timezone')), 'Europe/Madrid')
     if tz not in ('Europe/Madrid','Atlantic/Canary','Africa/Ceuta','Europe/Paris','Europe/Lisbon'):tz='Europe/Madrid'
     masks=collections.defaultdict(int)
     for r in rows('calendar.txt'):
         for i,d in enumerate(days):
             key=d.strftime('%Y%m%d')
-            if r['start_date']<=key<=r['end_date'] and r[d.strftime('%A').lower()]=='1':masks[r['service_id']]|=1<<i
+            a=(r.get('start_date') or '').strip().replace('-','');b=(r.get('end_date') or '').strip().replace('-','')
+            if re.fullmatch(r'\d{8}',a) and re.fullmatch(r'\d{8}',b) and a<=key<=b and (r.get(d.strftime('%A').lower()) or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
     for r in rows('calendar_dates.txt'):
         for i,d in enumerate(days):
-            if r['date']==d.strftime('%Y%m%d'):
-                if r['exception_type']=='1':masks[r['service_id']]|=1<<i
-                elif r['exception_type']=='2':masks[r['service_id']] &= ~(1<<i)
-    if not any(masks.values()):raise ValueError('no valid calendar')
+            if (r.get('date') or '').strip().replace('-','')==d.strftime('%Y%m%d'):
+                if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+                elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
+    if not any(masks.values()):raise ValueError('no valid calendar for '+days[0].isoformat()+' to '+days[-1].isoformat())
     an={a.get('agency_id',''):a.get('agency_name','') for a in agencies}
     rr={};routes=[]
     for r in rows('routes.txt'):
@@ -86,7 +107,7 @@ def convert(f):
         ss[s['stop_id']]=len(stops);stops.append([s.get('stop_name',''),round(lat,5),round(lon,5)])
     trips={}
     for t in rows('trips.txt'):
-        mask=masks[t['service_id']]
+        mask=masks[t['service_id'].strip()]
         if mask and t['route_id'] in rr:trips[t['trip_id']]=[rr[t['route_id']],mask,t.get('trip_headsign',''),[]]
     for s in rows('stop_times.txt'):
         t=trips.get(s['trip_id'])
@@ -108,19 +129,30 @@ def convert(f):
     if not departures or not stops:raise ValueError('no current scheduled services')
     data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
-    if len(blob)>12000000:raise ValueError('feed output exceeds 12 MB')
+    if len(blob)>35000000:raise ValueError('feed output exceeds 35 MB')
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
     return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),status='ok')
 def task(f):
-    try:return f,convert(f),None
+    try:
+        if 'AECFA' in f['provider']:raise ValueError('air transport excluded from ground transport radar')
+        return f,convert(f),None
     except Exception as e:return f,None,str(e)[:160]
 index=[];total=0
-with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-    for f,result,error in pool.map(task,feeds):
+# Reuse successful feeds during retries on the same calendar days.
+try:old=json.loads((root/'index.json').read_text())
+except Exception:old={}
+keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and old.get('dates')==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
+for f in feeds:
+    if f['id'] in keep:
+        index.append(keep[f['id']]);total+=keep[f['id']]['bytes']
+retry=[f for f in feeds if f['id'] not in keep]
+print('Preserving',len(keep),'feeds; retrying',len(retry),flush=True)
+with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+    for f,result,error in pool.map(task,retry):
         if error:
             index.append(dict(f,status='unavailable',reason=error));print(f['id'],error,flush=True);continue
         blob,item=result
-        if total+len(blob)>65000000:
+        if total+len(blob)>160000000:
             index.append(dict(f,status='unavailable',reason='total storage limit'));continue
         total+=len(blob);(root/(f['id']+'.json')).write_bytes(blob);index.append(item)
         print(f['id'],item['name'],item['trips'],flush=True)
