@@ -1,0 +1,29 @@
+name: Toledo GTFS
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/toledo-data.yml'
+      - 'scripts/toledo_gtfs.py'
+  schedule:
+    - cron: '17 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: toledo-gtfs
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/toledo_gtfs.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add toledo-data
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Toledo public GTFS timetable"
+          git pull --rebase
+          git push
