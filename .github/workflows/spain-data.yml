@@ -1,0 +1,34 @@
+name: Spain public timetable catalog
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/spain-data.yml'
+      - 'scripts/spain_gtfs.py'
+  schedule:
+    - cron: '35 2 */2 * *'
+permissions:
+  contents: write
+concurrency:
+  group: spain-timetables
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            spain-data
+            scripts/spain_gtfs.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/spain_gtfs.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add spain-data
+          git diff --cached --quiet && exit 0
+          git commit -m "Update verified Spanish public transport timetables"
+          git pull --rebase
+          git push
