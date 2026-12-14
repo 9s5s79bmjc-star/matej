@@ -57,7 +57,13 @@ def prepare(key):
                 if r["date"] not in di: continue
                 i=di[r["date"]]; k=r["service_id"]; m=masks.get(k,0)
                 masks[k]=(m|(1<<i)) if r["exception_type"]=="1" else (m&~(1<<i))
-            routes={r["route_id"]:[r.get("route_short_name") or r.get("route_long_name") or r["route_id"],mode(r.get("route_type")),r.get("route_long_name","")] for r in rows(z,"routes.txt")}
+            agencies={r.get("agency_id",""):r.get("agency_name","") for r in rows(z,"agency.txt")}
+            routes={}
+            route_meta={}
+            for r in rows(z,"routes.txt"):
+                rid=r["route_id"]
+                routes[rid]=[r.get("route_short_name") or r.get("route_long_name") or rid,mode(r.get("route_type")),r.get("route_long_name","")]
+                route_meta[rid]=[agencies.get(r.get("agency_id",""),next(iter(agencies.values()),"") if len(agencies)==1 else ""),r.get("route_type","")]
             stops={}; region=set()
             for r in rows(z,"stops.txt"):
                 p=coord(r.get("stop_lat"),r.get("stop_lon"))
@@ -128,7 +134,7 @@ def prepare(key):
                 pkey=(v[0],v[2],ids)
                 if pkey not in patidx:
                     patidx[pkey]=len(out["patterns"])
-                    out["patterns"].append([*routes[v[0]],[stopid(s) for s in ids],legs_for(v[2],ids)])
+                    out["patterns"].append([*routes[v[0]],[stopid(s) for s in ids],legs_for(v[2],ids),*route_meta[v[0]]])
                 out["trips"].append([patidx[pkey],v[1],v[3],v[4],[n for x in st for n in x[2:]]])
             if not out["trips"]:raise ValueError("No current trips")
             os.makedirs("cz-radar-data",exist_ok=True)
