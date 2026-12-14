@@ -1,4 +1,4 @@
-import csv, io, json, zipfile, urllib.request, re, os, datetime
+import csv, io, json, zipfile, urllib.request, re, os, datetime, math
 from collections import defaultdict
 urls=[("NX","https://storage.travelwhiz.app/generated-gtfs/uk-coach.gtfs.zip")]
 def rows(z,n):
@@ -64,8 +64,47 @@ def process(key,url):
         svc={t["service"] for t in trips.values()}
         cal={k:v for k,v in cal.items() if k in svc}
         ex={k:v for k,v in ex.items() if k in svc}
+    # Use published route geometry only if present and aligned to the stops.
+    shape_ids={r["trip_id"]:r.get("shape_id","") for r in rows(z,"trips.txt") if r["trip_id"] in trips}
+    wanted={x for x in shape_ids.values() if x}
+    raw=defaultdict(list)
+    for r in rows(z,"shapes.txt"):
+        if r.get("shape_id") not in wanted: continue
+        p=coord(r.get("shape_pt_lat"),r.get("shape_pt_lon"))
+        try: q=int(r["shape_pt_sequence"])
+        except (ValueError,KeyError): continue
+        if p: raw[r["shape_id"]].append((q,p))
+    def dist(a,b):
+        return math.hypot((a[0]-b[0])*111195,(a[1]-b[1])*111195*math.cos(math.radians((a[0]+b[0])/2)))
+    shapes={}
+    memo={}
+    for t in trips.values():
+        sid=shape_ids.get(t["id"])
+        if sid not in raw: continue
+        ids=tuple(x["sid"] for x in t["st"])
+        key=(sid,ids)
+        if key not in memo:
+            memo[key]=None
+            pts=[p for _,p in sorted(raw[sid])]
+            if len(pts)<3 or any(dist(a,b)>2500 for a,b in zip(pts,pts[1:])): continue
+            inds=[]
+            start=0
+            for stop in ids:
+                if start>=len(pts): break
+                j=min(range(start,len(pts)),key=lambda i:dist(pts[i],stops[stop]["p"]))
+                if dist(pts[j],stops[stop]["p"])>250: break
+                inds.append(j)
+                start=j+1
+            if len(inds)!=len(ids): continue
+            legs=[[[round(p[1],5),round(p[0],5)] for p in pts[a:b+1]] for a,b in zip(inds,inds[1:])]
+            if any(len(leg)<2 for leg in legs): continue
+            name=str(len(shapes))
+            shapes[name]=legs
+            memo[key]=name
+        if memo[key] is not None: t["shape_ref"]=memo[key]
+    print("Published geometry:",len(shapes),"patterns,",sum("shape_ref" in t for t in trips.values()),"trips")
     used={s["sid"] for t in trips.values() for s in t["st"]}
-    return {"key":key,"source":url,"stops":{k:stops[k] for k in used},"trips":list(trips.values()),"cal":cal,"ex":dict(ex),"info":next(rows(z,"feed_info.txt"),{})}
+    return {"key":key,"source":url,"stops":{k:stops[k] for k in used},"trips":list(trips.values()),"shapes":shapes,"cal":cal,"ex":dict(ex),"info":next(rows(z,"feed_info.txt"),{})}
 try:
     with open("national-express-data.json",encoding="utf-8") as f: previous={m["key"]:m for m in json.load(f).get("models",[])}
 except (OSError,ValueError,KeyError): previous={}
