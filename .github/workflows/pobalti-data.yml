@@ -1,0 +1,30 @@
+name: Prepare Baltic timetables
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 3 * * *'
+  push:
+    paths:
+      - '.github/workflows/pobalti-data.yml'
+      - 'scripts/pobalti_timetable.py'
+permissions:
+  contents: write
+concurrency:
+  group: pobalti-timetable
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/pobalti_timetable.py
+      - name: Save public timetables
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pobalti-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Baltic timetables"
+          git pull --rebase
+          git push
