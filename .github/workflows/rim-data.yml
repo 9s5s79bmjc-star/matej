@@ -1,0 +1,30 @@
+name: Prepare Rome timetables
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 3 * * *'
+  push:
+    paths:
+      - '.github/workflows/rim-data.yml'
+      - 'scripts/rim_timetable.py'
+permissions:
+  contents: write
+concurrency:
+  group: rim-timetable
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/rim_timetable.py
+      - name: Save public timetables
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rim-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Rome timetables"
+          git pull --rebase
+          git push
