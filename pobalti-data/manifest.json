@@ -1,0 +1,61 @@
+{
+  "generated": "2026-12-15T03:02:58.885528+00:00",
+  "sources": [
+    {
+      "id": "ee",
+      "name": "Estonsko – Transpordiamet",
+      "source": "https://imo.ut.ee/en/public-transport-register-open-data/",
+      "license": "otevřený registr, licence zrcadla uváděná CC0",
+      "count": 48539,
+      "mapped": 47133,
+      "file": "ee.json.gz",
+      "status": "ok"
+    },
+    {
+      "id": "lv",
+      "name": "Lotyšsko – ATD",
+      "source": "https://data.gov.lv/dati/eng/dataset/atd-gtfs",
+      "license": "CC0 1.0",
+      "status": "error",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "id": "lt",
+      "name": "Litva – LTSA",
+      "source": "https://data.gov.lt/datasets/1929/",
+      "license": "CC BY 4.0",
+      "status": "error",
+      "error": "compressed result exceeds 12 MB"
+    },
+    {
+      "id": "vivi",
+      "name": "ViVi – železnice",
+      "source": "https://data.gov.lv/dati/lv/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata",
+      "license": "otevřená data",
+      "count": 639,
+      "mapped": 630,
+      "file": "vivi.json.gz",
+      "status": "ok"
+    },
+    {
+      "id": "riga",
+      "name": "Rīgas satiksme",
+      "source": "https://data.gov.lv/dati/eng/dataset/marsrutu-saraksti-rigas-satiksme-sabiedriskajam-transportam",
+      "license": "CC0 1.0",
+      "count": 23865,
+      "mapped": 23865,
+      "file": "riga.json.gz",
+      "status": "ok"
+    },
+    {
+      "id": "flix",
+      "name": "FlixBus / FlixTrain",
+      "source": "https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1/",
+      "license": "ODbL 1.0",
+      "count": 87,
+      "mapped": 14,
+      "file": "flix.json.gz",
+      "status": "ok"
+    }
+  ]
+}
