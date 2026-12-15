@@ -62,11 +62,11 @@ def extract(url,label):
             for k,v in times.items():
                 v.sort();meta=trips[k]
                 if len(v)<2:continue
-                st=[[stops[s][0],a,d,stops[s][1]] for q,s,a,d,p in v]
+                st=[[stops[s][0],a,d,stops[s][1],q,s] for q,s,a,d,p in v]
                 ix=[[targets[s],i] for i,(q,s,a,d,p) in enumerate(v) if s in targets and p!="1" and i<len(v)-1]
                 if not ix:continue
                 for id,i in ix:count[id]+=1
-                result["trips"].append([*meta,st,ix])
+                result["trips"].append([*meta,st,ix,k])
             if not all(count[id] for id in names):raise RuntimeError("Missing stations: "+str(dict(count)))
             result["counts"]=dict(count)
             return result
@@ -74,5 +74,40 @@ try:result=extract("https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip","Spojenk
 except Exception as e:
     print("National source failed:",repr(e),flush=True)
     result=extract("https://data.pid.cz/PID_GTFS.zip","PID / ROPID a IDSK – CC BY, pouze spoje PID")
+# Match PID realtime identifiers to nationwide schedules only by unique train number,
+# exact planned departure, date and normalized station name.
+try:
+    pid=result if "data.pid.cz" in result["url"] else extract("https://data.pid.cz/PID_GTFS.zip","PID / ROPID a IDSK – CC BY")
+    def number(x):
+        n=re.findall(r"\d+",x or "")
+        return str(int(n[0])) if len(n)==1 else ""
+    lookup=defaultdict(set)
+    for t in pid["trips"]:
+        route,mask,num,dest,st,ix,tid=t
+        n=number(num)
+        if not n:continue
+        for day in range(len(days)):
+            if not mask&(1<<day):continue
+            for s in st:
+                lookup[(day,n,norm(s[0]),s[2])].add((tid,s[4]))
+    linked=0
+    for t in result["trips"]:
+        route,mask,num,dest,st,ix,tid=t
+        direct=pid is result
+        refs={}
+        for day in range(len(days)):
+            if not mask&(1<<day):continue
+            for i,s in enumerate(st):
+                if direct:ref=(tid,s[4])
+                else:
+                    matches=lookup.get((day,number(num),norm(s[0]),s[2]),set())
+                    if len(matches)!=1:continue
+                    ref=next(iter(matches))
+                refs[str(day)+":"+str(i)]=list(ref)
+        t.append(refs)
+        linked+=len(refs)
+    result["rtLinks"]=linked
+    print("PID realtime links:",linked,flush=True)
+except Exception as e:print("PID matching unavailable:",repr(e),flush=True)
 print(result["source"],result["counts"],len(result["trips"]),flush=True)
 pathlib.Path("ctyri-nadrazi-data.json").write_text(json.dumps(result,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
