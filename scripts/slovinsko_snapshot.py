@@ -5,9 +5,10 @@ BASE.mkdir(exist_ok=True)
 feeds=[
 ('ijpp','https://gitlab.com/api/v4/projects/derp-si%2Fgtfs-generators/packages/generic/IJPP/latest/ijpp_intl_gtfs.zip'),
 ('lpp','https://data.lpp.si/api/gtfs/feed.zip'),
-('flix','https://gtfs.gis.flix.tech/gtfs_generic_eu.zip')]
+('flix','https://gtfs.gis.flix.tech/gtfs_generic_eu.zip'),
+('showmebus','https://showmebus.com/google-transit/gtfs.zip')]
 today=datetime.datetime.now(ZoneInfo('Europe/Ljubljana')).date()
-days=[today+datetime.timedelta(days=i) for i in range(-1,4)]
+days=[today+datetime.timedelta(days=i) for i in range(-3,4)]
 def seconds(s):
     try:
         h,m,z=map(int,s.split(':'));return h*3600+m*60+z
@@ -37,7 +38,7 @@ def process(key,url):
         for r in rows('calendar_dates'):
             if r['date'] in dates: service.setdefault(r['service_id'],[0]*len(days))[dates.index(r['date'])]=int(r['exception_type']=='1')
         trips={r['trip_id']:[r['route_id'],r.get('trip_headsign',''),r.get('trip_short_name',''),service[r['service_id']]] for r in rows('trips') if r['route_id'] in routes and any(service.get(r['service_id'],[]))}
-        if key=='flix':
+        if key in ('flix','showmebus'):
             near={k for k,s in stops.items() if 45.4<=s[1]<=46.9 and 13.35<=s[2]<=16.65}
             keep={r['trip_id'] for r in rows('stop_times') if r['stop_id'] in near and r['trip_id'] in trips}
             trips={k:v for k,v in trips.items() if k in keep}
