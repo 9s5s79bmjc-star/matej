@@ -13,6 +13,7 @@ def get(url,limit=150_000_000):
         if len(raw)>limit:raise ValueError('file too large')
         return raw
 sources=json.loads("[{\"id\":\"by-transit\",\"name\":\"Bělorusko – by-zippybus-gtfs / Jonah Brüchert\",\"url\":\"https://jbb.ghsq.de/gtfs/by-transit.gtfs.zip\",\"license\":\"Veřejná kompilace GTFS; licence v katalogu neuvedena\",\"zone\":\"Europe/Minsk\"},{\"id\":\"polish-trains\",\"name\":\"Polish-Trains – pouze spoje s běloruskou zastávkou\",\"url\":\"https://gtfs.kasznia.net/static/polish-trains.zip\",\"license\":\"CC-BY-4.0\",\"zone\":\"Europe/Warsaw\"},{\"id\":\"ltg\",\"name\":\"LTG Link – pouze spoje s běloruskou zastávkou\",\"url\":\"https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip\",\"license\":\"Veřejná kompilace GTFS\",\"zone\":\"Europe/Vilnius\"},{\"id\":\"flix\",\"name\":\"FlixBus / FlixTrain – pouze spoje s běloruskou zastávkou\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_eu.zip\",\"license\":\"ODbL-1.0\",\"zone\":\"Europe/Berlin\"}]")
+sources.append({'id':'minsk-metro','name':'Minsk Metro – intervalový odhad podle oficiálního zimního JŘ','url':'https://metropoliten.by/information/schedule/','license':'Veřejné provozní intervaly; souřadnice Citylines / OpenStreetMap','zone':'Europe/Minsk'})
 from shapely.geometry import shape, Point, LineString
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -31,7 +32,86 @@ def sec(s):
     except:return None
 def mode(t):
     return 'tram' if t==0 or 900<=t<1000 else 'monorail' if t==12 or t==405 else 'metro' if t==1 or 400<=t<500 else 'rail' if t==2 or 100<=t<200 else 'trolley' if t==11 or 800<=t<900 else 'bus' if t==3 or 200<=t<300 or 700<=t<800 else None
+
+# Published hourly frequency ranges (midpoints below), winter schedule effective 2026-08-24.
+# Each dot is a theoretical interval service at its last estimated station, not an observed train.
+def minsk_metro(src):
+    geo=json.loads(get('https://www.citylines.co/api/minsk/raw_source/stations',5_000_000))
+    groups={1:{},2:{},3:{}}
+    names3=['Слуцкі Гасцінец','Немаршанскі Сад','Аэрадромная','Кавальская Слабада','Вакзальная','Плошча Францішка Багушэвіча','Юбілейная плошча']
+    en=[
+    ['Malinovka','Petrovshchina','Mikhalovo','Grushevka','Institut Kultury','Ploshchad Lenina','Oktyabrskaya','Ploshchad Pobedy','Ploshchad Yakuba Kolasa','Akademiya Nauk','Park Chelyuskintsev','Moskovskaya','Vostok','Borisovsky Trakt','Uruchye'],
+    ['Mogilevskaya','Avtozavodskaya','Partizanskaya','Traktorny Zavod','Proletarskaya','Pervomayskaya','Kupalovskaya','Nemiga','Frunzenskaya','Molodezhnaya','Pushkinskaya','Sportivnaya','Kuntsevshchina','Kamennaya Gorka'],
+    ['Slutsky Gostinets','Nemorshansky Sad','Aerodromnaya','Kovalskaya Sloboda','Vokzalnaya','Ploshchad Frantishka Bogushevicha','Yubileynaya Ploshchad']]
+    def norm(s):return ''.join(c for c in s.casefold() if c.isalnum())
+    for f in geo.get('features',[]):
+        p=f.get('properties',{}); lines=p.get('lines',[])
+        if not lines or f.get('geometry',{}).get('type')!='Point':continue
+        try:line=int(lines[0]['line'].split(' ')[0]); lon,lat=f['geometry']['coordinates'][:2]
+        except:continue
+        if line not in groups or not 53.75<lat<54.05 or not 27.3<lon<27.9:continue
+        tags=json.loads(p.get('osm_tags') or '{}')
+        if line in (1,2):
+            try:idx=int(tags.get('ref',''))-(110 if line==1 else 210)
+            except:continue
+        else:
+            opts=[norm(p.get('name','')),norm(tags.get('name:be',''))]
+            idx=next((i for i,n in enumerate(names3) if norm(n) in opts),-1)
+            if idx<0:
+                try:idx=int(tags.get('ref',''))-310
+                except:continue
+        if 0<=idx<len(en[line-1]):groups[line][idx]=[en[line-1][idx],lat,lon,'']
+    # Stop on missing data rather than generating invented station locations.
+    ss=[];rr=[];buckets=[[] for _ in range(48)]
+    tables=[
+    [[7.75,4.5,2,2,3.25,4.75,5,5,5,5,4.75,3.5,2.5,2.5,3.75,5.75,8.25,11,12.5,14],
+     [7.75,4.5,2,2,3.25,4.75,5,5,5,4.5,3.25,2.5,2.5,3.25,4.5,5.75,8.25,11,12.5,14],
+     [8.75,6.75,6,6,6,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,5.5,6,7.25,10.25,13,15]],
+    [[7.5,4.5,2,2.5,4,6,6,6,5.5,4.75,3.75,2.75,2.5,2.75,3.75,6,8,9.5,12,12.5],
+     [7.5,4.5,2,2.5,4,5.5,6,6,5.25,3.75,2.75,2.5,2.5,3,4.75,6.5,8.5,10.5,12,12.5],
+     [8.5,6.5,6,6,6,6,6,6,6,6,6,6,6,6,6.25,7.25,9,9.75,11,14.5]],
+    [[9.5,6,5,5,6,7,7,7,7,7,7,6,5,5,7,8.5,10,12,14,16],
+     [9.5,6,5,5,6,7,7,7,7,7,7,6,5,5,7,8.5,10,12,14,16],
+     [9.5,7,7,7,7,7,7,7,7,7,7,7,7,7,7.5,8,9,11,14,16.5]]]
+    for line in (1,2,3):
+        group=groups[line]; count=len(en[line-1])
+        if len(group)!=count:
+            print('Minsk metro incomplete station coordinates M'+str(line),len(group),flush=True);continue
+        ids=list(range(len(ss),len(ss)+count));ss.extend(group[i] for i in range(count))
+        duration=[1680,1620,750][line-1]
+        for direction in (0,1):
+            order=ids if direction==0 else ids[::-1]
+            ri=len(rr);rr.append(['M'+str(line),ss[order[-1]][0],'Minsk Metro (interval estimate)','metro'])
+            # Intermediate times are distance-weighted estimates of the published end-to-end time.
+            dist=[0.]
+            for a,b in zip(order,order[1:]):
+                dist.append(dist[-1]+math.hypot((ss[b][2]-ss[a][2])*math.cos(math.radians(53.9)),ss[b][1]-ss[a][1]))
+            if not dist[-1]:continue
+            offsets=[round(duration*d/dist[-1]) for d in dist]
+            for day in days:
+                if day<dt.date(2026,8,24):continue
+                kind=2 if day.weekday()>=5 else 1 if day.weekday()==4 else 0
+                midnight=int(dt.datetime.combine(day,dt.time(),ZoneInfo('Europe/Minsk')).timestamp())
+                first=[332,333,333][line-1]*60
+                last=(24*60+([45,44 if direction==0 else 45,42][line-1]))*60
+                departures=[];t=first
+                while t<last:
+                    departures.append(t)
+                    slot=max(0,min(19,t//3600-5))
+                    t+=round(tables[line-1][kind][slot]*60)
+                departures.append(last)
+                for dep in departures:
+                    calls=[[sid,dep+offsets[i],dep+offsets[i],i,str(sid)] for i,sid in enumerate(order)]
+                    lo=max(0,(midnight+dep-start)//3600);hi=min(47,(midnight+dep+duration-start)//3600)
+                    trip=[ri,ss[order[-1]][0],'','M'+str(line)+'-'+str(direction)+'-'+str(dep),day.strftime('%Y%m%d'),midnight,True,calls,'','Europe/Minsk',-1,None]
+                    for h in range(lo,hi+1):buckets[h].append(trip)
+    if not rr:raise ValueError('No complete metro lines from station source')
+    src['attribution']=[{'organization_name':'Minsk Metro – official winter hourly intervals; estimated departures and intermediate times','attribution_url':'https://metropoliten.by/information/schedule/'},{'organization_name':'Citylines / OpenStreetMap contributors – station coordinates','attribution_url':'https://www.citylines.co/data'}]
+    src['lines']=len(rr)//2
+    return [(h,{'source':src['id'],'stops':ss,'routes':rr,'trips':tt,'shapes':[]}) for h,tt in enumerate(buckets) if tt]
+
 def process(src):
+    if src['id']=='minsk-metro':return minsk_metro(src)
     # Large nationwide train feeds must be downloaded to a temporary disk file.
     # CSV members are streamed, not extracted or loaded into RAM.
     if src['id'] in ('polish-trains','cz-rail'):
