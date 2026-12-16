@@ -32,8 +32,24 @@ def sec(s):
 def mode(t):
     return 'tram' if t==0 or 900<=t<1000 else 'monorail' if t==12 or t==405 else 'metro' if t==1 or 400<=t<500 else 'rail' if t==2 or 100<=t<200 else 'bus' if t in (3,11) or 200<=t<300 or 700<=t<900 else None
 def process(src):
-    z=zipfile.ZipFile(io.BytesIO(get(src['url'])))
-    if sum(f.file_size for f in z.infolist())>650_000_000:raise ValueError('expanded feed too large')
+    # Large nationwide train feeds must be downloaded to a temporary disk file.
+    # CSV members are streamed, not extracted or loaded into RAM.
+    if src['id']=='polish-trains':
+        archive=tempfile.TemporaryFile()
+        with urllib.request.urlopen(urllib.request.Request(src['url'],headers={'User-Agent':'PolandUkraineTransitRadar/1.0'}),timeout=120) as response:
+            size=0
+            while True:
+                block=response.read(1024*1024)
+                if not block:break
+                size+=len(block)
+                if size>2_000_000_000:raise ValueError('rail archive exceeds disk safety limit')
+                archive.write(block)
+        archive.seek(0)
+        z=zipfile.ZipFile(archive)
+        if sum(f.file_size for f in z.infolist())>20_000_000_000:raise ValueError('rail expanded safety limit')
+    else:
+        z=zipfile.ZipFile(io.BytesIO(get(src['url'])))
+        if sum(f.file_size for f in z.infolist())>650_000_000:raise ValueError('expanded feed too large')
     def rows(name):
         p=next((x for x in z.namelist() if x.rsplit('/',1)[-1]==name+'.txt'),None)
         if p:
@@ -111,6 +127,8 @@ def process(src):
                 cc.append([sk[s],a,d,order,s])
             out.append([rk[ri],head,short,k,date,base,interval,cc,cross,zone])
         result.append((h,{'source':src['id'],'stops':ss,'routes':rr,'trips':out}))
+    z.close()
+    if src['id']=='polish-trains':archive.close()
     return result
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
