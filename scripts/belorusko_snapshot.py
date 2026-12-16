@@ -144,7 +144,26 @@ def process(src):
     def rows(name):
         p=next((x for x in z.namelist() if x.rsplit('/',1)[-1]==name+'.txt'),None)
         if p:
-            with z.open(p) as f:yield from csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig',errors='replace',newline=''))
+            with z.open(p) as f:
+                stream=io.TextIOWrapper(f,encoding='utf-8-sig',errors='replace',newline='')
+                if src['id']!='lv-atd':
+                    yield from csv.DictReader(stream)
+                    return
+                # Some archived GTFS exports use semicolons, tabs or padded headers.
+                # Select only a delimiter whose headers match this actual GTFS table.
+                required={'stops':{'stop_id','stop_name','stop_lat','stop_lon'},'routes':{'route_id','route_type'},'trips':{'route_id','service_id','trip_id'},'stop_times':{'trip_id','stop_id','stop_sequence'},'calendar':{'service_id','start_date','end_date'},'calendar_dates':{'service_id','date','exception_type'}}.get(name,set())
+                header=stream.readline()
+                if not header: return
+                def clean(k):return k.strip().strip('\ufeff').strip().lower()
+                choices=[]
+                for delim in (',',';','\t','|'):
+                    fields=[clean(k) for k in next(csv.reader([header],delimiter=delim,skipinitialspace=True),[])]
+                    choices.append((len(required.intersection(fields)),len(fields),delim,fields))
+                _,_,delim,fields=max(choices,key=lambda a:(a[0],a[1]))
+                if not required.issubset(fields):
+                    raise ValueError('ATD '+name+' missing '+str(sorted(required-set(fields)))+'; headers '+repr(fields)[:100])
+                for row in csv.DictReader(stream,fieldnames=fields,delimiter=delim,skipinitialspace=True):
+                    yield {k:(v.strip() if isinstance(v,str) else v) for k,v in row.items() if k is not None}
     stops={}
     for s in rows('stops'):
         try:
