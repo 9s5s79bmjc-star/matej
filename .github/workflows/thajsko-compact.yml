@@ -1,0 +1,28 @@
+name: Thailand compact timetable
+on:
+  push:
+    paths:
+      - '.github/workflows/thajsko-compact.yml'
+      - 'scripts/thajsko-compact.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: thailand-compact
+  cancel-in-progress: false
+jobs:
+  compact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/thajsko-compact.py
+      - name: Save compact GTFS
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add thajsko-data/namtang-compact.zip
+          git diff --cached --quiet && exit 0
+          git commit -m "Update compact Thai timetable"
+          git pull --rebase
+          git push
