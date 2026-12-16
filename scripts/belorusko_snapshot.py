@@ -14,6 +14,11 @@ def get(url,limit=150_000_000):
         return raw
 sources=json.loads("[{\"id\":\"by-transit\",\"name\":\"Bělorusko – by-zippybus-gtfs / Jonah Brüchert\",\"url\":\"https://jbb.ghsq.de/gtfs/by-transit.gtfs.zip\",\"license\":\"Veřejná kompilace GTFS; licence v katalogu neuvedena\",\"zone\":\"Europe/Minsk\"},{\"id\":\"polish-trains\",\"name\":\"Polish-Trains – pouze spoje s běloruskou zastávkou\",\"url\":\"https://gtfs.kasznia.net/static/polish-trains.zip\",\"license\":\"CC-BY-4.0\",\"zone\":\"Europe/Warsaw\"},{\"id\":\"ltg\",\"name\":\"LTG Link – pouze spoje s běloruskou zastávkou\",\"url\":\"https://jbb.ghsq.de/gtfs/lt-ltglink.gtfs.zip\",\"license\":\"Veřejná kompilace GTFS\",\"zone\":\"Europe/Vilnius\"},{\"id\":\"flix\",\"name\":\"FlixBus / FlixTrain – pouze spoje s běloruskou zastávkou\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_eu.zip\",\"license\":\"ODbL-1.0\",\"zone\":\"Europe/Berlin\"}]")
 sources.append({'id':'minsk-metro','name':'Minsk Metro – intervalový odhad podle oficiálního zimního JŘ','url':'https://metropoliten.by/information/schedule/','license':'Veřejné provozní intervaly; souřadnice Citylines / OpenStreetMap','zone':'Europe/Minsk'})
+sources.extend([
+    {'id':'lt-national-bus','name':'Visimarsrutai – litevské veřejné jízdní řády, pouze autobusy s běloruskou zastávkou','url':'https://www.visimarsrutai.lt/gtfs/gtfs_all.zip','license':'Veřejná data NAP Litva','zone':'Europe/Vilnius'},
+    {'id':'lt-kautra','name':'Kautra – pouze autobusy s běloruskou zastávkou','url':'https://www.stops.lt/kautra/kautra/gtfs.zip','license':'Veřejný GTFS Kautra','zone':'Europe/Vilnius'},
+    {'id':'lv-atd','name':'Lotyšsko ATD – pouze autobusy s běloruskou zastávkou','url':'https://www.atd.lv/sites/default/files/GTFS/gtfs-latvia-lv.zip','license':'Veřejná data ATD / data.gov.lv','zone':'Europe/Riga'}
+])
 from shapely.geometry import shape, Point, LineString
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -220,6 +225,7 @@ def process(src):
         if len(seq)<2 or seq[-1][2]<seq[0][3]:continue
         countries={country(stops[s][1],stops[s][2]) for _,s,a,d in seq}
         if not countries.intersection(('BLR',)):continue
+        if src['id'] in ('lt-national-bus','lt-kautra','lv-atd') and routes[ri][3]!='bus':continue
         cross='intl' if 'other' in countries else ''
         dist=projections(shapeid,tuple(s for _,s,a,d in seq)) if shapeid else None
         if dist is None:shapeid=''
