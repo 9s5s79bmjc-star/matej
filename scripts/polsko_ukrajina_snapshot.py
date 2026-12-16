@@ -61,6 +61,16 @@ def process(src):
             lat,lon=float(s['stop_lat']),float(s['stop_lon'])
             if -90<=lat<=90 and -180<=lon<=180:stops[s['stop_id']]=[s.get('stop_name',''),round(lat,6),round(lon,6),s.get('platform_code','')]
         except (ValueError,TypeError):pass
+    # Prefer official English GTFS stop-name translations when supplied.
+    by_name=collections.defaultdict(list)
+    for sid,s in stops.items():by_name[s[0]].append(sid)
+    for r in rows('translations'):
+        if r.get('table_name')!='stops' or r.get('field_name')!='stop_name' or r.get('language','').lower().split('-')[0]!='en':continue
+        name=r.get('translation','').strip()
+        if not name:continue
+        ids=[r['record_id']] if r.get('record_id') else by_name.get(r.get('field_value',''),[])
+        for sid in ids:
+            if sid in stops and len(stops[sid])==4:stops[sid].append(name)
     agency_rows=list(rows('agency'))
     agencies={a.get('agency_id',''):a.get('agency_name','') for a in agency_rows}
     try: tz=ZoneInfo(next((a.get('agency_timezone') for a in agency_rows if a.get('agency_timezone')),src['zone']))
