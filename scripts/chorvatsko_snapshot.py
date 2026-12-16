@@ -3,6 +3,21 @@ from zoneinfo import ZoneInfo
 BASE=pathlib.Path('chorvatsko-data')
 BASE.mkdir(exist_ok=True)
 feeds=[["feed0","https://www.hzpp.hr/GTFS_files.zip"],["feed1","https://www.zet.hr/gtfs-scheduled/latest"],["feed2","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/split-gtfs/latest/split_gtfs.zip"],["feed3","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/libertas-gtfs/latest/libertas_gtfs.zip"],["feed4","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/rijeka-gtfs/latest/autotrolej_gtfs.zip"],["feed5","https://hoermalmeister.github.io/gtfs-rehost/slavonski_brod/slavonski_brod.zip"],["feed6","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/karlovac-gtfs/latest/karlovac_gtfs.zip"],["feed7","https://hoermalmeister.github.io/gtfs-rehost/opatija/opatija.zip"],["feed8","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/sisak-gtfs/latest/ap_sisak_gtfs.zip"],["feed9","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/zadar-gtfs/latest/zadar_gtfs.zip"],["feed10","https://hoermalmeister.github.io/gtfs-rehost/sveta_nedelja/sveta_nedelja.zip"],["feed11","https://www.gradski-parking.hr/upload/stranice/2022/08/2022-08-30/89/gtfs.zip"],["feed12","https://b2b.promet-info.hr/dc/b2b.gtfs.osijekgpp"],["feed13","https://b2b.promet-info.hr/dc/b2b.gtfs.pulapromet"],["feed14","https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"]]
+# Boundary source: geoBoundaries gbOpen HRV ADM0 (see provider metadata for licence).
+from shapely.geometry import shape, Point
+from shapely.ops import unary_union
+from shapely.prepared import prep
+from functools import lru_cache
+boundary=None
+try:
+    meta=json.load(urllib.request.urlopen('https://www.geoboundaries.org/api/current/gbOpen/HRV/ADM0/',timeout=40))
+    geo=json.load(urllib.request.urlopen(meta['gjDownloadURL'],timeout=60))
+    boundary=prep(unary_union([shape(f['geometry']) for f in geo['features']]).buffer(0.001))
+except Exception as e: print('Border unavailable:',e,flush=True)
+@lru_cache(maxsize=200000)
+def in_hr(lat,lon):
+    if not (42.30<=lat<=46.65 and 13.35<=lon<=19.55): return False
+    return boundary.covers(Point(lon,lat)) if boundary is not None else None
 today=datetime.datetime.now(ZoneInfo('Europe/Zagreb')).date()
 days=[today+datetime.timedelta(days=i) for i in range(-3,4)]
 def seconds(s):
@@ -35,7 +50,8 @@ def process(key,url):
             if r['date'] in dates: service.setdefault(r['service_id'],[0]*len(days))[dates.index(r['date'])]=int(r['exception_type']=='1')
         trips={r['trip_id']:[r['route_id'],r.get('trip_headsign',''),r.get('trip_short_name',''),service[r['service_id']]] for r in rows('trips') if r['route_id'] in routes and any(service.get(r['service_id'],[]))}
         if key=='feed14':
-            near={k for k,s in stops.items() if 42.35<=s[1]<=46.60 and 13.45<=s[2]<=19.50}
+            if boundary is None: raise ValueError('Country boundary unavailable; refusing unfiltered European trips')
+            near={k for k,s in stops.items() if in_hr(s[1],s[2]) is True}
             keep={r['trip_id'] for r in rows('stop_times') if r['stop_id'] in near and r['trip_id'] in trips}
             trips={k:v for k,v in trips.items() if k in keep}
         times=collections.defaultdict(list)
@@ -61,7 +77,9 @@ def process(key,url):
             for order,s,a,d in seq:
                 if s not in stopkeys:stopkeys[s]=len(ss);ss.append(stops[s])
                 calls.append([stopkeys[s],a,d,order,s])
-            tt.append([rk[t[0]],t[1],t[2],t[3],calls,freq.get(k,[]),k])
+            flags={in_hr(stops[s][1],stops[s][2]) for _,s,a,d in seq}
+            intl=bool(True in flags and False in flags)
+            tt.append([rk[t[0]],t[1],t[2],t[3],calls,freq.get(k,[]),k,intl])
         if not tt:raise ValueError('No valid trips')
         data={'dates':dates,'zone':next((a.get('agency_timezone') for a in rows('agency') if a.get('agency_timezone')),'Europe/Ljubljana'),'stops':ss,'routes':rr,'trips':tt,'source':url}
         target=BASE/(key+'.json');tmp=target.with_suffix('.tmp')
