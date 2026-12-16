@@ -17,8 +17,14 @@ sources.append({'id':'minsk-metro','name':'Minsk Metro – intervalový odhad po
 sources.extend([
     {'id':'lt-national-bus','name':'Visimarsrutai – litevské veřejné jízdní řády, pouze autobusy s běloruskou zastávkou','url':'https://www.visimarsrutai.lt/gtfs/gtfs_all.zip','license':'Veřejná data NAP Litva','zone':'Europe/Vilnius'},
     {'id':'lt-kautra','name':'Kautra – pouze autobusy s běloruskou zastávkou','url':'https://www.stops.lt/kautra/kautra/gtfs.zip','license':'Veřejný GTFS Kautra','zone':'Europe/Vilnius'},
-    {'id':'lv-atd','name':'Lotyšsko ATD – pouze autobusy s běloruskou zastávkou','url':'https://www.atd.lv/sites/default/files/GTFS/gtfs-latvia-lv.zip','license':'Veřejná data ATD / data.gov.lv','zone':'Europe/Riga'}
+    {'id':'lv-atd','name':'Lotyšsko ATD – pouze autobusy s běloruskou zastávkou','url':'https://atd.lv/sites/default/files/GTFS/gtfs-latvia-lv.zip','license':'Veřejná data ATD / data.gov.lv','zone':'Europe/Riga'}
 ])
+sources.extend([
+    {'id':'baltics-bus','name':'Pieturas / Baltics – mezistátní autobusy s běloruskou zastávkou','url':'https://gsvalbe.id.lv/pieturas/dati/baltics.zip','license':'Použití s uvedením zdroje: https://pieturas.lv / https://gsvalbe.id.lv','zone':'Europe/Riga'},
+    {'id':'ee-international-bus','name':'Estonsko – mezinárodní dálkové autobusy s běloruskou zastávkou','url':'https://eu-gtfs.remix.com/kaugliinid_rahvusvaheline.zip','license':'Veřejný GTFS; zdroj https://gsvalbe.id.lv/pieturas/avoti.html','zone':'Europe/Tallinn'}
+])
+BUS_FEEDS={'lt-national-bus','lt-kautra','lv-atd','baltics-bus','ee-international-bus'}
+LARGE_FEEDS={'polish-trains','cz-rail','lt-national-bus','baltics-bus'}
 from shapely.geometry import shape, Point, LineString
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -119,7 +125,7 @@ def process(src):
     if src['id']=='minsk-metro':return minsk_metro(src)
     # Large nationwide train feeds must be downloaded to a temporary disk file.
     # CSV members are streamed, not extracted or loaded into RAM.
-    if src['id'] in ('polish-trains','cz-rail'):
+    if src['id'] in LARGE_FEEDS:
         archive=tempfile.TemporaryFile()
         with urllib.request.urlopen(urllib.request.Request(src['url'],headers={'User-Agent':'BelarusTransitRadar/1.0'}),timeout=120) as response:
             size=0
@@ -173,6 +179,16 @@ def process(src):
     for r in rows('calendar_dates'):
         if r['date'] in dates:services.setdefault(r['service_id'],[False]*len(days))[dates.index(r['date'])]=r['exception_type']=='1'
     trips={r['trip_id']:(r['route_id'],r.get('trip_headsign',''),r.get('trip_short_name',''),services[r['service_id']],r.get('shape_id','')) for r in rows('trips') if r['route_id'] in routes and any(services.get(r['service_id'],[]))}
+    if src['id'] in BUS_FEEDS:
+        local_stops={sid for sid,s in stops.items() if country(s[1],s[2])=='BLR'}
+        if not local_stops:
+            z.close()
+            if src['id'] in LARGE_FEEDS:archive.close()
+            return []
+        matching={r['trip_id'] for r in rows('stop_times') if r['stop_id'] in local_stops and r['trip_id'] in trips and routes[trips[r['trip_id']][0]][3]=='bus'}
+        trips={k:t for k,t in trips.items() if k in matching}
+        if src['id']=='baltics-bus':
+            src['attribution'].append({'organization_name':'Pieturas / G. Svalbe','attribution_url':'https://gsvalbe.id.lv/pieturas/avoti.html'})
     calls=collections.defaultdict(list)
     for r in rows('stop_times'):
         k,s=r['trip_id'],r['stop_id']
@@ -225,7 +241,7 @@ def process(src):
         if len(seq)<2 or seq[-1][2]<seq[0][3]:continue
         countries={country(stops[s][1],stops[s][2]) for _,s,a,d in seq}
         if not countries.intersection(('BLR',)):continue
-        if src['id'] in ('lt-national-bus','lt-kautra','lv-atd') and routes[ri][3]!='bus':continue
+        if src['id'] in BUS_FEEDS and routes[ri][3]!='bus':continue
         cross='intl' if 'other' in countries else ''
         dist=projections(shapeid,tuple(s for _,s,a,d in seq)) if shapeid else None
         if dist is None:shapeid=''
@@ -259,12 +275,13 @@ def process(src):
             out.append([rk[ri],head,short,k,date,base,interval,cc,cross,zone,gi,dist])
         result.append((h,{'source':src['id'],'stops':ss,'routes':rr,'trips':out,'shapes':gg}))
     z.close()
-    if src['id'] in ('polish-trains','cz-rail'):archive.close()
+    if src['id'] in LARGE_FEEDS:archive.close()
     return result
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
     handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
     ok=[];bad=[]
+    seen=[{} for _ in range(48)]
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             jobs={pool.submit(process,s):s for s in sources}
@@ -273,7 +290,21 @@ def run():
                 try:
                     data=f.result()
                     if not data:raise ValueError('no active land trips in date window')
-                    for h,row in data:handles[h].write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
+                    for h,row in data:
+                        # Conservative duplicate check only across different sources.
+                        kept=[]
+                        for t in row['trips']:
+                            r=row['routes'][t[0]]
+                            if t[8]=='intl' and r[3]=='bus':
+                                first,last=t[7][0],t[7][-1]
+                                a,b=row['stops'][first[0]],row['stops'][last[0]]
+                                key=(str(r[0]).strip().casefold(),round(a[1],3),round(a[2],3),round(b[1],3),round(b[2],3),(t[5]+first[2])//60,(t[5]+last[1])//60)
+                                prior=seen[h].get(key)
+                                if prior is not None and prior!=row['source']:continue
+                                seen[h][key]=row['source']
+                            kept.append(t)
+                        row['trips']=kept
+                        if kept:handles[h].write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
                     ok.append(s);print(s['id'],'OK',flush=True)
                 except Exception as e:bad.append({'id':s['id'],'name':s['name'],'error':str(e)[:160]});print(s['id'],str(e)[:120],flush=True)
     finally:
