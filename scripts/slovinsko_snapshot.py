@@ -3,7 +3,7 @@ from zoneinfo import ZoneInfo
 BASE=pathlib.Path('slovinsko-data')
 BASE.mkdir(exist_ok=True)
 feeds=[
-('ijpp','https://files.mobilitydatabase.org/mdb-2940/mdb-2940-202612150108/mdb-2940-202612150108.zip'),
+('ijpp','https://gitlab.com/api/v4/projects/derp-si%2Fgtfs-generators/packages/generic/IJPP/latest/ijpp_intl_gtfs.zip'),
 ('lpp','https://data.lpp.si/api/gtfs/feed.zip'),
 ('flix','https://gtfs.gis.flix.tech/gtfs_generic_eu.zip')]
 today=datetime.datetime.now(ZoneInfo('Europe/Ljubljana')).date()
@@ -60,10 +60,10 @@ def process(key,url):
             if len(seq)<2 or seq[-1][2]<seq[0][3]:continue
             if t[0] not in rk:rk[t[0]]=len(rr);rr.append(routes[t[0]])
             calls=[]
-            for _,s,a,d in seq:
+            for order,s,a,d in seq:
                 if s not in stopkeys:stopkeys[s]=len(ss);ss.append(stops[s])
-                calls.append([stopkeys[s],a,d])
-            tt.append([rk[t[0]],t[1],t[2],t[3],calls,freq.get(k,[])])
+                calls.append([stopkeys[s],a,d,order,s])
+            tt.append([rk[t[0]],t[1],t[2],t[3],calls,freq.get(k,[]),k])
         if not tt:raise ValueError('No valid trips')
         data={'dates':dates,'zone':next((a.get('agency_timezone') for a in rows('agency') if a.get('agency_timezone')),'Europe/Ljubljana'),'stops':ss,'routes':rr,'trips':tt,'source':url}
         target=BASE/(key+'.json');tmp=target.with_suffix('.tmp')
