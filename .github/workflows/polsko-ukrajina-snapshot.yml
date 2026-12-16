@@ -1,0 +1,30 @@
+name: Poland Ukraine public timetable snapshots
+on:
+  push:
+    paths:
+      - 'scripts/polsko_ukrajina_snapshot.py'
+      - '.github/workflows/polsko-ukrajina-snapshot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '10 1 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: polsko-ukrajina-timetable
+  cancel-in-progress: false
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install shapely
+      - run: python3 scripts/polsko_ukrajina_snapshot.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add polsko-ukrajina-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Poland Ukraine public timetables"
+          git pull --rebase
+          git push
