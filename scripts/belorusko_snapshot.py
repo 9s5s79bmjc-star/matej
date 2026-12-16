@@ -17,7 +17,7 @@ sources.append({'id':'minsk-metro','name':'Minsk Metro – intervalový odhad po
 sources.extend([
     {'id':'lt-national-bus','name':'Visimarsrutai – litevské veřejné jízdní řády, pouze autobusy s běloruskou zastávkou','url':'https://www.visimarsrutai.lt/gtfs/gtfs_all.zip','license':'Veřejná data NAP Litva','zone':'Europe/Vilnius'},
     {'id':'lt-kautra','name':'Kautra – pouze autobusy s běloruskou zastávkou','url':'https://www.stops.lt/kautra/kautra/gtfs.zip','license':'Veřejný GTFS Kautra','zone':'Europe/Vilnius'},
-    {'id':'lv-atd','name':'Lotyšsko ATD – pouze autobusy s běloruskou zastávkou','url':'https://atd.lv/sites/default/files/GTFS/gtfs-latvia-lv.zip','license':'Veřejná data ATD / data.gov.lv','zone':'Europe/Riga'}
+    {'id':'lv-atd','name':'Lotyšsko ATD / Mobility Database – archiv 21.10.2026, pouze autobusy s běloruskou zastávkou','url':'https://files.mobilitydatabase.org/mdb-992/mdb-992-202610210125/mdb-992-202610210125.zip','license':'CC0 1.0; ATD / data.gov.lv; veřejná kopie Mobility Database','zone':'Europe/Riga'}
 ])
 sources.extend([
     {'id':'baltics-bus','name':'Pieturas / Baltics – mezistátní autobusy s běloruskou zastávkou','url':'https://gsvalbe.id.lv/pieturas/dati/baltics.zip','license':'Použití s uvedením zdroje: https://pieturas.lv / https://gsvalbe.id.lv','zone':'Europe/Riga'},
@@ -166,7 +166,9 @@ def process(src):
     try: tz=ZoneInfo(next((a.get('agency_timezone') for a in agency_rows if a.get('agency_timezone')),src['zone']))
     except: tz=ZoneInfo(src['zone'])
     attribution=[{k:v for k,v in a.items() if k in ('organization_name','attribution_url','attribution_email')} for a in rows('attributions')]
-    src['attribution']=attribution
+    if src['id']=='lv-atd':
+        attribution.append({'organization_name':'ATD / Mobility Database – archive 2026-10-21','attribution_url':'https://mobilitydatabase.org/feeds/gtfs/mdb-992'})
+    src['attribution']=list({json.dumps(x,sort_keys=True):x for x in attribution}.values())
     routes={}
     for r in rows('routes'):
         try:m=mode(int(r['route_type']))
