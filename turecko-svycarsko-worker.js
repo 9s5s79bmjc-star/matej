@@ -16,5 +16,56 @@ function nextPrediction(u,c,base){if(!u||!c)return null;const x=u.st.find(v=>v.s
 function category(r,short,head,begin,finish){const n=(r[0]+' '+r[1]+' '+short+' '+head+' '+r[2]);let night=false;for(let d=Math.floor(begin/86400)-1;d<=Math.floor(finish/86400);d++)if(begin<d*86400+108000&&finish>d*86400+79200)night=true;if(r[3]==='rail'&&/nightjet|euro.?night|\bNJ\b|\bEN\b|yatakl[ıi]|sleeper|Schlafwagen|couchette/i.test(n))return 'sleeper';if(r[3]==='rail'&&/\bYHT\b|yüksek hızlı|\bTGV\b|\bICE\b/i.test(n))return 'highspeed';if(r[3]==='rail'&&night)return 'nightrail';if(r[3]==='bus'&&night)return 'nightbus';if(r[3]==='bus'&&/airport|havaliman[ıi]|havaalan[ıi]|flughafen|aéroport|aeroporto/i.test(n))return 'airportbus';if(r[3]==='bus'&&/flixbus|kamil\s*koç|kamil\s*koc|highway|express bus|şehirleraras[ıi]/i.test(n))return 'coach';return r[3]}
 const shapeCache=new WeakMap();function along(points,d){let cum=shapeCache.get(points);if(!cum){cum=[0];for(let i=1;i<points.length;i++)cum.push(cum[i-1]+Math.hypot(points[i][0]-points[i-1][0],points[i][1]-points[i-1][1]));shapeCache.set(points,cum)}let lo=0,hi=cum.length-1;d=Math.max(0,Math.min(cum[hi],d));while(hi-lo>1){let m=(lo+hi)>>1;if(cum[m]<=d)lo=m;else hi=m}const a=points[lo],b=points[hi],f=cum[hi]>cum[lo]?(d-cum[lo])/(cum[hi]-cum[lo]):0;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
 function routePosition(d,t,j,n){const calls=t[7],s=d.stops[calls[j][0]],points=d.shapes?.[t[10]],dist=t[11];if(!points||points.length<3||!dist||dist.length!==calls.length)return {lat:s[1],lon:s[2],quality:'Poslední plánovaná zastávka (průběh trasy nedostupný)'};let x=dist[j];if(j+1<calls.length&&calls[j+1][1]>calls[j][2]){const f=Math.max(0,Math.min(1,(n-calls[j][2])/(calls[j+1][1]-calls[j][2])));x+=(dist[j+1]-x)*f}const [lat,lon]=along(points,x);return {lat,lon,quality:'Odhad podle JŘ a publikované geometrie trasy (nikoli GPS)'}}
-function tick(){if(hour!==hourKey()){if(!loading)load();return}const now=Date.now()/1000,out=[];active.clear();for(const d of datasets){for(const t of d.trips){const [ri,head,short,k,date,base,interval,calls,cross,zone]=t,r=d.routes[ri],first=calls[0][2],last=calls.at(-1)[1];const u=matchJP(d.source,k,date,base,interval,calls);if(u?.cancel)continue;const local=now-base;const initial=Number.isFinite(u?.delay)?u.delay:0;if(local<first+initial-1800||local>last+initial+1800)continue;let j=0;while(j<calls.length-1&&local-initial>=calls[j+1][1])j++;let delay=calcDelay(u,calls,j,base),n=local-(delay??initial);if(n<first||n>last)continue;j=0;while(j<calls.length-1&&n>=calls[j+1][1])j++;const s=d.stops[calls[j][0]],next=d.stops[calls[Math.min(j+1,calls.length-1)][0]];const id=d.source+'|'+k+'|'+base;const kind=category(r,short,head,first,last);const cat=kind==='sleeper'||kind==='highspeed'?kind:cross&&['rail','bus'].includes(r[3])?cross+((kind==='nightrail'||kind==='nightbus'||kind==='sleeper')?'night':'')+r[3]:kind;const pos=routePosition(d,t,j,n),prediction=nextPrediction(u,calls[j+1],base);out.push({id,...pos,cat,delay,next:next[4]||next[0],source:d.source});active.set(id,{d,t,delay,prediction,stamp:u?.stamp,cat,next:next[4]||next[0],quality:pos.quality})}}postMessage({rows:out,rtStatus})}
-onmessage=e=>{const m=e.data;if(m.type==='load'){load(true);liveJP()}if(m.type==='tick')tick();if(m.type==='live')liveJP();if(m.type==='detail'){const x=active.get(m.id);if(!x)return;const {d,t,delay,prediction,stamp,cat,next,quality}=x;const [ri,head,short,k,date,base,interval,calls,cross,zone]=t;postMessage({detail:{id:m.id,route:d.routes[ri],head,short,source:d.source,cat,next,delay,prediction,stamp,interval,zone,quality,stops:calls.map(c=>[(d.stops[c[0]][4]||d.stops[c[0]][0]),base+c[1],base+c[2],d.stops[c[0]][3]])}})}};
+
+let eshotView=null,eshotCatalog=null,eshotPositions=new Map(),eshotBusy=false,eshotCursor=0,eshotLast=0,eshotState='ESHOT: přiblížit İzmir';
+function eshotCSV(text){
+  text=text.replace(/^\uFEFF/,'');const line=text.split(/\r?\n/,1)[0],sep=[';',',','\t'].sort((a,b)=>line.split(b).length-line.split(a).length)[0];
+  const rows=[];let row=[],field='',q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];if(ch==='"'){if(q&&text[i+1]==='"'){field+='"';i++}else q=!q}
+    else if(!q&&ch===sep){row.push(field);field=''}
+    else if(!q&&ch==='\n'){row.push(field.replace(/\r$/,''));if(row.some(Boolean))rows.push(row);row=[];field=''}
+    else field+=ch}
+  if(field||row.length){row.push(field.replace(/\r$/,''));rows.push(row)}
+  const keys=(rows.shift()||[]).map(x=>x.trim().toUpperCase());return rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,(r[i]||'').trim()])));
+}
+async function eshotText(url){const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);return r.text()}
+const eshotNum=v=>v==null||String(v).trim()===''?NaN:Number(String(v).replace(',','.'));
+async function eshotLoadCatalog(){
+  const prefix='https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-';
+  const [lines,stops]=await Promise.all([eshotText(prefix+'hatlari.csv'),eshotText(prefix+'duraklari.csv')]);
+  const names=new Map(eshotCSV(lines).filter(r=>/^\d+$/.test(r.HAT_NO||'')).map(r=>[String(Number(r.HAT_NO)),r.HAT_ADI||r.HAT_NO]));
+  const list=[];for(const r of eshotCSV(stops)){const lat=eshotNum(r.ENLEM),lon=eshotNum(r.BOYLAM);if(!(lat>37&&lat<40&&lon>26&&lon<29))continue;const ids=(r.DURAKTAN_GECEN_HATLAR||'').match(/\d+/g)||[];const routes=[...new Set(ids.map(x=>String(Number(x))).filter(x=>names.has(x)))];if(routes.length)list.push({lat,lon,routes})}
+  if(!names.size||!list.length)throw Error('formát seznamu linek nebo zastávek');
+  return {names,list};
+}
+async function eshotRefresh(){
+  const v=eshotView;if(!v||v.zoom<9||v.n<37||v.s>40||v.e<26||v.w>29){eshotState='ESHOT: přiblížit İzmir';eshotPositions.clear();tick();return}
+  if(eshotBusy||Date.now()-eshotLast<45000)return;eshotBusy=true;eshotLast=Date.now();
+  try{
+    if(!eshotCatalog)eshotCatalog=await eshotLoadCatalog();
+    const routes=new Set();for(const s of eshotCatalog.list)if(s.lat>=v.s&&s.lat<=v.n&&s.lon>=v.w&&s.lon<=v.e)for(const id of s.routes)routes.add(id);
+    const all=[...routes].sort((a,b)=>Number(a)-Number(b));if(!all.length){eshotState='ESHOT: žádná linka v zobrazení';eshotPositions.clear();return}
+    const batch=[];for(let i=0;i<Math.min(12,all.length);i++)batch.push(all[(eshotCursor+i)%all.length]);eshotCursor=(eshotCursor+batch.length)%all.length;
+    let ok=0;
+    for(let i=0;i<batch.length;i+=3)await Promise.all(batch.slice(i,i+3).map(async id=>{
+      try{
+        const r=await fetch('https://openapi.izmir.bel.tr/api/iztek/hatotobuskonumlari/'+encodeURIComponent(id),{cache:'no-store',signal:AbortSignal.timeout(10000)});
+        if(r.status===204){ok++;for(const [k,p] of eshotPositions)if(p.line===id)eshotPositions.delete(k);return}
+        if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if(data.HataMesaj||!Array.isArray(data.HatOtobusKonumlari))throw Error('neplatná odpověď');
+        ok++;const read=Date.now()/1000;
+        for(const [k,p] of eshotPositions)if(p.line===id)eshotPositions.delete(k);
+        for(const b of data.HatOtobusKonumlari){const lat=eshotNum(b.KoorX),lon=eshotNum(b.KoorY),vehicle=String(b.OtobusId??'');if(!vehicle||!(/^[\w-]{1,60}$/.test(vehicle))||!(lat>37&&lat<40&&lon>26&&lon<29))continue;
+          eshotPositions.set(vehicle,{id:'eshot-live|'+vehicle,line:id,lat,lon,read,cat:'bus',source:'eshot-live',delay:null,next:'neznámá',quality:'Poloha vozidla vrácená oficiálním API; čas měření zdroj neuvádí',name:eshotCatalog.names.get(id)||id});
+        }
+      }catch(e){}
+    }));
+    eshotState='ESHOT: '+ok+'/'+batch.length+' dotázaných linek; výřez z '+all.length;
+  }catch(e){eshotState='ESHOT API nedostupné: '+String(e.message||e).slice(0,90)}
+  finally{eshotBusy=false;tick()}
+}
+function eshotRows(){
+  const now=Date.now()/1000,out=[];for(const [k,p] of eshotPositions){if(now-p.read>90){eshotPositions.delete(k);continue}if(!eshotView||eshotView.zoom<9)continue;out.push(p)}return out;
+}
+
+function tick(){if(hour!==hourKey()){if(!loading)load();return}const now=Date.now()/1000,out=[];active.clear();for(const d of datasets){for(const t of d.trips){const [ri,head,short,k,date,base,interval,calls,cross,zone]=t,r=d.routes[ri],first=calls[0][2],last=calls.at(-1)[1];const u=matchJP(d.source,k,date,base,interval,calls);if(u?.cancel)continue;const local=now-base;const initial=Number.isFinite(u?.delay)?u.delay:0;if(local<first+initial-1800||local>last+initial+1800)continue;let j=0;while(j<calls.length-1&&local-initial>=calls[j+1][1])j++;let delay=calcDelay(u,calls,j,base),n=local-(delay??initial);if(n<first||n>last)continue;j=0;while(j<calls.length-1&&n>=calls[j+1][1])j++;const s=d.stops[calls[j][0]],next=d.stops[calls[Math.min(j+1,calls.length-1)][0]];const id=d.source+'|'+k+'|'+base;const kind=category(r,short,head,first,last);const cat=kind==='sleeper'||kind==='highspeed'?kind:cross&&['rail','bus'].includes(r[3])?cross+((kind==='nightrail'||kind==='nightbus'||kind==='sleeper')?'night':'')+r[3]:kind;const pos=routePosition(d,t,j,n),prediction=nextPrediction(u,calls[j+1],base);out.push({id,...pos,cat,delay,next:next[4]||next[0],source:d.source});active.set(id,{d,t,delay,prediction,stamp:u?.stamp,cat,next:next[4]||next[0],quality:pos.quality})}}postMessage({rows:out.concat(eshotRows()),rtStatus:rtStatus+' · '+eshotState})}
+onmessage=e=>{const m=e.data;if(m.type==='load'){load(true);liveJP()}if(m.type==='tick')tick();if(m.type==='live'){liveJP();eshotRefresh()}if(m.type==='view'){eshotView=m.view;eshotRefresh()}if(m.type==='detail'){if(m.id.startsWith('eshot-live|')){const p=eshotRows().find(x=>x.id===m.id);if(p)postMessage({detail:{id:p.id,route:[p.line,p.name,'ESHOT İzmir','bus'],head:p.name,short:'',source:p.source,cat:'bus',next:'neznámá',delay:null,prediction:null,interval:false,zone:'Europe/Istanbul',quality:p.quality+' · načteno '+new Date(p.read*1000).toLocaleTimeString('cs-CZ',{timeZone:'Europe/Istanbul'}),stops:[]}});return;}const x=active.get(m.id);if(!x)return;const {d,t,delay,prediction,stamp,cat,next,quality}=x;const [ri,head,short,k,date,base,interval,calls,cross,zone]=t;postMessage({detail:{id:m.id,route:d.routes[ri],head,short,source:d.source,cat,next,delay,prediction,stamp,interval,zone,quality,stops:calls.map(c=>[(d.stops[c[0]][4]||d.stops[c[0]][0]),base+c[1],base+c[2],d.stops[c[0]][3]])}})}};
