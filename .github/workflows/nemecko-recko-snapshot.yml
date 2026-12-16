@@ -1,0 +1,38 @@
+name: Německo a Řecko public timetable snapshots
+on:
+  push:
+    paths:
+      - 'scripts/nemecko_recko_snapshot.py'
+      - '.github/workflows/nemecko-recko-snapshot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '25 1 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: nemecko-recko-timetable
+  cancel-in-progress: false
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install shapely
+      - run: python3 scripts/nemecko_recko_snapshot.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          data=$(mktemp -d)
+          mv nemecko-recko-data "$data/"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            rm -rf nemecko-recko-data
+            cp -a "$data/nemecko-recko-data" .
+            git add nemecko-recko-data
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Update Německo a Řecko public timetables"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

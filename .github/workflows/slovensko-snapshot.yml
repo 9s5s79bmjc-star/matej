@@ -1,0 +1,38 @@
+name: Slovensko public timetable snapshots
+on:
+  push:
+    paths:
+      - 'scripts/slovensko_snapshot.py'
+      - '.github/workflows/slovensko-snapshot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '15 1 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: slovensko-timetable
+  cancel-in-progress: false
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install shapely
+      - run: python3 scripts/slovensko_snapshot.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          data=$(mktemp -d)
+          mv slovensko-data "$data/"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            rm -rf slovensko-data
+            cp -a "$data/slovensko-data" .
+            git add slovensko-data
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Update Slovensko public timetables"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
