@@ -2,7 +2,7 @@ import csv, io, json, zipfile, urllib.request, datetime, pathlib, collections
 from zoneinfo import ZoneInfo
 BASE=pathlib.Path('chorvatsko-data')
 BASE.mkdir(exist_ok=True)
-feeds=[["feed0","https://www.hzpp.hr/GTFS_files.zip"],["feed1","https://www.zet.hr/gtfs-scheduled/latest"],["feed2","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/split-gtfs/latest/split_gtfs.zip"],["feed3","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/libertas-gtfs/latest/libertas_gtfs.zip"],["feed4","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/rijeka-gtfs/latest/autotrolej_gtfs.zip"],["feed5","https://hoermalmeister.github.io/gtfs-rehost/slavonski_brod/slavonski_brod.zip"],["feed6","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/karlovac-gtfs/latest/karlovac_gtfs.zip"],["feed7","https://hoermalmeister.github.io/gtfs-rehost/opatija/opatija.zip"],["feed8","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/sisak-gtfs/latest/ap_sisak_gtfs.zip"],["feed9","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/zadar-gtfs/latest/zadar_gtfs.zip"],["feed10","https://hoermalmeister.github.io/gtfs-rehost/sveta_nedelja/sveta_nedelja.zip"],["feed11","https://www.gradski-parking.hr/upload/stranice/2022/08/2022-08-30/89/gtfs.zip"],["feed12","https://b2b.promet-info.hr/dc/b2b.gtfs.osijekgpp"],["feed13","https://b2b.promet-info.hr/dc/b2b.gtfs.pulapromet"],["feed14","https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"]]
+feeds=[["feed0","https://www.hzpp.hr/GTFS_files.zip"],["feed1","https://www.zet.hr/gtfs-scheduled/latest"],["feed2","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/split-gtfs/latest/split_gtfs.zip"],["feed3","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/libertas-gtfs/latest/libertas_gtfs.zip"],["feed4","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/rijeka-gtfs/latest/autotrolej_gtfs.zip"],["feed5","https://hoermalmeister.github.io/gtfs-rehost/slavonski_brod/slavonski_brod.zip"],["feed6","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/karlovac-gtfs/latest/karlovac_gtfs.zip"],["feed7","https://hoermalmeister.github.io/gtfs-rehost/opatija/opatija.zip"],["feed8","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/sisak-gtfs/latest/ap_sisak_gtfs.zip"],["feed9","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/zadar-gtfs/latest/zadar_gtfs.zip"],["feed10","https://hoermalmeister.github.io/gtfs-rehost/sveta_nedelja/sveta_nedelja.zip"],["feed11","https://www.gradski-parking.hr/upload/stranice/2022/08/2022-08-30/89/gtfs.zip"],["feed12","https://b2b.promet-info.hr/dc/b2b.gtfs.osijekgpp"],["feed13","https://b2b.promet-info.hr/dc/b2b.gtfs.pulapromet"],["feed14","https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"],["feed15","https://jbb.ghsq.de/gtfs/hr-jl.gtfs.zip"],["feed16","https://hoermalmeister.github.io/gtfs-rehost/rapska_plovidba/rapska_plovidba.zip"]]
 # Boundary source: geoBoundaries gbOpen HRV ADM0 (see provider metadata for licence).
 from shapely.geometry import shape, Point
 from shapely.ops import unary_union
@@ -40,7 +40,7 @@ def process(key,url):
         agency={a.get('agency_id',''):a.get('agency_name','') for a in rows('agency')}
         routes={}
         for r in rows('routes'):
-            t=int(r['route_type']);mode='rail' if t==2 or 100<=t<200 else 'bus' if t in (3,11) or 200<=t<300 or 700<=t<900 else 'tram' if t==0 or 900<=t<1000 else 'ferry' if t==4 or 1000<=t<1200 else 'other'
+            t=int(r['route_type']);mode='rail' if t==2 or 100<=t<200 else 'bus' if t in (3,11) or 200<=t<300 or 700<=t<900 else 'tram' if t==0 or 900<=t<1000 else 'ferry' if t==4 or 1000<=t<1100 or t==1200 else 'other'
             routes[r['route_id']]=[r.get('route_short_name') or r.get('route_long_name') or r['route_id'],r.get('route_long_name',''),agency.get(r.get('agency_id',''),''),mode]
         dates=[d.strftime('%Y%m%d') for d in days]
         service={}
@@ -69,7 +69,7 @@ def process(key,url):
                 if a is not None and b is not None and step>0:freq[r['trip_id']].append([a,b,step,r.get('exact_times')=='1'])
         stopkeys={}; ss=[]; rk={};rr=[]; tt=[]
         for k,t in trips.items():
-            if routes[t[0]][3] not in ('rail','bus','tram'):continue
+            if routes[t[0]][3] not in ('rail','bus','tram','ferry'):continue
             seq=sorted(times.get(k,[]))
             if len(seq)<2 or seq[-1][2]<seq[0][3]:continue
             if t[0] not in rk:rk[t[0]]=len(rr);rr.append(routes[t[0]])
@@ -88,4 +88,8 @@ def process(key,url):
         tmp.replace(target);print(key,len(tt),target.stat().st_size,flush=True)
 for key,url in feeds:
     try:process(key,url)
-    except Exception as e:print(key,str(e),flush=True)
+    except Exception as e:
+        print(key,str(e),flush=True)
+        if key=='feed15':
+            try:process(key,'https://b2b.promet-info.hr/dc/b2b.gtfs.jl')
+            except Exception as e2:print(key,'fallback',str(e2),flush=True)
