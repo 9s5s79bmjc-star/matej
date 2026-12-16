@@ -26,7 +26,7 @@ def sec(s):
         return h*3600+m*60+z
     except:return None
 def mode(t):
-    return 'tram' if t==0 or 900<=t<1000 else 'metro' if t==1 or 400<=t<500 else 'monorail' if t==12 or t in (405,406) else 'rail' if t==2 or 100<=t<200 else 'bus' if t in (3,11) or 200<=t<300 or 700<=t<900 else None
+    return 'tram' if t==0 or 900<=t<1000 else 'monorail' if t==12 or t==405 else 'metro' if t==1 or 400<=t<500 else 'rail' if t==2 or 100<=t<200 else 'bus' if t in (3,11) or 200<=t<300 or 700<=t<900 else None
 def process(src):
     z=zipfile.ZipFile(io.BytesIO(get(src['url'])))
     if sum(f.file_size for f in z.infolist())>650_000_000:raise ValueError('expanded feed too large')
@@ -107,7 +107,7 @@ def run():
         with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
             jobs={pool.submit(process,s):s for s in sources}
             for f in concurrent.futures.as_completed(jobs):
-                s=jobs[f]
+                s=jobs.pop(f)
                 try:
                     data=f.result()
                     if not data:raise ValueError('no active land trips in date window')
