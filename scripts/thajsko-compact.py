@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory() as td:
                     if r.get("shape_dist_traveled") not in ("",None):
                         shapes_with_dist.add(trip_shapes.get(r["trip_id"]))
                     yield r
-        assert write("stop_times.txt","trip_id arrival_time departure_time stop_id stop_sequence shape_dist_traveled",stop_rows)>0
+        assert write("stop_times.txt","trip_id arrival_time departure_time stop_id stop_sequence shape_dist_traveled",stop_rows())>0
         write("stops.txt","stop_id stop_name stop_lat stop_lon",(r for r in read("stops.txt") if r["stop_id"] in used_stops))
         write("frequencies.txt","trip_id start_time end_time headway_secs exact_times",(r for r in read("frequencies.txt") if r["trip_id"] in ids))
         write("shapes.txt","shape_id shape_pt_lat shape_pt_lon shape_pt_sequence shape_dist_traveled",(r for r in read("shapes.txt") if r["shape_id"] in shape_ids and r["shape_id"] in shapes_with_dist))
