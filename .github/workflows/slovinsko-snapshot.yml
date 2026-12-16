@@ -1,0 +1,29 @@
+name: Slovenia timetable snapshots
+on:
+  push:
+    paths:
+      - 'scripts/slovinsko_snapshot.py'
+      - '.github/workflows/slovinsko-snapshot.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '15 2 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: slovenia-snapshots
+  cancel-in-progress: false
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/slovinsko_snapshot.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add slovinsko-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Slovenia timetable snapshots"
+          git pull --rebase
+          git push
