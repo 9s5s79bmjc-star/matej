@@ -2,7 +2,7 @@ import csv, io, json, zipfile, urllib.request, datetime, pathlib, collections
 from zoneinfo import ZoneInfo
 BASE=pathlib.Path('chorvatsko-data')
 BASE.mkdir(exist_ok=True)
-feeds=[["feed0","https://www.hzpp.hr/GTFS_files.zip"],["feed1","https://www.zet.hr/gtfs-scheduled/latest"],["feed2","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/split-gtfs/latest/split_gtfs.zip"],["feed3","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/libertas-gtfs/latest/libertas_gtfs.zip"],["feed4","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/rijeka-gtfs/latest/autotrolej_gtfs.zip"],["feed5","https://hoermalmeister.github.io/gtfs-rehost/slavonski_brod/slavonski_brod.zip"],["feed6","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/karlovac-gtfs/latest/karlovac_gtfs.zip"],["feed7","https://hoermalmeister.github.io/gtfs-rehost/opatija/opatija.zip"],["feed8","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/sisak-gtfs/latest/ap_sisak_gtfs.zip"],["feed9","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/zadar-gtfs/latest/zadar_gtfs.zip"],["feed10","https://hoermalmeister.github.io/gtfs-rehost/sveta_nedelja/sveta_nedelja.zip"],["feed11","https://www.gradski-parking.hr/upload/stranice/2022/08/2022-08-30/89/gtfs.zip"],["feed12","https://b2b.promet-info.hr/dc/b2b.gtfs.osijekgpp"],["feed13","https://b2b.promet-info.hr/dc/b2b.gtfs.pulapromet"],["feed14","https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"],["feed15","https://jbb.ghsq.de/gtfs/hr-jl.gtfs.zip"],["feed16","https://hoermalmeister.github.io/gtfs-rehost/rapska_plovidba/rapska_plovidba.zip"]]
+feeds=[["feed0","https://www.hzpp.hr/GTFS_files.zip"],["feed1","https://www.zet.hr/gtfs-scheduled/latest"],["feed2","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/split-gtfs/latest/split_gtfs.zip"],["feed3","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/libertas-gtfs/latest/libertas_gtfs.zip"],["feed4","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/rijeka-gtfs/latest/autotrolej_gtfs.zip"],["feed5","https://hoermalmeister.github.io/gtfs-rehost/slavonski_brod/slavonski_brod.zip"],["feed6","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/karlovac-gtfs/latest/karlovac_gtfs.zip"],["feed7","https://hoermalmeister.github.io/gtfs-rehost/opatija/opatija.zip"],["feed8","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/sisak-gtfs/latest/ap_sisak_gtfs.zip"],["feed9","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/zadar-gtfs/latest/zadar_gtfs.zip"],["feed10","https://hoermalmeister.github.io/gtfs-rehost/sveta_nedelja/sveta_nedelja.zip"],["feed11","https://www.gradski-parking.hr/upload/stranice/2022/08/2022-08-30/89/gtfs.zip"],["feed12","https://jbb.ghsq.de/gtfs/hr-osijekgpp.gtfs.zip"],["feed13","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/pula-gtfs/latest/pulapromet_gtfs.zip"],["feed14","https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"],["feed15","https://jbb.ghsq.de/gtfs/hr-jl.gtfs.zip"],["feed16","https://hoermalmeister.github.io/gtfs-rehost/rapska_plovidba/rapska_plovidba.zip"]]
 # Boundary source: geoBoundaries gbOpen HRV ADM0 (see provider metadata for licence).
 from shapely.geometry import shape, Point
 from shapely.ops import unary_union
@@ -13,7 +13,18 @@ try:
     meta=json.load(urllib.request.urlopen('https://www.geoboundaries.org/api/current/gbOpen/HRV/ADM0/',timeout=40))
     geo=json.load(urllib.request.urlopen(meta['gjDownloadURL'],timeout=60))
     boundary=prep(unary_union([shape(f['geometry']) for f in geo['features']]).buffer(0.001))
-except Exception as e: print('Border unavailable:',e,flush=True)
+except Exception as e:
+    print('Primary border unavailable:',e,flush=True)
+    try:
+        # Natural Earth public domain country boundaries, 1:10m.
+        url='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson'
+        req=urllib.request.Request(url,headers={'User-Agent':'CroatiaTransitRadar/1.0'})
+        geo=json.load(urllib.request.urlopen(req,timeout=90))
+        parts=[shape(f['geometry']) for f in geo['features'] if f['properties'].get('ADM0_A3')=='HRV' or f['properties'].get('ISO_A3')=='HRV']
+        if not parts: raise ValueError('HRV geometry absent')
+        boundary=prep(unary_union(parts).buffer(0.001))
+        print('Natural Earth HRV boundary loaded',flush=True)
+    except Exception as e2: print('Border fallback unavailable:',e2,flush=True)
 @lru_cache(maxsize=200000)
 def in_hr(lat,lon):
     if not (42.30<=lat<=46.65 and 13.35<=lon<=19.55): return False
@@ -81,7 +92,7 @@ def process(key,url):
             intl=bool(True in flags and False in flags)
             tt.append([rk[t[0]],t[1],t[2],t[3],calls,freq.get(k,[]),k,intl])
         if not tt:raise ValueError('No valid trips')
-        data={'dates':dates,'zone':next((a.get('agency_timezone') for a in rows('agency') if a.get('agency_timezone')),'Europe/Ljubljana'),'stops':ss,'routes':rr,'trips':tt,'source':url}
+        data={'dates':dates,'zone':next((a.get('agency_timezone') for a in rows('agency') if a.get('agency_timezone')),'Europe/Zagreb'),'stops':ss,'routes':rr,'trips':tt,'source':url}
         target=BASE/(key+'.json');tmp=target.with_suffix('.tmp')
         tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
         if tmp.stat().st_size>95_000_000:tmp.unlink();raise ValueError('snapshot too large')
