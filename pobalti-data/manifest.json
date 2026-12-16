@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-15T04:58:11.280242+00:00",
+  "generated": "2026-12-16T03:57:26.933275+00:00",
   "sources": [
     {
       "id": "ee",
       "name": "Estonsko – Transpordiamet",
       "source": "https://imo.ut.ee/en/public-transport-register-open-data/",
       "license": "otevřený registr, licence zrcadla uváděná CC0",
-      "count": 48539,
-      "mapped": 47133,
+      "count": 48541,
+      "mapped": 47135,
       "file": "ee.json.gz",
       "status": "ok"
     },
@@ -32,8 +32,8 @@
       "name": "ViVi – železnice",
       "source": "https://data.gov.lv/dati/lv/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata",
       "license": "otevřená data",
-      "count": 639,
-      "mapped": 630,
+      "count": 725,
+      "mapped": 718,
       "file": "vivi.json.gz",
       "status": "ok"
     },
@@ -52,7 +52,7 @@
       "name": "FlixBus / FlixTrain",
       "source": "https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1/",
       "license": "ODbL 1.0",
-      "count": 87,
+      "count": 88,
       "mapped": 14,
       "file": "flix.json.gz",
       "status": "ok"
