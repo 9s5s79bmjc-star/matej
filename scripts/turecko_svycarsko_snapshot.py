@@ -15,6 +15,8 @@ def get(url,limit=150_000_000):
 sources=json.loads("[{\"id\":\"ch-national\",\"name\":\"Švýcarsko – OpenTransportData 2027\",\"url\":\"https://data.opentransportdata.swiss/de/dataset/timetable-2027-gtfs2020/permalink\",\"license\":\"https://opentransportdata.swiss/en/terms-of-use/\",\"zone\":\"Europe/Zurich\"},{\"id\":\"tr-izmir-eshot\",\"name\":\"İzmir ESHOT – oficiální městský zdroj\",\"url\":\"https://www.eshot.gov.tr/gtfs/bus-eshot-gtfs.zip\",\"license\":\"İzmir Metropolitan Municipality Open Data License\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-izmir-metro\",\"name\":\"Türkiye – izmir-metro\",\"url\":\"https://www.izmirmetro.com.tr/gtfs/rail-metro-gtfs.zip\",\"license\":\"Veřejný GTFS; podmínky původního zdroje\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-izmir-tram\",\"name\":\"Türkiye – izmir-tram\",\"url\":\"https://www.tramizmir.com/gtfs/rail-tramizmir-gtfs.zip\",\"license\":\"Veřejný GTFS; podmínky původního zdroje\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-istanbul-iett\",\"name\":\"Türkiye – istanbul-iett\",\"url\":\"https://jbb.ghsq.de/gtfs/tr-istanbul.gtfs.zip\",\"license\":\"CC-BY-4.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-konya\",\"name\":\"Türkiye – konya\",\"url\":\"https://dl.dropbox.com/scl/fi/zhu6iewp6xd8u5kp85m28/konya.zip?rlkey=4ev61metqou3vduiy17u8xaee\",\"license\":\"Veřejný GTFS; podmínky původního zdroje\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-kocaeli\",\"name\":\"Türkiye – kocaeli\",\"url\":\"https://dl.dropboxusercontent.com/scl/fi/2x02vtnwmtfmloygeuc3y/kocaeli.zip?rlkey=jarn6ofb7gu5g9gdeopkcbw5k\",\"license\":\"Veřejný GTFS; podmínky původního zdroje\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-ankara\",\"name\":\"Türkiye – ankara\",\"url\":\"https://dl.dropboxusercontent.com/scl/fi/d7u3d00gd85w2qbzedze6/ankara.zip?rlkey=4x8oz2sby5vvqgf1iuaeit70l\",\"license\":\"Veřejný GTFS; podmínky původního zdroje\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-antalya\",\"name\":\"Türkiye – antalya\",\"url\":\"https://dl.dropboxusercontent.com/scl/fi/3wsws4ukgdi3uio68cvu4/antalya.zip?rlkey=nafdcydx4pvbuz908luhk6i9x\",\"license\":\"Veřejný GTFS; podmínky původního zdroje\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-gaziantep\",\"name\":\"Türkiye – gaziantep\",\"url\":\"https://acikveri.gaziantep.bel.tr/dataset/12d26c98-edc5-4be3-8988-c753764b84f4/resource/b3254aa0-359e-4b7c-87a3-d5d56ad27353/download/attached_gtfs.zip\",\"license\":\"Veřejný GTFS; podmínky původního zdroje\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-flixbus\",\"name\":\"FlixBus / Kamil Koç – Turkey\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_turkey.zip\",\"license\":\"ODbL-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-nigde\",\"name\":\"Türkiye – nigde\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/nigde.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-adana\",\"name\":\"Türkiye – adana\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/adana.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-burdur\",\"name\":\"Türkiye – burdur\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/burdur.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-canakkale\",\"name\":\"Türkiye – canakkale\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/canakkale.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-duzce\",\"name\":\"Türkiye – duzce\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/duzce.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-erzurum\",\"name\":\"Türkiye – erzurum\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/erzurum.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-kastamonu\",\"name\":\"Türkiye – kastamonu\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/kastamonu.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-kirklareli\",\"name\":\"Türkiye – kirklareli\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/kirklareli.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-luleburgaz\",\"name\":\"Türkiye – luleburgaz\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/luleburgaz.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-mardin\",\"name\":\"Türkiye – mardin\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/mardin.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-mugla\",\"name\":\"Türkiye – mugla\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/mugla.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-ordu\",\"name\":\"Türkiye – ordu\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/ordu.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-osmaniye\",\"name\":\"Türkiye – osmaniye\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/osmaniye.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-safranbolu\",\"name\":\"Türkiye – safranbolu\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/safranbolu.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-tokat\",\"name\":\"Türkiye – tokat\",\"url\":\"https://github.com/Egezenn/kk-gtfs/raw/main/data/tokat.zip\",\"license\":\"CC0-1.0\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-tcdd\",\"name\":\"TCDD – Yasin Karaaslan\",\"url\":\"https://github.com/yasinkaraaslan/tcdd-gtfs/raw/main/output/tcdd.zip\",\"license\":\"MIT\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"ch-flix\",\"name\":\"FlixBus / FlixTrain – spoje se zastávkou ve Švýcarsku\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_eu.zip\",\"license\":\"ODbL-1.0\",\"zone\":\"Europe/Zurich\"},{\"id\":\"tr-duguncubasi\",\"name\":\"Düğüncübaşı–Lüleburgaz (24 Nolu Kooperatif)\",\"url\":\"https://raw.githubusercontent.com/duguncubasihaber/duguncubasi-gtfs/main/google_transit.zip\",\"license\":\"Veřejný GTFS; podmínky vydavatele\",\"zone\":\"Europe/Istanbul\"},{\"id\":\"tr-izban\",\"name\":\"İZBAN – příměstská železnice İzmir\",\"url\":\"https://www.izban.com.tr/gtfs/rail-izban-gtfs.zip\",\"license\":\"İzmir Metropolitan Municipality Open Data License\",\"zone\":\"Europe/Istanbul\"}]")
 sources.append({'id':'cz-rail','name':'České železniční jízdní řády – přeshraniční spoje (JrUtil / CIS JŘ)','url':'https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip','license':'CC0-1.0','zone':'Europe/Prague'})
 sources.append({'id':'tr-izban-api','name':'İZBAN – oficiální API, přímé vlaky Tepeköy–Selçuk','url':'https://openapi.izmir.bel.tr/api/izban/istasyonlar','license':'İzmir Metropolitan Municipality Open Data License','zone':'Europe/Istanbul','note':'Denní plánované časy z API, nikoli GPS. Pouze ověřitelné přímé spoje.'})
+sources.append(json.loads("{\"id\":\"ch-blablabus\",\"name\":\"BlaBlaCar Bus – evropská síť, spoje se zastávkou ve Švýcarsku\",\"url\":\"https://www.data.gouv.fr/api/1/datasets/r/fd54f81f-4389-4e73-be75-491133d011c3\",\"license\":\"ODbL-1.0; BlaBlaCar Bus\",\"zone\":\"Europe/Zurich\"}"))
+sources.append(json.loads("{\"id\":\"ch-cz-coach\",\"name\":\"CIS JŘ / Oběhy – mezinárodní autobusy RegioJet, Student Agency a další české linky do Švýcarska\",\"url\":\"https://motis.obehy.cz/get-feeds/cz-jdf-filtered-gtfs.zip\",\"license\":\"CIS JŘ / Oběhy, CC0-1.0\",\"zone\":\"Europe/Prague\",\"large\":true,\"coach_filter\":true}"))
 from shapely.geometry import shape, Point, LineString
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -90,7 +92,7 @@ def process(src):
     if src['id']=='tr-izban-api':return izban_api(src)
     # Large nationwide train feeds must be downloaded to a temporary disk file.
     # CSV members are streamed, not extracted or loaded into RAM.
-    if src['id'] in ('ch-national','ch-flix'):
+    if src['id'] in ('ch-national','ch-flix') or src.get('large'):
         archive=tempfile.TemporaryFile()
         with urllib.request.urlopen(urllib.request.Request(src['url'],headers={'User-Agent':'TurkeySwissTransitRadar/1.0'}),timeout=120) as response:
             size=0
@@ -136,7 +138,15 @@ def process(src):
     for r in rows('routes'):
         try:m=mode(int(r['route_type']))
         except:continue
-        if m:routes[r['route_id']]=[r.get('route_short_name') or r.get('route_long_name') or r['route_id'],r.get('route_long_name',''),agencies.get(r.get('agency_id',''),next(iter(agencies.values()),src['name'])),m]
+        if m:
+            agency=agencies.get(r.get('agency_id',''),next(iter(agencies.values()),src['name']))
+            label=r.get('route_short_name') or r.get('route_long_name') or r['route_id']
+            if src.get('coach_filter'):
+                import re
+                # Avoid duplicates already ingested from the primary Swiss and Flix/BlaBla feeds.
+                if m!='bus' or re.search(r'flixbus|flixtrain|blablacar|bla.?bla.?bus',agency+' '+label,re.I):continue
+            if src['id']=='ch-blablabus' and m!='bus':continue
+            routes[r['route_id']]=[label,r.get('route_long_name',''),agency,m]
     dates=[d.strftime('%Y%m%d') for d in days]
     services={}
     for r in rows('calendar'):
@@ -144,6 +154,10 @@ def process(src):
     for r in rows('calendar_dates'):
         if r['date'] in dates:services.setdefault(r['service_id'],[False]*len(days))[dates.index(r['date'])]=r['exception_type']=='1'
     trips={r['trip_id']:(r['route_id'],r.get('trip_headsign',''),r.get('trip_short_name',''),services[r['service_id']],r.get('shape_id','')) for r in rows('trips') if r['route_id'] in routes and any(services.get(r['service_id'],[]))}
+    if src.get('coach_filter'):
+        swiss_stops={sid for sid,s in stops.items() if 45.7<=s[1]<=47.9 and 5.8<=s[2]<=10.7 and country(s[1],s[2])=='CHE'}
+        relevant={r['trip_id'] for r in rows('stop_times') if r['stop_id'] in swiss_stops and r['trip_id'] in trips}
+        trips={k:t for k,t in trips.items() if k in relevant}
     calls=collections.defaultdict(list)
     for r in rows('stop_times'):
         k,s=r['trip_id'],r['stop_id']
@@ -191,11 +205,14 @@ def process(src):
             distances.append(round(d,7))
         return distances
     buckets=[[] for _ in range(48)]
+    bus_coverage=collections.defaultdict(set)
     for k,(ri,head,short,mask,shapeid) in trips.items():
         seq=sorted(calls.get(k,[]))
         if len(seq)<2 or seq[-1][2]<seq[0][3]:continue
         countries={country(stops[s][1],stops[s][2]) for _,s,a,d in seq}
         if not countries.intersection(('CHE','TUR')):continue
+        if src['id'].startswith('ch-') and 'CHE' not in countries:continue
+        if src.get('coach_filter') and 'other' not in countries:continue
         if src['id']=='tr-izban' and routes[ri][3]!='rail':continue
         cross='intl' if 'other' in countries or len(countries)>1 else ''
         dist=projections(shapeid,tuple(s for _,s,a,d in seq)) if shapeid else None
@@ -210,6 +227,8 @@ def process(src):
                 # Allow up to 30 minutes for live delays at the hour boundaries.
                 lo=max(0,(begin-1800-start)//3600);hi=min(47,(finish+1800-start)//3600)
                 if lo>hi:continue
+                if src['id'].startswith('ch-') and routes[ri][3] in ('bus','trolley'):
+                    bus_coverage[routes[ri][2]].add(ri)
                 entry=[ri,head,short,k,dates[i],midnight+shift,interval,seq,cross,str(tz),shapeid,dist]
                 for h in range(lo,hi+1):buckets[h].append(entry)
     result=[]
@@ -229,8 +248,10 @@ def process(src):
                 gi=gk[shapeid]
             out.append([rk[ri],head,short,k,date,base,interval,cc,cross,zone,gi,dist])
         result.append((h,{'source':src['id'],'stops':ss,'routes':rr,'trips':out,'shapes':gg}))
+    if src['id'].startswith('ch-'):
+        src['bus_coverage']={a:len(rr) for a,rr in sorted(bus_coverage.items())}
     z.close()
-    if src['id'] in ('ch-national','ch-flix'):archive.close()
+    if src['id'] in ('ch-national','ch-flix') or src.get('large'):archive.close()
     return result
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
