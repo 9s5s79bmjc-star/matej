@@ -1,4 +1,4 @@
-name: RegioJet FlixBus Česko public timetable snapshots
+name: RegioJet FlixBus Evropa public timetable snapshots
 on:
   push:
     paths:
@@ -33,7 +33,7 @@ jobs:
             cp -a "$data/regiojet-flixbus-cz-data" .
             git add regiojet-flixbus-cz-data
             if git diff --cached --quiet; then exit 0; fi
-            git commit -m "Update RegioJet FlixBus Česko public timetables"
+            git commit -m "Update RegioJet FlixBus Evropa public timetables"
             if git push origin HEAD:main; then exit 0; fi
           done
           exit 1

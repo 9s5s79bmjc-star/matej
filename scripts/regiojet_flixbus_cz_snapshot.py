@@ -12,17 +12,24 @@ def get(url,limit=150_000_000):
         raw=r.read(limit+1)
         if len(raw)>limit:raise ValueError('file too large')
         return raw
-sources=json.loads("[{\"id\":\"cz-rj-rail\",\"name\":\"Oběhy / CZPTT – vlaky RegioJet\",\"url\":\"https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip\",\"zone\":\"Europe/Prague\",\"license\":\"CC0-1.0; výřez dat CIS JŘ / Správa železnic, Oběhy / JrUtil\",\"large\":true,\"brand\":\"rj\",\"mode\":\"rail\"},{\"id\":\"cz-rj-bus\",\"name\":\"Oběhy / CIS JŘ – RegioJet / Student Agency\",\"url\":\"https://motis.obehy.cz/get-feeds/cz-jdf-filtered-gtfs.zip\",\"zone\":\"Europe/Prague\",\"license\":\"CC0-1.0; výřez Oběhy / CIS JŘ\",\"large\":true,\"brand\":\"rj\",\"mode\":\"bus\"},{\"id\":\"cz-flix\",\"name\":\"FlixBus – oficiální evropské GTFS, výřez ČR\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_eu.zip\",\"zone\":\"Europe/Prague\",\"license\":\"ODbL-1.0; FlixBus; výřez jízdních řádů a geometrie\",\"large\":true,\"brand\":\"flix\",\"mode\":\"bus\",\"officialFlix\":true},{\"id\":\"cz-rj-sk-bus\",\"name\":\"Slovenský GTFS RegioJet – doplňkové mezinárodní autobusy\",\"url\":\"https://transiq.xhyrom.dev/gtfs/sk/regiojet-as.zip\",\"zone\":\"Europe/Bratislava\",\"license\":\"Veřejný zdroj TransIQ; podmínky vydavatele\",\"brand\":\"rj\",\"mode\":\"bus\",\"supplement\":true},{\"id\":\"cz-rj-rail-backup\",\"name\":\"JrUtil / CZPTT – železniční záložní zdroj\",\"url\":\"https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip\",\"zone\":\"Europe/Prague\",\"license\":\"Data CIS JŘ / SŽ, převod JrUtil\",\"large\":true,\"brand\":\"rj\",\"mode\":\"rail\",\"fallback\":\"cz-rj-rail\"},{\"id\":\"cz-rj-bus-backup\",\"name\":\"JrUtil / JDF – autobusový záložní zdroj\",\"url\":\"https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip\",\"zone\":\"Europe/Prague\",\"license\":\"Data CIS JŘ, převod JrUtil\",\"large\":true,\"brand\":\"rj\",\"mode\":\"bus\",\"fallback\":\"cz-rj-bus\"},{\"id\":\"cz-flix-backup\",\"name\":\"JrUtil / JDF – záložní FlixBus\",\"url\":\"https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip\",\"zone\":\"Europe/Prague\",\"license\":\"Data CIS JŘ, převod JrUtil\",\"large\":true,\"brand\":\"flix\",\"mode\":\"bus\",\"fallback\":\"cz-flix\"}]")
+sources=json.loads("[{\"id\":\"cz-rj-rail\",\"name\":\"Oběhy / CZPTT – vlaky RegioJet\",\"url\":\"https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip\",\"zone\":\"Europe/Prague\",\"license\":\"CC0-1.0; výřez dat CIS JŘ / Správa železnic, Oběhy / JrUtil\",\"large\":true,\"brand\":\"rj\",\"mode\":\"rail\"},{\"id\":\"cz-rj-bus\",\"name\":\"Oběhy / CIS JŘ – RegioJet / Student Agency\",\"url\":\"https://motis.obehy.cz/get-feeds/cz-jdf-filtered-gtfs.zip\",\"zone\":\"Europe/Prague\",\"license\":\"CC0-1.0; výřez Oběhy / CIS JŘ\",\"large\":true,\"brand\":\"rj\",\"mode\":\"bus\"},{\"id\":\"cz-flix\",\"name\":\"FlixBus – oficiální evropská síť\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_eu.zip\",\"zone\":\"Europe/Prague\",\"license\":\"ODbL-1.0; FlixBus; výřez jízdních řádů a geometrie\",\"large\":true,\"brand\":\"flix\",\"mode\":\"bus\",\"officialFlix\":true},{\"id\":\"cz-flix-gb\",\"name\":\"FlixBus – oficiální britská síť a spoje na kontinent\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_gb.zip\",\"zone\":\"Europe/London\",\"license\":\"ODbL-1.0; FlixBus GB; upravené jízdní řády\",\"brand\":\"flix\",\"mode\":\"bus\",\"officialFlix\":true,\"supplement\":true},{\"id\":\"cz-rj-pl-rail\",\"name\":\"Polish Trains / Kasznia – RegioJet v Polsku\",\"url\":\"https://gtfs.kasznia.net/static/polish-trains.zip\",\"zone\":\"Europe/Warsaw\",\"license\":\"CC BY 4.0; PKP PLK, Koleje Mazowieckie, Mikołaj Kuranowski a Kasznia – výřez\",\"brand\":\"rj\",\"mode\":\"rail\",\"large\":true,\"supplement\":true},{\"id\":\"cz-rj-sk-rail\",\"name\":\"ŽSR – RegioJet na Slovensku\",\"url\":\"https://data.slovensko.sk/datasety/ebeeedf1-aca2-451a-bdc0-35d536714888\",\"zone\":\"Europe/Bratislava\",\"license\":\"CC BY 1.0; ŽSR – výřez\",\"brand\":\"rj\",\"mode\":\"rail\",\"large\":true,\"supplement\":true,\"zsk\":true},{\"id\":\"cz-rj-sk-bus\",\"name\":\"TransIQ – slovenské a mezinárodní autobusy RegioJet\",\"url\":\"https://transiq.xhyrom.dev/gtfs/sk/regiojet-as.zip\",\"zone\":\"Europe/Bratislava\",\"license\":\"Veřejný zdroj TransIQ; podmínky vydavatele\",\"brand\":\"rj\",\"mode\":\"bus\",\"supplement\":true},{\"id\":\"cz-rj-rail-backup\",\"name\":\"JrUtil / CZPTT – železniční záložní zdroj\",\"url\":\"https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip\",\"zone\":\"Europe/Prague\",\"license\":\"Data CIS JŘ / SŽ, převod JrUtil\",\"large\":true,\"brand\":\"rj\",\"mode\":\"rail\",\"fallback\":\"cz-rj-rail\"},{\"id\":\"cz-rj-bus-backup\",\"name\":\"JrUtil / JDF – autobusový záložní zdroj\",\"url\":\"https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip\",\"zone\":\"Europe/Prague\",\"license\":\"Data CIS JŘ, převod JrUtil\",\"large\":true,\"brand\":\"rj\",\"mode\":\"bus\",\"fallback\":\"cz-rj-bus\"},{\"id\":\"cz-flix-backup\",\"name\":\"JrUtil / JDF – záložní FlixBus\",\"url\":\"https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip\",\"zone\":\"Europe/Prague\",\"license\":\"Data CIS JŘ, převod JrUtil\",\"large\":true,\"brand\":\"flix\",\"mode\":\"bus\",\"fallback\":\"cz-flix\"}]")
 from shapely.geometry import shape, Point, LineString
 from shapely.ops import unary_union
 from shapely.prepared import prep
 from functools import lru_cache
 geo=json.loads(get('https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries.geojson'))
-borders={code:prep(unary_union([shape(f['geometry']) for f in geo['features'] if f['properties'].get('ADM0_A3')==code]).buffer(0.001)) for code in ('CZE',)}
+codes=set('ALB AND AUT BEL BGR BIH BLR CHE CYP CZE DEU DNK ESP EST FIN FRA GBR GRC HRV HUN IRL ISL ITA KOS LIE LTU LUX LVA MCO MDA MKD MNE NLD NOR POL PRT ROU RUS SMR SRB SVK SVN SWE TUR UKR VAT'.split())
+borders={}
+for feature in geo['features']:
+    code=feature['properties'].get('ADM0_A3')
+    if code not in codes:continue
+    g=shape(feature['geometry'])
+    borders[code]=(g.bounds,prep(g.buffer(0.001)))
+codes=set(borders)
 @lru_cache(maxsize=300000)
 def country(lat,lon):
     pt=Point(lon,lat)
-    return next((c for c,b in borders.items() if b.covers(pt)),'other')
+    return next((c for c,(bb,b) in borders.items() if bb[0]-.001<=lon<=bb[2]+.001 and bb[1]-.001<=lat<=bb[3]+.001 and b.covers(pt)),'other')
 def sec(s):
     try:
         h,m,z=map(int,s.split(':'))
@@ -32,6 +39,17 @@ def sec(s):
 def mode(t):
     return 'tram' if t==0 or 900<=t<1000 else 'monorail' if t==12 or t==405 else 'metro' if t==1 or 400<=t<500 else 'rail' if t==2 or 100<=t<200 or 300<=t<400 else 'trolley' if t==11 or 800<=t<900 else 'bus' if t==3 or 200<=t<300 or 700<=t<800 else None
 def process(src):
+    if src.get('zsk'):
+        payload={'language':'sk','page':1,'pageSize':1,'filters':{'id':['ebeeedf1-aca2-451a-bdc0-35d536714888']},'requiredFacets':[]}
+        req=urllib.request.Request('https://data.slovensko.sk/datasets/search',data=json.dumps(payload).encode('utf-8'),headers={'Content-Type':'application/json','Accept':'application/json','User-Agent':'PublicTransitRadar/1.0'})
+        try:
+            with urllib.request.urlopen(req,timeout=60) as response:meta=json.load(response)
+            ds=[d for d in meta.get('items',[{}])[0].get('distributions',[]) if d.get('downloadUrl','').startswith('https://')]
+            ds.sort(key=lambda d:(d.get('modified') or d.get('issued') or '', '.zip' in d['downloadUrl'].lower()),reverse=True)
+            if not ds:raise ValueError('No published ŽSR ZIP')
+            src['url']=ds[0]['downloadUrl']
+        except Exception:
+            src['url']='https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip'
     # Large nationwide train feeds must be downloaded to a temporary disk file.
     # CSV members are streamed, not extracted or loaded into RAM.
     if src.get('large'):
@@ -110,12 +128,8 @@ def process(src):
         if a is not None:
             try:calls[k].append([int(r['stop_sequence']),s,a,d])
             except:pass
-    # Retain only trips which actually have a stop within the Czech Republic.
-    # This avoids importing unrelated European journeys and their shape geometry.
-    relevant={k for k,cc in calls.items() if any(country(stops[s][1],stops[s][2])=='CZE' for _,s,a,d in cc)}
-    if src.get('supplement'):
-        # The Slovak operator feed only supplements genuinely international trips.
-        relevant={k for k in relevant if any(country(stops[s][1],stops[s][2])!='CZE' for _,s,a,d in calls[k])}
+    # Retain every published passenger trip with a European stop.
+    relevant={k for k,cc in calls.items() if any(32<=stops[s][1]<=72 and -26<=stops[s][2]<=46 for _,s,a,d in cc)}
     calls={k:cc for k,cc in calls.items() if k in relevant}
     trips={k:t for k,t in trips.items() if k in relevant}
     freq=collections.defaultdict(list)
@@ -156,13 +170,13 @@ def process(src):
             if distances and d+0.00001<distances[-1]:return None
             distances.append(round(d,7))
         return distances
-    buckets=[[] for _ in range(48)]
+    buckets=[[] for _ in range(8)]
     for k,(ri,head,short,mask,shapeid) in trips.items():
         seq=sorted(calls.get(k,[]))
         if len(seq)<2 or any(a>d or (i and a<seq[i-1][3]) for i,(_,s,a,d) in enumerate(seq)):continue
         countries={country(stops[s][1],stops[s][2]) for _,s,a,d in seq}
-        if 'CZE' not in countries:continue
-        cross='intl' if 'other' in countries or len(countries)>1 else ''
+        if not countries.intersection(codes):continue
+        cross='intl' if len(countries-{'other'})>1 else ''
         dist=projections(shapeid,tuple(s for _,s,a,d in seq)) if shapeid else None
         if dist is None:shapeid=''
         first,last=seq[0][3],seq[-1][2]
@@ -173,7 +187,7 @@ def process(src):
             for shift,interval in shifts:
                 begin,finish=midnight+first+shift,midnight+last+shift
                 # Allow up to 30 minutes for live delays at the hour boundaries.
-                lo=max(0,(begin-1800-start)//3600);hi=min(47,(finish+1800-start)//3600)
+                lo=max(0,(begin-1800-start)//21600);hi=min(7,(finish+1800-start)//21600)
                 if lo>hi:continue
                 entry=[ri,head,short,k,dates[i],midnight+shift,interval,seq,cross,str(tz),shapeid,dist]
                 for h in range(lo,hi+1):buckets[h].append(entry)
@@ -199,7 +213,7 @@ def process(src):
     return result
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
-    handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
+    handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(8)]
     ok=[];bad=[]
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
@@ -228,12 +242,14 @@ def run():
     # Stable date-based names; do not remove the last usable files until new data exist.
     BASE.mkdir(exist_ok=True)
     hours={}
-    for h in range(48):
-        key=dt.datetime.fromtimestamp(start+h*3600,TZ).strftime('%Y%m%d-%H')
-        p=work/('%02d.jsonl.gz'%h)
-        if p.stat().st_size>45_000_000:raise ValueError('Hour file exceeds limit')
-        name=key+'.jsonl.gz';shutil.move(p,BASE/name);hours[key]=name
-    manifest={'generated':dt.datetime.now(TZ).isoformat(),'hours':hours,'sources':ok,'failed':bad,'total':len(sources),'catalog':CAT}
+    for block in range(8):
+        key=dt.datetime.fromtimestamp(start+block*21600,TZ).strftime('%Y%m%d-%H')
+        p=work/('%02d.jsonl.gz'%block)
+        if p.stat().st_size>45_000_000:raise ValueError('Six-hour file exceeds limit')
+        name=key+'-6h.jsonl.gz';shutil.move(p,BASE/name)
+        for h in range(block*6,block*6+6):
+            hours[dt.datetime.fromtimestamp(start+h*3600,TZ).strftime('%Y%m%d-%H')]=name
+    manifest={'generated':dt.datetime.now(TZ).isoformat(),'hours':hours,'sources':ok,'failed':bad,'total':len(sources),'catalog':CAT,'scope':'Europe','blockHours':6}
     (BASE/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     for p in BASE.glob('*.jsonl.gz'):
         if p.name not in hours.values():p.unlink()
