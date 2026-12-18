@@ -256,6 +256,8 @@ def process(src):
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
     handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
+    coach_handles=[gzip.open(work/('coach-%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
+    coach_sources={'ch-flix','ch-blablabus','ch-cz-coach'}
     ok=[];bad=[]
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
@@ -265,24 +267,34 @@ def run():
                 try:
                     data=f.result()
                     if not data:raise ValueError('no active land trips in date window')
-                    for h,row in data:handles[h].write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
+                    for h,row in data:
+                        if s['id'] in coach_sources:
+                            line=json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n'
+                            coach_handles[h].write(line)
+                            handles[h].write(line)
+                        else:
+                            handles[h].write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
                     ok.append(s);print(s['id'],'OK',flush=True)
                 except Exception as e:bad.append({'id':s['id'],'name':s['name'],'error':str(e)[:160]});print(s['id'],str(e)[:120],flush=True)
     finally:
-        for h in handles:h.close()
+        for h in handles+coach_handles:h.close()
     if not ok:raise RuntimeError('No valid feeds')
     # Stable date-based names; do not remove the last usable files until new data exist.
     BASE.mkdir(exist_ok=True)
-    hours={}
+    hours={};coach_hours={}
+    coach_dir=BASE/'coaches';coach_dir.mkdir(exist_ok=True)
     for h in range(48):
         key=dt.datetime.fromtimestamp(start+h*3600,TZ).strftime('%Y%m%d-%H')
         p=work/('%02d.jsonl.gz'%h)
         if p.stat().st_size>45_000_000:raise ValueError('Hour file exceeds limit')
         name=key+'.jsonl.gz';shutil.move(p,BASE/name);hours[key]=name
-    manifest={'generated':dt.datetime.now(TZ).isoformat(),'hours':hours,'sources':ok,'failed':bad,'total':len(sources),'catalog':CAT}
+        shutil.move(work/('coach-%02d.jsonl.gz'%h),coach_dir/name);coach_hours[key]='coaches/'+name
+    manifest={'generated':dt.datetime.now(TZ).isoformat(),'hours':hours,'coachHours':coach_hours,'sources':ok,'failed':bad,'total':len(sources),'catalog':CAT}
     (BASE/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     for p in BASE.glob('*.jsonl.gz'):
         if p.name not in hours.values():p.unlink()
+    for p in coach_dir.glob('*.jsonl.gz'):
+        if 'coaches/'+p.name not in coach_hours.values():p.unlink()
     shutil.rmtree(work)
     print('Processed',len(ok),'of',len(sources),flush=True)
 if __name__=='__main__':run()
