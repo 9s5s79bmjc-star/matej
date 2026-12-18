@@ -75,33 +75,50 @@ async function json(path){const c=new AbortController(),timer=setTimeout(()=>c.a
 // Decode the standard encoded-polyline format, and precompute distance along it.
 function points(encoded){if(!encoded)return [];let k=0,lat=0,lon=0;const out=[];function read(){let v=0,shift=0,b;do{if(k>=encoded.length||shift>30)throw Error('geometry');b=encoded.charCodeAt(k++)-63;v|=(b&31)<<shift;shift+=5}while(b>=32);return v&1?~(v>>1):v>>1}try{while(k<encoded.length){lat+=read();lon+=read();out.push([lat/1e5,lon/1e5])}}catch{return []}return out}
 function distance(a,b){const r=Math.PI/180,u=(b[0]-a[0])*r,v=(b[1]-a[1])*r,c=Math.sin(u/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(v/2)**2;return 12742*Math.asin(Math.sqrt(Math.min(1,c)))}
-function convert(s){const start=Date.parse(s.departure),end=Date.parse(s.arrival);if(!s.trip||!Number.isFinite(start)||!Number.isFinite(end)||end<=start||!s.from||!s.to)return null;let path=points(s.polyline),approx=false;if(path.length<2){path=[[s.from.lat,s.from.lon],[s.to.lat,s.to.lon]];approx=true}if(path.some(a=>!Number.isFinite(a[0])||!Number.isFinite(a[1])))return null;const offsets=[0];for(let i=1;i<path.length;i++)offsets.push(offsets[i-1]+distance(path[i-1],path[i]));const length=offsets.at(-1);return {...s,start,end,path,offsets,length,approx,kind:serviceKind(s)}}
+function convert(s){const start=Date.parse(s.departure),end=Date.parse(s.arrival);if(!s.trip||!Number.isFinite(start)||!Number.isFinite(end)||end<start||!s.from||!s.to)return null;
+ // Minute-rounded stop-to-stop events with zero runtime may establish a stop time,
+ // but must never become a moving marker or be interpolated.
+ if(end===start)return {...s,start,end,timingOnly:true,approx:true,length:0,path:[],offsets:[],kind:serviceKind(s)};
+ let path=points(s.polyline),approx=false;if(path.length<2){path=[[s.from.lat,s.from.lon],[s.to.lat,s.to.lon]];approx=true}if(path.some(a=>!Number.isFinite(a[0])||!Number.isFinite(a[1])))return null;const offsets=[0];for(let i=1;i<path.length;i++)offsets.push(offsets[i-1]+distance(path[i-1],path[i]));const length=offsets.at(-1);return {...s,start,end,path,offsets,length,approx,kind:serviceKind(s)}}
 function vehiclePosition(s,now){const target=s.length*Math.max(0,Math.min(1,(now-s.start)/(s.end-s.start)));if(!s.length)return s.path[0];let lo=1,hi=s.offsets.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(s.offsets[mid]<target)lo=mid+1;else hi=mid}const len=s.offsets[lo]-s.offsets[lo-1],f=len?(target-s.offsets[lo-1])/len:0,a=s.path[lo-1],b=s.path[lo];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
 function dataForView(){const b=map.getBounds().pad(.08),level=11,result=[];const lat=[45.78,46.76,47.74,47.84],lon=[5.91,6.89,7.87,8.85,9.83,10.53];for(let y=0;y<lat.length-1;y++)for(let x=0;x<lon.length-1;x++){if(y===2&&x!==2&&x!==3)continue;const south=lat[y],north=lat[y+1],west=lon[x],east=lon[x+1];const box=L.latLngBounds([south,west],[north,east]);if(!b.intersects(box))continue;result.push({key:level+':'+x+':'+y,box,q:'/v2/map/vehicles?min='+south+','+west+'&max='+north+','+east+'&zoom='+level})}const center=map.getCenter();return result.sort((a,b)=>a.box.getCenter().distanceTo(center)-b.box.getCenter().distanceTo(center))}
 function setStatus(){const list=dataForView(),now=Date.now(),ready=list.filter(t=>cache.get(t.key)?.time>now-180000).length;let msg=!loadedOnce?'Načítám dopravu…':ready===list.length&&ready?'Akt. '+time(latestSuccess):ready?'Částečná data':'Data oblasti nedostupná';if(stationError)msg+=' · Zastávky nedostupné';msg+=' · Poloha dle JŘ, ne GPS';if(coachMessage.includes('nedostupný')||coachMessage.includes('chyba'))msg+=' · Dálkové: omezeně';status.title=coachMessage;if(msg!==lastStatus){status.textContent=msg;lastStatus=msg}}
 async function convertBatch(segments){const items=[];for(let i=0;i<segments.length;i++){if(i%100===0){await new Promise(r=>setTimeout(r,0));while(moving||zooming)await new Promise(r=>setTimeout(r,65))}const item=convert(segments[i]);if(item)items.push(item)}return items}
 async function refresh(){if(document.hidden||moving||zooming)return;if(inFlight){queued=true;return}inFlight=true;const list=dataForView(),todo=list.filter(t=>Date.now()-(cache.get(t.key)?.time||0)>75000);let i=0;async function worker(){while(i<todo.length){const tile=todo[i++];try{const data=await json(tile.q);if(!Array.isArray(data.segments))throw Error('Chybí segmenty');const items=await convertBatch(data.segments);cache.set(tile.key,{time:Date.now(),items});latestSuccess=Date.now();loadedOnce=true;requestRender()}catch(e){loadedOnce=true;setStatus()}}}try{await Promise.all([worker(),worker()])}finally{inFlight=false;if(!moving&&!zooming)setStatus();requestRender();if(queued){queued=false;setTimeout(refresh,100)}}}
-function buildTripPopup(s,wait){const box=node('div');box.append(node('h2',(s.name||modeName[s.kind])+' · '+modeName[s.kind]));p(box,s.from.name+' → '+s.to.name);p(box,'Další zastávka: '+s.to.name+' '+time(s.arrival));p(box,'Zpoždění: '+lateText(s.delay,s.realTime),s.realTime&&s.delay>0?'late':'muted');if(wait){p(box,'Pobyt v zastávce: '+wait.name+' · '+time(wait.arrival)+'–'+time(wait.departure));p(box,'Poloha: '+(wait.updated?'odhad z aktualizovaných časů':'plánovaný pobyt podle jízdního řádu')+' (ne GPS)','muted')}else p(box,'Poloha: '+(s.realTime?'odhad z aktualizovaných časů':'odhad podle jízdního řádu')+(s.approx?' (přímý úsek)':''),'muted');if(!wait&&!s.approx&&s.length>0)p(box,'Odhad průměrné rychlosti úseku: '+Math.round(s.length*3600000/(s.end-s.start))+' km/h','muted');const runs=node('div');runs.append(node('p','Načítám zastávky…','muted'));box.append(runs);const saved=trips.get(s.trip);const promise=saved&&Date.now()-saved.at<45000?saved.promise:json('/v2/map/trip?id='+encodeURIComponent(s.trip));trips.set(s.trip,{at:Date.now(),promise});promise.then(t=>{runs.replaceChildren();if(t.operator)p(runs,t.operator);if(t.headsign)p(runs,'Směr: '+t.headsign);const table=node('table',null,'table'),head=node('tr');['Čas','Zastávka','Nást.'].forEach(x=>head.append(node('th',x)));table.append(head);for(const stop of t.stops||[]){const planned=stop.scheduledDeparture||stop.scheduledArrival,expected=stop.departure||stop.arrival,d=minutes(expected,planned),row=node('tr',null,expected&&Date.parse(expected)<Date.now()?'old':'');const td=node('td',time(planned||expected));if(t.realTime&&d!==null&&d!==0)td.append(node('div',signed(d)+' min',d>0?'late':'ontime'));row.append(td,node('td',stop.name+(stop.cancelled?' (zrušeno)':'')),node('td',stop.track||'—'));table.append(row)}runs.append(table)}).catch(()=>{trips.delete(s.trip);runs.replaceChildren(node('p','Podrobný jízdní řád je momentálně nedostupný.','muted'))});return box}
+function buildTripPopup(s,wait){const box=node('div');box.append(node('h2',(s.name||modeName[s.kind])+' · '+modeName[s.kind]));p(box,s.from.name+' → '+s.to.name);p(box,'Další zastávka: '+s.to.name+' '+time(s.arrival));p(box,'Zpoždění: '+lateText(s.delay,s.realTime),s.realTime&&s.delay>0?'late':'muted');if(wait){p(box,'Pobyt v zastávce: '+wait.name+' · '+time(wait.arrival)+'–'+time(wait.departure));p(box,'Poloha: '+(wait.updated?'odhad z aktualizovaných časů':'plánovaný pobyt podle jízdního řádu')+' (ne GPS)'+(wait.rounded?' · časy zaokrouhlené na minuty':''),'muted')}else p(box,'Poloha: '+(s.realTime?'odhad z aktualizovaných časů':'odhad podle jízdního řádu')+(s.approx?' (přímý úsek)':''),'muted');if(!wait&&!s.approx&&s.length>0)p(box,'Odhad průměrné rychlosti úseku: '+Math.round(s.length*3600000/(s.end-s.start))+' km/h','muted');const runs=node('div');runs.append(node('p','Načítám zastávky…','muted'));box.append(runs);const saved=trips.get(s.trip);const promise=saved&&Date.now()-saved.at<45000?saved.promise:json('/v2/map/trip?id='+encodeURIComponent(s.trip));trips.set(s.trip,{at:Date.now(),promise});promise.then(t=>{runs.replaceChildren();if(t.operator)p(runs,t.operator);if(t.headsign)p(runs,'Směr: '+t.headsign);const table=node('table',null,'table'),head=node('tr');['Čas','Zastávka','Nást.'].forEach(x=>head.append(node('th',x)));table.append(head);for(const stop of t.stops||[]){const planned=stop.scheduledDeparture||stop.scheduledArrival,expected=stop.departure||stop.arrival,d=minutes(expected,planned),row=node('tr',null,expected&&Date.parse(expected)<Date.now()?'old':'');const td=node('td',time(planned||expected));if(t.realTime&&d!==null&&d!==0)td.append(node('div',signed(d)+' min',d>0?'late':'ontime'));row.append(td,node('td',stop.name+(stop.cancelled?' (zrušeno)':'')),node('td',stop.track||'—'));table.append(row)}runs.append(table)}).catch(()=>{trips.delete(s.trip);runs.replaceChildren(node('p','Podrobný jízdní řád je momentálně nedostupný.','muted'))});return box}
 // Keep a trip visible during an explicitly bounded stop dwell as well as between stops.
 function selectTrips(entries,now){
  const chosen=new Map(),edges=new Map();
  for(const entry of entries)for(const s of entry.items){
-  if(now>=s.start&&now<=s.end){
+  if(!s.timingOnly&&now>=s.start&&now<=s.end){
    const old=chosen.get(s.trip);if(!old||entry.time>old.received)chosen.set(s.trip,{s,received:entry.time});continue
   }
   if(now-s.end>1800000||s.start-now>1800000)continue;
-  const e=edges.get(s.trip)||{prev:null,next:null};
-  if(s.end<now){if(!e.prev||s.end>e.prev.s.end||(s.end===e.prev.s.end&&entry.time>e.prev.received))e.prev={s,received:entry.time}}
-  else if(s.start>now){if(!e.next||s.start<e.next.s.start||(s.start===e.next.s.start&&entry.time>e.next.received))e.next={s,received:entry.time}}
+  const e=edges.get(s.trip)||{prev:[],next:[]};
+  if(s.end<now){
+   if(!e.prev.length||s.end>e.prev[0].s.end)e.prev=[{s,received:entry.time}];
+   else if(s.end===e.prev[0].s.end)e.prev.push({s,received:entry.time});
+  }else if(s.start>now){
+   if(!e.next.length||s.start<e.next[0].s.start)e.next=[{s,received:entry.time}];
+   else if(s.start===e.next[0].s.start)e.next.push({s,received:entry.time});
+  }
   edges.set(s.trip,e)
  }
  for(const [id,e] of edges){
-  if(chosen.has(id)||!e.prev||!e.next)continue;
-  const prev=e.prev.s,next=e.next.s,a=prev.to,b=next.from;
-  if(next.start-prev.end>1800000||next.start<=prev.end||!a||!b||!a.name||a.name!==b.name)continue;
-  if(![a.lat,a.lon,b.lat,b.lon].every(Number.isFinite)||distance([a.lat,a.lon],[b.lat,b.lon])>.2)continue;
-  if(prev.kind!==next.kind)continue;
-  chosen.set(id,{s:next,received:e.next.received,wait:{at:[b.lat,b.lon],name:b.name,arrival:prev.end,departure:next.start,updated:!!(prev.realTime&&next.realTime)}})
+  if(chosen.has(id)||!e.prev.length||!e.next.length)continue;
+  // Several adjacent stops can share the same rounded minute. Match the exact
+  // common stop; never choose arbitrarily if more than one candidate matches.
+  const matches=new Map();
+  for(const ep of e.prev)for(const en of e.next){
+   const prev=ep.s,next=en.s,a=prev.to,b=next.from;
+   if(next.start-prev.end>1800000||next.start<=prev.end||!a||!b||!a.name||a.name!==b.name)continue;
+   if(![a.lat,a.lon,b.lat,b.lon].every(Number.isFinite)||distance([a.lat,a.lon],[b.lat,b.lon])>.2)continue;
+   if(prev.kind!==next.kind)continue;
+   if((prev.timingOnly||next.timingOnly)&&(!a.id||a.id!==b.id))continue;
+   const key=b.id||[b.name,b.lat,b.lon].join('|'),old=matches.get(key);
+   if(!old||en.received>old.received)matches.set(key,{s:next,received:en.received,wait:{at:[b.lat,b.lon],name:b.name,arrival:prev.end,departure:next.start,updated:!!(prev.realTime&&next.realTime),rounded:!!(prev.timingOnly||next.timingOnly)}});
+  }
+  if(matches.size===1)chosen.set(id,matches.values().next().value);
  }
  return chosen
 }
