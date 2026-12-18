@@ -20,7 +20,8 @@ const modeType=m=>/RAIL|SUBURBAN|LONG_DISTANCE/.test(m)?'train':/BUS|COACH/.test
 const map=L.map('map',{preferCanvas:true,zoomControl:false,minZoom:6,maxZoom:18,zoomSnap:.25,maxBounds:[[45.2,5.2],[48.5,11.3]],maxBoundsViscosity:.5});
 const country=L.latLngBounds([45.78,5.91],[47.81,10.52]);
 map.fitBounds(country,{paddingTopLeft:[14,94],paddingBottomRight:[14,12]});
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © CARTO'}).addTo(map);
+const basemap=L.tileLayer('https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-grau/default/current/3857/{z}/{x}/{y}.jpeg',{maxZoom:18,attribution:'© <a href="https://www.swisstopo.admin.ch/">swisstopo</a> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+basemap.on('tileerror',e=>{if(e.tile.dataset.fallback)return;e.tile.dataset.fallback='1';e.tile.src='https://tile.openstreetmap.org/'+e.coords.z+'/'+e.coords.x+'/'+e.coords.y+'.png'});
 map.attributionControl.addAttribution('Jízdní řády: <a href="https://opentransportdata.swiss/">opentransportdata.swiss</a> · <a href="https://transport.opendata.ch/">Transport API</a>');
 map.createPane('vehicles');map.getPane('vehicles').style.zIndex=450;
 const stationCanvas=L.canvas({padding:.15}),vehicleCanvas=L.canvas({padding:.2,pane:'vehicles'});
