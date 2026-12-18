@@ -7,7 +7,7 @@ let manifest=null,datasets=[],active=new Map(),hour='',loading=false,rtBusy2=fal
 const root='./turecko-svycarsko-data/',raw='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/turecko-svycarsko-data/';
 function hourKey(){return new Intl.DateTimeFormat('sv-SE',{timeZone:'UTC',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).format(new Date()).replace(/-/g,'').replace(' ','-').slice(0,11)}
 async function fetchFile(name,kind){let err;for(const prefix of [root,raw])try{const r=await fetch(prefix+name,{cache:'no-cache',signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('HTTP '+r.status);if(kind==='json')return await r.json();const stream=r.body.pipeThrough(new DecompressionStream('gzip'));return await new Response(stream).text()}catch(e){err=e}throw err}
-async function load(force=false){if(loading)return;loading=true;try{const key=hourKey();if(!manifest||force||!manifest.hours[key]){manifest=await fetchFile('manifest.json','json');postMessage({manifest:{...manifest,sources:[...manifest.sources,{id:'twiliner-confirmed',name:twLabel,url:'https://booking.twiliner.com/',license:'Veřejně zobrazené jednotlivé termíny a palubní jízdní řád; bez automatické aktualizace a GPS'}],total:manifest.total+1}})}if(!manifest.hours[key])throw Error('Pro aktuální hodinu nejsou data');const text=await fetchFile(manifest.hours[key],'gzip');datasets=text.trim().split('\n').filter(Boolean).map(JSON.parse);hour=key;tick();liveJP()}catch(e){postMessage({rows:twilinerRows(),rtStatus:'Twiliner: jednotlivé ověřené termíny'});postMessage({error:String(e.message||e)});}finally{loading=false}}
+async function load(force=false){if(loading)return;loading=true;try{const key=hourKey();if(!manifest||force||!manifest.hours[key]){manifest=await fetchFile('manifest.json','json');postMessage({manifest:{...manifest,sources:[...manifest.sources,{id:'twiliner-confirmed',name:twLabel,url:'https://booking.twiliner.com/',license:'Veřejně zobrazené termíny a palubní JŘ; odhad odjezdu z čerstvého GPS pozorování u mezilehlé zastávky, nikoli hlášení dopravce'}],total:manifest.total+1}})}if(!manifest.hours[key])throw Error('Pro aktuální hodinu nejsou data');const text=await fetchFile(manifest.hours[key],'gzip');datasets=text.trim().split('\n').filter(Boolean).map(JSON.parse);hour=key;tick();liveJP()}catch(e){postMessage({rows:twilinerRows(),rtStatus:'Twiliner: jednotlivé ověřené termíny'});postMessage({error:String(e.message||e)});}finally{loading=false}}
 const rtFeeds=[{"id":"tr-flixbus","url":"https://rt.flix.baguette.pirnet.si/rt.pb"},{"id":"ch-flix","url":"https://global.api.flixbus.com/gis/v1/gtfs-rt/flavour/generic/region/eu/agency/bus_train/trip-update"}],rtBySource=new Map(),rtOK=new Map();let rtCursor=0;
 async function liveJP(){if(rtBusy2)return;rtBusy2=true;try{const enabled=new Set((manifest?.sources||[]).map(s=>s.id));const list=rtFeeds.filter(f=>enabled.has(f.id));if(!list.length){rtStatus='zpoždění nedostupné';return;}const batch=[];for(let i=0;i<Math.min(18,list.length);i++)batch.push(list[(rtCursor+i)%list.length]);rtCursor=(rtCursor+batch.length)%list.length;for(let i=0;i<batch.length;i+=6)await Promise.all(batch.slice(i,i+6).map(async f=>{try{const r=await fetch(f.url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('HTTP '+r.status);const m=parse(new Uint8Array(await r.arrayBuffer()));rtBySource.set(f.id,m);if(m.size)rtOK.set(f.id,Date.now());}catch(e){/* Retain only timestamp-validated previous updates. */}}));const fresh=[...rtOK.values()].filter(t=>Date.now()-t<600000).length;rtStatus=fresh+' / '+list.length+' zdrojů s čerstvým hlášením';}finally{rtBusy2=false;tick()}}
 function matchJP(source,k,date,base,interval,calls){if(interval)return null;const arr=(rtBySource.get(source)?.get(k)||[]).filter(u=>u.date===date&&Date.now()/1000-u.stamp<=600&&(!u.start||u.start.split(':').reduce((n,s)=>n*60+Number(s),0)===calls[0][2]));return arr.length===1?arr[0]:null}
@@ -78,6 +78,20 @@ const twPatterns={"south":[["zrh",1170,1170],["bern",1260,1275],["gir",1890,1905
 const twTrips=[["2026-12-17","south",false],["2026-12-17","north",false],["2026-12-19","south",true],["2026-12-20","southReturn",true],["2026-12-20","northReturn",true],["2026-12-21","north",true],["2027-03-04","south",true]];
 const twActive=new Map();
 const twLabel='Twiliner – spací autobusy, ověřené jednotlivé dny';
+let twEstimates=new Map(),twGpsLast=0,twGpsBusy=false;
+async function twRead(){
+  if(twGpsBusy||Date.now()-twGpsLast<120000)return;
+  twGpsBusy=true;twGpsLast=Date.now();
+  try{
+    let data=null;for(const url of ['https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/twiliner-delay.json','./twiliner-delay.json']){
+      try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const j=await r.json();if(Array.isArray(j.estimates)){data=j.estimates;break}}catch(e){}
+    }
+    const next=new Map(),now=Date.now()/1000;
+    for(const e of data||[]){if(typeof e.id!=='string'||!e.id.startsWith('twiliner-confirmed|')||typeof e.station!=='string'||!Number.isFinite(e.observed)||!Number.isFinite(e.scheduledDeparture)||!Number.isInteger(e.minimumMinutes)||e.minimumMinutes<2||e.minimumMinutes>90||e.minimumMinutes!==Math.floor((e.observed-e.scheduledDeparture)/60)||now-e.observed>1200||e.observed>now+30)continue;next.set(e.id,e)}
+    twEstimates=next;
+  }finally{twGpsBusy=false}
+}
+function twEstimate(id,now){const e=twEstimates.get(id);return e&&now-e.observed<=1200&&e.observed<=now+30?e:null}
 function twilinerRows(now=Date.now()/1000){
   twActive.clear();
   const result=[];
@@ -92,8 +106,9 @@ function twilinerRows(now=Date.now()/1000){
     const id='twiliner-confirmed|'+date+'|'+pattern,head=calls.at(-1).stop[0];
     const quality='Poslední plánovaná zastávka dle JŘ, nikoli poloha GPS. Mezilehlé časy dle palubního jízdního řádu; termín z rezervačního systému 17.12.2026. '+(bookable?'Při kontrole byl spoj nabízen.':'Spoj měl zobrazený jízdní řád, rezervace byla nedostupná; skutečný provoz neověřen.');
     result.push({id,lat:p[1],lon:p[2],cat:'sleeperbus',delay:null,next,source:'twiliner-confirmed',quality});
-    twActive.set(id,{id,route:['Twiliner',calls[0].stop[0]+' – '+head,'Twiliner','bus'],head,short:'',source:'twiliner-confirmed',cat:'sleeperbus',next,delay:null,prediction:null,interval:false,zone:'Europe/Zurich',quality,stops:calls.map(c=>[c.stop[0],c.a,c.d,''])});
+    twActive.set(id,{id,route:['Twiliner',calls[0].stop[0]+' – '+head,'Twiliner','bus'],head,short:'',source:'twiliner-confirmed',cat:'sleeperbus',next,delay:null,estimatedDelay:twEstimate(id,now),prediction:null,interval:false,zone:'Europe/Zurich',quality,stops:calls.map(c=>[c.stop[0],c.a,c.d,''])});
   }
+  if(result.length)twRead();
   return result;
 }
 

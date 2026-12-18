@@ -1,0 +1,36 @@
+name: Twiliner GPS stop delay estimates
+on:
+  push:
+    paths:
+      - 'scripts/twiliner_delay.py'
+      - '.github/workflows/twiliner-delay.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 0-9,17-23 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: twiliner-delay-estimates
+  cancel-in-progress: true
+jobs:
+  estimate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/twiliner_delay.py
+            /turecko-svycarsko-worker.js
+            /twiliner-delay.json
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/twiliner_delay.py --test
+      - run: python3 scripts/twiliner_delay.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add twiliner-delay.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Twiliner GPS stop delay estimates"
+          git pull --rebase origin main
+          git push origin HEAD:main
