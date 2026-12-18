@@ -68,7 +68,7 @@ async function readBooking(){
   if(bookingBusy||Date.now()-bookingLast<300000)return;
   bookingBusy=true;bookingLast=Date.now();
   try{
-    for(const url of ['./svycarsko-rezervace.json?v=2','https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/svycarsko-rezervace.json']){
+    for(const url of ['./svycarsko-rezervace.json?v=3','https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/svycarsko-rezervace.json']){
       try{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const data=await r.json();if(Array.isArray(data.records)){bookingData=data;calendarKey="";break}}catch(e){}
     }
   }finally{bookingBusy=false}
@@ -103,12 +103,20 @@ function bookingRows(now=Date.now()/1000){
     if(rec.mode!=='bus'||!Array.isArray(rec.stops)||rec.stops.length<2)continue;
     const calls=rec.stops.map(s=>({...s,a:Date.parse(s.arrival)/1000,d:Date.parse(s.departure)/1000}));
     if(calls.some(s=>!Number.isFinite(s.a)||!Number.isFinite(s.d)))continue;
-    if(now<calls[0].d||now>calls.at(-1).a+180)continue;
-    let j=0;while(j<calls.length-1&&now>=calls[j+1].a)j++;
+    const swiss=calls.filter(s=>s.country==='CH'),one=swiss.length===1;
+    let j=0;
+    if(one){
+      // A single published Swiss call is a timetable event, not a moving vehicle.
+      if(Math.abs(now-swiss[0].a)>600)continue;
+      j=calls.indexOf(swiss[0]);
+    }else{
+      if(now<calls[0].d||now>calls.at(-1).a+180)continue;
+      while(j<calls.length-1&&now>=calls[j+1].a)j++;
+    }
     const current=calls[j],next=calls[j+1];
     // The marker is the last published, geographically verified stop.
     // Unknown coordinates or a border crossing never produce fake positions.
-    if(current.country!=='CH'||(!next&&now>current.a+180)||(next&&next.country!=='CH'&&now>current.d+600))continue;
+    if(!one&&(current.country!=='CH'||(!next&&now>current.a+180)||(next&&next.country!=='CH'&&now>current.d+600)))continue;
     if(!Number.isFinite(current.lat)||!Number.isFinite(current.lon))continue;
     const p=current,title=rec.title||'RegioJet',isRJ=!rec.title;
     if(isRJ&&[...active.values()].some(t=>t.source==='ch-cz-coach'&&/regiojet|student agency/i.test(t.route?.join(' ')||'')&&t.stops.some(c=>Math.abs(c[1]-p.a)<=120&&c[0].toLowerCase().includes(p.city.toLowerCase()))))continue;
@@ -116,7 +124,7 @@ function bookingRows(now=Date.now()/1000){
       cat=nightRun(calls[0].d,calls.at(-1).a)?'nightcoach':'intlcoach',
       nextName=next?next.city+' · '+next.name:p.city+' · '+p.name,
       detailNote=rec.quality||('Rezervační jízdní řád RegioJet, ověřený 18.12.2026. '+(rec.intermediate_from_pattern?'Krajní časy ověřeny pro toto datum, mezilehlé časy převzaty ze shodného ověřeného spojení. ':'')+(rec.bookable?'Spoj byl při kontrole nabízen.':'Jízdní řád zobrazen, stav rezervace nebyl dostupný; provoz nepotvrzen.')),
-      quality=detailNote+(p.approx?' Tečka přibližně ukazuje oblast poslední plánované zastávky, nikoli přesné nástupiště.':' Tečka je poslední plánovaná švýcarská zastávka s ověřenou polohou.')+' Nejde o GPS; zpoždění neznámé.';
+      quality=detailNote+(one?' Tečka označuje plánovaný '+(next?'odjezd':'příjezd')+' v okolí času zastávky (±10 min), ne přítomnost vozidla.':p.approx?' Tečka přibližně ukazuje oblast poslední plánované zastávky, nikoli přesné nástupiště.':' Tečka je poslední plánovaná švýcarská zastávka s ověřenou polohou.')+' Nejde o GPS; zpoždění neznámé.';
     result.push({id,lat:p.lat,lon:p.lon,cat,delay:null,next:nextName,source:rec.source||'ch-regiojet-booking',title,head,quality});
     bookingActive.set(id,{id,route:[title,head,rec.agency||title,'bus'],head,short:'',source:rec.source||'ch-regiojet-booking',cat,next:nextName,delay:null,prediction:null,interval:false,zone:'Europe/Zurich',quality,stops:calls.map(s=>[s.city+(s.name!==s.city?' · '+s.name:''),s.a,s.d,''])});
   }
