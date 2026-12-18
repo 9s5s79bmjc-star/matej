@@ -5,23 +5,24 @@
 <title>Radar Švýcarska</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{font-family:system-ui,-apple-system,sans-serif;color:#142637}#map{background:#e8edf0;position:fixed;inset:0;touch-action:none}.map-count{position:absolute;z-index:1000;top:max(6px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);max-width:calc(100% - 12px);white-space:nowrap;pointer-events:none;background:rgba(255,255,255,.94);border:1px solid #d5e0e5;border-radius:9px;padding:5px 8px;font-size:11px;font-weight:650;box-shadow:0 1px 5px #2030401c;color:#142637;font-variant-numeric:tabular-nums}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.transport-canvas{position:absolute;pointer-events:none!important;touch-action:none}.leaflet-popup-content{touch-action:pan-y}.leaflet-container .leaflet-popup{touch-action:auto}.info{position:absolute;z-index:1000;top:max(9px,env(safe-area-inset-top));left:10px;right:10px;max-width:510px;pointer-events:none;background:rgba(255,255,255,.96);padding:6px 9px;border:1px solid #d5e0e5;border-radius:12px;box-shadow:0 2px 12px #2030401c}h1{font-size:14px;margin:0 0 2px;letter-spacing:-.4px}.legend{display:flex;flex-wrap:wrap;gap:0 8px;font-size:10px;font-weight:600;line-height:1.35}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px}.status{font-size:10px;line-height:1.25;margin-top:3px;color:#40576c}.leaflet-tooltip.delay-label{padding:1px 3px;font-size:10px;font-weight:750;color:#a82020;border:none;box-shadow:0 1px 3px #0002;background:#fff;line-height:1.1;margin-left:4px}.leaflet-tooltip.delay-label:before{display:none}.leaflet-popup-content{font-size:13px;width:min(295px,70vw)!important;margin:13px 15px;max-height:52vh;overflow:auto}.leaflet-popup-content h2{font-size:17px;margin:0 0 4px}.leaflet-popup-content p{margin:5px 0}.muted{color:#607185;font-size:12px}.late{color:#bb2222;font-weight:700}.ontime{color:#176847}.table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}.table th{text-align:left;color:#53677a;font-size:10px;white-space:nowrap}.table td,.table th{padding:6px 3px;vertical-align:top;border-bottom:1px solid #e8edf0}.table td:first-child{white-space:nowrap}.table td:last-child{text-align:right}.leaflet-control-attribution{font-size:9px!important}.leaflet-container a{color:#1d5785}.old{opacity:.62}
+*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0;overflow:hidden;overscroll-behavior:none}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{font-family:system-ui,-apple-system,sans-serif;color:#142637}#map{background:#e8edf0;position:fixed;inset:0;touch-action:none}.map-count{position:absolute;z-index:1000;top:max(5px,env(safe-area-inset-top));left:8px;right:8px;max-width:570px;pointer-events:none;background:rgba(255,255,255,.95);border:1px solid #d5e0e5;border-radius:9px;padding:5px 8px;box-shadow:0 1px 5px #2030401c;color:#142637;font-variant-numeric:tabular-nums}.count-total{font-weight:750;font-size:13px;line-height:1.35;margin-bottom:2px}.count-legend{display:flex;flex-wrap:wrap;gap:1px 9px;font-size:10px;font-weight:600;line-height:1.35}.count-legend span{white-space:nowrap;display:inline-flex;align-items:center;gap:3px}.count-legend i{width:7px;height:7px;display:inline-block;border-radius:100%;flex-shrink:0}@media(min-width:700px){.count-legend{font-size:11px;gap:2px 10px}.count-total{font-size:14px}}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.transport-canvas{position:absolute;pointer-events:none!important;touch-action:none}.leaflet-popup-content{touch-action:pan-y}.leaflet-container .leaflet-popup{touch-action:auto}.info{position:absolute;z-index:1000;top:max(9px,env(safe-area-inset-top));left:10px;right:10px;max-width:510px;pointer-events:none;background:rgba(255,255,255,.96);padding:6px 9px;border:1px solid #d5e0e5;border-radius:12px;box-shadow:0 2px 12px #2030401c}h1{font-size:14px;margin:0 0 2px;letter-spacing:-.4px}.legend{display:flex;flex-wrap:wrap;gap:0 8px;font-size:10px;font-weight:600;line-height:1.35}.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:3px}.status{font-size:10px;line-height:1.25;margin-top:3px;color:#40576c}.leaflet-tooltip.delay-label{padding:1px 3px;font-size:10px;font-weight:750;color:#a82020;border:none;box-shadow:0 1px 3px #0002;background:#fff;line-height:1.1;margin-left:4px}.leaflet-tooltip.delay-label:before{display:none}.leaflet-popup-content{font-size:13px;width:min(295px,70vw)!important;margin:13px 15px;max-height:52vh;overflow:auto}.leaflet-popup-content h2{font-size:17px;margin:0 0 4px}.leaflet-popup-content p{margin:5px 0}.muted{color:#607185;font-size:12px}.late{color:#bb2222;font-weight:700}.ontime{color:#176847}.table{width:100%;border-collapse:collapse;font-size:12px;margin:7px 0}.table th{text-align:left;color:#53677a;font-size:10px;white-space:nowrap}.table td,.table th{padding:6px 3px;vertical-align:top;border-bottom:1px solid #e8edf0}.table td:first-child{white-space:nowrap}.table td:last-child{text-align:right}.leaflet-control-attribution{font-size:9px!important}.leaflet-container a{color:#1d5785}.old{opacity:.62}
 </style>
 </head>
-<body><main id="map" aria-label="Mapa dopravy Švýcarska"></main><div id="map-count" class="map-count" aria-label="Počet zobrazených spojů">Načítám spoje…</div><div id="status" role="status" aria-live="polite" class="sr-only"></div>
+<body><main id="map" aria-label="Mapa dopravy Švýcarska"></main><div id="map-count" class="map-count" aria-label="Počet zobrazených spojů"><div id="count-total" class="count-total">Načítám spoje…</div><div id="count-legend" class="count-legend"></div></div><div id="status" role="status" aria-live="polite" class="sr-only"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 (()=>{
 'use strict';
 const API='https://transport.opendata.ch';
-const color={train:'#176bc4',bus:'#e87b15',tram:'#ae4bc7',ship:'#079a96',other:'#7a6244',intlrail:'#004d80',sleeper:'#4f217e',nightrail:'#4f217e',intlcoach:'#c43c1c',nightcoach:'#d02880',sleeperbus:'#7d22d4'};
-const modeName={train:'Vlak',bus:'Autobus',tram:'Tramvaj / metro',ship:'Loď',other:'Lanovka / ostatní',intlrail:'Dálkový / mezinárodní vlak',sleeper:'Lůžkový / noční vlak',nightrail:'Noční vlak',intlcoach:'Mezistátní autobus',nightcoach:'Noční dálkový autobus',sleeperbus:'Spací autobus'};
-const railKind=k=>['train','intlrail','sleeper','nightrail'].includes(k);
-const modeType=m=>/RAIL|SUBURBAN|LONG_DISTANCE/.test(m)?'train':/BUS|COACH/.test(m)?'bus':/TRAM|METRO|SUBWAY/.test(m)?'tram':/FERRY|SHIP/.test(m)?'ship':'other';
-function serviceKind(s){const k=modeType(s.mode),n=String(s.name||'').trim();if(k==='train'){if(/^(?:NJ|EN)(?:\s|\d|$)|Nightjet|EuroNight/i.test(n))return 'sleeper';if(s.mode==='NIGHT_RAIL'||/^SN(?:\s|\d)/i.test(n))return 'nightrail';if(/^(?:TGV|ICE|EC|RJX|RJ|ECE)(?:\s|\d|$)/i.test(n)||/EuroCity|Railjet/i.test(n)||s.mode==='HIGHSPEED_RAIL')return 'intlrail'}if(k==='bus'&&/^N(?:\s|\d)/i.test(n))return 'nightcoach';return k}
+const color={train:'#176bc4',longrail:'#2175a2',highspeed:'#004d80',intlrail:'#7945be',sleeper:'#6c217e',nightrail:'#332781',bus:'#e87b15',coach:'#a85516',nightbus:'#f0a321',intlcoach:'#c43c1c',nightcoach:'#d02880',sleeperbus:'#7d22d4',tram:'#ae4bc7',metro:'#0b7254',trolley:'#0098a1',ship:'#079a96',other:'#7a6244'};
+const modeName={train:'Vlak',longrail:'Dálkový vlak',highspeed:'Rychlovlak',intlrail:'Mezinárodní vlak',sleeper:'Lůžkový / noční vlak',nightrail:'Noční vlak',bus:'Autobus',coach:'Dálkový autobus',nightbus:'Noční autobus',intlcoach:'Mezistátní autobus',nightcoach:'Noční mezistátní autobus',sleeperbus:'Spací autobus',tram:'Tramvaj',metro:'Metro',trolley:'Trolejbus',ship:'Loď',other:'Lanovka / ostatní'};
+const countKinds=[['train','Vlaky'],['longrail','Dálk. vlaky'],['highspeed','Rychlovlaky'],['intlrail','Mezin. vlaky'],['sleeper','Lůžkové vlaky'],['nightrail','Noční vlaky'],['bus','Autobusy'],['coach','Dálk. busy'],['nightbus','Noční busy'],['intlcoach','Mezin. busy'],['nightcoach','Noční mezin. busy'],['sleeperbus','Spací busy'],['tram','Tramvaje'],['metro','Metro'],['trolley','Trolejbusy'],['ship','Lodě'],['other','Lanovky/ostatní']];
+const railKind=k=>['train','longrail','highspeed','intlrail','sleeper','nightrail'].includes(k);
+const modeType=m=>/RAIL|SUBURBAN|LONG_DISTANCE/.test(m)?'train':/TROLLEY/.test(m)?'trolley':/BUS|COACH/.test(m)?'bus':/METRO|SUBWAY/.test(m)?'metro':/TRAM/.test(m)?'tram':/FERRY|SHIP/.test(m)?'ship':'other';
+function serviceKind(s){const k=modeType(s.mode),n=String(s.name||'').trim();if(k==='train'){if(/^(?:NJ|EN)(?:\s|\d|$)|Nightjet|EuroNight/i.test(n))return 'sleeper';if(s.mode==='NIGHT_RAIL'||/^SN(?:\s|\d)/i.test(n))return 'nightrail';if(s.mode==='HIGHSPEED_RAIL'||/^(?:TGV|ICE)(?:\s|\d|$)/i.test(n))return 'highspeed';if(/^(?:EC|RJX|RJ|ECE)(?:\s|\d|$)|EuroCity|Railjet/i.test(n))return 'intlrail';if(s.mode==='LONG_DISTANCE')return 'longrail'}if(k==='bus'){if(/^N(?:\s|\d)/i.test(n))return 'nightbus';if(/COACH/.test(s.mode))return 'coach'}return k}
 const map=L.map('map',{zoomControl:false,minZoom:3,maxZoom:18,zoomSnap:0,zoomDelta:1,dragging:true,touchZoom:true,scrollWheelZoom:true,bounceAtZoomLimits:false,inertia:true,worldCopyJump:true});
 const country=L.latLngBounds([45.78,5.91],[47.81,10.52]);
-map.fitBounds(country,{paddingTopLeft:[12,35],paddingBottomRight:[14,12]});
+map.fitBounds(country,{paddingTopLeft:[12,105],paddingBottomRight:[14,12]});
 const basemap=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,maxNativeZoom:18,keepBuffer:3,updateWhenIdle:true,updateWhenZooming:false,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 map.attributionControl.addAttribution('JŘ: <a href="https://opentransportdata.swiss/">opentransportdata.swiss</a> · <a href="https://transport.opendata.ch/">Transport API</a>');
 map.createPane('vehicles');map.getPane('vehicles').style.zIndex=450;map.getPane('vehicles').style.pointerEvents='none';
@@ -29,8 +30,9 @@ map.createPane('vehicles');map.getPane('vehicles').style.zIndex=450;map.getPane(
 const canvas=L.DomUtil.create('canvas','transport-canvas leaflet-zoom-hide',map.getPane('vehicles'));
 canvas.setAttribute('aria-hidden','true');
 const ctx=canvas.getContext('2d',{alpha:true});
-const count=document.getElementById('map-count'),status=document.getElementById('status'),cache=new Map(),trips=new Map();
+const count=document.getElementById('count-total'),legend=document.getElementById('count-legend'),status=document.getElementById('status'),cache=new Map(),trips=new Map();
 let coachRows=[],coachMessage='Dálkové spoje: načítám',coachWorker=null;const coachPending=new Map();let stations=[],stationError=false,inFlight=false,queued=false,loadedOnce=false,latestSuccess=0;
+const countLabels=new Map();for(const [kind,label] of countKinds){const item=document.createElement('span'),dot=document.createElement('i'),text=document.createElement('b');dot.style.background=color[kind];text.textContent=label+' (0)';item.append(dot,text);legend.append(item);countLabels.set(kind,{text,label})}
 let countText='',moving=false,zooming=false,frame=0,stationView='',stationHits=[],hitPoints=[],canvasOrigin=L.point(0,0),canvasSize=L.point(0,0),lastStatus='';
 const padding=100;
 function requestRender(){if(moving||zooming||document.hidden||frame)return;frame=requestAnimationFrame(()=>{frame=0;if(!moving&&!zooming&&!document.hidden)render()})}
@@ -62,7 +64,7 @@ function tryLabel(item,occupied,z){
  cells.forEach(k=>occupied.add(k));ctx.fillStyle='rgba(255,255,255,.94)';ctx.fillRect(x,y,w,h);
  ctx.fillStyle='#a82020';ctx.fillText(label,x+3,y+9.5)
 }
-function showPopup(at,content){L.popup({maxWidth:330,autoPanPaddingTopLeft:[12,40],autoPanPaddingBottomRight:[12,12]}).setLatLng(at).setContent(content).openOn(map)}
+function showPopup(at,content){L.popup({maxWidth:330,autoPanPaddingTopLeft:[12,105],autoPanPaddingBottomRight:[12,12]}).setLatLng(at).setContent(content).openOn(map)}
 function node(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
 function p(parent,txt,cls){parent.append(node('p',txt,cls))}
 function time(v){const d=new Date(v);return v&&Number.isFinite(+d)?d.toLocaleTimeString('cs-CZ',{timeZone:'Europe/Zurich',hour:'2-digit',minute:'2-digit'}):'—'}
@@ -103,17 +105,15 @@ function render(){
   const at=[row.lat,row.lon];if(!Number.isFinite(row.lat)||!Number.isFinite(row.lon)||!visible.contains(at))continue;
   const q=position(at);items.push({at,x:q.x,y:q.y,r:z<9?3.5:z<11?4.7:5.8,kind:row.cat,delay:row.delay,coach:row});
  }
- const size=map.getSize(), totals={rail:0,bus:0,other:0};
+ const size=map.getSize(), totals=Object.fromEntries(countKinds.map(([kind])=>[kind,0]));let total=0;
  for(const i of items){
   if(i.x<padding||i.x>padding+size.x||i.y<padding||i.y>padding+size.y)continue;
-  if(railKind(i.kind))totals.rail++;
-  else if(['bus','intlcoach','nightcoach','sleeperbus'].includes(i.kind))totals.bus++;
-  else totals.other++;
+  const kind=Object.hasOwn(totals,i.kind)?i.kind:'other';totals[kind]++;total++;
  }
- const total=totals.rail+totals.bus+totals.other;
  const f=n=>n.toLocaleString('cs-CZ');
- const nextCount='V mapě '+f(total)+' · 🚆 '+f(totals.rail)+' · 🚌 '+f(totals.bus)+' · ostatní '+f(totals.other);
+ const nextCount='🇨🇭 V mapě '+f(total)+' spojů';
  if(nextCount!==countText){count.textContent=nextCount;countText=nextCount}
+ for(const [kind,{text,label}] of countLabels){const next=label+' ('+f(totals[kind])+')';if(text.textContent!==next)text.textContent=next}
  // Draw individual vehicles on the shared canvas; preserve every hit target and individual popup.
  for(const i of items){drawDot(i.x,i.y,i.r,color[i.kind]||color.intlcoach,i.delay>0?'#aa2020':'#fff',i.delay>0?1.4:1);hitPoints.push(i)}
  ctx.font='bold 10px system-ui, sans-serif';const occupied=new Set();
