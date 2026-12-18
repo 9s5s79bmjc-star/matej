@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-17T03:59:07.099986+00:00",
+  "generated": "2026-12-18T04:02:17.913119+00:00",
   "sources": [
     {
       "id": "ee",
       "name": "Estonsko – Transpordiamet",
       "source": "https://imo.ut.ee/en/public-transport-register-open-data/",
       "license": "otevřený registr, licence zrcadla uváděná CC0",
-      "count": 48588,
-      "mapped": 47193,
+      "count": 43069,
+      "mapped": 41945,
       "file": "ee.json.gz",
       "status": "ok"
     },
@@ -32,8 +32,8 @@
       "name": "ViVi – železnice",
       "source": "https://data.gov.lv/dati/lv/dataset/iekszemes-dzelzcela-vilcienu-kustibas-saraksts-gtfs-formata",
       "license": "otevřená data",
-      "count": 782,
-      "mapped": 770,
+      "count": 659,
+      "mapped": 647,
       "file": "vivi.json.gz",
       "status": "ok"
     },
@@ -42,8 +42,8 @@
       "name": "Rīgas satiksme",
       "source": "https://data.gov.lv/dati/eng/dataset/marsrutu-saraksti-rigas-satiksme-sabiedriskajam-transportam",
       "license": "CC0 1.0",
-      "count": 23865,
-      "mapped": 23865,
+      "count": 20592,
+      "mapped": 20592,
       "file": "riga.json.gz",
       "status": "ok"
     },
@@ -52,8 +52,8 @@
       "name": "FlixBus / FlixTrain",
       "source": "https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1/",
       "license": "ODbL 1.0",
-      "count": 95,
-      "mapped": 16,
+      "count": 103,
+      "mapped": 18,
       "file": "flix.json.gz",
       "status": "ok"
     }
