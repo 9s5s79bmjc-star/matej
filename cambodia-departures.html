@@ -1,0 +1,213 @@
+<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f8fb"><title>Kambodža – mapa odjezdů</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142d40;background:#e6edf2}#map{position:absolute;inset:0;overflow:hidden;touch-action:none;cursor:grab;background:#d9e8ef}#map.drag{cursor:grabbing}#map canvas,#tiles,#points{position:absolute;inset:0;pointer-events:none}#tiles img{position:absolute;user-select:none;pointer-events:none;opacity:0;transition:opacity .15s}#tiles img.loaded{opacity:1}#points{z-index:3}.pin{position:absolute;display:flex;align-items:center;gap:6px;transform:translate(-9px,-50%);border:0;background:transparent;padding:9px 2px;pointer-events:auto;color:#172d40;white-space:nowrap;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px;line-height:1.1;touch-action:none}.dot{display:block;flex:none;width:18px;height:18px;border:3px solid white;box-shadow:0 2px 6px #163a5e66;background:#128d74;border-radius:50%}.pin.train .dot{background:#1768d4}.pin.active .dot{width:24px;height:24px;margin-left:-3px;box-shadow:0 0 0 5px #1f67dc3d,0 2px 5px #163a5e66}.pin span.name{font-size:13px;font-weight:700;background:#fffffff2;padding:4px 6px;border-radius:5px;box-shadow:0 1px 5px #173c551e}.pin[hidden]{display:none!important}.pin.stop .dot{width:12px;height:12px;border:2px solid white;background:#647a85}.pin.stop.train .dot{background:#1768d4}.pin.station .dot{border-radius:4px;width:19px;height:19px}.pin:focus-visible{outline:2px solid #163b81;border-radius:7px}.pin.secondary .name{display:none}.pin.secondary.active .name,.pin.secondary:hover .name,.pin.secondary:focus .name{display:block}header{position:absolute;z-index:5;top:max(10px,env(safe-area-inset-top));left:12px;right:auto;max-width:calc(100% - 24px);background:#fffffff5;border:1px solid #cfdae2;border-radius:12px;box-shadow:0 3px 20px #25475e18;padding:11px 15px;pointer-events:none}h1{font-size:20px;letter-spacing:-.7px;margin:0 0 3px;line-height:1.15}header p{font-size:12px;color:#516676;margin:0;line-height:1.4}.clock{font-weight:750;color:#145b73}.legend{display:flex;gap:14px;margin-top:8px;font-size:12px;color:#304e59}.legend i{width:10px;height:10px;margin-right:5px;display:inline-block;border-radius:50%;vertical-align:0;background:#128d74}.legend i.rail{background:#1768d4}#credit{position:absolute;z-index:4;bottom:2px;right:5px;font-size:10px;background:#ffffffd8;padding:2px 5px;border-radius:3px;color:#364f5d}#credit a{color:inherit}#sheet{display:none;position:absolute;z-index:10;top:12px;right:12px;bottom:20px;width:min(410px,44vw);background:#fff;border:1px solid #c9d6df;border-radius:16px;box-shadow:0 10px 40px #24486130;overflow:hidden;flex-direction:column}#sheet.open{display:flex}.sheet-head{padding:18px 18px 12px;border-bottom:1px solid #e3ebf0;position:relative}h2{font-size:24px;letter-spacing:-.7px;margin:0 44px 4px 0}.close{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;border-radius:50%;font-size:25px;background:#edf3f7;color:#335367;cursor:pointer}.small{color:#5d7180;font-size:12px;line-height:1.5}.schedule{overflow:auto;overscroll-behavior:contain;padding:0 16px 16px;flex:1}.trip{display:grid;grid-template-columns:58px 1fr;gap:11px;border-bottom:1px solid #e7eef2;align-items:start;padding:12px 0}.time{font-size:22px;font-weight:750;letter-spacing:-.5px;font-variant-numeric:tabular-nums}.destination{font-size:15px;font-weight:700}.meta{font-size:12px;color:#5a6c76;margin-top:3px;line-height:1.45}.tag{display:inline-block;border-radius:4px;background:#e7f4ef;color:#08765b;font-size:11px;font-weight:700;padding:3px 6px;margin-right:5px}.tag.rail{background:#e8efff;color:#1554bd}.tag.night{background:#eee9fc;color:#6645a1}.trip a{color:#2563a6;text-decoration:none}.sourcefoot{padding:12px 0 4px;color:#5c6e7c;font-size:12px;line-height:1.5}.sourcefoot a{color:#2166b2}.empty{padding:22px 0}.section{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:#647d8e;margin-top:15px}.sheet-head .small{max-width:310px}
+@media(max-width:700px){header{padding:10px 12px}h1{font-size:18px}#sheet{top:auto;bottom:0;left:0;right:0;width:100%;height:52%;border-radius:18px 18px 0 0;max-height:calc(100% - 105px);padding-bottom:env(safe-area-inset-bottom)}.sheet-head{padding:13px 15px 10px}.schedule{padding:0 15px 10px}.pin span.name{font-size:11px}.dot{width:16px;height:16px}.pin{transform:translate(-8px,-50%)}.trip{padding:10px 0}}
+</style></head>
+<body><main id="map" aria-label="Interaktivní mapa Kambodže"><canvas id="fallback"></canvas><div id="tiles"></div><div id="points"></div></main><header><h1>Kambodža · Odjezdy</h1><p>Klepni na tečku města · <span class="clock" id="clock"></span></p><div class="legend"><span><i></i>Autobusy</span><span><i class="rail"></i>Vlaky</span><span><i style="background:#647a85"></i>Zastávky po přiblížení</span></div><p id="stop-status">Přibliž mapu pro jednotlivé zastávky.</p></header><aside id="sheet" aria-label="Odjezdy z města"><div class="sheet-head"><h2 id="city"></h2><button class="close" id="close" aria-label="Zavřít odjezdy">×</button><div class="small">Místní čas UTC+7 · plánované odjezdy<br>Nejde o živá zpoždění. Termín ověř u dopravce.</div></div><div class="schedule" id="schedule"></div></aside><div id="credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
+<script src="cambodia-radar-data.js?v=6"></script><script src="cambodia-radar-extra.js?v=6"></script><script src="cambodia-radar-extra-2.js?v=6"></script><script src="cambodia-radar-extra-3.js?v=6"></script><script>// Static, source-linked timetable samples. Never imply current GPS position or availability.
+const cities = {
+ "Phnom Penh":[11.5564,104.9282], "Siem Reap":[13.3633,103.8564], "Battambang":[13.1027,103.1982], "Sihanoukville":[10.6253,103.5234], "Kampot":[10.6104,104.1814], "Kep":[10.4829,104.3167], "Takeo":[10.9908,104.7850], "Pursat":[12.5388,103.9192], "Poipet":[13.6561,102.5652], "Kampong Cham":[11.9934,105.4635], "Kratie":[12.4881,106.0188], "Stung Treng":[13.5259,105.9676], "Banlung":[13.7394,106.9873], "Preah Vihear":[13.8076,104.9801], "Sen Monorom":[12.455,107.1881], "Mong Russei":[12.756,103.447]
+};
+const dep={};for(const c of Object.keys(cities))dep[c]=[];
+const giant="https://www.giantibis.com/schedule", trainS="https://cambodiatrains.info/phnom-penh-to-sihanoukville-train-timetable/", trainN="https://cambodiatrains.info/sihanoukville-to-phnom-penh-train-timetable/", cb="https://cambodiabuses.co/routes/", operators="https://cambodiabuses.co/operators/", royal="https://www.royalrailway.com.kh/passenger_train";
+function add(from,to,operator,type,times,source,date="Jízdní řád",arrival=null){for(const [i,t] of times.split(" ").entries()){if(!t)continue;dep[from].push({to,operator,type,t,source,date,arrival:arrival?arrival.split(" ")[i]:null});}}
+const gi=(f,t,tm,type="Autobus")=>add(f,t,"Giant Ibis",type,tm,giant);
+gi("Phnom Penh","Siem Reap","08:45 09:45 12:30");gi("Siem Reap","Phnom Penh","08:45 09:45 12:30");
+gi("Phnom Penh","Siem Reap","22:30 23:00","Spací autobus");gi("Siem Reap","Phnom Penh","22:00 22:30","Spací autobus");
+gi("Phnom Penh","Battambang","08:45");gi("Battambang","Phnom Penh","08:45");
+gi("Siem Reap","Battambang","08:30 13:30");gi("Battambang","Siem Reap","08:30 13:30");
+gi("Phnom Penh","Kampot","08:00 14:45");gi("Kampot","Phnom Penh","08:30 14:45 19:00");
+gi("Phnom Penh","Kep","08:00 14:45");gi("Kep","Phnom Penh","07:30 13:45");
+gi("Phnom Penh","Sihanoukville","07:45");gi("Sihanoukville","Phnom Penh","13:30 19:00");
+gi("Phnom Penh","Ho Chi Minh City (Vietnam)","04:45 08:00 09:45");
+gi("Siem Reap","Ho Chi Minh City (Vietnam)","22:00","Noční autobus");
+gi("Siem Reap","Sihanoukville","22:00","Noční autobus");gi("Sihanoukville","Siem Reap","19:00","Noční autobus");
+gi("Siem Reap","Kampot","22:30","Noční autobus");gi("Kampot","Siem Reap","19:00","Noční autobus");
+function rail(stops,source){for(let i=0;i<stops.length-1;i++){let [f,ar,dt]=stops[i];add(f,stops[stops.length-1][0],"Royal Railway","Vlak",dt,source,"Denní jízdní řád",stops[stops.length-1][1]);dep[f][dep[f].length-1].stops=stops.slice(i+1).map(s=>s[0]+" "+s[1]).join(" · ");}}
+rail([["Phnom Penh","", "07:00"],["Takeo","08:50","09:00"],["Kep","10:39","10:50"],["Kampot","11:12","11:15"],["Sihanoukville","13:49",""]],trainS);
+rail([["Sihanoukville","","14:00"],["Kampot","16:12","16:15"],["Kep","16:37","16:48"],["Takeo","18:27","18:30"],["Phnom Penh","20:42",""]],trainN);
+add("Phnom Penh","Battambang","Royal Railway","Vlak","06:40","https://cambodiatrains.info/phnom-penh-to-battambang-by-train/","Denní jízdní řád","13:38");
+add("Battambang","Phnom Penh","Royal Railway","Vlak","15:00","https://cambodiatrains.info/battambang-to-phnom-penh-by-train/","Denní jízdní řád","22:42");
+add("Pursat","Battambang","Royal Railway","Vlak","11:00","https://cambodiatrains.info/travel-from-pursat-to-battambang/","Denní jízdní řád","13:34");
+const route=(f,t,op,type,times,path,date="19. 12. 2026",arr=null)=>add(f,t,op,type,times,cb+path+"/",date,arr);
+const sample=(f,t,op,type,times,path,arr)=>route(f,t,op,type,times,path,"19. 12. 2026",arr);
+route("Phnom Penh","Battambang","Virak Buntham","Spací autobus","00:30","phnom-penh-to-battambang","18. 12. 2026","07:00");
+route("Phnom Penh","Battambang","Cambolink21","Minibus","06:35 09:05","phnom-penh-to-battambang","18. 12. 2026","11:05 13:35");
+route("Phnom Penh","Battambang","Mekong Flash Travel","Minibus","07:00","phnom-penh-to-battambang","18. 12. 2026","12:00");
+route("Phnom Penh","Battambang","Capitol","Minibus","08:00","phnom-penh-to-battambang","18. 12. 2026","13:00");
+route("Phnom Penh","Battambang","Saly VIP","Minibus","08:30","phnom-penh-to-battambang","18. 12. 2026","13:15");
+route("Phnom Penh","Battambang","Larryta","Minibus","09:00","phnom-penh-to-battambang","18. 12. 2026","13:30");
+const b1="https://cambodiatrains.info/phnom-penh-to-battambang-by-train/";
+add("Phnom Penh","Battambang","Virak Buntham","Autobus / minibus","06:30 07:00 08:00 08:30 09:00 09:30 10:30 11:30 12:30 13:30 14:30 15:30 16:00 17:00 18:00 18:30 21:00 21:30 22:30 23:00 23:15 23:30",b1,"Nabídka jízdního řádu");
+add("Battambang","Phnom Penh","Cambolink21","Autobus / minibus","00:00 07:00 07:05 07:30 08:00 08:30 09:00 09:25 10:00 10:10 10:30 11:00 11:30 12:00 12:30 13:00 13:10 13:30 14:00 14:30 15:00 15:30 16:00 16:30 17:00 17:30 18:00 18:30 19:00 19:30 22:30 23:00 23:30 23:55","https://cambodiatrains.info/battambang-to-phnom-penh-by-train/","Nabídka jízdního řádu");
+route("Phnom Penh","Siem Reap","Olongpich","Autobus","00:00","phnom-penh-to-siem-reap","21. 12. 2026","06:30");
+for(const [op,t,type,ar] of [["Cambolink21","06:06","Minibus","11:36"],["RA Express","07:00","Autobus","12:45"],["Go Ho Travel","07:30","Autobus","13:30"],["Larryta","08:00","Minibus","14:00"],["Capitol","08:30","Minibus","14:30"],["Virak Buntham","09:00","Minibus","14:45"]])route("Phnom Penh","Siem Reap",op,type,t,"phnom-penh-to-siem-reap","21. 12. 2026",ar);
+const bt="battambang-to-siem-reap";
+sample("Battambang","Siem Reap","EVGo","Minibus","06:00",bt,"09:00");sample("Battambang","Siem Reap","Capitol","Minibus","07:00",bt,"11:00");
+sample("Battambang","Siem Reap","Cambolink21","Minibus","07:35 09:05 09:35 14:35 15:05 15:35 16:05 17:05 17:35 19:05 20:05 21:05",bt);
+sample("Battambang","Siem Reap","Virak Buntham","Autobus","08:15 18:30",bt,"11:30 21:45");
+route("Battambang","Poipet","Cambolink21","Minibus","00:05 14:05 15:05 16:05 17:35 18:05 18:35 19:05 20:05 21:05 22:05 23:05","battambang-to-poipet","12. 12. 2026");
+route("Battambang","Poipet","Cambolink21","Noční autobus","03:05","battambang-to-poipet","12. 12. 2026","05:05");
+route("Battambang","Poipet","Saly VIP","Minibus","13:45 16:45 20:45","battambang-to-poipet","12. 12. 2026");
+route("Battambang","Poipet","Capitol","Autobus","16:00","battambang-to-poipet","12. 12. 2026","19:30");
+sample("Poipet","Battambang","Různí dopravci","První a poslední odjezd","06:00 22:30","poipet-to-battambang");
+sample("Poipet","Sihanoukville","Různí dopravci","První a poslední odjezd","00:00 21:00","poipet-to-sihanoukville");
+sample("Phnom Penh","Kampong Cham","Virak Buntham","Minibus","06:00","phnom-penh-to-kampong-cham","08:00");
+sample("Phnom Penh","Kampong Cham","Virak Buntham","Autobus","07:00","phnom-penh-to-kampong-cham","09:00");
+sample("Phnom Penh","Kampong Cham","Airbus","Autobus","07:00 08:15","phnom-penh-to-kampong-cham","09:15 10:15");
+sample("Phnom Penh","Kampong Cham","Lana Express","Minibus","07:30","phnom-penh-to-kampong-cham","11:00");
+sample("Phnom Penh","Kampong Cham","Namo Angkor","Minibus","08:00","phnom-penh-to-kampong-cham","11:00");
+sample("Kampong Cham","Phnom Penh","Cambolink21","Noční autobus","02:30 03:00","kampong-cham-to-phnom-penh","05:00 05:30");
+sample("Kampong Cham","Phnom Penh","Virak Buntham","Autobus / minibus","05:30 07:00 08:00 09:00","kampong-cham-to-phnom-penh","07:30 09:00 10:00 11:00");
+sample("Phnom Penh","Kratie","Různí dopravci","První a poslední odjezd","06:30 23:00","phnom-penh-to-kratie");
+sample("Kratie","Phnom Penh","Virak Buntham","Spací autobus","00:00 00:30 23:55","kratie-to-phnom-penh","05:30 05:30 05:00");
+sample("Kratie","Phnom Penh","Lana Express","Spací autobus","00:15","kratie-to-phnom-penh","05:15");
+sample("Kratie","Phnom Penh","Lana Express","Minibus","09:30 10:30 12:00","kratie-to-phnom-penh","14:30 15:30 16:00");
+sample("Kratie","Phnom Penh","Virak Buntham","Autobus","07:00 08:00 10:00 10:15 11:00 14:00 15:30 17:00","kratie-to-phnom-penh");
+sample("Kratie","Phnom Penh","Mekong Flash Travel","Minibus","07:15","kratie-to-phnom-penh","13:15");
+sample("Kratie","Phnom Penh","Airbus","Autobus","12:45 16:30","kratie-to-phnom-penh","17:15 20:00");
+sample("Stung Treng","Kampong Cham","Cambolink21","Noční autobus","22:30 23:00","stung-treng-to-kampong-cham","02:30 03:00");
+sample("Stung Treng","Kampong Cham","Lana Express","Minibus","07:30","stung-treng-to-kampong-cham");
+sample("Stung Treng","Kampong Cham","Lana Express","Spací autobus","21:30","stung-treng-to-kampong-cham");
+sample("Stung Treng","Kampong Cham","Virak Buntham","Autobus","08:00 14:30","stung-treng-to-kampong-cham");
+sample("Stung Treng","Kampong Cham","Seng Horn 168","Minibus","08:15 14:15","stung-treng-to-kampong-cham");
+sample("Stung Treng","Kampong Cham","Namo Angkor","Minibus","08:30","stung-treng-to-kampong-cham");
+const v=(f,t,op,type,tm,link)=>add(f,t,op,type,tm,link,"Ukázkový jízdní řád");
+const lana=operators+"lana-express/",c21=operators+"cambolink21-express/",namo=operators+"namo-angkor-travel/";
+v("Phnom Penh","Banlung","Lana Express","Autobus","19:30",lana);v("Phnom Penh","Banlung","Cambolink21","Autobus","20:00 20:30",c21);v("Phnom Penh","Banlung","Namo Angkor","Minibus","11:00",namo);
+v("Banlung","Phnom Penh","Lana Express","Autobus / minibus","07:00 19:15",lana);v("Banlung","Phnom Penh","Cambolink21","Autobus","20:00 20:30",c21);
+v("Banlung","Stung Treng","Lana Express","Autobus / minibus","06:30 19:15",lana);v("Banlung","Stung Treng","Cambolink21","Autobus","20:00 20:30",c21);
+v("Stung Treng","Banlung","Lana Express","Autobus / minibus","03:30 13:00",lana);v("Stung Treng","Banlung","Cambolink21","Autobus","02:30",c21);
+v("Kratie","Stung Treng","Lana Express","Autobus / minibus","00:15 12:00",lana);v("Stung Treng","Kratie","Lana Express","Autobus / minibus","07:30 21:30",lana);
+v("Banlung","Kratie","Lana Express","Autobus / minibus","07:00 19:15",lana);
+v("Kampong Cham","Banlung","Lana Express","Autobus","22:30",lana);
+v("Phnom Penh","Pakse (Laos)","Namo Angkor","Autobus","20:00",namo);v("Phnom Penh","Vientiane (Laos)","Namo Angkor","Autobus","20:00",namo);
+v("Kratie","Pakse (Laos)","Lana Express","Autobus / minibus","00:15 12:00",lana);
+v("Preah Vihear","Siem Reap","Lana Express","Autobus / minibus","13:00",lana);v("Siem Reap","Preah Vihear","Seng Horn 168","Minibus","07:45",lana);
+v("Sen Monorom","Phnom Penh","Namo Angkor","Minibus","08:00",namo);
+v("Kampot","Kep","Ekareach","Minibus","09:30 11:30 12:30 15:30 19:30 20:00",cb+"battambang-to-kampot/");
+v("Kampot","Sihanoukville","Ekareach","Minibus","08:30 11:30",cb+"battambang-to-kampot/");
+v("Pursat","Battambang","Saly VIP","Autobus / minibus","01:30 02:05 03:00 10:30 11:00 11:30 12:30 13:30 14:30 15:30 16:30 17:30 19:30","https://cambodiatrains.info/travel-from-pursat-to-battambang/");
+v("Sihanoukville","Battambang","Sovan Rithy","Autobus","08:00 10:30 11:00 11:30 12:45 13:45 14:30 16:45 17:30","https://cambodiatrains.info/travel-from-sihanoukville-to-battambang/");
+v("Sihanoukville","Phnom Penh","Larryta","Minibus","07:00 09:00 11:00 13:00 14:00 15:00 17:00 19:00",cb+"poipet-to-sihanoukville/");
+v("Sihanoukville","Siem Reap","Larryta","Spací autobus","08:10",cb+"poipet-to-sihanoukville/");v("Sihanoukville","Siem Reap","Larryta","Noční autobus","21:05",cb+"poipet-to-sihanoukville/");
+
+
+(function incorporateExistingSchedules(){
+ const D=window.INDOCHINA_DATA;
+ if(!D?.services||!D?.city||!D?.sourceCatalog)return;
+ const allowed=new Set([...Object.keys(cities),"Mondulkiri (Sen Monorom)","Siem Reap Airport","Kampong Thom","Kampong Chhnang","Koh Kong","Svay Rieng","Bavet","Banteay Meanchey (oblast Sisophon)","Sampov Loun","Bavel","Boeung Trakoun","Thma Puok","Malai","Pailin","Prey Veng","Neak Loeung","Svay Antor","Kampong Speu","Oddar Meanchey (oblast Samraong)","Kirirom (oblast)","Techo Airport","Anlong Veng"]);
+ const canonical=n=>n==="Mondulkiri (Sen Monorom)"?"Sen Monorom":n;
+ const fmt=m=>String(Math.floor(m%1440/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+ const today=new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+ const type={rail:"Vlak",sleeperRail:"Lůžkový vlak",bus:"Autobus",van:"Minibus",sleeperBus:"Spací autobus",nightBus:"Noční autobus",airport:"Letištní autobus"};
+ const seen=new Set(),norm=s=>String(s||"").toLowerCase().replace(/transport|express|company|co\./g,"").replace(/vireak/g,"virak").replace(/[^a-z0-9]/g,"");
+ const key=(f,t,op,tm)=>[canonical(f),canonical(t).replace(" City (Vietnam)",""),norm(op),tm].join("|");
+ for(const x of D.services){
+  if(x.suspended||!type[x.mode]||!Array.isArray(x.calls)||x.calls.length<2)continue;
+  const offers=Array.isArray(x.offers)?x.offers:[];
+  let day=today< x.from?x.from:today;
+  if(!day||!x.from||!x.to||day>x.to)continue;
+  for(let n=0;n<7;n++){
+   const wd=new Date(day+"T00:00:00Z").getUTCDay();
+   if(!x.weekdays||x.weekdays.includes(wd)||offers.some(o=>o.date===day)||x.confirmedDates?.includes(day))break;
+   day=new Date(Date.parse(day+"T00:00:00Z")+86400000).toISOString().slice(0,10);
+  }
+  if(day>x.to)continue;
+  const offer=offers.find(o=>o.date===day);
+  const source=(D.sourceCatalog[offer?.src]||D.sourceCatalog[x.src])?.[1];
+  if(typeof source!=="string"||!/^https:\/\//.test(source))continue;
+  const end=x.calls.at(-1),arrival=Number.isFinite(offer?.end)?offer.end:end[1];
+  for(let i=0;i<x.calls.length-1;i++){
+   const call=x.calls[i],f=canonical(call[0]);
+   if(!allowed.has(call[0])||!Number.isInteger(call[2])||call[2]<0)continue;
+   const loc=D.city[call[0]];
+   if(!cities[f]&&Array.isArray(loc)&&loc.length===2&&loc.every(Number.isFinite)){cities[f]=loc;dep[f]=[]}
+   if(!dep[f])continue;
+   const t=fmt(call[2]),to=canonical(end[0]);
+   const k=key(f,to,x.operator,t);
+   if(seen.has(k))continue;seen.add(k);
+   const date=day.split("-").reverse().join(". ");
+   const status=offer?"Rezervační snímek "+date:x.quality==="timetable"?"Jízdní řád · "+date:"Vzorek jízdního řádu · "+date;
+   const row={to,operator:x.operator,type:type[x.mode],t,source,date:status,arrival:Number.isInteger(arrival)&&!x.approxArrival?fmt(arrival):null};
+   if(x.calls.length>2)row.stops=x.calls.slice(i+1).map(c=>c[0]+" "+fmt(c[1])).join(" · ");
+   const ix=dep[f].findIndex(r=>key(f,r.to,r.operator,r.t)===k);
+   if(ix>=0){if(offer)dep[f][ix]=row;continue}
+   dep[f].push(row);
+  }
+ }
+})();
+</script><script>"use strict";
+const map=document.getElementById("map"),tiles=document.getElementById("tiles"),canvas=document.getElementById("fallback"),points=document.getElementById("points"),sheet=document.getElementById("sheet"),schedule=document.getElementById("schedule"),clock=document.getElementById("clock");
+add("Pursat","Phnom Penh","Royal Railway","Vlak","18:00","https://southeastasiatrains.com/cambodia-northern-line-timetable/","Denní jízdní řád (ověř čas)","22:00");
+const railCities=new Set(["Phnom Penh","Battambang","Pursat","Mong Russei","Takeo","Kep","Kampot","Sihanoukville"]);
+const minor=new Set(["Kep","Takeo","Mong Russei","Preah Vihear","Pursat"]);
+const merc=(lat,lon)=>[(lon+180)/360,(1-Math.asinh(Math.tan(lat*Math.PI/180))/Math.PI)/2];
+let zoom=7,center=merc(12.38,104.83),width=0,height=0,selected=null,frame=0;
+for(const c of Object.keys(cities)){if(!["Phnom Penh","Siem Reap","Battambang","Sihanoukville","Kampot","Poipet","Kampong Cham","Kratie","Stung Treng","Banlung","Sen Monorom"].includes(c))minor.add(c);if(dep[c].some(r=>r.type.includes("vlak")||r.type==="Vlak"))railCities.add(c)}
+const pins={};const cache=new Map();const stationInfo={};
+const primaryRail={"Phnom Penh":[11.5725,104.9167],"Pursat":[12.53779,103.9057],"Mong Russei":[12.76929,103.44039],"Battambang":[13.09793,103.1944],"Takeo":[10.99915,104.75073],"Kep":[10.55031,104.32256],"Kampot":[10.62701,104.18911],"Sihanoukville":[10.64367,103.51542]};
+for(const [name,loc] of Object.entries(cities)){const b=document.createElement("button");b.type="button";b.className="pin"+(railCities.has(name)?" train":"")+(minor.has(name)?" secondary":"");b.setAttribute("aria-label","Odjezdy: "+name);b.innerHTML='<span class="dot"></span><span class="name"></span>';b.querySelector(".name").textContent=name;b.addEventListener("pointerdown",e=>e.stopPropagation());b.addEventListener("click",e=>{e.stopPropagation();openCity(name)});points.append(b);pins[name]={b,p:merc(...loc)}}
+function world(){return 256*Math.pow(2,zoom)}
+function xy(p){const n=world();return [(p[0]-center[0])*n+width/2,(p[1]-center[1])*n+height/2]}
+function resize(first=false){width=map.clientWidth;height=map.clientHeight;const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=width*dpr;canvas.height=height*dpr;canvas.style.width=width+"px";canvas.style.height=height+"px";if(first){const ll=merc(10.2,102.2),ur=merc(14.25,107.8);zoom=Math.max(5,Math.min(8,Math.log2(Math.min((width-40)/Math.abs(ur[0]-ll[0]),(height-150)/Math.abs(ur[1]-ll[1]))/256)));center=[(ll[0]+ur[0])/2,(ll[1]+ur[1])/2]};render()}
+const country=[[10.48,104.43],[10.49,104.8],[10.85,105.15],[10.98,105.08],[11.13,105.86],[11.53,105.85],[11.62,106.36],[12.32,106.65],[12.56,107.54],[13.46,107.51],[13.73,107.61],[14.12,107.4],[14.43,106.08],[14.35,105.17],[14.33,104.47],[14.37,103.3],[13.58,102.33],[12.89,102.49],[12.62,102.78],[12.07,102.75],[11.7,102.92],[11.22,103.02],[10.79,103.52],[10.52,103.56],[10.49,104.1]];
+function poly(ctx,list,fill,stroke){ctx.beginPath();list.forEach((v,i)=>{const [x,y]=xy(merc(...v));i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=stroke;ctx.lineWidth=1.6;ctx.stroke()}
+function base(){let c=canvas.getContext("2d");c.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);c.fillStyle="#e9eee6";c.fillRect(0,0,width,height);poly(c,[[8,101],[8,105.1],[10.45,104.45],[10.49,104.1],[10.52,103.56],[10.79,103.52],[11.22,103.02],[11.7,102.92],[12.07,102.75],[12.2,101]],"#c9e2ef","#a6cfdf");poly(c,country,"#eff4e5","#9cba98");poly(c,[[12.31,104.28],[12.65,103.93],[12.97,103.67],[13.18,103.63],[13.37,103.49],[13.27,103.9],[13.07,104.1],[12.78,104.3]],"#afd5e5","#afd5e5");c.fillStyle="#66816e";c.font="600 13px system-ui";let pos=xy(merc(13.45,104.42));c.fillText("KAMBODŽA",...pos);let q=xy(merc(10.05,102.6));c.fillStyle="#6a9aab";c.fillText("Thajský záliv",...q);c.font="11px system-ui";c.fillStyle="#61766b";for(const [name,lat,lon] of [["THAJSKO",14.75,102.7],["LAOS",14.72,106.2],["VIETNAM",11.92,107.75]])c.fillText(name,...xy(merc(lat,lon)))}
+function render(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw)}
+function draw(){loadStops();base();const z=Math.max(3,Math.min(14,Math.floor(zoom))),n=2**z,scale=2**(zoom-z),tile=256*scale,ox=width/2-center[0]*n*tile,oy=height/2-center[1]*n*tile;
+const left=Math.floor(-ox/tile),right=Math.floor((width-ox)/tile),top=Math.floor(-oy/tile),bottom=Math.floor((height-oy)/tile);const used=new Set();
+for(let x=left;x<=right;x++)for(let y=top;y<=bottom;y++){if(y<0||y>=n)continue;const key=z+"/"+x+"/"+y;used.add(key);let im=cache.get(key);if(!im){im=document.createElement("img");im.alt="";im.draggable=false;im.onload=()=>im.classList.add("loaded");im.onerror=()=>{im.style.display="none"};im.src="https://tile.openstreetmap.org/"+z+"/"+((x%n+n)%n)+"/"+y+".png";tiles.append(im);cache.set(key,im)}im.style.width=(tile+.6)+"px";im.style.height=(tile+.6)+"px";im.style.transform="translate("+(ox+x*tile)+"px,"+(oy+y*tile)+"px)"}
+for(const [key,im] of cache)if(!used.has(key)){cache.delete(key);im.remove()}
+for(const [name,{b,p}] of Object.entries(pins)){const [x,y]=xy(p);b.style.left=x+"px";b.style.top=y+"px";b.hidden=x< -35||x>width+20||y< -20||y>height+20||(stationInfo[name]&&zoom<(stationInfo[name].primary?9:stationInfo[name].rail?9.5:11));b.classList.toggle("secondary",stationInfo[name]?true:minor.has(name)&&zoom<8.2);b.classList.toggle("active",name===selected)}
+}
+function openCity(name,onlyRail=false,title=name){selected=name;document.getElementById("city").textContent=title;sheet.classList.add("open");schedule.replaceChildren();let rows=[...dep[name]].filter(r=>!onlyRail||r.type==="Vlak"||r.type==="Lůžkový vlak").sort((a,b)=>a.t.localeCompare(b.t)||a.to.localeCompare(b.to));let intro=document.createElement("div");intro.className="section";intro.textContent="Plánované odjezdy · "+rows.length+" záznamů";schedule.append(intro);if(!rows.length){let e=document.createElement("p");e.className="empty";e.textContent="Přesné odjezdy z této stanice nemám ověřené. Aktuální informace najdeš u Royal Railway.";schedule.append(e)}
+for(const r of rows){let row=document.createElement("div");row.className="trip";let time=document.createElement("div");time.className="time";time.textContent=r.t;let detail=document.createElement("div"),destination=document.createElement("div");destination.className="destination";destination.textContent=r.to;detail.append(destination);let meta=document.createElement("div");meta.className="meta";let tag=document.createElement("span");tag.className="tag"+(r.type==="Vlak"?" rail":/Noční|Spací/.test(r.type)?" night":"");tag.textContent=r.type;meta.append(tag,document.createTextNode(r.operator));detail.append(meta);let info=document.createElement("div");info.className="meta";info.textContent=(r.arrival?"Příjezd "+r.arrival+(r.arrival<r.t?" (+1 den)":"")+" · ":"")+r.date+" · ";let a=document.createElement("a");a.href=r.source;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Ověřit";info.append(a);detail.append(info);if(r.stops){let st=document.createElement("div");st.className="meta";st.textContent=r.stops;detail.append(st)}row.append(time,detail);schedule.append(row)}
+let foot=document.createElement("div");foot.className="sourcefoot";foot.innerHTML='Tečka označuje město nebo stanici, nikoliv autobus nebo vlak. Mezinárodní osobní vlaky z Kambodže nejsou v současné době v provozu. <a href="https://cambodiatransportguide.com/train/" target="_blank" rel="noopener">Ověřit železniční síť</a>. Jde o výběr zveřejněných spojů, ne úplnou rezervaci ani živá data. Autobusy mají různé nástupní stanice. <br><a href="https://www.giantibis.com/schedule" target="_blank" rel="noopener">Giant Ibis</a> · <a href="https://cambodiabuses.co/routes/" target="_blank" rel="noopener">Všechny dostupné autobusové trasy</a> · <a href="https://www.royalrailway.com.kh/passenger_train" target="_blank" rel="noopener">Royal Railway</a>';schedule.append(foot);schedule.scrollTop=0;render()}
+function closeSheet(){selected=null;sheet.classList.remove("open");render()}document.getElementById("close").onclick=closeSheet;document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function zoomAt(newZ,x,y){const a=world();const p=[center[0]+(x-width/2)/a,center[1]+(y-height/2)/a];zoom=Math.max(4,Math.min(14,newZ));const b=world();center=[p[0]-(x-width/2)/b,p[1]-(y-height/2)/b];render()}
+map.addEventListener("wheel",e=>{e.preventDefault();zoomAt(zoom-e.deltaY*.002,e.clientX,e.clientY)},{passive:false});
+map.addEventListener("dblclick",e=>zoomAt(zoom+1,e.clientX,e.clientY));
+const active=new Map();let start=null;
+function activeState(){const vals=[...active.values()];if(vals.length>1){let a=vals[0],b=vals[1];return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}}return vals[0]?{...vals[0],d:0}:null}
+map.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;active.set(e.pointerId,{x:e.clientX,y:e.clientY});map.setPointerCapture(e.pointerId);start=activeState();map.classList.add("drag")});
+map.addEventListener("pointermove",e=>{if(!active.has(e.pointerId))return;active.set(e.pointerId,{x:e.clientX,y:e.clientY});const n=activeState();if(start&&n){if(n.d&&start.d){zoomAt(zoom+Math.log2(n.d/start.d),start.x,start.y)}let w=world();center=[center[0]-(n.x-start.x)/w,Math.max(.05,Math.min(.95,center[1]-(n.y-start.y)/w))];render()}start=n});
+function end(e){active.delete(e.pointerId);start=activeState();if(!active.size)map.classList.remove("drag")}
+map.addEventListener("pointerup",end);map.addEventListener("pointercancel",end);map.addEventListener("lostpointercapture",end);
+
+function makeStationPin(id,loc,name,rail,primary){
+ if(pins[id])return;
+ const b=document.createElement("button");b.type="button";b.className="pin secondary stop"+(rail?" train":"")+(primary?" station":"");b.setAttribute("aria-label",name);b.innerHTML='<span class="dot"></span><span class="name"></span>';b.querySelector(".name").textContent=name;
+ b.addEventListener("pointerdown",e=>e.stopPropagation());b.addEventListener("click",e=>{e.stopPropagation();if(primary){openCity(primary,true,name);selected=id;render()}else{selected=id;showStop(id,name,rail);render()}});
+ points.append(b);pins[id]={b,p:merc(...loc)};stationInfo[id]={rail,primary};
+}
+function showStop(id,name,rail){
+ document.getElementById("city").textContent=name;sheet.classList.add("open");schedule.replaceChildren();
+ const q=document.createElement("p");q.className="small";q.textContent=rail?"Železniční stanice podle OpenStreetMap. Zastavení osobních vlaků a přesný čas zde není ověřen.":"Autobusová zastávka podle OpenStreetMap. Nemám zde ověřené odjezdy ani aktuální zpoždění; otevři hlavní tečku města pro dostupné dálkové jízdní řády.";schedule.append(q);
+ const a=document.createElement("a");a.textContent="Poloha a informace v OpenStreetMap";a.href="https://www.openstreetmap.org/"+id.replace("osm:","");a.target="_blank";a.rel="noopener noreferrer";schedule.append(a);
+ if(rail){const p=document.createElement("p");p.innerHTML='<a href="https://www.royalrailway.com.kh/passenger_train" target="_blank" rel="noopener">Royal Railway – informace o vlacích</a>';schedule.append(p)}else{const p=document.createElement("p");p.innerHTML='<a href="https://play.google.com/store/apps/details?id=kh.gov.ppcba.citybus" target="_blank" rel="noopener">Oficiální aplikace Phnom Penh City Bus</a>';schedule.append(p)}
+}
+for(const [city,loc] of Object.entries(primaryRail))makeStationPin("station:"+city,loc,city+" · Railway Station",true,city);
+let osmLoaded=false,osmLoading=false,osmFailed=false;
+async function loadStops(){
+ if(osmLoaded||osmLoading||osmFailed||zoom<9)return;osmLoading=true;
+ const status=document.getElementById("stop-status");status.textContent="Načítám zastávky z OpenStreetMap…";
+ const query='[out:json][timeout:35];area["ISO3166-1"="KH"]["admin_level"="2"]->.kh;(nwr["highway"="bus_stop"](area.kh);nwr["amenity"="bus_station"](area.kh);nwr["public_transport"="platform"]["bus"="yes"](area.kh);nwr["public_transport"="stop_position"]["bus"="yes"](area.kh);nwr["railway"~"^(station|halt)$"](area.kh););out center tags;';
+ for(const endpoint of ["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter"]){
+  const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),45000);
+  try{
+   const r=await fetch(endpoint+"?data="+encodeURIComponent(query),{signal:ctrl.signal});if(!r.ok)throw Error("HTTP "+r.status);const json=await r.json();if(!Array.isArray(json.elements)||json.remark)throw Error("Incomplete dataset");
+   let count=0;for(const e of json.elements){
+    const tag=e.tags||{},lat=e.lat??e.center?.lat,lon=e.lon??e.center?.lon;if(!Number.isFinite(lat)||!Number.isFinite(lon))continue;
+    const rail=tag.railway==="station"||tag.railway==="halt";if(rail&&Object.values(primaryRail).some(p=>Math.hypot(p[0]-lat,p[1]-lon)<.008))continue;
+    const name=tag["name:en"]||tag.name||tag.ref||(rail?"Railway station":"Bus stop");
+    makeStationPin("osm:"+e.type+"/"+e.id,[lat,lon],name,rail,null);count++;
+   }
+   osmLoaded=true;status.textContent=count.toLocaleString("cs-CZ")+" mapových zastávek · bez zaručených odjezdů";render();break;
+  }catch(error){}finally{clearTimeout(timeout)}
+ }
+ osmLoading=false;if(!osmLoaded){osmFailed=true;status.textContent="Podrobné zastávky OSM se nepodařilo načíst."}
+}
+
+function updateClock(){clock.textContent=new Intl.DateTimeFormat("cs-CZ",{timeZone:"Asia/Phnom_Penh",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date())+" KH"}updateClock();setInterval(updateClock,15000);window.addEventListener("resize",()=>resize());resize(true);
+</script></body></html>
