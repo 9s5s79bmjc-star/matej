@@ -22,7 +22,7 @@ function routePosition(d,t,j,n){const calls=t[7],s=d.stops[calls[j][0]],points=d
 // Terminal coordinates: Mapy.com, Czech-Transport.com, StudentAgencyBus.com, Mobilitat Penedes.
 const twStops={"zrh":["Zürich Sihlquai",47.3808811,8.5373958],"bern":["Bern Neufeld",46.96345,7.433736],"gir":["Girona Bus Station",41.978738,2.817465],"bcn":["Barcelona Nord",41.39401,2.18225],"bas":["Basel SBB – Meret Oppenheim-Strasse",47.5463,7.58782],"lux":["Luxembourg P&R Bouillon",49.6001625,6.10476922],"bru":["Brussels Nord",50.861057,4.360057],"rot":["Rotterdam Centraal",51.923599,4.466372],"ams":["Amsterdam Sloterdijk",52.3898239,4.83834266]};
 const twPatterns={"south":[["zrh",1170,1170],["bern",1260,1275],["gir",1890,1905],["bcn",2025,2025]],"southReturn":[["bcn",1170,1170],["gir",1290,1305],["bern",1920,1935],["zrh",2025,2025]],"north":[["zrh",1290,1290],["bas",1365,1380],["lux",1620,1635],["bru",1815,1830],["rot",1935,1950],["ams",2055,2055]],"northReturn":[["ams",1200,1200],["rot",1275,1290],["bru",1395,1410],["lux",1555,1570],["bas",1845,1860],["zrh",1960,1960]]};
-const twTrips=[["2026-12-17","south",false],["2026-12-17","north",false],["2026-12-19","south",true],["2026-12-20","southReturn",true],["2026-12-20","northReturn",true],["2026-12-21","north",true],["2027-03-04","south",true]];
+const twTrips=[["2026-12-17","south",false],["2026-12-17","north",false],["2026-12-19","south",true],["2026-12-19","north",true],["2026-12-20","southReturn",true],["2026-12-20","northReturn",true],["2026-12-21","north",true],["2027-03-04","south",true]];
 const twActive=new Map();
 const twLabel='Twiliner – spací autobusy, ověřené jednotlivé dny';
 let twEstimates=new Map(),twGpsLast=0,twGpsBusy=false;
@@ -51,7 +51,7 @@ function twilinerRows(now=Date.now()/1000){
     let j=0;while(j<calls.length-1&&now>=calls[j+1].a)j++;
     const p=calls[j].stop,next=calls[Math.min(j+1,calls.length-1)].stop[0];
     const id='twiliner-confirmed|'+date+'|'+pattern,head=calls.at(-1).stop[0];
-    const quality='Poslední plánovaná zastávka dle JŘ, nikoli poloha GPS. Mezilehlé časy dle palubního jízdního řádu; termín z rezervačního systému 17.12.2026. '+(bookable?'Při kontrole byl spoj nabízen.':'Spoj měl zobrazený jízdní řád, rezervace byla nedostupná; skutečný provoz neověřen.');
+    const quality='Poslední plánovaná zastávka dle JŘ, nikoli poloha GPS. Mezilehlé časy dle palubního jízdního řádu; termín z rezervačního systému 17.–18.12.2026. '+(bookable?'Při kontrole byl spoj nabízen.':'Spoj měl zobrazený jízdní řád, rezervace byla nedostupná; skutečný provoz neověřen.');
     result.push({id,lat:p[1],lon:p[2],cat:'sleeperbus',delay:null,next,source:'twiliner-confirmed',quality});
     twActive.set(id,{id,route:['Twiliner',calls[0].stop[0]+' – '+head,'Twiliner','bus'],head,short:'',source:'twiliner-confirmed',cat:'sleeperbus',next,delay:null,estimatedDelay:twEstimate(id,now),prediction:null,interval:false,zone:'Europe/Zurich',quality,stops:calls.map(c=>[c.stop[0],c.a,c.d,''])});
   }
@@ -60,12 +60,51 @@ function twilinerRows(now=Date.now()/1000){
 }
 
 
+// Official public RegioJet booking-search snapshot; dated trips only.
+// Never infer a daily recurrence or a GPS position from a reservation result.
+let bookingData=null,bookingBusy=false,bookingLast=0;
+const bookingActive=new Map();
+async function readBooking(){
+  if(bookingBusy||Date.now()-bookingLast<300000)return;
+  bookingBusy=true;bookingLast=Date.now();
+  try{
+    for(const url of ['./svycarsko-rezervace.json?v=1','https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/svycarsko-rezervace.json']){
+      try{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const data=await r.json();if(Array.isArray(data.records)){bookingData=data;break}}catch(e){}
+    }
+  }finally{bookingBusy=false}
+}
+function bookingRows(now=Date.now()/1000){
+  if(!bookingData)readBooking();
+  bookingActive.clear();
+  const result=[];
+  for(const rec of bookingData?.records||[]){
+    if(rec.mode!=='bus'||!Array.isArray(rec.stops)||rec.stops.length<2)continue;
+    const calls=rec.stops.map(s=>({...s,a:Date.parse(s.arrival)/1000,d:Date.parse(s.departure)/1000}));
+    if(calls.some(s=>!Number.isFinite(s.a)||!Number.isFinite(s.d)||!Number.isFinite(s.lat)||!Number.isFinite(s.lon)))continue;
+    if(now<calls[0].d||now>calls.at(-1).a+180)continue;
+    let j=0;while(j<calls.length-1&&now>=calls[j+1].a)j++;
+    const p=calls[j],next=calls[j+1];
+    // No geometry: show a Swiss stop only after its published time. Don't pin a
+    // bus for hours to the last Swiss stop after it is scheduled onward abroad.
+    if(p.country!=='CH'||(!next&&now>p.a+180)||(next&&next.country!=='CH'&&now>p.d+600))continue;
+    // Suppress a matching direct CIS trip if that independent source becomes available.
+    if([...active.values()].some(t=>t.source==='ch-cz-coach'&&/regiojet|student agency/i.test(t.route?.join(' ')||'')&&t.stops.some(c=>Math.abs(c[1]-p.a)<=120&&c[0].toLowerCase().includes(p.city.toLowerCase()))))continue;
+    const id='ch-regiojet-booking|'+rec.id,head=calls[0].city+' – '+calls.at(-1).city,
+      cat=nightRun(calls[0].d,calls.at(-1).a)?'nightcoach':'intlcoach',
+      nextName=next?next.city+' · '+next.name:p.city+' · '+p.name,
+      quality='Rezervační jízdní řád RegioJet (ověřeno 18.12.2026). Tečka je poslední plánovaná švýcarská zastávka, nikoli GPS. Časy jsou zveřejněné odjezdy nebo příjezdy; zpoždění neznámé. '+(rec.bookable?'Spoj byl při kontrole nabízen.':'Jízdní řád zobrazen, stav rezervace nebyl dostupný; provoz nepotvrzen.');
+    result.push({id,lat:p.lat,lon:p.lon,cat,delay:null,next:nextName,source:'ch-regiojet-booking',title:'RegioJet',head,quality});
+    bookingActive.set(id,{id,route:['RegioJet',head,rec.agency,'bus'],head,short:'',source:'ch-regiojet-booking',cat,next:nextName,delay:null,prediction:null,interval:false,zone:'Europe/Zurich',quality,stops:calls.map(s=>[s.city+' · '+s.name,s.a,s.d,''])});
+  }
+  return result;
+}
+
 async function live(){if(rtBusy2)return;rtBusy2=true;try{const r=await fetch('https://global.api.flixbus.com/gis/v1/gtfs-rt/flavour/generic/region/eu/agency/bus_train/trip-update',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('HTTP '+r.status);const m=parse(new Uint8Array(await r.arrayBuffer()));rtBySource.set('ch-flix',m);rtStatus=m.size?'aktualizace FlixBus dostupné':'zpoždění dálkových busů: neznámé'}catch(e){rtStatus='zpoždění dálkových busů: neznámé'}finally{rtBusy2=false;tick()}}
 let lastFail=0;
-async function load(){if(loading||Date.now()-lastFail<60000)return;loading=true;try{const key=hourKey();manifest=await fetchFile('manifest.json','json');if(!manifest.hours?.[key])throw Error('není dostupný aktuální hodinový jízdní řád');let data;const compact=manifest.coachHours?.[key];if(compact){try{data=await fetchFile(compact,'gzip')}catch(e){data=await fetchFile(manifest.hours[key],'gzip')}}else data=await fetchFile(manifest.hours[key],'gzip');datasets=data.split('\n').filter(l=>/^\{"source":"(?:ch-flix|ch-blablabus|ch-cz-coach)"/.test(l)).map(JSON.parse);hour=key;lastFail=0;tick();live()}catch(e){datasets=[];lastFail=Date.now();postMessage({rows:twilinerRows(),status:'Dálkové autobusy: zdroj momentálně nedostupný'});}finally{loading=false}}
+async function load(){if(loading||Date.now()-lastFail<60000)return;loading=true;try{const key=hourKey();manifest=await fetchFile('manifest.json','json');if(!manifest.hours?.[key])throw Error('není dostupný aktuální hodinový jízdní řád');let data;const compact=manifest.coachHours?.[key];if(compact){try{data=await fetchFile(compact,'gzip')}catch(e){data=await fetchFile(manifest.hours[key],'gzip')}}else data=await fetchFile(manifest.hours[key],'gzip');datasets=data.split('\n').filter(l=>/^\{"source":"(?:ch-flix|ch-blablabus|ch-cz-coach)"/.test(l)).map(JSON.parse);hour=key;lastFail=0;tick();live()}catch(e){datasets=[];lastFail=Date.now();postMessage({rows:twilinerRows().concat(bookingRows()),status:'Dálkové autobusy: zdroj momentálně nedostupný'});}finally{loading=false}}
 const swissHour=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',hour:'2-digit',hourCycle:'h23'});
 function nightRun(begin,end){for(let d=begin;d<=end;d+=3600){const hr=Number(swissHour.format(new Date(d*1000)));if(hr>=22||hr<6)return true}return false}
-function tick(){const key=hourKey();if(hour!==key){if(!loading)load();postMessage({rows:twilinerRows(),status:'Dálkové autobusy: načítám'});return}const now=Date.now()/1000,out=[];active.clear();for(const d of datasets){if(!wanted.has(d.source))continue;for(const t of d.trips){const [ri,head,short,k,date,base,interval,calls,cross,zone]=t,r=d.routes[ri];if(!r||!calls?.length)continue;const first=calls[0][2],last=calls.at(-1)[1],u=matchJP(d.source,k,date,base,interval,calls);if(u?.cancel)continue;const local=now-base,initial=Number.isFinite(u?.delay)?u.delay:0;if(local<first+initial-1800||local>last+initial+1800)continue;let j=0;while(j<calls.length-1&&local-initial>=calls[j+1][1])j++;const delay=calcDelay(u,calls,j,base),n=local-(delay??initial);if(n<first||n>last)continue;j=0;while(j<calls.length-1&&n>=calls[j+1][1])j++;const current=d.stops[calls[j][0]],to=d.stops[calls[Math.min(j+1,calls.length-1)][0]];const id=d.source+'|'+k+'|'+base;const kind=r[3]==='rail'?'intlrail':nightRun(base+first,base+last)?'nightcoach':'intlcoach';const pos=routePosition(d,t,j,n),prediction=nextPrediction(u,calls[j+1],base);if(!Number.isFinite(pos.lat)||!Number.isFinite(pos.lon))continue;out.push({id,...pos,cat:kind,delay:delay==null?null:Math.round(delay/60),next:to[0],source:d.source,title:r[0],head:head||r[1]});active.set(id,{id,route:r,head:head||r[1],short,source:d.source,cat:kind,next:to[0],delay,prediction,zone,quality:pos.quality,stops:calls.map(c=>[d.stops[c[0]][4]||d.stops[c[0]][0],base+c[1],base+c[2],d.stops[c[0]][3]])})}}
-const tw=twilinerRows(now).map(r=>({...r,title:'Twiliner',head:twActive.get(r.id)?.head}));postMessage({rows:out.concat(tw),status:(datasets.length?'Dálkoví dopravci: jízdní řád':'Dálkové spoje: žádné zdroje v hodině')+' · '+rtStatus});}
-self.onmessage=e=>{const m=e.data;if(m.type==='load')load();if(m.type==='detail'){const t=twActive.get(m.id)||active.get(m.id);if(t)postMessage({detail:t})}};
-setInterval(tick,12000);setInterval(()=>{if(hour===hourKey())live()},300000);load();
+function tick(){const key=hourKey();if(hour!==key){if(!loading)load();postMessage({rows:twilinerRows().concat(bookingRows()),status:'Dálkové autobusy: načítám'});return}const now=Date.now()/1000,out=[];active.clear();for(const d of datasets){if(!wanted.has(d.source))continue;for(const t of d.trips){const [ri,head,short,k,date,base,interval,calls,cross,zone]=t,r=d.routes[ri];if(!r||!calls?.length)continue;const first=calls[0][2],last=calls.at(-1)[1],u=matchJP(d.source,k,date,base,interval,calls);if(u?.cancel)continue;const local=now-base,initial=Number.isFinite(u?.delay)?u.delay:0;if(local<first+initial-1800||local>last+initial+1800)continue;let j=0;while(j<calls.length-1&&local-initial>=calls[j+1][1])j++;const delay=calcDelay(u,calls,j,base),n=local-(delay??initial);if(n<first||n>last)continue;j=0;while(j<calls.length-1&&n>=calls[j+1][1])j++;const current=d.stops[calls[j][0]],to=d.stops[calls[Math.min(j+1,calls.length-1)][0]];const id=d.source+'|'+k+'|'+base;const kind=r[3]==='rail'?'intlrail':nightRun(base+first,base+last)?'nightcoach':'intlcoach';const pos=routePosition(d,t,j,n),prediction=nextPrediction(u,calls[j+1],base);if(!Number.isFinite(pos.lat)||!Number.isFinite(pos.lon))continue;out.push({id,...pos,cat:kind,delay:delay==null?null:Math.round(delay/60),next:to[0],source:d.source,title:r[0],head:head||r[1]});active.set(id,{id,route:r,head:head||r[1],short,source:d.source,cat:kind,next:to[0],delay,prediction,zone,quality:pos.quality,stops:calls.map(c=>[d.stops[c[0]][4]||d.stops[c[0]][0],base+c[1],base+c[2],d.stops[c[0]][3]])})}}
+const tw=twilinerRows(now).map(r=>({...r,title:'Twiliner',head:twActive.get(r.id)?.head}));postMessage({rows:out.concat(tw,bookingRows(now)),status:(datasets.length?'Dálkoví dopravci: jízdní řád':'Dálkové spoje: žádné zdroje v hodině')+' · '+rtStatus+(bookingData?' · RegioJet: rezervační JŘ':'')});}
+self.onmessage=e=>{const m=e.data;if(m.type==='load')load();if(m.type==='detail'){const t=twActive.get(m.id)||active.get(m.id)||bookingActive.get(m.id);if(t)postMessage({detail:t})}};
+readBooking();setInterval(()=>{readBooking();tick()},12000);setInterval(()=>{if(hour===hourKey())live()},300000);load();
