@@ -8,7 +8,7 @@ const stamp=(day,m)=>Date.parse(day+"T00:00:00+07:00")+m*60000;
 const dayBack=(day,n)=>new Date(Date.parse(day+"T00:00:00Z")-n*86400000).toISOString().slice(0,10);
 const clock=m=>String(Math.floor(m%1440/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")+(m>=1440?" +"+Math.floor(m/1440)+" d":"");
 const isRail=x=>x.mode==="rail"||x.mode==="sleeperRail";
-function activeAt(now){const today=dateLocal(now),out=[];for(const x of D.services){for(let back=0;back<4;back++){const day=dayBack(today,back),os=x.offers.filter(o=>o.date===day);if(day<x.from||day>x.to||x.weekdays&&!x.weekdays.includes(new Date(day+"T00:00:00Z").getUTCDay())&&!os.length)continue;
+function activeAt(now){const today=dateLocal(now),out=[];for(const x of D.services){for(let back=0;back<4;back++){const day=dayBack(today,back),os=x.offers.filter(o=>o.date===day);if(day<x.from||day>x.to||x.weekdays&&!x.weekdays.includes(new Date(day+"T00:00:00Z").getUTCDay())&&!os.length&&!x.confirmedDates?.includes(day))continue;
 const ends=os.filter(o=>Number.isFinite(o.end)).map(o=>o.end),calls=x.calls.map(c=>[...c]);if(!isRail(x)&&ends.length){calls.at(-1)[1]=calls.at(-1)[2]=Math.max(...ends)}
 if(now<stamp(day,calls[0][2])||now>=stamp(day,calls.at(-1)[1]))continue;let last=0;for(let i=0;i<calls.length;i++)if(stamp(day,calls[i][1])<=now)last=i;let name=calls[last][0],xy=D.city[name];if(xy)out.push({x,day,os,calls,last,name,xy,quality:os.length?"booking":x.quality});}}return out;}
 function srcLink(k,label){const r=D.sourceCatalog[k];return r?'<a target="_blank" rel="noopener" href="'+esc(r[1])+'">'+esc(label||r[0])+'</a>':""}
