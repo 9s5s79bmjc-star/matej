@@ -62,39 +62,63 @@ function twilinerRows(now=Date.now()/1000){
 
 // Official public RegioJet booking-search snapshot; dated trips only.
 // Never infer a daily recurrence or a GPS position from a reservation result.
-let bookingData=null,bookingBusy=false,bookingLast=0;
+let bookingData=null,bookingBusy=false,bookingLast=0,calendarKey="",calendarRecords=[];
 const bookingActive=new Map();
 async function readBooking(){
   if(bookingBusy||Date.now()-bookingLast<300000)return;
   bookingBusy=true;bookingLast=Date.now();
   try{
-    for(const url of ['./svycarsko-rezervace.json?v=1','https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/svycarsko-rezervace.json']){
-      try{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const data=await r.json();if(Array.isArray(data.records)){bookingData=data;break}}catch(e){}
+    for(const url of ['./svycarsko-rezervace.json?v=2','https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/svycarsko-rezervace.json']){
+      try{const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const data=await r.json();if(Array.isArray(data.records)){bookingData=data;calendarKey="";break}}catch(e){}
     }
   }finally{bookingBusy=false}
+}
+
+const localFmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function localParts(ms){return Object.fromEntries(localFmt.formatToParts(new Date(ms)).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]))}
+function localEpoch(day,minute){
+  const wanted=Date.parse(day+'T00:00:00Z')+minute*60000;let t=wanted;
+  for(let i=0;i<4;i++){const p=localParts(t),observed=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);if(observed===wanted)return new Date(t).toISOString();t+=wanted-observed}
+  return new Date(t).toISOString();
+}
+function scheduledRecords(now){
+  const p=localParts(now*1000),base=Date.UTC(p.year,p.month-1,p.day),today=new Date(base).toISOString().slice(0,10);
+  if(calendarKey===today)return calendarRecords;
+  calendarKey=today;calendarRecords=[];
+  for(const s of bookingData?.scheduled||[]){
+    for(let d=-2;d<=0;d++){
+      const dt=new Date(base+d*86400000),day=dt.toISOString().slice(0,10);
+      if(day<s.validFrom||day>s.validTo||!s.days.includes(dt.getUTCDay()))continue;
+      const calls=s.stops.map(x=>{const time=localEpoch(day,x.min),lp=localParts(Date.parse(time)),stopDate=new Date(Date.UTC(lp.year,lp.month-1,lp.day)).toISOString().slice(0,10);return {...x,...(x.change_on&&stopDate>=x.change_on?x.changed_to:{}),arrival:time,departure:time}});
+      calendarRecords.push({...s,id:s.id+'|'+day,stops:calls});
+    }
+  }
+  return calendarRecords;
 }
 function bookingRows(now=Date.now()/1000){
   if(!bookingData)readBooking();
   bookingActive.clear();
   const result=[];
-  for(const rec of bookingData?.records||[]){
+  for(const rec of [...(bookingData?.records||[]),...scheduledRecords(now)]){
     if(rec.mode!=='bus'||!Array.isArray(rec.stops)||rec.stops.length<2)continue;
     const calls=rec.stops.map(s=>({...s,a:Date.parse(s.arrival)/1000,d:Date.parse(s.departure)/1000}));
-    if(calls.some(s=>!Number.isFinite(s.a)||!Number.isFinite(s.d)||!Number.isFinite(s.lat)||!Number.isFinite(s.lon)))continue;
+    if(calls.some(s=>!Number.isFinite(s.a)||!Number.isFinite(s.d)))continue;
     if(now<calls[0].d||now>calls.at(-1).a+180)continue;
     let j=0;while(j<calls.length-1&&now>=calls[j+1].a)j++;
-    const p=calls[j],next=calls[j+1];
-    // No geometry: show a Swiss stop only after its published time. Don't pin a
-    // bus for hours to the last Swiss stop after it is scheduled onward abroad.
-    if(p.country!=='CH'||(!next&&now>p.a+180)||(next&&next.country!=='CH'&&now>p.d+600))continue;
-    // Suppress a matching direct CIS trip if that independent source becomes available.
-    if([...active.values()].some(t=>t.source==='ch-cz-coach'&&/regiojet|student agency/i.test(t.route?.join(' ')||'')&&t.stops.some(c=>Math.abs(c[1]-p.a)<=120&&c[0].toLowerCase().includes(p.city.toLowerCase()))))continue;
-    const id='ch-regiojet-booking|'+rec.id,head=calls[0].city+' – '+calls.at(-1).city,
+    const current=calls[j],next=calls[j+1];
+    // The marker is the last published, geographically verified stop.
+    // Unknown coordinates or a border crossing never produce fake positions.
+    if(current.country!=='CH'||(!next&&now>current.a+180)||(next&&next.country!=='CH'&&now>current.d+600))continue;
+    if(!Number.isFinite(current.lat)||!Number.isFinite(current.lon))continue;
+    const p=current,title=rec.title||'RegioJet',isRJ=!rec.title;
+    if(isRJ&&[...active.values()].some(t=>t.source==='ch-cz-coach'&&/regiojet|student agency/i.test(t.route?.join(' ')||'')&&t.stops.some(c=>Math.abs(c[1]-p.a)<=120&&c[0].toLowerCase().includes(p.city.toLowerCase()))))continue;
+    const id=(isRJ?'ch-regiojet-booking|':'ch-coach-public|')+rec.id,head=rec.head||calls[0].city+' – '+calls.at(-1).city,
       cat=nightRun(calls[0].d,calls.at(-1).a)?'nightcoach':'intlcoach',
       nextName=next?next.city+' · '+next.name:p.city+' · '+p.name,
-      quality='Rezervační jízdní řád RegioJet (ověřeno 18.12.2026). Tečka je poslední plánovaná švýcarská zastávka, nikoli GPS. Časy jsou zveřejněné odjezdy nebo příjezdy; zpoždění neznámé. '+(rec.bookable?'Spoj byl při kontrole nabízen.':'Jízdní řád zobrazen, stav rezervace nebyl dostupný; provoz nepotvrzen.');
-    result.push({id,lat:p.lat,lon:p.lon,cat,delay:null,next:nextName,source:'ch-regiojet-booking',title:'RegioJet',head,quality});
-    bookingActive.set(id,{id,route:['RegioJet',head,rec.agency,'bus'],head,short:'',source:'ch-regiojet-booking',cat,next:nextName,delay:null,prediction:null,interval:false,zone:'Europe/Zurich',quality,stops:calls.map(s=>[s.city+' · '+s.name,s.a,s.d,''])});
+      detailNote=rec.quality||('Rezervační jízdní řád RegioJet, ověřený 18.12.2026. '+(rec.intermediate_from_pattern?'Krajní časy ověřeny pro toto datum, mezilehlé časy převzaty ze shodného ověřeného spojení. ':'')+(rec.bookable?'Spoj byl při kontrole nabízen.':'Jízdní řád zobrazen, stav rezervace nebyl dostupný; provoz nepotvrzen.')),
+      quality=detailNote+(p.approx?' Tečka přibližně ukazuje oblast poslední plánované zastávky, nikoli přesné nástupiště.':' Tečka je poslední plánovaná švýcarská zastávka s ověřenou polohou.')+' Nejde o GPS; zpoždění neznámé.';
+    result.push({id,lat:p.lat,lon:p.lon,cat,delay:null,next:nextName,source:rec.source||'ch-regiojet-booking',title,head,quality});
+    bookingActive.set(id,{id,route:[title,head,rec.agency||title,'bus'],head,short:'',source:rec.source||'ch-regiojet-booking',cat,next:nextName,delay:null,prediction:null,interval:false,zone:'Europe/Zurich',quality,stops:calls.map(s=>[s.city+(s.name!==s.city?' · '+s.name:''),s.a,s.d,''])});
   }
   return result;
 }
@@ -105,6 +129,6 @@ async function load(){if(loading||Date.now()-lastFail<60000)return;loading=true;
 const swissHour=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Zurich',hour:'2-digit',hourCycle:'h23'});
 function nightRun(begin,end){for(let d=begin;d<=end;d+=3600){const hr=Number(swissHour.format(new Date(d*1000)));if(hr>=22||hr<6)return true}return false}
 function tick(){const key=hourKey();if(hour!==key){if(!loading)load();postMessage({rows:twilinerRows().concat(bookingRows()),status:'Dálkové autobusy: načítám'});return}const now=Date.now()/1000,out=[];active.clear();for(const d of datasets){if(!wanted.has(d.source))continue;for(const t of d.trips){const [ri,head,short,k,date,base,interval,calls,cross,zone]=t,r=d.routes[ri];if(!r||!calls?.length)continue;const first=calls[0][2],last=calls.at(-1)[1],u=matchJP(d.source,k,date,base,interval,calls);if(u?.cancel)continue;const local=now-base,initial=Number.isFinite(u?.delay)?u.delay:0;if(local<first+initial-1800||local>last+initial+1800)continue;let j=0;while(j<calls.length-1&&local-initial>=calls[j+1][1])j++;const delay=calcDelay(u,calls,j,base),n=local-(delay??initial);if(n<first||n>last)continue;j=0;while(j<calls.length-1&&n>=calls[j+1][1])j++;const current=d.stops[calls[j][0]],to=d.stops[calls[Math.min(j+1,calls.length-1)][0]];const id=d.source+'|'+k+'|'+base;const kind=r[3]==='rail'?'intlrail':nightRun(base+first,base+last)?'nightcoach':'intlcoach';const pos=routePosition(d,t,j,n),prediction=nextPrediction(u,calls[j+1],base);if(!Number.isFinite(pos.lat)||!Number.isFinite(pos.lon))continue;out.push({id,...pos,cat:kind,delay:delay==null?null:Math.round(delay/60),next:to[0],source:d.source,title:r[0],head:head||r[1]});active.set(id,{id,route:r,head:head||r[1],short,source:d.source,cat:kind,next:to[0],delay,prediction,zone,quality:pos.quality,stops:calls.map(c=>[d.stops[c[0]][4]||d.stops[c[0]][0],base+c[1],base+c[2],d.stops[c[0]][3]])})}}
-const tw=twilinerRows(now).map(r=>({...r,title:'Twiliner',head:twActive.get(r.id)?.head}));postMessage({rows:out.concat(tw,bookingRows(now)),status:(datasets.length?'Dálkoví dopravci: jízdní řád':'Dálkové spoje: žádné zdroje v hodině')+' · '+rtStatus+(bookingData?' · RegioJet: rezervační JŘ':'')});}
+const tw=twilinerRows(now).map(r=>({...r,title:'Twiliner',head:twActive.get(r.id)?.head}));postMessage({rows:out.concat(tw,bookingRows(now)),status:(datasets.length?'Dálkoví dopravci: jízdní řád':'Dálkové spoje: žádné zdroje v hodině')+' · '+rtStatus+(bookingData?' · Další dopravci: rezervační / úřední JŘ':'')});}
 self.onmessage=e=>{const m=e.data;if(m.type==='load')load();if(m.type==='detail'){const t=twActive.get(m.id)||active.get(m.id)||bookingActive.get(m.id);if(t)postMessage({detail:t})}};
 readBooking();setInterval(()=>{readBooking();tick()},12000);setInterval(()=>{if(hour===hourKey())live()},300000);load();
