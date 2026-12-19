@@ -6,7 +6,7 @@
 </style></head>
 <body><header><div class="head"><div><h1>PHNOM PENH</h1><p class="sub">Odjezdová tabule · všechna dostupná stanoviště</p></div><div><div class="clock" id="clock">--:--</div><div class="sub" id="date" style="text-align:right"></div></div></div></header>
 <main><p class="info" id="summary" role="status">Načítám jízdní řády…</p>
-<p class="info" style="padding-top:0">Zpoždění: <strong>—</strong> znamená, že dopravce neposkytl ověřený živý údaj. Není to 0 minut ani potvrzení včasného odjezdu.</p><h2 class="section">Městská doprava · Phnom Penh City Bus</h2>
+<p class="info" style="padding-top:0">Zpoždění: <strong>—</strong> znamená, že dopravce neposkytl ověřený živý údaj. Není to 0 minut ani potvrzení včasného odjezdu. <a href="https://www.redbus.com.kh/bus-tickets/">redBus – ověření rezervace a případné sledování vybraných spojů</a>. Živý otevřený zdroj zpoždění pro naši tabuli zatím nebyl nalezen.</p><h2 class="section">Městská doprava · Phnom Penh City Bus</h2>
 <div class="city"><p><strong>Městské autobusy</strong> · denně 05:30–20:30 · obvyklé čekání 10–15 min</p><div class="routes" id="routes"></div><p class="city-delay">Zpoždění: — neznámé (chybí aktuální veřejná data o odjezdech).</p><p>Jízdné 1 500 KHR. Přesné odjezdy podle zastávek nejsou v dostupném aktuálním GTFS ověřeny.</p><p><a href="https://citybus.phnompenh.gov.kh/en/daily">Oficiální trasy a provoz</a> · <a href="https://apps.apple.com/us/app/city-bus-official-app/id1608841286">Aplikace s polohami (iPhone)</a> · <a href="https://play.google.com/store/apps/details?id=kh.gov.ppcba.citybus">Android</a></p><p style="border-top:1px solid #384b5c;padding-top:10px;margin-top:10px"><strong>AEB · Techo International Airport (KTI)</strong></p><p class="city-delay">Typ: letištní autobus · zpoždění: — neznámé</p><p>Letištní expres: obvyklé čekání 10–15 min. Oficiální web uvádí 05:30–20:30, kontaktní stránka 05:30–23:30; poslední spoj ověř u dopravce. <a href="https://citybus.phnompenh.gov.kh/en/air-express-bus">Provoz AEB</a> · <a href="https://citybus.phnompenh.gov.kh/contact">Kontakt</a></p></div>
 <h2 class="section" style="margin-top:5px">Všechny dostupné odjezdové časy</h2><p class="info" style="padding-top:0">Nejbližší časy nahoře · datum nabídky a její spolehlivost jsou u každého spoje.</p>
 <table aria-label="Odjezdy z Phnompenhu" id="board"><colgroup><col class="time-col"><col class="dest-col"><col class="mode-col"><col class="delay-col"><col class="source-col"></colgroup><thead><tr><th>Odjezd</th><th>Směr / dopravce</th><th class="mode-cell">Typ vozidla</th><th>Zpoždění</th><th>Údaj / zdroj</th></tr></thead><tbody id="upcoming"></tbody></table>
@@ -103,14 +103,19 @@ function vehicleBadge(r){
 }
 function row(r,now,archive=false){
  const tr=el("tr"),time=el("td"),dest=el("td"),mode=el("td",null,"mode-cell"),delay=el("td"),status=el("td");
- let t=el("div",fmt(r.minute),"when");if(!archive){const known=r.kind==="offer"||r.kind==="official"||r.kind==="timetable";if(known)t.append(el("small",r.minute>=now?"za "+(r.minute-now)+" min":"čas již uplynul"));else t.append(el("small",r.bookingDate?displayDate(r.bookingDate):"Neověřený den"));}time.append(t);
+ let t=el("div",fmt(r.minute),"when");if(!archive){const known=r.kind==="offer"||r.kind==="official"||r.kind==="timetable";if(known)t.append(el("small",r.minute>=now?(r.minute===now?"Plán právě teď":"plán za "+(r.minute-now)+" min"):"plán před "+(now-r.minute)+" min"));else t.append(el("small",r.bookingDate?displayDate(r.bookingDate):"Neověřený den"));}time.append(t);
  dest.append(el("div",r.to,"dest"),el("div",r.operator+(r.operator==="BookMeBus"?" (rezervační portál)":""),"op"));
  if(r.boarding&&r.boarding!=="Phnom Penh")dest.append(el("div","Nástup: "+r.boarding,"op"));if(r.dropoff&&r.dropoff!==r.to)dest.append(el("div","Výstup: "+r.dropoff,"op"));if(r.stops?.length)dest.append(el("div","přes "+r.stops.join(" · "),"op"));
  if(Number.isInteger(r.arrival)&&r.arrival>=r.minute)dest.append(el("div","Příjezd dle zdroje "+fmt(r.arrival)+(r.arrival>=1440?" (+1 den)":""),"op"));
  mode.append(vehicleBadge(r));
  const mobile=el("div",null,"mode-mobile");mobile.append(vehicleBadge(r));dest.append(mobile);
  delay.append(el("div","—","delay-value"),el("div","Neznámé","delay-note"));delay.setAttribute("aria-label","Zpoždění neznámé – chybí živý údaj");
+ if((r.kind==="offer"||r.kind==="official"||r.kind==="timetable")&&r.minute<=now)delay.append(el("div","Odjezd nepotvrzen","delay-note"));
  const sc=r.kind==="official"||r.kind==="timetable"?"official":r.kind==="offer"?"offer":"estimate";status.append(el("div",r.when,"status "+sc),safeLink(r.source,"Ověřit"));
+ const operator=operatorNorm(r.operator);
+ if(operator==="giantibis"){status.append(el("br"),safeLink("https://giantibis.com/term-and-conditions","Kontakt dopravce"));}
+ else if(/virakbuntham/.test(operator)){status.append(el("br"),safeLink("https://www.redbus.com.kh/bus-tickets/terminals/virak-buntham","Ověřit na redBus"));}
+ else if(r.mode==="rail"||r.mode==="sleeperRail"){status.append(el("br"),safeLink("https://royalrailway.com.kh/","Royal Railway"));}
  tr.append(time,dest,mode,delay,status);return tr;
 }
 function fill(id,list,now,archive){const target=$(id);const frag=document.createDocumentFragment();for(const r of list)frag.append(row(r,now,archive));if(!list.length){const tr=el("tr"),td=el("td","Žádné dostupné údaje.","empty");td.colSpan=5;tr.append(td);frag.append(tr)}target.replaceChildren(frag)}
