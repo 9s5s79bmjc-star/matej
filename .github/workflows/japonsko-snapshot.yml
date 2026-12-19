@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m pip install 'shapely>=2.0,<3'
       - run: python3 scripts/japonsko_snapshot.py
       - run: |
           git config user.name "github-actions[bot]"

@@ -1,5 +1,7 @@
 import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, gzip, collections, concurrent.futures, tempfile, shutil, math, os
 from zoneinfo import ZoneInfo
+from functools import lru_cache
+from shapely.geometry import LineString, Point
 TZ=ZoneInfo('Asia/Tokyo')
 today=dt.datetime.now(TZ).date()
 days=[today+dt.timedelta(days=i) for i in range(-2,2)]
@@ -40,6 +42,12 @@ def process(src):
             lat,lon=float(s['stop_lat']),float(s['stop_lon'])
             if 20<=lat<=47 and 122<=lon<=154:stops[s['stop_id']]=[s.get('stop_name',''),round(lat,6),round(lon,6),s.get('platform_code','')]
         except (ValueError,TypeError):pass
+    # Optional English stop-name translations from the original GTFS feed.
+    for tr in rows('translations'):
+        if tr.get('table_name')=='stops' and tr.get('field_name')=='stop_name' and tr.get('language','').lower().split('-')[0]=='en':
+            sid=tr.get('record_id','')
+            if sid in stops and tr.get('translation'):
+                if len(stops[sid])==4:stops[sid].append(tr['translation'])
     agencies={a.get('agency_id',''):a.get('agency_name','') for a in rows('agency')}
     routes={}
     for r in rows('routes'):
@@ -52,10 +60,44 @@ def process(src):
         services[r['service_id']]=[r['start_date']<=d<=r['end_date'] and r[day.strftime('%A').lower()]=='1' for d,day in zip(dates,days)]
     for r in rows('calendar_dates'):
         if r['date'] in dates:services.setdefault(r['service_id'],[False]*len(days))[dates.index(r['date'])]=r['exception_type']=='1'
-    trips={r['trip_id']:(r['route_id'],r.get('trip_headsign',''),r.get('trip_short_name',''),services[r['service_id']]) for r in rows('trips') if r['route_id'] in routes and any(services.get(r['service_id'],[]))}
+    trips={r['trip_id']:(r['route_id'],r.get('trip_headsign',''),r.get('trip_short_name',''),services[r['service_id']],r.get('shape_id','')) for r in rows('trips') if r['route_id'] in routes and any(services.get(r['service_id'],[]))}
+    # Geometry is used only when supplied in the licensed source and all scheduled stops fit it.
+    shapeids={x[4] for x in trips.values() if x[4]}
+    shape_points=collections.defaultdict(list)
+    if shapeids:
+        for x in rows('shapes'):
+            sid=x.get('shape_id','')
+            if sid not in shapeids:continue
+            try:
+                la,lo=float(x['shape_pt_lat']),float(x['shape_pt_lon'])
+                if 20<=la<=47 and 122<=lo<=154:shape_points[sid].append((int(x['shape_pt_sequence']),lo,la))
+            except (ValueError,TypeError,KeyError):pass
+    lines={};geometry={}
+    for sid,pp in shape_points.items():
+        try:
+            if len(pp)<2:continue
+            line=LineString([(x[1],x[2]) for x in sorted(pp)]).simplify(.000035,preserve_topology=False)
+            if line.length==0 or len(line.coords)>2500:continue
+            lines[sid]=line
+            geometry[sid]=[[round(la,6),round(lo,6)] for lo,la in line.coords]
+        except Exception:continue
+    del shape_points
+    @lru_cache(maxsize=40000)
+    def projections(sid,ids):
+        line=lines.get(sid)
+        if line is None:return None
+        dist=[]
+        for i,k in enumerate(ids):
+            pt=Point(stops[k][2],stops[k][1])
+            if line.distance(pt)>.0014:return None
+            v=line.project(pt,normalized=True)
+            if dist and v<dist[-1]-.00001:return None
+            dist.append(max(v,dist[-1]) if dist else v)
+        if not dist or dist[-1]-dist[0]<.00001:return None
+        return [round(x,7) for x in dist]
     calls=collections.defaultdict(list)
     for r in rows('stop_times'):
-        k,s=r['trip_id'],r['stop_id']
+        k,s=r.get('trip_id'),r.get('stop_id')
         if k not in trips or s not in stops:continue
         a,d=sec(r.get('arrival_time','')),sec(r.get('departure_time',''))
         if a is None:a=d
@@ -71,10 +113,11 @@ def process(src):
             except:continue
             if a is not None and b is not None and step>0:freq[r['trip_id']].append((a,b,step,r.get('exact_times')=='1'))
     buckets=[[] for _ in range(48)]
-    for k,(ri,head,short,mask) in trips.items():
+    for k,(ri,head,short,mask,sid) in trips.items():
         seq=sorted(calls.get(k,[]))
         if len(seq)<2 or seq[-1][2]<seq[0][3]:continue
         first,last=seq[0][3],seq[-1][2]
+        ds=projections(sid,tuple(x[1] for x in seq)) if sid else None
         shifts=[(0,False)] if k not in freq else [(x-first,not exact) for a,b,step,exact in freq[k] for x in range(a,b,step) if b-a<=172800 and step>=30]
         for i,yes in enumerate(mask):
             if not yes:continue
@@ -84,20 +127,26 @@ def process(src):
                 # Allow up to 30 minutes for live delays at the hour boundaries.
                 lo=max(0,(begin-1800-start)//3600);hi=min(47,(finish+1800-start)//3600)
                 if lo>hi:continue
-                entry=[ri,head,short,k,dates[i],midnight+shift,interval,seq]
+                entry=[ri,head,short,k,dates[i],midnight+shift,interval,seq,sid if ds else '',ds]
                 for h in range(lo,hi+1):buckets[h].append(entry)
     result=[]
     for h,tt in enumerate(buckets):
         if not tt:continue
-        ss=[];rr=[];sk={};rk={};out=[]
-        for ri,head,short,k,date,base,interval,seq in tt:
+        ss=[];rr=[];sk={};rk={};out=[];gg=[];gk={}
+        for ri,head,short,k,date,base,interval,seq,sid,ds in tt:
             if ri not in rk:rk[ri]=len(rr);rr.append(routes[ri])
             cc=[]
             for order,s,a,d in seq:
                 if s not in sk:sk[s]=len(ss);ss.append(stops[s])
                 cc.append([sk[s],a,d,order,s])
-            out.append([rk[ri],head,short,k,date,base,interval,cc])
-        result.append((h,{'source':src['id'],'stops':ss,'routes':rr,'trips':out}))
+            gi=-1
+            if ds and sid in geometry:
+                if sid not in gk:gk[sid]=len(gg);gg.append(geometry[sid])
+                gi=gk[sid]
+            out.append([rk[ri],head,short,k,date,base,interval,cc,gi,ds])
+        item={'source':src['id'],'stops':ss,'routes':rr,'trips':out}
+        if gg:item['shapes']=gg
+        result.append((h,item))
     return result
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
