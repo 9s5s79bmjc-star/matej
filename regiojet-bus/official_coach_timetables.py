@@ -91,10 +91,13 @@ def stops(row,st):
         if a is None and b is None:continue
         if a is None:a=b
         if b is None:b=a
-        a+=offset;b+=offset
+        # The public timetable labels UK station times in UK local time.
+        f=st.get(s["stationId"],{})
+        correction=3600 if f.get("stationTimeZoneCode")=="Europe/London" else 0
+        a+=offset+correction;b+=offset+correction
         while a<last:a+=86400;b+=86400;offset+=86400
         if b<a:b+=86400;offset+=86400
-        f=st.get(s["stationId"],{});p=point(f)
+        p=point(f)
         if not p:return []
         ss.append([f.get("fullname") or f.get("name"),a,b,p,"",None]);last=b
     return ss

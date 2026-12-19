@@ -86,6 +86,14 @@ def read_feed(path, key, date, days):
             r=routes[t["route_id"]]
             name=t.get("trip_short_name") or r.get("route_short_name") or r.get("route_long_name") or "RegioJet"
             if kind=="train" and key in ("plrail","skrail") and name.isdigit(): name=r.get("route_short_name") if key=="skrail" else "RJ "+name
+            # CIS publishes the British stops of line 000010 in UK local
+            # time. Booking timestamps verify 11:00 London = 12:00 Prague,
+            # and 11:30 London = 12:30 Prague in both winter and summer.
+            # Normalize these particular raw stops BEFORE matching bookings.
+            if key=="czbus" and tid.startswith("CIST-000010-"):
+                for stop in seq:
+                    if stop[0].lower().startswith(("london,","folkestone,")):
+                        stop[1]+=3600;stop[2]+=3600
             shape=shapes.get(t.get("shape_id"),[])
             # Preserve real published shape where distances are available; no fabricated geometry.
             pts=[[lat,lon,dist] for _,lat,lon,dist in sorted(shape)] if shape and any(s[5] is not None for s in seq) else []
@@ -154,8 +162,14 @@ def main():
         stats,miss=merge_official_coach(dataset,groups,loc,owned,list(sections)+proof+extra)
         through,unresolved=canonical209(dataset,groups,loc,owned)
         stats["line209"]=through
-        extra_stats=supplement_platforms(dataset,extra,loc,owned)
-        dataset["feeds"].append({"key":"intermediate_bookings","label":"RegioJet – ověření mezilehlých mezinárodních zastávek","url":"https://regiojet.com/about-us/affiliate/api","ok":not extra_errors,"queries":extra_queries,"errors":len(extra_errors),**extra_stats})
+        # Preserve already checked, dated platform evidence across the rotating
+        # domestic booking audit. Never extend it to other dates or overwrite
+        # a freshly verified platform from the daily departure boards.
+        domestic_proof_path=BASE/"confirmed_domestic_platforms.json"
+        domestic_proof=json.loads(domestic_proof_path.read_text()) if domestic_proof_path.exists() else []
+        domestic_proof=[q for q in domestic_proof if q.get("departureTime","")[:10]>=today.isoformat()]
+        extra_stats=supplement_platforms(dataset,extra+domestic_proof,loc,owned)
+        dataset["feeds"].append({"key":"intermediate_bookings","label":"RegioJet – ověření mezilehlých zastávek","url":"https://regiojet.com/about-us/affiliate/api","ok":not extra_errors,"queries":extra_queries,"errors":len(extra_errors),**extra_stats})
         dataset["feeds"].append({"key":"official_timetable","label":"RegioJet – oficiální zveřejněný jízdní řád autobusů","url":"https://regiojet.cz/kam-jezdime","ok":bool(groups) and not failures,"stations_checked":station_count,"errors":len(failures),**stats})
         print("Official bus timetables:",stats,"failed:",len(failures))
     except Exception as e:
