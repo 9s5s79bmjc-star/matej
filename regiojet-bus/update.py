@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Build a dated RegioJet coach-only timetable from public GTFS feeds (no synthetic trips)."""
+import argparse, base64, csv, gzip, io, json, os, re, tempfile, urllib.request, zipfile
+from collections import defaultdict
+from datetime import datetime, timedelta, time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+from reservations import download as download_reservations
+from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_shapes
+from road_shapes import apply_cache
+BASE = Path(__file__).resolve().parent
+SOURCES = {
+    "czbus": ("CZ/CIS JŘ – JrUtil", "https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip", "bus"),
+    "skbus": ("SK/Transiq", "https://transiq.xhyrom.dev/gtfs/sk/regiojet-as.zip", "bus"),
+}
+TZ = ZoneInfo("Europe/Prague")
+def sec(v):
+    try:
+        h,m,s = map(int,v.split(":")); return h*3600+m*60+s
+    except (ValueError,AttributeError): return None
+def coord(s):
+    try:
+        a,b=float(s["stop_lat"]),float(s["stop_lon"])
+        return [round(a,5),round(b,5)] if 30<=a<=75 and -20<=b<=50 else None
+    except (ValueError,TypeError,KeyError): return None
+def rows(z,name):
+    if name not in z.namelist(): return
+    with z.open(name) as f:
+        yield from csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig"))
+def read_feed(path, key, date, days):
+    label,url,kind = SOURCES[key]
+    with zipfile.ZipFile(path) as z:
+        agencies = {a["agency_id"] for a in rows(z,"agency.txt") if re.search(r"regio\s*jet|student\s+agency",a.get("agency_name","")+" "+a.get("agency_url",""),re.I)}
+        if key=="pid":
+            # PID has a common public agency; its documented sub-agency fields
+            # identify the operating carrier on each actual trip.
+            subrows=list(rows(z,"route_sub_agencies.txt"))
+            agencies={a["sub_agency_id"] for a in subrows if re.search(r"regio\s*jet",a.get("sub_agency_name",""),re.I)}
+            allowed_routes={a["route_id"] for a in subrows if a["sub_agency_id"] in agencies}
+            routes={r["route_id"]:r for r in rows(z,"routes.txt") if r["route_id"] in allowed_routes}
+        else:
+            routes={r["route_id"]:r for r in rows(z,"routes.txt") if r.get("agency_id") in agencies}
+        dates={d.strftime("%Y%m%d"):i for i,d in enumerate(date+timedelta(days=n) for n in range(days))}
+        active=defaultdict(set)
+        for c in rows(z,"calendar.txt"):
+            for day,i in dates.items():
+                wd=(date+timedelta(days=i)).strftime("%A").lower()
+                if c["start_date"]<=day<=c["end_date"] and c.get(wd)=="1": active[c["service_id"]].add(i)
+        for c in rows(z,"calendar_dates.txt"):
+            if c["date"] not in dates: continue
+            if c["exception_type"]=="1": active[c["service_id"]].add(dates[c["date"]])
+            elif c["exception_type"]=="2": active[c["service_id"]].discard(dates[c["date"]])
+        trips={t["trip_id"]:t for t in rows(z,"trips.txt") if t["route_id"] in routes and active[t["service_id"]] and (key!="pid" or t.get("sub_agency_id") in agencies)}
+        stops={s["stop_id"]:s for s in rows(z,"stops.txt")}
+        times=defaultdict(list)
+        for st in rows(z,"stop_times.txt"):
+            tid=st["trip_id"]
+            if tid not in trips: continue
+            a,d=sec(st.get("arrival_time")),sec(st.get("departure_time"))
+            if a is None: a=d
+            if d is None: d=a
+            if a is None: continue
+            s=stops.get(st["stop_id"],{})
+            p=coord(s) or coord(stops.get(s.get("parent_station"),{}))
+            platform=st.get("platform") or s.get("platform_code") or ""
+            try: dist=float(st.get("shape_dist_traveled",""))
+            except (TypeError,ValueError): dist=None
+            times[tid].append((int(st["stop_sequence"]),[s.get("stop_name",st["stop_id"]),a,d,p,platform,dist]))
+        shape_ids={t.get("shape_id") for t in trips.values()}-{None,""}
+        shapes=defaultdict(list)
+        if shape_ids:
+            for s in rows(z,"shapes.txt"):
+                if s["shape_id"] not in shape_ids: continue
+                try: shapes[s["shape_id"]].append((int(s["shape_pt_sequence"]),round(float(s["shape_pt_lat"]),5),round(float(s["shape_pt_lon"]),5),float(s["shape_dist_traveled"])))
+                except (KeyError,ValueError): pass
+        result=[]
+        for tid,t in trips.items():
+            seq=[s for _,s in sorted(times[tid])]
+            if len(seq)<2 or seq[-1][1]<seq[0][2]: continue
+            r=routes[t["route_id"]]
+            name=t.get("trip_short_name") or r.get("route_short_name") or r.get("route_long_name") or "RegioJet"
+            if kind=="train" and key in ("plrail","skrail") and name.isdigit(): name=r.get("route_short_name") if key=="skrail" else "RJ "+name
+            shape=shapes.get(t.get("shape_id"),[])
+            # Preserve real published shape where distances are available; no fabricated geometry.
+            pts=[[lat,lon,dist] for _,lat,lon,dist in sorted(shape)] if shape and any(s[5] is not None for s in seq) else []
+            result.append({"id":tid,"source":key,"type":kind,"name":name,"dest":t.get("trip_headsign") or seq[-1][0],"days":sorted(active[t["service_id"]]),"stops":seq,"shape":pts})
+        return result,len(routes),len(agencies)
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--cache",type=Path,help="Use pre-downloaded <source>.zip from this folder")
+    parser.add_argument("--date",help="Reference local date, YYYY-MM-DD (default: today)")
+    parser.add_argument("--booking-cache",type=Path,help="Use cached official booking responses")
+    args=parser.parse_args()
+    today=datetime.fromisoformat(args.date).date() if args.date else datetime.now(TZ).date()
+    first=today-timedelta(days=2); days=9
+    dataset={"generated":datetime.now(TZ).isoformat(),"dates":[(first+timedelta(days=i)).isoformat() for i in range(days)],"starts":[int(datetime.combine(first+timedelta(days=i),time(12),TZ).timestamp())-43200 for i in range(days)],"feeds":[],"trips":[]}
+    with tempfile.TemporaryDirectory() as tmp:
+      for key,(label,url,kind) in SOURCES.items():
+        try:
+            path=(args.cache or Path(tmp))/(key+".zip")
+            if not args.cache:
+                with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"RegioJet timetable map/1.0"}),timeout=180) as src, open(path,"wb") as out:
+                    while chunk:=src.read(1024*1024): out.write(chunk)
+            trips,routes,agencies=read_feed(path,key,first,days)
+            dataset["trips"].extend(trips)
+            dataset["feeds"].append({"key":key,"label":label,"url":url,"ok":True,"trips":len(trips),"routes":routes,"agencies":agencies})
+            print(key,len(trips),"trips",routes,"routes")
+        except Exception as e:
+            dataset["feeds"].append({"key":key,"label":label,"url":url,"ok":False,"error":str(e)[:160]})
+            print(key,"UNAVAILABLE:",e)
+    if not dataset["trips"]: raise SystemExit("No usable data; old snapshot remains intact")
+    # Keep successful previous snapshot unless all required feeds remain available.
+    mandatory={"czbus"}
+    if not mandatory.issubset({f["key"] for f in dataset["feeds"] if f["ok"] and f.get("trips",0)}):
+        raise SystemExit("A required source is missing; old snapshot remains intact")
+    try:
+        # Official, documented unauthenticated read-only booking data: selected international routes.
+        if args.booking_cache and (args.booking_cache/"sections.json").exists():
+            loc=json.loads((args.booking_cache/"locations-cs.json").read_text())
+            reservation=json.loads((args.booking_cache/"sections.json").read_text())
+            sections,queries,errors=reservation["sections"],reservation["queries"],reservation["errors"]
+        else:
+            loc,sections,queries,errors=download_reservations(args.booking_cache,today)
+        fixed=fill_coordinates(dataset,loc)
+        coverage=extend_buses(dataset,sections,loc)
+        coverage["bus_duplicates_removed"]=deduplicate_buses(dataset)
+        dataset["feeds"].append({"key":"reservation","label":"RegioJet – oficiální rezervace / zastávky","url":"https://regiojet.com/about-us/affiliate/api","ok":True,"trips":coverage["bus_booking_patterns"],"queries":queries,"failed":len(errors),"fixed_coordinates":fixed,**coverage})
+        print("Booking supplement:",coverage,"filled coordinates",fixed,"queries",queries,"failed",len(errors))
+    except Exception as e:
+        print("Booking supplement unavailable:",e)
+        dataset["feeds"].append({"key":"reservation","label":"RegioJet – oficiální rezervace / zastávky","url":"https://regiojet.com/about-us/affiliate/api","ok":False,"error":str(e)[:160]})
+    dataset["road_geometry"]=apply_cache(dataset)
+    print("Cached road geometry:",dataset["road_geometry"])
+    compress_shapes(dataset)
+    content=base64.b64encode(gzip.compress(json.dumps(dataset,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)).decode()
+    (BASE/"data.js").write_text("window.RJ_DATA_GZ="+json.dumps(content)+";\n",encoding="utf-8")
+    print("Compressed data:",len(content),"bytes; trip patterns:",len(dataset["trips"]))
+if __name__=="__main__": main()

@@ -1,0 +1,69 @@
+"""Read-only supplement from documented RegioJet Affiliate API.
+Uses a limited set of direct international corridors, not exhaustive pair enumeration.
+"""
+import json, re, time, urllib.parse, urllib.request, concurrent.futures
+from datetime import datetime, timedelta, time as day_time
+from zoneinfo import ZoneInfo
+from pathlib import Path
+
+BASE="https://brn-ybus-pubapi.sa.cz/restapi"
+# Representative direct coach corridors and intermediate booked stops.
+BUS_ANCHORS={
+  10202003: [10202049,10202096,10202030,10202086,10202082,10202067,2651667000,10202072,10202006,10202104,10202052,10202091,10202001,271526010,5362782005,8949671001,8949671005,10202002,17904003,17904010,721174001,17904009,1742368001,1303398000,10202004,721174000,17904007,17904008,17554000,1084369001,1084369000,1084369003,10202028,4971491000,10202044,10202045,10202023,10202021,10202009,10202069,10202068,10202020,10202080,10202085,10202084,1805420001,241620000,10202078,307730007],
+  10202002: [10202052,1225791000,10202000,17653000,10202064,10202001,17554000,10202031,1225791001],
+  10202000: [1225791000,10202052,1225791001,10202031],
+  10202052: [1225791000,1225791001],
+  10202001: [10202052,10202091],
+}
+def get(path,params=None):
+    url=BASE+path+("?" + urllib.parse.urlencode(params) if params else "")
+    req=urllib.request.Request(url,headers={"Accept":"application/json","X-Lang":"cs","User-Agent":"RegioJet timetable map/1.1"})
+    with urllib.request.urlopen(req,timeout=25) as x: return json.load(x)
+def download(cache=None, date=None):
+    if cache:
+        cache=Path(cache); cache.mkdir(parents=True,exist_ok=True)
+    def cached(name,path,params=None):
+        p=cache/name if cache else None
+        if p and p.exists():return json.loads(p.read_text())
+        time.sleep(.4)
+        data=get(path,params)
+        if p:p.write_text(json.dumps(data,ensure_ascii=False,separators=(",",":")))
+        return data
+    locations=cached("locations-cs.json","/consts/locations")
+    carriers=cached("carriers.json","/consts/carriers")
+    pairs=cached("citypairs.json","/consts/cityPairs")
+    owned={x["carrierId"] for x in carriers if re.search(r"regio\s*jet|student\s+agency",x.get("businessName",""),re.I)}
+    bus_direct={(x["departureCityId"],x["arrivalCityId"]) for x in pairs if x.get("numberOfTransfers")==0 and "BUS" in x.get("transportTypes",[])}
+    bus_wanted=[pair for origin,targets in BUS_ANCHORS.items() for target in targets for pair in [(origin,target),(target,origin)] if pair in bus_direct]
+    wanted=list(dict.fromkeys(bus_wanted))
+    local=date or datetime.now().astimezone().date()
+    # The result contains several upcoming days. A single request per selected direction is enough
+    # to supplement the current map; do not generate or assume other service-days.
+    def one(pair):
+        a,b=pair
+        params={"fromLocationId":a,"fromLocationType":"CITY","toLocationId":b,"toLocationType":"CITY","departureTime":datetime.combine(local,day_time(),ZoneInfo("Europe/Prague")).isoformat()}
+        try:
+            j=cached(f"routes-{a}-{b}-{local.isoformat()}.json","/routes/search",params)
+            sections=[]
+            for route in j.get("routes",[]):
+                if len(route.get("sections",[]))!=1:continue
+                s=route["sections"][0]
+                if not s.get("support") and s.get("carrierId") in owned and s.get("vehicleType")=="BUS":
+                    # Store only service categories, never reservation or pricing details.
+                    classes=[x.get("seatClassKey") for x in route.get("priceClasses",[]) if x.get("seatClassKey")]
+                    sections.append(dict(s,seatClassKeys=classes))
+            return pair,sections,None
+        except Exception as e:return pair,[],str(e)[:100]
+    out=[];errors=[]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        for pair,sections,err in pool.map(one,wanted):
+            out.extend(sections)
+            if err:errors.append((pair,err))
+            print("booking",pair,len(sections),err or "",flush=True)
+    return locations,out,len(wanted),errors
+if __name__=="__main__":
+    import argparse
+    parser=argparse.ArgumentParser();parser.add_argument("--cache",type=Path);parser.add_argument("--date");args=parser.parse_args()
+    l,s,n,e=download(args.cache,datetime.fromisoformat(args.date).date() if args.date else None)
+    if args.cache:(args.cache/"sections.json").write_text(json.dumps({"sections":s,"queries":n,"errors":e},ensure_ascii=False,separators=(",",":")))
+    print("reservation sections",len(s),"/",n,"queries; failed",len(e))
