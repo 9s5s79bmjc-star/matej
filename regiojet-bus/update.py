@@ -5,9 +5,10 @@ from collections import defaultdict
 from datetime import datetime, timedelta, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from reservations import download as download_reservations
+from reservations import download as download_reservations, get as reservation_get
 from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_shapes
 from road_shapes import apply_cache
+from official_coach_timetables import download as download_official_coach, merge as merge_official_coach
 from coach_boards import download as download_coach_boards, merge as merge_coach_boards
 BASE = Path(__file__).resolve().parent
 SOURCES = {
@@ -140,10 +141,33 @@ def main():
         print("Official bus boards:",board_stats)
     except Exception as e:
         print("Official bus boards unavailable:",e)
+    try:
+        # Official published line calendars supplement national GTFS. Add a new
+        # date only with corroborating direct own-carrier booking evidence.
+        groups,failures,station_count=download_official_coach(loc,args.booking_cache,full=False)
+        cache=args.booking_cache/"carriers.json" if args.booking_cache else None
+        carriers=json.loads(cache.read_text()) if cache and cache.exists() else reservation_get("/consts/carriers")
+        owned={x["carrierId"] for x in carriers if re.search(r"regio\s*jet|student\s+agency",x.get("businessName",""),re.I)}
+        proof_path=BASE/"confirmed_bus_bookings.json"
+        proof=json.loads(proof_path.read_text()) if proof_path.exists() else []
+        stats,miss=merge_official_coach(dataset,groups,loc,owned,list(sections)+proof)
+        dataset["feeds"].append({"key":"official_timetable","label":"RegioJet – oficiální zveřejněný jízdní řád autobusů","url":"https://regiojet.cz/kam-jezdime","ok":bool(groups) and not failures,"stations_checked":station_count,"errors":len(failures),**stats})
+        print("Official bus timetables:",stats,"failed:",len(failures))
+    except Exception as e:
+        print("Official bus timetable supplement unavailable:",e)
+        dataset["feeds"].append({"key":"official_timetable","label":"RegioJet – oficiální zveřejněný jízdní řád autobusů","ok":False,"error":str(e)[:160]})
     dataset["road_geometry"]=apply_cache(dataset)
     print("Cached road geometry:",dataset["road_geometry"])
     dataset["last_service_day"]=max(day for trip in dataset["trips"] for day in trip["days"])
     compress_shapes(dataset)
+    # Compact identical patterns after date-specific official calendar supplements.
+    compact={}
+    for t in dataset["trips"]:
+        key=json.dumps({k:v for k,v in t.items() if k!="days"},ensure_ascii=False,sort_keys=True,separators=(",",":"))
+        if key in compact:compact[key]["days"].extend(t["days"])
+        else:compact[key]=t
+    dataset["trips"]=list(compact.values())
+    for t in dataset["trips"]:t["days"]=sorted(set(t["days"]))
     content=base64.b64encode(gzip.compress(json.dumps(dataset,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)).decode()
     (BASE/"data.js").write_text("window.RJ_DATA_GZ="+json.dumps(content)+";\n",encoding="utf-8")
     print("Compressed data:",len(content),"bytes; trip patterns:",len(dataset["trips"]))
