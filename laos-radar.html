@@ -84,7 +84,7 @@ for(const t of ["10:10","10:40","11:00","13:30","16:00","17:30","18:30","18:40"]
 for(const [id,b,dur,headway] of [["08","Northern Bus Station",35,30],["14","Buddha Park",55,15],["29",n,40,15],["31",n,40,30],["32","Ban Donepamai",25,30],["ITECC","Lao ITECC (area)",25,30]])for(let t=330;t+dur<=1140;t+=headway){for(const [a,z] of [[c,b],[b,c]])addCity(id,a,z,t,dur,"cityolder",true,["Starší popis linky; model intervalu a doby jízdy, současný provoz není potvrzen."]);}
 D.cityNote="MHD: BRT a linka 12 + starší linky (model)";
 D.expectedTotal=D.services.length;
-})();</script><script>"use strict";
+})();</script><script src="indochina-international-la-20261219.js"></script><script>"use strict";
 const D=window.INDOCHINA_DATA,C=window.INDOCHINA_CONFIG;
 const $=id=>document.getElementById(id);
 const K={mixedBus:["Bus sedadla / lůžka","#8c6b37"],urban:["MHD – model","#259b51"],rail:["Vlak","#1478cc"],sleeperRail:["Vlak s lůžky","#693ac1"],bus:["Autobus / typ neuveden","#e05b15"],sleeperBus:["Spací autobus","#c92168"],nightBus:["Noční bus","#7155a9"],van:["Minibus / dodávka","#a7860d"],airport:["Letištní bus","#008c85"]};
