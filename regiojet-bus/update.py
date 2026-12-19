@@ -144,13 +144,13 @@ def main():
     try:
         # Official published line calendars supplement national GTFS. Add a new
         # date only with corroborating direct own-carrier booking evidence.
-        groups,failures,station_count=download_official_coach(loc,args.booking_cache,full=False)
+        groups,failures,station_count=download_official_coach(loc,args.booking_cache,full=today.weekday()==0)
         cache=args.booking_cache/"carriers.json" if args.booking_cache else None
         carriers=json.loads(cache.read_text()) if cache and cache.exists() else reservation_get("/consts/carriers")
         owned={x["carrierId"] for x in carriers if re.search(r"regio\s*jet|student\s+agency",x.get("businessName",""),re.I)}
         proof_path=BASE/"confirmed_bus_bookings.json"
         proof=json.loads(proof_path.read_text()) if proof_path.exists() else []
-        extra,extra_queries,extra_errors=download_extra(loc,owned,today,args.booking_cache)
+        extra,extra_queries,extra_errors=download_extra(loc,owned,today,args.booking_cache,groups)
         stats,miss=merge_official_coach(dataset,groups,loc,owned,list(sections)+proof+extra)
         through,unresolved=canonical209(dataset,groups,loc,owned)
         stats["line209"]=through
