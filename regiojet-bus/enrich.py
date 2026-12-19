@@ -173,12 +173,14 @@ def extend_buses(dataset,sections,locations):
     The booking API can describe a portion of the vehicle run, so treat unconfirmed
     intermediate stops as absent rather than manufacturing them."""
     starts=dataset["starts"];originals=dataset["trips"];candidates=[]
+    groups=booking_groups(sections,locations,"bus")
+    times=[p[1] for g in groups for p in g["points"]]
+    earliest=min(times,default=0)-172800;latest=max(times,default=0)+86400
     for i,t in enumerate(originals):
         if t["type"]!="bus":continue
         for day in t["days"]:
-            candidates.append((i,day,t))
+            if earliest<=starts[day]<=latest:candidates.append((i,day,t))
     patched={};new=[];extended=0;matched=0;ambiguous=0;interior=0;platforms=0
-    groups=booking_groups(sections,locations,"bus")
     for g in groups:
         points=g["points"];lo,hi=points[0][1],points[-1][2]
         same_line=bus_line(g["name"]);options=[];near=False

@@ -8,20 +8,23 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from enrich import station_map,point,event_time,dist
 BASE="https://brn-ybus-pubapi.sa.cz/restapi/routes"
-TERMINALS=[10204003,10204002,17902007,17902006,17902017,17902022,17902024,372825005,10204055,17655001,10204001,4218903000,10204076,1084372004,17552003,372825007,721181002,1603795000,214017000,1742370001,10204068,1084372001,5228194003,1303394003,2147908003,4201640000,10204051,10204090,4201640002,8302809007,10204086,10204071]
+TERMINALS=[10204003,10204002,17902007,17902006,17902017,17902022,17902024,372825005,10204055,17655001,10204001,4218903000,10204076,1084372004,17552003,372825007,721181002,1603795000,214017000,1742370001,10204068,1084372001,5228194003,1303394003,2147908003,4201640000,10204051,10204090,4201640002,8302809007,10204086,10204071,8949685001,8949685002,8949685003,8949685004,8949685005]
 BRANDS={"FUN_RELAX_PLUS","FUN_RELAX_SELF_SERVICE"}
-def download(cache=None):
+def download(cache=None,locations=None,full=False):
     def one(sid):
         p=Path(cache)/f"bus-audit-{sid}.json" if cache else None
         try:
             if p and p.exists():return sid,json.loads(p.read_text()),int(p.stat().st_mtime)
-            time.sleep(.5)
+            time.sleep(.8)
             req=urllib.request.Request(f"{BASE}/{sid}/departures?limit=50",headers={"User-Agent":"RegioJet personal timetable map/1.0","Accept":"application/json"})
             with urllib.request.urlopen(req,timeout=22) as f:rows=json.load(f)
             return sid,rows,int(time.time())
         except Exception as e:
             print("coach board",sid,"unavailable",str(e)[:100]);return sid,None,0
-    with ThreadPoolExecutor(max_workers=2) as pool:return list(pool.map(one,TERMINALS))
+    ids=list(TERMINALS)
+    if full and locations:
+        ids=sorted({k for k,s in station_map(locations).items() if "BUS_STATION" in s.get("stationsTypes",[])})
+    with ThreadPoolExecutor(max_workers=2) as pool:return list(pool.map(one,ids))
 def merge(dataset,boards,locations):
     stations=station_map(locations);starts=dataset["starts"];originals=dataset["trips"]
     records={}
@@ -40,9 +43,12 @@ def merge(dataset,boards,locations):
             if previous is None or len(ss)>len(previous[0]):records[key]=(ss,r,observed)
             elif r.get("delay",0)>0 and observed>=previous[2]:records[key]=(previous[0],r,observed)
     candidates=[]
+    times=[s[1] for ss,_,_ in records.values() for s in ss]
+    lo=min(times,default=0)-172800;hi=max(times,default=0)+86400
     for i,t in enumerate(originals):
         if t["type"]!="bus":continue
-        for day in t["days"]:candidates.append((i,day,t))
+        for day in t["days"]:
+            if lo<=starts[day]<=hi:candidates.append((i,day,t))
     patched={};new=[];matched=corrected=added=ambiguous=platforms=0
     for ss,r,observed in records.values():
         lo,hi=ss[0][2],ss[-1][1];options=[];near=False

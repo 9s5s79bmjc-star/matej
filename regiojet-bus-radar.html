@@ -61,7 +61,7 @@ function duplicateKey(t,start){return [t.type,t.name.toLowerCase(),t.stops[0][0]
 function tick(){
  if(!data)return;
  const now=Date.now()/1000,active=new Set(),dupes=new Set();let buses=0,missing=0;
- for(const t of data.trips.filter(t=>t.type==='bus'))for(const d of t.days){const start=data.starts[d],key=t.source+':'+t.id+':'+d;let delay=null;
+ for(let d=0;d<data.starts.length;d++){const start=data.starts[d];if(now<start+data.minStart||now>start+data.maxEnd)continue;for(const t of data.byDay[d]){const key=t.source+':'+t.id+':'+d;let delay=null;
  const time=now-start-(delay||0);
  if(time<t.stops[0][1]||time>t.stops.at(-1)[2])continue;
  const dedup=duplicateKey(t,start);if(dupes.has(dedup))continue;dupes.add(dedup);
@@ -70,16 +70,19 @@ function tick(){
  let m=markers.get(key);
  if(!m){m=L.marker(p.p,{icon:icon(t,delay),title:t.name}).addTo(map);m.bindPopup(()=>popup(t,start,m._pos));markers.set(key,m);}
  m._pos=p;m.setLatLng(p.p);if(m._delay!==delay){m.setIcon(icon(t,delay));m._delay=delay;}
- }
+ }}
  for(const [key,m] of markers)if(!active.has(key)){map.removeLayer(m);markers.delete(key)}
- document.querySelector('#counts').textContent='🚌 '+buses;
- const d=new Date();let stale=now>data.starts.at(-1)+86400;
+ const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const daily=data.byDay[data.dates.indexOf(day)]?.length;
+ document.querySelector('#counts').textContent='🚌 '+buses+' právě'+(daily===undefined?'':' · '+daily+' dnes');
+ let stale=now>data.starts[data.last_service_day??(data.starts.length-1)]+data.maxEnd;
  document.querySelector('#notice').textContent=stale?'Jízdní řády již nejsou aktuální.': 'Odhad podle JŘ · GPS a živé zpoždění nedostupné'+(missing?' · Bez polohy: '+missing:'')+(data.feeds.some(f=>!f.ok)?' · Část zdrojů nedostupná':'');
 }
 async function decodePayload(payload){
  const stream=new Blob([Uint8Array.from(atob(payload),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));const parsed=await new Response(stream).json();
  if(!Array.isArray(parsed.trips)||!Array.isArray(parsed.starts)||parsed.trips.some(t=>t.type!=='bus'))throw Error('Neplatná autobusová data');
- for(const t of parsed.trips)if(Number.isInteger(t.shapeRef))t.shape=parsed.shapes?.[t.shapeRef]||[];
+ parsed.byDay=parsed.starts.map(()=>[]);parsed.maxEnd=86400;parsed.minStart=0;
+ for(const t of parsed.trips){if(Number.isInteger(t.shapeRef))t.shape=parsed.shapes?.[t.shapeRef]||[];for(const d of t.days)parsed.byDay[d]?.push(t);parsed.maxEnd=Math.max(parsed.maxEnd,t.stops.at(-1)[2]);parsed.minStart=Math.min(parsed.minStart,t.stops[0][1]);}
  return parsed;
 }
 const LIVE_DATA_URL='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/regiojet-bus/data.js';

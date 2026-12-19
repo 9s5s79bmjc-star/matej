@@ -41,17 +41,21 @@ def read_feed(path, key, date, days):
             routes={r["route_id"]:r for r in rows(z,"routes.txt") if r["route_id"] in allowed_routes}
         else:
             routes={r["route_id"]:r for r in rows(z,"routes.txt") if r.get("agency_id") in agencies}
+        eligible={t["trip_id"]:t for t in rows(z,"trips.txt") if t["route_id"] in routes and (key!="pid" or t.get("sub_agency_id") in agencies)}
+        services={t["service_id"] for t in eligible.values()}
         dates={d.strftime("%Y%m%d"):i for i,d in enumerate(date+timedelta(days=n) for n in range(days))}
+        weekdays=[(date+timedelta(days=i)).strftime("%A").lower() for i in range(days)]
         active=defaultdict(set)
         for c in rows(z,"calendar.txt"):
+            if c["service_id"] not in services:continue
             for day,i in dates.items():
-                wd=(date+timedelta(days=i)).strftime("%A").lower()
+                wd=weekdays[i]
                 if c["start_date"]<=day<=c["end_date"] and c.get(wd)=="1": active[c["service_id"]].add(i)
         for c in rows(z,"calendar_dates.txt"):
-            if c["date"] not in dates: continue
+            if c["service_id"] not in services or c["date"] not in dates: continue
             if c["exception_type"]=="1": active[c["service_id"]].add(dates[c["date"]])
             elif c["exception_type"]=="2": active[c["service_id"]].discard(dates[c["date"]])
-        trips={t["trip_id"]:t for t in rows(z,"trips.txt") if t["route_id"] in routes and active[t["service_id"]] and (key!="pid" or t.get("sub_agency_id") in agencies)}
+        trips={tid:t for tid,t in eligible.items() if active[t["service_id"]]}
         stops={s["stop_id"]:s for s in rows(z,"stops.txt")}
         times=defaultdict(list)
         for st in rows(z,"stop_times.txt"):
@@ -93,7 +97,7 @@ def main():
     parser.add_argument("--booking-cache",type=Path,help="Use cached official booking responses")
     args=parser.parse_args()
     today=datetime.fromisoformat(args.date).date() if args.date else datetime.now(TZ).date()
-    first=today-timedelta(days=2); days=9
+    first=today-timedelta(days=2); days=368
     dataset={"generated":datetime.now(TZ).isoformat(),"dates":[(first+timedelta(days=i)).isoformat() for i in range(days)],"starts":[int(datetime.combine(first+timedelta(days=i),time(12),TZ).timestamp())-43200 for i in range(days)],"feeds":[],"trips":[]}
     with tempfile.TemporaryDirectory() as tmp:
       for key,(label,url,kind) in SOURCES.items():
@@ -131,13 +135,14 @@ def main():
         print("Booking supplement unavailable:",e)
         dataset["feeds"].append({"key":"reservation","label":"RegioJet – oficiální rezervace / zastávky","url":"https://regiojet.com/about-us/affiliate/api","ok":False,"error":str(e)[:160]})
     try:
-        board_stats=merge_coach_boards(dataset,download_coach_boards(args.booking_cache),loc)
+        board_stats=merge_coach_boards(dataset,download_coach_boards(args.booking_cache,loc,full=True),loc)
         dataset["feeds"].append({"key":"coach_boards","label":"RegioJet – oficiální autobusové odjezdy","url":"https://regiojet.cz/aktuality-z-provozu/zpozdeni?delayType=departure","ok":board_stats["boards_ok"]>0,**board_stats})
         print("Official bus boards:",board_stats)
     except Exception as e:
         print("Official bus boards unavailable:",e)
     dataset["road_geometry"]=apply_cache(dataset)
     print("Cached road geometry:",dataset["road_geometry"])
+    dataset["last_service_day"]=max(day for trip in dataset["trips"] for day in trip["days"])
     compress_shapes(dataset)
     content=base64.b64encode(gzip.compress(json.dumps(dataset,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)).decode()
     (BASE/"data.js").write_text("window.RJ_DATA_GZ="+json.dumps(content)+";\n",encoding="utf-8")
