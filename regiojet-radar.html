@@ -10,7 +10,10 @@
 .status-inner{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.96);border:1px solid #d6d9d3;border-radius:10px;padding:8px 11px;box-shadow:0 2px 8px #0001;font-size:12px}
 .brand{font-weight:850;font-size:15px;letter-spacing:-.03em}.rail{color:#855300}.bus{color:#155a90}.notice{font-size:11px;color:#666;max-width:100%;display:block}
 .marker{display:flex;align-items:center;justify-content:center;position:absolute;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0005;font-size:10px;font-weight:850;color:#191c20;width:22px;height:22px;text-align:center;line-height:1}.marker.train{background:#ffcb27}.marker.bus{background:#ffcb27;color:#171c20}.marker.train{background:#156cc0;color:#fff}.marker.train.sleeper{background:#754dae;color:white}.marker.real{outline:2px solid #168a54}.leaflet-div-icon{border:0;background:transparent}.late{position:absolute;left:15px;top:-8px;white-space:nowrap;background:#c82e39;color:#fff;border-radius:4px;padding:2px 4px;font-size:9px;line-height:1}
-.popup-title{font-size:17px;font-weight:800}.popup-route{margin-top:4px;font-size:13px;font-weight:600}.popup-meta{padding:9px 0;color:#575c5a;font-size:12px;border-bottom:1px solid #e4e6e1;line-height:1.55}.station-list{max-height:min(350px,48vh);overflow-y:auto;margin-top:8px;min-width:215px}.stop-row{display:flex;align-items:flex-start;gap:8px;padding:8px 2px;border-bottom:1px solid #eee;font-size:12px}.stop-row.next{font-weight:700;color:#946000}.stop-row.past{color:#828681}.stop-time{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:42px;font-size:11px}.stop-name{flex:1}.platform{font-size:10px;color:#666;margin-top:3px}.warn{color:#a44920}.leaflet-popup-content{margin:12px 14px;min-width:230px}.leaflet-popup-content-wrapper{border-radius:11px}.source-note{font-size:10px;margin-top:8px;color:#666}.leaflet-control-attribution{font-size:10px}
+
+.popup-title{font-size:17px;font-weight:800}.popup-route{margin-top:5px;font-weight:600;line-height:1.35;font-size:12px;color:#424944}
+.trip-progress{margin-top:9px;padding:9px 10px;background:#fff6d8;border:1px solid #f1de92;border-radius:8px;font-size:12px;line-height:1.4}.trip-progress.train{background:#edf5ff;border-color:#c4dbf8}.trip-progress .phase{font-weight:750;font-size:12px}.trip-progress .current-leg{font-weight:700;margin:3px 0;overflow-wrap:anywhere}.trip-progress .eta{font-size:11px;color:#50564e}
+.popup-meta{padding:7px 0;color:#575c5a;font-size:11px;line-height:1.45;border-bottom:1px solid #e4e6e1}.timetable-title{font-size:13px;font-weight:800;margin:8px 0 4px}.timetable-header,.stop-row{display:grid;grid-template-columns: minmax(0,1fr) 44px 44px;gap:6px;align-items:start}.timetable-header{font-size:10px;font-weight:700;color:#5e665f;padding:4px 5px;text-align:right}.timetable-header span:first-child{text-align:left}.station-list{max-height:min(280px,36vh);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-width:0}.stop-row{padding:8px 5px;border-bottom:1px solid #eee;font-size:11px;line-height:1.35}.stop-row.next,.stop-row.current{font-weight:700;background:#fff5d0;border-radius:5px;color:#5b4300}.stop-row.train.next,.stop-row.train.current{background:#e8f2ff;color:#185598}.stop-row.past{color:#717771}.stop-time{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:11px}.stop-date{font-size:9px;display:block;color:#626a60}.stop-name{overflow-wrap:anywhere}.platform,.stop-state{font-size:10px;color:#626a60;margin-top:3px}.stop-state:empty{display:none}.stop-state{font-weight:650}.leaflet-popup-content{margin:12px 14px;min-width:215px;width:auto;max-width:min(300px,calc(100vw - 64px))}.leaflet-popup-content-wrapper{border-radius:11px}.source-note{font-size:10px;margin-top:7px;color:#666;line-height:1.35}.leaflet-control-attribution{font-size:10px}
 </style>
 </head>
 <body>
@@ -41,30 +44,64 @@ function locate(trip,t,offset){
  const stops=trip.stops;
  if(t<stops[0][1]||t>stops.at(-1)[2])return null;
  for(let i=0;i<stops.length;i++){const s=stops[i];if(t>=s[1]&&t<=s[2]&&s[3])return {p:s[3],index:i,speed:0,waiting:true,delay:offset};}
- let j=stops.findIndex(s=>s[1]>t); if(j<=0)return null;let i=j-1;
+ let j=stops.findIndex(s=>s[1]>t); if(j<=0)return null;const scheduledNext=j;let i=j-1;
  while(i>=0&&!stops[i][3])i--;while(j<stops.length&&!stops[j][3])j++;
  if(i<0||j>=stops.length)return null;
  const a=stops[i],b=stops[j],dt=b[1]-a[2];if(dt<=0)return null;
  const q=Math.max(0,Math.min(1,(t-a[2])/dt));
  let p=[a[3][0]+q*(b[3][0]-a[3][0]),a[3][1]+q*(b[3][1]-a[3][1])], geometry=false, distance=km(a[3],b[3]);
  if(trip.shape.length>1&&Number.isFinite(a[5])&&Number.isFinite(b[5])&&b[5]>=a[5]){const candidate=shapePos(trip.shape,a[5]+q*(b[5]-a[5]));if(validGeo(candidate)){p=candidate;geometry=true;if(trip.road_estimate)distance=b[5]-a[5];}}
- return {p,index:j,speed:Math.round(distance/(dt/3600)),waiting:false,delay:offset,geometry};
+ return {p,index:scheduledNext,speed:Math.round(distance/(dt/3600)),waiting:false,delay:offset,geometry};
+}
+const dateFmt=new Intl.DateTimeFormat('cs-CZ',{day:'numeric',month:'numeric',timeZone:'Europe/Prague'});
+const dayFmt=new Intl.DateTimeFormat('sv-SE',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Europe/Prague'});
+function timetableTime(sec,start,blank=false){
+ const box=el('span','stop-time',blank?'—':clock(sec));
+ if(!blank&&dayFmt.format(new Date(sec*1000))!==dayFmt.format(new Date(start*1000)))box.append(el('span','stop-date',dateFmt.format(new Date(sec*1000))));
+ return box;
+}
+function plannedClock(sec,start){return clock(sec)+(dayFmt.format(new Date(sec*1000))!==dayFmt.format(new Date(start*1000))?' · '+dateFmt.format(new Date(sec*1000)):'');}
+function updatePopup(root,t,start,pos){
+ if(!root||!root._detail||!pos)return;
+ const d=root._detail,ss=t.stops,i=Math.max(0,Math.min(ss.length-1,pos.index)),next=pos.waiting?i+1:i;
+ d.phase.textContent=pos.waiting?'Odhad: nyní na zastávce':'Odhad: právě na cestě';
+ d.leg.textContent=pos.waiting?ss[i][0]:ss[Math.max(0,i-1)][0]+' → '+ss[i][0];
+ if(next<ss.length){
+  const at=start+ss[next][1],estimated=at+(pos.delay||0),mins=Math.max(0,Math.ceil((estimated-Date.now()/1000)/60));
+  d.eta.textContent='Další zastávka: '+ss[next][0]+' · '+plannedClock(estimated,start)+(pos.delay!==null?' (odhad)':' (JŘ)')+' · '+(mins===0?'nyní':'za '+mins+' min');
+ }else d.eta.textContent='Konečná zastávka · '+plannedClock(start+ss.at(-1)[1],start)+' (JŘ)';
+ const delay=pos.delay===null?'Neznámé':(Math.round(pos.delay/60)>0?'+':'')+Math.round(pos.delay/60)+' min';
+ d.delay.textContent='Zpoždění: '+delay+(pos.delay!==null?' (tabule RegioJet, '+clock(t.delayObserved)+')':'');
+ d.speed.textContent=pos.waiting?'Stání na zastávce (podle JŘ)':'Rychlost: '+pos.speed+' km/h (odhad podle JŘ)';
+ d.geometry.textContent=pos.waiting?'':pos.geometry?(t.road_estimate?'Odhad po silnici (OSRM), ne GPS':'Podle publikované geometrie'):'Odhad mezi zastávkami, ne GPS';
+ d.rows.forEach((r,j)=>{
+  const state=j<i?'past':j===i?(pos.waiting?'current':'next'):'';
+  r.row.className='stop-row '+t.type+' '+state;
+  r.state.textContent=state==='past'?'Podle JŘ projetá':state==='current'?'Odhad: nyní zde':state==='next'?'Další zastávka':'';
+ });
 }
 function popup(t,start,pos){
- const root=el('div');root.append(el('div','popup-title',(t.type==='bus'?'🚌 ':'🚆 ')+t.name));
- root.append(el('div','popup-route',t.stops[0][0]+' → '+t.stops.at(-1)[0]));
- if(t.stops.at(-1)[2]>=86400||t.stops[0][2]<14400||t.stops[0][1]<0||t.stops[0][2]>=75600)root.append(el('div','source-note','Noční spoj podle jízdního řádu'));
- if(t.couchette)root.append(el('div','source-note','Lehátková místa potvrzena v rezervaci pro tento den'));
- const delay=pos.delay===null?'Neznámé':(Math.round(pos.delay/60)>0?'+':'')+Math.round(pos.delay/60)+' min';
- const meta=el('div','popup-meta');meta.append(el('div','', 'Poloha: odhad z jízdního řádu'+(pos.delay===null?'':' a zpoždění')));
- meta.append(el('div','', 'Zpoždění: '+delay+(pos.delay!==null?' (tabule RegioJet, '+clock(t.delayObserved)+')':'')));
- meta.append(el('div','',pos.waiting?'Stání ve stanici (dle JŘ)':'Rychlost: '+pos.speed+' km/h (odhad podle jízdního řádu)'));
- if(!pos.waiting)meta.append(el('div','',pos.geometry?(t.road_estimate?'Odhad po silnici (OSRM); skutečná trasa neověřena':'Podle geometrie GTFS'):'Přibližně mezi zastávkami; trasa není ověřená'));
- root.append(meta);const list=el('div','station-list');
- t.stops.forEach((s,i)=>{const row=el('div','stop-row'+(i===pos.index?' next':i<pos.index?' past':''));
- row.append(el('span','stop-time',clock(start+s[1])+(s[1]===s[2]?'':' / '+clock(start+s[2]))));const nm=el('div','stop-name',s[0]);
- if(s[4])nm.append(el('div','platform',(t.type==='bus'?'Stanoviště ':'Nástupiště / kolej ')+s[4]));row.append(nm);list.append(row)});
- if(t.partial)root.append(el('div','source-note','Rezervační úsek: mezilehlé zastávky nejsou všechny ověřené.'));root.append(list,el('div','source-note', 'Časy jsou plánované, Europe/Prague · '+(data.feeds.find(f=>f.key===t.source&&f.type===t.type)?.label||t.source)+(t.reservation&&t.source!=='reservation'?' + rezervace RegioJet':'')+(t.board_verified&&t.source!=='coach_boards'?' + odjezdová tabule RegioJet':'')+(t.official_timetable&&t.source!=='official_timetable'?' + zveřejněný jízdní řád RegioJet':'')));return root;
+ const ss=t.stops,root=el('div','rj-popup');
+ root.append(el('div','popup-title',(t.type==='bus'?'🚌 ':'🚆 ')+t.name));
+ root.append(el('div','popup-route','Kam jede: '+ss.at(-1)[0]),el('div','popup-route','Výchozí: '+ss[0][0]+' · '+plannedClock(start+ss[0][2],start)+' → '+plannedClock(start+ss.at(-1)[1],start)));
+ if(t.couchette)root.append(el('div','source-note','Lehátková místa ověřena v rezervaci pro tento den'));
+ const progress=el('div','trip-progress '+t.type),phase=el('div','phase'),leg=el('div','current-leg'),eta=el('div','eta');
+ progress.append(phase,leg,eta);root.append(progress);
+ const meta=el('div','popup-meta'),delay=el('div'),speed=el('div'),geometry=el('div');
+ meta.append(delay,speed,geometry);root.append(meta);
+ root.append(el('div','timetable-title','Jízdní řád · '+dateFmt.format(new Date(start*1000))));
+ const head=el('div','timetable-header');head.append(el('span','','Zastávka'),el('span','','Příj.'),el('span','','Odj.'));root.append(head);
+ const list=el('div','station-list'),rows=[];
+ ss.forEach((s,i)=>{
+  const row=el('div','stop-row'),nm=el('div','stop-name',s[0]),state=el('div','stop-state');
+  if(s[4])nm.append(el('div','platform',(t.type==='bus'?'Stanoviště ':'Nástupiště / kolej ')+s[4]));
+  nm.append(state);row.append(nm,timetableTime(start+s[1],start,i===0),timetableTime(start+s[2],start,i===ss.length-1));list.append(row);rows.push({row,state});
+ });
+ root.append(list);
+ if(t.partial)root.append(el('div','source-note','Rezervační úsek: mezilehlé zastávky nejsou všechny ověřené.'));
+ root.append(el('div','source-note','Plánované časy v českém časovém pásmu. Poloha není GPS. · '+(data.feeds.find(f=>f.key===t.source&&(!f.type||f.type===t.type))?.label||t.source)+(t.reservation&&t.source!=='reservation'?' + rezervace RegioJet':'')+(t.board_verified&&t.source!=='coach_boards'?' + odjezdová tabule RegioJet':'')+(t.official_timetable&&t.source!=='official_timetable'?' + zveřejněný JŘ RegioJet':'')));
+ root._detail={phase,leg,eta,delay,speed,geometry,rows};updatePopup(root,t,start,pos);
+ return root;
 }
 function icon(t,delay){let n=delay===null?null:Math.round(delay/60);return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],popupAnchor:[0,-10],html:'<div class="marker '+(t.type==='bus'?'bus':'train'+(t.couchette?' sleeper':''))+'">'+(t.type==='bus'?'B':'V')+(n!==null&&n>0?'<span class="late">+'+n+'</span>':'')+'</div>'})}
 function duplicateKey(t,start){return [t.type,t.name.toLowerCase(),t.stops[0][0].toLowerCase(),start+t.stops[0][2],t.stops.at(-1)[0].toLowerCase()].join('|')}
@@ -78,8 +115,8 @@ function tick(){
  const p=locate(t,time,delay);if(!p||!validGeo(p.p)){missing++;continue}
  active.add(key);if(t.type==="bus")buses++;else trains++;
  let m=markers.get(key);
- if(!m){m=L.marker(p.p,{icon:icon(t,delay),title:t.name}).addTo(map);m.bindPopup(()=>popup(t,start,m._pos));markers.set(key,m);}
- m._pos=p;m.setLatLng(p.p);if(m._delay!==delay){m.setIcon(icon(t,delay));m._delay=delay;}
+ if(!m){m=L.marker(p.p,{icon:icon(t,delay),title:t.name}).addTo(map);m.bindPopup(()=>{m._rjPopup=popup(t,start,m._pos);return m._rjPopup;},{maxWidth:300,minWidth:220,autoPanPadding:[12,12]});markers.set(key,m);}
+ m._pos=p;if(m._rjPopup&&m.isPopupOpen?.())updatePopup(m._rjPopup,t,start,p);m.setLatLng(p.p);if(m._delay!==delay){m.setIcon(icon(t,delay));m._delay=delay;}
  }}
  for(const [key,m] of markers)if(!active.has(key)){map.removeLayer(m);markers.delete(key)}
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -127,3 +164,4 @@ init();
 </script>
 </body>
 </html>
+
