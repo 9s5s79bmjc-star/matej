@@ -28,6 +28,14 @@ const fmt=new Intl.DateTimeFormat('cs-CZ',{hour:'2-digit',minute:'2-digit',timeZ
 const clock=sec=>fmt.format(new Date(sec*1000));
 function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
 function km(a,b){const r=Math.PI/180, x=(b[0]-a[0])*r,y=(b[1]-a[1])*r;let h=Math.sin(x/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(y/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)))}
+// RegioJet's European network: reject missing-coordinate sentinels, not trips.
+function validGeo(p){return Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&p[0]>=30&&p[0]<=75&&p[1]>=-20&&p[1]<=50;}
+function validShape(s){return Array.isArray(s)&&s.length>1&&s.every((p,i)=>validGeo(p)&&Number.isFinite(p[2])&&p[2]>=0&&(i===0||p[2]>=s[i-1][2]))&&s.at(-1)[2]>s[0][2];}
+function safeSharedShapes(parsed){return (parsed.shapes||[]).map(s=>validShape(s)?s:[]);}
+function safeTripGeometry(t,shared){
+ t.shape=Number.isInteger(t.shapeRef)?shared[t.shapeRef]||[]:(validShape(t.shape)?t.shape:[]);
+ for(const stop of t.stops){if(!validGeo(stop[3]))stop[3]=null;}
+}
 function shapePos(points,d){let lo=0,hi=points.length-1;if(d<=points[0][2])return points[0].slice(0,2);if(d>=points[hi][2])return points[hi].slice(0,2);while(hi-lo>1){let m=(hi+lo)>>1;if(points[m][2]<=d)lo=m;else hi=m}const a=points[lo],b=points[hi],q=(d-a[2])/Math.max(1e-8,b[2]-a[2]);return [a[0]+q*(b[0]-a[0]),a[1]+q*(b[1]-a[1])]}
 function locate(trip,t,offset){
  const stops=trip.stops;
@@ -39,7 +47,7 @@ function locate(trip,t,offset){
  const a=stops[i],b=stops[j],dt=b[1]-a[2];if(dt<=0)return null;
  const q=Math.max(0,Math.min(1,(t-a[2])/dt));
  let p=[a[3][0]+q*(b[3][0]-a[3][0]),a[3][1]+q*(b[3][1]-a[3][1])], geometry=false, distance=km(a[3],b[3]);
- if(trip.shape.length>1&&a[5]!==null&&b[5]!==null&&b[5]>=a[5]){p=shapePos(trip.shape,a[5]+q*(b[5]-a[5]));geometry=true;if(trip.road_estimate)distance=b[5]-a[5];}
+ if(trip.shape.length>1&&Number.isFinite(a[5])&&Number.isFinite(b[5])&&b[5]>=a[5]){const candidate=shapePos(trip.shape,a[5]+q*(b[5]-a[5]));if(validGeo(candidate)){p=candidate;geometry=true;if(trip.road_estimate)distance=b[5]-a[5];}}
  return {p,index:j,speed:Math.round(distance/(dt/3600)),waiting:false,delay:offset,geometry};
 }
 function popup(t,start,pos){
@@ -67,7 +75,7 @@ function tick(){
  const time=now-start-(delay||0);
  if(time<t.stops[0][1]||time>t.stops.at(-1)[2])continue;
  const dedup=duplicateKey(t,start);if(dupes.has(dedup))continue;dupes.add(dedup);
- const p=locate(t,time,delay);if(!p){missing++;continue}
+ const p=locate(t,time,delay);if(!p||!validGeo(p.p)){missing++;continue}
  active.add(key);if(t.type==="bus")buses++;else trains++;
  let m=markers.get(key);
  if(!m){m=L.marker(p.p,{icon:icon(t,delay),title:t.name}).addTo(map);m.bindPopup(()=>popup(t,start,m._pos));markers.set(key,m);}
@@ -82,7 +90,8 @@ function tick(){
 async function decodePayload(payload,type){
  const stream=new Blob([Uint8Array.from(atob(payload),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));const parsed=await new Response(stream).json();
  if(!Array.isArray(parsed.trips)||!Array.isArray(parsed.starts)||parsed.trips.some(t=>t.type!==type))throw Error('Neplatná data');
- for(const t of parsed.trips)if(Number.isInteger(t.shapeRef))t.shape=parsed.shapes?.[t.shapeRef]||[];
+ const shared=safeSharedShapes(parsed);
+ for(const t of parsed.trips)safeTripGeometry(t,shared);
  return parsed;
 }
 const configs=[

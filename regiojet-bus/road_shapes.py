@@ -17,6 +17,35 @@ def save_cache(cache):
     CACHE.write_text(json.dumps({"format":1,"gzip":s},separators=(",",":"))+"\n")
 def distance(a,b):
     return math.hypot((a[0]-b[0])*111.195,(a[1]-b[1])*111.195*math.cos(math.radians((a[0]+b[0])/2)))
+def valid_point(p):
+    return isinstance(p,(list,tuple)) and len(p)>=2 and all(isinstance(x,(int,float)) and math.isfinite(x) for x in p[:2]) and 30<=p[0]<=75 and -20<=p[1]<=50
+
+def valid_shape(points):
+    """Reject missing-coordinate sentinels, invalid distances and zero-range shapes."""
+    return isinstance(points,list) and len(points)>=2 and all(valid_point(p) and len(p)==3 and isinstance(p[2],(int,float)) and math.isfinite(p[2]) and p[2]>=0 for p in points) and points[-1][2]>points[0][2] and all(a[2]<=b[2] for a,b in zip(points,points[1:]))
+
+def shape_matches_stops(shape,stops):
+    """A usable shape must agree with the known stop coordinates and distances."""
+    if not valid_shape(shape):return False
+    from bisect import bisect_left
+    ds=[p[2] for p in shape];last=None;anchors=0
+    for s in stops:
+        if not s[3] or s[5] is None:continue
+        d=s[5]
+        if not isinstance(d,(int,float)) or not math.isfinite(d) or d<ds[0]-.01 or d>ds[-1]+.01 or (last is not None and d<last):return False
+        j=bisect_left(ds,d)
+        if j==0:p=shape[0][:2]
+        elif j>=len(shape):p=shape[-1][:2]
+        else:
+            a,b=shape[j-1],shape[j];q=(d-a[2])/max(1e-8,b[2]-a[2]);p=[a[0]+q*(b[0]-a[0]),a[1]+q*(b[1]-a[1])]
+        if distance(p,s[3])>3:return False
+        anchors+=1;last=d
+    return anchors>=2
+
+def clear_shape(t):
+    t["shape"]=[];t.pop("shapeRef",None);t.pop("road_estimate",None)
+    for s in t["stops"]:s[5]=None
+
 def simplify(points,tol=.08):
     if len(points)<=2:return points
     keep={0,len(points)-1};stack=[(0,len(points)-1)]
@@ -65,17 +94,26 @@ def fetch(key):
         sub=simplify([[round(p[k][0],5),round(p[k][1],5),round(cum[k],3)] for k in range(a,b+1)])
         stops.append(round(cum[a],3));points.extend(sub if not points else sub[1:])
     stops.append(round(cum[-1],3))
-    return {"points":points,"stops":stops}
+    return {"points":points,"stops":stops} if valid_shape(points) else None
 def apply_cache(dataset):
-    cache=read_cache();matched=0;patterns=set()
+    cache=read_cache();matched=0;patterns=set();rejected=0
     for t in dataset["trips"]:
-        if t["type"]!="bus" or t.get("shape") or "shapeRef" in t:continue
+        if t["type"]!="bus":continue
+        if t.get("shape"):
+            if shape_matches_stops(t["shape"],t["stops"]):continue
+            rejected+=len(t["days"]);clear_shape(t)
+        if "shapeRef" in t:
+            shape=dataset.get("shapes",[])[t["shapeRef"]]
+            if shape_matches_stops(shape,t["stops"]):continue
+            rejected+=len(t["days"]);clear_shape(t)
         k=key_for(t);r=cache.get(k)
-        if not r:continue
+        if not r or not valid_shape(r.get("points")):continue
+        if len(r.get("stops",[]))!=sum(bool(s[3]) for s in t["stops"]):continue
         it=iter(r["stops"])
         for s in t["stops"]:s[5]=next(it) if s[3] else None
+        if not shape_matches_stops(r["points"],t["stops"]):clear_shape(t);continue
         t["shape"]=r["points"];t["road_estimate"]=True;matched+=len(t["days"]);patterns.add(k)
-    return {"dated_trips":matched,"itineraries":len(patterns),"cached_itineraries":len(cache)}
+    return {"dated_trips":matched,"itineraries":len(patterns),"cached_itineraries":len(cache),"invalid_geometry_removed":rejected}
 def main():
     dataset=json.loads(gzip.decompress(base64.b64decode(json.loads((BASE/"data.js").read_text().strip()[18:-1]))))
     groups=defaultdict(list)
