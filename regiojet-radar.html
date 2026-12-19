@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Radar RegioJet – vlaky a autobusy</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{font-family:system-ui,-apple-system,sans-serif;background:#e8e9e3;color:#20241f}
+#map{background:#e8e9e3}.leaflet-container{font-family:inherit}.status{position:absolute;z-index:500;top:max(9px,env(safe-area-inset-top));left:9px;right:9px;max-width:520px;pointer-events:none}
+.status-inner{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.96);border:1px solid #d6d9d3;border-radius:10px;padding:8px 11px;box-shadow:0 2px 8px #0001;font-size:12px}
+.brand{font-weight:850;font-size:15px;letter-spacing:-.03em}.rail{color:#855300}.bus{color:#155a90}.notice{font-size:11px;color:#666;max-width:100%;display:block}
+.marker{display:flex;align-items:center;justify-content:center;position:absolute;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0005;font-size:10px;font-weight:850;color:#191c20;width:22px;height:22px;text-align:center;line-height:1}.marker.train{background:#ffcb27}.marker.bus{background:#ffcb27;color:#171c20}.marker.train{background:#156cc0;color:#fff}.marker.train.sleeper{background:#754dae;color:white}.marker.real{outline:2px solid #168a54}.leaflet-div-icon{border:0;background:transparent}.late{position:absolute;left:15px;top:-8px;white-space:nowrap;background:#c82e39;color:#fff;border-radius:4px;padding:2px 4px;font-size:9px;line-height:1}
+.popup-title{font-size:17px;font-weight:800}.popup-route{margin-top:4px;font-size:13px;font-weight:600}.popup-meta{padding:9px 0;color:#575c5a;font-size:12px;border-bottom:1px solid #e4e6e1;line-height:1.55}.station-list{max-height:min(350px,48vh);overflow-y:auto;margin-top:8px;min-width:215px}.stop-row{display:flex;align-items:flex-start;gap:8px;padding:8px 2px;border-bottom:1px solid #eee;font-size:12px}.stop-row.next{font-weight:700;color:#946000}.stop-row.past{color:#828681}.stop-time{font-variant-numeric:tabular-nums;white-space:nowrap;min-width:42px;font-size:11px}.stop-name{flex:1}.platform{font-size:10px;color:#666;margin-top:3px}.warn{color:#a44920}.leaflet-popup-content{margin:12px 14px;min-width:230px}.leaflet-popup-content-wrapper{border-radius:11px}.source-note{font-size:10px;margin-top:8px;color:#666}.leaflet-control-attribution{font-size:10px}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Mapa vlaků a autobusů RegioJet"></div>
+<div class="status"><div class="status-inner"><span class="brand">RegioJet</span><span id="counts">Načítám jízdní řády…</span><span class="notice" id="notice"></span></div></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="regiojet-bus/data.js"></script>
+<script src="regiojet-rail/data.js"></script>
+<script>
+'use strict';
+const map=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true}).setView([49.7,12.5],5);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://project-osrm.org/">OSRM</a>'}).addTo(map);
+const markers=new Map();let data=null;
+const fmt=new Intl.DateTimeFormat('cs-CZ',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'});
+const clock=sec=>fmt.format(new Date(sec*1000));
+function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function km(a,b){const r=Math.PI/180, x=(b[0]-a[0])*r,y=(b[1]-a[1])*r;let h=Math.sin(x/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(y/2)**2;return 6371*2*Math.asin(Math.sqrt(Math.min(1,h)))}
+function shapePos(points,d){let lo=0,hi=points.length-1;if(d<=points[0][2])return points[0].slice(0,2);if(d>=points[hi][2])return points[hi].slice(0,2);while(hi-lo>1){let m=(hi+lo)>>1;if(points[m][2]<=d)lo=m;else hi=m}const a=points[lo],b=points[hi],q=(d-a[2])/Math.max(1e-8,b[2]-a[2]);return [a[0]+q*(b[0]-a[0]),a[1]+q*(b[1]-a[1])]}
+function locate(trip,t,offset){
+ const stops=trip.stops;
+ if(t<stops[0][1]||t>stops.at(-1)[2])return null;
+ for(let i=0;i<stops.length;i++){const s=stops[i];if(t>=s[1]&&t<=s[2]&&s[3])return {p:s[3],index:i,speed:0,waiting:true,delay:offset};}
+ let j=stops.findIndex(s=>s[1]>t); if(j<=0)return null;let i=j-1;
+ while(i>=0&&!stops[i][3])i--;while(j<stops.length&&!stops[j][3])j++;
+ if(i<0||j>=stops.length)return null;
+ const a=stops[i],b=stops[j],dt=b[1]-a[2];if(dt<=0)return null;
+ const q=Math.max(0,Math.min(1,(t-a[2])/dt));
+ let p=[a[3][0]+q*(b[3][0]-a[3][0]),a[3][1]+q*(b[3][1]-a[3][1])], geometry=false, distance=km(a[3],b[3]);
+ if(trip.shape.length>1&&a[5]!==null&&b[5]!==null&&b[5]>=a[5]){p=shapePos(trip.shape,a[5]+q*(b[5]-a[5]));geometry=true;if(trip.road_estimate)distance=b[5]-a[5];}
+ return {p,index:j,speed:Math.round(distance/(dt/3600)),waiting:false,delay:offset,geometry};
+}
+function popup(t,start,pos){
+ const root=el('div');root.append(el('div','popup-title',(t.type==='bus'?'🚌 ':'🚆 ')+t.name));
+ root.append(el('div','popup-route',t.stops[0][0]+' → '+t.stops.at(-1)[0]));
+ if(t.stops.at(-1)[2]>=86400||t.stops[0][2]<14400||t.stops[0][1]<0||t.stops[0][2]>=75600)root.append(el('div','source-note','Noční spoj podle jízdního řádu'));
+ if(t.couchette)root.append(el('div','source-note','Lehátková místa potvrzena v rezervaci pro tento den'));
+ const delay=pos.delay===null?'Neznámé':(Math.round(pos.delay/60)>0?'+':'')+Math.round(pos.delay/60)+' min';
+ const meta=el('div','popup-meta');meta.append(el('div','', 'Poloha: odhad z jízdního řádu'+(pos.delay===null?'':' a zpoždění')));
+ meta.append(el('div','', 'Zpoždění: '+delay+(pos.delay!==null?' (tabule RegioJet, '+clock(t.delayObserved)+')':'')));
+ meta.append(el('div','',pos.waiting?'Stání ve stanici (dle JŘ)':'Rychlost: '+pos.speed+' km/h (odhad podle jízdního řádu)'));
+ if(!pos.waiting)meta.append(el('div','',pos.geometry?(t.road_estimate?'Odhad po silnici (OSRM); skutečná trasa neověřena':'Podle geometrie GTFS'):'Přibližně mezi zastávkami; trasa není ověřená'));
+ root.append(meta);const list=el('div','station-list');
+ t.stops.forEach((s,i)=>{const row=el('div','stop-row'+(i===pos.index?' next':i<pos.index?' past':''));
+ row.append(el('span','stop-time',clock(start+s[1])+(s[1]===s[2]?'':' / '+clock(start+s[2]))));const nm=el('div','stop-name',s[0]);
+ if(s[4])nm.append(el('div','platform',(t.type==='bus'?'Stanoviště ':'Nástupiště / kolej ')+s[4]));row.append(nm);list.append(row)});
+ if(t.partial)root.append(el('div','source-note','Rezervační úsek: mezilehlé zastávky nejsou všechny ověřené.'));root.append(list,el('div','source-note', 'Časy jsou plánované, Europe/Prague · '+(data.feeds.find(f=>f.key===t.source&&f.type===t.type)?.label||t.source)+(t.reservation&&t.source!=='reservation'?' + rezervace RegioJet':'')+(t.board_verified&&t.source!=='coach_boards'?' + odjezdová tabule RegioJet':'')));return root;
+}
+function icon(t,delay){let n=delay===null?null:Math.round(delay/60);return L.divIcon({className:'',iconSize:[22,22],iconAnchor:[11,11],popupAnchor:[0,-10],html:'<div class="marker '+(t.type==='bus'?'bus':'train'+(t.couchette?' sleeper':''))+'">'+(t.type==='bus'?'B':'V')+(n!==null&&n>0?'<span class="late">+'+n+'</span>':'')+'</div>'})}
+function duplicateKey(t,start){return [t.type,t.name.toLowerCase(),t.stops[0][0].toLowerCase(),start+t.stops[0][2],t.stops.at(-1)[0].toLowerCase()].join('|')}
+function tick(){
+ if(!data)return;
+ const now=Date.now()/1000,active=new Set(),dupes=new Set();let buses=0,trains=0,missing=0;
+ for(let d=0;d<data.starts.length;d++){const start=data.starts[d];if(now<start+data.minStart||now>start+data.maxEnd+900)continue;for(const t of data.byDay[d]){const key=t.source+':'+t.id+':'+d;let delay=t.type==="train"&&Number.isFinite(t.delaySeconds)&&now>=t.delayObserved&&now-t.delayObserved<=900?t.delaySeconds:null;
+ const time=now-start-(delay||0);
+ if(time<t.stops[0][1]||time>t.stops.at(-1)[2])continue;
+ const dedup=duplicateKey(t,start);if(dupes.has(dedup))continue;dupes.add(dedup);
+ const p=locate(t,time,delay);if(!p){missing++;continue}
+ active.add(key);if(t.type==="bus")buses++;else trains++;
+ let m=markers.get(key);
+ if(!m){m=L.marker(p.p,{icon:icon(t,delay),title:t.name}).addTo(map);m.bindPopup(()=>popup(t,start,m._pos));markers.set(key,m);}
+ m._pos=p;m.setLatLng(p.p);if(m._delay!==delay){m.setIcon(icon(t,delay));m._delay=delay;}
+ }}
+ for(const [key,m] of markers)if(!active.has(key)){map.removeLayer(m);markers.delete(key)}
+ const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const daily=data.byDay[data.dates.indexOf(today)]||[],db=daily.filter(t=>t.type==='bus').length,dt=daily.filter(t=>t.type==='train').length;
+ document.querySelector('#counts').textContent='🚌 '+buses+'/'+db+' · 🚆 '+trains+'/'+dt;
+ const stale=data.expiry.some(x=>now>x);document.querySelector('#notice').textContent=(stale?'Část jízdních řádů již není aktuální. · ':'')+'Právě / dnes · odhad JŘ, bez GPS'+(missing?' · Bez polohy: '+missing:'')+(data.feeds.some(f=>!f.ok)?' · Část zdrojů nedostupná':'');
+}
+async function decodePayload(payload,type){
+ const stream=new Blob([Uint8Array.from(atob(payload),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'));const parsed=await new Response(stream).json();
+ if(!Array.isArray(parsed.trips)||!Array.isArray(parsed.starts)||parsed.trips.some(t=>t.type!==type))throw Error('Neplatná data');
+ for(const t of parsed.trips)if(Number.isInteger(t.shapeRef))t.shape=parsed.shapes?.[t.shapeRef]||[];
+ return parsed;
+}
+const configs=[
+ {type:'bus',global:'RJ_DATA_GZ',path:'regiojet-bus/data.js'},
+ {type:'train',global:'RJ_RAIL_DATA_GZ',path:'regiojet-rail/data.js'}
+];
+const schedules=new Map();
+function rebuild(){
+ const dates=[...new Set([...schedules.values()].flatMap(x=>x.dates))].sort(),starts=dates.map(day=>{for(const x of schedules.values()){let i=x.dates.indexOf(day);if(i>=0)return x.starts[i]}}),ix=new Map(dates.map((x,i)=>[x,i]));
+ data={dates,starts,byDay:dates.map(()=>[]),maxEnd:86400,minStart:0,feeds:[],expiry:[]};
+ for(const [type,part] of schedules){
+  data.feeds.push(...part.feeds.map(f=>({...f,type})));
+  data.expiry.push(part.starts[part.last_service_day??(part.starts.length-1)]+172800);
+  for(const t of part.trips){for(const d of t.days){const i=ix.get(part.dates[d]);if(i!==undefined)data.byDay[i].push(t)}data.maxEnd=Math.max(data.maxEnd,t.stops.at(-1)[2]);data.minStart=Math.min(data.minStart,t.stops[0][1]);}
+ }
+ for(const m of markers.values())map.removeLayer(m);markers.clear();tick();
+}
+async function refreshSchedule(){
+ let changed=false;
+ await Promise.allSettled(configs.map(async c=>{const response=await fetch('https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/'+c.path,{cache:'no-cache'});if(!response.ok)return;
+ const txt=(await response.text()).trim(),prefix='window.'+c.global+'=';
+ if(!txt.startsWith(prefix)||!txt.endsWith(';'))return;const next=await decodePayload(JSON.parse(txt.slice(prefix.length,-1)),c.type);
+ if(!schedules.has(c.type)||next.generated>schedules.get(c.type).generated){schedules.set(c.type,next);changed=true;}
+ }));
+ if(changed)rebuild();
+}
+async function init(){
+ await Promise.allSettled(configs.map(async c=>{schedules.set(c.type,await decodePayload(window[c.global],c.type))}));
+ if(schedules.size){rebuild();setInterval(tick,2000);}else{document.querySelector('#counts').textContent='Data se nepodařilo načíst';}
+ if(typeof fetch==='function'){refreshSchedule();setInterval(refreshSchedule,15*60*1000);}
+}
+init();
+</script>
+</body>
+</html>
