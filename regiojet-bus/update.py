@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from reservations import download as download_reservations
 from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_shapes
 from road_shapes import apply_cache
+from coach_boards import download as download_coach_boards, merge as merge_coach_boards
 BASE = Path(__file__).resolve().parent
 SOURCES = {
     "czbus": ("CZ/CIS JŘ – JrUtil", "https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip", "bus"),
@@ -129,6 +130,12 @@ def main():
     except Exception as e:
         print("Booking supplement unavailable:",e)
         dataset["feeds"].append({"key":"reservation","label":"RegioJet – oficiální rezervace / zastávky","url":"https://regiojet.com/about-us/affiliate/api","ok":False,"error":str(e)[:160]})
+    try:
+        board_stats=merge_coach_boards(dataset,download_coach_boards(args.booking_cache),loc)
+        dataset["feeds"].append({"key":"coach_boards","label":"RegioJet – oficiální autobusové odjezdy","url":"https://regiojet.cz/aktuality-z-provozu/zpozdeni?delayType=departure","ok":board_stats["boards_ok"]>0,**board_stats})
+        print("Official bus boards:",board_stats)
+    except Exception as e:
+        print("Official bus boards unavailable:",e)
     dataset["road_geometry"]=apply_cache(dataset)
     print("Cached road geometry:",dataset["road_geometry"])
     compress_shapes(dataset)

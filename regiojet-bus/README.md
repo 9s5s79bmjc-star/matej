@@ -18,3 +18,6 @@ Kontrola 19. 12. 2026: 128 prověřených směrů, žádná chyba dotazu, 325 po
 
 ## Pohyb po silnicích
 Cache odhadnutých tras ze silničního modelu OSRM (mapová data OpenStreetMap, ODbL) se používá pouze při přesné shodě pořadí zastávek a souřadnic. Není to skutečná trasa ani živá GPS autobusu. U zbývajících spojů zůstává interpolace mezi zastávkami. Denní aktualizace načítá uloženou cache a nevolá směrovací službu; na požádání lze cache rozšířit pomocí `road_shapes.py` s omezením nejvýše jednoho požadavku za sekundu.
+
+## Kontrola všech dostupných terminálů (19. 12. 2026)
+Doplňková kontrola 154 přímých rezervačních směrů, včetně dosud nepokrytých směrů, neodhalila další potvrzený autobus mimo GTFS. Všech 32 kontrolovaných oficiálních odjezdových tabulí odpovědělo. Všech 176 jedinečných záznamů označených vlastní autobusovou třídou RegioJet FUN_RELAX se podařilo přiřadit k existujícímu spoji; 3 časy byly opraveny a 184 stanovišť aktualizováno. Zahrnuty jsou i reklamované přímé sezónní linky, pokud mají v aktuálním okně skutečně potvrzený spoj. Nejsou přidáváni partnersky prodávaní dopravci ani neprovozované sezónní spoje.
