@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a dated RegioJet coach-only timetable from public GTFS feeds (no synthetic trips)."""
-import argparse, base64, csv, gzip, io, json, os, re, tempfile, urllib.request, zipfile
+import argparse, base64, csv, gzip, io, json, os, re, tempfile, urllib.request, zipfile, copy
 from collections import defaultdict
 from datetime import datetime, timedelta, time
 from pathlib import Path
@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from reservations import download as download_reservations, get as reservation_get, download_extra
 from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_shapes
 from road_shapes import apply_cache
+from source_coverage import audit as audit_source_coverage
 from official_coach_timetables import download as download_official_coach, merge as merge_official_coach, canonical209, supplement_platforms
 from coach_boards import download as download_coach_boards, merge as merge_coach_boards
 BASE = Path(__file__).resolve().parent
@@ -124,9 +125,10 @@ def main():
             print(key,"UNAVAILABLE:",e)
     if not dataset["trips"]: raise SystemExit("No usable data; old snapshot remains intact")
     # Keep successful previous snapshot unless all required feeds remain available.
-    mandatory={"czbus"}
+    mandatory={"czbus","skbus"}
     if not mandatory.issubset({f["key"] for f in dataset["feeds"] if f["ok"] and f.get("trips",0)}):
         raise SystemExit("A required source is missing; old snapshot remains intact")
+    original_source=copy.deepcopy(dataset["trips"])
     try:
         # Official, documented unauthenticated read-only booking data: selected international routes.
         if args.booking_cache and (args.booking_cache/"sections.json").exists():
@@ -136,6 +138,7 @@ def main():
         else:
             loc,sections,queries,errors=download_reservations(args.booking_cache,today)
         fixed=fill_coordinates(dataset,loc)
+        fill_coordinates({"trips":original_source},loc)
         coverage=extend_buses(dataset,sections,loc)
         coverage["bus_duplicates_removed"]=deduplicate_buses(dataset)
         dataset["feeds"].append({"key":"reservation","label":"RegioJet – oficiální rezervace / zastávky","url":"https://regiojet.com/about-us/affiliate/api","ok":True,"trips":coverage["bus_booking_patterns"],"queries":queries,"failed":len(errors),"fixed_coordinates":fixed,**coverage})
@@ -175,6 +178,10 @@ def main():
     except Exception as e:
         print("Official bus timetable supplement unavailable:",e)
         dataset["feeds"].append({"key":"official_timetable","label":"RegioJet – oficiální zveřejněný jízdní řád autobusů","ok":False,"error":str(e)[:160]})
+    source_stats,unmatched_source=audit_source_coverage(original_source,dataset)
+    print("Source coverage:",source_stats)
+    if unmatched_source:raise SystemExit("Unverified dropped source journeys; old snapshot remains intact: "+str(unmatched_source[:8]))
+    dataset["source_coverage"]=source_stats
     dataset["road_geometry"]=apply_cache(dataset)
     print("Cached road geometry:",dataset["road_geometry"])
     dataset["last_service_day"]=max(day for trip in dataset["trips"] for day in trip["days"])
