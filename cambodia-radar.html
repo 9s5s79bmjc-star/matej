@@ -81,7 +81,8 @@ if(!trip.offers.some(o=>o.date===date&&o.src===src))trip.offers.push({date,src,e
 <script src="cambodia-more-carriers.js?v=1"></script>
 <script src="cambodia-booking-catalogue.js?v=1"></script>
 <script src="cambodia-trains-dec26.js?v=1"></script>
-<script src="cambodia-bus-booking-dec26.js?v=1"></script><script>"use strict";
+<script src="cambodia-bus-booking-dec26.js?v=1"></script>
+<script src="cambodia-bookmebus-dec19.js?v=1"></script><script>"use strict";
 const D=window.INDOCHINA_DATA,C=window.INDOCHINA_CONFIG;
 const $=id=>document.getElementById(id);
 const K={urban:["MHD – model","#259b51"],rail:["Vlak","#1478cc"],sleeperRail:["Vlak s lůžky","#693ac1"],bus:["Autobus / typ neuveden","#e05b15"],sleeperBus:["Spací autobus","#c92168"],nightBus:["Noční bus","#7155a9"],van:["Minibus / dodávka","#a7860d"],airport:["Letištní bus","#008c85"]};
@@ -159,6 +160,7 @@ function tripHtml(t){const {x,day,os,calls,last,quality}=t,first=calls[0],end=ca
 if(x.international)h+='<div class="sub">Mezinárodní spoj</div>';if(x.cl)h+='<div class="sub">'+esc(x.cl)+'</div>';
 h+='<div class="sub route-note">'+esc(routeDescription(t))+'</div>';
 if(x.offers.length){h+='<div class="offerbox"><b>Veřejné rezervační nabídky</b>';const offers=[...x.offers].sort((a,b)=>String(a.date).localeCompare(String(b.date))||(a.dep??0)-(b.dep??0)||String(a.pickup).localeCompare(String(b.pickup))||String(a.dropoff).localeCompare(String(b.dropoff)));let prev="";for(const o of offers){if(o.date!==prev){h+='<p><b>'+esc(o.date||"Datum neuvedeno")+'</b></p>';prev=o.date;}h+='<p>'+esc(o.pickup||first[0])+' → '+esc(o.dropoff||end[0])+(Number.isFinite(o.dep)?' · '+clock(o.dep):'')+(Number.isFinite(o.end)?' – '+clock(o.end):'')+'<br>'+esc(o.seatClass||"Třída neuvedena")+' · '+esc(o.price||"Cena neuvedena")+' · '+srcLink(o.src,"Rezervace")+'</p>'}h+='<div class="sub">Datované nabídky; cena a dostupnost se mohou změnit. Nejde o živé údaje.</div></div>'}else if(x.price)h+='<p class="sub">Orientační cena ze zdroje: '+esc(x.price)+'</p>';
+if(x.catalogueEvidence?.length){h+='<div class="offerbox"><b>Další veřejný rezervační katalog</b>';for(const e of x.catalogueEvidence){h+='<p>Odjezd '+clock(e.dep)+' · '+esc(e.price||"Cena neuvedena")+' · '+srcLink(e.src,"Rezervace")+'</p>'}h+='<div class="sub">Nedatovaný přehled – cenu, konkrétní den a volná místa je třeba ověřit.</div></div>'}
 for(let n of x.notes||[])h+='<p class="sub">'+esc(n)+'</p>';
 if(x.pickup||x.dropoff)h+='<p class="sub">'+esc(x.pickup||"")+' → '+esc(x.dropoff||"")+'</p>';
 h+=' <p class="sub">Zdroj: '+[...new Map([x.src,...(x.extraSources||[])].filter(k=>D.sourceCatalog[k]).map(k=>[D.sourceCatalog[k][1],k])).values()].slice(0,4).map(k=>srcLink(k)).join(" · ")+'</p></section>';return h;}
