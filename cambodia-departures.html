@@ -8,7 +8,9 @@
 <script src="cambodia-booking-dec22.js?v=1"></script>
 <script src="cambodia-baolau-dec24.js?v=1"></script>
 <script src="cambodia-more-carriers.js?v=1"></script>
-<script src="cambodia-booking-catalogue.js?v=1"></script><script>// Static, source-linked timetable samples. Never imply current GPS position or availability.
+<script src="cambodia-booking-catalogue.js?v=1"></script>
+<script src="cambodia-trains-dec26.js?v=1"></script>
+<script src="cambodia-bus-booking-dec26.js?v=1"></script><script>// Static, source-linked timetable samples. Never imply current GPS position or availability.
 const cities = {
  "Phnom Penh":[11.5564,104.9282], "Siem Reap":[13.3633,103.8564], "Battambang":[13.1027,103.1982], "Sihanoukville":[10.6253,103.5234], "Kampot":[10.6104,104.1814], "Kep":[10.4829,104.3167], "Takeo":[10.9908,104.7850], "Pursat":[12.5388,103.9192], "Poipet":[13.6561,102.5652], "Kampong Cham":[11.9934,105.4635], "Kratie":[12.4881,106.0188], "Stung Treng":[13.5259,105.9676], "Banlung":[13.7394,106.9873], "Preah Vihear":[13.8076,104.9801], "Sen Monorom":[12.455,107.1881], "Mong Russei":[12.756,103.447]
 };
@@ -118,10 +120,10 @@ v("Sihanoukville","Siem Reap","Larryta","Spací autobus","08:10",cb+"poipet-to-s
    day=new Date(Date.parse(day+"T00:00:00Z")+86400000).toISOString().slice(0,10);
   }
   if(day>x.to)continue;
-  const offer=offers.find(o=>o.date===day);
+  const offer=offers.find(o=>o.date===day&&(x.mode!=="rail"||(!o.pickup||o.pickup===x.calls[0][0])&&(!o.dropoff||o.dropoff===x.calls.at(-1)[0])));
   const source=(D.sourceCatalog[offer?.src]||D.sourceCatalog[x.src])?.[1];
   if(typeof source!=="string"||!/^https:\/\//.test(source))continue;
-  const end=x.calls.at(-1),arrival=Number.isFinite(offer?.end)?offer.end:end[1];
+  const end=x.calls.at(-1),arrival=x.mode!=="rail"&&Number.isFinite(offer?.end)?offer.end:end[1];
   for(let i=0;i<x.calls.length-1;i++){
    const call=x.calls[i],f=canonical(call[0]);
    if(!allowed.has(call[0])||!Number.isInteger(call[2])||call[2]<0)continue;
