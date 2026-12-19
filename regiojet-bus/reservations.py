@@ -67,3 +67,33 @@ if __name__=="__main__":
     l,s,n,e=download(args.cache,datetime.fromisoformat(args.date).date() if args.date else None)
     if args.cache:(args.cache/"sections.json").write_text(json.dumps({"sections":s,"queries":n,"errors":e},ensure_ascii=False,separators=(",",":")))
     print("reservation sections",len(s),"/",n,"queries; failed",len(e))
+
+# Additional international intermediate boarding pairs, verified in the official
+# published own-carrier line catalogue (principally Plzen).
+EXTRA_BUS_PAIRS=[(10202004, 10202006), (10202004, 10202009), (10202004, 10202020), (10202004, 10202021), (10202004, 10202023), (10202004, 10202026), (10202004, 10202028), (10202004, 10202030), (10202004, 10202044), (10202004, 10202045), (10202004, 10202049), (10202004, 10202066), (10202004, 10202067), (10202004, 10202068), (10202004, 10202069), (10202004, 10202082), (10202004, 10202096), (10202004, 10202104), (10202004, 241620000), (10202004, 1805420001), (10202004, 2651667000), (10202004, 2930911000), (10202004, 4552142000), (10202004, 4552142001), (10202004, 4971491000), (10202006, 10202004), (10202009, 10202004), (10202020, 10202004), (10202021, 10202004), (10202023, 10202004), (10202026, 10202004), (10202028, 10202004), (10202030, 10202004), (10202044, 10202004), (10202045, 10202004), (10202049, 10202004), (10202066, 10202004), (10202067, 10202004), (10202068, 10202004), (10202069, 10202004), (10202082, 10202004), (10202096, 10202004), (10202104, 10202004), (241620000, 10202004), (1805420001, 10202004), (2651667000, 10202004), (2930911000, 10202004), (4552142000, 10202004), (4552142001, 10202004), (4971491000, 10202004)]
+
+def download_extra(locations,owned,date,cache=None):
+    """Read-only intermediate station audit, separate from full route additions."""
+    cache=Path(cache) if cache else None
+    def one(pair):
+        a,b=pair;local=date.isoformat()
+        file=cache/f"routes-{a}-{b}-{local}.json" if cache else None
+        try:
+            if file and file.exists():j=json.loads(file.read_text())
+            else:
+                time.sleep(.5)
+                j=get("/routes/search",{"fromLocationId":a,"fromLocationType":"CITY","toLocationId":b,"toLocationType":"CITY","departureTime":datetime.combine(date,day_time(),ZoneInfo("Europe/Prague")).isoformat()})
+                if file:file.write_text(json.dumps(j,ensure_ascii=False,separators=(",",":")))
+            rows=[]
+            for route in j.get("routes",[]):
+                if len(route.get("sections",[]))!=1:continue
+                q=route["sections"][0]
+                if q.get("vehicleType")=="BUS" and not q.get("support") and q.get("carrierId") in owned:rows.append(q)
+            return pair,rows,None
+        except Exception as e:return pair,[],str(e)[:100]
+    out=[];errors=[]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        for pair,rows,error in pool.map(one,EXTRA_BUS_PAIRS):
+            out.extend(rows)
+            if error:errors.append((pair,error))
+    return out,len(EXTRA_BUS_PAIRS),errors

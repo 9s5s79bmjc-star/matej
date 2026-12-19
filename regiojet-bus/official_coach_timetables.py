@@ -185,3 +185,105 @@ def merge(dataset,groups,locations,owned,confirmed_sections=()):
         out.extend(patched[i,d] for d in t["days"] if (i,d) in patched and d not in dropped[i])
     dataset["trips"]=out+new
     return {"patterns":patterns,"calendar_groups":len(groups),"matched":matched,"extended":extended,"added":added,"ambiguous":ambiguous,"unknown":unknown,"unmatched":len(misses),"merged_legs":merged_legs,"through_journeys":through_journeys},misses
+
+def canonical209(d,groups,loc,owned):
+ """Reconstruct the dated through coach only when all known passenger stop times
+ and both published endpoints match one or more CIS fragments.
+ """
+ st=station_map(loc);dates=d['dates'];starts=d['starts'];ts=d['trips'];rows=[];used=set();new=[];unresolved=[]
+ for (g,n,t),(rr,codes) in groups.items():
+  if n!=209:continue
+  cc={c['mark']:c.get('items',[]) for c in codes}
+  for row in rr:
+   if row['carrierId'] not in owned:continue
+   ss=stops(row,st)
+   if len(ss)<2:continue
+   for day,date in enumerate(dates):
+    if valid_day(date,row,cc):rows.append((day,row,ss))
+ for day,row,ss in rows:
+  start=starts[day]
+  candidates=[]
+  for i,t in enumerate(ts):
+   if bus_line(t['name']) not in {202,249}:continue
+   for td in range(max(0,day-1),min(len(dates),day+3)):
+    if td not in t['days']:continue
+    shift=starts[td]-start
+    # Keep passenger stops only (CIS border crossing entries are not boarding stops).
+    ps=[s for s in t['stops'] if not any(k in s[0].upper() for k in ('CLO','ZOLL','ŠT.HR','ST.HR'))]
+    if len(ps)<2 or any(not s[3] for s in ps):continue
+    hits=[];last=-1
+    for p in ps:
+     opts=[(min(abs(p[1]+shift-q[1]),abs(p[2]+shift-q[2])),j) for j,q in enumerate(ss) if j>last and dist(p[3],q[3])<=1.5 and min(abs(p[1]+shift-q[1]),abs(p[2]+shift-q[2]))<=300]
+     if opts:
+      _,last=min(opts);hits.append((p,last))
+    if len(hits)==len(ps):candidates.append((i,td,hits))
+  # Both scheduled endpoints must be corroborated. Do not lose any incomplete fragment.
+  covered={j for i,td,h in candidates for p,j in h}
+  if 0 not in covered or len(ss)-1 not in covered:
+   unresolved.append((dates[day],row['connectionId'],len(ss),sorted(covered)));continue
+  if any((i,td) in used for i,td,h in candidates):
+   unresolved.append((dates[day],row['connectionId'],len(ss),sorted(covered)));continue
+  for i,td,h in candidates:used.add((i,td))
+  snew=[list(s) for s in ss]
+  for i,td,h in candidates:
+   for p,j in h:
+    if p[4]:snew[j][4]=p[4]
+  new.append({'id':'RJ209-'+str(row['connectionId']),'name':'RegioJet BUS 209','source':'official_timetable','type':'bus','days':[day],'stops':snew,'dest':snew[-1][0],'shape':[],'official_timetable':True})
+ out=[]
+ for i,t in enumerate(ts):
+  days=[v for v in t['days'] if (i,v) not in used]
+  if days:out.append(dict(t,days=days))
+ d['trips']=out+new
+ return dict(official_rows=len(rows),reconciled=len(new),fragments_removed=len(used),unresolved=len(unresolved)),unresolved
+
+def supplement_platforms(dataset,sections,locations,owned):
+    """Update a boarding platform only for an unambiguous dated exact stop pair.
+    Booked intermediate legs must not create additional coach markers.
+    """
+    st=station_map(locations);starts=dataset["starts"];trips=dataset["trips"]
+    seen=set();patches=defaultdict(dict);conflicts=set();matched=ambiguous=missing=0
+    byday=defaultdict(list)
+    for i,t in enumerate(trips):
+        for day in t["days"]:byday[day].append((i,t))
+    for q in sections:
+        if q.get("vehicleType")!="BUS" or q.get("support") or q.get("carrierId") not in owned:continue
+        identity=(q.get("id"),q.get("departureStationId"),q.get("arrivalStationId"))
+        if identity in seen:continue
+        seen.add(identity)
+        a,b=event_time(q.get("departureTime")),event_time(q.get("arrivalTime"))
+        pa,pb=point(st.get(q.get("departureStationId"),{})),point(st.get(q.get("arrivalStationId"),{}))
+        if a is None or b is None or not pa or not pb:missing+=1;continue
+        found=[]
+        for day,shift in enumerate(starts):
+            if shift>a+86400 or shift<b-3*86400:continue
+            for i,t in byday[day]:
+                ss=t["stops"]
+                if shift+ss[0][1]>a+480 or shift+ss[-1][2]<b-480:continue
+                ha=[(j,abs(shift+s[2]-a)) for j,s in enumerate(ss) if abs(shift+s[2]-a)<=480 and dist(s[3],pa)<=1.5]
+                hb=[(j,abs(shift+s[1]-b)) for j,s in enumerate(ss) if abs(shift+s[1]-b)<=480 and dist(s[3],pb)<=1.5]
+                opts=[(da+db,j,k) for j,da in ha for k,db in hb if j<k]
+                if opts:
+                    delta,j,k=min(opts);found.append((delta,i,day,j,k))
+        if not found:missing+=1;continue
+        found.sort()
+        if len(found)>1 and found[1][0]==found[0][0]:ambiguous+=1;continue
+        _,i,day,j,k=found[0];matched+=1
+        for direction,idx in [("departure",j),("arrival",k)]:
+            v=q.get(direction+"Platform")
+            if not v or trips[i]["stops"][idx][4]:continue
+            key=(i,day,idx)
+            if idx in patches[i,day] and patches[i,day][idx]!=v:conflicts.add(key)
+            patches[i,day][idx]=v
+    for i,day,idx in conflicts:patches[i,day].pop(idx,None)
+    out=[];added=0
+    for i,t in enumerate(trips):
+        days=[day for day in t["days"] if not patches.get((i,day))]
+        if days:out.append(dict(t,days=days))
+        for day in t["days"]:
+            p=patches.get((i,day))
+            if not p:continue
+            ss=[list(s) for s in t["stops"]]
+            for j,v in p.items():ss[j][4]=v;added+=1
+            out.append(dict(t,days=[day],stops=ss))
+    dataset["trips"]=out
+    return {"sections":len(seen),"matched":matched,"ambiguous":ambiguous,"unmatched":missing,"platforms_added":added,"conflicts":len(conflicts)}

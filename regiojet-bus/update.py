@@ -5,10 +5,10 @@ from collections import defaultdict
 from datetime import datetime, timedelta, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from reservations import download as download_reservations, get as reservation_get
+from reservations import download as download_reservations, get as reservation_get, download_extra
 from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_shapes
 from road_shapes import apply_cache
-from official_coach_timetables import download as download_official_coach, merge as merge_official_coach
+from official_coach_timetables import download as download_official_coach, merge as merge_official_coach, canonical209, supplement_platforms
 from coach_boards import download as download_coach_boards, merge as merge_coach_boards
 BASE = Path(__file__).resolve().parent
 SOURCES = {
@@ -150,7 +150,12 @@ def main():
         owned={x["carrierId"] for x in carriers if re.search(r"regio\s*jet|student\s+agency",x.get("businessName",""),re.I)}
         proof_path=BASE/"confirmed_bus_bookings.json"
         proof=json.loads(proof_path.read_text()) if proof_path.exists() else []
-        stats,miss=merge_official_coach(dataset,groups,loc,owned,list(sections)+proof)
+        extra,extra_queries,extra_errors=download_extra(loc,owned,today,args.booking_cache)
+        stats,miss=merge_official_coach(dataset,groups,loc,owned,list(sections)+proof+extra)
+        through,unresolved=canonical209(dataset,groups,loc,owned)
+        stats["line209"]=through
+        extra_stats=supplement_platforms(dataset,extra,loc,owned)
+        dataset["feeds"].append({"key":"intermediate_bookings","label":"RegioJet – ověření mezilehlých mezinárodních zastávek","url":"https://regiojet.com/about-us/affiliate/api","ok":not extra_errors,"queries":extra_queries,"errors":len(extra_errors),**extra_stats})
         dataset["feeds"].append({"key":"official_timetable","label":"RegioJet – oficiální zveřejněný jízdní řád autobusů","url":"https://regiojet.cz/kam-jezdime","ok":bool(groups) and not failures,"stations_checked":station_count,"errors":len(failures),**stats})
         print("Official bus timetables:",stats,"failed:",len(failures))
     except Exception as e:
