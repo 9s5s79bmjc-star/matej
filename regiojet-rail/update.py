@@ -103,6 +103,8 @@ def main():
     from enrich import extend_trips,merge_pid,retain_recent
     from train_merge import merge_national,separate_ukraine_connections,remove_confirmed_subsets
     from boards import download as download_boards,merge_boards
+    from official_timetables import download as download_official,merge as merge_official
+    from reservations import get as booking_get
     parser=argparse.ArgumentParser()
     parser.add_argument("--cache",type=Path);parser.add_argument("--date");parser.add_argument("--booking-cache",type=Path)
     args=parser.parse_args()
@@ -151,6 +153,19 @@ def main():
         print("Official boards",bs,flush=True)
       except Exception as e:
         dataset["feeds"].append({"key":"boards","label":"RegioJet – veřejné tabule","ok":False,"error":str(e)[:160]})
+    if loc:
+      try:
+        # The public operator timetable includes explicitly dated foreign services
+        # and calendar exceptions not present in the Czech national feed.
+        groups,failures=download_official(args.booking_cache)
+        cp=(args.booking_cache/"carriers.json") if args.booking_cache else None
+        carriers=json.loads(cp.read_text()) if cp and cp.exists() else booking_get("/consts/carriers")
+        owned={c["carrierId"] for c in carriers if re.search(r"regio\s*jet",c.get("businessName",""),re.I)}
+        stats=merge_official(dataset,groups,loc,owned)
+        dataset["feeds"].append({"key":"official_timetable","label":"RegioJet – oficiální zveřejněný jízdní řád","url":"https://regiojet.cz/kam-jezdime","ok":not failures,"failed":failures,**stats})
+        print("Official timetables",stats,flush=True)
+      except Exception as e:
+        dataset["feeds"].append({"key":"official_timetable","label":"RegioJet – oficiální jízdní řád","ok":False,"error":str(e)[:160]})
     separate_ukraine_connections(dataset)
     print("Redundant segments removed",remove_confirmed_subsets(dataset))
     dataset["last_service_day"]=max(day for trip in dataset["trips"] for day in trip["days"])
