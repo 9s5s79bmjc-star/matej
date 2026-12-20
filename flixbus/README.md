@@ -21,7 +21,7 @@ Mapa: https://9s5s79bmjc-star.github.io/matej/flixbus/ – stránka bere nejnov�
 Importer zkouší také rozšíření pro Mexiko, Austrálii, Peru a Kanadu prostřednictvím regionálních variant URL poskytovatele GTFS. Tyto varianty nejsou potvrzené, dokud úspěšně neprojdou kontrolou souboru, dopravce a datovaných jízd. Kanada a Mexiko mohou mít část spojů již v severoamerickém kanálu; duplicity z překrývajících se kanálů se nezobrazují dvakrát.
 
 ## Import
-`python3 flixbus/update.py` zpracuje zveřejněné jízdní řády v okně 4 dní zpět až 14 dní dopředu, kalendářní výjimky a časy po půlnoci. Neslibuje úplnost: nepokryté regiony, nezveřejněné spoje a nespárované živé údaje mohou chybět. Interpolace je mezi zastávkami po přímých úsecích, ne podle skutečné GPS ani silniční geometrie. Rychlost je orientační. Podklad: © OpenStreetMap contributors. Data: FlixMobility Tech GmbH, zveřejněné GTFS regionální zdroje; na příslušných podmínkách vydavatele.
+`python3 flixbus/update.py` zpracuje zveřejněné jízdní řády v okně 4 dní zpět až 14 dní dopředu, kalendářní výjimky a časy po půlnoci. Neslibuje úplnost: nepokryté regiony, nezveřejněné spoje a nespárované živé údaje mohou chybět. Poloha je časová interpolace podle jízdního řádu, nikoli skutečná GPS. U ověřeného průběhu GTFS shapes.txt se při přiblížení používá jeho křivka, zjednodušená s tolerancí 12 m. Kde křivka chybí nebo je neplatná, zachová se původní přímý odhad; žádný autobus se nevyřazuje. Rychlost je orientační. Podklad: © OpenStreetMap contributors. Data: FlixMobility Tech GmbH, zveřejněné GTFS regionální zdroje; na příslušných podmínkách vydavatele.
 
 Automatická aktualizace v GitHub Actions je nastavena na jednou týdně a při změně importéru; využívá kvótu GitHub Actions vlastníka repozitáře. Ruční aktualizace je dostupná přes workflow_dispatch.
 
@@ -34,3 +34,6 @@ Austrálie: 16 šablon spojů, 44 datovaných odjezdů, včetně pravidelné dvo
 
 ## Další rozšíření 20. 12. 2026
 Austrálie: 379 plánovaných odjezdů v období 19. 12.–3. 1. (datované výpisy a publikovaná pravidelná frekvence); Peru: 82. Doplněny denní a noční spoje Sydney–Melbourne, Sydney–Canberra, Brisbane–Sydney a Cairns–Brisbane, zastávky Gold Coast a pravidelný odjezd Chimbote–Lima. Zdroje: AusBus, Omio, CheckMyBus, Busbud a oznámení dopravců. Úseky se shodnými časy sloučeny podle návaznosti, nikoli ID vozidla; neověřený sváteční provoz a mezizastávky mohou být nepřesné. Žádné nákupní ani rezervační odkazy v mapě.
+
+## Geometrie tras
+Importer načítá veřejné GTFS `shapes.txt` a přiřazuje průběh stejné linky a pořadí zastávek; odmítá geometrii mimo zastávky nebo v nesprávném pořadí. Křivky jsou načítány po malých blocích při přiblížení mapy. Při chybě dat se použije přímá interpolace. Nejde o navigaci ani živou GPS. Ruční částečné jízdní řády bez geometrie zůstávají beze změny.
