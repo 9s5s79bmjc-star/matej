@@ -1,7 +1,7 @@
 import csv, io, zipfile, urllib.request, tempfile, pathlib, shutil
 from datetime import datetime, timedelta, timezone
 from collections import defaultdict
-urls=["https://files.mobilitydatabase.org/mdb-1831/mdb-1831-202612150131/mdb-1831-202612150131.zip","https://namtang-api.otp.go.th/download/namtang-gtfs.zip"]
+urls=["https://namtang-api.otp.go.th/download/namtang-gtfs.zip","https://files.mobilitydatabase.org/mdb-1831/mdb-1831-202612150131/mdb-1831-202612150131.zip"]
 with tempfile.TemporaryDirectory() as td:
     raw=pathlib.Path(td)/"source.zip"
     for url in urls:

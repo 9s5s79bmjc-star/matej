@@ -4,6 +4,8 @@ on:
     paths:
       - '.github/workflows/thajsko-compact.yml'
       - 'scripts/thajsko-compact.py'
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
