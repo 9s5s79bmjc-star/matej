@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="cs">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FlixBus • celosvětový radar</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{font:14px system-ui,sans-serif;background:#e8ecec}
+#status{position:absolute;z-index:500;top:max(10px,env(safe-area-inset-top));left:10px;right:auto;max-width:calc(100% - 20px);padding:8px 11px;background:rgba(255,255,255,.94);border-radius:8px;box-shadow:0 1px 5px #0002;pointer-events:none;color:#203321;font-size:12px;line-height:1.35}
+#status b{color:#176419}#status small{display:block;color:#546256;font-size:11px}.leaflet-popup-content{margin:12px 14px;min-width:220px;max-width:min(300px,70vw);font:13px system-ui,sans-serif}.leaflet-popup-content h3{margin:0 0 5px;color:#18621b;font-size:16px}.leaflet-popup-content p{margin:6px 0}.stops{max-height:230px;overflow:auto;list-style:none;padding:0;margin:8px 0}.stops li{border-top:1px solid #e8eee8;padding:5px 0;display:flex;justify-content:space-between;gap:8px}.stops time{white-space:nowrap;font-variant-numeric:tabular-nums;color:#385743}.stopname{max-width:65%}.leaflet-popup-content a{color:#226421}.leaflet-control-attribution{font-size:9px!important}
+</style></head>
+<body><main id="map" aria-label="Mapa autobusů FlixBus"></main><div id="status" role="status">Načítám jízdní řády FlixBus…</div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+window.FLIX_DATA=[];
+const zones={eu:'Evropa',gb:'Británie',us:'Severní Amerika',tr:'Turecko',br:'Brazílie',cl:'Chile',in:'Indie',mx:'Mexiko',au:'Austrálie',pe:'Peru',ca:'Kanada'};
+const map=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,minZoom:2,maxZoom:18}).setView([49.5,15],5);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(map);
+const renderer=L.canvas({padding:.45,tolerance:4});
+const markers=new Map(), formatters=new Map(), stats=document.getElementById('status');
+let active=[], loaded=[], realtime=new Map(), rtFresh=0, rtStatus='živá data se načítají';
+let selected=null, selectedPopup=null;
+const sleepTime=(n)=>new Promise(r=>setTimeout(r,n));
+async function loadScript(key){
+ const name='data-'+key+'.js';
+ // Read the most recent validated public-repository snapshot even when GitHub Pages
+ // has not rebuilt following the scheduled workflow. JSON only, never eval.
+ try {
+  const r=await fetch('https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/flixbus/'+name,{cache:'no-store',signal:AbortSignal.timeout(12000)});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const t=(await r.text()).trim(), start='window.FLIX_DATA.push(', end=');';
+  if(!t.startsWith(start)||!t.endsWith(end))throw Error('Invalid data envelope');
+  const f=JSON.parse(t.slice(start.length,-end.length));
+  if(f.region!==key||!Array.isArray(f.trips)||!f.days||!f.stops)throw Error('Invalid regional data');
+  window.FLIX_DATA.push(f);return;
+ }catch{}
+ return new Promise(resolve=>{let s=document.createElement('script');s.src=name+'?v='+Math.floor(Date.now()/3600000);s.onload=resolve;s.onerror=resolve;document.head.appendChild(s);});
+}
+function fmt(t,tz){
+ try{if(!formatters.has(tz))formatters.set(tz,new Intl.DateTimeFormat('cs-CZ',{timeZone:tz,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}));return formatters.get(tz).format(new Date(t*1000));}catch{return new Date(t*1000).toISOString().slice(5,16);}
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
+function km(a,b){const p=Math.PI/180,d=(b[1]-a[1])*p,e=(b[2]-a[2])*p,h=Math.sin(d/2)**2+Math.cos(a[1]*p)*Math.cos(b[1]*p)*Math.sin(e/2)**2;return 6371*2*Math.asin(Math.min(1,Math.sqrt(h)));}
+// Decode only required fields of standard GTFS-Realtime protobuf, treating missing data as unknown.
+function fields(bytes){
+ let i=0,out={};
+ function v(){let n=0,m=1,count=0;while(i<bytes.length&&count++<10){let b=bytes[i++];n+=(b&127)*m;if(!(b&128))return n;m*=128;}throw Error('protobuf varint');}
+ while(i<bytes.length){let tag=v(),f=tag>>>3,w=tag&7,val;if(!f)throw Error('protobuf field');
+ if(w===0)val=v();else if(w===2){let n=v();if(i+n>bytes.length)throw Error('protobuf length');val=bytes.subarray(i,i+n);i+=n;}
+ else if(w===1){i+=8;continue;}else if(w===5){i+=4;continue;}else throw Error('protobuf wire');
+ (out[f]??=[]).push(val);}return out;
+}
+const decoder=new TextDecoder(),str=(x)=>x instanceof Uint8Array?decoder.decode(x):'',num=(x)=>typeof x==='number'?x:undefined;
+function signed(bytes){ // protobuf signed int32 may be encoded as sign-extended 10-byte varint; decode low 32 bits precisely.
+ let a=bytes, i=0;while(i<a.length){let t=0,k=0,b;do{b=a[i++];t|=(b&127)<<k;k+=7;}while(b&128&&i<a.length);let w=t&7,f=t>>>3;
+ if(w===0){let q=0,j=0;do{b=a[i++];if(j<32)q|=(b&127)<<j;j+=7;}while(b&128&&i<a.length);if(f===1)return q;}
+ else if(w===2){let n=0,j=0;do{b=a[i++];n|=(b&127)<<j;j+=7;}while(b&128&&i<a.length);i+=n;}else if(w===1)i+=8;else if(w===5)i+=4;else break;
+ }return undefined;
+}
+async function refreshRT(){
+ try{
+  const resp=await fetch('https://global.api.flixbus.com/gis/v1/gtfs-rt/flavour/generic/region/eu/agency/bus_train/trip-update',{cache:'no-store',signal:AbortSignal.timeout(13000)});
+  if(!resp.ok)throw Error('HTTP '+resp.status);
+  const feed=fields(new Uint8Array(await resp.arrayBuffer())), header=fields(feed[1][0]), stamp=Number(header[3]?.[0]||0);
+  if(!stamp||Math.abs(Date.now()/1000-stamp)>900)throw Error('stale feed');
+  const next=new Map();
+  for(const entry of feed[2]||[]){
+    try{const entity=fields(entry),u=fields(entity[3][0]),d=fields(u[1][0]);let id=str(d[1]?.[0]),date=str(d[3]?.[0]);if(!id)continue;
+     let events=new Map(), relation=num(d[4]?.[0])||0;
+     for(const raw of u[2]||[]){const e=fields(raw);let seq=num(e[1]?.[0]),sid=str(e[4]?.[0]);if(seq===undefined||!sid)continue;
+     let ar=e[2]?.[0],de=e[3]?.[0];let event=(x)=>x?{time:num(fields(x)[2]?.[0]),delay:signed(x)}:null;
+     if((num(e[5]?.[0])||0)!==0)continue;
+     events.set(seq,{id:sid,arr:event(ar),dep:event(de)});
+    }
+    next.set(id+'|'+date,{events,canceled:relation===3||relation===7,stamp:num(u[4]?.[0])||stamp});
+    }catch{}
+  }
+  realtime=next;rtFresh=stamp;rtStatus='zpoždění EU tam, kde je potvrzeno';rebuild();
+ }catch{rtStatus='živá zpoždění nedostupná';if(Date.now()/1000-rtFresh>900){realtime=new Map();rtFresh=0;}rebuild();}
+}
+function eventDelay(e,t){if(!e)return null;if(Number.isFinite(e.time)&&e.time>0)return e.time-t;if(Number.isFinite(e.delay))return e.delay;return null;}
+function rebuild(){
+ const now=Date.now()/1000, result=[], seen=new Set(), rtOk=now-rtFresh<900;
+ for(const f of loaded){
+   for(const t of f.trips){
+     const [id,line,tz,dk,ss]=t;
+     const dates=f.days[dk]||[];
+     for(const [date,epoch] of dates){
+       let start=epoch+ss[0][3],end=epoch+ss.at(-1)[2];
+       if(now<start-21600||now>end+21600)continue;
+       let u=rtOk&&f.region==='eu'?(realtime.get(id+'|'+date)||(dates.length===1?realtime.get(id+'|'):null)):null;
+       if(u&&now-u.stamp>900)u=null;if(u?.canceled)continue;
+       let prior=0, known=false;
+       const times=ss.map(([seq,sid,a,d])=>{
+         let e=u?.events.get(seq),ad=null,dd=null;
+         if(e?.id===sid){ad=eventDelay(e.arr,epoch+a);dd=eventDelay(e.dep,epoch+d);}
+         if(ad!==null){prior=ad;known=true;}let arrival=epoch+a+prior;
+         if(dd!==null){prior=dd;known=true;}let departure=Math.max(arrival,epoch+d+prior);
+         return [arrival,departure,known?prior:null];
+       });
+       for(let i=1;i<times.length;i++){times[i][0]=Math.max(times[i][0],times[i-1][1]);times[i][1]=Math.max(times[i][0],times[i][1]);}
+       if(now<times[0][1]||now>times.at(-1)[0])continue;
+       const aa=f.stops[ss[0][1]],bb=f.stops[ss.at(-1)[1]];if(!aa||!bb)continue;
+       const signature=[line.trim().toLowerCase(),Math.round(start/60),aa[1].toFixed(3),aa[2].toFixed(3),bb[1].toFixed(3),bb[2].toFixed(3)].join('|');
+       if(seen.has(signature))continue;seen.add(signature);
+       result.push({key:f.region+'|'+id+'|'+date,f,t,ss,times,epoch,label:line,tz,known});
+     }
+   }
+ }
+ active=result;draw();
+}
+function position(v,now){
+ const {ss,times,f}=v;
+ if(now<times[0][1]||now>times.at(-1)[0])return null;
+ for(let i=1;i<ss.length;i++){
+   const a=f.stops[ss[i-1][1]],b=f.stops[ss[i][1]];
+   if(now<=times[i][0]){let dur=times[i][0]-times[i-1][1],q=dur>0?Math.max(0,Math.min(1,(now-times[i-1][1])/dur)):1;
+     let lonDiff=((b[2]-a[2]+540)%360)-180;
+     return {lat:a[1]+(b[1]-a[1])*q,lon:a[2]+lonDiff*q,speed:dur>0?Math.round(km(a,b)/(dur/3600)):null,i,delay:times[i][2]};}
+   if(now<=times[i][1])return {lat:b[1],lon:b[2],speed:0,i,delay:times[i][2]};
+ }return null;
+}
+function popup(v,p){
+ const {f,ss,times,tz,epoch}=v,from=f.stops[ss[0][1]],to=f.stops[ss.at(-1)[1]];
+ const meta=v.t[5];
+ const delay=p.delay===null?'Neznámé':(p.delay>0?'+':'')+Math.round(p.delay/60)+' min';
+ return '<h3>FlixBus '+esc(v.label)+'</h3><b>'+esc(from[0])+' → '+esc(to[0])+'</b><p>Poloha: odhad podle jízdního řádu<br>Odhad rychlosti: '+(p.speed===null?'–':p.speed+' km/h')+'<br>Zpoždění: '+delay+'</p><p><b>Zastávky a časy</b> (plán / aktualizace)</p><ul class="stops">'+ss.map((s,i)=>{const a=f.stops[s[1]],z=a[4]||tz,planned=fmt(epoch+s[3],z),updated=fmt(times[i][1],z);return '<li><span class="stopname">'+esc(a[0])+(a[3]?' · '+esc(a[3]):'')+'</span><time>'+esc(planned)+(times[i][1]!==epoch+s[3]?'<br>→ '+esc(updated):'')+'</time></li>';}).join('')+'</ul>'+(meta?.via?.length?'<p><b>Další zastávky (bez ověřených časů):</b> '+esc(meta.via.join(', '))+'</p>':'')+'<p><a href="'+esc(meta?.book||'https://www.flixbus.com/')+'" target="_blank" rel="noopener">Ověřit jízdenku na FlixBus</a><br><small>'+ (meta? (meta.kind==='published schedule'?'Zveřejněný pravidelný jízdní řád; odjezdy a svátky ověřte v prodeji. ':'Datovaný výpis prodeje; pouze ověřené zastávky, ne živá dostupnost. ')+'<a href="'+esc(meta.source)+'" target="_blank" rel="noopener">Zdroj odjezdu</a>':'Prodej a volná místa nejsou připojeny.')+'</small></p>';
+}
+function draw(){
+ const now=Date.now()/1000,bounds=map.getBounds().pad(.1),keep=new Set(), count=active.reduce((a,v)=>{
+  const p=position(v,now);if(!p)return a;
+  if(!bounds.contains([p.lat,p.lon])&&v.key!==selected)return a+1;
+  keep.add(v.key);
+  let marker=markers.get(v.key),color=p.delay!==null&&p.delay>=300?'#d97706':'#279b35';
+  if(!marker){marker=L.circleMarker([p.lat,p.lon],{renderer,radius:5,color:'#fff',weight:1.2,fillColor:color,fillOpacity:.95}).addTo(map);
+   marker.on('click',()=>{selected=v.key;const current=active.find(x=>x.key===selected);if(!current)return;const pos=position(current,Date.now()/1000);if(!pos)return;
+    selectedPopup=L.popup({closeButton:false,autoPan:true,maxWidth:310}).setLatLng([pos.lat,pos.lon]).setContent(popup(current,pos)).openOn(map);});
+   markers.set(v.key,marker);
+  }else{marker.setLatLng([p.lat,p.lon]);marker.setStyle({fillColor:color});}
+  return a+1;
+ },0);
+ for(const [key,m] of markers)if(!keep.has(key)){map.removeLayer(m);markers.delete(key);}
+ const good=loaded.filter(f=>f.partial?f.trips.some(t=>(f.days[t[3]]||[]).some(([d,epoch])=>epoch+t[4].at(-1)[2]>=now)):Date.parse(f.through+'T23:59:59Z')>Date.now());
+ const official=good.filter(f=>!f.partial),partial=good.filter(f=>f.partial);
+ const north=official.some(f=>f.region==='us');
+ const missing=Object.keys(zones).filter(k=>!(north&&(k==='ca'||k==='mx'))&&!good.some(f=>f.region===k)).map(k=>zones[k]);
+ stats.innerHTML='<b>FlixBus · '+count.toLocaleString('cs-CZ')+' právě podle JŘ</b><small>'+official.length+' GTFS'+(partial.length?' · '+partial.length+' částečné jízdní řády':'')+' · odhad polohy · '+esc(rtStatus)+(missing.length?' · chybí: '+esc(missing.join(', ')):'')+'</small>';
+ if(selected&&selectedPopup){const v=active.find(x=>x.key===selected);const p=v&&position(v,now);if(p)selectedPopup.setLatLng([p.lat,p.lon]);else{map.closePopup(selectedPopup);selected=null;}}
+}
+map.on('popupclose',()=>{selected=null;selectedPopup=null;});
+map.on('moveend zoomend',draw);
+(async()=>{
+ await Promise.all(Object.keys(zones).map(loadScript));loaded=window.FLIX_DATA.sort((a,b)=>Object.keys(zones).indexOf(a.region)-Object.keys(zones).indexOf(b.region));
+ rebuild();refreshRT();
+ setInterval(rebuild,15000);setInterval(draw,2000);setInterval(refreshRT,60000);
+})();
+</script></body></html>
