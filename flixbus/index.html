@@ -7,6 +7,7 @@
 *{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{font:14px system-ui,sans-serif;background:#e8ecec}
 #status{position:absolute;z-index:500;top:max(10px,env(safe-area-inset-top));left:10px;right:auto;max-width:calc(100% - 20px);padding:8px 11px;background:rgba(255,255,255,.94);border-radius:8px;box-shadow:0 1px 5px #0002;pointer-events:none;color:#203321;font-size:12px;line-height:1.35}
 #status b{color:#176419}#status small{display:block;color:#546256;font-size:11px}.leaflet-popup-content{margin:12px 14px;min-width:220px;max-width:min(300px,70vw);font:13px system-ui,sans-serif}.leaflet-popup-content h3{margin:0 0 5px;color:#18621b;font-size:16px}.leaflet-popup-content p{margin:6px 0}.stops{max-height:230px;overflow:auto;list-style:none;padding:0;margin:8px 0}.stops li{border-top:1px solid #e8eee8;padding:5px 0;display:flex;justify-content:space-between;gap:8px}.stops time{white-space:nowrap;font-variant-numeric:tabular-nums;color:#385743}.stopname{max-width:65%}.leaflet-popup-content a{color:#226421}.leaflet-control-attribution{font-size:9px!important}
+.leaflet-tile-pane{filter:saturate(.58) brightness(1.025)}
 </style></head>
 <body><main id="map" aria-label="Mapa autobusů FlixBus"></main><div id="status" role="status">Načítám jízdní řády FlixBus…</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -14,7 +15,7 @@
 window.FLIX_DATA=[];
 const zones={eu:'Evropa',gb:'Británie',us:'Severní Amerika',tr:'Turecko',br:'Brazílie',cl:'Chile',in:'Indie',mx:'Mexiko',au:'Austrálie',pe:'Peru',ca:'Kanada'};
 const map=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,minZoom:2,maxZoom:18}).setView([49.5,15],5);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap contributors © CARTO',maxZoom:19}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',maxZoom:19}).addTo(map);
 const renderer=L.canvas({padding:.45,tolerance:4});
 const markers=new Map(), formatters=new Map(), stats=document.getElementById('status');
 let active=[], loaded=[], realtime=new Map(), rtFresh=0, rtStatus='živá data se načítají';
