@@ -8,6 +8,11 @@
 #status{position:absolute;z-index:500;top:max(10px,env(safe-area-inset-top));left:10px;right:auto;max-width:calc(100% - 20px);padding:8px 11px;background:rgba(255,255,255,.94);border-radius:8px;box-shadow:0 1px 5px #0002;pointer-events:none;color:#203321;font-size:12px;line-height:1.35}
 #status b{color:#176419}#status small{display:block;color:#546256;font-size:11px}.leaflet-popup-content{margin:12px 14px;min-width:220px;max-width:min(300px,70vw);font:13px system-ui,sans-serif}.leaflet-popup-content h3{margin:0 0 5px;color:#18621b;font-size:16px}.leaflet-popup-content p{margin:6px 0}.stops{max-height:230px;overflow:auto;list-style:none;padding:0;margin:8px 0}.stops li{border-top:1px solid #e8eee8;padding:5px 0;display:flex;justify-content:space-between;gap:8px}.stops time{white-space:nowrap;font-variant-numeric:tabular-nums;color:#385743}.stopname{max-width:65%}.leaflet-popup-content a{color:#226421}.leaflet-control-attribution{font-size:9px!important}
 .leaflet-tile-pane{filter:saturate(.58) brightness(1.025)}
+
+/* Stop-specific planned and live arrival/departure on narrow screens. */
+.stops{max-height:min(350px,41vh)}.stops li{display:block;padding:7px 0}.stops .stopname{display:block;max-width:none;font-weight:600;line-height:1.28;margin-bottom:5px}
+.stops .stoptimes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stops .stopevent{min-width:0;display:grid;gap:2px}.stops .stopevent:only-child{grid-column:span 2}
+.stops .eventlabel{font-size:10px;font-weight:650;color:#5d7163;line-height:1.2}.stops .stopevent time{font-size:12px;line-height:1.3;white-space:normal;overflow-wrap:anywhere}.stops .updatedtime{font-size:11px;color:#18621b}.stops .platformnote{font-weight:400;font-size:11px;color:#546256}
 </style></head>
 <body><main id="map" aria-label="Mapa autobusů FlixBus"></main><div id="status" role="status">Načítám jízdní řády FlixBus…</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -138,11 +143,15 @@ function rebuild(){
        const times=ss.map(([seq,sid,a,d])=>{
          let e=u?.events.get(seq),ad=null,dd=null;
          if(e?.id===sid){ad=eventDelay(e.arr,epoch+a);dd=eventDelay(e.dep,epoch+d);}
-         if(ad!==null){prior=ad;known=true;}let arrival=epoch+a+prior;
-         if(dd!==null){prior=dd;known=true;}let departure=Math.max(arrival,epoch+d+prior);
-         return [arrival,departure,known?prior:null];
+         if(ad!==null){prior=ad;known=true;}let arrival=epoch+a+prior,aq=ad!==null?'live':known?'estimate':null;
+         if(dd!==null){prior=dd;known=true;}let rawDeparture=epoch+d+prior,departure=Math.max(arrival,rawDeparture),dq=dd!==null?'live':known?'estimate':null;
+         if(departure!==rawDeparture)dq='estimate';
+         return [arrival,departure,known?prior:null,aq,dq];
        });
-       for(let i=1;i<times.length;i++){times[i][0]=Math.max(times[i][0],times[i-1][1]);times[i][1]=Math.max(times[i][0],times[i][1]);}
+       for(let i=1;i<times.length;i++){
+        if(times[i][0]<times[i-1][1]){times[i][0]=times[i-1][1];times[i][3]='estimate';}
+        if(times[i][1]<times[i][0]){times[i][1]=times[i][0];times[i][4]='estimate';}
+       }
        if(now<times[0][1]||now>times.at(-1)[0])continue;
        const aa=f.stops[ss[0][1]],bb=f.stops[ss.at(-1)[1]];if(!aa||!bb)continue;
        const signature=[line.trim().toLowerCase(),Math.round(start/60),aa[1].toFixed(3),aa[2].toFixed(3),bb[1].toFixed(3),bb[2].toFixed(3)].join('|');
@@ -248,11 +257,29 @@ function position(v,now){
    if(now<=times[i][1])return {lat:b[1],lon:b[2],speed:0,i,delay:times[i][2],atStop:true};
  }return null;
 }
+function popupSignature(v,p){
+ return [p.i,!!p.onRoute,!!p.onRoad,!!p.atStop,p.speed,p.delay,v.times.map(t=>t.join(',')).join(';')].join('|');
+}
+function stopEvent(title,planned,updated,quality,zone){
+ if(!Number.isFinite(planned))return '';
+ let inner='<span class="eventlabel">'+esc(title)+'</span><time>'+esc(fmt(planned,zone))+'</time>';
+ if(Number.isFinite(updated)&&(quality==='live'||(quality==='estimate'&&updated!==planned))){
+  inner+='<time class="updatedtime">'+(quality==='estimate'?'≈ ':'Akt. ')+esc(fmt(updated,zone))+'</time>';
+ }
+ return '<span class="stopevent">'+inner+'</span>';
+}
 function popup(v,p){
  const {f,ss,times,tz,epoch}=v,from=f.stops[ss[0][1]],to=f.stops[ss.at(-1)[1]];
  const meta=v.t[5];
  const delay=p.delay===null?'Neznámé':(p.delay>0?'+':'')+Math.round(p.delay/60)+' min';
- return '<h3>FlixBus '+esc(v.label)+'</h3><b>'+esc(from[0])+' → '+esc(to[0])+'</b><p>Poloha: '+(p.atStop?'odhad v zastávce':p.onRoute?'odhad po trase dopravce':p.onRoad?'odhad po silnici (OSRM, skutečná trasa neověřena)':'přímý odhad mezi zastávkami – mimo silnici možný')+'<br>Odhad rychlosti: '+(p.speed===null?'–':p.speed+' km/h')+'<br>Zpoždění: '+delay+'</p><p><b>Zastávky a časy</b> (plán / aktualizace)</p><ul class="stops">'+ss.map((s,i)=>{const a=f.stops[s[1]],z=a[4]||tz,planned=fmt(epoch+s[3],z),updated=fmt(times[i][1],z);return '<li><span class="stopname">'+esc(a[0])+(a[3]?' · '+esc(a[3]):'')+'</span><time>'+esc(planned)+(times[i][1]!==epoch+s[3]?'<br>→ '+esc(updated):'')+'</time></li>';}).join('')+'</ul>'+(meta?.note?'<p><small>'+esc(meta.note)+'</small></p>':'')+(meta?.via?.length?'<p><b>Další zastávky (bez ověřených časů):</b> '+esc(meta.via.join(', '))+'</p>':'')+'<p><small>'+(meta?(meta.kind==='published schedule'?'Zveřejněný pravidelný jízdní řád; jednotlivé odjezdy a svátky nejsou vždy potvrzené. ':'Datovaný výpis jízdních řádů z prodeje; pouze ověřené zastávky. ')+'Zdroj: '+esc((meta.source||'').replace(/^https?:\/\//,'').split('/')[0]):'Zdroj: veřejný jízdní řád GTFS.')+'</small></p>';
+ return '<h3>FlixBus '+esc(String(v.label).replace(/^flixbus\s*/i,''))+'</h3><b>'+esc(from[0])+' → '+esc(to[0])+'</b><p>Poloha: '+(p.atStop?'odhad v zastávce':p.onRoute?'odhad po trase dopravce':p.onRoad?'odhad po silnici (OSRM, skutečná trasa neověřena)':'přímý odhad mezi zastávkami – mimo silnici možný')+'<br>Odhad rychlosti: '+(p.speed===null?'–':p.speed+' km/h')+'<br>Zpoždění: '+delay+'</p><p><b>Zastávky a časy</b><br><small>Plán · Akt. hlášení · ≈ odhad</small></p><ul class="stops">'+ss.map((s,i)=>{
+ const a=f.stops[s[1]],z=a[4]||tz,t=times[i];
+ const platform=a[3]?'<span class="platformnote"> · stanoviště '+esc(a[3])+'</span>':'';
+ let events='';
+ if(i>0)events+=stopEvent('Příjezd',epoch+s[2],t[0],t[3],z);
+ if(i<ss.length-1)events+=stopEvent('Odjezd',epoch+s[3],t[1],t[4],z);
+ return '<li><span class="stopname">'+esc(a[0])+platform+'</span><div class="stoptimes">'+events+'</div></li>';
+ }).join('')+'</ul>'+(meta?.note?'<p><small>'+esc(meta.note)+'</small></p>':'')+(meta?.via?.length?'<p><b>Další zastávky (bez ověřených časů):</b> '+esc(meta.via.join(', '))+'</p>':'')+'<p><small>'+(meta?(meta.kind==='published schedule'?'Zveřejněný pravidelný jízdní řád; jednotlivé odjezdy a svátky nejsou vždy potvrzené. ':'Datovaný výpis jízdních řádů z prodeje; pouze ověřené zastávky. ')+'Zdroj: '+esc((meta.source||'').replace(/^https?:\/\//,'').split('/')[0]):'Zdroj: veřejný jízdní řád GTFS.')+'</small></p>';
 }
 function draw(){
  geoBounds=map.getBounds();geoZoom=map.getZoom();
@@ -263,7 +290,7 @@ function draw(){
   let marker=markers.get(v.key),color=p.delay!==null&&p.delay>=300?'#d97706':'#279b35';
   if(!marker){marker=L.circleMarker([p.lat,p.lon],{renderer,radius:5,color:'#fff',weight:1.2,fillColor:color,fillOpacity:.95}).addTo(map);
    marker.on('click',()=>{if(selectedPopup)map.closePopup(selectedPopup);selected=v.key;const current=active.find(x=>x.key===selected);if(!current)return;const pos=position(current,Date.now()/1000);if(!pos)return;
-    selectedSource=[pos.i,!!pos.onRoute,!!pos.onRoad,!!pos.atStop].join('|');selectedPopup=L.popup({closeButton:false,autoPan:true,maxWidth:310}).setLatLng([pos.lat,pos.lon]).setContent(popup(current,pos)).openOn(map);});
+    selectedSource=popupSignature(current,pos);selectedPopup=L.popup({closeButton:false,autoPan:true,maxWidth:310}).setLatLng([pos.lat,pos.lon]).setContent(popup(current,pos)).openOn(map);});
    markers.set(v.key,marker);
   }else{marker.setLatLng([p.lat,p.lon]);marker.setStyle({fillColor:color});}
   return a+1;
@@ -275,7 +302,7 @@ function draw(){
  const missing=Object.keys(zones).filter(k=>triedRegions.has(k)&&!readingRegions.has(k)&&!(north&&(k==='ca'||k==='mx'))&&!good.some(f=>f.region===k)).map(k=>zones[k]);
  const loading=Object.keys(zones).some(k=>!triedRegions.has(k)||readingRegions.has(k));
  stats.innerHTML='<b>FlixBus · '+count.toLocaleString('cs-CZ')+' právě podle JŘ</b><small>'+official.length+' GTFS'+(partial.length?' · '+partial.length+' částečné jízdní řády':'')+' · poloha podle JŘ (trasa nebo silniční odhad)'+' · '+esc(rtStatus)+(navigator.onLine===false?' · offline':loading?' · další oblasti se načítají…':'')+(missing.length?' · chybí: '+esc(missing.join(', ')):'')+'</small>';
- if(selected&&selectedPopup){const v=active.find(x=>x.key===selected);const p=v&&position(v,now);if(p){selectedPopup.setLatLng([p.lat,p.lon]);const source=[p.i,!!p.onRoute,!!p.onRoad,!!p.atStop].join('|');if(source!==selectedSource){selectedSource=source;const el=selectedPopup.getElement()?.querySelector('.stops'),scroll=el?.scrollTop||0;selectedPopup.setContent(popup(v,p));const next=selectedPopup.getElement()?.querySelector('.stops');if(next)next.scrollTop=scroll;}}else{map.closePopup(selectedPopup);selected=null;}}
+ if(selected&&selectedPopup){const v=active.find(x=>x.key===selected);const p=v&&position(v,now);if(p){selectedPopup.setLatLng([p.lat,p.lon]);const source=popupSignature(v,p);if(source!==selectedSource){selectedSource=source;const el=selectedPopup.getElement()?.querySelector('.stops'),scroll=el?.scrollTop||0;selectedPopup.setContent(popup(v,p));const next=selectedPopup.getElement()?.querySelector('.stops');if(next)next.scrollTop=scroll;}}else{map.closePopup(selectedPopup);selected=null;}}
 }
 map.on('popupclose',()=>{selected=null;selectedPopup=null;selectedSource=null;});
 map.on('moveend',()=>{if(map.getZoom()>=12)allowRoadView();draw();});
