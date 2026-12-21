@@ -6,10 +6,10 @@
 'use strict';
 const statusEl=document.getElementById('status');
 if(!window.L){statusEl.textContent='Mapové podklady se nepodařilo načíst.';throw Error('Leaflet unavailable');}
-const map=L.map('map',{zoomControl:false,preferCanvas:true,minZoom:9,maxZoom:20,zoomSnap:1,zoomDelta:1,touchZoom:true,bounceAtZoomLimits:false,doubleClickZoom:true,scrollWheelZoom:true,worldCopyJump:false,zoomAnimation:true,markerZoomAnimation:true,fadeAnimation:false}).setView([48.193,16.445],11);
+const map=L.map('map',{zoomControl:false,preferCanvas:true,minZoom:6,maxZoom:20,zoomSnap:1,zoomDelta:1,touchZoom:true,bounceAtZoomLimits:false,doubleClickZoom:true,scrollWheelZoom:true,worldCopyJump:false,zoomAnimation:true,markerZoomAnimation:true,fadeAnimation:false}).setView([48.193,16.445],11);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:20,maxNativeZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://transitous.org/sources/">Transitous (zdroje)</a> · <a href="https://www.wienerlinien.at/de/open-data">Wiener Linien · CC BY 4.0</a> · <a href="https://data.mobilitaetsverbuende.at/">Mobilitätsverbünde Österreich OG</a> · <a href="https://www.idsbk.sk/system/open-data/">IDS BK</a> · <a href="https://data.brno.cz/datasets/379d2e9a7907460c8ca7fda1f3e84328/about">KORDIS JMK · CC BY 4.0</a> · <a href="https://napportal.kozut.hu/en/#/informations/toc/">Volánbusz · CC0</a> · <a href="https://transitous.org/sources/">MÁV / GYSEV</a> · <a href="https://motis.obehy.cz/">CZPTT · CC0</a> · <a href="https://github.com/9s5s79bmjc-star/matej/issues">Kontakt</a>'}).addTo(map);
-const vehicleLayer=L.layerGroup().addTo(map),stationLayer=L.layerGroup().addTo(map);
-const markers=new Map(), geometries=new Map(), tripCache=new Map();
+const selectedRouteLayer=L.layerGroup().addTo(map),vehicleLayer=L.layerGroup().addTo(map),stationLayer=L.layerGroup().addTo(map);
+const markers=new Map(), geometries=new Map(), geometryRequests=new Map(), geometryShards=new Map(), tripCache=new Map();
 // Never replace map layers while Leaflet is processing a touch gesture.
 let mapBusy=false,touching=false,settleTimer=null,moveTimer=null;
 function pauseMap(){mapBusy=true;clearTimeout(settleTimer);clearTimeout(moveTimer);}
@@ -409,25 +409,114 @@ async function loadBookings(){
   await Promise.allSettled(jobs.map(async ([key,load])=>{try{bookingGroups.set(key,await load());done.set(key,true);}catch(e){done.set(key,false);console.warn(key,e);}publish();}));
  }finally{bookingsLoading=false;}
 }
-function routeForFlix(id){if(typeof id!=='string'||!/^[a-f0-9]{16}$/.test(id))return null;if(geometries.has(id))return geometries.get(id);geometries.set(id,null);let shard=id.slice(0,2);fetch('./flixbus/data-geometry-eu-'+shard+'.js',{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j?.[id])geometries.set(id,decode(j[id]));}).catch(()=>{});return null;}
+function ensureFlixPath(id){
+ if(typeof id!=='string'||!/^[a-f0-9]{16}$/.test(id))return Promise.resolve(null);
+ if(geometries.has(id))return Promise.resolve(geometries.get(id));
+ if(geometryRequests.has(id))return geometryRequests.get(id);
+ const shard=id.slice(0,2);
+ if(!geometryShards.has(shard)){
+  const request=fetch('./flixbus/data-geometry-eu-'+shard+'.js',{cache:'force-cache',signal:AbortSignal.timeout(15000)}).then(r=>{if(!r.ok)throw Error('FlixBus geometry');return r.json();}).catch(()=>{geometryShards.delete(shard);return null;});
+  geometryShards.set(shard,request);
+ }
+ const pending=geometryShards.get(shard).then(j=>{const path=j?.[id]?decode(j[id]):null;geometries.set(id,path);return path;}).finally(()=>geometryRequests.delete(id));
+ geometryRequests.set(id,pending);return pending;
+}
+function routeForFlix(id){if(geometries.has(id))return geometries.get(id);ensureFlixPath(id).catch(()=>{});return null;}
 function shapeAt(shape,d){if(!Array.isArray(shape)||shape.length<2||!Number.isFinite(d)||!Number.isFinite(shape[0][2])||d<shape[0][2]||d>shape.at(-1)[2])return null;let lo=0,hi=shape.length-1;while(hi-lo>1){let m=(lo+hi)>>1;if(shape[m][2]<=d)lo=m;else hi=m;}const a=shape[lo],b=shape[hi],f=(d-a[2])/Math.max(.00001,b[2]-a[2]);const p=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];return valid(p)?p:null;}
 function extraPosition(t,time){if(time<t.start||time>t.end)return null;for(let i=0;i<t.details.length;i++){const a=t.details[i],b=t.details[i+1];if(valid(a.point)&&time>=a.arrival&&time<=a.departure)return {p:a.point,speed:0,geometry:true,next:b||a};if(!b||time<a.departure||time>b.arrival||!valid(a.point)||!valid(b.point))continue;const dur=b.arrival-a.departure,q=dur>0?(time-a.departure)/dur:1;let p=null,path=null;const rough=[a.point[0]+(b.point[0]-a.point[0])*q,a.point[1]+(b.point[1]-a.point[1])*q];if(!within(rough)&&!t.shape&&!(t.flix&&crossesArea(a.point,b.point)))return null;if(t.flix&&crossesArea(a.point,b.point))path=routeForFlix(b.geometry);if(path)p=point(path,q);if(t.shape&&Number.isFinite(t.stops[i][5])&&Number.isFinite(t.stops[i+1][5]))p=shapeAt(t.shape,t.stops[i][5]+q*(t.stops[i+1][5]-t.stops[i][5]));let geometry=!!p;p=p||[a.point[0]+(b.point[0]-a.point[0])*q,a.point[1]+(b.point[1]-a.point[1])*q];return {p,geometry,speed:dur>0?Math.round((path?.total||distance(a.point,b.point))*3600/dur):0,next:b};}return null;}
 function addRow(parent,name,time,sub){const row=element('div',undefined,'row'),left=element('div',name);if(sub)left.append(element('div',sub,'muted'));row.append(left,element('time',time));parent.append(row);}
 function buildExtra(t,pos){const root=element('div');root.append(element('h2',t.agency+' '+t.name),element('p',specificLabel(t),'muted'),element('p',t.details[0].name+' → '+t.details.at(-1).name),element('p','Další: '+pos.next.name+' · '+fmt(pos.next.arrival)),element('p','Odhad '+pos.speed+' km/h · zpoždění '+(pos.next?.delay==null?'neznámé':(pos.next.delay>0?'+':'')+pos.next.delay+' min (odhad dle aktualizovaných časů)')),element('p',pos.geometry?'Odhad po trase / v zastávce, nikoli GPS':'Odhad přímo mezi zastávkami, nikoli GPS','muted'));
 root.append(element('p',t.booking?'Spoj doložený datovaným výpisem z prodeje; aktuální volná místa nejsou ověřena.':'Zdroj: '+t.source,'muted'));if(t.frequency)root.append(element('p','Poloha i odjezd pouze jako odhad dle intervalu linky.','muted'));if(t.bookable)root.append(element('p','Jízdenky k prodeji u dopravce; volná místa tohoto odjezdu nejsou potvrzena.','muted'));if(t.approxStops)root.append(element('p','Orientační souřadnice zastávek; přesná GPS vozidla není k dispozici.','muted'));if(t.couchette)root.append(element('p','Lehátkový spoj podle rezervačních údajů.'));const rs=element('div',undefined,'rows');for(const s of t.details)addRow(rs,s.name,fmt(s.arrival)+(s.departure!==s.arrival?' → '+fmt(s.departure):''),[s.track?'Nástupiště / stanoviště '+s.track:'',s.delay!=null?'Odhad zpoždění '+(s.delay>0?'+':'')+s.delay+' min':''].filter(Boolean).join(' · '));root.append(rs);if(t.partial)root.append(element('p','Výpis může obsahovat pouze část zastávek.','muted'));const p=element('p');bookLink(p,t.agency,t.mode);if(t.sourceUrl){p.append(document.createTextNode(' · '));link(p,'Oficiální jízdní řád',t.sourceUrl);}if(t.bookingSourceUrl){p.append(document.createTextNode(' · '));link(p,'Datovaná nabídka',t.bookingSourceUrl);root.append(element('p','Rezervační nabídka uvádí příjezd do Sofie '+fmt(t.bookingArrival)+'. Odhad polohy používá veřejný jízdní řád.','muted'));}root.append(p);return root;}
-async function fetchTrip(id){if(!tripCache.has(id)){const p=request('trip',{tripId:id,detailedLegs:'false'});tripCache.set(id,p);p.catch(()=>tripCache.delete(id));if(tripCache.size>100)tripCache.delete(tripCache.keys().next().value);}return tripCache.get(id);}
-function buildTransit(s,pos){const root=element('div'),detail=element('div');root.append(element('h2',(s.flix?'FlixBus':specificLabel(s))+' · '+s.name),element('p',n(s.from)+' → '+n(s.to)),element('p','Další zastávka: '+n(s.to)+' · '+fmt(s.end)),element('p','Odhad rychlosti: '+s.speed+' km/h · zpoždění '+(s.delay===null?'neznámé':(s.delay>0?'+':'')+s.delay+' min')),element('p',(s.geometry?'Odhad po publikované trase':'Odhad mezi zastávkami')+(s.realtime?' · aktualizované časy':' · jízdní řád')+' · ne GPS','muted'),detail);
-detail.textContent='Načítám seznam zastávek…';fetchTrip(s.tripId).then(j=>{detail.replaceChildren();let legs=j.legs||[];if(!legs.length){detail.textContent='Úplný jízdní řád není dostupný.';return;}for(const l of legs){const agency=l.agencyName||l.agency||'';detail.append(element('p',(agency?agency+' · ':'')+(l.headsign||n(l.to))));if(l.reservation)detail.append(element('p','Rezervační údaj dopravce: '+(typeof l.reservation==='string'?l.reservation:'viz prodej dopravce')+' · neověřená dostupnost míst','muted'));const rs=element('div',undefined,'rows');for(const p of [l.from,...(l.intermediateStops||[]),l.to].filter(Boolean)){const ar=ts(p.arrival),dep=ts(p.departure);addRow(rs,n(p),fmt(Number.isFinite(dep)?dep:ar),p.track||p.scheduledTrack?'Kolej / stanoviště '+(p.track||p.scheduledTrack):'');}detail.append(rs);const a=element('p');bookLink(a,agency+' '+s.name,l.mode||s.mode);detail.append(a);}}).catch(()=>{detail.textContent='Úplný jízdní řád nyní nelze načíst.';});return root;}
+async function fetchTrip(id){if(!tripCache.has(id)){const p=request('trip',{tripId:id,detailedLegs:'true'});tripCache.set(id,p);p.catch(()=>tripCache.delete(id));if(tripCache.size>100)tripCache.delete(tripCache.keys().next().value);}return tripCache.get(id);}
+function buildTransit(s,pos){const root=element('div'),detail=element('div'),destination=element('p',n(s.from)+' → '+n(s.to));root.append(element('h2',(s.flix?'FlixBus':specificLabel(s))+' · '+s.name),destination,element('p','Další zastávka: '+n(s.to)+' · '+fmt(s.end)),element('p','Odhad rychlosti: '+s.speed+' km/h · zpoždění '+(s.delay===null?'neznámé':(s.delay>0?'+':'')+s.delay+' min')),element('p',(s.geometry?'Odhad po publikované trase':'Odhad mezi zastávkami')+(s.realtime?' · aktualizované časy':' · jízdní řád')+' · ne GPS','muted'),detail);
+detail.textContent='Načítám seznam zastávek…';fetchTrip(s.tripId).then(j=>{detail.replaceChildren();let legs=j.legs||[];if(!legs.length){detail.textContent='Úplný jízdní řád není dostupný.';return;}destination.textContent=n(legs[0].from)+' → '+n(legs.at(-1).to);for(const l of legs){const agency=l.agencyName||l.agency||'';detail.append(element('p',(agency?agency+' · ':'')+(l.headsign||n(l.to))));if(l.reservation)detail.append(element('p','Rezervační údaj dopravce: '+(typeof l.reservation==='string'?l.reservation:'viz prodej dopravce')+' · neověřená dostupnost míst','muted'));const rs=element('div',undefined,'rows');for(const p of [l.from,...(l.intermediateStops||[]),l.to].filter(Boolean)){const ar=ts(p.arrival),dep=ts(p.departure);addRow(rs,n(p),fmt(Number.isFinite(dep)?dep:ar),p.track||p.scheduledTrack?'Kolej / stanoviště '+(p.track||p.scheduledTrack):'');}detail.append(rs);const a=element('p');bookLink(a,agency+' '+s.name,l.mode||s.mode);detail.append(a);}}).catch(()=>{detail.textContent='Úplný jízdní řád nyní nelze načíst.';});return root;}
 function icon(s){const c=colors[s.kind]||colors.other;const short=s.flix||s.kind==='flix'?'F':String(s.name||'').trim().match(/^[A-Z]?\s?\d{1,4}[A-Z]?$|^[A-Z]{1,3}$/i)?.[0]||({metro:'U',tram:'T',bus:'B',rail:'V',coach:'D',flix:'F',airport:'L',ferry:'F',other:'●'}[s.kind]);return L.divIcon({className:'',iconSize:[23,23],iconAnchor:[11,11],popupAnchor:[0,-10],html:'<div class="dot" style="--c:'+c+'">'+esc(short)+(s.delay!==null&&s.delay!==undefined&&s.delay>0?'<span class="badge">+'+s.delay+'</span>':'')+(s.booking?'<span class="book" title="Datovaná nabídka">R</span>':'')+'</div>'});}
-let selected=null,selectedPopup=null;
-function tick(){if(mapBusy)return;const t=now(),seen=new Set(),view=map.getBounds().pad(.15),current=new Map();for(const s of segments){if(t<s.start||t>s.end||!s.path)continue;const p=point(s.path,s.end>s.start?(t-s.start)/(s.end-s.start):0);if(!within(p)||!view.contains(p))continue;current.set(s.id,{s,pos:{p,speed:s.speed}});}for(const s of [...extras,...flixRows]){const pos=extraPosition(s,t);if(!pos||!within(pos.p)||!view.contains(pos.p))continue;if(s.flix)s.delay=pos.next?.delay??null;const dupe=s.official?[...current.values()].find(x=>x.s.source==='Transitous'&&normalizeLine(x.s.name)===normalizeLine(s.name)&&(distance(x.pos.p,pos.p)<.8||sameStop(n(x.s.to),pos.next.name)&&Math.abs(x.s.end-pos.next.arrival)<180)):[...current.values()].find(x=>x.s.source==='Transitous'&&(s.id.startsWith('AIR:')?/^VA[LB]\s?\d|^CAT/i.test(x.s.name):new RegExp(s.agency==='FlixBus'?'flix':s.agency==='Slovak Lines'?'slovak':s.agency==='LeviTour'?'levitour|levi.tour':'regiojet|student','i').test(x.s.tripId||''))&&distance(x.pos.p,pos.p)<1.5&&String(x.s.name).replace(/\s/g,'').replace(/^VAL/i,'VAB')===String(s.name).replace(/\s/g,'').replace(/^CATBUS$/i,'CAT'));if(s.official&&!dupe){const rail=/RAIL|SUBURBAN/.test(s.mode);const overlap=[...current.values()].find(x=>x.s.official&&x.s.mode===s.mode&&normalizeLine(x.s.name)===normalizeLine(s.name)&&(rail||x.s.agency===s.agency)&&sameStop(x.pos.next?.name,pos.next?.name)&&Math.abs((x.pos.next?.arrival||0)-(pos.next?.arrival||0))<90&&distance(x.pos.p,pos.p)<.8);if(overlap)continue;}if(dupe){if(s.flix){dupe.s.kind='flix';dupe.s.agency='FlixBus';dupe.s.flix=true;if(dupe.s.delay===null&&s.delay!==null)dupe.s.delay=s.delay;}if(s.booking){dupe.s.booking=true;dupe.s.bookingExtra=s;}continue;}current.set(s.id,{s,pos});}for(const [id,x] of current){const {s,pos}=x;seen.add(id);let m=markers.get(id);if(!m){m=L.marker(pos.p,{icon:icon(s),title:(s.agency?s.agency+' ':'')+s.name,keyboard:true}).addTo(vehicleLayer);m.on('click',()=>{const v=m._vehicle;if(!v)return;selected=id;const content=v.s.source==='Transitous'?buildTransit(v.s,v.pos):buildExtra(v.s,v.pos);if(v.s.bookingExtra)content.append(element('p','Také v datovaném výpisu z prodeje.','muted'));selectedPopup=L.popup({maxWidth:320,autoPanPadding:[15,30]}).setLatLng(v.pos.p).setContent(content).openOn(map);});markers.set(id,m);}else{m.setLatLng(pos.p);const sig=String(s.delay)+'|'+s.booking+'|'+s.kind;if(m._sig!==sig)m.setIcon(icon(s));}m._sig=String(s.delay)+'|'+s.booking+'|'+s.kind;m._vehicle=x;if(id===selected&&selectedPopup)selectedPopup.setLatLng(pos.p);}
-for(const [id,m] of markers)if(!seen.has(id)){vehicleLayer.removeLayer(m);markers.delete(id);}if(selected&&!seen.has(selected)){map.closePopup();selected=null;selectedPopup=null;}
+let selected=null,selectedPopup=null,routeGeneration=0;
+const routeNote=document.getElementById('route-note');
+function clearSelectedRoute(){routeGeneration++;selectedRouteLayer.clearLayers();routeNote.hidden=true;routeNote.textContent='';}
+function pathMatches(points,a,b){return Array.isArray(points)&&points.length>=2&&points.every(valid)&&valid(a)&&valid(b)&&distance(points[0],a)<2&&distance(points.at(-1),b)<2;}
+function selectedShape(t,i,a,b){
+ const shape=t.shape,d1=t.stops?.[i]?.[5],d2=t.stops?.[i+1]?.[5];
+ if(!Array.isArray(shape)||!Number.isFinite(d1)||!Number.isFinite(d2)||d2<d1)return null;
+ const x=shapeAt(shape,d1),y=shapeAt(shape,d2);if(!valid(x)||!valid(y))return null;
+ const points=[x,...shape.filter(p=>p[2]>d1&&p[2]<d2).map(p=>[p[0],p[1]]),y];
+ return pathMatches(points,a,b)?points:null;
+}
+function extraRoute(t){
+ const stops=t.details||[],legs=[];
+ for(let i=0;i<stops.length-1;i++){
+  const a=stops[i].point,b=stops[i+1].point;if(!valid(a)||!valid(b))continue;
+  const g=t.flix?geometries.get(stops[i+1].geometry)?.points:selectedShape(t,i,a,b);
+  const known=pathMatches(g,a,b);legs.push({points:known?g:[a,b],known});
+ }
+ // Some feeds publish a complete shape without stop-distance references.
+ if(legs.length&&!legs.some(l=>l.known)&&Array.isArray(t.shape)&&stops.length>=2){
+  const g=t.shape.map(p=>[p[0],p[1]]);
+  if(g.length>2&&pathMatches(g,stops[0].point,stops.at(-1).point))return {stops,legs:[{points:g,known:true}]};
+ }
+ return {stops,legs};
+}
+function detailedTransitRoute(j,s){
+ const stops=[],legs=[];
+ for(const leg of j.legs||[]){
+  const ls=[leg.from,...(leg.intermediateStops||[]),leg.to].filter(Boolean).map(p=>({name:n(p),point:pp(p),arrival:ts(p.arrival),departure:ts(p.departure)}));
+  if(!ls.length)continue;
+  for(const p of ls){const last=stops.at(-1);if(last&&last.name===p.name&&valid(last.point)&&valid(p.point)&&distance(last.point,p.point)<.05)continue;stops.push(p);}
+  const g=leg.legGeometry,encoded=typeof g==='string'?g:g?.points;
+  let points=null;
+  for(const precision of [...new Set([g?.precision,6,5,7].filter(v=>Number.isInteger(v)&&v>=4&&v<=7))]){
+   const p=decode(encoded,precision)?.points;if(pathMatches(p,ls[0].point,ls.at(-1).point)){points=p;break;}
+  }
+  if(points)legs.push({points,known:true});
+  else for(let i=0;i<ls.length-1;i++){const a=ls[i].point,b=ls[i+1].point;if(valid(a)&&valid(b))legs.push({points:[a,b],known:false});}
+ }
+ return {stops,legs};
+}
+function renderSelectedRoute(model,s,token){
+ if(token!==routeGeneration)return;
+ selectedRouteLayer.clearLayers();
+ const color=colors[s.kind]||colors.other;
+ const known=model.legs.some(l=>l.known),estimated=model.legs.some(l=>!l.known);
+ const origin=model.stops[0]?.name||n(s.from),dest=model.stops.at(-1)?.name||n(s.to);
+ routeNote.textContent=origin+' → '+dest+(known&&estimated?' · plná: trasa, čárkovaná: odhad':known?' · zveřejněná trasa / průběh spoje':estimated?' · čárkovaná: odhad mezi zastávkami':' · průběh trasy nedostupný');
+ routeNote.hidden=false;
+ for(const leg of model.legs){
+  L.polyline(leg.points,{color:'#fff',weight:8,opacity:.85,dashArray:leg.known?null:'8 10',interactive:false,lineCap:'round'}).addTo(selectedRouteLayer);
+  L.polyline(leg.points,{color,weight:5,opacity:.95,dashArray:leg.known?null:'8 10',interactive:false,lineCap:'round'}).addTo(selectedRouteLayer);
+ }
+ for(const p of model.stops){
+  if(!valid(p.point))continue;
+  const tooltip=element('span',p.name+(Number.isFinite(p.departure)?' · '+fmt(p.departure):Number.isFinite(p.arrival)?' · '+fmt(p.arrival):''));
+  L.circleMarker(p.point,{radius:4,color,weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(tooltip,{direction:'top'}).addTo(selectedRouteLayer);
+ }
+}
+async function showSelectedRoute(s){
+ clearSelectedRoute();const token=routeGeneration;
+ const extra=s.routeExtra||s.bookingExtra||(s.source!=='Transitous'?s:null);
+ if(extra){
+  renderSelectedRoute(extraRoute(extra),s,token);
+  if(extra.flix){
+   const ids=[...new Set(extra.details.map(p=>p.geometry).filter(Boolean))];let i=0;
+   await Promise.allSettled(Array.from({length:Math.min(4,ids.length)},async()=>{while(i<ids.length&&token===routeGeneration)await ensureFlixPath(ids[i++]);}));
+   await mapIdle();renderSelectedRoute(extraRoute(extra),s,token);
+  }
+  return;
+ }
+ const current={stops:[{name:n(s.from),point:pp(s.from)},{name:n(s.to),point:pp(s.to)}],legs:s.path?[{points:s.path.points,known:!!s.geometry}]:[]};
+ renderSelectedRoute(current,s,token);routeNote.textContent='Načítám úplnou trasu…';
+ try{
+  const j=await fetchTrip(s.tripId);await mapIdle();if(token!==routeGeneration)return;
+  const full=detailedTransitRoute(j,s);renderSelectedRoute(full.stops.length?full:current,s,token);
+ }catch{await mapIdle();renderSelectedRoute(current,s,token);}
+}
+function tick(){if(mapBusy)return;const t=now(),seen=new Set(),view=map.getBounds().pad(.15),current=new Map();for(const s of segments){if(t<s.start||t>s.end||!s.path)continue;const p=point(s.path,s.end>s.start?(t-s.start)/(s.end-s.start):0);if(!within(p)||!view.contains(p))continue;current.set(s.id,{s,pos:{p,speed:s.speed}});}for(const s of [...extras,...flixRows]){const pos=extraPosition(s,t);if(!pos||!within(pos.p)||!view.contains(pos.p))continue;if(s.flix)s.delay=pos.next?.delay??null;const dupe=s.official?[...current.values()].find(x=>x.s.source==='Transitous'&&normalizeLine(x.s.name)===normalizeLine(s.name)&&(distance(x.pos.p,pos.p)<.8||sameStop(n(x.s.to),pos.next.name)&&Math.abs(x.s.end-pos.next.arrival)<180)):[...current.values()].find(x=>x.s.source==='Transitous'&&(s.id.startsWith('AIR:')?/^VA[LB]\s?\d|^CAT/i.test(x.s.name):new RegExp(s.agency==='FlixBus'?'flix':s.agency==='Slovak Lines'?'slovak':s.agency==='LeviTour'?'levitour|levi.tour':'regiojet|student','i').test(x.s.tripId||''))&&distance(x.pos.p,pos.p)<1.5&&String(x.s.name).replace(/\s/g,'').replace(/^VAL/i,'VAB')===String(s.name).replace(/\s/g,'').replace(/^CATBUS$/i,'CAT'));if(s.official&&!dupe){const rail=/RAIL|SUBURBAN/.test(s.mode);const overlap=[...current.values()].find(x=>x.s.official&&x.s.mode===s.mode&&normalizeLine(x.s.name)===normalizeLine(s.name)&&(rail||x.s.agency===s.agency)&&sameStop(x.pos.next?.name,pos.next?.name)&&Math.abs((x.pos.next?.arrival||0)-(pos.next?.arrival||0))<90&&distance(x.pos.p,pos.p)<.8);if(overlap)continue;}if(dupe){if(!dupe.s.routeExtra||s.flix)dupe.s.routeExtra=s;if(s.flix){dupe.s.kind='flix';dupe.s.agency='FlixBus';dupe.s.flix=true;if(dupe.s.delay===null&&s.delay!==null)dupe.s.delay=s.delay;}if(s.booking){dupe.s.booking=true;dupe.s.bookingExtra=s;}continue;}current.set(s.id,{s,pos});}for(const [id,x] of current){const {s,pos}=x;seen.add(id);let m=markers.get(id);if(!m){m=L.marker(pos.p,{icon:icon(s),title:(s.agency?s.agency+' ':'')+s.name,keyboard:true}).addTo(vehicleLayer);m.on('click',()=>{const v=m._vehicle;if(!v)return;map.closePopup();selected=id;const content=v.s.source==='Transitous'?buildTransit(v.s,v.pos):buildExtra(v.s,v.pos);if(v.s.bookingExtra)content.append(element('p','Také v datovaném výpisu z prodeje.','muted'));selectedPopup=L.popup({maxWidth:320,autoPanPadding:[15,30]}).setLatLng(v.pos.p).setContent(content).openOn(map);selectedPopup.options.autoPan=false;showSelectedRoute(v.s);});markers.set(id,m);}else{m.setLatLng(pos.p);const sig=String(s.delay)+'|'+s.booking+'|'+s.kind;if(m._sig!==sig)m.setIcon(icon(s));}m._sig=String(s.delay)+'|'+s.booking+'|'+s.kind;m._vehicle=x;if(id===selected&&selectedPopup)selectedPopup.setLatLng(pos.p);}
+for(const [id,m] of markers)if(!seen.has(id)){vehicleLayer.removeLayer(m);markers.delete(id);}// Keep a selected route visible while the user pans or zooms away from the vehicle.
 statusEl.textContent='Pohyblivý odhad, ne GPS · '+(apiState==='připojeno'?'MHD a vlaky: data připojena':apiState)+' · '+flixState+' · '+flixRtState+' · '+bookingState+' · '+officialState;}
 function stationPopup(p,events=[]){const root=element('div'),list=element('div',undefined,'rows'),note=element('p','Načítám odjezdy…','muted');root.append(element('h2',p.name),note,list);if(/erdberg|\bVIB\b/i.test(p.name)){const official=element('p');link(official,'Oficiální odjezdy VIB','https://vib-wien.at/en/departures');official.append(document.createTextNode(' · '));link(official,'Příjezdy','https://vib-wien.at/en/arrivals');official.append(document.createTextNode(' · '));link(official,'Rezervace jízdenek','https://tickets.vib-wien.at/');root.append(official);const directory=element('div',undefined,'rows');directory.append(element('p','Mezinárodní jízdní řády VIB (PDF)','muted'));for(const d of window.VIB_DIRECTORY||[]){const e=element('p');link(e,d.label,d.url);directory.append(e);}root.append(directory);}function show(apiRows){list.replaceChildren();const entries=[];for(const s of apiRows){let a=s.place||s,dep=ts(a.departure||a.arrival),plan=ts(a.scheduledDeparture||a.scheduledArrival);if(!Number.isFinite(dep)||dep<now()-60)continue;let delay=s.realTime&&Number.isFinite(plan)?Math.round((dep-plan)/60):null;entries.push({dep,label:[s.routeShortName||s.displayName,s.headsign||s.tripTo?.name,s.agencyName].filter(Boolean).join(' · '),sub:[a.track||a.scheduledTrack?'Kolej / stanoviště '+(a.track||a.scheduledTrack):'',delay!==null?'Zpoždění '+(delay>0?'+':'')+delay+' min':'JŘ'].filter(Boolean).join(' · ')});}for(const e of events){if(e.time<now()-60||e.time>now()+86400)continue;if(entries.some(x=>Math.abs(x.dep-e.time)<120&&x.label.toLowerCase().includes(e.agency.toLowerCase())&&x.label.toLowerCase().includes(e.trip.details.at(-1).name.toLowerCase())))continue;entries.push({dep:e.time,label:e.agency+' '+e.name+' → '+e.trip.details.at(-1).name,sub:[e.trip.booking?'Datovaná nabídka z prodeje':'Jízdní řád',e.trip.flix?(()=>{const d=e.trip.details.find(s=>s.departure===e.time&&s.name===p.name);return d?.departureDelay!=null?'Odhad zpoždění '+(d.departureDelay>0?'+':'')+d.departureDelay+' min':'Zpoždění neznámé';})():''].filter(Boolean).join(' · ')});}entries.sort((a,b)=>a.dep-b.dep);for(const e of entries.slice(0,35))addRow(list,e.label,fmt(e.dep),e.sub);note.textContent=entries.length?'Nejbližší odjezdy':'Žádné dostupné nadcházející odjezdy.';}
 show([]);if(p.stopId){note.textContent='Načítám odjezdy…';request('stoptimes',{stopId:p.stopId,n:'20',time:new Date().toISOString()}).then(j=>show(j.stopTimes||[])).catch(()=>{if(!events.length)note.textContent='Odjezdovou tabuli se nepodařilo načíst.';});}return root;}
 let apiStations=[],localLayer=L.layerGroup().addTo(map);
 function renderLocalStops(){if(mapBusy)return;localLayer.clearLayers();if(map.getZoom()<12)return;const b=map.getBounds();const combined=new Map(localStops);for(const [k,p] of flixStops){const old=combined.get(k);combined.set(k,old?{...old,events:[...old.events,...p.events]}:p);}for(const p of combined.values()){if(!b.contains(pp(p)))continue;L.circleMarker(pp(p),{radius:4,color:'#fff',weight:1,fillColor:'#536c84',fillOpacity:1}).bindPopup(()=>stationPopup(p,p.events)).addTo(localLayer);}}
 async function loadStations(){if(mapBusy)return;const token=++stopToken,bb=boundsQuery();if(map.getZoom()<13||!bb){stationLayer.clearLayers();lastStopBox='';return;}const key=JSON.stringify(bb);if(key===lastStopBox)return;try{let j=await request('map/stops',bb);if(token!==stopToken||mapBusy)return;stationLayer.clearLayers();for(const p of Array.isArray(j)?j:[]){if(!p.stopId||!valid(pp(p)))continue;L.circleMarker(pp(p),{radius:4,color:'#fff',weight:1,fillColor:'#8393a0',fillOpacity:.85}).bindPopup(()=>stationPopup(p)).addTo(stationLayer);}lastStopBox=key;}catch{if(token===stopToken){lastStopBox='';stationLayer.clearLayers();}}}
-map.on('popupclose',()=>{selected=null;selectedPopup=null;});
+map.on('popupclose',()=>{selected=null;selectedPopup=null;clearSelectedRoute();});
 
 loadTransit();loadBookings();loadStations();refreshFlixRT();setInterval(()=>{if(!document.hidden)refreshFlixRT();},120000);setInterval(()=>{if(!document.hidden){loadTransit();}},90000);setInterval(()=>{if(!document.hidden)tick();},2000);setInterval(()=>{if(!document.hidden)loadBookings();},30*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){loadTransit();tick();}});
