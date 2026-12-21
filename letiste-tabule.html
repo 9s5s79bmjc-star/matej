@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Letištní tabule</title>
+<style>
+*{box-sizing:border-box}html{background:#121c2c;color:#edf3fb;color-scheme:dark}body{margin:0;font:15px system-ui,-apple-system,sans-serif}header{padding:16px clamp(14px,4vw,36px) 13px;border-bottom:1px solid #35445a;background:#172439}header h1{margin:0;font-size:clamp(20px,4.7vw,34px);line-height:1.15;letter-spacing:-.03em}header .sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px;margin-top:8px;color:#b9c9de;font-size:13px;font-variant-numeric:tabular-nums}a{color:#b4d8ff;text-underline-offset:3px}main{max-width:1600px;margin:auto}.source{padding:10px clamp(14px,4vw,36px);background:#1b2b42;color:#c5d5e8;font-size:13px;line-height:1.55}.source a{font-weight:600}.panel{padding:0;min-height:65vh;background:#101924}iframe{display:block;width:100%;height:calc(100dvh - 155px);min-height:540px;border:0;background:#101924}footer{padding:13px clamp(14px,4vw,36px);color:#bac9dc;font-size:12px;line-height:1.6;border-top:1px solid #35445a}noscript{display:block;padding:15px}@media(max-width:600px){header{padding-top:12px}.source{font-size:12px}iframe{height:calc(100dvh - 160px);min-height:560px}}
+</style>
+</head>
+<body>
+<header><h1 id="heading">Letištní odlety a přílety</h1><div class="sub"><span id="airport"></span><time id="clock"></time></div></header>
+<main>
+<div class="source" id="official"></div>
+<section class="panel" aria-label="Živá příletová a odletová tabule"><iframe id="board" title="Sledované přílety, odlety, přistání a letadla na zemi" referrerpolicy="strict-origin-when-cross-origin"></iframe></section>
+<footer><span id="coverage">Živá tabule PlaneData ukazuje pouze lety zachycené sledovacími sítěmi, odhadované časy příletů, nedávná přistání a stroje na zemi. Nejde o úplný letový řád; plánované lety, zpoždění, brány a zrušení ověř v oficiální tabuli letiště nahoře. Prázdná tabule může znamenat výpadek zdroje, nikoli žádné lety.</span> <a id="direct" rel="noopener" target="_blank">Otevřít zdroj živé tabule samostatně</a>. Data: PlaneData a The OpenSky Network.</footer>
+<noscript>Pro načtení tabule je nutný JavaScript.</noscript>
+</main>
+<script>
+'use strict';
+const airports={
+ VIE:{name:'Vídeň – Schwechat',icao:'LOWW',tz:'Europe/Vienna',links:[['Oficiální všechny odlety','https://viennaairport.com/en/passengers/arrival__departure/departures'],['Oficiální všechny přílety','https://viennaairport.com/en/passengers/arrival__departure/arrivals']]},
+ BER:{name:'Berlín – Brandenburg',icao:'EDDB',tz:'Europe/Berlin',links:[['Oficiální odlety a přílety (oba směry)','https://ber.berlin-airport.de/en/fliegen/departures-arrivals.html']]},
+ HEL:{name:'Helsinky – Vantaa',icao:'EFHK',tz:'Europe/Helsinki',links:[['Oficiální odlety','https://www.finavia.fi/en/airports/helsinki-airport/flights?tab=dep'],['Oficiální přílety','https://www.finavia.fi/en/airports/helsinki-airport/flights?tab=arr']]}
+};
+const requested=(new URLSearchParams(location.search).get('airport')||'VIE').toUpperCase();
+const code=Object.hasOwn(airports,requested)?requested:'VIE', a=airports[code];
+document.title=a.name+' ('+code+') – odlety a přílety';
+document.getElementById('heading').textContent=a.name+' · '+code;
+document.getElementById('airport').textContent='Přílety a odlety • '+a.icao;
+const official=document.getElementById('official');
+official.append('Úplný aktuální rozpis letiště: ');
+a.links.forEach(([label,url],i)=>{if(i)official.append(' · ');const l=document.createElement('a');l.href=url;l.target='_blank';l.rel='noopener';l.textContent=label;official.append(l)});
+const boardUrl='https://planedata.io/airport/'+a.icao;
+document.getElementById('board').src=boardUrl+'?embed=1';
+document.getElementById('direct').href=boardUrl;
+const clock=document.getElementById('clock');
+const formatter=new Intl.DateTimeFormat('cs-CZ',{timeZone:a.tz,weekday:'short',day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function tick(){const now=new Date();clock.dateTime=now.toISOString();clock.textContent=formatter.format(now)+' · místní čas letiště'}
+tick();setInterval(tick,1000);
+</script>
+</body></html>
