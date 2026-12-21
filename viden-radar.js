@@ -7,7 +7,7 @@
 const statusEl=document.getElementById('status');
 if(!window.L){statusEl.textContent='Mapové podklady se nepodařilo načíst.';throw Error('Leaflet unavailable');}
 const map=L.map('map',{zoomControl:false,preferCanvas:true,minZoom:9,maxZoom:18,worldCopyJump:true}).setView([48.193,16.445],11);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://transitous.org/sources/">Transitous (zdroje)</a> · <a href="https://www.wienerlinien.at/de/open-data">Wiener Linien · CC BY 4.0</a> · <a href="https://data.mobilitaetsverbuende.at/">Mobilitätsverbünde Österreich OG</a> · <a href="https://github.com/9s5s79bmjc-star/matej/issues">Kontakt</a>'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://transitous.org/sources/">Transitous (zdroje)</a> · <a href="https://www.wienerlinien.at/de/open-data">Wiener Linien · CC BY 4.0</a> · <a href="https://data.mobilitaetsverbuende.at/">Mobilitätsverbünde Österreich OG</a> · <a href="https://www.idsbk.sk/system/open-data/">IDS BK</a> · <a href="https://data.brno.cz/datasets/379d2e9a7907460c8ca7fda1f3e84328/about">KORDIS JMK · CC BY 4.0</a> · <a href="https://motis.obehy.cz/">CZPTT · CC0</a> · <a href="https://github.com/9s5s79bmjc-star/matej/issues">Kontakt</a>'}).addTo(map);
 const vehicleLayer=L.layerGroup().addTo(map),stationLayer=L.layerGroup().addTo(map);
 const markers=new Map(), geometries=new Map(), tripCache=new Map();
 const API='https://api.transitous.org/api/';
@@ -24,7 +24,7 @@ const n=p=>p?.name||'Neznámá zastávka';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function element(tag,text,cls){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(cls)node.className=cls;return node;}
 function link(parent,label,url){const a=element('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';parent.append(a);return a;}
-function bookLink(parent,agency,mode){let s=String(agency||'');if(/levitour/i.test(s))link(parent,'LeviTour – rezervace','https://levitour.sk/cestovne-listky/');else if(/flix/i.test(s))link(parent,'FlixBus – prodej', 'https://www.flixbus.cz/');else if(/regiojet|student agency/i.test(s))link(parent,'RegioJet – prodej','https://regiojet.cz/');else if(/slovak lines/i.test(s))link(parent,'Slovak Lines – prodej','https://slovaklines.sk/');else if(/westbahn/i.test(s))link(parent,'WESTbahn – prodej','https://westbahn.at/');else if(/city airport train|\bCAT\b/i.test(s))link(parent,'CAT – prodej','https://www.cityairporttrain.com/');else if(/airport bus|airport lines|\bVAL\b/i.test(s))link(parent,'Vienna Airport Bus – prodej','https://www.viennaairportbus.com/');else if(/wiener linien/i.test(s))link(parent,'WienMobil – informace','https://www.wienerlinien.at/');else if(/rail|suburban|long_distance/i.test(mode)||/öbb|oebb/i.test(s))link(parent,'ÖBB – vyhledat spoj a rezervaci','https://www.oebb.at/');else link(parent,'VOR – jízdní řády a jízdenky','https://www.vor.at/');}
+function bookLink(parent,agency,mode){let s=String(agency||'');if(/fudeks/i.test(s))link(parent,'FUDEKS – rezervace','https://fudeks.rs/portfolio/Vienna?lang=en&timetable-id=vienna');else if(/arda.tur/i.test(s))link(parent,'Arda-Tur – rezervace','https://ardatur.bg/en/stations/in/Vienna/');else if(/levitour/i.test(s))link(parent,'LeviTour – rezervace','https://levitour.sk/cestovne-listky/');else if(/flix/i.test(s))link(parent,'FlixBus – prodej', 'https://www.flixbus.cz/');else if(/regiojet|student agency/i.test(s))link(parent,'RegioJet – prodej','https://regiojet.cz/');else if(/slovak lines/i.test(s))link(parent,'Slovak Lines – prodej','https://slovaklines.sk/');else if(/westbahn/i.test(s))link(parent,'WESTbahn – prodej','https://westbahn.at/');else if(/city airport train|\bCAT\b/i.test(s))link(parent,'CAT – prodej','https://www.cityairporttrain.com/');else if(/airport bus|airport lines|\bVAL\b/i.test(s))link(parent,'Vienna Airport Bus – prodej','https://www.viennaairportbus.com/');else if(/wiener linien/i.test(s))link(parent,'WienMobil – informace','https://www.wienerlinien.at/');else if(/rail|suburban|long_distance/i.test(mode)||/öbb|oebb/i.test(s))link(parent,'ÖBB – vyhledat spoj a rezervaci','https://www.oebb.at/');else link(parent,'VOR – jízdní řády a jízdenky','https://www.vor.at/');}
 function kind(mode,name,from,to){if(airport.test([name,from,to].join(' ')))return 'airport';if(/SUBWAY|METRO/.test(mode))return 'metro';if(mode==='TRAM')return 'tram';if(mode==='COACH'||/NIGHT_RAIL|HIGHSPEED|LONG_DISTANCE/.test(mode))return 'coach';if(/RAIL|SUBURBAN/.test(mode))return 'rail';if(/BUS|FLEX/.test(mode))return 'bus';if(mode==='FERRY')return 'ferry';return 'other';}
 function distance(a,b){return map.distance(a,b)/1000;}
 function makePath(points){if(!points||points.length<2||!points.every(valid))return null;const length=[0];for(let i=1;i<points.length;i++)length.push(length[i-1]+distance(points[i-1],points[i]));return {points,length,total:length.at(-1)};}
@@ -157,6 +157,40 @@ function loadLeviTour(){
  return out;
 }
 
+
+// Additional international coach services from operator timetables and dated booking offers.
+const VIB_POINT=[48.1902,16.4139];
+function addCoachTrip(list,day,agency,line,stops,sourceUrl,options={}){
+ const {epoch}=day;let prev=-1;const details=stops.map(([name,point,minute,track])=>{let v=minute*60;while(v<prev)v+=86400;prev=v;return {name,point,arrival:epoch+v,departure:epoch+v,track:track||''};});
+ if(details.length<2||details.at(-1).arrival<now()-3600||details[0].departure>now()+172800)return;
+ const t={id:'INT:'+agency+':'+day.day+':'+line,name:line,agency,mode:'COACH',kind:'coach',source:options.booking?'Datovaná nabídka z prodeje':'Oficiální jízdní řád dopravce',sourceUrl,bookable:true,booking:!!options.booking,approxStops:true,partial:true,details,start:details[0].departure,end:details.at(-1).arrival};
+ list.push(t);for(const p of details.slice(0,-1)){if(valid(p.point))addStop({name:p.name,lat:p.point[0],lon:p.point[1],track:p.track},p.departure,t.agency,t.name,t.booking,t);}
+}
+function loadFudeks(){
+ const a=[];const via='https://fudeks.rs/portfolio/Vienna?lang=en&timetable-id=vienna';
+ const V=(m)=>['Wien VIB Erdberg',VIB_POINT,m,'7'],P=(m)=>['Pančevo AS',[44.874,20.646],m,''],B=(m)=>['Beograd BAS / Novi Beograd',[44.813,20.414],m,''];
+ for(let off=-1;off<=2;off++){
+   const day=viennaDay(off),dow=new Date(day.day+'T12:00:00Z').getUTCDay();
+   if(dow!==0){addCoachTrip(a,day,'FUDEKS','Pančevo–Wien denní',[P(420),B(480),V(1005)],via);addCoachTrip(a,day,'FUDEKS','Wien–Pančevo denní',[V(540),B(1050),P(1080)],via);}
+   addCoachTrip(a,day,'FUDEKS','Pančevo–Wien noční',[P(1200),B(1260),V(1785)],via);
+   addCoachTrip(a,day,'FUDEKS','Wien–Pančevo noční',[V(1200),B(1740),P(1770)],via);
+ }
+ return a;
+}
+async function loadArda(){
+ let rows=[];try{const r=await fetch('./viden-data/arda-booking.json',{cache:'no-cache'});if(r.ok)rows=await r.json();}catch{}
+ if(!Array.isArray(rows))return [];
+ const out=[];for(let off=-1;off<=2;off++){
+  const day=viennaDay(off);
+  for(const t of rows){if(t.date!==day.day||t.origin!=='Vienna'||t.destination!=='Sofia'||typeof t.departure!=='string'||typeof t.arrival!=='string'||typeof t.source!=='string'||!t.source.startsWith('https://cdn.ardatur.bg/search/143/1/'))continue;
+   const minute=v=>{let [h,m]=v.split(':').map(Number);return h*60+m;};let start=minute(t.departure),end=minute(t.arrival)+1440*(Number(t.arrivalDay)||0)-60; // Sofia local clock is one hour ahead.
+   if(!Number.isFinite(start)||!Number.isFinite(end)||start>=end)continue;
+   addCoachTrip(out,day,'Arda-Tur','7305 · Sofia',[['Wien VIB Erdberg',VIB_POINT,start,'D'],['Sofia Serdika', [42.7106,23.3209],end,'']],t.source,{booking:true});
+  }
+ }
+ return out;
+}
+
 let officialState='záložní GTFS: čeká na data';
 async function fetchSnapshot(key){
  const r=await fetch('./viden-data/'+key+'.json.gz',{cache:'default'});
@@ -179,7 +213,7 @@ function officialTrips(data){
     if(toTime<min||fromTime>max)continue;
     const details=st.map(a=>{const p=data.stops[a[0]];return {name:p?.[0]||'?',point:p?[p[1],p[2]]:null,track:p?.[3],arrival:epoch+shift+a[1],departure:epoch+shift+a[2]};});
     if(!details.some(a=>within(a.point)))continue;
-    const t={id:'GTFS:'+data.key+':'+id+':'+d+':'+shift,name,agency,mode,kind:kind(mode,name,details[0].name,details.at(-1).name),official:true,officialKey:data.key,source:data.source,sourceUrl:data.key==='wienerlinien'?'https://www.wienerlinien.at/de/open-data':'https://data.mobilitaetsverbuende.at/',details,start:fromTime,end:toTime,stops:st.map(a=>[null,null,null,null,null,a[3]]),shape:data.shapes?.[shape],frequency,head};
+    const t={id:'GTFS:'+data.key+':'+id+':'+d+':'+shift,name,agency,mode,kind:kind(mode,name,details[0].name,details.at(-1).name),official:true,officialKey:data.key,source:data.source,sourceUrl:data.key==='wienerlinien'?'https://www.wienerlinien.at/de/open-data':data.key.startsWith('idsbk')?'https://www.idsbk.sk/system/open-data/':data.key==='idsjmk'?'https://www.idsjmk.cz/':data.key==='czptt'?'https://motis.obehy.cz/':'https://data.mobilitaetsverbuende.at/',details,start:fromTime,end:toTime,stops:st.map(a=>[null,null,null,null,null,a[3]]),shape:data.shapes?.[shape],frequency,head};
     rows.push(t);
     for(const p of details.slice(0,-1)){if(valid(p.point)&&p.departure>=time-60&&p.departure<=max)addStop({name:p.name,lat:p.point[0],lon:p.point[1],track:p.track},p.departure,agency,name,false,t);}
    }
@@ -188,19 +222,19 @@ function officialTrips(data){
  return rows;
 }
 async function loadOfficial(){
- const rs=await Promise.allSettled(['vor','rail','wienerlinien'].map(fetchSnapshot));const valid=rs.flatMap(r=>r.status==='fulfilled'?[r.value]:[]);let rows=[];
+ const rs=await Promise.allSettled(['vor','rail','wienerlinien','idsbk-city','idsbk-region','idsjmk','czptt'].map(fetchSnapshot));const valid=rs.flatMap(r=>r.status==='fulfilled'?[r.value]:[]);let rows=[];
  const east=valid.find(a=>a.key==='vor'),local=valid.find(a=>a.key==='wienerlinien'),rail=valid.find(a=>a.key==='rail');
  if(east)rows.push(...officialTrips(east));
  if(local){const eastNames=new Set(east?.trips.map(t=>t[1]+'|'+t[3])||[]);let supplementary=local;if(east)supplementary={...local,trips:local.trips.filter(t=>!eastNames.has(t[1]+'|'+t[3]))};rows.push(...officialTrips(supplementary));}
- if(rail)rows.push(...officialTrips(rail));
- officialState=valid.length?'záložní GTFS '+valid.map(d=>({vor:'VOR',rail:'železnice',wienerlinien:'Wiener Linien'}[d.key])).join(', '):'záložní GTFS zatím nedostupná';
+ if(rail)rows.push(...officialTrips(rail));for(const d of valid.filter(d=>!['vor','rail','wienerlinien'].includes(d.key)))rows.push(...officialTrips(d));
+ officialState=valid.length?'záložní GTFS '+valid.map(d=>({vor:'VOR',rail:'železnice',wienerlinien:'Wiener Linien','idsbk-city':'Bratislava MHD','idsbk-region':'IDS BK','idsjmk':'IDS JMK','czptt':'České vlaky'}[d.key])).join(', '):'záložní GTFS zatím nedostupná';
  return rows;
 }
 function normalizeLine(v){return String(v||'').replace(/\s/g,'').replace(/^VAL/i,'VAB').replace(/^CATBUS$/i,'CAT').toUpperCase();}
 function sameStop(a,b){const x=String(a||'').toLowerCase().replace(/wien[ ,]+/,'').replace(/\W/g,''),y=String(b||'').toLowerCase().replace(/wien[ ,]+/,'').replace(/\W/g,'');return x.length>3&&(x===y||x.includes(y)&&y.length>4||y.includes(x)&&x.length>4);}
 function specificLabel(t){if(t.mode==='NIGHT_RAIL')return 'Noční vlak';if(t.mode==='COACH')return 'Dálkový autobus';if(t.mode==='LONG_DISTANCE'||t.mode==='HIGHSPEED_RAIL')return 'Dálkový vlak';if(t.mode==='SUBURBAN')return 'S-Bahn';return labels[t.kind]||'Spoj';}
 
-async function loadBookings(){localStops=new Map();const terminal={name:'Wien VIB Erdberg',lat:48.1902,lon:16.4139,events:[]};localStops.set(terminal.name+'|'+pp(terminal).map(x=>x.toFixed(4)).join(','),terminal);const base=loadSlovak().concat(loadAirport(),loadLeviTour());if(extras.length===0){extras=base;tick();renderLocalStops();}const rs=await Promise.allSettled([loadRJ('./regiojet-bus/data.js','RJ_DATA_GZ','COACH'),loadRJ('./regiojet-rail/data.js','RJ_RAIL_DATA_GZ','LONG_DISTANCE'),loadFlix(),loadOfficial()]);extras=rs.flatMap(r=>r.status==='fulfilled'?r.value:[]).concat(base);bookingState=rs.slice(0,3).every(r=>r.status==='fulfilled')?'jízdní řády + dostupné nabídky':rs.slice(0,3).some(r=>r.status==='fulfilled')?'rezervační zdroje částečně':'rezervační zdroje nedostupné';renderLocalStops();tick();}
+async function loadBookings(){localStops=new Map();const terminal={name:'Wien VIB Erdberg',lat:48.1902,lon:16.4139,events:[]};localStops.set(terminal.name+'|'+pp(terminal).map(x=>x.toFixed(4)).join(','),terminal);const base=loadSlovak().concat(loadAirport(),loadLeviTour(),loadFudeks());if(extras.length===0){extras=base;tick();renderLocalStops();}const rs=await Promise.allSettled([loadRJ('./regiojet-bus/data.js','RJ_DATA_GZ','COACH'),loadRJ('./regiojet-rail/data.js','RJ_RAIL_DATA_GZ','LONG_DISTANCE'),loadFlix(),loadOfficial(),loadArda()]);extras=rs.flatMap(r=>r.status==='fulfilled'?r.value:[]).concat(base);bookingState=rs.slice(0,3).every(r=>r.status==='fulfilled')?'jízdní řády + dostupné nabídky':rs.slice(0,3).some(r=>r.status==='fulfilled')?'rezervační zdroje částečně':'rezervační zdroje nedostupné';renderLocalStops();tick();}
 function routeForFlix(id){if(typeof id!=='string'||!/^[a-f0-9]{16}$/.test(id))return null;if(geometries.has(id))return geometries.get(id);geometries.set(id,null);let shard=id.slice(0,2);fetch('./flixbus/data-geometry-eu-'+shard+'.js',{cache:'force-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j?.[id])geometries.set(id,decode(j[id]));}).catch(()=>{});return null;}
 function shapeAt(shape,d){if(!Array.isArray(shape)||shape.length<2||!Number.isFinite(d)||!Number.isFinite(shape[0][2])||d<shape[0][2]||d>shape.at(-1)[2])return null;let lo=0,hi=shape.length-1;while(hi-lo>1){let m=(lo+hi)>>1;if(shape[m][2]<=d)lo=m;else hi=m;}const a=shape[lo],b=shape[hi],f=(d-a[2])/Math.max(.00001,b[2]-a[2]);const p=[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];return valid(p)?p:null;}
 function extraPosition(t,time){if(time<t.start||time>t.end)return null;for(let i=0;i<t.details.length;i++){const a=t.details[i],b=t.details[i+1];if(valid(a.point)&&time>=a.arrival&&time<=a.departure)return {p:a.point,speed:0,geometry:true,next:b||a};if(!b||time<a.departure||time>b.arrival||!valid(a.point)||!valid(b.point))continue;const dur=b.arrival-a.departure,q=dur>0?(time-a.departure)/dur:1;let p=null,path=null;const rough=[a.point[0]+(b.point[0]-a.point[0])*q,a.point[1]+(b.point[1]-a.point[1])*q];if(!within(rough)&&!t.shape)return null;if(t.flix&&within(rough))path=routeForFlix(b.geometry);if(path)p=point(path,q);if(t.shape&&Number.isFinite(t.stops[i][5])&&Number.isFinite(t.stops[i+1][5]))p=shapeAt(t.shape,t.stops[i][5]+q*(t.stops[i+1][5]-t.stops[i][5]));let geometry=!!p;p=p||[a.point[0]+(b.point[0]-a.point[0])*q,a.point[1]+(b.point[1]-a.point[1])*q];return {p,geometry,speed:dur>0?Math.round((path?.total||distance(a.point,b.point))*3600/dur):0,next:b};}return null;}

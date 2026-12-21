@@ -167,5 +167,14 @@ def main():
     rail=build("rail",candidates(links,"Railway-Current-Reference-Data"),mvo)
     # Official Vienna source provides local vehicles even if regional archive is unavailable.
     wl=build("wienerlinien",[WL],"Wiener Linien · CC BY 4.0 · https://www.wienerlinien.at/de/open-data")
-    if not (east or rail or wl):raise SystemExit("No up-to-date GTFS source was obtained; existing files retained")
+    # Add the cross-border catchment with published, open feeds. The same geographic
+    # extraction preserves full journeys touching the radar region.
+    extra=[
+      ("idsbk-city", ["https://www.arcgis.com/sharing/rest/content/items/aba12fd2cbac4843bc7406151bc66106/data"], "IDS BK · https://www.idsbk.sk/system/open-data/"),
+      ("idsbk-region", ["https://bidsk.maps.arcgis.com/sharing/rest/content/items/5d604594faec4147b37a37adf9a94da5/data"], "IDS BK · https://www.idsbk.sk/system/open-data/"),
+      ("idsjmk", ["https://kordis-jmk.cz/gtfs/gtfs.zip","https://www.arcgis.com/sharing/rest/content/items/379d2e9a7907460c8ca7fda1f3e84328/data"], "KORDIS JMK · CC BY 4.0 · https://data.brno.cz/datasets/379d2e9a7907460c8ca7fda1f3e84328/about"),
+      ("czptt", ["https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip"], "CZPTT / Obehy.cz · CC0-1.0 · https://motis.obehy.cz/"),
+    ]
+    completed=[build(key,urls,source) for key,urls,source in extra]
+    if not (east or rail or wl or any(completed)):raise SystemExit("No up-to-date GTFS source was obtained; existing files retained")
 if __name__=="__main__":main()

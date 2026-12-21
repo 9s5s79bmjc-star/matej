@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/viden-data.yml'
       - 'scripts/viden_gtfs.py'
+      - 'scripts/viden_bookings.py'
 permissions:
   contents: write
 concurrency:
@@ -19,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/viden_gtfs.py
+      - run: python3 scripts/viden_bookings.py
       - name: Save verified timetable
         run: |
           git config user.name "github-actions[bot]"
