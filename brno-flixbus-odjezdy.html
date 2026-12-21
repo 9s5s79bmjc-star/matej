@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#142426"><title>FlixBus Brno · odjezdy</title>
+<style>
+:root{color-scheme:dark;--bg:#111c1f;--panel:#1b292d;--line:#35474b;--green:#a6e776;--muted:#b3c2c3;--yellow:#ffcc7b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f8f6;font:15px/1.45 system-ui,-apple-system,sans-serif}
+main{width:min(1100px,100%);margin:auto;padding:clamp(12px,3vw,30px);padding-top:max(18px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.eyebrow{font-weight:800;letter-spacing:.13em;color:var(--green);font-size:13px}h1{font-size:clamp(25px,6vw,42px);line-height:1.04;letter-spacing:-.04em;margin:7px 0 0}.clock{text-align:right;font-size:clamp(25px,5vw,39px);font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.15}.date{font-size:12px;color:var(--muted);font-weight:500;display:block;margin-top:3px}
+#status{font-size:13px;color:var(--muted);margin:13px 0 6px}#rtstatus{font-size:12px;color:var(--muted);margin:0 0 14px}
+.board{border:1px solid var(--line);background:var(--panel);border-radius:11px;overflow:hidden}
+.grid{display:grid;grid-template-columns:104px 1.65fr 1.1fr 130px 125px;gap:14px;align-items:center;padding:12px 15px}
+.labels{background:#263a3f;color:#c1d3d4;text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:700}
+.departure{border-top:1px solid var(--line);min-height:75px}.departure:nth-of-type(even){background:#1e2e32}
+.departure .time{font-size:23px;font-weight:750;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--green)}
+.destination{font-weight:700;font-size:16px;line-height:1.25;overflow-wrap:anywhere}.sub{display:block;color:var(--muted);font-size:11px;font-weight:500;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+.station,.platform{font-weight:650;font-size:14px;overflow-wrap:anywhere}.platform.exact{color:var(--green);font-size:20px}.delay{font-weight:650;font-size:13px}.late{color:var(--yellow)}.cancel{color:#ffabab}.day{padding:9px 15px;font-size:12px;background:#102022;color:#b9d1c5;font-weight:700;border-top:1px solid var(--line)}
+.empty{padding:24px;color:var(--muted);text-align:center}.note{font-size:12px;color:var(--muted);line-height:1.6;margin:14px 0 0}a{color:var(--green)}
+@media(max-width:680px){main{padding-left:10px;padding-right:10px}header{padding-left:4px;padding-right:4px}.grid{grid-template-columns:67px minmax(0,1.35fr) minmax(0,.95fr);gap:7px;padding:12px 9px}.labels{font-size:10px;letter-spacing:.03em}.labels span:nth-child(3){display:none}.labels span:nth-child(5){display:none}.departure{min-height:91px;align-items:start;grid-template-areas:"time dest plat" "status station plat";row-gap:5px}.departure .time{grid-area:time;font-size:21px}.destination{grid-area:dest;font-size:14px}.station{grid-area:station;font-size:12px;color:#c0d0d0;font-weight:500}.platform{grid-area:plat;font-size:13px;text-align:right}.delay{grid-area:status;font-size:11px;line-height:1.25;overflow-wrap:anywhere}.sub{font-size:10px}.labels span:nth-child(4){text-align:right}.day{padding-left:9px}}
+</style>
+</head>
+<body><main>
+<header><div><div class="eyebrow">FLIXBUS · BRNO</div><h1>Odjezdy</h1></div><div class="clock" id="clock">--:--<span class="date" id="date"></span></div></header>
+<p id="status" role="status">Načítám jízdní řády…</p><p id="rtstatus">Připojuji aktuální zpoždění…</p>
+<section class="board" aria-label="Odjezdy autobusů FlixBus z Brna"><div class="grid labels"><span scope="col">Odjezd</span><span scope="col">Směr / linka</span><span scope="col">Zastávka</span><span scope="col">Stanoviště</span><span scope="col">Zpoždění</span></div><div id="rows"><div class="empty">Načítám spoje…</div></div></section>
+<p class="note">Hotel Grand: obvyklá stanoviště 2a, 3 a 3a. Mohou se změnit; řiďte se údajem na jízdence nebo místní tabuli. Pokud chybí přesné stanoviště, není vymyšleno. Jízdní řád může obsahovat i zastavení pouze pro výstup; možnost nástupu potvrzuje dopravce.</p>
+<p class="note">Data: <a href="https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1">FlixBus GTFS (ODbL)</a> · <a href="https://www.flixbus.cz/autobus/brno">Oficiální zastávky FlixBus Brno</a>. Živá zpoždění jen při dostupné spárované aktualizaci. Nejde o rezervační systém.</p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ZONE='Europe/Prague', HORIZON=86400, NOW=()=>Math.floor(Date.now()/1000);
+const format=(opts,t)=>new Intl.DateTimeFormat('cs-CZ',{timeZone:ZONE,...opts}).format(new Date(t*1000));
+const hm=t=>format({hour:'2-digit',minute:'2-digit',hourCycle:'h23'},t);
+const ymd=t=>format({year:'numeric',month:'2-digit',day:'2-digit'},t);
+const dateLabel=t=>format({weekday:'long',day:'numeric',month:'long'},t);
+const clean=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function clock(){const n=NOW();$('clock').firstChild.nodeValue=hm(n);$('date').textContent=dateLabel(n);}
+let source=null, templates=[], realtime=new Map(), rtStamp=0, rtMessage='Živá zpoždění se načítají.', scheduleError='', loadedAt=0, refreshing=false, rtBusy=false;
+function localStop(stop){
+ if(!stop||!Number.isFinite(stop[1])||!Number.isFinite(stop[2]))return false;
+ if(stop[1]<49.06||stop[1]>49.31||stop[2]<16.40||stop[2]>16.82)return false;
+ return /\b(brno|brunn|modrice)\b|\bolympia\b|\bolimpia\b|\bikea\b/.test(clean(stop[0]));
+}
+function stationName(s){
+ const n=clean(s[0]);
+ if(n.includes('grand'))return 'Hotel Grand';
+ if(n.includes('zvonarka')||n.includes('u an')||n.includes('uan'))return 'ÚAN Zvonařka';
+ if(n.includes('olympia')||n.includes('olimpia'))return 'OC Olympia';
+ if(n.includes('ikea'))return 'IKEA / OMV';
+ return s[0];
+}
+function platform(s){
+ const p=String(s[3]??'').trim();
+ if(p)return {text:p,sub:'plán · GTFS',exact:true};
+ if(stationName(s)==='Hotel Grand')return {text:'2a / 3 / 3a',sub:'obvyklá, přesné neznámé',exact:false};
+ return {text:'Neznámé',sub:'ověřit na místě',exact:false};
+}
+function extract(f){
+ if(!f||f.region!=='eu'||!Array.isArray(f.trips)||!f.days||!f.stops)throw Error('Neplatný jízdní řád');
+ const target=new Set(Object.keys(f.stops).filter(id=>localStop(f.stops[id])));
+ if(!target.size)throw Error('V datech nejsou rozpoznané zastávky Brna');
+ const tt=[];
+ for(const trip of f.trips){
+  const [id,line,tz,dayKey,ss]=trip;
+  if(!Array.isArray(ss)||ss.length<2||!f.days[dayKey])continue;
+  const last=f.stops[ss.at(-1)[1]];if(!last)continue;
+  ss.slice(0,-1).forEach((stop,i)=>{
+   if(!target.has(stop[1])||!Number.isFinite(stop[3]))return;
+   const station=f.stops[stop[1]];
+   tt.push({id,line,tz,days:f.days[dayKey],ss:ss.slice(0,i+1),seq:stop[0],sid:stop[1],seconds:stop[3],station,head:last[0],next:f.stops[ss[i+1][1]]?.[0]});
+  });
+ }
+ if(!tt.length)throw Error('Brněnské odjezdy v datech chybí');
+ source={from:f.from,through:f.through,generated:f.generated};templates=tt;
+}
+function parseCache(raw){
+ const s=raw.trim(),prefix='window.FLIX_DATA.push(';
+ if(!s.startsWith(prefix)||!s.endsWith(');'))throw Error('Neplatný formát dat');
+ return JSON.parse(s.slice(prefix.length,-2));
+}
+async function request(url,timeout){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);
+ try{const r=await fetch(url,{cache:'no-cache',signal:c.signal,credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);return await r.text();}finally{clearTimeout(timer);}
+}
+async function refreshSchedule(){
+ if(refreshing)return;refreshing=true;
+ try{
+  let data;
+  for(const url of ['https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/flixbus/data-eu.js','./flixbus/data-eu.js']){
+   try{const f=parseCache(await request(url,25000));extract(f);data=true;break;}catch(e){scheduleError=e.message;}
+  }
+  if(data){scheduleError='';loadedAt=NOW();}
+ }finally{refreshing=false;render();}
+}
+// GTFS-Realtime protobuf reader. BigInt preserves signed delay values exactly.
+function fields(bytes){
+ let i=0,out=new Map();
+ function v(){let n=0n;for(let shift=0n;shift<=63n&&i<bytes.length;shift+=7n){const b=bytes[i++];n|=BigInt(b&127)<<shift;if(!(b&128))return n;}throw Error('varint');}
+ while(i<bytes.length){const tag=Number(v()),field=tag>>>3,wire=tag&7;let value;if(!field)throw Error('field');
+  if(wire===0)value=v();
+  else if(wire===2){const n=Number(v());if(!Number.isSafeInteger(n)||i+n>bytes.length)throw Error('length');value=bytes.subarray(i,i+n);i+=n;}
+  else if(wire===1)i+=8;else if(wire===5)i+=4;else throw Error('wire');
+  if(i>bytes.length)throw Error('bounds');if(value!==undefined){if(!out.has(field))out.set(field,[]);out.get(field).push(value);}
+ }return out;
+}
+const one=(m,n)=>m.get(n)?.[0], num=x=>typeof x==='bigint'?Number(x):undefined;
+const str=x=>x instanceof Uint8Array?new TextDecoder().decode(x):'';
+const nested=(m,n)=>{const a=one(m,n);return a instanceof Uint8Array?fields(a):null};
+function event(m){if(!m)return null;const v=one(m,1);return {time:num(one(m,2)),delay:typeof v==='bigint'?Number(BigInt.asIntN(32,v)):null};}
+function decodeRT(raw,now){
+ const feed=fields(raw),h=nested(feed,1),stamp=h&&num(one(h,3));
+ if(!stamp||stamp<now-900||stamp>now+90)throw Error('Neaktuální data');
+ const map=new Map();
+ for(const bytes of feed.get(2)||[]){
+  try{const e=fields(bytes),u=nested(e,3);if(!u)continue;const d=nested(u,1);if(!d)continue;
+   const id=str(one(d,1)),day=str(one(d,3)),relation=num(one(d,4))??0,ustamp=num(one(u,4))||stamp;
+   if(!id||!/^\d{8}$/.test(day)||ustamp<now-900||ustamp>now+90)continue;
+   const events=new Map(),byStop=new Map();
+   for(const rawStop of u.get(2)||[]){
+    const s=fields(rawStop),seq=num(one(s,1)),sid=str(one(s,4)),relation=num(one(s,5))??0;
+    const value={sid,relation,arr:event(nested(s,2)),dep:event(nested(s,3))};
+    if(seq!==undefined)events.set(seq,value);
+    if(sid){if(byStop.has(sid))byStop.set(sid,null);else byStop.set(sid,value);}
+   }
+   map.set(id+'|'+day,{events,byStop,cancelled:relation===3||relation===7,stamp:ustamp});
+  }catch{}
+ }
+ return {map,stamp};
+}
+const RT_URL='https://global.api.flixbus.com/gis/v1/gtfs-rt/flavour/generic/region/eu/agency/bus_train/trip-update';
+async function refreshRT(){
+ if(rtBusy)return;rtBusy=true;const c=new AbortController(),timer=setTimeout(()=>c.abort(),14000);
+ try{const r=await fetch(RT_URL,{cache:'no-store',signal:c.signal,credentials:'omit'});if(!r.ok)throw Error('HTTP '+r.status);const decoded=decodeRT(new Uint8Array(await r.arrayBuffer()),NOW());
+  realtime=decoded.map;rtStamp=decoded.stamp;rtMessage='Živá data: '+hm(rtStamp)+' · jen spárované spoje.';}
+ catch{rtMessage='Živá data nyní nedostupná; zpoždění bez potvrzení zůstává neznámé.';if(NOW()-rtStamp>900)realtime=new Map();}
+ finally{clearTimeout(timer);rtBusy=false;render();}
+}
+function delayFrom(e,planned){if(!e)return null;if(Number.isFinite(e.time)&&e.time>0)return e.time-planned;if(Number.isFinite(e.delay))return e.delay;return null;}
+function updateFor(t,date,epoch,now){
+ const u=now-rtStamp<=900?realtime.get(t.id+'|'+date):null;
+ if(!u||now-u.stamp>900)return {delay:null};
+ if(u.cancelled)return {delay:null,cancelled:true};
+ let last=null;
+ for(const [seq,sid,arr,dep] of t.ss){
+  const e=u.events.get(seq)||u.byStop.get(sid);if(!e||(e.sid&&e.sid!==sid))continue;
+  if(e.relation===2){last=null;continue;} // NO_DATA
+  if(e.relation===1){if(seq===t.seq)return {delay:null,skipped:true};continue;}
+  const a=delayFrom(e.arr,epoch+arr),d=delayFrom(e.dep,epoch+dep);
+  if(a!==null)last=a;if(d!==null)last=d;
+  if(seq===t.seq&&d!==null)return {delay:d,estimated:false};
+ }
+ return {delay:last,estimated:last!==null};
+}
+function list(now){
+ const rows=[],seen=new Set();
+ for(const t of templates)for(const [date,epoch] of t.days){
+  const planned=epoch+t.seconds;if(planned<now-21600||planned>=now+HORIZON+21600)continue;
+  const u=updateFor(t,date,epoch,now),cancelled=u.cancelled||u.skipped;
+  const effective=cancelled?planned:planned+(u.delay??0);
+  if(effective<now-60||effective>=now+HORIZON)continue;
+  const key=[t.id,date,t.seq,t.sid].join('|');if(seen.has(key))continue;seen.add(key);
+  rows.push({...t,...u,cancelled,planned,effective});
+ }
+ return rows.sort((a,b)=>a.effective-b.effective||a.planned-b.planned||String(a.line).localeCompare(String(b.line)));
+}
+function node(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e;}
+function render(){
+ clock();const now=NOW(),body=$('rows');
+ $('rtstatus').textContent=rtMessage;
+ if(!source){
+  $('status').textContent=scheduleError?'Jízdní řád se nepodařilo načíst. Automaticky to zkusím znovu.':'Načítám jízdní řády…';
+  body.replaceChildren(node('div',scheduleError?'Data nejsou dostupná.':'Načítám spoje…','empty'));return;
+ }
+ const currentDate=format({year:'numeric',month:'2-digit',day:'2-digit'},now);
+ const dateParts=new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now*1000));
+ const iso=['year','month','day'].map(x=>dateParts.find(p=>p.type===x)?.value).join('-');
+ if(source.through&&iso>source.through){
+  $('status').textContent='Jízdní řád vypršel '+source.through+' · čekám na aktualizaci.';
+  body.replaceChildren(node('div','Aktuální odjezdy zatím nejsou ověřené.','empty'));return;
+ }
+ $('status').textContent='Následujících 24 hodin · všechny rozpoznané zastávky Brna'+(source.through?' · data do '+source.through:'')+(scheduleError?' · poslední uložená data':'');
+ const rows=list(now),frag=document.createDocumentFragment();let day='';
+ for(const r of rows){
+  const date=ymd(r.effective);
+  if(date!==day){day=date;frag.append(node('div',dateLabel(r.effective),'day'));}
+  const row=node('div','','grid departure');
+  const time=node('div',hm(r.planned),'time');
+  if(r.delay!==null&&Math.abs(r.delay)>=60&&!r.cancelled)time.append(node('span',(r.estimated?'Odhad ':'Akt. ')+hm(r.effective),'sub'));
+  const dest=node('div',r.head,'destination');
+  dest.append(node('span','FlixBus '+(r.line||'')+(r.next&&r.next!==r.head?' · přes '+r.next:''),'sub'));
+  const station=node('div',stationName(r.station),'station');
+  const p=platform(r.station),plat=node('div',p.text,'platform'+(p.exact?' exact':''));
+  plat.append(node('span',p.sub,'sub'));
+  let delayText='Neznámé',cls='delay';
+  if(r.cancelled){delayText=r.skipped?'Nezastavuje':'Zrušeno';cls+=' cancel';}
+  else if(r.delay!==null){const min=Math.round(r.delay/60);delayText=(r.estimated?'≈ ':'')+(min>0?'+':'')+min+' min';if(min>0)cls+=' late';}
+  row.append(time,dest,station,plat,node('div',delayText,cls));frag.append(row);
+ }
+ if(!rows.length)frag.append(node('div','V dostupném jízdním řádu nejsou odjezdy v následujících 24 hodinách.','empty'));
+ body.replaceChildren(frag);
+}
+clock();refreshSchedule();refreshRT();
+setInterval(clock,1000);setInterval(render,15000);setInterval(refreshRT,60000);
+setInterval(refreshSchedule,1800000);setInterval(()=>{if(!source||scheduleError)refreshSchedule();},120000);
+window.addEventListener('online',()=>{refreshSchedule();refreshRT();});
+</script></body></html>
