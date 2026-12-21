@@ -173,8 +173,25 @@ def main():
       ("idsbk-city", ["https://www.arcgis.com/sharing/rest/content/items/aba12fd2cbac4843bc7406151bc66106/data"], "IDS BK · https://www.idsbk.sk/system/open-data/"),
       ("idsbk-region", ["https://bidsk.maps.arcgis.com/sharing/rest/content/items/5d604594faec4147b37a37adf9a94da5/data"], "IDS BK · https://www.idsbk.sk/system/open-data/"),
       ("idsjmk", ["https://kordis-jmk.cz/gtfs/gtfs.zip","https://www.arcgis.com/sharing/rest/content/items/379d2e9a7907460c8ca7fda1f3e84328/data"], "KORDIS JMK · CC BY 4.0 · https://data.brno.cz/datasets/379d2e9a7907460c8ca7fda1f3e84328/about"),
+      ("hu-mav", ["https://jbb.ghsq.de/gtfs/hu-m%C3%A1v_szem%C3%A9lysz%C3%A1ll%C3%ADt%C3%A1si_zrt..gtfs.zip"], "MÁV passenger rail schedules via public Transitous/JBB source · https://www.mavcsoport.hu/"),
+      ("hu-gysev", ["https://jbb.ghsq.de/gtfs/hu-gysev_zrt..gtfs.zip"], "GYSEV rail via public Transitous/JBB source · https://www.gysev.hu/"),
       ("czptt", ["https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip"], "CZPTT / Obehy.cz · CC0-1.0 · https://motis.obehy.cz/"),
     ]
     completed=[build(key,urls,source) for key,urls,source in extra]
+    # The official combined bus archive contains regional and municipal operators.
+    # Split, publicly listed sources are a fallback if the combined archive fails.
+    # Remove obsolete split snapshots when the combined source is refreshed.
+    hu=build("hu-bus",["https://gtfs.kti.hu/public-gtfs/volanbusz_gtfs.zip"],"MÁV Személyszállítás / Volánbusz · CC0-1.0 · https://napportal.kozut.hu/en/#/informations/toc/")
+    completed.append(hu)
+    split=[
+      ("hu-regional","https://jbb.ghsq.de/gtfs/hu-m%C3%A1v_szem%C3%A9lysz%C3%A1ll%C3%ADt%C3%A1si_zrt._-_helyk%C3%B6zi_busz.gtfs.zip"),
+      ("hu-gyor","https://jbb.ghsq.de/gtfs/hu-m%C3%A1v_szem%C3%A9lysz%C3%A1ll%C3%ADt%C3%A1si_zrt._-_gy%C5%91r.gtfs.zip"),
+      ("hu-sopron","https://jbb.ghsq.de/gtfs/hu-m%C3%A1v_szem%C3%A9lysz%C3%A1ll%C3%ADt%C3%A1si_zrt._-_sopron.gtfs.zip"),
+      ("hu-moson","https://jbb.ghsq.de/gtfs/hu-m%C3%A1v_szem%C3%A9lysz%C3%A1ll%C3%ADt%C3%A1si_zrt._-_mosonmagyar%C3%B3v%C3%A1r.gtfs.zip"),
+    ]
+    if hu:
+        for key,_ in split:(OUT/(key+".json.gz")).unlink(missing_ok=True)
+    else:
+        completed.extend(build(key,[url],"MÁV bus timetables via public Transitous/JBB source · https://www.mavcsoport.hu/") for key,url in split)
     if not (east or rail or wl or any(completed)):raise SystemExit("No up-to-date GTFS source was obtained; existing files retained")
 if __name__=="__main__":main()
