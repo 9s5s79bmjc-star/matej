@@ -1,0 +1,38 @@
+name: Vienna VIB timetable layout check
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/viden-vib-check.yml'
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Review timetable columns
+        shell: bash
+        run: |
+          set -e
+          command -v pdftotext >/dev/null || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          echo '=== 5406 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/5406_SEMBERIJA_TRANSPORT_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 5601 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/5601_DOO_ALENIK_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 5620 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/5620_NIKOLIC_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 5645 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/5645_OLITOURS_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 6604 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/6604_EUROBUS_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 6635 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/6635_PL_NORIS_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 6640 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/6640_ARDA_TUR_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 6641 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/6641_Arda_Tur_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 8130 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/8130_EUROCLUB_KIEW_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
+          echo '=== 8290 ==='
+          if curl -fLsS --max-time 25 'https://vib-wien.at/fileadmin/redaktion_vib/pdf_Fahrplaene/2027/ENG/8290_8291_DMD-Group_ENG.pdf' -o /tmp/vib.pdf; then pdftotext -layout /tmp/vib.pdf - | sed -n '1,55p'; fi
