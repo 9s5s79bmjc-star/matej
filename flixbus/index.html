@@ -12,7 +12,6 @@
 <body><main id="map" aria-label="Mapa autobusů FlixBus"></main><div id="status" role="status">Načítám jízdní řády FlixBus…</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-window.FLIX_DATA=[];
 const zones={eu:'Evropa',gb:'Británie',us:'Severní Amerika',tr:'Turecko',br:'Brazílie',cl:'Chile',in:'Indie',mx:'Mexiko',au:'Austrálie',pe:'Peru',ca:'Kanada'};
 const map=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,minZoom:2,maxZoom:18}).setView([49.5,15],5);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',maxZoom:19}).addTo(map);
@@ -20,21 +19,66 @@ const renderer=L.canvas({padding:.45,tolerance:4});
 const markers=new Map(), formatters=new Map(), stats=document.getElementById('status');
 let active=[], loaded=[], realtime=new Map(), rtFresh=0, rtStatus='živá data se načítají';
 let selected=null, selectedPopup=null;
-const sleepTime=(n)=>new Promise(r=>setTimeout(r,n));
-async function loadScript(key){
- const name='data-'+key+'.js';
- // Read the most recent validated public-repository snapshot even when GitHub Pages
- // has not rebuilt following the scheduled workflow. JSON only, never eval.
- try {
-  const r=await fetch('https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/flixbus/'+name,{cache:'no-store',signal:AbortSignal.timeout(12000)});
-  if(!r.ok)throw Error('HTTP '+r.status);
-  const t=(await r.text()).trim(), start='window.FLIX_DATA.push(', end=');';
-  if(!t.startsWith(start)||!t.endsWith(end))throw Error('Invalid data envelope');
-  const f=JSON.parse(t.slice(start.length,-end.length));
-  if(f.region!==key||!Array.isArray(f.trips)||!f.days||!f.stops)throw Error('Invalid regional data');
-  window.FLIX_DATA.push(f);return;
- }catch{}
- return new Promise(resolve=>{let s=document.createElement('script');s.src=name+'?v='+Math.floor(Date.now()/3600000);s.onload=resolve;s.onerror=resolve;document.head.appendChild(s);});
+// Keep validated snapshots on this device so a weak connection does not remove buses.
+const scheduleCacheName='flixbus-schedules-v1', loadedByRegion=new Map(), readingRegions=new Set(), triedRegions=new Set();
+let batchRunning=false, redrawQueued=false;
+const regionRank=key=>Object.keys(zones).indexOf(key);
+function parseSchedule(text,key){
+ const t=text.trim(), start='window.FLIX_DATA.push(', end=');';
+ if(!t.startsWith(start)||!t.endsWith(end))throw Error('Invalid data envelope');
+ const f=JSON.parse(t.slice(start.length,-end.length));
+ if(f.region!==key||!Array.isArray(f.trips)||!f.days||!f.stops||!f.trips.length)throw Error('Invalid regional data');
+ return f;
+}
+function installSchedule(f){
+ const previous=loadedByRegion.get(f.region);
+ if(previous&&Date.parse(previous.generated)>Date.parse(f.generated))return;
+ if(previous&&previous.generated===f.generated)return;
+ f.hasRouteShapes=f.trips.some(t=>t[4].some(s=>s.length>4));
+ loadedByRegion.set(f.region,f);
+ loaded=[...loadedByRegion.values()].sort((a,b)=>regionRank(a.region)-regionRank(b.region));
+ if(!redrawQueued){redrawQueued=true;setTimeout(()=>{redrawQueued=false;rebuild();},80);}
+}
+async function loadSchedule(key){
+ if(readingRegions.has(key))return;
+ readingRegions.add(key);
+ const name='data-'+key+'.js', local=new URL(name,location.href).href;
+ let cache=null;
+ try{
+  try {
+   if('caches' in window){cache=await caches.open(scheduleCacheName);const saved=await cache.match(local);
+    if(saved)installSchedule(parseSchedule(await saved.text(),key));}
+  }catch{}
+  if(navigator.onLine===false)return;
+  // Allow slow mobile connections to finish. Use the normal HTTP cache and fall
+  // back to the same-origin Pages snapshot if the latest main version is unreachable.
+  for(const url of ['https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/flixbus/'+name,local]){
+   try{
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),60000);
+    let text;
+    try{const response=await fetch(url,{cache:'default',signal:controller.signal});
+      if(!response.ok)throw Error('HTTP '+response.status);text=await response.text();}
+    finally{clearTimeout(timer);}
+    const f=parseSchedule(text,key), current=loadedByRegion.get(key);
+    installSchedule(f);
+    if(cache&&(!current||Date.parse(f.generated)>=Date.parse(current.generated))){
+      try{await cache.put(local,new Response(text,{headers:{'Content-Type':'application/javascript; charset=utf-8'}}));}catch{}
+    }
+    const newest=loadedByRegion.get(key);
+    if(newest&&Date.parse(newest.through+'T23:59:59Z')>=Date.now())break;
+   }catch{}
+  }
+ }finally{readingRegions.delete(key);triedRegions.add(key);draw();}
+}
+async function refreshSchedules(all=false){
+ if(batchRunning)return;
+ batchRunning=true;
+ try{
+  const keys=Object.keys(zones).filter(key=>all||(!loadedByRegion.has(key)&&!(loadedByRegion.has('us')&&(key==='ca'||key==='mx')))||Date.parse(loadedByRegion.get(key)?.through+'T23:59:59Z')<Date.now());
+  let cursor=0;
+  // Three transfers at a time; Europe is queued first.
+  await Promise.all(Array.from({length:Math.min(3,keys.length)},async()=>{while(cursor<keys.length){const key=keys[cursor++];await loadSchedule(key);}}));
+ }finally{batchRunning=false;draw();}
 }
 function fmt(t,tz){
  try{if(!formatters.has(tz))formatters.set(tz,new Intl.DateTimeFormat('cs-CZ',{timeZone:tz,hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}));return formatters.get(tz).format(new Date(t*1000));}catch{return new Date(t*1000).toISOString().slice(5,16);}
@@ -190,16 +234,18 @@ function draw(){
  const good=loaded.filter(f=>f.partial?f.trips.some(t=>(f.days[t[3]]||[]).some(([d,epoch])=>epoch+t[4].at(-1)[2]>=now)):Date.parse(f.through+'T23:59:59Z')>Date.now());
  const official=good.filter(f=>!f.partial),partial=good.filter(f=>f.partial);
  const north=official.some(f=>f.region==='us');
- const missing=Object.keys(zones).filter(k=>!(north&&(k==='ca'||k==='mx'))&&!good.some(f=>f.region===k)).map(k=>zones[k]);
- stats.innerHTML='<b>FlixBus · '+count.toLocaleString('cs-CZ')+' právě podle JŘ</b><small>'+official.length+' GTFS'+(partial.length?' · '+partial.length+' částečné jízdní řády':'')+' · odhad polohy'+(official.some(f=>f.hasRouteShapes)?' po trase, kde je dostupná':'')+' · '+esc(rtStatus)+(missing.length?' · chybí: '+esc(missing.join(', ')):'')+'</small>';
+ const missing=Object.keys(zones).filter(k=>triedRegions.has(k)&&!readingRegions.has(k)&&!(north&&(k==='ca'||k==='mx'))&&!good.some(f=>f.region===k)).map(k=>zones[k]);
+ const loading=Object.keys(zones).some(k=>!triedRegions.has(k)||readingRegions.has(k));
+ stats.innerHTML='<b>FlixBus · '+count.toLocaleString('cs-CZ')+' právě podle JŘ</b><small>'+official.length+' GTFS'+(partial.length?' · '+partial.length+' částečné jízdní řády':'')+' · odhad polohy'+(official.some(f=>f.hasRouteShapes)?' po trase, kde je dostupná':'')+' · '+esc(rtStatus)+(navigator.onLine===false?' · offline':loading?' · další oblasti se načítají…':'')+(missing.length?' · chybí: '+esc(missing.join(', ')):'')+'</small>';
  if(selected&&selectedPopup){const v=active.find(x=>x.key===selected);const p=v&&position(v,now);if(p)selectedPopup.setLatLng([p.lat,p.lon]);else{map.closePopup(selectedPopup);selected=null;}}
 }
 map.on('popupclose',()=>{selected=null;selectedPopup=null;});
 map.on('moveend zoomend',draw);
-(async()=>{
- await Promise.all(Object.keys(zones).map(loadScript));loaded=window.FLIX_DATA.sort((a,b)=>Object.keys(zones).indexOf(a.region)-Object.keys(zones).indexOf(b.region));
- for(const f of loaded) f.hasRouteShapes=f.trips.some(t=>t[4].some(s=>s.length>4));
- rebuild();refreshRT();
- setInterval(rebuild,15000);setInterval(draw,2000);setInterval(refreshRT,60000);
-})();
+// Draw immediately and update each region independently.
+refreshSchedules(true);refreshRT();
+setInterval(rebuild,15000);setInterval(draw,2000);setInterval(refreshRT,60000);
+setInterval(()=>refreshSchedules(false),180000);
+setInterval(()=>refreshSchedules(true),1800000);
+window.addEventListener('online',()=>{refreshSchedules(true);refreshRT();});
+window.addEventListener('offline',draw);
 </script></body></html>
