@@ -152,7 +152,7 @@ function rebuild(){
         if(times[i][0]<times[i-1][1]){times[i][0]=times[i-1][1];times[i][3]='estimate';}
         if(times[i][1]<times[i][0]){times[i][1]=times[i][0];times[i][4]='estimate';}
        }
-       if(now<times[0][1]||now>times.at(-1)[0])continue;
+       if(now<times[0][0]||now>times.at(-1)[0])continue;
        const aa=f.stops[ss[0][1]],bb=f.stops[ss.at(-1)[1]];if(!aa||!bb)continue;
        const signature=[line.trim().toLowerCase(),Math.round(start/60),aa[1].toFixed(3),aa[2].toFixed(3),bb[1].toFixed(3),bb[2].toFixed(3)].join('|');
        if(seen.has(signature))continue;seen.add(signature);
@@ -241,10 +241,12 @@ function geometryFor(v,id,approx,a,b){
 
 function position(v,now){
  const {ss,times,f}=v;
- if(now<times[0][1]||now>times.at(-1)[0])return null;
+ if(now<times[0][0]||now>times.at(-1)[0])return null;
+ // A published dwell is a stationary interval, including the first stop.
+ if(now<=times[0][1]){const a=f.stops[ss[0][1]];return {lat:a[1],lon:a[2],speed:0,i:0,delay:times[0][2],atStop:true};}
  for(let i=1;i<ss.length;i++){
    const a=f.stops[ss[i-1][1]],b=f.stops[ss[i][1]];
-   if(now<=times[i][0]){let dur=times[i][0]-times[i-1][1],q=dur>0?Math.max(0,Math.min(1,(now-times[i-1][1])/dur)):1;
+   if(now<times[i][0]){let dur=times[i][0]-times[i-1][1],q=dur>0?Math.max(0,Math.min(1,(now-times[i-1][1])/dur)):1;
      let lonDiff=((b[2]-a[2]+540)%360)-180;
      const approx={lat:a[1]+(b[1]-a[1])*q,lon:a[2]+lonDiff*q};
      const gid=ss[i][4],provider=geometryFor(v,gid,approx,a,b);
@@ -272,7 +274,7 @@ function popup(v,p){
  const {f,ss,times,tz,epoch}=v,from=f.stops[ss[0][1]],to=f.stops[ss.at(-1)[1]];
  const meta=v.t[5];
  const delay=p.delay===null?'Neznámé':(p.delay>0?'+':'')+Math.round(p.delay/60)+' min';
- return '<h3>FlixBus '+esc(String(v.label).replace(/^flixbus\s*/i,''))+'</h3><b>'+esc(from[0])+' → '+esc(to[0])+'</b><p>Poloha: '+(p.atStop?'odhad v zastávce':p.onRoute?'odhad po trase dopravce':p.onRoad?'odhad po silnici (OSRM, skutečná trasa neověřena)':'přímý odhad mezi zastávkami – mimo silnici možný')+'<br>Odhad rychlosti: '+(p.speed===null?'–':p.speed+' km/h')+'<br>Zpoždění: '+delay+'</p><p><b>Zastávky a časy</b><br><small>Plán · Akt. hlášení · ≈ odhad</small></p><ul class="stops">'+ss.map((s,i)=>{
+ return '<h3>FlixBus '+esc(String(v.label).replace(/^flixbus\s*/i,''))+'</h3><b>'+esc(from[0])+' → '+esc(to[0])+'</b><p>Poloha: '+(p.atStop?'stojí v zastávce podle JŘ':p.onRoute?'odhad po trase dopravce':p.onRoad?'odhad po silnici (OSRM, skutečná trasa neověřena)':'přímý odhad mezi zastávkami – mimo silnici možný')+'<br>Odhad rychlosti: '+(p.speed===null?'–':p.speed+' km/h')+'<br>Zpoždění: '+delay+'</p><p><b>Zastávky a časy</b><br><small>Plán · Akt. hlášení · ≈ odhad</small></p><ul class="stops">'+ss.map((s,i)=>{
  const a=f.stops[s[1]],z=a[4]||tz,t=times[i];
  const platform=a[3]?'<span class="platformnote"> · stanoviště '+esc(a[3])+'</span>':'';
  let events='';
@@ -287,12 +289,12 @@ function draw(){
   const p=position(v,now);if(!p)return a;
   if(!bounds.contains([p.lat,p.lon])&&v.key!==selected)return a+1;
   keep.add(v.key);
-  let marker=markers.get(v.key),color=p.delay!==null&&p.delay>=300?'#d97706':'#279b35';
-  if(!marker){marker=L.circleMarker([p.lat,p.lon],{renderer,radius:5,color:'#fff',weight:1.2,fillColor:color,fillOpacity:.95}).addTo(map);
+  let marker=markers.get(v.key),color=p.delay!==null&&p.delay>=300?'#d97706':'#279b35',outline=p.atStop?'#235285':'#fff',weight=p.atStop?2.5:1.2;
+  if(!marker){marker=L.circleMarker([p.lat,p.lon],{renderer,radius:5,color:outline,weight,fillColor:color,fillOpacity:.95}).addTo(map);
    marker.on('click',()=>{if(selectedPopup)map.closePopup(selectedPopup);selected=v.key;const current=active.find(x=>x.key===selected);if(!current)return;const pos=position(current,Date.now()/1000);if(!pos)return;
     selectedSource=popupSignature(current,pos);selectedPopup=L.popup({closeButton:false,autoPan:true,maxWidth:310}).setLatLng([pos.lat,pos.lon]).setContent(popup(current,pos)).openOn(map);});
    markers.set(v.key,marker);
-  }else{marker.setLatLng([p.lat,p.lon]);marker.setStyle({fillColor:color});}
+  }else{const old=marker.getLatLng();if(old.lat!==p.lat||old.lng!==p.lon)marker.setLatLng([p.lat,p.lon]);if(marker.options.fillColor!==color||marker.options.color!==outline||marker.options.weight!==weight)marker.setStyle({fillColor:color,color:outline,weight});}
   return a+1;
  },0);
  for(const [key,m] of markers)if(!keep.has(key)){map.removeLayer(m);markers.delete(key);}
@@ -301,7 +303,7 @@ function draw(){
  const north=official.some(f=>f.region==='us');
  const missing=Object.keys(zones).filter(k=>triedRegions.has(k)&&!readingRegions.has(k)&&!(north&&(k==='ca'||k==='mx'))&&!good.some(f=>f.region===k)).map(k=>zones[k]);
  const loading=Object.keys(zones).some(k=>!triedRegions.has(k)||readingRegions.has(k));
- stats.innerHTML='<b>FlixBus · '+count.toLocaleString('cs-CZ')+' právě podle JŘ</b><small>'+official.length+' GTFS'+(partial.length?' · '+partial.length+' částečné jízdní řády':'')+' · poloha podle JŘ (trasa nebo silniční odhad)'+' · '+esc(rtStatus)+(navigator.onLine===false?' · offline':loading?' · další oblasti se načítají…':'')+(missing.length?' · chybí: '+esc(missing.join(', ')):'')+'</small>';
+ stats.innerHTML='<b>FlixBus · '+count.toLocaleString('cs-CZ')+' právě podle JŘ</b><small>'+official.length+' GTFS'+(partial.length?' · '+partial.length+' částečné jízdní řády':'')+' · poloha podle JŘ (modrý okraj = stojí)'+' · '+esc(rtStatus)+(navigator.onLine===false?' · offline':loading?' · další oblasti se načítají…':'')+(missing.length?' · chybí: '+esc(missing.join(', ')):'')+'</small>';
  if(selected&&selectedPopup){const v=active.find(x=>x.key===selected);const p=v&&position(v,now);if(p){selectedPopup.setLatLng([p.lat,p.lon]);const source=popupSignature(v,p);if(source!==selectedSource){selectedSource=source;const el=selectedPopup.getElement()?.querySelector('.stops'),scroll=el?.scrollTop||0;selectedPopup.setContent(popup(v,p));const next=selectedPopup.getElement()?.querySelector('.stops');if(next)next.scrollTop=scroll;}}else{map.closePopup(selectedPopup);selected=null;}}
 }
 map.on('popupclose',()=>{selected=null;selectedPopup=null;selectedSource=null;});
