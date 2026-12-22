@@ -1,0 +1,42 @@
+name: Colombia public timetables
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 10,22 * * *'
+  push:
+    paths:
+      - 'scripts/import-kolumbie.py'
+      - 'scripts/import-kolumbie-reservations.py'
+      - '.github/workflows/kolumbie-data.yml'
+permissions:
+  contents: write
+concurrency:
+  group: kolumbie-data
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/import-kolumbie.py
+            scripts/import-kolumbie-reservations.py
+            kolumbie-data
+          sparse-checkout-cone-mode: false
+      - run: |
+          python -m pip install beautifulsoup4
+          python scripts/import-kolumbie.py || echo 'Bogotá feed unavailable; retaining previous dated data'
+          python scripts/import-kolumbie-reservations.py || echo 'Reservation source unavailable; retaining previous dated data'
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kolumbie-data
+          git diff --cached --quiet && exit 0
+          git commit -m 'Update Colombian public timetable cache'
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
