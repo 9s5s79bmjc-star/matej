@@ -14,6 +14,7 @@
 .popup-title{font-size:17px;font-weight:800}.popup-route{margin-top:5px;font-weight:600;line-height:1.35;font-size:12px;color:#424944}
 .trip-progress{margin-top:9px;padding:9px 10px;background:#fff6d8;border:1px solid #f1de92;border-radius:8px;font-size:12px;line-height:1.4}.trip-progress.train{background:#edf5ff;border-color:#c4dbf8}.trip-progress .phase{font-weight:750;font-size:12px}.trip-progress .current-leg{font-weight:700;margin:3px 0;overflow-wrap:anywhere}.trip-progress .eta{font-size:11px;color:#50564e}
 .popup-meta{padding:7px 0;color:#575c5a;font-size:11px;line-height:1.45;border-bottom:1px solid #e4e6e1}.timetable-title{font-size:13px;font-weight:800;margin:8px 0 4px}.timetable-header,.stop-row{display:grid;grid-template-columns: minmax(0,1fr) 44px 44px;gap:6px;align-items:start}.timetable-header{font-size:10px;font-weight:700;color:#5e665f;padding:4px 5px;text-align:right}.timetable-header span:first-child{text-align:left}.station-list{max-height:min(280px,36vh);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-width:0}.stop-row{padding:8px 5px;border-bottom:1px solid #eee;font-size:11px;line-height:1.35}.stop-row.next,.stop-row.current{font-weight:700;background:#fff5d0;border-radius:5px;color:#5b4300}.stop-row.train.next,.stop-row.train.current{background:#e8f2ff;color:#185598}.stop-row.past{color:#717771}.stop-time{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:11px}.stop-date{font-size:9px;display:block;color:#626a60}.stop-name{overflow-wrap:anywhere}.platform,.stop-state{font-size:10px;color:#626a60;margin-top:3px}.stop-state:empty{display:none}.stop-state{font-weight:650}.leaflet-popup-content{margin:12px 14px;min-width:215px;width:auto;max-width:min(300px,calc(100vw - 64px))}.leaflet-popup-content-wrapper{border-radius:11px}.source-note{font-size:10px;margin-top:7px;color:#666;line-height:1.35}.leaflet-control-attribution{font-size:10px}
+.leaflet-tile-pane{filter:saturate(.62) brightness(1.035)}
 </style>
 </head>
 <body>
@@ -25,7 +26,7 @@
 <script>
 'use strict';
 const map=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,touchZoom:true,zoomSnap:.25,zoomDelta:.5}).setView([49.7,12.5],5);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> © <a href="https://carto.com/attributions">CARTO</a> · OSRM'}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · OSRM'}).addTo(map);
 const markers=new Map();let data=null,freshData=null,verifiedData=null,lastMergeDay='';
 const fmt=new Intl.DateTimeFormat('cs-CZ',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Prague'});
 const clock=sec=>fmt.format(new Date(sec*1000));
