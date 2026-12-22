@@ -1,0 +1,194 @@
+"use strict";
+const map=L.map("map",{zoomControl:false,preferCanvas:true,touchZoom:true,tapHold:false,minZoom:5,maxZoom:19}).setView([45.49,9.20],10);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
+const vehiclePane=map.createPane("vehicleDots");vehiclePane.style.zIndex=445;
+const stopPane=map.createPane("stopDots");stopPane.style.zIndex=410;
+const vr=L.canvas({pane:"vehicleDots",padding:.25,tolerance:7}),sr=L.canvas({pane:"stopDots",padding:.25,tolerance:5});
+const status=document.getElementById("status"), feedNames={atm:"ATM",trenord:"Trenord",trenitalia:"Trenitalia",italo:"Italo",airpullman:"AirPullman",movibus:"Movibus",star:"STAR",stav:"STAV",net:"NET",varesine:"Varesine",flix:"FlixBus"};
+const colors={BUS:"#e98216",COACH:"#18a34a",AIRPORT:"#008b85",TRAM:"#e34f4f",SUBWAY:"#a73ccc",TROLLEY:"#ca4cab",RAIL:"#1768d0",HIGHSPEED_RAIL:"#0a409c",REGIONAL_RAIL:"#277ac9",SUBURBAN:"#2678a9",NIGHT_RAIL:"#25327b",FERRY:"#0891b2",CABLE:"#8b6a36",OTHER:"#596d7d"};
+const labels={BUS:"Autobus",COACH:"Dálkový autobus",AIRPORT:"Letištní autobus",TRAM:"Tramvaj",SUBWAY:"Metro",TROLLEY:"Trolejbus",RAIL:"Vlak",HIGHSPEED_RAIL:"Rychlovlak",REGIONAL_RAIL:"Regionální vlak",SUBURBAN:"Příměstský vlak",NIGHT_RAIL:"Noční vlak",FERRY:"Loď",CABLE:"Lanovka",OTHER:"Doprava"};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const local=p=>p&&p[1]>=44.75&&p[1]<=46.2&&p[2]>=8.35&&p[2]<=10.7;
+const tf=new Intl.DateTimeFormat("cs-CZ",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const df=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"});
+const dateNow=()=>df.format(new Date()).replace(/-/g,""),tm=t=>tf.format(new Date(t*1000));
+const safeLink=s=>{try{let u=new URL(s);return (u.protocol==="https:"||u.protocol==="http:")?u.href:null}catch{return null}};
+const feeds=new Map(), markers=new Map(), stations=new Map(), stationMarkers=new Map();
+let manifest=null, all=[], active=[], selected=null,popup=null,rt=new Map(),rtFresh=0,rtStatus="zpoždění jen při dostupném hlášení",loading=true,loadingFiles=new Set(),lastBuilt=0;
+function km(a,b){let r=Math.PI/180;return 111.2*Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos((a[0]+b[0])/2*r))}
+function cityMode(t,f){let s=(t[1]+" "+t[2]+" "+t[8]).toLowerCase(),m=t[3];if((m==="RAIL"||m==="REGIONAL_RAIL")&&/intercity notte|nightjet|euro.?night/.test(s))return "NIGHT_RAIL";if(m==="RAIL"&&/frecciarossa|frecciargento|italo/.test(s))return "HIGHSPEED_RAIL";if(m==="RAIL"&&/trenord/.test(s)&&/^s\d/i.test(t[1]))return "SUBURBAN";if((m==="BUS"||m==="COACH")&&/malpensa|linate|orio al serio|airport|aeroporto|shuttle/.test(s))return "AIRPORT";if(f.key==="flix")return "COACH";return m}
+function addFeed(f){
+ if(!f||!Array.isArray(f.trips)||!Array.isArray(f.stops)||!Array.isArray(f.dates))return;
+ feeds.set(f.key,f);
+}
+async function getJSON(url,gz=false){
+ const r=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status);
+ if(!gz)return r.json();
+ if(!window.DecompressionStream)throw Error("Prohlížeč nepodporuje kompresi");
+ return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();
+}
+async function getFeed(key){if(loadingFiles.has(key))return;loadingFiles.add(key);try{const f=await getJSON("milan-data/"+key+".json.gz?v="+Math.floor(Date.now()/3600000),true);if(f.dates.some(d=>d>=dateNow())){addFeed(f);rebuild();}}catch(e){console.debug(key,e.message)}finally{loadingFiles.delete(key)}}
+function bookingFeed(seed){
+ const f={key:"booking",source:"Datované veřejné výpisy prodeje / jízdní řád dopravce",stops:[],trips:[],dates:[],starts:[],shapes:{}},di=new Map(),si=new Map();
+ for(const x of seed.trips||[]){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Array.isArray(x.stops)||x.stops.length<2)continue;
+   // These snapshots are from December, when Italy is UTC+1. Explicit date, never repeated.
+   const d=x.date.replace(/-/g,""),base=Date.parse(x.date+"T00:00:00+01:00")/1000;
+   if(!di.has(d)){di.set(d,f.dates.length);f.dates.push(d);f.starts.push(base);}
+   const ss=[];for(const p of x.stops){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon))continue;let key=[p.name,p.lat,p.lon,p.platform].join("|");if(!si.has(key)){si.set(key,f.stops.length);f.stops.push([p.name,p.lat,p.lon,p.platform||"",""]);}let [h,m]=p.time.split(":").map(Number);let v=h*3600+m*60;ss.push([si.get(key),v,v,null]);}
+   if(ss.length<2||ss.some((p,i)=>i>0&&p[1]<ss[i-1][2]))continue;
+   f.trips.push(["b"+f.trips.length,x.line,x.op,x.mode,[di.get(d)],"",ss,[],"",[],[],{kind:x.kind,source:x.source}]);
+ }
+ return f;
+}
+async function getBookings(){try{const x=await getJSON("milan-data/booking-snapshot.json");addFeed(bookingFeed(x));rebuild()}catch(e){console.warn("Booking snapshot",e)}}
+function convertFlix(d){
+ const f={key:"flix",source:"FlixBus – veřejný evropský GTFS",stops:[],trips:[],dates:[],starts:[],shapes:{}},dayMap=new Map(),stopMap=new Map();
+ for(const t of d.trips||[]){
+  const [id,line,tz,dk,ss,meta]=t;if(tz!=="Europe/Rome"&&!(ss||[]).some(s=>local(d.stops[s[1]])))continue;
+  if(!ss.some(s=>local(d.stops[s[1]])))continue;
+  if(ss.some(s=>!d.stops[s[1]]))continue;
+  let days=[];for(const [date,epoch] of d.days[dk]||[]){const k=date+"|"+epoch;if(!dayMap.has(k)){dayMap.set(k,f.dates.length);f.dates.push(date);f.starts.push(epoch)}days.push(dayMap.get(k));}
+  if(!days.length)continue;
+  const st=ss.map(([seq,sid,a,b])=>{if(!stopMap.has(sid)){stopMap.set(sid,f.stops.length);f.stops.push(d.stops[sid])}return [stopMap.get(sid),a,b,null]});
+  f.trips.push([id,line,"FlixBus","COACH",days,"",st,[],"",ss.map(s=>s[0]),ss.map(s=>s[1]),meta||null]);
+ }return f;
+}
+async function fallbackFlix(){
+ if(feeds.has("flix"))return;
+ window.FLIX_DATA=[];
+ try{await new Promise((ok,no)=>{const s=document.createElement("script");s.src="flixbus/data-eu.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});const d=window.FLIX_DATA.find(f=>f.region==="eu");if(d){if(!feeds.has("flix")){addFeed(convertFlix(d));rebuild()}}}catch(e){console.warn("FlixBus fallback",e)}finally{window.FLIX_DATA=[]}
+}
+function instances(f,t,now){
+ let res=[],ss=t[6];if(!ss||ss.length<2)return res;
+ for(const i of t[4]){
+  const epoch=f.starts[i],date=f.dates[i];if(!Number.isFinite(epoch))continue;
+  let offsets=[0],uncertain=false;
+  if(t[7]?.length){offsets=[];for(const [start,end,step,exact] of t[7]){if(!exact||!Number.isFinite(step)||step<30)continue;for(let s=start;s<end&&offsets.length<1500;s+=step)offsets.push(s-ss[0][2]);}}
+  for(const off of offsets){
+   const a=epoch+off+ss[0][1],b=epoch+off+ss.at(-1)[1];
+   if(b<now-3*3600||a>now+86400)continue;
+   res.push({f,t,epoch:epoch+off,date,id:f.key+"|"+t[0]+"|"+date+"|"+off,mode:cityMode(t,f),start:a,end:b,off,uncertain});
+  }
+ }return res;
+}
+function sig(v){
+ const t=v.t, ss=t[6],a=v.f.stops[ss[0][0]],b=v.f.stops[ss.at(-1)[0]];
+ const op=String(t[2]).toLowerCase().replace(/[^a-z]/g,""),line=String(t[1]).toLowerCase().replace(/[^0-9a-z]/g,"");
+ return [op,line,Math.round(v.start/60),a[1].toFixed(3),a[2].toFixed(3),b[1].toFixed(3),b[2].toFixed(3)].join("|");
+}
+function rebuild(){
+ const now=Date.now()/1000,newAll=[],seen=new Set(),regular=new Set(),matchedDates=new Set();
+ const order=[...feeds.values()].sort((a,b)=>(a.key==="booking")-(b.key==="booking"));
+ for(const f of order)for(const t of f.trips){
+  const ss=t[6];if(!ss?.length||ss.some(s=>!f.stops[s[0]]))continue;
+  for(const v of instances(f,t,now)){
+   let signature=sig(v);
+   if(seen.has(signature))continue;
+   // Suppress dated booking snippets if the same numbered train is already present
+   // on that service day; an exact full GTFS trip takes precedence over a partial row.
+   const op=(t[2]+" "+t[1]).toLowerCase();const number=(String(t[1]).match(/\b\d{2,6}\b/g)||[]).at(-1);
+   const carrier=op.includes("italo")?"italo":op.includes("trenitalia")||/freccia|intercity|eurocity/.test(op)?"trenitalia":null;
+   const trainKey=carrier&&number?carrier+"|"+number+"|"+v.date:null;
+   if(f.key==="booking"&&trainKey&&regular.has(trainKey))continue;
+   if(f.key!=="booking"&&trainKey)regular.add(trainKey);
+   seen.add(signature);newAll.push(v);matchedDates.add(f.key+"|"+v.date);
+  }
+ }
+ all=newAll;active=all.filter(v=>v.start<=now+3*3600&&v.end>=now-3*3600);
+ lastBuilt=now;buildStations();draw();
+}
+function delayFor(v,i){
+ if(v.f.key!=="flix"||Date.now()/1000-rtFresh>900)return null;
+ const u=rt.get(v.t[0]+"|"+v.date)||rt.get(v.t[0]+"|");
+ if(!u||Date.now()/1000-u.stamp>900)return null;
+ if(u.cancelled)return "cancelled";
+ let d=null;
+ for(let j=0;j<=i;j++){let e=u.ev.get(v.t[9]?.[j]);if(e&&(!e.sid||e.sid===v.t[10]?.[j])){if(Number.isFinite(e.time))d=e.time-(v.epoch+v.t[6][j][2]);else if(Number.isFinite(e.delay))d=e.delay;}}
+ return d;
+}
+function timing(v,i){let d=delayFor(v,i),s=v.t[6][i];return [v.epoch+s[1]+(Number.isFinite(d)?d:0),v.epoch+s[2]+(Number.isFinite(d)?d:0),d]}
+function atDist(shape,d){
+ let lo=0,hi=shape.length-1;if(d<=shape[0][2])return shape[0].slice(0,2);if(d>=shape[hi][2])return shape[hi].slice(0,2);
+ while(hi-lo>1){let x=(lo+hi)>>1;if(shape[x][2]<d)lo=x;else hi=x;}
+ let a=shape[lo],b=shape[hi],q=(d-a[2])/Math.max(1e-10,b[2]-a[2]);return [a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q];
+}
+function position(v,now){
+ const s=v.t[6],f=v.f,sh=f.shapes?.[v.t[5]],first=timing(v,0),last=timing(v,s.length-1);
+ if(first[2]==="cancelled"||now<first[1]||now>last[0])return null;
+ for(let i=1;i<s.length;i++){
+  const a=f.stops[s[i-1][0]],b=f.stops[s[i][0]],ta=timing(v,i-1),tb=timing(v,i);
+  if(now<=Math.max(ta[1],tb[0])){
+   let duration=Math.max(1,tb[0]-ta[1]),q=Math.max(0,Math.min(1,(now-ta[1])/duration)),p,dist;
+   if(sh&&Number.isFinite(s[i-1][3])&&Number.isFinite(s[i][3])&&s[i][3]>=s[i-1][3]){dist=s[i][3]-s[i-1][3];p=atDist(sh,s[i-1][3]+q*dist);}
+   else{dist=km(a.slice(1,3),b.slice(1,3));p=[a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q]}
+   return {p,speed:Math.round(dist*3600/duration),i,delay:tb[2],shape:!!sh};
+  }
+  if(now<=tb[1])return {p:b.slice(1,3),speed:0,i,delay:tb[2],shape:!!sh};
+ }return null;
+}
+function details(v,p){
+ const {t,f}=v,ss=t[6],a=f.stops[ss[0][0]],b=f.stops[ss.at(-1)[0]],meta=t[11],d=p?.delay,delay=Number.isFinite(d)?(d>=0?"+":"")+Math.round(d/60)+" min":"neznámé";
+ const mode=labels[v.mode]||v.mode,source=meta?.source?String(meta.source):f.source,link=safeLink(meta?.source||f.source_url);
+ return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(a[0])+' → '+esc(b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":"jízdní řád GTFS")+'</p><p>Poloha: <b>odhad podle JŘ</b>'+(p?.shape?' po publikované geometrii':' mezi známými zastávkami')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h (odhad)":"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'}).join("")+'</ul><p class="muted">'+(f.key==="booking"?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">veřejný výpis</a>':esc(source))+'</p>';
+}
+function showVehicle(v,p){selected=v.id;popup=L.popup({closeButton:false,maxWidth:330,autoPan:true}).setLatLng(p?.p||v.f.stops[v.t[6][0][0]].slice(1,3)).setContent(details(v,p)).openOn(map)}
+function stationKey(p){return p[0].trim().toLowerCase()+"|"+p[1].toFixed(3)+"|"+p[2].toFixed(3)}
+function buildStations(){
+ stations.clear();const now=Date.now()/1000;
+ for(const v of all){
+  if(v.start>now+86400||v.end<now-1800)continue;
+  for(let i=0;i<v.t[6].length;i++){
+   const s=v.t[6][i],p=v.f.stops[s[0]];if(!local(p)||v.epoch+s[2]<now-600||v.epoch+s[2]>now+86400)continue;
+   const key=stationKey(p);let z=stations.get(key);
+   if(!z)stations.set(key,z={key,p,items:[],major:false});
+   z.major=z.major||(/centrale|cadorna|garibaldi|rogoredo|lampugnano|malpensa|linate|aeroporto|autostazione|monza|bergamo|como s\.? giovanni|pavia|varese/i.test(p[0])&&["RAIL","NIGHT_RAIL","HIGHSPEED_RAIL","SUBURBAN","REGIONAL_RAIL","COACH","AIRPORT"].includes(v.mode));
+   z.items.push([v,i]);
+  }
+ }
+ drawStations();
+}
+function showStation(z){
+ selected=null;const now=Date.now()/1000;let items=z.items.filter(([v,i])=>i<v.t[6].length-1&&timing(v,i)[1]>=now-60&&timing(v,i)[2]!=="cancelled").sort((a,b)=>timing(a[0],a[1])[1]-timing(b[0],b[1])[1]).slice(0,40);
+ let div=document.createElement("div");div.innerHTML="<h3>"+esc(z.p[0])+"</h3><p>Nejbližší odjezdy · místní čas</p>";
+ let list=document.createElement("div");list.className="stops";
+ for(const [v,i] of items){const s=v.t[6][i],when=timing(v,i),plat=v.f.stops[s[0]][3],last=v.f.stops[v.t[6].at(-1)[0]][0],el=document.createElement("a");el.href="#";el.className="boardrow";el.innerHTML="<strong>"+esc(tm(when[1]))+" · "+esc(v.t[1])+" → "+esc(last)+"</strong><small>"+esc(v.t[2])+(plat?" · stanoviště "+esc(plat):"")+(Number.isFinite(when[2])?" · "+Math.round(when[2]/60)+" min":" · zpoždění neznámé")+"</small>";el.onclick=e=>{e.preventDefault();showVehicle(v,position(v,Date.now()/1000))};list.append(el)}
+ if(!items.length)list.textContent="Žádné načtené odjezdy v příštích 24 hodinách.";div.append(list);
+ popup=L.popup({closeButton:false,maxWidth:330}).setLatLng(z.p.slice(1,3)).setContent(div).openOn(map)
+}
+function drawStations(){
+ const zoom=map.getZoom(),bounds=map.getBounds().pad(.1),keep=new Set();
+ for(const [key,z] of stations){if((zoom<13&&!z.major)||!bounds.contains(z.p.slice(1,3)))continue;keep.add(key);if(!stationMarkers.has(key)){const m=L.circleMarker(z.p.slice(1,3),{renderer:sr,radius:z.major?4:2.5,color:"#475569",weight:1,fillColor:"#fff",fillOpacity:1}).addTo(map);m.on("click",()=>{const zz=stations.get(key);if(zz)showStation(zz)});stationMarkers.set(key,m);}}
+ for(const [key,m] of stationMarkers)if(!keep.has(key)){map.removeLayer(m);stationMarkers.delete(key)}
+}
+function draw(){
+ const now=Date.now()/1000,bounds=map.getBounds().pad(.14),keep=new Set();
+ for(const v of active){const p=position(v,now);if(!p||!local(["",...p.p])||!bounds.contains(p.p)&&selected!==v.id)continue;keep.add(v.id);let m=markers.get(v.id);let color=colors[v.mode]||colors.OTHER,late=Number.isFinite(p.delay)&&p.delay>=300;const style={color:late?"#d32727":"#fff",weight:late?2.5:1.3,fillColor:color,fillOpacity:.94};
+ if(!m){m=L.circleMarker(p.p,{renderer:vr,radius:map.getZoom()<10?5:6.5,...style}).addTo(map);m.on("click",()=>{const vv=all.find(x=>x.id===v.id);if(vv)showVehicle(vv,position(vv,Date.now()/1000))});markers.set(v.id,m)}else{m.setLatLng(p.p);m.setStyle(style);m.setRadius(map.getZoom()<10?5:6.5)}
+ }
+ for(const [key,m] of markers)if(!keep.has(key)){map.removeLayer(m);markers.delete(key)}
+ if(selected&&popup&&map.hasLayer(popup)){const v=all.find(x=>x.id===selected),p=v&&position(v,now);if(p)popup.setLatLng(p.p)}
+ const current=[...feeds.values()].filter(f=>f.key!=="booking"&&f.dates.includes(dateNow()));const bookings=feeds.get("booking");let b=bookings?.dates.includes(dateNow());
+ const have=current.map(f=>feedNames[f.key]||f.key);const missing=Object.keys(feedNames).filter(k=>!current.some(f=>f.key===k)).map(k=>feedNames[k]);
+ status.innerHTML='<strong>Milán &amp; okolí</strong><small><span style="color:#e98216">●</span> bus · <span style="color:#18a34a">●</span> dálkový · <span style="color:#e34f4f">●</span> tram · <span style="color:#a73ccc">●</span> metro · <span style="color:#1768d0">●</span> vlak · <span style="color:#008b85">●</span> letiště</small><small>'+esc((have.length?have.join(", "):loading?"Načítání zdrojů…":"Oficiální JŘ nyní nedostupné")+(b?" · datované doplnění":""))+'</small><small>Odhad podle JŘ · '+esc(rtStatus)+(missing.length&&!loading?' · neúplné pokrytí':'')+'</small>';
+}
+map.on("popupclose",e=>{if(e.popup===popup){selected=null;popup=null}});
+map.on("moveend zoomend",()=>{drawStations();draw()});
+function fields(b){let i=0,out={};function v(){let n=0,f=1;for(let j=0;j<10&&i<b.length;j++){let x=b[i++];n+=(x&127)*f;if(!(x&128))return n;f*=128}throw Error("varint")};while(i<b.length){let tag=v(),k=tag>>>3,w=tag&7,x;if(!k)throw Error("protobuf");if(w===0)x=v();else if(w===2){let n=v();if(i+n>b.length)throw Error("length");x=b.subarray(i,i+n);i+=n}else if(w===1){i+=8;continue}else if(w===5){i+=4;continue}else throw Error("wire");(out[k]??=[]).push(x)}return out}
+const decoder=new TextDecoder(),str=x=>x instanceof Uint8Array?decoder.decode(x):"",num=x=>typeof x==="number"?x:undefined;
+function signedEvent(b){let i=0;while(i<b.length){let tag=0,j=0,c;do{c=b[i++];tag|=(c&127)<<j;j+=7}while(c&128&&i<b.length);let k=tag>>>3,w=tag&7;if(w===0){let n=0,h=0;do{c=b[i++];if(h<32)n|=(c&127)<<h;h+=7}while(c&128&&i<b.length);if(k===1)return n}else if(w===2){let n=0,j=0;do{c=b[i++];n|=(c&127)<<j;j+=7}while(c&128&&i<b.length);i+=n}else if(w===1)i+=8;else if(w===5)i+=4;else break}}
+async function refreshRT(){
+ try{const r=await fetch("https://global.api.flixbus.com/gis/v1/gtfs-rt/flavour/generic/region/eu/agency/bus_train/trip-update",{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error("HTTP "+r.status);const data=fields(new Uint8Array(await r.arrayBuffer())),header=fields(data[1][0]),stamp=Number(header[3]?.[0]);if(!stamp||Math.abs(Date.now()/1000-stamp)>900)throw Error("stale");
+ let next=new Map();for(const raw of data[2]||[]){try{let entity=fields(raw),u=fields(entity[3][0]),d=fields(u[1][0]),id=str(d[1]?.[0]),date=str(d[3]?.[0]);if(!id)continue;let ev=new Map(),rel=num(d[4]?.[0])||0;for(const x of u[2]||[]){let e=fields(x),seq=num(e[1]?.[0]),sid=str(e[4]?.[0]),a=e[3]?.[0]||e[2]?.[0];if(seq===undefined||!a||(num(e[5]?.[0])||0)!==0)continue;ev.set(seq,{sid,delay:signedEvent(a),time:num(fields(a)[2]?.[0])})}next.set(id+"|"+date,{ev,stamp:num(u[4]?.[0])||stamp,cancelled:rel===3||rel===7})}catch{}}
+ rt=next;rtFresh=stamp;rtStatus="hlášená zpoždění FlixBus";draw();
+ }catch{rtStatus="živá zpoždění nedostupná";if(Date.now()/1000-rtFresh>900)rt.clear();draw()}
+}
+async function refreshFeeds(){
+ loading=true;
+ try{manifest=await getJSON("milan-data/manifest.json?v="+Math.floor(Date.now()/3600000))}catch{}
+ await Promise.all(Object.keys(feedNames).map(getFeed));
+ if(!feeds.has("flix"))await fallbackFlix();
+ loading=false;rebuild()
+}
+getBookings();refreshFeeds();refreshRT();
+setInterval(draw,2000);setInterval(rebuild,60000);setInterval(refreshRT,60000);setInterval(refreshFeeds,15*60000);
