@@ -59,6 +59,8 @@ const technical=s=>/(?:\bCLO\b|\bZOLL\b|ŠT\.HR|ST\.HR|státní hranice)/i.test(
 const passengers=t=>t.stops.filter(s=>!technical(s));
 const samePlace=(a,b)=>normalize(a[0])===normalize(b[0])||(validGeo(a[3])&&validGeo(b[3])&&km(a[3],b[3])<=0.9);
 function covers(a,b,baseA,baseB,tolerance=480){
+ if(Boolean(a.support)!==Boolean(b.support))return false;
+ if(a.support&&b.support&&a.id!==b.id)return false;
  const A=passengers(a),B=passengers(b);if(A.length<2||B.length<2)return false;
  if(baseA+A[0][1]>baseB+B[0][1]+tolerance||baseA+A.at(-1)[2]<baseB+B.at(-1)[2]-tolerance)return false;
  let i=-1;
@@ -83,6 +85,38 @@ function enrichFresh(fresh,verified){
   t.stops.forEach((s,i)=>{s[5]=old.stops[i][5]??null});
  }
 }
+
+const DIRECT_BOOKING_DATE='2026-12-22';
+// Date-specific, first-party results observed in RegioJet.cz public booking UI.
+// Includes sold-out services; no personal booking or stale seat counts.
+const DIRECT_BOOKING_AUDIT={
+  outbound:[450,480,540,570,600,660,720,780,840,870,900,930,960,990,1020,1050,1080,1140,1170,1200,1260,1380],
+  inbound:[450,480,510,540,570,600,660,720,780,840,870,900,960,990,1020,1080,1110,1140,1200],
+  budapest:[570,1380]
+};
+function officialAudit(t,date){
+ if(date!==DIRECT_BOOKING_DATE)return false;
+ const a=t.stops;
+ const has=(p,m,field)=>a.some(s=>p.test(s[0])&&s[field]===m*60);
+ const pair=(from,to,mins,duration)=>mins.some(m=>has(from,m,2)&&has(to,m+duration,1));
+ return t.manualSupport===true||
+ pair(/Praha.*Černý Most/i,/Liberec.*Fügnerova/i,DIRECT_BOOKING_AUDIT.outbound,65)||
+ pair(/Liberec.*Fügnerova/i,/Praha.*Černý Most/i,DIRECT_BOOKING_AUDIT.inbound,65)||
+ pair(/Praha.*Florenc/i,/Budapest.*Népliget/i,DIRECT_BOOKING_AUDIT.budapest,425);
+}
+function addVerifiedSupport(result,date){
+ if(date!==DIRECT_BOOKING_DATE)return;
+ // The official website explicitly lists a separate "Posilový spoj" with its own
+ // seat availability on 22 Dec. The expanded detail confirms these five stops.
+ const expected=[[/Praha.*Florenc/i,1380],[/Brno.*GRAND/i,1530],[/Bratislava.*(?:AS|Nivy)/i,1635],[/Budapest.*Kelenföld/i,1785],[/Budapest.*Népliget/i,1805]];
+ const matched=t=>expected.every(([p,m])=>t.stops.some(s=>p.test(s[0])&&s[1]===m*60&&s[2]===m*60));
+ if(result.some(t=>t.support&&matched(t)))return;
+ const regular=result.find(t=>!t.support&&matched(t));
+ if(!regular)return;
+ const stops=expected.map(([p,m])=>regular.stops.find(s=>p.test(s[0])&&s[1]===m*60).slice());
+ result.push({...regular,id:'RJ-SUPPORT-2026-12-22-000038-2300',name:'000038 · posilový',source:'reservation',stops,days:[0],reservation:true,manualSupport:true,support:true,partial:false,_snapshot:'2026-12-22T07:01:00+01:00',_basis:'ověřeno přímo v rezervacích RegioJet'});
+}
+
 function compose(fresh,verified,now=Date.now()/1000){
  if(!fresh)fresh=verified;if(!verified)verified=fresh;
  if(!fresh)return null;
@@ -117,6 +151,8 @@ function compose(fresh,verified,now=Date.now()/1000){
    }
    for(const v of old)if(!v._replaced)result.push(v);
   }
+  addVerifiedSupport(result,date);
+  for(const t of result)if(officialAudit(t,date))t.directBookingDate=date;
   const unique=[],ids=new Set();
   for(const t of result){const id=t.source+'|'+t.id;if(ids.has(id))continue;ids.add(id);unique.push(t);out.maxEnd=Math.max(out.maxEnd,t.stops.at(-1)[2]);out.minStart=Math.min(out.minStart,t.stops[0][1]);}
   out.starts.push(base);out.byDay.push(unique);out.stats[date]={total:unique.length,geometries:unique.filter(t=>validShape(t.shape)).length,recent:unique.filter(t=>t._basis==='aktuální výřez').length};
@@ -156,6 +192,8 @@ function popup(t,start,pos){
  root.append(el('div','popup-title',(t.type==='bus'?'🚌 ':'🚆 ')+t.name));
  root.append(el('div','popup-route','Kam jede: '+ss.at(-1)[0]),el('div','popup-route','Výchozí: '+ss[0][0]+' · '+plannedClock(start+ss[0][2],start)+' → '+plannedClock(start+ss.at(-1)[1],start)));
  if(t.stops.at(-1)[1]>86400&&t.stops[0][2]<86400)root.append(el('div','source-note','Noční spoj podle jízdního řádu'));
+ if(t.support)root.append(el('div','source-note','Posilový autobus · samostatný spoj z rezervací RegioJet'));
+ if(t.directBookingDate&&t.directBookingDate===dayFmt.format(new Date(start*1000)))root.append(el('div','source-note','Ověřeno přímo v rezervacích RegioJet dne 22. 12. 2026; dostupnost míst se může změnit.'));
  if(t.couchette)root.append(el('div','source-note','Lehátková místa ověřena v rezervaci pro tento den'));
  const progress=el('div','trip-progress '+t.type),phase=el('div','phase'),leg=el('div','current-leg'),eta=el('div','eta');
  progress.append(phase,leg,eta);root.append(progress);
@@ -175,8 +213,8 @@ function popup(t,start,pos){
  const provenance=el('div','source-note','Zdrojový výřez: '+new Date(t._snapshot).toLocaleDateString('cs-CZ',{timeZone:'Europe/Prague'})+' · '+t._basis);root.append(provenance);const a=el('a','source-note','Ověřit aktuální zpoždění u RegioJetu');a.href='https://regiojet.cz/aktuality-z-provozu/zpozdeni?delayType=departure';a.target='_blank';a.rel='noopener';root.append(a);root._detail={phase,leg,eta,delay,speed,geometry,rows};updatePopup(root,t,start,pos);
  return root;
 }
-function icon(t,delay){let n=delay===null?null:Math.round(delay/60);return L.divIcon({className:'',iconSize:[19,19],iconAnchor:[9.5,9.5],popupAnchor:[0,-10],html:'<div class="marker bus">'+' '+(n!==null&&n>0?'<span class="late">+'+n+'</span>':'')+'</div>'})}
-function duplicateKey(t,start){return [t.type,t.name.toLowerCase(),t.stops[0][0].toLowerCase(),start+t.stops[0][2],t.stops.at(-1)[0].toLowerCase()].join('|')}
+function icon(t,delay){let n=delay===null?null:Math.round(delay/60);return L.divIcon({className:'',iconSize:[19,19],iconAnchor:t.support?[-10,9.5]:[9.5,9.5],popupAnchor:t.support?[20,-10]:[0,-10],html:'<div class="marker bus">'+' '+(n!==null&&n>0?'<span class="late">+'+n+'</span>':'')+'</div>'})}
+function duplicateKey(t,start){return [t.type,t.support?t.id:t.name.toLowerCase(),t.stops[0][0].toLowerCase(),start+t.stops[0][2],t.stops.at(-1)[0].toLowerCase()].join('|')}
 function tick(){
  if(!data)return;
  const today=dayFmt.format(new Date());if(today!==lastMergeDay){data=compose(freshData,verifiedData);lastMergeDay=today;}
