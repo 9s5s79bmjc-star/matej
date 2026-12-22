@@ -1,6 +1,6 @@
 'use strict';
-const map=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,minZoom:3,maxZoom:18});
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',maxZoom:19}).addTo(map);
+const map=L.map('map',{zoomControl:false,touchZoom:true,scrollWheelZoom:true,preferCanvas:true,worldCopyJump:true,minZoom:3,maxZoom:18});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:19}).addTo(map);
 const view=new URLSearchParams(location.search).get('view');
 if(view==='oslo')map.setView([59.9139,10.7522],12);else if(view==='svalbard')map.setView([78.23,15.62],11);else map.fitBounds([[57.9,4.0],[79,31.8]],{padding:[15,30]});
 const liveLayer=L.layerGroup().addTo(map), planLayer=L.layerGroup().addTo(map), stopLayer=L.layerGroup().addTo(map);
