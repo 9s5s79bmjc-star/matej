@@ -35,13 +35,55 @@ function bookingFeed(seed){
    // These snapshots are from December, when Italy is UTC+1. Explicit date, never repeated.
    const d=x.date.replace(/-/g,""),base=Date.parse(x.date+"T00:00:00+01:00")/1000;
    if(!di.has(d)){di.set(d,f.dates.length);f.dates.push(d);f.starts.push(base);}
-   const ss=[];for(const p of x.stops){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon))continue;let key=[p.name,p.lat,p.lon,p.platform].join("|");if(!si.has(key)){si.set(key,f.stops.length);f.stops.push([p.name,p.lat,p.lon,p.platform||"",""]);}let [h,m]=p.time.split(":").map(Number);let v=h*3600+m*60;ss.push([si.get(key),v,v,null]);}
+   const ss=[];for(const p of x.stops){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon))continue;let key=[p.name,p.lat,p.lon,p.platform].join("|");if(!si.has(key)){si.set(key,f.stops.length);f.stops.push([p.name,p.lat,p.lon,p.platform||"",""]);}let [h,m]=p.time.split(":").map(Number);let v=h*3600+m*60;let dep=v;if(p.departure){const [dh,dm]=p.departure.split(":").map(Number);dep=dh*3600+dm*60;}ss.push([si.get(key),v,Math.max(v,dep),null]);}
    if(ss.length<2||ss.some((p,i)=>i>0&&p[1]<ss[i-1][2]))continue;
    f.trips.push(["b"+f.trips.length,x.line,x.op,x.mode,[di.get(d)],"",ss,[],"",[],[],{kind:x.kind,source:x.source}]);
  }
  return f;
 }
-async function getBookings(){try{const x=await getJSON("milan-data/booking-snapshot.json");addFeed(bookingFeed(x));rebuild()}catch(e){console.warn("Booking snapshot",e)}}
+function seasonalRows(data, now=new Date()){
+ const today=df.format(now), base=Date.parse(today+"T12:00:00Z"), rows=[];
+ const fmt=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0");
+ const minute=s=>{const [h,m]=String(s).split(":").map(Number);return h*60+m};
+ for(let day=-2;day<=2;day++){
+  const dt=new Date(base+day*86400000),date=dt.toISOString().slice(0,10),dow=dt.getUTCDay(),legs=[];
+  for(const g of data.groups||[]){
+   const cal=g.calendar;if(!cal||date<cal.from||date>cal.to||!cal.weekdays.includes(dow)||cal.exclude?.includes(date))continue;
+   if(g.stops.length!==g.offsets.length||g.stops.length<2)continue;
+   for(const [line,time] of g.runs){
+    const start=minute(time);if(!Number.isFinite(start))continue;
+    const stops=g.stops.map(([name,lat,lon],i)=>({name,lat,lon,time:fmt(start+g.offsets[i])}));
+    legs.push({date,op:g.op,mode:g.mode,line,source:g.source,kind:"published",stops});
+   }
+  }
+  // Merge connecting published ferry legs with the same operator/service ID.
+  // Never connect geographically different terminals with unverified legs.
+  const bundles=new Map();
+  for(const t of legs){if(t.mode!=="FERRY"){rows.push(t);continue}const k=t.source+"|"+t.line;const a=bundles.get(k)||[];a.push(t);bundles.set(k,a)}
+  for(const a of bundles.values()){
+   a.sort((x,y)=>minute(x.stops[0].time)-minute(y.stops[0].time));
+   let prev=null;
+   for(const t of a){
+    if(prev){
+     const last=prev.stops.at(-1),first=t.stops[0],gap=minute(first.time)-minute(last.time);
+     if(last.name===first.name&&gap>=0&&gap<=15){last.departure=first.time;prev.stops=prev.stops.concat(t.stops.slice(1));continue}
+     // Conflicting departure intervals from an identical published service ID
+     // are not rendered twice; retain the earlier explicitly published leg.
+     if(gap<0)continue;
+    }
+    prev=t;rows.push(t);
+   }
+  }
+ }
+ return rows;
+}
+async function getBookings(){
+ const results=await Promise.allSettled([getJSON("milan-data/booking-snapshot.json"),getJSON("milan-data/seasonal-timetables.json")]);
+ const rows=[];
+ if(results[0].status==="fulfilled")rows.push(...(results[0].value.trips||[]));
+ if(results[1].status==="fulfilled")rows.push(...seasonalRows(results[1].value));
+ if(results.some(r=>r.status==="fulfilled")){addFeed(bookingFeed({trips:rows}));rebuild()}
+}
 function convertFlix(d){
  const f={key:"flix",source:"FlixBus – veřejný evropský GTFS",stops:[],trips:[],dates:[],starts:[],shapes:{}},dayMap=new Map(),stopMap=new Map();
  for(const t of d.trips||[]){
@@ -181,7 +223,7 @@ function draw(){
  if(selected&&popup&&map.hasLayer(popup)){const v=all.find(x=>x.id===selected),p=v&&position(v,now);if(p)popup.setLatLng(p.p)}
  const current=[...feeds.values()].filter(f=>f.key!=="booking"&&f.serviceDates.has(dateNow()));const bookings=feeds.get("booking");let b=bookings?.serviceDates.has(dateNow());
  const have=current.map(f=>feedNames[f.key]||f.key);const missing=Object.keys(feedNames).filter(k=>!current.some(f=>f.key===k)).map(k=>feedNames[k]);
- status.innerHTML='<strong>Milán &amp; okolí</strong><small><span style="color:#e98216">●</span> bus · <span style="color:#18a34a">●</span> dálkový · <span style="color:#e34f4f">●</span> tram · <span style="color:#a73ccc">●</span> metro · <span style="color:#1768d0">●</span> vlak · <span style="color:#008b85">●</span> letiště</small><small>'+esc((have.length?have.length+" zdrojů · "+have.slice(0,4).join(", ")+(have.length>4?"…":""):loading?"Načítání zdrojů…":"Oficiální JŘ nyní nedostupné")+(b?" · datované doplnění":""))+'</small><small>GPS, kde je dostupná · jinak odhad · '+esc(rtStatus)+(missing.length&&!loading?' · neúplné pokrytí':'')+'</small>';
+ status.innerHTML='<strong>Milán &amp; okolí</strong><small><span style="color:#e98216">●</span> bus · <span style="color:#18a34a">●</span> dálkový · <span style="color:#e34f4f">●</span> tram · <span style="color:#a73ccc">●</span> metro · <span style="color:#1768d0">●</span> vlak · <span style="color:#008b85">●</span> letiště · <span style="color:#0891b2">●</span> loď</small><small>'+esc((have.length?have.length+" zdrojů · "+have.slice(0,4).join(", ")+(have.length>4?"…":""):loading?"Načítání zdrojů…":"Oficiální JŘ nyní nedostupné")+(b?" · datované doplnění":""))+'</small><small>GPS, kde je dostupná · jinak odhad · '+esc(rtStatus)+(missing.length&&!loading?' · neúplné pokrytí':'')+'</small>';
 }
 map.on("popupclose",e=>{if(e.popup===popup){selected=null;popup=null}});
 map.on("moveend zoomend",()=>{drawStations();draw()});
@@ -257,4 +299,4 @@ async function refreshFeeds(){
  loading=false;rebuild();refreshRT()
 }
 getBookings();refreshFeeds();refreshRT();
-setInterval(draw,2000);setInterval(rebuild,60000);setInterval(refreshRT,60000);setInterval(refreshFeeds,15*60000);
+setInterval(draw,2000);setInterval(rebuild,60000);setInterval(refreshRT,60000);setInterval(refreshFeeds,15*60000);setInterval(getBookings,15*60000);
