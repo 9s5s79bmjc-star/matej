@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from reservations import download as download_reservations, get as reservation_get, download_extra
-from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_shapes
+from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_shapes, booking_groups
 from road_shapes import apply_cache
 from source_coverage import audit as audit_source_coverage
 from official_coach_timetables import download as download_official_coach, merge as merge_official_coach, canonical209, supplement_platforms
@@ -100,6 +100,31 @@ def read_feed(path, key, date, days):
             pts=[[lat,lon,dist] for _,lat,lon,dist in sorted(shape)] if shape and any(s[5] is not None for s in seq) else []
             result.append({"id":tid,"source":key,"type":kind,"name":name,"dest":t.get("trip_headsign") or seq[-1][0],"days":sorted(active[t["service_id"]]),"stops":seq,"shape":pts})
         return result,len(routes),len(agencies)
+
+def add_support_buses(dataset, sections, locations):
+    """Treat official support/extra coaches as separate physical services.
+    Their own section IDs and dated stops distinguish them from regular runs.
+    Never infer a recurrence or intermediate stops from a regular service."""
+    rows=[dict(s,support=False) for s in sections if s.get("support") and s.get("vehicleType")=="BUS" and s.get("id") is not None]
+    groups=booking_groups(rows,locations,"bus")
+    starts=dataset["starts"]
+    added=0; unresolved=0
+    known={(t["id"],d) for t in dataset["trips"] if t.get("support") for d in t["days"]}
+    for g in groups:
+        points=g["points"]
+        lo,hi=points[0][1],points[-1][2]
+        day=max((i for i,start in enumerate(starts) if start<=lo),default=-1)
+        if day<0 or lo-starts[day]>90000 or hi-lo>72*3600 or not points[0][3] or not points[-1][3]:
+            unresolved+=1
+            continue
+        tid="RJ-SUPPORT-"+g["id"]
+        if (tid,day) in known:continue
+        start=starts[day]
+        stops=[[p[0],p[1]-start,p[2]-start,p[3],p[4],None] for p in points]
+        dataset["trips"].append({"id":tid,"name":g["name"]+" · posilový "+g["id"][-6:],"type":"bus","source":"reservation","days":[day],"dest":stops[-1][0],"shape":[],"stops":stops,"reservation":True,"support":True,"partial":True})
+        known.add((tid,day));added+=1
+    return {"support_groups":len(groups),"support_added":added,"support_unresolved":unresolved}
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--cache",type=Path,help="Use pre-downloaded <source>.zip from this folder")
@@ -129,7 +154,7 @@ def main():
     if not mandatory.issubset({f["key"] for f in dataset["feeds"] if f["ok"] and f.get("trips",0)}):
         raise SystemExit("A required source is missing; old snapshot remains intact")
     original_source=copy.deepcopy(dataset["trips"])
-    loc=None;sections=[]
+    loc=None;sections=[];extra=[]
     try:
         # Official, documented unauthenticated read-only booking data: selected international routes.
         if args.booking_cache and (args.booking_cache/"sections.json").exists():
@@ -193,7 +218,7 @@ def main():
     print("Source coverage:",source_stats)
     if unmatched_source:raise SystemExit("Unverified dropped source journeys; old snapshot remains intact: "+str(unmatched_source[:8]))
     dataset["source_coverage"]=source_stats
-    dataset["road_geometry"]=apply_cache(dataset)
+    # Add genuine support coaches after regular-service matching, so routine\n    # matching/deduplication cannot collapse them into the scheduled coach.\n    if loc:\n        support_stats=add_support_buses(dataset,list(sections)+list(extra),loc)\n        dataset["feeds"].append({"key":"support_bookings","label":"RegioJet – posilové autobusy z rezervací","url":"https://regiojet.cz/","ok":support_stats["support_unresolved"]==0,**support_stats})\n        print("Support coaches:",support_stats)\n    dataset["road_geometry"]=apply_cache(dataset)
     print("Cached road geometry:",dataset["road_geometry"])
     dataset["last_service_day"]=max(day for trip in dataset["trips"] for day in trip["days"])
     compress_shapes(dataset)
