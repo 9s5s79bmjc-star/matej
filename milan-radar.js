@@ -4,7 +4,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribu
 const vehiclePane=map.createPane("vehicleDots");vehiclePane.style.zIndex=445;
 const stopPane=map.createPane("stopDots");stopPane.style.zIndex=410;
 const vr=L.canvas({pane:"vehicleDots",padding:.25,tolerance:7}),sr=L.canvas({pane:"stopDots",padding:.25,tolerance:5});
-const status=document.getElementById("status"), feedNames={atm:"ATM",trenord:"Trenord",trenitalia:"Trenitalia",italo:"Italo",airpullman:"AirPullman",movibus:"Movibus",star:"STAR",stav:"STAV",net:"NET",varesine:"Varesine",flix:"FlixBus",arriva:"Arriva",autoguidovie:"Autoguidovie",brescia:"Brescia Trasporti",asf:"ASF Como",piemonte:"Piemonte TPL",setapc:"SETA Piacenza",blabla:"BlaBlaCar Bus",sncf:"SNCF",thello:"Trenitalia France",swiss:"SBB / TILO"};
+const status=document.getElementById("status"), feedNames={atm:"ATM",trenord:"Trenord",trenitalia:"Trenitalia",italo:"Italo",airpullman:"AirPullman",movibus:"Movibus",star:"STAR",stav:"STAV",net:"NET",varesine:"Varesine",flix:"FlixBus",arriva:"Arriva",autoguidovie:"Autoguidovie",brescia:"Brescia Trasporti",asf:"ASF Como",piemonte:"Piemonte TPL",setapc:"SETA Piacenza",blabla:"BlaBlaCar Bus",sncf:"SNCF",thello:"Trenitalia France",swiss:"SBB / TILO",nap:"Lombardia NAP"};
 const colors={BUS:"#e98216",COACH:"#18a34a",AIRPORT:"#008b85",TRAM:"#e34f4f",SUBWAY:"#a73ccc",TROLLEY:"#ca4cab",RAIL:"#1768d0",HIGHSPEED_RAIL:"#0a409c",REGIONAL_RAIL:"#277ac9",SUBURBAN:"#2678a9",NIGHT_RAIL:"#25327b",FERRY:"#0891b2",CABLE:"#8b6a36",OTHER:"#596d7d"};
 const labels={BUS:"Autobus",COACH:"Dálkový autobus",AIRPORT:"Letištní autobus",TRAM:"Tramvaj",SUBWAY:"Metro",TROLLEY:"Trolejbus",RAIL:"Vlak",HIGHSPEED_RAIL:"Rychlovlak",REGIONAL_RAIL:"Regionální vlak",SUBURBAN:"Příměstský vlak",NIGHT_RAIL:"Noční vlak",FERRY:"Loď",CABLE:"Lanovka",OTHER:"Doprava"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -79,10 +79,11 @@ function sig(v){
 }
 function rebuild(){
  const now=Date.now()/1000,newAll=[],seen=new Set(),regular=new Set(),matchedDates=new Set();
- const order=[...feeds.values()].sort((a,b)=>(a.key==="booking")-(b.key==="booking"));
+ const priority=f=>f.key==="booking"?2:f.key==="nap"?1:0;const order=[...feeds.values()].sort((a,b)=>priority(a)-priority(b));
  for(const f of order)for(const t of f.trips){
   const ss=t[6];if(!ss?.length||ss.some(s=>!f.stops[s[0]]))continue;
   for(const v of instances(f,t,now)){
+   if(f.key==="nap"&&t[11]?.primary&&feeds.get(t[11].primary)?.serviceDates.has(v.date))continue;
    let signature=sig(v);
    if(seen.has(signature))continue;
    // Suppress dated booking snippets if the same numbered train is already present
@@ -139,8 +140,8 @@ function position(v,now){
 }
 function details(v,p){
  const {t,f}=v,ss=t[6],a=f.stops[ss[0][0]],b=f.stops[ss.at(-1)[0]],meta=t[11],d=p?.delay,delay=Number.isFinite(d)?(d>=0?"+":"")+Math.round(d/60)+" min":"neznámé";
- const mode=labels[v.mode]||v.mode,source=meta?.source?String(meta.source):f.source,link=safeLink(meta?.source||f.source_url);
- return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(a[0])+' → '+esc(b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(p?.observed?(p.gps?'GPS hlášená dopravcem':'pozorovaná poloha'):'odhad podle JŘ')+'</b>'+(!p?.observed?(p?.shape?' po publikované geometrii':' mezi známými zastávkami'):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'}).join("")+'</ul><p class="muted">'+(f.key==="booking"?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+'</p>';
+ const mode=labels[v.mode]||v.mode,source=meta?.kind==="nap"?"CCISS / Regione Lombardia · "+meta.asset:meta?.source?String(meta.source):f.source,link=safeLink(meta?.source||f.source_url);
+ return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(a[0])+' → '+esc(b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(p?.observed?(p.gps?'GPS hlášená dopravcem':'pozorovaná poloha'):'odhad podle JŘ')+'</b>'+(!p?.observed?(p?.shape?' po publikované geometrii':' mezi známými zastávkami'):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'}).join("")+'</ul><p class="muted">'+(f.key==="booking"?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+'</p>';
 }
 function showVehicle(v,p){selected=v.id;popup=L.popup({closeButton:false,maxWidth:330,autoPan:true}).setLatLng(p?.p||v.f.stops[v.t[6][0][0]].slice(1,3)).setContent(details(v,p)).openOn(map)}
 function stationKey(p){return p[0].trim().toLowerCase()+"|"+p[1].toFixed(3)+"|"+p[2].toFixed(3)}

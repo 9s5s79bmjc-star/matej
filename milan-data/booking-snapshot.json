@@ -6631,6 +6631,164 @@
           "time": "24:20"
         }
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "mode": "COACH",
+      "line": "202*",
+      "source": "https://www.omio.com/buses/rimini/milan-bergamo-orio-al-serio-airport-nnt8m",
+      "kind": "booking",
+      "stops": [
+        {
+          "name": "Rimini – Centro Studi Via Fada",
+          "lat": 44.05,
+          "lon": 12.583,
+          "platform": "",
+          "time": "14:15"
+        },
+        {
+          "name": "Bergamo Autostazione",
+          "lat": 45.6905,
+          "lon": 9.675,
+          "platform": "",
+          "time": "20:20"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "mode": "COACH",
+      "line": "057",
+      "source": "https://www.omio.it/autobus/milano/pescara",
+      "kind": "booking",
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Pescara Terminal Bus",
+          "lat": 42.4683,
+          "lon": 14.2067,
+          "platform": "",
+          "time": "28:20"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "mode": "COACH",
+      "line": "704",
+      "source": "https://www.omio.it/autobus/milano/pescara",
+      "kind": "booking",
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Città Sant’Angelo – Pescara Nord, Via Mulino del Gioco",
+          "lat": 42.517,
+          "lon": 14.134,
+          "platform": "",
+          "time": "28:10"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "mode": "COACH",
+      "line": "201",
+      "source": "https://www.omio.it/autobus/torino-porta-nuova/aeroporto-di-milano-linate-3hdxi",
+      "kind": "booking",
+      "stops": [
+        {
+          "name": "Torino – Corso Vittorio Emanuele II",
+          "lat": 45.068,
+          "lon": 7.653,
+          "platform": "",
+          "time": "06:30"
+        },
+        {
+          "name": "Torino Stura",
+          "lat": 45.1116,
+          "lon": 7.7085,
+          "platform": "",
+          "time": "06:55"
+        },
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "08:25"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "09:10"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Itabus",
+      "mode": "COACH",
+      "line": "2206",
+      "source": "https://www.omio.com/buses/modena/milan",
+      "kind": "booking",
+      "stops": [
+        {
+          "name": "Modena – Terminal Via Gottardi",
+          "lat": 44.631,
+          "lon": 10.936,
+          "platform": "",
+          "time": "03:45"
+        },
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "06:10"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Itabus",
+      "mode": "COACH",
+      "line": "2422",
+      "source": "https://www.omio.com/buses/modena/milan",
+      "kind": "booking",
+      "stops": [
+        {
+          "name": "Modena – Terminal Via Gottardi",
+          "lat": 44.631,
+          "lon": 10.936,
+          "platform": "",
+          "time": "05:16"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "07:40"
+        }
+      ]
     }
   ]
 }

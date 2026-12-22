@@ -1,0 +1,37 @@
+name: Milan Lombardy NeTEx timetable fallback
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 3 * * *'
+  push:
+    paths:
+      - 'scripts/milan_nap.py'
+      - '.github/workflows/milan-nap.yml'
+permissions:
+  contents: write
+concurrency:
+  group: milan-nap
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/milan_nap.py
+            /milan-data/nap.json.gz
+            /milan-data/nap-manifest.json
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/milan_nap.py
+      - name: Save validated Lombardy timetable
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse milan-data/nap-manifest.json
+          if test -f milan-data/nap.json.gz; then git add --sparse milan-data/nap.json.gz; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Lombardy NAP date-validated schedules"
+          git pull --rebase
+          git push
