@@ -129,6 +129,7 @@ def main():
     if not mandatory.issubset({f["key"] for f in dataset["feeds"] if f["ok"] and f.get("trips",0)}):
         raise SystemExit("A required source is missing; old snapshot remains intact")
     original_source=copy.deepcopy(dataset["trips"])
+    loc=None;sections=[]
     try:
         # Official, documented unauthenticated read-only booking data: selected international routes.
         if args.booking_cache and (args.booking_cache/"sections.json").exists():
@@ -141,20 +142,30 @@ def main():
         fill_coordinates({"trips":original_source},loc)
         coverage=extend_buses(dataset,sections,loc)
         coverage["bus_duplicates_removed"]=deduplicate_buses(dataset)
-        dataset["feeds"].append({"key":"reservation","label":"RegioJet – oficiální rezervace / zastávky","url":"https://regiojet.com/about-us/affiliate/api","ok":True,"trips":coverage["bus_booking_patterns"],"queries":queries,"failed":len(errors),"fixed_coordinates":fixed,**coverage})
+        dataset["feeds"].append({"key":"reservation","label":"RegioJet – oficiální rezervace / zastávky","url":"https://regiojet.com/about-us/affiliate/api","ok":not errors,"trips":coverage["bus_booking_patterns"],"queries":queries,"failed":len(errors),"fixed_coordinates":fixed,**coverage})
         print("Booking supplement:",coverage,"filled coordinates",fixed,"queries",queries,"failed",len(errors))
     except Exception as e:
         print("Booking supplement unavailable:",e)
         dataset["feeds"].append({"key":"reservation","label":"RegioJet – oficiální rezervace / zastávky","url":"https://regiojet.com/about-us/affiliate/api","ok":False,"error":str(e)[:160]})
+    if not loc:
+        try:
+            loc=reservation_get("/consts/locations")
+            fill_coordinates(dataset,loc)
+            fill_coordinates({"trips":original_source},loc)
+        except Exception as e:
+            print("Official station catalogue unavailable:",e)
     try:
+        if not loc:raise RuntimeError("Official station catalogue unavailable")
         board_stats=merge_coach_boards(dataset,download_coach_boards(args.booking_cache,loc,full=True),loc)
         dataset["feeds"].append({"key":"coach_boards","label":"RegioJet – oficiální autobusové odjezdy","url":"https://regiojet.cz/aktuality-z-provozu/zpozdeni?delayType=departure","ok":board_stats["boards_ok"]>0,**board_stats})
         print("Official bus boards:",board_stats)
     except Exception as e:
         print("Official bus boards unavailable:",e)
+        dataset["feeds"].append({"key":"coach_boards","label":"RegioJet – oficiální autobusové odjezdy","ok":False,"error":str(e)[:160]})
     try:
         # Official published line calendars supplement national GTFS. Add a new
         # date only with corroborating direct own-carrier booking evidence.
+        if not loc:raise RuntimeError("Official station catalogue unavailable")
         groups,failures,station_count=download_official_coach(loc,args.booking_cache,full=today.weekday()==0)
         cache=args.booking_cache/"carriers.json" if args.booking_cache else None
         carriers=json.loads(cache.read_text()) if cache and cache.exists() else reservation_get("/consts/carriers")

@@ -1,7 +1,7 @@
 """Read-only supplement from documented RegioJet Affiliate API.
 Uses a limited set of direct international corridors, not exhaustive pair enumeration.
 """
-import json, re, time, urllib.parse, urllib.request, concurrent.futures
+import json, re, time, urllib.parse, urllib.request, urllib.error, concurrent.futures
 from datetime import datetime, timedelta, time as day_time
 from zoneinfo import ZoneInfo
 from pathlib import Path
@@ -18,7 +18,20 @@ BUS_ANCHORS={
 def get(path,params=None):
     url=BASE+path+("?" + urllib.parse.urlencode(params) if params else "")
     req=urllib.request.Request(url,headers={"Accept":"application/json","X-Lang":"cs","User-Agent":"RegioJet timetable map/1.1"})
-    with urllib.request.urlopen(req,timeout=25) as x: return json.load(x)
+    # Retry only the small public metadata catalogue on temporary failures.
+    # Route/booking searches remain bounded and are not endlessly retried.
+    attempts=3 if path.startswith("/consts/") else 1
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req,timeout=25) as x: return json.load(x)
+        except urllib.error.HTTPError as e:
+            if attempt+1>=attempts or e.code not in (429,500,502,503,504):raise
+            retry=e.headers.get("Retry-After","")
+            if retry and (not retry.isdigit() or int(retry)>30):raise
+            time.sleep(max(2**(attempt+1),int(retry) if retry else 0))
+        except (urllib.error.URLError,TimeoutError):
+            if attempt+1>=attempts:raise
+            time.sleep(2**(attempt+1))
 def download(cache=None, date=None):
     if cache:
         cache=Path(cache); cache.mkdir(parents=True,exist_ok=True)

@@ -1,6 +1,11 @@
 name: Refresh RegioJet bus radar
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'regiojet-bus/reservations.py'
+      - 'regiojet-bus/update.py'
+      - '.github/workflows/regiojet-bus-refresh.yml'
   schedule:
     - cron: '35 2 * * *'
 permissions:
@@ -11,7 +16,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
