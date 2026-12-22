@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22T09:49:52.764566+00:00",
+  "checked": "2026-12-22T13:10:08.225467+00:00",
   "sources": [
     {
       "key": "atm",
@@ -195,9 +195,57 @@
     {
       "key": "swiss",
       "source": "Swiss public transport / SKI SBB CFF FFS · timetable 2027",
-      "status": "unavailable",
+      "status": "ok",
       "file": "swiss.json.gz",
-      "urls": []
+      "urls": [
+        "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink",
+        "https://data.opentransportdata.swiss/dataset/10155d9d-5625-43a4-988c-88a69b3874ac/resource/2804b0d3-76d4-4533-bee9-5d8259c5cafd/download/gtfs_fp2027_20261219.zip"
+      ]
+    },
+    {
+      "key": "tep",
+      "source": "TEP Parma",
+      "status": "ok",
+      "file": "tep.json.gz",
+      "urls": [
+        "https://proxy.busone.app/tep/gtfs.zip"
+      ]
+    },
+    {
+      "key": "atv",
+      "source": "ATV Verona / Lake Garda",
+      "status": "ok",
+      "file": "atv.json.gz",
+      "urls": [
+        "https://proxy.busone.app/atv/gtfs.zip"
+      ]
+    },
+    {
+      "key": "db",
+      "source": "Deutsche Bahn international rail",
+      "status": "ok",
+      "file": "db.json.gz",
+      "urls": [
+        "https://proxy.busone.app/deutschebahn/gtfs.zip"
+      ]
+    },
+    {
+      "key": "trentino",
+      "source": "Trentino Trasporti",
+      "status": "ok",
+      "file": "trentino.json.gz",
+      "urls": [
+        "https://proxy.busone.app/trentino/gtfs.zip"
+      ]
+    },
+    {
+      "key": "sta",
+      "source": "STA / Südtirolmobil",
+      "status": "ok",
+      "file": "sta.json.gz",
+      "urls": [
+        "https://proxy.busone.app/sta/gtfs.zip"
+      ]
     }
   ],
   "dates": [
