@@ -1,0 +1,361 @@
+{
+  "checked": "2026-12-22T10:19:59.592100+00:00",
+  "dates": [
+    "20261221",
+    "20261222",
+    "20261223",
+    "20261224"
+  ],
+  "sources": [
+    {
+      "asset": 131116,
+      "provider": "AMSC",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131873,
+      "provider": "GELMI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131910,
+      "provider": "BONOMI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131947,
+      "provider": "GIANOLINI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131984,
+      "provider": "STECAV",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132021,
+      "provider": "STIE",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132058,
+      "provider": "TRASPBS-SUD",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132275,
+      "provider": "CTB",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132312,
+      "provider": "BRESCIATRASP",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132349,
+      "provider": "STAR-MOB",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132386,
+      "provider": "STPS",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131679,
+      "provider": "CAL",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131716,
+      "provider": "LECCOTRASP",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131753,
+      "provider": "FORTI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131790,
+      "provider": "BGTRASP-EST",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132121,
+      "provider": "PEREGO",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132158,
+      "provider": "SABBA",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132195,
+      "provider": "MOVIBUS",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 132232,
+      "provider": "APAM",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131161,
+      "provider": "FNMA",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131198,
+      "provider": "RAINOLDI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131272,
+      "provider": "NET",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131309,
+      "provider": "ATB",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131346,
+      "provider": "COMO-FUNBUS",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131383,
+      "provider": "ARRIVA-ITA",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131420,
+      "provider": "SAV",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131457,
+      "provider": "LAVALLE",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131494,
+      "provider": "TRENORD",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131531,
+      "provider": "BGTRASP-SUD",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131568,
+      "provider": "BGTRASP-OV",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131605,
+      "provider": "TRASPBS-NORD",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 131642,
+      "provider": "NLI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 191301,
+      "provider": "ATM",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 310527,
+      "provider": "TRENITALIA",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 310444,
+      "provider": "SAI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 502800,
+      "provider": "FOGLIANI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 663958,
+      "provider": "TEB",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 686247,
+      "provider": "AUTOGUIDOVIE",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 1251813,
+      "provider": "VARESINE",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 1999843,
+      "provider": "CALDANA",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 1999880,
+      "provider": "COMINARDISRL",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 2000073,
+      "provider": "CASARGO",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 2000110,
+      "provider": "VERTICAB",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 2000147,
+      "provider": "ADDABUS",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 2000209,
+      "provider": "SACO",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 2000246,
+      "provider": "SKIVALCH",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 2000308,
+      "provider": "GORGONZOLA",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 1999687,
+      "provider": "SILVESTRI",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 1999724,
+      "provider": "STAV",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "asset": 1999910,
+      "provider": "MONTEISOLA",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "<urlopen error timed out>"
+    }
+  ]
+}
