@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-22T09:40:19.238846+00:00",
+  "checked": "2026-12-22T09:49:52.764566+00:00",
   "sources": [
     {
       "key": "atm",
@@ -24,9 +24,10 @@
     {
       "key": "trenitalia",
       "source": "Trenitalia / Regione Toscana · CC BY 4.0",
-      "status": "unavailable",
+      "status": "ok",
       "file": "trenitalia.json.gz",
       "urls": [
+        "https://proxy.busone.app/trenitalia/gtfs.zip",
         "https://dati.toscana.it/dataset/8bb8f8fe-fe7d-41d0-90dc-49f2456180d1/resource/4f85393b-357d-443d-8378-65de4198505f/download/trenitalia.gtfs",
         "http://www.sardegnamobilita.it/opendata/dati_trenitalia.zip"
       ]
@@ -37,6 +38,7 @@
       "status": "ok",
       "file": "italo.json.gz",
       "urls": [
+        "https://proxy.busone.app/italo/gtfs.zip",
         "https://raw.githubusercontent.com/deryclem/italo-gtfs/main/gtfs-italo.zip"
       ]
     },
@@ -62,9 +64,10 @@
     {
       "key": "star",
       "source": "STAR Mobility / Agenzia TPL · CC BY 4.0",
-      "status": "unavailable",
+      "status": "ok",
       "file": "star.json.gz",
       "urls": [
+        "https://proxy.busone.app/starmobility/gtfs.zip",
         "https://usbshare.agenziatpl.it/index.php/s/t8jDLJrcEHxSnJQ/download",
         "https://usbshare.agenziatpl.it/index.php/s/7PrFyAHRrqnxKFj/download/2024-02-14_PMT.zip"
       ]
@@ -103,8 +106,98 @@
       "status": "ok",
       "file": "flix.json.gz",
       "urls": [
+        "https://proxy.busone.app/flixbus/gtfs.zip",
         "https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"
       ]
+    },
+    {
+      "key": "arriva",
+      "source": "Arriva Italia Lombardia",
+      "status": "ok",
+      "file": "arriva.json.gz",
+      "urls": [
+        "https://proxy.busone.app/arriva/gtfs.zip"
+      ]
+    },
+    {
+      "key": "autoguidovie",
+      "source": "Autoguidovie Lombardia / Pavia",
+      "status": "ok",
+      "file": "autoguidovie.json.gz",
+      "urls": [
+        "https://proxy.busone.app/autoguidovie/gtfs.zip"
+      ]
+    },
+    {
+      "key": "brescia",
+      "source": "Brescia Trasporti",
+      "status": "ok",
+      "file": "brescia.json.gz",
+      "urls": [
+        "https://proxy.busone.app/brescia/gtfs.zip"
+      ]
+    },
+    {
+      "key": "asf",
+      "source": "ASF Autolinee Como",
+      "status": "ok",
+      "file": "asf.json.gz",
+      "urls": [
+        "https://proxy.busone.app/asf/gtfs.zip"
+      ]
+    },
+    {
+      "key": "piemonte",
+      "source": "Regione Piemonte TPL BIP / regional operators",
+      "status": "ok",
+      "file": "piemonte.json.gz",
+      "urls": [
+        "https://proxy.busone.app/piemonte/gtfs.zip"
+      ]
+    },
+    {
+      "key": "setapc",
+      "source": "SETA Piacenza",
+      "status": "ok",
+      "file": "setapc.json.gz",
+      "urls": [
+        "https://proxy.busone.app/seta-pc/gtfs.zip"
+      ]
+    },
+    {
+      "key": "blabla",
+      "source": "BlaBlaCar Bus · Open Database License (ODbL) 1.0",
+      "status": "ok",
+      "file": "blabla.json.gz",
+      "urls": [
+        "https://drive.google.com/uc?export=download&id=1VXd01yQl2Mb67C9bkrx0P8sqNIL532_o",
+        "https://bus-api.blablacar.com/gtfs.zip"
+      ]
+    },
+    {
+      "key": "sncf",
+      "source": "SNCF Voyageurs · French national transport open data",
+      "status": "ok",
+      "file": "sncf.json.gz",
+      "urls": [
+        "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip"
+      ]
+    },
+    {
+      "key": "thello",
+      "source": "Trenitalia France · Licence Ouverte",
+      "status": "unavailable",
+      "file": "thello.json.gz",
+      "urls": [
+        "https://thello.axelor.com/public/gtfs/gtfs.zip"
+      ]
+    },
+    {
+      "key": "swiss",
+      "source": "Swiss public transport / SKI SBB CFF FFS · timetable 2027",
+      "status": "unavailable",
+      "file": "swiss.json.gz",
+      "urls": []
     }
   ],
   "dates": [
