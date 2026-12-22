@@ -37,7 +37,7 @@ function bookingFeed(seed){
    if(!di.has(d)){di.set(d,f.dates.length);f.dates.push(d);f.starts.push(base);}
    const ss=[];for(const p of x.stops){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon))continue;let key=[p.name,p.lat,p.lon,p.platform].join("|");if(!si.has(key)){si.set(key,f.stops.length);f.stops.push([p.name,p.lat,p.lon,p.platform||"",""]);}let [h,m]=p.time.split(":").map(Number);let v=h*3600+m*60;let dep=v;if(p.departure){const [dh,dm]=p.departure.split(":").map(Number);dep=dh*3600+dm*60;}ss.push([si.get(key),v,Math.max(v,dep),null]);}
    if(ss.length<2||ss.some((p,i)=>i>0&&p[1]<ss[i-1][2]))continue;
-   f.trips.push(["b"+f.trips.length,x.line,x.op,x.mode,[di.get(d)],"",ss,[],"",[],[],{kind:x.kind,source:x.source}]);
+   f.trips.push(["b"+f.trips.length,x.line,x.op,x.mode,[di.get(d)],"",ss,[],"",[],[],{kind:x.kind,source:x.source,estimatedArrival:!!x.estimatedArrival}]);
  }
  return f;
 }
@@ -52,8 +52,8 @@ function seasonalRows(data, now=new Date()){
    if(g.stops.length!==g.offsets.length||g.stops.length<2)continue;
    for(const [line,time] of g.runs){
     const start=minute(time);if(!Number.isFinite(start))continue;
-    const stops=g.stops.map(([name,lat,lon],i)=>({name,lat,lon,time:fmt(start+g.offsets[i])}));
-    legs.push({date,op:g.op,mode:g.mode,line,source:g.source,kind:"published",stops});
+    const stops=g.stops.map(([name,lat,lon,platform],i)=>({name,lat,lon,platform,time:fmt(start+g.offsets[i])}));
+    legs.push({date,op:g.op,mode:g.mode,line,source:g.source,kind:g.kind||"published",estimatedArrival:!!g.estimatedArrival,stops});
    }
   }
   // Merge connecting published ferry legs with the same operator/service ID.
@@ -183,7 +183,7 @@ function position(v,now){
 function details(v,p){
  const {t,f}=v,ss=t[6],a=f.stops[ss[0][0]],b=f.stops[ss.at(-1)[0]],meta=t[11],d=p?.delay,delay=Number.isFinite(d)?(d>=0?"+":"")+Math.round(d/60)+" min":"neznámé";
  const mode=labels[v.mode]||v.mode,source=meta?.kind==="nap"?"CCISS / Regione Lombardia · "+meta.asset:meta?.source?String(meta.source):f.source,link=safeLink(meta?.source||f.source_url);
- return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(a[0])+' → '+esc(b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(p?.observed?(p.gps?'GPS hlášená dopravcem':'pozorovaná poloha'):'odhad podle JŘ')+'</b>'+(!p?.observed?(p?.shape?' po publikované geometrii':' mezi známými zastávkami'):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'}).join("")+'</ul><p class="muted">'+(f.key==="booking"?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+'</p>';
+ return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(a[0])+' → '+esc(b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(p?.observed?(p.gps?'GPS hlášená dopravcem':'pozorovaná poloha'):'odhad podle JŘ')+'</b>'+(!p?.observed?(p?.shape?' po publikované geometrii':' mezi známými zastávkami'):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+(meta?.estimatedArrival&&i===ss.length-1?'≈ ':'')+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'}).join("")+'</ul><p class="muted">'+(meta?.estimatedArrival?"Čas příjezdu je odhad z běžné délky jízdy zveřejněné dopravcem. ":"")+(f.key==="booking"?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+'</p>';
 }
 function showVehicle(v,p){selected=v.id;popup=L.popup({closeButton:false,maxWidth:330,autoPan:true}).setLatLng(p?.p||v.f.stops[v.t[6][0][0]].slice(1,3)).setContent(details(v,p)).openOn(map)}
 function stationKey(p){return p[0].trim().toLowerCase()+"|"+p[1].toFixed(3)+"|"+p[2].toFixed(3)}

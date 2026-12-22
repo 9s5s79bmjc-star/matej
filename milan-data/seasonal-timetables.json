@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-22",
-  "note": "Official winter published timetable subsets; sample TEB dates only. Service dates/weekday rules from source, conservative holiday exclusions. Coordinates approximate OSM; no actual booking or measured location. Lake Como direct legs only, not the entire network.",
+  "note": "Official winter published timetable subsets; sample TEB dates only. Service dates/weekday rules from source, conservative holiday exclusions. Coordinates approximate OSM; no actual booking or measured location. Lake Como direct legs only, not the entire network. Airport coach supplements: exact published times; validity limited pending re-verification of schedules with no end date; holiday exclusions conservative. Terravision's daily departure list is captured for Dec 22 only. Flibco's regular schedule is used only after Christmas special period; no unknown intermediate times inferred. Terravision departure times come from the public booking-derived timetable; endpoint arrivals are estimates based on the stated typical journey time, not exact booked arrivals. Caronte ordinary-day timetable reproduced only for Dec 27–Jan 3, not reduced holidays.",
   "groups": [
     {
       "source": "https://www.navigazionelaghi.it/wp-content/uploads/2026/11/Orario-Web-TRAGHETTI-2.pdf",
@@ -2090,6 +2090,4365 @@
         [
           "B176",
           "21:00"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://malpensashuttle.it/uploads/a23b75bdbd5e-051.-apt4-milano-centrale-malpensa-dal-16-dicembre-2026-andata.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Milano Lotto – Via Monte Bianco 66",
+          45.4792,
+          9.1446
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "APT4",
+          "04:10"
+        ],
+        [
+          "APT4",
+          "04:40"
+        ],
+        [
+          "APT4",
+          "05:10"
+        ],
+        [
+          "APT4",
+          "05:40"
+        ],
+        [
+          "APT4",
+          "06:10"
+        ],
+        [
+          "APT4",
+          "06:40"
+        ],
+        [
+          "APT4",
+          "07:40"
+        ],
+        [
+          "APT4",
+          "08:10"
+        ],
+        [
+          "APT4",
+          "08:40"
+        ],
+        [
+          "APT4",
+          "09:10"
+        ],
+        [
+          "APT4",
+          "09:40"
+        ],
+        [
+          "APT4",
+          "10:10"
+        ],
+        [
+          "APT4",
+          "10:40"
+        ],
+        [
+          "APT4",
+          "11:10"
+        ],
+        [
+          "APT4",
+          "11:40"
+        ],
+        [
+          "APT4",
+          "12:10"
+        ],
+        [
+          "APT4",
+          "12:40"
+        ],
+        [
+          "APT4",
+          "13:10"
+        ],
+        [
+          "APT4",
+          "13:40"
+        ],
+        [
+          "APT4",
+          "14:10"
+        ],
+        [
+          "APT4",
+          "14:40"
+        ],
+        [
+          "APT4",
+          "15:10"
+        ],
+        [
+          "APT4",
+          "15:40"
+        ],
+        [
+          "APT4",
+          "16:10"
+        ],
+        [
+          "APT4",
+          "16:40"
+        ],
+        [
+          "APT4",
+          "17:10"
+        ],
+        [
+          "APT4",
+          "17:40"
+        ],
+        [
+          "APT4",
+          "18:10"
+        ],
+        [
+          "APT4",
+          "18:40"
+        ],
+        [
+          "APT4",
+          "19:10"
+        ],
+        [
+          "APT4",
+          "19:40"
+        ],
+        [
+          "APT4",
+          "20:10"
+        ],
+        [
+          "APT4",
+          "20:40"
+        ],
+        [
+          "APT4",
+          "21:10"
+        ],
+        [
+          "APT4",
+          "22:10"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://malpensashuttle.it/uploads/a23b75bdbd5e-051.-apt4-milano-centrale-malpensa-dal-16-dicembre-2026-andata.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Milano Lotto – Via Monte Bianco 66",
+          45.4792,
+          9.1446
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "APT4",
+          "03:40"
+        ],
+        [
+          "APT4",
+          "07:10"
+        ],
+        [
+          "APT4",
+          "21:40"
+        ],
+        [
+          "APT4",
+          "22:40"
+        ],
+        [
+          "APT4",
+          "23:10"
+        ],
+        [
+          "APT4",
+          "23:40"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://malpensashuttle.it/uploads/a23b75bdbd5e-051.-apt4-milano-centrale-malpensa-dal-16-dicembre-2026-andata.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-26",
+          "2026-12-25"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Milano Lotto – Via Monte Bianco 66",
+          45.4792,
+          9.1446
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "APT4",
+          "02:10"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://www.malpensashuttle.it/uploads/234718d6403a-051.-apt4-milano-centrale-malpensa-dal-16-dicembre-2026-ritorno.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano Lotto – Viale Vigliani (on request)",
+          45.4806,
+          9.1445
+        ],
+        [
+          "Milano – Viale Renato Serra (on request)",
+          45.4868,
+          9.1446
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        45,
+        55,
+        70
+      ],
+      "runs": [
+        [
+          "APT4",
+          "05:50"
+        ],
+        [
+          "APT4",
+          "06:20"
+        ],
+        [
+          "APT4",
+          "06:50"
+        ],
+        [
+          "APT4",
+          "07:20"
+        ],
+        [
+          "APT4",
+          "07:50"
+        ],
+        [
+          "APT4",
+          "08:20"
+        ],
+        [
+          "APT4",
+          "08:50"
+        ],
+        [
+          "APT4",
+          "09:20"
+        ],
+        [
+          "APT4",
+          "09:50"
+        ],
+        [
+          "APT4",
+          "10:20"
+        ],
+        [
+          "APT4",
+          "10:50"
+        ],
+        [
+          "APT4",
+          "11:20"
+        ],
+        [
+          "APT4",
+          "11:50"
+        ],
+        [
+          "APT4",
+          "12:20"
+        ],
+        [
+          "APT4",
+          "12:50"
+        ],
+        [
+          "APT4",
+          "13:20"
+        ],
+        [
+          "APT4",
+          "13:50"
+        ],
+        [
+          "APT4",
+          "14:20"
+        ],
+        [
+          "APT4",
+          "14:50"
+        ],
+        [
+          "APT4",
+          "15:20"
+        ],
+        [
+          "APT4",
+          "15:50"
+        ],
+        [
+          "APT4",
+          "16:20"
+        ],
+        [
+          "APT4",
+          "16:50"
+        ],
+        [
+          "APT4",
+          "17:20"
+        ],
+        [
+          "APT4",
+          "17:50"
+        ],
+        [
+          "APT4",
+          "18:20"
+        ],
+        [
+          "APT4",
+          "18:50"
+        ],
+        [
+          "APT4",
+          "19:20"
+        ],
+        [
+          "APT4",
+          "19:50"
+        ],
+        [
+          "APT4",
+          "20:20"
+        ],
+        [
+          "APT4",
+          "20:50"
+        ],
+        [
+          "APT4",
+          "21:20"
+        ],
+        [
+          "APT4",
+          "21:50"
+        ],
+        [
+          "APT4",
+          "22:20"
+        ],
+        [
+          "APT4",
+          "22:50"
+        ],
+        [
+          "APT4",
+          "23:20"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://www.malpensashuttle.it/uploads/234718d6403a-051.-apt4-milano-centrale-malpensa-dal-16-dicembre-2026-ritorno.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano Lotto – Viale Vigliani (on request)",
+          45.4806,
+          9.1445
+        ],
+        [
+          "Milano – Viale Renato Serra (on request)",
+          45.4868,
+          9.1446
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        45,
+        55,
+        70
+      ],
+      "runs": [
+        [
+          "APT4",
+          "04:50"
+        ],
+        [
+          "APT4",
+          "05:20"
+        ],
+        [
+          "APT4",
+          "23:50"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://www.malpensashuttle.it/uploads/234718d6403a-051.-apt4-milano-centrale-malpensa-dal-16-dicembre-2026-ritorno.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-26",
+          "2026-12-25"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano Lotto – Viale Vigliani (on request)",
+          45.4806,
+          9.1445
+        ],
+        [
+          "Milano – Viale Renato Serra (on request)",
+          45.4868,
+          9.1446
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        45,
+        55,
+        70
+      ],
+      "runs": [
+        [
+          "APT4",
+          "00:20"
+        ],
+        [
+          "APT4",
+          "00:50"
+        ],
+        [
+          "APT4",
+          "01:20"
+        ]
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/Milano-Centrale-Bergamo-Orio-al-Serio-Airport_dal-9.11.2026.pdf",
+      "calendar": {
+        "from": "2026-11-09",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "BGY",
+          "00:55"
+        ],
+        [
+          "BGY",
+          "04:25"
+        ],
+        [
+          "BGY",
+          "05:25"
+        ],
+        [
+          "BGY",
+          "05:55"
+        ],
+        [
+          "BGY",
+          "06:25"
+        ],
+        [
+          "BGY",
+          "06:55"
+        ],
+        [
+          "BGY",
+          "07:25"
+        ],
+        [
+          "BGY",
+          "07:55"
+        ],
+        [
+          "BGY",
+          "08:25"
+        ],
+        [
+          "BGY",
+          "08:55"
+        ],
+        [
+          "BGY",
+          "09:25"
+        ],
+        [
+          "BGY",
+          "09:55"
+        ],
+        [
+          "BGY",
+          "10:25"
+        ],
+        [
+          "BGY",
+          "10:55"
+        ],
+        [
+          "BGY",
+          "11:25"
+        ],
+        [
+          "BGY",
+          "11:55"
+        ],
+        [
+          "BGY",
+          "12:25"
+        ],
+        [
+          "BGY",
+          "12:55"
+        ],
+        [
+          "BGY",
+          "13:25"
+        ],
+        [
+          "BGY",
+          "13:55"
+        ],
+        [
+          "BGY",
+          "14:25"
+        ],
+        [
+          "BGY",
+          "14:55"
+        ],
+        [
+          "BGY",
+          "15:25"
+        ],
+        [
+          "BGY",
+          "15:55"
+        ],
+        [
+          "BGY",
+          "16:25"
+        ],
+        [
+          "BGY",
+          "16:55"
+        ],
+        [
+          "BGY",
+          "17:25"
+        ],
+        [
+          "BGY",
+          "17:55"
+        ],
+        [
+          "BGY",
+          "18:25"
+        ],
+        [
+          "BGY",
+          "18:55"
+        ],
+        [
+          "BGY",
+          "19:25"
+        ],
+        [
+          "BGY",
+          "19:55"
+        ],
+        [
+          "BGY",
+          "20:25"
+        ],
+        [
+          "BGY",
+          "20:55"
+        ],
+        [
+          "BGY",
+          "21:25"
+        ],
+        [
+          "BGY",
+          "21:55"
+        ],
+        [
+          "BGY",
+          "22:25"
+        ],
+        [
+          "BGY",
+          "22:55"
+        ],
+        [
+          "BGY",
+          "23:25"
+        ],
+        [
+          "BGY",
+          "23:55"
+        ]
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/Milano-Centrale-Bergamo-Orio-al-Serio-Airport_dal-9.11.2026.pdf",
+      "calendar": {
+        "from": "2026-11-09",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "BGY",
+          "04:25"
+        ],
+        [
+          "BGY",
+          "04:55"
+        ],
+        [
+          "BGY",
+          "05:25"
+        ],
+        [
+          "BGY",
+          "05:55"
+        ],
+        [
+          "BGY",
+          "06:25"
+        ],
+        [
+          "BGY",
+          "06:55"
+        ],
+        [
+          "BGY",
+          "07:25"
+        ],
+        [
+          "BGY",
+          "07:55"
+        ],
+        [
+          "BGY",
+          "08:25"
+        ],
+        [
+          "BGY",
+          "08:55"
+        ],
+        [
+          "BGY",
+          "09:25"
+        ],
+        [
+          "BGY",
+          "09:55"
+        ],
+        [
+          "BGY",
+          "10:25"
+        ],
+        [
+          "BGY",
+          "10:55"
+        ],
+        [
+          "BGY",
+          "11:25"
+        ],
+        [
+          "BGY",
+          "11:55"
+        ],
+        [
+          "BGY",
+          "12:25"
+        ],
+        [
+          "BGY",
+          "12:55"
+        ],
+        [
+          "BGY",
+          "13:25"
+        ],
+        [
+          "BGY",
+          "13:55"
+        ],
+        [
+          "BGY",
+          "14:25"
+        ],
+        [
+          "BGY",
+          "14:55"
+        ],
+        [
+          "BGY",
+          "15:25"
+        ],
+        [
+          "BGY",
+          "15:55"
+        ],
+        [
+          "BGY",
+          "16:25"
+        ],
+        [
+          "BGY",
+          "16:55"
+        ],
+        [
+          "BGY",
+          "17:25"
+        ],
+        [
+          "BGY",
+          "17:55"
+        ],
+        [
+          "BGY",
+          "18:25"
+        ],
+        [
+          "BGY",
+          "18:55"
+        ],
+        [
+          "BGY",
+          "19:25"
+        ],
+        [
+          "BGY",
+          "19:55"
+        ],
+        [
+          "BGY",
+          "20:25"
+        ],
+        [
+          "BGY",
+          "20:55"
+        ],
+        [
+          "BGY",
+          "21:25"
+        ],
+        [
+          "BGY",
+          "21:55"
+        ],
+        [
+          "BGY",
+          "22:25"
+        ],
+        [
+          "BGY",
+          "22:55"
+        ],
+        [
+          "BGY",
+          "23:25"
+        ],
+        [
+          "BGY",
+          "23:55"
+        ]
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/Milano-Centrale-Milan-Linate-Airport.pdf",
+      "calendar": {
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Milano Lambrate",
+          45.485,
+          9.23694
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          "Stop 1"
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        25
+      ],
+      "runs": [
+        [
+          "LIN",
+          "07:30"
+        ],
+        [
+          "LIN",
+          "09:00"
+        ],
+        [
+          "LIN",
+          "10:00"
+        ],
+        [
+          "LIN",
+          "11:00"
+        ],
+        [
+          "LIN",
+          "12:00"
+        ],
+        [
+          "LIN",
+          "13:00"
+        ],
+        [
+          "LIN",
+          "14:00"
+        ],
+        [
+          "LIN",
+          "15:00"
+        ],
+        [
+          "LIN",
+          "16:00"
+        ],
+        [
+          "LIN",
+          "17:00"
+        ],
+        [
+          "LIN",
+          "18:00"
+        ],
+        [
+          "LIN",
+          "19:00"
+        ],
+        [
+          "LIN",
+          "20:00"
+        ],
+        [
+          "LIN",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/Milano-Centrale-Milan-Linate-Airport.pdf",
+      "calendar": {
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          "Stop 1"
+        ],
+        [
+          "Milano Lambrate",
+          45.485,
+          9.23694
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        25
+      ],
+      "runs": [
+        [
+          "LIN",
+          "09:00"
+        ],
+        [
+          "LIN",
+          "10:00"
+        ],
+        [
+          "LIN",
+          "11:00"
+        ],
+        [
+          "LIN",
+          "12:00"
+        ],
+        [
+          "LIN",
+          "13:00"
+        ],
+        [
+          "LIN",
+          "14:00"
+        ],
+        [
+          "LIN",
+          "15:00"
+        ],
+        [
+          "LIN",
+          "16:00"
+        ],
+        [
+          "LIN",
+          "17:00"
+        ],
+        [
+          "LIN",
+          "18:00"
+        ],
+        [
+          "LIN",
+          "19:00"
+        ],
+        [
+          "LIN",
+          "20:00"
+        ],
+        [
+          "LIN",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/Milano-Centrale-Milan-Linate-Airport.pdf",
+      "calendar": {
+        "from": "2026-12-21",
+        "to": "2026-12-27",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          "Stop 1"
+        ],
+        [
+          "Milano Lambrate",
+          45.485,
+          9.23694
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        25
+      ],
+      "runs": [
+        [
+          "LIN",
+          "22:30"
+        ]
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/Milano-Centrale-Milan-Linate-Airport.pdf",
+      "calendar": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Milano Lambrate",
+          45.485,
+          9.23694
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          "Stop 1"
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        25
+      ],
+      "runs": [
+        [
+          "LIN",
+          "06:45"
+        ],
+        [
+          "LIN",
+          "08:00"
+        ],
+        [
+          "LIN",
+          "09:30"
+        ],
+        [
+          "LIN",
+          "10:30"
+        ],
+        [
+          "LIN",
+          "11:30"
+        ],
+        [
+          "LIN",
+          "12:30"
+        ],
+        [
+          "LIN",
+          "13:30"
+        ],
+        [
+          "LIN",
+          "14:30"
+        ],
+        [
+          "LIN",
+          "15:30"
+        ],
+        [
+          "LIN",
+          "16:30"
+        ],
+        [
+          "LIN",
+          "17:30"
+        ],
+        [
+          "LIN",
+          "18:30"
+        ],
+        [
+          "LIN",
+          "19:30"
+        ],
+        [
+          "LIN",
+          "20:30"
+        ]
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/Milano-Centrale-Milan-Linate-Airport.pdf",
+      "calendar": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          "Stop 1"
+        ],
+        [
+          "Milano Lambrate",
+          45.485,
+          9.23694
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        25
+      ],
+      "runs": [
+        [
+          "LIN",
+          "08:30"
+        ],
+        [
+          "LIN",
+          "09:30"
+        ],
+        [
+          "LIN",
+          "10:30"
+        ],
+        [
+          "LIN",
+          "11:30"
+        ],
+        [
+          "LIN",
+          "12:30"
+        ],
+        [
+          "LIN",
+          "13:30"
+        ],
+        [
+          "LIN",
+          "14:30"
+        ],
+        [
+          "LIN",
+          "15:30"
+        ],
+        [
+          "LIN",
+          "16:30"
+        ],
+        [
+          "LIN",
+          "17:30"
+        ],
+        [
+          "LIN",
+          "18:30"
+        ],
+        [
+          "LIN",
+          "19:30"
+        ],
+        [
+          "LIN",
+          "20:30"
+        ],
+        [
+          "LIN",
+          "21:30"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://www.malpensashuttle.it/uploads/45d8d003f2de-002.-apt1-milano-linate-lampugnano-milano-malpensa-dal-16-dicembre-andata.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          "Bay 5"
+        ],
+        [
+          "Milano Cascina Gobba M2",
+          45.5074,
+          9.2612
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        40,
+        75,
+        85
+      ],
+      "runs": [
+        [
+          "APT1",
+          "08:45"
+        ],
+        [
+          "APT1",
+          "14:45"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://www.malpensashuttle.it/uploads/612ae3acbb67-002.-apt1-milano-linate-lampugnano-milano-malpensa-dal-16-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ],
+        [
+          "Milano Cascina Gobba M2",
+          45.5074,
+          9.2612
+        ],
+        [
+          "Milano Rogoredo – Largo Radaelli (on request)",
+          45.433,
+          9.2368
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          "Bay 5"
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        45,
+        75,
+        85,
+        100
+      ],
+      "runs": [
+        [
+          "APT1",
+          "12:15"
+        ]
+      ]
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "source": "https://www.malpensashuttle.it/uploads/612ae3acbb67-002.-apt1-milano-linate-lampugnano-milano-malpensa-dal-16-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2026-12-16",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ],
+        [
+          "Milano Cascina Gobba M2",
+          45.5074,
+          9.2612
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          "Bay 5"
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        45,
+        75,
+        85
+      ],
+      "runs": [
+        [
+          "APT1",
+          "17:10"
+        ]
+      ]
+    },
+    {
+      "op": "Terravision",
+      "source": "https://www.terravision.eu/airport_transfer/bus-bergamo-airport-milan/",
+      "calendar": {
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50
+      ],
+      "runs": [
+        [
+          "BGY",
+          "00:10"
+        ],
+        [
+          "BGY",
+          "00:40"
+        ],
+        [
+          "BGY",
+          "01:10"
+        ],
+        [
+          "BGY",
+          "01:40"
+        ],
+        [
+          "BGY",
+          "02:10"
+        ],
+        [
+          "BGY",
+          "02:40"
+        ],
+        [
+          "BGY",
+          "03:40"
+        ],
+        [
+          "BGY",
+          "05:10"
+        ],
+        [
+          "BGY",
+          "05:40"
+        ],
+        [
+          "BGY",
+          "06:10"
+        ],
+        [
+          "BGY",
+          "06:40"
+        ],
+        [
+          "BGY",
+          "07:10"
+        ],
+        [
+          "BGY",
+          "07:40"
+        ],
+        [
+          "BGY",
+          "08:10"
+        ],
+        [
+          "BGY",
+          "08:40"
+        ],
+        [
+          "BGY",
+          "09:10"
+        ],
+        [
+          "BGY",
+          "09:40"
+        ],
+        [
+          "BGY",
+          "10:10"
+        ],
+        [
+          "BGY",
+          "10:40"
+        ],
+        [
+          "BGY",
+          "11:10"
+        ],
+        [
+          "BGY",
+          "11:40"
+        ],
+        [
+          "BGY",
+          "12:10"
+        ],
+        [
+          "BGY",
+          "12:40"
+        ],
+        [
+          "BGY",
+          "13:10"
+        ],
+        [
+          "BGY",
+          "13:40"
+        ],
+        [
+          "BGY",
+          "14:10"
+        ],
+        [
+          "BGY",
+          "14:40"
+        ],
+        [
+          "BGY",
+          "15:10"
+        ],
+        [
+          "BGY",
+          "15:40"
+        ],
+        [
+          "BGY",
+          "16:10"
+        ],
+        [
+          "BGY",
+          "16:40"
+        ],
+        [
+          "BGY",
+          "17:10"
+        ],
+        [
+          "BGY",
+          "17:40"
+        ],
+        [
+          "BGY",
+          "18:10"
+        ],
+        [
+          "BGY",
+          "18:40"
+        ],
+        [
+          "BGY",
+          "19:10"
+        ],
+        [
+          "BGY",
+          "19:40"
+        ],
+        [
+          "BGY",
+          "20:10"
+        ],
+        [
+          "BGY",
+          "20:40"
+        ],
+        [
+          "BGY",
+          "21:10"
+        ],
+        [
+          "BGY",
+          "21:40"
+        ],
+        [
+          "BGY",
+          "22:10"
+        ],
+        [
+          "BGY",
+          "22:40"
+        ],
+        [
+          "BGY",
+          "23:10"
+        ],
+        [
+          "BGY",
+          "23:40"
+        ]
+      ],
+      "estimatedArrival": true
+    },
+    {
+      "op": "Terravision",
+      "source": "https://www.terravision.eu/airport_transfer/bus-bergamo-airport-milan/",
+      "calendar": {
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50
+      ],
+      "runs": [
+        [
+          "BGY",
+          "00:10"
+        ],
+        [
+          "BGY",
+          "01:40"
+        ],
+        [
+          "BGY",
+          "02:10"
+        ],
+        [
+          "BGY",
+          "02:40"
+        ],
+        [
+          "BGY",
+          "03:00"
+        ],
+        [
+          "BGY",
+          "03:20"
+        ],
+        [
+          "BGY",
+          "03:40"
+        ],
+        [
+          "BGY",
+          "04:10"
+        ],
+        [
+          "BGY",
+          "04:40"
+        ],
+        [
+          "BGY",
+          "05:10"
+        ],
+        [
+          "BGY",
+          "05:40"
+        ],
+        [
+          "BGY",
+          "06:10"
+        ],
+        [
+          "BGY",
+          "06:40"
+        ],
+        [
+          "BGY",
+          "07:10"
+        ],
+        [
+          "BGY",
+          "07:40"
+        ],
+        [
+          "BGY",
+          "08:10"
+        ],
+        [
+          "BGY",
+          "08:40"
+        ],
+        [
+          "BGY",
+          "09:10"
+        ],
+        [
+          "BGY",
+          "09:40"
+        ],
+        [
+          "BGY",
+          "10:10"
+        ],
+        [
+          "BGY",
+          "10:40"
+        ],
+        [
+          "BGY",
+          "11:10"
+        ],
+        [
+          "BGY",
+          "11:40"
+        ],
+        [
+          "BGY",
+          "12:10"
+        ],
+        [
+          "BGY",
+          "12:40"
+        ],
+        [
+          "BGY",
+          "13:10"
+        ],
+        [
+          "BGY",
+          "13:40"
+        ],
+        [
+          "BGY",
+          "14:10"
+        ],
+        [
+          "BGY",
+          "14:40"
+        ],
+        [
+          "BGY",
+          "15:10"
+        ],
+        [
+          "BGY",
+          "15:40"
+        ],
+        [
+          "BGY",
+          "16:10"
+        ],
+        [
+          "BGY",
+          "16:40"
+        ],
+        [
+          "BGY",
+          "17:10"
+        ],
+        [
+          "BGY",
+          "17:40"
+        ],
+        [
+          "BGY",
+          "18:10"
+        ],
+        [
+          "BGY",
+          "18:40"
+        ],
+        [
+          "BGY",
+          "19:10"
+        ],
+        [
+          "BGY",
+          "19:40"
+        ],
+        [
+          "BGY",
+          "20:10"
+        ],
+        [
+          "BGY",
+          "20:40"
+        ],
+        [
+          "BGY",
+          "21:10"
+        ],
+        [
+          "BGY",
+          "21:40"
+        ],
+        [
+          "BGY",
+          "22:10"
+        ],
+        [
+          "BGY",
+          "22:40"
+        ],
+        [
+          "BGY",
+          "23:10"
+        ],
+        [
+          "BGY",
+          "23:40"
+        ]
+      ],
+      "estimatedArrival": true
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "04:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "07:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "08:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        140
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "09:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        140
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "10:45"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "11:45"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "13:45"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        140
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "15:45"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        140
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "17:15"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "19:45"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "21:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "22:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "00:00"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        130
+      ],
+      "runs": [
+        [
+          "Malpensa – Torino",
+          "01:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "01:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "02:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "04:15"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "06:00"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "07:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "09:00"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        130,
+        135
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "10:45"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        130,
+        135
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "11:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        130,
+        135
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "12:25"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "14:30"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        130,
+        135
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "16:25"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        130,
+        135
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "19:00"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "21:00"
+        ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-da-malpensa-torino",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Torino Lingotto – Via Mario Pannunzio",
+          45.02667,
+          7.65694
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        125,
+        130
+      ],
+      "runs": [
+        [
+          "Torino – Malpensa",
+          "22:30"
+        ]
+      ]
+    },
+    {
+      "op": "Terravision",
+      "source": "https://www.terravision.eu/airport_transfer/busmalpensa-airport-milan/",
+      "calendar": {
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "weekdays": [
+          2
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046
+        ]
+      ],
+      "offsets": [
+        0,
+        45
+      ],
+      "runs": [
+        [
+          "MXP",
+          "00:10"
+        ],
+        [
+          "MXP",
+          "00:40"
+        ],
+        [
+          "MXP",
+          "01:10"
+        ],
+        [
+          "MXP",
+          "01:40"
+        ],
+        [
+          "MXP",
+          "02:00"
+        ],
+        [
+          "MXP",
+          "05:10"
+        ],
+        [
+          "MXP",
+          "06:10"
+        ],
+        [
+          "MXP",
+          "07:10"
+        ],
+        [
+          "MXP",
+          "07:40"
+        ],
+        [
+          "MXP",
+          "08:10"
+        ],
+        [
+          "MXP",
+          "08:40"
+        ],
+        [
+          "MXP",
+          "09:10"
+        ],
+        [
+          "MXP",
+          "09:40"
+        ],
+        [
+          "MXP",
+          "10:10"
+        ],
+        [
+          "MXP",
+          "10:40"
+        ],
+        [
+          "MXP",
+          "11:10"
+        ],
+        [
+          "MXP",
+          "11:40"
+        ],
+        [
+          "MXP",
+          "12:10"
+        ],
+        [
+          "MXP",
+          "12:40"
+        ],
+        [
+          "MXP",
+          "13:10"
+        ],
+        [
+          "MXP",
+          "13:40"
+        ],
+        [
+          "MXP",
+          "14:10"
+        ],
+        [
+          "MXP",
+          "14:40"
+        ],
+        [
+          "MXP",
+          "15:10"
+        ],
+        [
+          "MXP",
+          "15:40"
+        ],
+        [
+          "MXP",
+          "16:10"
+        ],
+        [
+          "MXP",
+          "16:40"
+        ],
+        [
+          "MXP",
+          "17:10"
+        ],
+        [
+          "MXP",
+          "17:40"
+        ],
+        [
+          "MXP",
+          "18:10"
+        ],
+        [
+          "MXP",
+          "18:40"
+        ],
+        [
+          "MXP",
+          "19:10"
+        ],
+        [
+          "MXP",
+          "19:40"
+        ],
+        [
+          "MXP",
+          "20:10"
+        ],
+        [
+          "MXP",
+          "20:40"
+        ],
+        [
+          "MXP",
+          "21:10"
+        ],
+        [
+          "MXP",
+          "21:40"
+        ],
+        [
+          "MXP",
+          "22:10"
+        ],
+        [
+          "MXP",
+          "22:40"
+        ],
+        [
+          "MXP",
+          "23:10"
+        ],
+        [
+          "MXP",
+          "23:40"
+        ]
+      ],
+      "estimatedArrival": true,
+      "kind": "published"
+    },
+    {
+      "op": "Terravision",
+      "source": "https://www.terravision.eu/airport_transfer/busmalpensa-airport-milan/",
+      "calendar": {
+        "from": "2026-12-22",
+        "to": "2026-12-22",
+        "weekdays": [
+          2
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128
+        ]
+      ],
+      "offsets": [
+        0,
+        45
+      ],
+      "runs": [
+        [
+          "MXP",
+          "00:00"
+        ],
+        [
+          "MXP",
+          "00:30"
+        ],
+        [
+          "MXP",
+          "03:30"
+        ],
+        [
+          "MXP",
+          "04:30"
+        ],
+        [
+          "MXP",
+          "05:30"
+        ],
+        [
+          "MXP",
+          "06:00"
+        ],
+        [
+          "MXP",
+          "06:30"
+        ],
+        [
+          "MXP",
+          "07:00"
+        ],
+        [
+          "MXP",
+          "07:30"
+        ],
+        [
+          "MXP",
+          "08:00"
+        ],
+        [
+          "MXP",
+          "08:30"
+        ],
+        [
+          "MXP",
+          "09:00"
+        ],
+        [
+          "MXP",
+          "09:30"
+        ],
+        [
+          "MXP",
+          "10:00"
+        ],
+        [
+          "MXP",
+          "10:30"
+        ],
+        [
+          "MXP",
+          "11:00"
+        ],
+        [
+          "MXP",
+          "11:30"
+        ],
+        [
+          "MXP",
+          "12:00"
+        ],
+        [
+          "MXP",
+          "12:30"
+        ],
+        [
+          "MXP",
+          "13:00"
+        ],
+        [
+          "MXP",
+          "13:30"
+        ],
+        [
+          "MXP",
+          "14:00"
+        ],
+        [
+          "MXP",
+          "14:30"
+        ],
+        [
+          "MXP",
+          "15:00"
+        ],
+        [
+          "MXP",
+          "15:30"
+        ],
+        [
+          "MXP",
+          "16:00"
+        ],
+        [
+          "MXP",
+          "16:30"
+        ],
+        [
+          "MXP",
+          "17:00"
+        ],
+        [
+          "MXP",
+          "17:30"
+        ],
+        [
+          "MXP",
+          "18:00"
+        ],
+        [
+          "MXP",
+          "18:30"
+        ],
+        [
+          "MXP",
+          "19:00"
+        ],
+        [
+          "MXP",
+          "19:30"
+        ],
+        [
+          "MXP",
+          "20:00"
+        ],
+        [
+          "MXP",
+          "20:30"
+        ],
+        [
+          "MXP",
+          "21:00"
+        ],
+        [
+          "MXP",
+          "21:30"
+        ],
+        [
+          "MXP",
+          "22:00"
+        ],
+        [
+          "MXP",
+          "22:30"
+        ],
+        [
+          "MXP",
+          "23:00"
+        ],
+        [
+          "MXP",
+          "23:30"
+        ]
+      ],
+      "estimatedArrival": true,
+      "kind": "published"
+    },
+    {
+      "op": "Caronte",
+      "source": "https://www.malpensabusexpress.it/en/",
+      "calendar": {
+        "from": "2026-12-27",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Milano – Lotto",
+          45.4792,
+          9.1446,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6291,
+          8.7118,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "Malpensa Bus Express",
+          "03:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "07:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "08:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "09:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "10:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "13:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "14:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "14:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "15:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "16:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "17:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "17:35"
+        ],
+        [
+          "Malpensa Bus Express",
+          "18:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "23:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "24:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "25:05"
+        ]
+      ]
+    },
+    {
+      "op": "Caronte",
+      "source": "https://www.malpensabusexpress.it/en/",
+      "calendar": {
+        "from": "2026-12-27",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6291,
+          8.7118,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "Malpensa Bus Express",
+          "06:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "07:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "08:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "09:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "10:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "11:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "12:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "13:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "15:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "16:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "19:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "20:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "21:05"
+        ],
+        [
+          "Malpensa Bus Express",
+          "22:05"
+        ]
+      ]
+    },
+    {
+      "op": "Caronte",
+      "source": "https://www.malpensabusexpress.it/en/",
+      "calendar": {
+        "from": "2026-12-27",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6291,
+          8.7118,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          "Gate 7"
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        70
+      ],
+      "runs": [
+        [
+          "Malpensa Bus Express",
+          "04:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "07:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "08:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "09:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "09:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "10:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "10:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "11:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "11:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "12:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "12:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "13:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "14:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "15:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "15:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "16:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "16:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "17:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "17:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "18:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "18:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "19:15"
+        ],
+        [
+          "Malpensa Bus Express",
+          "19:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "20:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "21:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "22:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "23:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "24:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "25:45"
+        ],
+        [
+          "Malpensa Bus Express",
+          "26:45"
         ]
       ]
     }
