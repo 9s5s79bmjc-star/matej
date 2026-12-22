@@ -92,7 +92,10 @@ const DIRECT_BOOKING_DATE='2026-12-22';
 const DIRECT_BOOKING_AUDIT={
   outbound:[450,480,540,570,600,660,720,780,840,870,900,930,960,990,1020,1050,1080,1140,1170,1200,1260,1380],
   inbound:[450,480,510,540,570,600,660,720,780,840,870,900,960,990,1020,1080,1110,1140,1200],
-  budapest:[570,1380]
+  budapest:[570,1380],
+  brno:[480,600,780,840,960,1020,1140,1200],
+  airportBrno:[660,780,885,1140],
+  vienna:[[660,950],[900,1180],[1080,1350]]
 };
 function officialAudit(t,date){
  if(date!==DIRECT_BOOKING_DATE)return false;
@@ -102,7 +105,24 @@ function officialAudit(t,date){
  return t.manualSupport===true||
  pair(/Praha.*Černý Most/i,/Liberec.*Fügnerova/i,DIRECT_BOOKING_AUDIT.outbound,65)||
  pair(/Liberec.*Fügnerova/i,/Praha.*Černý Most/i,DIRECT_BOOKING_AUDIT.inbound,65)||
- pair(/Praha.*Florenc/i,/Budapest.*Népliget/i,DIRECT_BOOKING_AUDIT.budapest,425);
+ pair(/Praha.*Florenc/i,/Budapest.*Népliget/i,DIRECT_BOOKING_AUDIT.budapest,425)||
+ pair(/Praha.*Florenc/i,/Brno.*GRAND/i,DIRECT_BOOKING_AUDIT.brno,175)||
+ pair(/Praha.*Florenc/i,/Brno.*GRAND/i,[570,900,1080,1380],150)||
+ pair(/Praha.*Letiště/i,/Brno.*GRAND/i,DIRECT_BOOKING_AUDIT.airportBrno,145)||
+ pair(/Praha.*Letiště/i,/Brno.*GRAND/i,[1350],160)||
+ DIRECT_BOOKING_AUDIT.vienna.some(([m,n])=>has(/Praha.*Florenc/i,m,2)&&has(/Wien.*Hbf/i,n,1));
+}
+function correctVerifiedAirport(result,date){
+ if(date!==DIRECT_BOOKING_DATE)return;
+ // Booking detail gives the same nonstop airport→Brno service fifteen minutes
+ // earlier than the CIS timetable. Keep a single service on this date.
+ const same=(t,m,n)=>t.stops.length===2&&/Praha.*Letiště/i.test(t.stops[0][0])&&/Brno.*GRAND/i.test(t.stops[1][0])&&t.stops[0][2]===m*60&&t.stops[1][1]===n*60;
+ const newTime=result.find(t=>same(t,885,1030));
+ if(newTime)return;
+ const i=result.findIndex(t=>same(t,900,1045));
+ if(i<0)return;
+ const old=result[i];
+ result[i]={...old,stops:old.stops.map(s=>{const p=s.slice();p[1]-=900;p[2]-=900;return p}),reservation:true,_basis:'čas opraven podle rezervací RegioJet',_snapshot:'2026-12-22T07:04:00+01:00'};
 }
 function addVerifiedSupport(result,date){
  if(date!==DIRECT_BOOKING_DATE)return;
@@ -111,10 +131,12 @@ function addVerifiedSupport(result,date){
  const expected=[[/Praha.*Florenc/i,1380],[/Brno.*GRAND/i,1530],[/Bratislava.*(?:AS|Nivy)/i,1635],[/Budapest.*Kelenföld/i,1785],[/Budapest.*Népliget/i,1805]];
  const matched=t=>expected.every(([p,m])=>t.stops.some(s=>p.test(s[0])&&s[1]===m*60&&s[2]===m*60));
  if(result.some(t=>t.support&&matched(t)))return;
+ const matchingSupport=result.findIndex(t=>t.support&&expected[0][0].test(t.stops[0][0])&&t.stops[0][2]===1380*60&&expected.at(-1)[0].test(t.stops.at(-1)[0])&&t.stops.at(-1)[1]===1805*60);
  const regular=result.find(t=>!t.support&&matched(t));
  if(!regular)return;
  const stops=expected.map(([p,m])=>regular.stops.find(s=>p.test(s[0])&&s[1]===m*60).slice());
- result.push({...regular,id:'RJ-SUPPORT-2026-12-22-000038-2300',name:'000038 · posilový',source:'reservation',stops,days:[0],reservation:true,manualSupport:true,support:true,partial:false,_snapshot:'2026-12-22T07:01:00+01:00',_basis:'ověřeno přímo v rezervacích RegioJet'});
+ const extra={...regular,id:matchingSupport>=0?result[matchingSupport].id:'RJ-SUPPORT-2026-12-22-000038-2300',name:'000038 · posilový',source:'reservation',stops,reservation:true,manualSupport:true,support:true,partial:false,_snapshot:'2026-12-22T07:01:00+01:00',_basis:'ověřeno přímo v rezervacích RegioJet'};
+ if(matchingSupport>=0)result[matchingSupport]=extra;else result.push(extra);
 }
 
 function compose(fresh,verified,now=Date.now()/1000){
@@ -151,6 +173,7 @@ function compose(fresh,verified,now=Date.now()/1000){
    }
    for(const v of old)if(!v._replaced)result.push(v);
   }
+  correctVerifiedAirport(result,date);
   addVerifiedSupport(result,date);
   for(const t of result)if(officialAudit(t,date))t.directBookingDate=date;
   const unique=[],ids=new Set();
