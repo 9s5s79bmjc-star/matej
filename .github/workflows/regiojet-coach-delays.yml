@@ -1,0 +1,35 @@
+name: Refresh RegioJet coach delays
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'regiojet-bus/delays.py'
+      - '.github/workflows/regiojet-coach-delays.yml'
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: regiojet-coach-delay-snapshot
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: regiojet-bus
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 regiojet-bus/delays.py
+      - name: Save fresh public board observations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add regiojet-bus/delays.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh RegioJet coach delay observations"
+          git pull --rebase
+          git push
