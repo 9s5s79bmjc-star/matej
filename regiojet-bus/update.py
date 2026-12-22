@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 from reservations import download as download_reservations, get as reservation_get, download_extra
 from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_shapes, booking_groups
-from road_shapes import apply_cache
+from road_shapes import apply_cache, shape_matches_stops, clear_shape
 from source_coverage import audit as audit_source_coverage
 from official_coach_timetables import download as download_official_coach, merge as merge_official_coach, canonical209, supplement_platforms
 from coach_boards import download as download_coach_boards, merge as merge_coach_boards
@@ -225,6 +225,17 @@ def main():
         dataset["feeds"].append({"key":"support_bookings","label":"RegioJet – posilové autobusy z rezervací","url":"https://regiojet.cz/","ok":support_stats["support_unresolved"]==0,**support_stats})
         print("Support coaches:",support_stats)
     dataset["road_geometry"]=apply_cache(dataset)
+    # Keep every timetable journey even if a cached route does not fit its final
+    # stops. This is a geometry quality check, not a bypass of data validation.
+    invalid_final=0
+    for t in dataset["trips"]:
+        shape=t.get("shape")
+        if "shapeRef" in t:
+            ref=t["shapeRef"]; shared=dataset.get("shapes",[])
+            shape=shared[ref] if isinstance(ref,int) and 0<=ref<len(shared) else None
+        if ("shapeRef" in t or shape) and not shape_matches_stops(shape,t["stops"]):
+            clear_shape(t);invalid_final+=len(t["days"])
+    dataset["road_geometry"]["final_geometry_removed"]=invalid_final
     print("Cached road geometry:",dataset["road_geometry"])
     dataset["last_service_day"]=max(day for trip in dataset["trips"] for day in trip["days"])
     compress_shapes(dataset)
