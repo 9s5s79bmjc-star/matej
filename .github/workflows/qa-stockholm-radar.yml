@@ -1,0 +1,51 @@
+name: Check published Stockholm radar
+on:
+  push:
+    branches:
+      - qa-stockholm-radar
+    paths:
+      - '.github/workflows/qa-stockholm-radar.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check public website and data
+        run: |
+          curl -fsSL --retry 2 --max-time 60 https://9s5s79bmjc-star.github.io/matej/stockholm-radar.html -o /tmp/stockholm.html
+          grep -q 'Stockholm' /tmp/stockholm.html
+          echo "PUBLIC HTML OK"
+      - name: Install browser test
+        run: |
+          cd /tmp
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Check mobile map and vehicle movement
+        run: |
+          cd /tmp
+          cat > radar-test.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2});
+            page.on('pageerror',e=>console.log('PAGE ERROR '+e.message));
+            page.on('requestfailed',r=>console.log('REQUEST FAILED '+r.url()+' '+r.failure()?.errorText));
+            await page.goto('https://9s5s79bmjc-star.github.io/matej/stockholm-radar.html',{waitUntil:'domcontentloaded',timeout:60000});
+            await page.waitForFunction(()=>typeof data!=='undefined'&&data!==null&&typeof dots!=='undefined'&&dots.size>0,{},{timeout:125000});
+            const info=await page.evaluate(()=>({status:document.querySelector('#status').innerText,trips:data.trips.length,stops:Object.keys(data.stops).length,activeInView:dots.size,controls:document.querySelectorAll('button,select,input').length,clock:getClock()}));
+            console.log('MAP LOADED '+JSON.stringify(info));
+            if(info.controls!==0)throw Error('Unexpected filters or controls');
+            const before=await page.evaluate(()=>Array.from(dots.entries()).map(([id,m])=>[id,m.getLatLng().lat,m.getLatLng().lng]));
+            await page.waitForTimeout(6500);
+            const moved=await page.evaluate(old=>old.filter(([id,lat,lng])=>{const m=dots.get(id);if(!m)return false;const p=m.getLatLng();return Math.abs(p.lat-lat)+Math.abs(p.lng-lng)>0.000001}).length,before);
+            console.log('MOVING VEHICLE DOTS '+moved+' of '+before.length);
+            if(!moved)throw Error('No visible movement');
+            const pos=await page.evaluate(()=>{for(const m of dots.values()){const q=map.latLngToContainerPoint(m.getLatLng());if(q.x>30&&q.x<360&&q.y>100&&q.y<780)return {x:q.x,y:q.y}}return null});
+            if(pos){await page.touchscreen.tap(pos.x,pos.y);await page.waitForFunction(()=>!!document.querySelector('.leaflet-popup-content'),{},{timeout:10000});console.log('DETAIL POPUP '+(await page.locator('.leaflet-popup-content').innerText()).slice(0,250).replace(/\n/g,' | '));}
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node radar-test.cjs
