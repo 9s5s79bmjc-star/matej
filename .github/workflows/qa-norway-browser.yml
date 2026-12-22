@@ -1,0 +1,52 @@
+name: Browser test Norway radar
+on:
+  push:
+    paths:
+      - '.github/workflows/qa-norway-browser.yml'
+    branches: [qa-norway-radar]
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - run: npm install playwright && npx playwright install --with-deps chromium
+      - name: Wait for published page and timetable
+        run: |
+          for i in $(seq 1 50); do
+            if curl -fsS https://9s5s79bmjc-star.github.io/matej/norsko-radar.html | grep -q 'norsko-radar.js' && curl -fsSI https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/norsko-data/timetable.json.gz | grep -q '200'; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: Check real map, moving markers, booking and Oslo/Svalbard views
+        run: |
+          cat > test.cjs <<'EOF'
+          const {chromium}=require('playwright');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const page=await browser.newPage({viewport:{width:412,height:850}});
+            page.on('pageerror', e=>console.log('PAGE ERROR:', e.message));
+            page.on('console',m=>{if(m.type()==='warning'||m.type()==='error')console.log(m.type(),m.text().slice(0,300))});
+            const url='https://9s5s79bmjc-star.github.io/matej/norsko-radar.html';
+            await page.goto(url,{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>typeof planned!=='undefined'&&data&&planned.size>0,{},{timeout:120000});
+            await page.waitForFunction(()=>liveOK&&live.size>0,{},{timeout:60000});
+            const first=await page.evaluate(()=>({gps:live.size,planned:planned.size,trips:data.trips.length,stops:Object.keys(data.stops).length,routes:Object.keys(data.routes).length,booking:Object.keys(data.booking).length,buttons:document.querySelectorAll('button').length,positions:[...planned].map(([k,e])=>[k,e.marker.getLatLng().lat,e.marker.getLatLng().lng])}));
+            console.log('COVERAGE',JSON.stringify({...first,positions:undefined}));
+            await page.waitForTimeout(6000);
+            const moved=await page.evaluate(old=>old.filter(([k,a,b])=>{const p=planned.get(k)?.marker.getLatLng();return p&&(Math.abs(p.lat-a)+Math.abs(p.lng-b)>0.0000001)}).length,first.positions);
+            console.log('Moved estimated vehicles',moved);assert(moved>0);
+            await page.evaluate(()=>[...planned.values()][0].marker.openPopup());
+            const popup=await page.locator('.leaflet-popup-content').innerText();console.log('Popup',popup.slice(0,300));assert(popup.includes('rezervace'));assert(popup.includes('Zastávky'));
+            assert.equal(first.buttons,0);
+            await page.goto(url+'?view=oslo',{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>typeof map!=='undefined'&&map.getZoom()===12);
+            console.log('Oslo view OK');
+            await page.goto(url+'?view=svalbard',{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(()=>typeof svLayer!=='undefined'&&svLayer.getLayers().length>=2);
+            await page.evaluate(()=>svLayer.getLayers()[0].openPopup());
+            const sv=await page.locator('.leaflet-popup-content').innerText();assert(sv.includes('Svalbard Buss'));console.log('Svalbard popup OK',sv.slice(0,300));
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node test.cjs
