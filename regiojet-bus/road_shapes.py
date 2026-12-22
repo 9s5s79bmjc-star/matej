@@ -99,6 +99,10 @@ def apply_cache(dataset):
     cache=read_cache();matched=0;patterns=set();rejected=0
     for t in dataset["trips"]:
         if t["type"]!="bus":continue
+        # Calendar splits can share mutable stop rows across trip variants.
+        # Distances belong to an individual itinerary: isolate rows before
+        # clearing or replacing geometry so another date cannot corrupt them.
+        t["stops"]=[list(s) for s in t["stops"]]
         if t.get("shape"):
             if shape_matches_stops(t["shape"],t["stops"]):continue
             rejected+=len(t["days"]);clear_shape(t)
