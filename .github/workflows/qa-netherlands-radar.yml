@@ -1,0 +1,49 @@
+name: Check Netherlands public sources
+on:
+  push:
+    branches: [qa-netherlands-radar]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - run: pip install gtfs-realtime-bindings
+      - name: Verify OVapi feeds and CORS
+        run: |
+          python - <<'PY'
+          import urllib.request,time,collections
+          from google.transit import gtfs_realtime_pb2 as g
+          for folder in ['new','nl']:
+              for name in ['vehiclePositions.pb','tripUpdates.pb','trainUpdates.pb']:
+                  try:
+                      url=f'https://gtfs.ovapi.nl/{folder}/{name}'
+                      req=urllib.request.Request(url,headers={'Origin':'https://9s5s79bmjc-star.github.io','User-Agent':'Matej transport radar'})
+                      with urllib.request.urlopen(req,timeout=30) as r:
+                          feed=g.FeedMessage.FromString(r.read())
+                          print(folder,name,'entities',len(feed.entity),'age sec',round(time.time()-feed.header.timestamp),'CORS',r.headers.get('Access-Control-Allow-Origin'))
+                          print('types',collections.Counter('vehicle' if e.HasField('vehicle') else 'update' if e.HasField('trip_update') else 'other' for e in feed.entity))
+                  except Exception as e: print(folder,name,'ERROR',e)
+          PY
+      - name: Install browser
+        run: npm install playwright && npx playwright install --with-deps chromium
+      - name: Wait for published radar and timetable
+        run: |
+          for i in $(seq 1 50); do
+            if curl -fsS https://9s5s79bmjc-star.github.io/matej/nizozemsko-radar.html | grep -q 'nizozemsko-radar.js' && curl -fsSI https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/nizozemsko-data/timetable.json.gz | grep -q '200'; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: Test moving dots and trip popup
+        run: |
+          cat > test.cjs <<'EOF'
+          const {chromium}=require('playwright');const assert=require('node:assert/strict');
+          (async()=>{const b=await chromium.launch({headless:true});const p=await b.newPage({viewport:{width:414,height:850}});
+          p.on('pageerror',e=>console.log('PAGE ERROR',e.message));
+          await p.goto('https://9s5s79bmjc-star.github.io/matej/nizozemsko-radar.html?v=20261222-1',{waitUntil:'domcontentloaded'});
+          await p.waitForFunction(()=>typeof planned!=='undefined'&&data&&planned.size>0,{},{timeout:180000});
+          const a=await p.evaluate(()=>({gps:gps.size,updates:updates.size,planned:planned.size,trips:data.trips.length,stops:Object.keys(data.stops).length,routes:Object.keys(data.routes).length,buttons:document.querySelectorAll('button').length,pos:[...planned].map(([k,e])=>[k,e.marker.getLatLng().lat,e.marker.getLatLng().lng]),status:document.querySelector('#status').textContent}));console.log('COVERAGE',JSON.stringify({...a,pos:undefined}));
+          await p.waitForTimeout(6000);const n=await p.evaluate(old=>old.filter(([k,x,y])=>{const q=planned.get(k)?.marker.getLatLng();return q&&Math.abs(q.lat-x)+Math.abs(q.lng-y)>1e-7}).length,a.pos);console.log('MOVED',n);assert(n>0);assert(a.buttons===0);
+          await p.evaluate(()=>{[...planned.values()][0].marker.openPopup()});const text=await p.locator('.leaflet-popup-content').innerText();console.log('POPUP',text.slice(0,350));assert(text.includes('rezervace')&&text.includes('Zastávky'));
+          await b.close()})().catch(e=>{console.error(e);process.exit(1)});
+          EOF
+          node test.cjs
