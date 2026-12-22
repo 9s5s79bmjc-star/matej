@@ -1,0 +1,38 @@
+name: Netherlands timetable
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 4 * * *'
+  push:
+    paths:
+      - '.github/workflows/nizozemsko-radar.yml'
+      - 'scripts/import-nizozemsko.py'
+permissions:
+  contents: write
+concurrency:
+  group: netherlands-timetable
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/import-nizozemsko.py
+            /nizozemsko-data/
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/import-nizozemsko.py
+      - name: Save daily public timetable
+        run: |
+          git config user.name "radar-data"
+          git config user.email "radar-data@users.noreply.github.com"
+          git add nizozemsko-data/timetable.json.gz
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Netherlands public timetable"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1
