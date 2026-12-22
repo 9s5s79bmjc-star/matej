@@ -218,7 +218,13 @@ def main():
     print("Source coverage:",source_stats)
     if unmatched_source:raise SystemExit("Unverified dropped source journeys; old snapshot remains intact: "+str(unmatched_source[:8]))
     dataset["source_coverage"]=source_stats
-    # Add genuine support coaches after regular-service matching, so routine\n    # matching/deduplication cannot collapse them into the scheduled coach.\n    if loc:\n        support_stats=add_support_buses(dataset,list(sections)+list(extra),loc)\n        dataset["feeds"].append({"key":"support_bookings","label":"RegioJet – posilové autobusy z rezervací","url":"https://regiojet.cz/","ok":support_stats["support_unresolved"]==0,**support_stats})\n        print("Support coaches:",support_stats)\n    dataset["road_geometry"]=apply_cache(dataset)
+    # Add genuine support coaches after regular-service matching, so routine
+    # matching/deduplication cannot collapse them into the scheduled coach.
+    if loc:
+        support_stats=add_support_buses(dataset,list(sections)+list(extra),loc)
+        dataset["feeds"].append({"key":"support_bookings","label":"RegioJet – posilové autobusy z rezervací","url":"https://regiojet.cz/","ok":support_stats["support_unresolved"]==0,**support_stats})
+        print("Support coaches:",support_stats)
+    dataset["road_geometry"]=apply_cache(dataset)
     print("Cached road geometry:",dataset["road_geometry"])
     dataset["last_service_day"]=max(day for trip in dataset["trips"] for day in trip["days"])
     compress_shapes(dataset)
