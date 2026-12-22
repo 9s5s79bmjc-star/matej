@@ -1,0 +1,47 @@
+name: Preserve verified RegioJet BUS timetable
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 5 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: regiojet-verified-v2
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /regiojet-bus/data.js
+            /regiojet-bus-v2-verified.js
+          sparse-checkout-cone-mode: false
+      - run: |
+          python3 - <<'PY'
+          import json, gzip, base64
+          from pathlib import Path
+          source=Path('regiojet-bus/data.js')
+          target=Path('regiojet-bus-v2-verified.js')
+          def read(p, prefix):
+              return json.loads(gzip.decompress(base64.b64decode(json.loads(p.read_text().strip().removeprefix(prefix).removesuffix(';')))))
+          d=read(source,'window.RJ_DATA_GZ=')
+          old=read(target,'window.RJ_VERIFIED_GZ=')
+          f={x['key']:x for x in d['feeds']}
+          required=('czbus','skbus','reservation','official_timetable','intermediate_bookings','coach_boards')
+          good=all(f.get(k,{}).get('ok') for k in required) and not f.get('reservation',{}).get('failed') and d.get('source_coverage',{}).get('unmatched')==0
+          if not good:
+              print('Partial official source refresh; retain independently verified snapshot')
+          elif d['generated']>old['generated']:
+              target.write_text(source.read_text().replace('window.RJ_DATA_GZ=','window.RJ_VERIFIED_GZ=',1))
+              print('Verified newer reservation and timetable evidence:',d['generated'])
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add regiojet-bus-v2-verified.js
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Preserve fully verified RegioJet bus schedule and booking evidence"
+          git pull --rebase
+          git push
