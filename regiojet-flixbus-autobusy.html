@@ -22,7 +22,7 @@
 
 #combined-status{position:absolute;z-index:500;top:max(8px,env(safe-area-inset-top));left:8px;max-width:min(340px,calc(100% - 16px));pointer-events:none;background:rgba(255,255,255,.94);border:1px solid #d5dad4;border-radius:9px;padding:7px 10px;box-shadow:0 2px 6px #0001;font:11px/1.35 system-ui;color:#58615b}#combined-status strong{font-size:13px;font-weight:750;color:#202820}.legend-dot{display:inline-block;width:11px;height:11px;border:1px solid #0002;border-radius:50%;vertical-align:-1px;margin-right:4px}.rj-dot{background:#ffcb27}.flix-dot{background:#35a544}.combined-line{display:block;margin-top:3px;overflow-wrap:anywhere}#map{touch-action:none}.leaflet-popup-content{font:13px system-ui,sans-serif}.flix-popup .leaflet-popup-content h3{margin:0 0 5px;color:#18621b;font-size:16px}.flix-popup .leaflet-popup-content p{margin:6px 0}.flix-popup .leaflet-popup-content a{color:#226421}.stops{overflow:auto;list-style:none;padding:0;margin:8px 0;overscroll-behavior:contain;touch-action:pan-y}.stops li{border-top:1px solid #e8eee8}.leaflet-control-attribution{font-size:9px!important}.leaflet-tile-pane{filter:saturate(.62) brightness(1.035)} @media(max-width:500px){#combined-status{max-width:calc(100% - 16px);font-size:10px;padding:5px 8px}#combined-status strong{font-size:12px}}
 </style></head>
-<body><main id="map" aria-label="Celosvětová mapa autobusů RegioJet a FlixBus"></main><aside id="combined-status" role="status"><strong><span class="legend-dot rj-dot"></span>RegioJet &nbsp; <span class="legend-dot flix-dot"></span>FlixBus</strong><span class="combined-line">Poloha podle jízdních řádů, nikoli GPS</span><span class="combined-line" id="notice">RegioJet: načítám…</span><span class="combined-line" id="flixNotice">FlixBus: načítám…</span></aside>
+<body><main id="map" aria-label="Celosvětová mapa autobusů RegioJet a FlixBus"></main><aside id="combined-status" role="status"><strong><span class="legend-dot rj-dot"></span>RegioJet &nbsp; <span class="legend-dot flix-dot"></span>FlixBus</strong><span class="combined-line">Poloha: GPS tam, kde dostupná · jinak JŘ</span><span class="combined-line" id="notice">RegioJet: načítám…</span><span class="combined-line" id="flixNotice">FlixBus: načítám…</span></aside>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="regiojet-bus/data.js"></script><script src="regiojet-bus-v2-verified.js"></script>
 <script>const sharedMap=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,touchZoom:true,zoomSnap:.25,zoomDelta:.5,minZoom:2,maxZoom:18,inertia:true}).setView([49.7,12.5],5);
@@ -329,6 +329,42 @@ init();
 const renderer=L.canvas({padding:.45,tolerance:4});
 const markers=new Map(), formatters=new Map(), stats=document.getElementById('flixNotice');
 let active=[], loaded=[], realtime=new Map(), rtFresh=0, rtStatus='živá data se načítají';
+// BusOne: public measured vehicle positions in Italy, refreshed only on visible pages.
+const GPS_URL='https://proxy.busone.app/flixbus/gtfs-rt/vehicle-positions.json';
+const GPS_MAX_AGE=300;
+let gpsPositions=new Map(), gpsBusy=false, gpsNext=0, gpsOK=false;
+map.attributionControl.addAttribution('<a href="https://proxy.busone.app/flixbus/" target="_blank" rel="noopener">GPS: BusOne</a> · FlixBus / FlixMobility Tech GmbH');
+function freshGPS(g,now){return !!g&&now-g.stamp<=GPS_MAX_AGE&&g.stamp<=now+30;}
+function parseGPS(feed,now){
+ const header=Number(feed?.header?.timestamp);
+ if(!Number.isFinite(header)||!freshGPS({stamp:header},now)||!Array.isArray(feed.entity))throw Error('Stale or invalid GPS feed');
+ const next=new Map();
+ for(const e of feed.entity){
+  const v=e?.vehicle,t=v?.trip,p=v?.position;const id=t?.trip_id,date=t?.start_date;
+  if(typeof id!=='string'||!id||typeof date!=='string'||!/^\d{8}$/.test(date))continue;
+  const lat=Number(p?.latitude),lon=Number(p?.longitude),stamp=Number(v?.timestamp);
+  if(!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(stamp)||lat<35||lat>48||lon<6||lon>19||!freshGPS({stamp},now))continue;
+  const rawSpeed=p?.speed, speed=typeof rawSpeed==='number'&&rawSpeed>=0&&rawSpeed<=55?Math.round(rawSpeed*3.6):null;
+  const seq=Number(v?.current_stop_sequence);
+  const g={id,date,lat,lon,stamp,speed,seq:Number.isFinite(seq)?seq:null,stop:v?.stop_id||'',line:t?.route_id||id,atStop:v?.current_status==='STOPPED_AT'};
+  const key=id+'|'+date,previous=next.get(key);
+  if(!previous||stamp>previous.stamp)next.set(key,g);
+ }
+ return next;
+}
+function gpsFor(id,date,now){const g=gpsPositions.get(id+'|'+date);return freshGPS(g,now)?g:null;}
+async function refreshGPS(){
+ if(gpsBusy||document.visibilityState==='hidden'||navigator.onLine===false||Date.now()<gpsNext)return;
+ gpsBusy=true;gpsNext=Date.now()+60000;
+ try{
+  const resp=await fetch(GPS_URL,{cache:'no-store',signal:AbortSignal.timeout(12000),headers:{'X-BusOne-Client':'matej/RegioJet-FlixBus-radar; https://github.com/9s5s79bmjc-star/matej','X-BusOne-Use':'personal'}});
+  if(!resp.ok){if(resp.status===429||resp.status===503)gpsNext=Date.now()+180000;throw Error('GPS HTTP '+resp.status);}
+  gpsPositions=parseGPS(await resp.json(),Date.now()/1000);gpsOK=true;
+ }catch{gpsOK=false;}
+ finally{gpsBusy=false;rebuild();}
+}
+function gpsStatus(now){return [...gpsPositions.values()].some(g=>freshGPS(g,now))?'GPS Itálie · jinak JŘ':gpsOK?'GPS Itálie bez čerstvých poloh · JŘ':'GPS Itálie nedostupná · JŘ';}
+
 let selected=null, selectedPopup=null, selectedSource=null;
 // Keep validated snapshots on this device so a weak connection does not remove buses.
 const scheduleCacheName='flixbus-schedules-v1', loadedByRegion=new Map(), readingRegions=new Set(), triedRegions=new Set();
@@ -435,16 +471,17 @@ async function refreshRT(){
 }
 function eventDelay(e,t){if(!e)return null;if(Number.isFinite(e.time)&&e.time>0)return e.time-t;if(Number.isFinite(e.delay))return e.delay;return null;}
 function rebuild(){
- const now=Date.now()/1000, result=[], seen=new Set(), rtOk=now-rtFresh<900;
+ const now=Date.now()/1000, result=[], seen=new Set(), matchedGPS=new Set(), rtOk=now-rtFresh<900;
  for(const f of loaded){
    for(const t of f.trips){
      const [id,line,tz,dk,ss]=t;
      const dates=f.days[dk]||[];
      for(const [date,epoch] of dates){
        let start=epoch+ss[0][3],end=epoch+ss.at(-1)[2];
-       if(now<start-21600||now>end+21600)continue;
+       const gps=f.region==='eu'?gpsFor(id,date,now):null;
+       if(!gps&&(now<start-21600||now>end+21600))continue;
        let u=rtOk&&f.region==='eu'?(realtime.get(id+'|'+date)||(dates.length===1?realtime.get(id+'|'):null)):null;
-       if(u&&now-u.stamp>900)u=null;if(u?.canceled)continue;
+       if(u&&now-u.stamp>900)u=null;if(u?.canceled&&!gps)continue;if(u?.canceled)u=null;
        let prior=0, known=false;
        const times=ss.map(([seq,sid,a,d])=>{
          let e=u?.events.get(seq),ad=null,dd=null;
@@ -458,14 +495,17 @@ function rebuild(){
         if(times[i][0]<times[i-1][1]){times[i][0]=times[i-1][1];times[i][3]='estimate';}
         if(times[i][1]<times[i][0]){times[i][1]=times[i][0];times[i][4]='estimate';}
        }
-       if(now<times[0][0]||now>times.at(-1)[0])continue;
+       if(!gps&&(now<times[0][0]||now>times.at(-1)[0]))continue;
        const aa=f.stops[ss[0][1]],bb=f.stops[ss.at(-1)[1]];if(!aa||!bb)continue;
        const signature=[line.trim().toLowerCase(),Math.round(start/60),aa[1].toFixed(3),aa[2].toFixed(3),bb[1].toFixed(3),bb[2].toFixed(3)].join('|');
+       if(gps)matchedGPS.add(id+'|'+date);
        if(seen.has(signature))continue;seen.add(signature);
-       result.push({key:f.region+'|'+id+'|'+date,f,t,ss,times,epoch,label:line,tz,known});
+       result.push({key:f.region+'|'+id+'|'+date,f,t,ss,times,epoch,label:line,tz,known,date});
      }
    }
  }
+ // Keep a verified GPS vehicle visible even if its exact trip is missing from our static schedule.
+ for(const [key,g] of gpsPositions)if(freshGPS(g,now)&&!matchedGPS.has(key))result.push({key:'eu|'+key,gpsOnly:true,label:g.line,tripId:g.id,date:g.date,tz:'Europe/Rome'});
  active=result;draw();
 }
 // Published GTFS route geometry is optional. Shards are read as JSON, never executed.
@@ -546,6 +586,10 @@ function geometryFor(v,id,approx,a,b){
 }
 
 function position(v,now){
+ const g=v.gpsOnly?gpsFor(v.tripId,v.date,now):v.f?.region==='eu'?gpsFor(v.t[0],v.date,now):null;
+ if(g){let i=v.gpsOnly?-1:v.ss.findIndex(s=>Number(s[0])===g.seq);if(i<0&&!v.gpsOnly&&g.stop)i=v.ss.findIndex(s=>s[1]===g.stop);
+  return {lat:g.lat,lon:g.lon,speed:g.speed,delay:i>=0?v.times[i][2]:null,i,atStop:g.atStop,gps:true,gpsStamp:g.stamp};}
+ if(v.gpsOnly)return null;
  const {ss,times,f}=v;
  if(now<times[0][0]||now>times.at(-1)[0])return null;
  // A published dwell is a stationary interval, including the first stop.
@@ -566,7 +610,7 @@ function position(v,now){
  }return null;
 }
 function popupSignature(v,p){
- return [p.i,!!p.onRoute,!!p.onRoad,!!p.atStop,p.speed,p.delay,v.times.map(t=>t.join(',')).join(';')].join('|');
+ return [p.i,!!p.onRoute,!!p.onRoad,!!p.atStop,p.speed,p.delay,p.gpsStamp||0,v.times?.map(t=>t.join(',')).join(';')||''].join('|');
 }
 function stopEvent(title,planned,updated,quality,zone){
  if(!Number.isFinite(planned))return '';
@@ -577,10 +621,11 @@ function stopEvent(title,planned,updated,quality,zone){
  return '<span class="stopevent">'+inner+'</span>';
 }
 function popup(v,p){
+ if(v.gpsOnly)return '<h3>FlixBus '+esc(v.label)+'</h3><p>Skutečná GPS poloha · BusOne<br>Aktualizováno: '+esc(fmt(p.gpsStamp,v.tz))+'<br>Rychlost GPS: '+(p.speed===null?'Neznámá':p.speed+' km/h')+'<br>Zpoždění: neznámé</p><p><small>Číslo spoje: '+esc(v.tripId)+' · jízdní řád zatím nespárován.</small></p>';
  const {f,ss,times,tz,epoch}=v,from=f.stops[ss[0][1]],to=f.stops[ss.at(-1)[1]];
  const meta=v.t[5];
  const delay=p.delay===null?'Neznámé':(p.delay>0?'+':'')+Math.round(p.delay/60)+' min';
- return '<h3>FlixBus '+esc(String(v.label).replace(/^flixbus\s*/i,''))+'</h3><b>'+esc(from[0])+' → '+esc(to[0])+'</b><p>Poloha: '+(p.atStop?'stojí v zastávce podle JŘ':p.onRoute?'odhad po trase dopravce':p.onRoad?'odhad po silnici (OSRM, skutečná trasa neověřena)':'přímý odhad mezi zastávkami – mimo silnici možný')+'<br>Odhad rychlosti: '+(p.speed===null?'–':p.speed+' km/h')+'<br>Zpoždění: '+delay+'</p><p><b>Zastávky a časy</b><br><small>Plán · Akt. hlášení · ≈ odhad</small></p><ul class="stops">'+ss.map((s,i)=>{
+ return '<h3>FlixBus '+esc(String(v.label).replace(/^flixbus\s*/i,''))+'</h3><b>'+esc(from[0])+' → '+esc(to[0])+'</b><p>Poloha: '+(p.gps?'skutečná GPS · BusOne (aktualizováno '+esc(fmt(p.gpsStamp,'Europe/Rome'))+')':p.atStop?'stojí v zastávce podle JŘ':p.onRoute?'odhad po trase dopravce':p.onRoad?'odhad po silnici (OSRM, skutečná trasa neověřena)':'přímý odhad mezi zastávkami – mimo silnici možný')+'<br>'+(p.gps?'Rychlost GPS: ':'Odhad rychlosti: ')+(p.speed===null?'Neznámá':p.speed+' km/h')+'<br>Zpoždění: '+delay+'</p><p><b>Zastávky a časy</b><br><small>Plán · Akt. hlášení · ≈ odhad</small></p><ul class="stops">'+ss.map((s,i)=>{
  const a=f.stops[s[1]],z=a[4]||tz,t=times[i];
  const platform=a[3]?'<span class="platformnote"> · stanoviště '+esc(a[3])+'</span>':'';
  let events='';
@@ -595,7 +640,7 @@ function draw(){
   const p=position(v,now);if(!p)return a;
   if(!bounds.contains([p.lat,p.lon])&&v.key!==selected)return a+1;
   keep.add(v.key);
-  let marker=markers.get(v.key),color='#35a544',outline=p.delay!==null&&p.delay>=300?'#c83c34':p.atStop?'#235285':'#fff',weight=p.delay!==null&&p.delay>=300?3:p.atStop?2.5:1.5;
+  let marker=markers.get(v.key),color='#35a544',outline=p.delay!==null&&p.delay>=300?'#c83c34':p.gps?'#00656d':p.atStop?'#235285':'#fff',weight=p.gps||p.delay!==null&&p.delay>=300?3:p.atStop?2.5:1.5;
   if(!marker){marker=L.circleMarker([p.lat,p.lon],{renderer,radius:8,color:outline,weight,fillColor:color,fillOpacity:.95}).addTo(map);
    marker.on('click',()=>{if(selectedPopup)map.closePopup(selectedPopup);selected=v.key;const current=active.find(x=>x.key===selected);if(!current)return;const pos=position(current,Date.now()/1000);if(!pos)return;
     selectedSource=popupSignature(current,pos);selectedPopup=L.popup({className:'flix-popup',closeButton:false,autoPan:true,maxWidth:310}).setLatLng([pos.lat,pos.lon]).setContent(popup(current,pos)).openOn(map);});
@@ -609,18 +654,20 @@ function draw(){
  const north=official.some(f=>f.region==='us');
  const missing=Object.keys(zones).filter(k=>triedRegions.has(k)&&!readingRegions.has(k)&&!(north&&(k==='ca'||k==='mx'))&&!good.some(f=>f.region===k)).map(k=>zones[k]);
  const loading=Object.keys(zones).some(k=>!triedRegions.has(k)||readingRegions.has(k));
- stats.textContent='FlixBus: '+(loading?'načítám další oblasti…':official.length||partial.length?'JŘ · '+rtStatus:'jízdní řády nedostupné')+(missing.length?' · chybí: '+missing.join(', '):'');
+ stats.textContent='FlixBus: '+(loading?'načítám další oblasti…':official.length||partial.length?gpsStatus(now)+' · '+rtStatus:'jízdní řády nedostupné · '+gpsStatus(now))+(missing.length?' · chybí: '+missing.join(', '):'');
  if(selected&&selectedPopup){const v=active.find(x=>x.key===selected);const p=v&&position(v,now);if(p){selectedPopup.setLatLng([p.lat,p.lon]);const source=popupSignature(v,p);if(source!==selectedSource){selectedSource=source;const el=selectedPopup.getElement()?.querySelector('.stops'),scroll=el?.scrollTop||0;selectedPopup.setContent(popup(v,p));const next=selectedPopup.getElement()?.querySelector('.stops');if(next)next.scrollTop=scroll;}}else{map.closePopup(selectedPopup);selected=null;}}
 }
 map.on('popupclose',e=>{if(e.popup===selectedPopup){selected=null;selectedPopup=null;selectedSource=null;}});
 map.on('moveend',()=>{if(map.getZoom()>=12)allowRoadView();draw();});
 map.on('zoomend',draw);
 // Draw immediately and update each region independently.
-refreshSchedules(true);refreshRT();
+refreshSchedules(true);refreshRT();refreshGPS();
+setInterval(refreshGPS,60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshGPS();});
 setInterval(rebuild,15000);setInterval(draw,2000);setInterval(refreshRT,60000);
 setInterval(()=>refreshSchedules(false),180000);
 setInterval(()=>refreshSchedules(true),1800000);
-window.addEventListener('online',()=>{refreshSchedules(true);refreshRT();});
+window.addEventListener('online',()=>{refreshSchedules(true);refreshRT();refreshGPS();});
 window.addEventListener('offline',draw);
 
 })(sharedMap);
