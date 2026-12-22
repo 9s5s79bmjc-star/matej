@@ -1,0 +1,45 @@
+name: Check Norway public sources
+on:
+  push:
+    branches: [qa-norway-radar]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check Entur API schema and live vehicles
+        run: |
+          python - <<'PY'
+          import urllib.request,json,collections
+          def query(url,q):
+              req=urllib.request.Request(url,json.dumps({'query':q}).encode(),{'Content-Type':'application/json','ET-Client-Name':'matej-norway-radar','Origin':'https://9s5s79bmjc-star.github.io'})
+              with urllib.request.urlopen(req,timeout=40) as f:
+                  print('CORS',f.headers.get('Access-Control-Allow-Origin'))
+                  return json.load(f)
+          url='https://api.entur.io/realtime/v2/vehicles/graphql'
+          q='query { vehicles(maxDataAge:"PT3M") { vehicleId lastUpdated lastUpdatedEpochSecond location { latitude longitude } mode delay bearing monitored line { lineRef lineName publicCode } serviceJourney { id date } datedServiceJourney { id operatingDay } operator { name operatorRef } originName destinationName } }'
+          a=query(url,q)
+          if a.get('errors'):
+              print('FULL QUERY ERRORS',a['errors'])
+              q='query { vehicles(maxDataAge:"PT3M") { vehicleId lastUpdated location { latitude longitude } mode delay line { lineRef lineName publicCode } serviceJourney { id } operator { name } originName destinationName } }'
+              a=query(url,q)
+          print('API results',a.get('errors'))
+          vs=a.get('data',{}).get('vehicles',[])
+          print('Vehicles by mode:',collections.Counter(v.get('mode') for v in vs))
+          assert vs
+          vs=[v for v in vs if (v.get('serviceJourney') or {}).get('id')]
+          if vs:
+              v=vs[0]
+              import datetime
+              d=v['serviceJourney'].get('date') or datetime.date.today().isoformat()
+              id=v['serviceJourney']['id']
+              b=query('https://api.entur.io/journey-planner/v3/graphql','query { serviceJourney(id:'+json.dumps(id)+') { estimatedCalls(date:'+json.dumps(d)+') { quay { name publicCode } aimedArrivalTime aimedDepartureTime expectedArrivalTime expectedDepartureTime realtime cancellation bookingArrangements { bookingMethods bookingNote } } } }')
+              print('Booking query errors',b.get('errors'),'calls:',len((b.get('data',{}).get('serviceJourney') or {}).get('estimatedCalls',[])))
+          PY
+      - name: Verify published radar
+        run: |
+          for i in $(seq 1 36); do
+            if curl -fsS https://9s5s79bmjc-star.github.io/matej/norsko-radar.html | grep -q 'norsko-radar.js'; then echo 'Published radar verified'; exit 0; fi
+            sleep 15
+          done
+          exit 1
