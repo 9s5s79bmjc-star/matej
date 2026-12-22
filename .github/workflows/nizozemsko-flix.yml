@@ -1,0 +1,38 @@
+name: Netherlands FlixBus published services
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'flixbus/data-eu.js'
+      - 'scripts/import-nizozemsko-flix.py'
+      - '.github/workflows/nizozemsko-flix.yml'
+permissions:
+  contents: write
+concurrency:
+  group: netherlands-flix
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /scripts/import-nizozemsko-flix.py
+            /flixbus/data-eu.js
+            /nizozemsko-data/
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/import-nizozemsko-flix.py
+      - name: Save Dutch and cross-border FlixBus services
+        run: |
+          git config user.name "radar-data"
+          git config user.email "radar-data@users.noreply.github.com"
+          git add nizozemsko-data/flixbus.json.gz
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Netherlands FlixBus services"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          exit 1
