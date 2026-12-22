@@ -61,7 +61,7 @@ def download(cache=None, date=None):
             for route in j.get("routes",[]):
                 if len(route.get("sections",[]))!=1:continue
                 s=route["sections"][0]
-                if not s.get("support") and s.get("carrierId") in owned and s.get("vehicleType")=="BUS":
+                if s.get("carrierId") in owned and s.get("vehicleType")=="BUS":
                     # Store only service categories, never reservation or pricing details.
                     classes=[x.get("seatClassKey") for x in route.get("priceClasses",[]) if x.get("seatClassKey")]
                     sections.append(dict(s,seatClassKeys=classes))
@@ -117,9 +117,9 @@ def download_extra(locations,owned,date,cache=None,groups=None):
             if domestic_actual:domestic=sorted(domestic_actual-base)
         except Exception as e:
             print("International intermediate catalogue unavailable; using audited pairs:",str(e)[:100])
-    # Domestic legs use a rolling seven-day audit; all published schedules are
-    # still ingested every day. This keeps read-only API requests bounded.
-    wanted=list(dict.fromkeys(wanted+domestic[date.toordinal()%7::7]))
+    # Include every discovered own-carrier domestic city pair, not just a weekly
+    # sample; the two-worker, rate-limited catalogue audit remains bounded.
+    wanted=list(dict.fromkeys(wanted+domestic))
     def one(pair):
         a,b=pair;local=date.isoformat()
         file=cache/f"routes-{a}-{b}-{local}.json" if cache else None
@@ -133,7 +133,7 @@ def download_extra(locations,owned,date,cache=None,groups=None):
             for route in j.get("routes",[]):
                 if len(route.get("sections",[]))!=1:continue
                 q=route["sections"][0]
-                if q.get("vehicleType")=="BUS" and not q.get("support") and q.get("carrierId") in owned:rows.append(q)
+                if q.get("vehicleType")=="BUS" and q.get("carrierId") in owned:rows.append(q)
             return pair,rows,None
         except Exception as e:return pair,[],str(e)[:100]
     out=[];errors=[]
