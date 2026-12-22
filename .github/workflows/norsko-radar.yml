@@ -1,0 +1,30 @@
+name: Norway timetable
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 3 * * *'
+  push:
+    paths:
+      - '.github/workflows/norsko-radar.yml'
+      - 'scripts/import-norsko.py'
+permissions:
+  contents: write
+concurrency:
+  group: norway-timetable
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/import-norsko.py
+      - name: Save daily public timetable
+        run: |
+          git config user.name "radar-data"
+          git config user.email "radar-data@users.noreply.github.com"
+          git add norsko-data/timetable.json.gz
+          git diff --cached --quiet && exit 0
+          git commit -m "Update Norway public timetable"
+          git pull --rebase
+          git push
