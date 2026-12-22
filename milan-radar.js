@@ -19,7 +19,7 @@ function km(a,b){let r=Math.PI/180;return 111.2*Math.hypot(a[0]-b[0],(a[1]-b[1])
 function cityMode(t,f){let s=(t[1]+" "+t[2]+" "+t[8]).toLowerCase(),m=t[3];if((m==="RAIL"||m==="REGIONAL_RAIL")&&/intercity notte|nightjet|euro.?night/.test(s))return "NIGHT_RAIL";if(m==="RAIL"&&/frecciarossa|frecciargento|italo/.test(s))return "HIGHSPEED_RAIL";if(m==="RAIL"&&/trenord/.test(s)&&/^s\d/i.test(t[1]))return "SUBURBAN";if((m==="BUS"||m==="COACH")&&/malpensa|linate|orio al serio|airport|aeroporto|shuttle/.test(s))return "AIRPORT";if(f.key==="flix")return "COACH";return m}
 function addFeed(f){
  if(!f||!Array.isArray(f.trips)||!Array.isArray(f.stops)||!Array.isArray(f.dates))return;
- feeds.set(f.key,f);
+ const usable=new Set();for(const t of f.trips)for(const d of t[4]||[])if(f.dates[d])usable.add(f.dates[d]);f.serviceDates=usable;feeds.set(f.key,f);
 }
 async function getJSON(url,gz=false){
  const r=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status);
@@ -27,7 +27,7 @@ async function getJSON(url,gz=false){
  if(!window.DecompressionStream)throw Error("Prohlížeč nepodporuje kompresi");
  return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();
 }
-async function getFeed(key){if(loadingFiles.has(key))return;loadingFiles.add(key);try{const f=await getJSON("milan-data/"+key+".json.gz?v="+Math.floor(Date.now()/3600000),true);if(f.dates.some(d=>d>=dateNow())){addFeed(f);rebuild();}}catch(e){console.debug(key,e.message)}finally{loadingFiles.delete(key)}}
+async function getFeed(key){if(loadingFiles.has(key))return;loadingFiles.add(key);try{const f=await getJSON("milan-data/"+key+".json.gz?v="+Math.floor(Date.now()/3600000),true);addFeed(f);if(!f.serviceDates.has(dateNow())&&!Array.from(f.serviceDates).some(d=>d>dateNow()))feeds.delete(key);rebuild();}catch(e){console.debug(key,e.message)}finally{loadingFiles.delete(key)}}
 function bookingFeed(seed){
  const f={key:"booking",source:"Datované veřejné výpisy prodeje / jízdní řád dopravce",stops:[],trips:[],dates:[],starts:[],shapes:{}},di=new Map(),si=new Map();
  for(const x of seed.trips||[]){
@@ -55,9 +55,9 @@ function convertFlix(d){
  }return f;
 }
 async function fallbackFlix(){
- if(feeds.has("flix"))return;
+ if(feeds.get("flix")?.serviceDates.has(dateNow()))return;
  window.FLIX_DATA=[];
- try{await new Promise((ok,no)=>{const s=document.createElement("script");s.src="flixbus/data-eu.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});const d=window.FLIX_DATA.find(f=>f.region==="eu");if(d){if(!feeds.has("flix")){addFeed(convertFlix(d));rebuild()}}}catch(e){console.warn("FlixBus fallback",e)}finally{window.FLIX_DATA=[]}
+ try{await new Promise((ok,no)=>{const s=document.createElement("script");s.src="flixbus/data-eu.js";s.onload=ok;s.onerror=no;document.head.appendChild(s)});const d=window.FLIX_DATA.find(f=>f.region==="eu");if(d){if(!feeds.get("flix")?.serviceDates.has(dateNow())){addFeed(convertFlix(d));rebuild()}}}catch(e){console.warn("FlixBus fallback",e)}finally{window.FLIX_DATA=[]}
 }
 function instances(f,t,now){
  let res=[],ss=t[6];if(!ss||ss.length<2)return res;
@@ -168,7 +168,7 @@ function draw(){
  }
  for(const [key,m] of markers)if(!keep.has(key)){map.removeLayer(m);markers.delete(key)}
  if(selected&&popup&&map.hasLayer(popup)){const v=all.find(x=>x.id===selected),p=v&&position(v,now);if(p)popup.setLatLng(p.p)}
- const current=[...feeds.values()].filter(f=>f.key!=="booking"&&f.dates.includes(dateNow()));const bookings=feeds.get("booking");let b=bookings?.dates.includes(dateNow());
+ const current=[...feeds.values()].filter(f=>f.key!=="booking"&&f.serviceDates.has(dateNow()));const bookings=feeds.get("booking");let b=bookings?.serviceDates.has(dateNow());
  const have=current.map(f=>feedNames[f.key]||f.key);const missing=Object.keys(feedNames).filter(k=>!current.some(f=>f.key===k)).map(k=>feedNames[k]);
  status.innerHTML='<strong>Milán &amp; okolí</strong><small><span style="color:#e98216">●</span> bus · <span style="color:#18a34a">●</span> dálkový · <span style="color:#e34f4f">●</span> tram · <span style="color:#a73ccc">●</span> metro · <span style="color:#1768d0">●</span> vlak · <span style="color:#008b85">●</span> letiště</small><small>'+esc((have.length?have.join(", "):loading?"Načítání zdrojů…":"Oficiální JŘ nyní nedostupné")+(b?" · datované doplnění":""))+'</small><small>Odhad podle JŘ · '+esc(rtStatus)+(missing.length&&!loading?' · neúplné pokrytí':'')+'</small>';
 }
@@ -187,7 +187,7 @@ async function refreshFeeds(){
  loading=true;
  try{manifest=await getJSON("milan-data/manifest.json?v="+Math.floor(Date.now()/3600000))}catch{}
  await Promise.all(Object.keys(feedNames).map(getFeed));
- if(!feeds.has("flix"))await fallbackFlix();
+ if(!feeds.get("flix")?.serviceDates.has(dateNow()))await fallbackFlix();
  loading=false;rebuild()
 }
 getBookings();refreshFeeds();refreshRT();
