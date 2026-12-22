@@ -3,7 +3,7 @@ import collections, csv, datetime as dt, gzip, html.parser, io, json, math, path
 from zoneinfo import ZoneInfo
 BASE=pathlib.Path(__file__).resolve().parents[1]
 OUT=BASE/"milan-data"
-LIST="https://api.transitous.org/source-data/processed/"
+LIST="https://api.transitous.org/gtfs/"
 
 UA="MilanTransportRadar/2.0 (+https://github.com/9s5s79bmjc-star/matej/issues)"
 T=ZoneInfo("Europe/Rome")
@@ -11,7 +11,11 @@ TODAY=dt.datetime.now(T).date()
 DAYS=[TODAY+dt.timedelta(days=i) for i in range(-1,3)]
 DATES=[d.strftime("%Y%m%d") for d in DAYS]
 EPOCH=[int(dt.datetime.combine(d,dt.time(12),T).timestamp())-43200 for d in DAYS]
-def get(url): return urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":UA,"Accept":"*/*"}),timeout=120)
+def get(url):
+    headers={"User-Agent":UA,"Accept":"*/*"}
+    if urllib.parse.urlparse(url).hostname=="proxy.busone.app":
+        headers.update({"X-BusOne-Client":"Milan transport radar; https://github.com/9s5s79bmjc-star/matej/issues","X-BusOne-Use":"personal"})
+    return urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=90)
 class Links(html.parser.HTMLParser):
     def __init__(self): super().__init__(); self.href=[]
     def handle_starttag(self,tag,attrs):
@@ -77,9 +81,12 @@ def extract(z,key,source):
     if not trips or not local:raise ValueError(f"{key}: no valid schedules in {DATES}")
     times=collections.defaultdict(list)
     touches=set()
+    # Restrict nationwide feeds before allocating stop-time records.
+    for r in rows(z,"stop_times.txt"):
+        if r.get("stop_id") in local and r.get("trip_id") in trips:touches.add(r["trip_id"])
     for r in rows(z,"stop_times.txt"):
         tid,sid=r.get("trip_id"),r.get("stop_id")
-        if tid not in trips or sid not in allstops:continue
+        if tid not in touches or sid not in allstops:continue
         a,d=sec(r.get("arrival_time")),sec(r.get("departure_time"))
         if a is None and d is None:continue
         if a is None:a=d
@@ -88,7 +95,6 @@ def extract(z,key,source):
         try: seq=int(r.get("stop_sequence",""))
         except (ValueError,TypeError):continue
         times[tid].append([seq,sid,a,d,number(r.get("shape_dist_traveled"))])
-        if sid in local:touches.add(tid)
     freq=collections.defaultdict(list)
     for r in rows(z,"frequencies.txt"):
         a,b=sec(r.get("start_time")),sec(r.get("end_time"))
@@ -175,9 +181,11 @@ def build(key,urls,source):
                     total=0
                     while chunk:=f.read(1024*1024):
                         total+=len(chunk)
-                        if total>250_000_000:raise ValueError("feed exceeds limit")
+                        if total>350_000_000:raise ValueError("feed exceeds limit")
                         w.write(chunk)
-                with zipfile.ZipFile(p) as z:data=extract(z,key,source)
+                actual_source=("BusOne (https://busone.app) + "+{"trenitalia":"Trenitalia","italo":"Italo / official NeTEx · OSM","flix":"FlixBus","star":"STAR Mobility"}.get(key,source)) if urllib.parse.urlparse(url).hostname=="proxy.busone.app" else ("Transitous + "+source if url.startswith(LIST) else source)
+                with zipfile.ZipFile(p) as z:data=extract(z,key,actual_source)
+                if not any(DATES.index(TODAY.strftime("%Y%m%d")) in t[4] or any(DATES[i]>TODAY.strftime("%Y%m%d") for i in t[4]) for t in data["trips"]):raise ValueError("all service dates already expired")
                 data["source_url"]=url
                 OUT.mkdir(exist_ok=True)
                 target=OUT/(key+".json.gz");temp=OUT/(key+".tmp.gz")
@@ -219,17 +227,62 @@ FEEDS=[
 ("varesine","Autolinee Varesine / Castano Turismo",["http://www.ctpi.it/Google_Transit/google_transit.zip"]),
 ("flix","FlixBus public European GTFS",["https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"])
 ]
+# Each BusOne feed is a documented public personal-use source. Only observed
+# providers will be used for live location; simulated rail providers supply delays.
+BUSONE={"trenitalia":"trenitalia","italo":"italo","flix":"flixbus","star":"starmobility",
+        "arriva":"arriva","autoguidovie":"autoguidovie","brescia":"brescia","asf":"asf",
+        "piemonte":"piemonte","setapc":"seta-pc"}
+FEEDS += [
+    ("arriva","Arriva Italia Lombardia",[]),
+    ("autoguidovie","Autoguidovie Lombardia / Pavia",[]),
+    ("brescia","Brescia Trasporti",[]),
+    ("asf","ASF Autolinee Como",[]),
+    ("piemonte","Regione Piemonte TPL BIP / regional operators",[]),
+    ("setapc","SETA Piacenza",[]),
+    ("blabla","BlaBlaCar Bus · Open Database License (ODbL) 1.0",["https://drive.google.com/uc?export=download&id=1VXd01yQl2Mb67C9bkrx0P8sqNIL532_o","https://bus-api.blablacar.com/gtfs.zip"]),
+    ("sncf","SNCF Voyageurs · French national transport open data",["https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip"]),
+    ("thello","Trenitalia France · Licence Ouverte",["https://thello.axelor.com/public/gtfs/gtfs.zip"]),
+    ("swiss","Swiss public transport / SKI SBB CFF FFS · timetable 2027",[]),
+]
+MIRROR={"atm":"ATM","trenord":"Trenord","airpullman":"AirPullman","movibus":"Movibus","net":"NET","star":"STAR","stav":"STAV","varesine":"Autolinee-Varesine"}
+def mirrors():
+    with get(LIST) as r: h=r.read(8_000_000).decode("utf-8","replace")
+    p=Links();p.feed(h)
+    out={}
+    for href in p.href:
+        url=urllib.parse.urljoin(LIST,href)
+        if not url.startswith(LIST):continue
+        name=urllib.parse.unquote(pathlib.PurePosixPath(urllib.parse.urlparse(url).path).name).lower()
+        for key,label in MIRROR.items():
+            stem=("it-Lombardia-"+label).lower()
+            if name in (stem+".zip",stem+".gtfs.zip",stem+"-gtfs.zip"):out[key]=url
+    return out
+def swiss_urls():
+    with get("https://data.opentransportdata.swiss/api/3/action/package_show?id=timetable-2027-gtfs2020") as r: data=json.load(r)
+    resources=data.get("result",{}).get("resources",[])
+    eligible=[]
+    for x in resources:
+        url=x.get("url","")
+        m=re.search(r"gtfs_fp2027_(\d{8})\.zip",url,re.I)
+        if m and urllib.parse.urlparse(url).hostname=="data.opentransportdata.swiss":eligible.append((m.group(1),url))
+    return [u for _,u in sorted(eligible,reverse=True)[:2]]
 def main():
     import concurrent.futures
     OUT.mkdir(exist_ok=True)
     try: dynamic=tpl_links()
     except Exception as e: print("TPL index unavailable",str(e));dynamic={}
+    try: mirror=mirrors()
+    except Exception as e: print("Transitous mirror index unavailable",str(e));mirror={}
+    try: sw=swiss_urls()
+    except Exception as e: print("Swiss index unavailable",str(e));sw=[]
     def one(feed):
         key,source,urls=feed
-        urls=list(dict.fromkeys(([dynamic[key]] if key in dynamic else [])+urls))
+        preferred=["https://proxy.busone.app/"+BUSONE[key]+"/gtfs.zip"] if key in BUSONE else []
+        if key=="swiss":preferred+=sw
+        urls=list(dict.fromkeys(preferred+([dynamic[key]] if key in dynamic else [])+urls+([mirror[key]] if key in mirror else [])))
         ok=build(key,urls,source)
         return {"key":key,"source":source,"status":"ok" if ok else "unavailable","file":key+".json.gz","urls":urls}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         result=list(pool.map(one,FEEDS))
     manifest={"checked":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":result,"dates":DATES}
     temp=OUT/"manifest.tmp"
