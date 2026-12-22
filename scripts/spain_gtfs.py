@@ -3,7 +3,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 root=pathlib.Path('spain-data');root.mkdir(exist_ok=True)
 now=datetime.datetime.now(datetime.timezone.utc)
-days=[(now.astimezone(ZoneInfo('Europe/Madrid')).date()+datetime.timedelta(days=i)) for i in range(-1,3)]
+days=[(now.astimezone(ZoneInfo('Europe/Madrid')).date()+datetime.timedelta(days=i)) for i in range(-1,4)]
 def fetch(u,limit):
     with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Spain public transport timetable importer/1.0'}),timeout=35) as r:
         b=r.read(limit+1)
@@ -25,7 +25,8 @@ def mode(t):
     except:return None
     if n==0 or 900<=n<1000:return 'tram'
     if n==1 or 400<=n<500:return 'metro'
-    if n in (2,7) or 100<=n<200 or 300<=n<400 or 1400<=n<1500:return 'rail'
+    if n in (5,6,7) or 1300<=n<1500:return 'cable'
+    if n==2 or 100<=n<200 or 300<=n<400:return 'rail'
     if n==4 or 1000<=n<1100 or 1200<=n<1300:return 'ferry'
     if n==11 or n==800:return 'trolley'
     if n==3 or 200<=n<300 or 700<=n<800:return 'bus'
@@ -52,8 +53,21 @@ for r in catalog:
 def priority(f):
     n=(f['name']+' '+f['provider']+' '+f['region']).lower()
     return (0 if re.search(r'alsa|renfe|madrid|barcelona|valencia|sevilla|mallorca|tenerife|gran canaria|flixbus|catalu|bilbao|málaga|malaga|iryo|ouigo',n) else 1,f['id'])
+# Add long-distance sources that are missing from the country catalog.
+# Public source URLs, not booking inventory.
+extra=[
+ ('es-renfe-ld','Renfe AVE / Alvia / Avant / Media y Larga Distancia','https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip','https://data.renfe.com/'),
+ ('es-ouigo','OUIGO España','https://gtfs-source-feeds.transit.land/es-nap-1766.zip','https://nap.transportes.gob.es/licencia-datos'),
+ ('es-flixbus','FlixBus Europe – services touching Spain','https://gtfs.gis.flix.tech/gtfs_generic_eu.zip','https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1'),
+ ('es-metro-madrid','Metro de Madrid / CRTM','https://gtfs-source-feeds.transit.land/es-nap-1427.zip','https://nap.transportes.gob.es/licencia-datos'),
+]
+for fid,name,url,license in extra:
+    if fid not in seen:feeds.append({'id':fid,'name':name,'provider':name,'url':url,'license':license,'region':'Spain','city':''})
 feeds.sort(key=priority)
 ALTERNATES={
+ 'es-renfe-ld':['https://gtfs-source-feeds.transit.land/es-nap-1098.zip'],
+ 'es-flixbus':['https://transport.beta.gouv.fr/resources/11681/download'],
+ 'mdb-2825':['https://gtfs-source-feeds.transit.land/es-nap-1133.zip'],
  'mdb-2653':['https://ssl.renfe.com/ftransit/Fichero_CER_FOMENTO/fomento_transit.zip'],
  'mdb-3455':['https://api.arroyobus.net/riobus-4d55e050cef1/gtfs.zip'],
  'mdb-2779':['https://gtfs-source-feeds.transit.land/es-nap-2160.zip'],
@@ -107,12 +121,18 @@ def convert_zip(f,z):
         m=mode(r.get('route_type'))
         if not m:continue
         rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider'])])
-    ss={};stops=[]
+    # Retain foreign stops of Spain-touching international journeys. For the
+    # pan-European feed first identify trips with at least one Iberian stop.
+    international=f['id'] in ('es-flixbus','es-renfe-ld','tdg-82386')
+    ss={};stops=[];local_stops=set()
     for s in rows('stops.txt'):
         try:lat,lon=float(s['stop_lat']),float(s['stop_lon'])
         except:continue
-        if not (27<=lat<=44.8 and -19<=lon<=5):continue
-        ss[s['stop_id']]=len(stops);stops.append([s.get('stop_name',''),round(lat,5),round(lon,5)])
+        local=27<=lat<=44.8 and -19<=lon<=5
+        if not local and not (international and 20<=lat<=72 and -30<=lon<=45):continue
+        ss[s['stop_id']]=len(stops)
+        if local:local_stops.add(len(stops))
+        stops.append([s.get('stop_name',''),round(lat,5),round(lon,5),s.get('platform_code',''),s['stop_id']])
     trips={}
     for t in rows('trips.txt'):
         mask=masks[t['service_id'].strip()]
@@ -127,16 +147,21 @@ def convert_zip(f,z):
         t[3].append([int(s['stop_sequence']),ss[s['stop_id']],a,b])
     # Deduplicate identical stop and relative time patterns; retain dated departures.
     patterns=[];pidx={};departures=[];dedup=set()
-    for r,mask,head,seq in trips.values():
-        if len(seq)<2:continue
+    for tripid,(r,mask,head,seq) in trips.items():
+        if len(seq)<2 or (international and not any(s[1] in local_stops for s in seq)):continue
         seq.sort();start=seq[0][2]
         rel=tuple((s[1],s[2]-start,s[3]-start) for s in seq)
         if any(s[1]>s[2] for s in rel) or any(rel[i][1]<rel[i-1][2] for i in range(1,len(rel))):continue
         key=(r,head,rel)
         if key not in pidx:pidx[key]=len(patterns);patterns.append([r,head,rel])
         dep=(pidx[key],start,mask)
-        if dep not in dedup:dedup.add(dep);departures.append(dep)
+        if dep not in dedup:dedup.add(dep);departures.append((*dep,tripid) if f['id'] in ('es-renfe-ld','mdb-2653','es-ouigo','es-flixbus') else dep)
     if not departures or not stops:raise ValueError('no current scheduled services; stops='+str(len(stops))+' routes='+str(len(routes))+' trips='+str(len(trips))+' with times='+str(sum(bool(t[3]) for t in trips.values())))
+    if international:
+        used=sorted({s[0] for p in patterns for s in p[2]})
+        remap={s:i for i,s in enumerate(used)}
+        stops=[stops[s] for s in used]
+        patterns=[[r,head,[(remap[s],a,b) for s,a,b in seq]] for r,head,seq in patterns]
     data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     if len(blob)>35000000:raise ValueError('feed output exceeds 35 MB')
