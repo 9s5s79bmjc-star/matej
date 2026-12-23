@@ -20,7 +20,7 @@ ROUTES = {
     'vietnam-extra-v12-20261219.js': [
         ('Hanoi','Lao Cai','train'), ('Lao Cai','Hanoi','train'),
         ('Hanoi','Da Nang','train'), ('Da Nang','Hanoi','train'),
-        ('Hanoi','Ha Giang','bus'), ('Ho Chi Minh','Da Lat','bus'), ('Da Nang','Ho Chi Minh','train'), ('Ho Chi Minh','Da Nang','train')]
+        ('Hanoi','Ha Giang','bus'), ('Ho Chi Minh','Da Lat','bus'), ('Da Nang','Ho Chi Minh','train'), ('Ho Chi Minh','Da Nang','train'), ('Hanoi','Hue','train'), ('Hue','Hanoi','train'), ('Ho Chi Minh','Nha Trang','train'), ('Hanoi','Hai Phong','train'), ('Hanoi','Ho Chi Minh','train')]
 }
 MARK = re.compile(r'(/\*INDO_REFRESH_BEGIN\*/)(.*?)(/\*INDO_REFRESH_END\*/)', re.S)
 class Rows(HTMLParser):
