@@ -1,6 +1,6 @@
 {
   "asOf": "2026-12-23",
-  "note": "Official winter published timetable subsets; sample TEB dates only. Service dates/weekday rules from source, conservative holiday exclusions. Coordinates approximate OSM; no actual booking or measured location. Lake Como direct legs only, not the entire network. Airport coach supplements: exact published times; validity limited pending re-verification of schedules with no end date; holiday exclusions conservative. Terravision's daily departure list is captured for Dec 22 only. Flibco's regular schedule is used only after Christmas special period; no unknown intermediate times inferred. Terravision departure times come from the public booking-derived timetable; endpoint arrivals are estimates based on the stated typical journey time, not exact booked arrivals. Caronte ordinary-day timetable reproduced only for Dec 27–Jan 3, not reduced holidays.\n2026-12-23: Flibco official winter schedule, Autostradale airport PDF. Intermediate times marked approximate where necessary; regular schedules may differ on holidays. No seat availability or GPS inferred.\n2026-12-23: Airport audit, Orio Shuttle lines 1 and 3 incl. special dates, Flibco Bergamo winter schedule, dated Terravision listing, ATB airport stop and railway station segment, Air Pullman APT2. Estimated endpoints explicitly marked; uncertain holiday dates and unverified timetables omitted.",
+  "note": "Official winter published timetable subsets; sample TEB dates only. Service dates/weekday rules from source, conservative holiday exclusions. Coordinates approximate OSM; no actual booking or measured location. Lake Como direct legs only, not the entire network. Airport coach supplements: exact published times; validity limited pending re-verification of schedules with no end date; holiday exclusions conservative. Terravision's daily departure list is captured for Dec 22 only. Flibco's regular schedule is used only after Christmas special period; no unknown intermediate times inferred. Terravision departure times come from the public booking-derived timetable; endpoint arrivals are estimates based on the stated typical journey time, not exact booked arrivals. Caronte ordinary-day timetable reproduced only for Dec 27–Jan 3, not reduced holidays.\n2026-12-23: Flibco official winter schedule, Autostradale airport PDF. Intermediate times marked approximate where necessary; regular schedules may differ on holidays. No seat availability or GPS inferred.\n2026-12-23: Airport audit, Orio Shuttle lines 1 and 3 incl. special dates, Flibco Bergamo winter schedule, dated Terravision listing, ATB airport stop and railway station segment, Air Pullman APT2. Estimated endpoints explicitly marked; uncertain holiday dates and unverified timetables omitted.\n2026-12-23: Doplnění oficiálních letištních jízdních řádů STN Novara, Saco V170/V176, Flibco Como–BGY, Autostradale Cremona/Brescia/Desenzano a zimních transferů Canazei, Marilleva, FlySki. U Saco a horských linek vybrané zastávky s ověřenými časy; některé polohy orientační. Pro nepopsané svátky a platnost bez konce použito konzervativní omezení. Nejde o živý inventář rezervací; ceny ani obsazenost se nedopočítávají.",
   "groups": [
     {
       "source": "https://www.navigazionelaghi.it/wp-content/uploads/2026/11/Orario-Web-TRAGHETTI-2.pdf",
@@ -56646,6 +56646,7709 @@
           "16:30"
         ]
       ]
+    },
+    {
+      "source": "https://www.stnnet.it/wp-content/uploads/2026/08/Malpensa26Mod2.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "op": "STN",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Novara Autostazione",
+          45.4489,
+          8.6238,
+          ""
+        ],
+        [
+          "Novara Stazione FS",
+          45.4511,
+          8.6255,
+          ""
+        ],
+        [
+          "Veveri",
+          45.475,
+          8.623,
+          ""
+        ],
+        [
+          "Bellinzago Novarese – Via Libertà",
+          45.568,
+          8.645,
+          ""
+        ],
+        [
+          "Oleggio – Via Novara",
+          45.598,
+          8.636,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          "9"
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          "9"
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        13,
+        26,
+        32,
+        50,
+        60
+      ],
+      "runs": [
+        [
+          "Novara–MXP",
+          "06:40"
+        ],
+        [
+          "Novara–MXP",
+          "09:10"
+        ],
+        [
+          "Novara–MXP",
+          "11:10"
+        ],
+        [
+          "Novara–MXP",
+          "13:10"
+        ],
+        [
+          "Novara–MXP",
+          "16:10"
+        ],
+        [
+          "Novara–MXP",
+          "18:10"
+        ]
+      ],
+      "note": "Oficiální jízdní řád STN platný od 6. 8. 2026; polohy mezilehlých zastávek orientační. Jízdenka u řidiče; obsazenost neověřena."
+    },
+    {
+      "source": "https://www.stnnet.it/wp-content/uploads/2026/08/Malpensa26Mod2.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "STN",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Novara Autostazione",
+          45.4489,
+          8.6238,
+          ""
+        ],
+        [
+          "Novara Stazione FS",
+          45.4511,
+          8.6255,
+          ""
+        ],
+        [
+          "Veveri",
+          45.475,
+          8.623,
+          ""
+        ],
+        [
+          "Bellinzago Novarese – Via Libertà",
+          45.568,
+          8.645,
+          ""
+        ],
+        [
+          "Oleggio – Via Novara",
+          45.598,
+          8.636,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          "9"
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          "9"
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        13,
+        26,
+        32,
+        50,
+        60
+      ],
+      "runs": [
+        [
+          "Novara–MXP",
+          "15:10"
+        ],
+        [
+          "Novara–MXP",
+          "17:10"
+        ]
+      ],
+      "note": "Oficiální jízdní řád STN platný od 6. 8. 2026; polohy mezilehlých zastávek orientační. Jízdenka u řidiče; obsazenost neověřena."
+    },
+    {
+      "source": "https://www.stnnet.it/wp-content/uploads/2026/08/Malpensa26Mod2.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "op": "STN",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          "9"
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          "9"
+        ],
+        [
+          "Oleggio – Via Novara",
+          45.598,
+          8.636,
+          ""
+        ],
+        [
+          "Bellinzago Novarese – Via Libertà",
+          45.568,
+          8.645,
+          ""
+        ],
+        [
+          "Veveri",
+          45.475,
+          8.623,
+          ""
+        ],
+        [
+          "Novara Stazione FS",
+          45.4511,
+          8.6255,
+          ""
+        ],
+        [
+          "Novara Autostazione",
+          45.4489,
+          8.6238,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        30,
+        36,
+        48,
+        63,
+        65
+      ],
+      "runs": [
+        [
+          "MXP–Novara",
+          "10:00"
+        ],
+        [
+          "MXP–Novara",
+          "12:00"
+        ],
+        [
+          "MXP–Novara",
+          "14:00"
+        ],
+        [
+          "MXP–Novara",
+          "17:00"
+        ],
+        [
+          "MXP–Novara",
+          "19:00"
+        ]
+      ],
+      "note": "Oficiální jízdní řád STN platný od 6. 8. 2026; polohy mezilehlých zastávek orientační. Jízdenka u řidiče; obsazenost neověřena."
+    },
+    {
+      "source": "https://www.stnnet.it/wp-content/uploads/2026/08/Malpensa26Mod2.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "STN",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          "9"
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          "9"
+        ],
+        [
+          "Oleggio – Via Novara",
+          45.598,
+          8.636,
+          ""
+        ],
+        [
+          "Bellinzago Novarese – Via Libertà",
+          45.568,
+          8.645,
+          ""
+        ],
+        [
+          "Veveri",
+          45.475,
+          8.623,
+          ""
+        ],
+        [
+          "Novara Stazione FS",
+          45.4511,
+          8.6255,
+          ""
+        ],
+        [
+          "Novara Autostazione",
+          45.4489,
+          8.6238,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        30,
+        36,
+        48,
+        63,
+        65
+      ],
+      "runs": [
+        [
+          "MXP–Novara",
+          "16:00"
+        ],
+        [
+          "MXP–Novara",
+          "18:00"
+        ]
+      ],
+      "note": "Oficiální jízdní řád STN platný od 6. 8. 2026; polohy mezilehlých zastávek orientační. Jízdenka u řidiče; obsazenost neověřena."
+    },
+    {
+      "source": "https://www.stnnet.it/wp-content/uploads/2026/08/Malpensa26Mod2.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "op": "STN",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          "9"
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          "9"
+        ],
+        [
+          "Oleggio – Via Novara",
+          45.598,
+          8.636,
+          ""
+        ],
+        [
+          "Bellinzago Novarese – Via Libertà",
+          45.568,
+          8.645,
+          ""
+        ],
+        [
+          "Veveri",
+          45.475,
+          8.623,
+          ""
+        ],
+        [
+          "Novara Stazione FS",
+          45.4511,
+          8.6255,
+          ""
+        ],
+        [
+          "Novara Autostazione",
+          45.4489,
+          8.6238,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        30,
+        36,
+        48,
+        63,
+        65
+      ],
+      "runs": [
+        [
+          "MXP–Novara",
+          "08:00"
+        ]
+      ],
+      "note": "Oficiální jízdní řád STN platný od 6. 8. 2026; polohy mezilehlých zastávek orientační. Jízdenka u řidiče; obsazenost neověřena."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/04/Cremona-BergamoOrioalSerio.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Cremona FS – Via Dante 39",
+          45.142186,
+          10.017577,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        120
+      ],
+      "runs": [
+        [
+          "Cremona–BGY",
+          "05:15"
+        ],
+        [
+          "Cremona–BGY",
+          "10:15"
+        ],
+        [
+          "Cremona–BGY",
+          "17:15"
+        ]
+      ],
+      "note": "Oficiální jízdní řád od 1. 6. 2026; mimo neověřené sváteční dny. Veřejný prodej, volná místa neověřena."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/04/Cremona-BergamoOrioalSerio.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Cremona FS – Via Dante 39",
+          45.142186,
+          10.017577,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        120
+      ],
+      "runs": [
+        [
+          "Cremona–BGY",
+          "08:15"
+        ],
+        [
+          "Cremona–BGY",
+          "15:15"
+        ],
+        [
+          "Cremona–BGY",
+          "17:15"
+        ],
+        [
+          "Cremona–BGY",
+          "23:15"
+        ]
+      ],
+      "note": "Oficiální jízdní řád od 1. 6. 2026; mimo neověřené sváteční dny. Veřejný prodej, volná místa neověřena."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-31"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "B1"
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "05:15"
+        ],
+        [
+          "Brescia–BGY",
+          "06:15"
+        ],
+        [
+          "Brescia–BGY",
+          "07:15"
+        ],
+        [
+          "Brescia–BGY",
+          "08:15"
+        ],
+        [
+          "Brescia–BGY",
+          "09:15"
+        ],
+        [
+          "Brescia–BGY",
+          "10:15"
+        ],
+        [
+          "Brescia–BGY",
+          "11:15"
+        ],
+        [
+          "Brescia–BGY",
+          "12:15"
+        ],
+        [
+          "Brescia–BGY",
+          "13:15"
+        ],
+        [
+          "Brescia–BGY",
+          "14:15"
+        ],
+        [
+          "Brescia–BGY",
+          "15:15"
+        ],
+        [
+          "Brescia–BGY",
+          "16:15"
+        ],
+        [
+          "Brescia–BGY",
+          "17:15"
+        ],
+        [
+          "Brescia–BGY",
+          "18:15"
+        ],
+        [
+          "Brescia–BGY",
+          "19:15"
+        ],
+        [
+          "Brescia–BGY",
+          "21:15"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-31"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "B1"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "07:15"
+        ],
+        [
+          "Brescia–BGY",
+          "08:15"
+        ],
+        [
+          "Brescia–BGY",
+          "09:15"
+        ],
+        [
+          "Brescia–BGY",
+          "10:15"
+        ],
+        [
+          "Brescia–BGY",
+          "11:15"
+        ],
+        [
+          "Brescia–BGY",
+          "12:15"
+        ],
+        [
+          "Brescia–BGY",
+          "13:15"
+        ],
+        [
+          "Brescia–BGY",
+          "14:15"
+        ],
+        [
+          "Brescia–BGY",
+          "15:15"
+        ],
+        [
+          "Brescia–BGY",
+          "16:15"
+        ],
+        [
+          "Brescia–BGY",
+          "17:15"
+        ],
+        [
+          "Brescia–BGY",
+          "18:15"
+        ],
+        [
+          "Brescia–BGY",
+          "19:15"
+        ],
+        [
+          "Brescia–BGY",
+          "20:15"
+        ],
+        [
+          "Brescia–BGY",
+          "00:15"
+        ],
+        [
+          "Brescia–BGY",
+          "22:15"
+        ],
+        [
+          "Brescia–BGY",
+          "23:15"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-31"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "D"
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "04:00"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "B1"
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "05:15"
+        ],
+        [
+          "Brescia–BGY",
+          "06:15"
+        ],
+        [
+          "Brescia–BGY",
+          "07:15"
+        ],
+        [
+          "Brescia–BGY",
+          "08:15"
+        ],
+        [
+          "Brescia–BGY",
+          "09:15"
+        ],
+        [
+          "Brescia–BGY",
+          "10:15"
+        ],
+        [
+          "Brescia–BGY",
+          "11:15"
+        ],
+        [
+          "Brescia–BGY",
+          "12:15"
+        ],
+        [
+          "Brescia–BGY",
+          "13:15"
+        ],
+        [
+          "Brescia–BGY",
+          "14:15"
+        ],
+        [
+          "Brescia–BGY",
+          "15:15"
+        ],
+        [
+          "Brescia–BGY",
+          "16:15"
+        ],
+        [
+          "Brescia–BGY",
+          "17:15"
+        ],
+        [
+          "Brescia–BGY",
+          "18:15"
+        ],
+        [
+          "Brescia–BGY",
+          "19:15"
+        ],
+        [
+          "Brescia–BGY",
+          "21:15"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "B1"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "07:15"
+        ],
+        [
+          "Brescia–BGY",
+          "08:15"
+        ],
+        [
+          "Brescia–BGY",
+          "09:15"
+        ],
+        [
+          "Brescia–BGY",
+          "10:15"
+        ],
+        [
+          "Brescia–BGY",
+          "11:15"
+        ],
+        [
+          "Brescia–BGY",
+          "12:15"
+        ],
+        [
+          "Brescia–BGY",
+          "13:15"
+        ],
+        [
+          "Brescia–BGY",
+          "14:15"
+        ],
+        [
+          "Brescia–BGY",
+          "15:15"
+        ],
+        [
+          "Brescia–BGY",
+          "16:15"
+        ],
+        [
+          "Brescia–BGY",
+          "17:15"
+        ],
+        [
+          "Brescia–BGY",
+          "18:15"
+        ],
+        [
+          "Brescia–BGY",
+          "19:15"
+        ],
+        [
+          "Brescia–BGY",
+          "20:15"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-24",
+        "to": "2026-12-24",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "D"
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "04:00"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "B1"
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "05:15"
+        ],
+        [
+          "Brescia–BGY",
+          "06:15"
+        ],
+        [
+          "Brescia–BGY",
+          "07:15"
+        ],
+        [
+          "Brescia–BGY",
+          "08:15"
+        ],
+        [
+          "Brescia–BGY",
+          "09:15"
+        ],
+        [
+          "Brescia–BGY",
+          "10:15"
+        ],
+        [
+          "Brescia–BGY",
+          "11:15"
+        ],
+        [
+          "Brescia–BGY",
+          "12:15"
+        ],
+        [
+          "Brescia–BGY",
+          "13:15"
+        ],
+        [
+          "Brescia–BGY",
+          "14:15"
+        ],
+        [
+          "Brescia–BGY",
+          "15:15"
+        ],
+        [
+          "Brescia–BGY",
+          "16:15"
+        ],
+        [
+          "Brescia–BGY",
+          "17:15"
+        ],
+        [
+          "Brescia–BGY",
+          "18:15"
+        ],
+        [
+          "Brescia–BGY",
+          "19:15"
+        ],
+        [
+          "Brescia–BGY",
+          "21:15"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "B1"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "07:15"
+        ],
+        [
+          "Brescia–BGY",
+          "08:15"
+        ],
+        [
+          "Brescia–BGY",
+          "09:15"
+        ],
+        [
+          "Brescia–BGY",
+          "10:15"
+        ],
+        [
+          "Brescia–BGY",
+          "11:15"
+        ],
+        [
+          "Brescia–BGY",
+          "12:15"
+        ],
+        [
+          "Brescia–BGY",
+          "13:15"
+        ],
+        [
+          "Brescia–BGY",
+          "14:15"
+        ],
+        [
+          "Brescia–BGY",
+          "15:15"
+        ],
+        [
+          "Brescia–BGY",
+          "16:15"
+        ],
+        [
+          "Brescia–BGY",
+          "17:15"
+        ],
+        [
+          "Brescia–BGY",
+          "18:15"
+        ],
+        [
+          "Brescia–BGY",
+          "19:15"
+        ],
+        [
+          "Brescia–BGY",
+          "20:15"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-31",
+        "to": "2026-12-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "D"
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "04:00"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "B1"
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "05:15"
+        ],
+        [
+          "Brescia–BGY",
+          "07:15"
+        ],
+        [
+          "Brescia–BGY",
+          "08:15"
+        ],
+        [
+          "Brescia–BGY",
+          "10:15"
+        ],
+        [
+          "Brescia–BGY",
+          "12:15"
+        ],
+        [
+          "Brescia–BGY",
+          "14:15"
+        ],
+        [
+          "Brescia–BGY",
+          "15:15"
+        ],
+        [
+          "Brescia–BGY",
+          "17:15"
+        ],
+        [
+          "Brescia–BGY",
+          "19:15"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Brescia-Bergamo_Aeroporto_incluso_Natale26.pdf",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Brescia Autostazione Arriva – Via Solferino",
+          45.5331,
+          10.2125,
+          "B1"
+        ]
+      ],
+      "offsets": [
+        0,
+        60
+      ],
+      "runs": [
+        [
+          "Brescia–BGY",
+          "07:15"
+        ],
+        [
+          "Brescia–BGY",
+          "09:15"
+        ],
+        [
+          "Brescia–BGY",
+          "11:15"
+        ],
+        [
+          "Brescia–BGY",
+          "12:15"
+        ],
+        [
+          "Brescia–BGY",
+          "14:15"
+        ],
+        [
+          "Brescia–BGY",
+          "16:15"
+        ],
+        [
+          "Brescia–BGY",
+          "17:15"
+        ],
+        [
+          "Brescia–BGY",
+          "18:15"
+        ],
+        [
+          "Brescia–BGY",
+          "21:15"
+        ]
+      ],
+      "note": "Přímá linka dle zimního PDF včetně svátečních výjimek. Franciacorta Outlet pouze na objednání; v tabuli není garantována. Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Desenzano-del-Garda-Bergamo-Aeroporto-incluso-festivita26.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-21",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Desenzano del Garda FS – Via Masaccio",
+          45.4641,
+          10.5389,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        120
+      ],
+      "runs": [
+        [
+          "Desenzano–BGY",
+          "09:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "11:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "14:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "16:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "18:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "20:15"
+        ]
+      ],
+      "note": "Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Desenzano-del-Garda-Bergamo-Aeroporto-incluso-festivita26.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-21",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Desenzano del Garda FS – Via Masaccio",
+          45.4641,
+          10.5389,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        115
+      ],
+      "runs": [
+        [
+          "Desenzano–BGY",
+          "07:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "09:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "12:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "14:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "16:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "18:15"
+        ]
+      ],
+      "note": "Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Desenzano-del-Garda-Bergamo-Aeroporto-incluso-festivita26.pdf",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Desenzano del Garda FS – Via Masaccio",
+          45.4641,
+          10.5389,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        120
+      ],
+      "runs": [
+        [
+          "Desenzano–BGY",
+          "09:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "11:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "14:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "18:15"
+        ]
+      ],
+      "note": "Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Desenzano-del-Garda-Bergamo-Aeroporto-incluso-festivita26.pdf",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Desenzano del Garda FS – Via Masaccio",
+          45.4641,
+          10.5389,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        115
+      ],
+      "runs": [
+        [
+          "Desenzano–BGY",
+          "07:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "09:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "11:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "16:15"
+        ],
+        [
+          "Desenzano–BGY",
+          "18:15"
+        ]
+      ],
+      "note": "Samostatně zveřejněné relace Brescia a Desenzano mohou být obslouženy stejným vozem; totožnost vozu se neověřuje."
+    },
+    {
+      "source": "https://www.flibco.com/it/shuttle/bus-como-aeroporto-bergamo-orio-al-serio",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Flibco",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Como San Giovanni FS",
+          45.80902,
+          9.072796,
+          ""
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "2–5"
+        ]
+      ],
+      "offsets": [
+        0,
+        50,
+        100
+      ],
+      "runs": [
+        [
+          "Como–BGY",
+          "06:30"
+        ],
+        [
+          "Como–BGY",
+          "08:30"
+        ],
+        [
+          "Como–BGY",
+          "13:00"
+        ],
+        [
+          "Como–BGY",
+          "14:00"
+        ],
+        [
+          "Como–BGY",
+          "15:45"
+        ],
+        [
+          "Como–BGY",
+          "17:30"
+        ],
+        [
+          "Como–BGY",
+          "20:30"
+        ]
+      ],
+      "estimatedStops": [
+        1
+      ],
+      "note": "Přesné koncové časy zimního jízdního řádu 15. 10. 2026–28. 3. 2027; Lampugnano čas orientační (~50 min od letiště); Como Grandate také obsluhováno, čas nezveřejněn. Sváteční výjimky neověřeny."
+    },
+    {
+      "source": "https://www.flibco.com/it/shuttle/bus-como-aeroporto-bergamo-orio-al-serio",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Flibco",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Como San Giovanni FS",
+          45.80902,
+          9.072796,
+          ""
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "2–5"
+        ]
+      ],
+      "offsets": [
+        0,
+        55,
+        105
+      ],
+      "runs": [
+        [
+          "Como–BGY",
+          "11:15"
+        ],
+        [
+          "Como–BGY",
+          "18:30"
+        ]
+      ],
+      "estimatedStops": [
+        1
+      ],
+      "note": "Přesné koncové časy zimního jízdního řádu 15. 10. 2026–28. 3. 2027; Lampugnano čas orientační (~50 min od letiště); Como Grandate také obsluhováno, čas nezveřejněn. Sváteční výjimky neověřeny."
+    },
+    {
+      "source": "https://www.flibco.com/it/shuttle/bus-como-aeroporto-bergamo-orio-al-serio",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Flibco",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "2–5"
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ],
+        [
+          "Como San Giovanni FS",
+          45.80902,
+          9.072796,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50,
+        100
+      ],
+      "runs": [
+        [
+          "BGY–Como",
+          "04:15"
+        ],
+        [
+          "BGY–Como",
+          "10:25"
+        ],
+        [
+          "BGY–Como",
+          "11:45"
+        ],
+        [
+          "BGY–Como",
+          "13:15"
+        ],
+        [
+          "BGY–Como",
+          "15:15"
+        ]
+      ],
+      "estimatedStops": [
+        1
+      ],
+      "note": "Přesné koncové časy zimního jízdního řádu 15. 10. 2026–28. 3. 2027; Lampugnano čas orientační (~50 min od letiště); Como Grandate také obsluhováno, čas nezveřejněn. Sváteční výjimky neověřeny."
+    },
+    {
+      "source": "https://www.flibco.com/it/shuttle/bus-como-aeroporto-bergamo-orio-al-serio",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Flibco",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "2–5"
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ],
+        [
+          "Como San Giovanni FS",
+          45.80902,
+          9.072796,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50,
+        110
+      ],
+      "runs": [
+        [
+          "BGY–Como",
+          "08:45"
+        ],
+        [
+          "BGY–Como",
+          "16:15"
+        ],
+        [
+          "BGY–Como",
+          "18:15"
+        ]
+      ],
+      "estimatedStops": [
+        1
+      ],
+      "note": "Přesné koncové časy zimního jízdního řádu 15. 10. 2026–28. 3. 2027; Lampugnano čas orientační (~50 min od letiště); Como Grandate také obsluhováno, čas nezveřejněn. Sváteční výjimky neověřeny."
+    },
+    {
+      "source": "https://www.flibco.com/it/shuttle/bus-como-aeroporto-bergamo-orio-al-serio",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Flibco",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "2–5"
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50
+      ],
+      "runs": [
+        [
+          "BGY–Lampugnano",
+          "20:45"
+        ],
+        [
+          "BGY–Lampugnano",
+          "00:15"
+        ]
+      ],
+      "estimatedArrival": true,
+      "note": "Odjezd dle oficiálního zimního jízdního řádu; příjezd orientační."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Vizzola Ticino – Piazza San Giulio",
+          45.631,
+          8.686,
+          ""
+        ],
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        20,
+        25,
+        29,
+        33
+      ],
+      "runs": [
+        [
+          "V170",
+          "05:55"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Vizzola Ticino – Piazza San Giulio",
+          45.631,
+          8.686,
+          ""
+        ],
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        20,
+        25,
+        29,
+        33
+      ],
+      "runs": [
+        [
+          "V170",
+          "06:31"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        19,
+        23,
+        28,
+        33
+      ],
+      "runs": [
+        [
+          "V170",
+          "07:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        20,
+        25
+      ],
+      "runs": [
+        [
+          "V170",
+          "08:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        19,
+        23,
+        28,
+        33
+      ],
+      "runs": [
+        [
+          "V170",
+          "08:25"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        20,
+        25
+      ],
+      "runs": [
+        [
+          "V170",
+          "09:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        20,
+        25
+      ],
+      "runs": [
+        [
+          "V170",
+          "09:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        19,
+        23,
+        28,
+        33
+      ],
+      "runs": [
+        [
+          "V170",
+          "09:55"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        12,
+        16,
+        21,
+        26
+      ],
+      "runs": [
+        [
+          "V170",
+          "11:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        12,
+        16,
+        21,
+        25
+      ],
+      "runs": [
+        [
+          "V170",
+          "12:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        20,
+        25
+      ],
+      "runs": [
+        [
+          "V170",
+          "12:40"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Vizzola Ticino – Piazza San Giulio",
+          45.631,
+          8.686,
+          ""
+        ],
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        19,
+        23,
+        28,
+        33,
+        39,
+        42
+      ],
+      "runs": [
+        [
+          "V170",
+          "13:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Vizzola Ticino – Piazza San Giulio",
+          45.631,
+          8.686,
+          ""
+        ],
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        19,
+        23,
+        28,
+        33,
+        37,
+        41
+      ],
+      "runs": [
+        [
+          "V170",
+          "13:55"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Vizzola Ticino – Piazza San Giulio",
+          45.631,
+          8.686,
+          ""
+        ],
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        19,
+        23,
+        28,
+        33,
+        37,
+        41
+      ],
+      "runs": [
+        [
+          "V170",
+          "14:35"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        20
+      ],
+      "runs": [
+        [
+          "V170",
+          "15:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        19,
+        23
+      ],
+      "runs": [
+        [
+          "V170",
+          "16:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        12,
+        16,
+        21,
+        26
+      ],
+      "runs": [
+        [
+          "V170",
+          "17:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        21,
+        25,
+        30,
+        35
+      ],
+      "runs": [
+        [
+          "V170",
+          "18:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        11,
+        15,
+        20,
+        25
+      ],
+      "runs": [
+        [
+          "V170",
+          "19:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        4,
+        9,
+        12,
+        22
+      ],
+      "runs": [
+        [
+          "V170",
+          "05:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        10,
+        14,
+        30
+      ],
+      "runs": [
+        [
+          "V170",
+          "06:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        4,
+        9,
+        14,
+        18,
+        37
+      ],
+      "runs": [
+        [
+          "V170",
+          "06:36"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        4,
+        9,
+        14,
+        18,
+        37
+      ],
+      "runs": [
+        [
+          "V170",
+          "07:06"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        28
+      ],
+      "runs": [
+        [
+          "V170",
+          "07:56"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        6,
+        10,
+        20
+      ],
+      "runs": [
+        [
+          "V170",
+          "08:29"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        28
+      ],
+      "runs": [
+        [
+          "V170",
+          "09:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        20
+      ],
+      "runs": [
+        [
+          "V170",
+          "09:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        28
+      ],
+      "runs": [
+        [
+          "V170",
+          "10:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        28
+      ],
+      "runs": [
+        [
+          "V170",
+          "11:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        10,
+        14,
+        24
+      ],
+      "runs": [
+        [
+          "V170",
+          "12:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        19
+      ],
+      "runs": [
+        [
+          "V170",
+          "13:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        19
+      ],
+      "runs": [
+        [
+          "V170",
+          "13:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        3,
+        9,
+        13,
+        23
+      ],
+      "runs": [
+        [
+          "V170",
+          "14:06"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        4,
+        9,
+        13,
+        23
+      ],
+      "runs": [
+        [
+          "V170",
+          "14:38"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        3,
+        8,
+        13,
+        17,
+        34
+      ],
+      "runs": [
+        [
+          "V170",
+          "15:22"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        19
+      ],
+      "runs": [
+        [
+          "V170",
+          "16:35"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        26
+      ],
+      "runs": [
+        [
+          "V170",
+          "17:35"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v170-orari-gallarate-malpensa-castelnovate1.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Cardano al Campo – Via Papa Giovanni XXII",
+          45.6485,
+          8.7567,
+          ""
+        ],
+        [
+          "Gallarate Stazione FS",
+          45.6588,
+          8.7992,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9,
+        18
+      ],
+      "runs": [
+        [
+          "V170",
+          "19:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "06:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Vizzola Ticino – Piazza San Giulio",
+          45.631,
+          8.686,
+          ""
+        ],
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        15,
+        20,
+        24
+      ],
+      "runs": [
+        [
+          "V176",
+          "06:50"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-04",
+          "2027-01-05",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "07:45"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "07:55"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          4
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Vizzola Ticino – Piazza San Giulio",
+          45.631,
+          8.686,
+          ""
+        ],
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        9
+      ],
+      "runs": [
+        [
+          "V176",
+          "08:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          3
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        25
+      ],
+      "runs": [
+        [
+          "V176",
+          "17:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-06",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "17:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          2,
+          4,
+          5
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "17:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-04",
+          "2027-01-05",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Cascina Costa – Museo Agusta",
+          45.643,
+          8.766,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "17:15"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ],
+        [
+          "Maddalena – Piazza Duca di Modrone",
+          45.656,
+          8.68,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        20,
+        25
+      ],
+      "runs": [
+        [
+          "V176",
+          "18:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Maddalena – Piazza Duca di Modrone",
+          45.656,
+          8.68,
+          ""
+        ],
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        15,
+        25
+      ],
+      "runs": [
+        [
+          "V176",
+          "06:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-04",
+          "2027-01-05",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Cascina Costa – Museo Agusta",
+          45.643,
+          8.766,
+          ""
+        ],
+        [
+          "Tornavento – Piazzale Malpensa logistica",
+          45.5802,
+          8.719,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        13,
+        28,
+        33,
+        38,
+        48
+      ],
+      "runs": [
+        [
+          "V176",
+          "08:03"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "08:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Castelnovate – Via Mazzini",
+          45.644,
+          8.678,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Maddalena – Piazza Duca di Modrone",
+          45.656,
+          8.68,
+          ""
+        ],
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        9,
+        14,
+        24,
+        34
+      ],
+      "runs": [
+        [
+          "V176",
+          "14:36"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          3
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "17:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-06",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "17:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2027-01-07",
+        "to": "2027-01-31",
+        "weekdays": [
+          2,
+          4,
+          5
+        ],
+        "exclude": []
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "17:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2026-12-28",
+          "2026-12-29",
+          "2026-12-30",
+          "2026-12-31",
+          "2027-01-01",
+          "2027-01-04",
+          "2027-01-05",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Cascina Costa – Museo Agusta",
+          45.643,
+          8.766,
+          ""
+        ],
+        [
+          "Tornavento – Piazzale Malpensa logistica",
+          45.5802,
+          8.719,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        20
+      ],
+      "runs": [
+        [
+          "V176",
+          "17:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://www.airpullman.com/static/upload/v17/v176-orari-somma-malpensa-castelnovate.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01",
+          "2027-01-06"
+        ]
+      },
+      "op": "Saco / Air Pullman",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Case Nuove – Strada per l’aeroporto 7",
+          45.6475,
+          8.7099,
+          ""
+        ],
+        [
+          "Somma Lombardo – Via Milano 33",
+          45.6814,
+          8.7103,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        15
+      ],
+      "runs": [
+        [
+          "V176",
+          "18:35"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.airpullman.com/static/upload/20261217/53SACOCalendarioperiodonatalizio2026.pdf"
+      ],
+      "note": "Výběr zastávek z oficiálního jízdního řádu; přesné časy, orientační polohy místních zastávek. Vánoční omezení zapracována."
+    },
+    {
+      "source": "https://autostradale.it/i-nostri-servizi/linee-gran-tourismo/linea-gt-milano-canazei/",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-05",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Cavalese – Autostazione",
+          46.291,
+          11.459,
+          ""
+        ],
+        [
+          "Tesero – Piazza Battisti",
+          46.29,
+          11.511,
+          ""
+        ],
+        [
+          "Panchià – Via Nazionale",
+          46.285,
+          11.541,
+          ""
+        ],
+        [
+          "Ziano di Fiemme – Strada Dolomites",
+          46.286,
+          11.565,
+          ""
+        ],
+        [
+          "Predazzo – Autostazione",
+          46.311,
+          11.601,
+          ""
+        ],
+        [
+          "Moena – Autostazione",
+          46.376,
+          11.661,
+          ""
+        ],
+        [
+          "Soraga – Centro Sportivo",
+          46.395,
+          11.667,
+          ""
+        ],
+        [
+          "Vigo di Fassa – Hotel Dolomiti",
+          46.417,
+          11.674,
+          ""
+        ],
+        [
+          "Pozza di Fassa – Autostazione",
+          46.43,
+          11.688,
+          ""
+        ],
+        [
+          "Pera – Albergo Rizzi",
+          46.438,
+          11.696,
+          ""
+        ],
+        [
+          "Campitello di Fassa – Albergo Agnello",
+          46.476,
+          11.742,
+          ""
+        ],
+        [
+          "Canazei – Piazza Marconi",
+          46.477,
+          11.772,
+          ""
+        ],
+        [
+          "Alba di Canazei – Hotel Alba",
+          46.459,
+          11.784,
+          ""
+        ],
+        [
+          "Penia – Ristorante Panarel",
+          46.449,
+          11.8,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        215,
+        225,
+        230,
+        233,
+        240,
+        255,
+        258,
+        263,
+        265,
+        267,
+        276,
+        280,
+        285,
+        290
+      ],
+      "runs": [
+        [
+          "GT Canazei–Penia",
+          "11:00"
+        ]
+      ],
+      "note": "Zimní dálkový autobus, předprodej. Pouze cestující mezi Lombardií a horami; místní transfery na letiště se nenabízejí. Polohy zastávek orientační. Volná místa neověřena."
+    },
+    {
+      "source": "https://autostradale.it/i-nostri-servizi/linee-gran-tourismo/linea-gt-milano-canazei/",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-06",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Penia – Ristorante Panarel",
+          46.449,
+          11.8,
+          ""
+        ],
+        [
+          "Alba di Canazei – Hotel Alba",
+          46.459,
+          11.784,
+          ""
+        ],
+        [
+          "Canazei – Piazza Marconi",
+          46.477,
+          11.772,
+          ""
+        ],
+        [
+          "Campitello di Fassa – Albergo Agnello",
+          46.476,
+          11.742,
+          ""
+        ],
+        [
+          "Pera – Albergo Rizzi",
+          46.438,
+          11.696,
+          ""
+        ],
+        [
+          "Pozza di Fassa – Autostazione",
+          46.43,
+          11.688,
+          ""
+        ],
+        [
+          "Vigo di Fassa – Hotel Dolomiti",
+          46.417,
+          11.674,
+          ""
+        ],
+        [
+          "Soraga – Centro Sportivo",
+          46.395,
+          11.667,
+          ""
+        ],
+        [
+          "Moena – Autostazione",
+          46.376,
+          11.661,
+          ""
+        ],
+        [
+          "Predazzo – Autostazione",
+          46.311,
+          11.601,
+          ""
+        ],
+        [
+          "Ziano di Fiemme – Strada Dolomites",
+          46.286,
+          11.565,
+          ""
+        ],
+        [
+          "Panchià – Via Nazionale",
+          46.285,
+          11.541,
+          ""
+        ],
+        [
+          "Tesero – Piazza Battisti",
+          46.29,
+          11.511,
+          ""
+        ],
+        [
+          "Cavalese – Autostazione",
+          46.291,
+          11.459,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        10,
+        14,
+        25,
+        27,
+        29,
+        35,
+        38,
+        60,
+        70,
+        75,
+        80,
+        85,
+        295
+      ],
+      "runs": [
+        [
+          "GT Penia–BGY",
+          "09:00"
+        ]
+      ],
+      "note": "Zimní dálkový autobus, předprodej. Pouze cestující mezi Lombardií a horami; místní transfery na letiště se nenabízejí. Polohy zastávek orientační. Volná místa neověřena."
+    },
+    {
+      "source": "https://autostradale.it/i-nostri-servizi/linee-gran-tourismo/linea-gt-milano-marilleva/",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-05",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ],
+        [
+          "Tione – Autostazione",
+          46.035,
+          10.727,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Folgarida – Hotel Folgarida",
+          46.302,
+          10.863,
+          ""
+        ],
+        [
+          "Dimaro – Via Campiglio",
+          46.327,
+          10.874,
+          ""
+        ],
+        [
+          "Mezzana – Via IV Novembre",
+          46.317,
+          10.799,
+          ""
+        ],
+        [
+          "Marilleva 900",
+          46.316,
+          10.81,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        170,
+        193,
+        195,
+        200,
+        225,
+        231,
+        235,
+        250,
+        255,
+        265,
+        270
+      ],
+      "runs": [
+        [
+          "GT Marilleva",
+          "11:30"
+        ]
+      ],
+      "note": "Zimní dálkový autobus, předprodej. Pouze cestující mezi Lombardií a horami; místní transfery na letiště se nenabízejí. Polohy zastávek orientační. Volná místa neověřena."
+    },
+    {
+      "source": "https://autostradale.it/i-nostri-servizi/linee-gran-tourismo/linea-gt-milano-marilleva/",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-06",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26"
+        ]
+      },
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Marilleva 900",
+          46.316,
+          10.81,
+          ""
+        ],
+        [
+          "Mezzana – Via IV Novembre",
+          46.317,
+          10.799,
+          ""
+        ],
+        [
+          "Dimaro – Via Campiglio",
+          46.327,
+          10.874,
+          ""
+        ],
+        [
+          "Folgarida – Hotel Folgarida",
+          46.302,
+          10.863,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Tione – Autostazione",
+          46.035,
+          10.727,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          "7"
+        ]
+      ],
+      "offsets": [
+        0,
+        4,
+        10,
+        15,
+        30,
+        35,
+        40,
+        65,
+        70,
+        75,
+        97,
+        270
+      ],
+      "runs": [
+        [
+          "GT Marilleva–BGY",
+          "09:00"
+        ]
+      ],
+      "note": "Zimní dálkový autobus, předprodej. Pouze cestující mezi Lombardií a horami; místní transfery na letiště se nenabízejí. Polohy zastávek orientační. Volná místa neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-21",
+        "weekdays": [
+          0,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        90,
+        240,
+        245,
+        250,
+        255,
+        265,
+        280,
+        290,
+        305
+      ],
+      "runs": [
+        [
+          "FlySki 1",
+          "10:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-21",
+        "weekdays": [
+          0,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        25,
+        40,
+        50,
+        55,
+        60,
+        65,
+        200,
+        315,
+        335
+      ],
+      "runs": [
+        [
+          "FlySki 1",
+          "07:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2027-01-06",
+        "to": "2027-01-06",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        90,
+        240,
+        245,
+        250,
+        255,
+        265,
+        280,
+        290,
+        305
+      ],
+      "runs": [
+        [
+          "FlySki 1",
+          "10:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2027-01-06",
+        "to": "2027-01-06",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        25,
+        40,
+        50,
+        55,
+        60,
+        65,
+        200,
+        315,
+        335
+      ],
+      "runs": [
+        [
+          "FlySki 1",
+          "07:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2027-03-27",
+        "to": "2027-03-27",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        90,
+        240,
+        245,
+        250,
+        255,
+        265,
+        280,
+        290,
+        305
+      ],
+      "runs": [
+        [
+          "FlySki 1",
+          "10:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2027-03-27",
+        "to": "2027-03-27",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        25,
+        40,
+        50,
+        55,
+        60,
+        65,
+        200,
+        315,
+        335
+      ],
+      "runs": [
+        [
+          "FlySki 1",
+          "07:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2027-03-29",
+        "to": "2027-03-29",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        90,
+        240,
+        245,
+        250,
+        255,
+        265,
+        280,
+        290,
+        305
+      ],
+      "runs": [
+        [
+          "FlySki 1",
+          "10:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2027-03-29",
+        "to": "2027-03-29",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        25,
+        40,
+        50,
+        55,
+        60,
+        65,
+        200,
+        315,
+        335
+      ],
+      "runs": [
+        [
+          "FlySki 1",
+          "07:10"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-21",
+        "weekdays": [
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        90,
+        240,
+        245,
+        250,
+        255,
+        265,
+        280,
+        290,
+        305
+      ],
+      "runs": [
+        [
+          "FlySki 2",
+          "15:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-03-21",
+        "weekdays": [
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        25,
+        40,
+        50,
+        55,
+        60,
+        65,
+        215,
+        315,
+        335
+      ],
+      "runs": [
+        [
+          "FlySki 2",
+          "11:25"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2027-03-27",
+        "to": "2027-03-27",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        90,
+        240,
+        245,
+        250,
+        255,
+        265,
+        280,
+        290,
+        305
+      ],
+      "runs": [
+        [
+          "FlySki 2",
+          "15:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
+    },
+    {
+      "source": "https://www.campigliodolomiti.it/mobilita/estate%202026/ORARI%20FLY%20SKI%20-%20CAMPIGLIO%20(ita).pdf",
+      "calendar": {
+        "from": "2027-03-27",
+        "to": "2027-03-27",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "FlySki Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Folgarida – Centro congressi",
+          46.302,
+          10.862,
+          ""
+        ],
+        [
+          "Campo Carlo Magno",
+          46.248,
+          10.837,
+          ""
+        ],
+        [
+          "Madonna di Campiglio – Piazza Brenta Alta",
+          46.232,
+          10.827,
+          ""
+        ],
+        [
+          "Sant'Antonio di Mavignola",
+          46.203,
+          10.799,
+          ""
+        ],
+        [
+          "Carisolo – Municipio",
+          46.168,
+          10.764,
+          ""
+        ],
+        [
+          "Pinzolo – Funivia",
+          46.163,
+          10.766,
+          ""
+        ],
+        [
+          "Pinzolo – Stazione Autobus",
+          46.158,
+          10.766,
+          ""
+        ],
+        [
+          "Giustino – Ristorante La Botte",
+          46.151,
+          10.768,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale",
+          45.4862,
+          9.2045,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        25,
+        40,
+        50,
+        55,
+        60,
+        65,
+        215,
+        315,
+        335
+      ],
+      "runs": [
+        [
+          "FlySki 2",
+          "11:25"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.campigliodolomiti.it/it/come-arrivare/con-flyski-shuttle"
+      ],
+      "note": "Rezervovatelný zimní transfer do hor; možná výměna vozidla, místní přeprava mezi městem a letišti není potvrzena. Vybrané zastávky; časy dle PDF, polohy orientační. Obsazenost neověřena."
     }
   ]
 }
