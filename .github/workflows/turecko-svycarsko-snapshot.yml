@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'scripts/turecko_svycarsko_snapshot.py'
+      - 'scripts/turecko_bookings.py'
       - '.github/workflows/turecko-svycarsko-snapshot.yml'
   workflow_dispatch:
   schedule:
@@ -20,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m pip install shapely
       - run: python3 scripts/turecko_svycarsko_snapshot.py
+      - run: python3 scripts/turecko_bookings.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
