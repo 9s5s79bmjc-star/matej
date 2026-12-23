@@ -1,0 +1,624 @@
+{
+  "date": "2026-12-25",
+  "checked": "2026-12-23",
+  "notes": "Vánoční jízdní řády zveřejněné dopravci; pouze 25. 12. 2026. Časy po půlnoci podle kalendářního dne v tabulce. Nepotvrzuje skutečný provoz, polohu GPS ani rezervaci.",
+  "groups": [
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "mode": "AIRPORT",
+      "source": "https://malpensashuttle.it/uploads/a23b75bdbd5e-051.-apt4-milano-centrale-malpensa-dal-16-dicembre-2026-andata.pdf",
+      "kind": "published",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          5
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Milano Lotto – Via Monte Bianco 66",
+          45.4792,
+          9.1446
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "APT4",
+          "02:10"
+        ],
+        [
+          "APT4",
+          "04:10"
+        ],
+        [
+          "APT4",
+          "04:40"
+        ],
+        [
+          "APT4",
+          "05:10"
+        ],
+        [
+          "APT4",
+          "05:40"
+        ],
+        [
+          "APT4",
+          "06:10"
+        ],
+        [
+          "APT4",
+          "06:40"
+        ],
+        [
+          "APT4",
+          "07:40"
+        ],
+        [
+          "APT4",
+          "08:10"
+        ],
+        [
+          "APT4",
+          "08:40"
+        ],
+        [
+          "APT4",
+          "09:10"
+        ],
+        [
+          "APT4",
+          "09:40"
+        ],
+        [
+          "APT4",
+          "10:10"
+        ],
+        [
+          "APT4",
+          "10:40"
+        ],
+        [
+          "APT4",
+          "11:10"
+        ],
+        [
+          "APT4",
+          "11:40"
+        ],
+        [
+          "APT4",
+          "12:10"
+        ],
+        [
+          "APT4",
+          "12:40"
+        ],
+        [
+          "APT4",
+          "13:10"
+        ],
+        [
+          "APT4",
+          "13:40"
+        ],
+        [
+          "APT4",
+          "14:10"
+        ],
+        [
+          "APT4",
+          "14:40"
+        ],
+        [
+          "APT4",
+          "15:10"
+        ],
+        [
+          "APT4",
+          "15:40"
+        ],
+        [
+          "APT4",
+          "16:10"
+        ],
+        [
+          "APT4",
+          "16:40"
+        ],
+        [
+          "APT4",
+          "17:10"
+        ],
+        [
+          "APT4",
+          "17:40"
+        ],
+        [
+          "APT4",
+          "18:10"
+        ],
+        [
+          "APT4",
+          "18:40"
+        ],
+        [
+          "APT4",
+          "19:10"
+        ],
+        [
+          "APT4",
+          "19:40"
+        ],
+        [
+          "APT4",
+          "20:10"
+        ],
+        [
+          "APT4",
+          "20:40"
+        ],
+        [
+          "APT4",
+          "21:10"
+        ],
+        [
+          "APT4",
+          "21:40"
+        ],
+        [
+          "APT4",
+          "22:40"
+        ]
+      ],
+      "note": "APT4: oficiální vánoční provoz, vynechány odjezdy označené + (25. 12.)."
+    },
+    {
+      "op": "Air Pullman / Malpensa Shuttle",
+      "mode": "AIRPORT",
+      "source": "https://www.malpensashuttle.it/uploads/cdc06865c96a-051.-apt4-milano-centrale-malpensa-dal-16-dicembre-2026-ritorno.pdf",
+      "kind": "published",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          5
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano Lotto – Viale Vigliani (on request)",
+          45.4806,
+          9.1445
+        ],
+        [
+          "Milano – Viale Renato Serra (on request)",
+          45.4868,
+          9.1446
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        45,
+        55,
+        70
+      ],
+      "runs": [
+        [
+          "APT4",
+          "05:50"
+        ],
+        [
+          "APT4",
+          "06:20"
+        ],
+        [
+          "APT4",
+          "06:50"
+        ],
+        [
+          "APT4",
+          "07:20"
+        ],
+        [
+          "APT4",
+          "07:50"
+        ],
+        [
+          "APT4",
+          "08:20"
+        ],
+        [
+          "APT4",
+          "08:50"
+        ],
+        [
+          "APT4",
+          "09:20"
+        ],
+        [
+          "APT4",
+          "09:50"
+        ],
+        [
+          "APT4",
+          "10:20"
+        ],
+        [
+          "APT4",
+          "10:50"
+        ],
+        [
+          "APT4",
+          "11:20"
+        ],
+        [
+          "APT4",
+          "11:50"
+        ],
+        [
+          "APT4",
+          "12:20"
+        ],
+        [
+          "APT4",
+          "12:50"
+        ],
+        [
+          "APT4",
+          "13:20"
+        ],
+        [
+          "APT4",
+          "13:50"
+        ],
+        [
+          "APT4",
+          "14:20"
+        ],
+        [
+          "APT4",
+          "14:50"
+        ],
+        [
+          "APT4",
+          "15:20"
+        ],
+        [
+          "APT4",
+          "15:50"
+        ],
+        [
+          "APT4",
+          "16:20"
+        ],
+        [
+          "APT4",
+          "16:50"
+        ],
+        [
+          "APT4",
+          "17:20"
+        ],
+        [
+          "APT4",
+          "17:50"
+        ],
+        [
+          "APT4",
+          "18:20"
+        ],
+        [
+          "APT4",
+          "18:50"
+        ],
+        [
+          "APT4",
+          "19:20"
+        ],
+        [
+          "APT4",
+          "19:50"
+        ],
+        [
+          "APT4",
+          "20:20"
+        ],
+        [
+          "APT4",
+          "20:50"
+        ],
+        [
+          "APT4",
+          "21:20"
+        ],
+        [
+          "APT4",
+          "21:50"
+        ],
+        [
+          "APT4",
+          "22:20"
+        ],
+        [
+          "APT4",
+          "22:50"
+        ],
+        [
+          "APT4",
+          "23:20"
+        ],
+        [
+          "APT4",
+          "00:20"
+        ],
+        [
+          "APT4",
+          "00:50"
+        ],
+        [
+          "APT4",
+          "01:20"
+        ]
+      ],
+      "note": "APT4: oficiální vánoční provoz, vynechány odjezdy označené +; Lotto a Viale Serra na vyžádání."
+    },
+    {
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Malpensa-Aeroporto-Milano-Centrale_25.12.2026.pdf",
+      "kind": "published",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          5
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Milano Lotto – Via Monte Bianco 64",
+          45.47914,
+          9.14497,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "Centrale–MXP",
+          "03:20"
+        ],
+        [
+          "Centrale–MXP",
+          "05:20"
+        ],
+        [
+          "Centrale–MXP",
+          "06:20"
+        ],
+        [
+          "Centrale–MXP",
+          "07:50"
+        ],
+        [
+          "Centrale–MXP",
+          "08:50"
+        ],
+        [
+          "Centrale–MXP",
+          "09:50"
+        ],
+        [
+          "Centrale–MXP",
+          "10:50"
+        ],
+        [
+          "Centrale–MXP",
+          "11:50"
+        ],
+        [
+          "Centrale–MXP",
+          "16:20"
+        ],
+        [
+          "Centrale–MXP",
+          "17:20"
+        ],
+        [
+          "Centrale–MXP",
+          "18:20"
+        ],
+        [
+          "Centrale–MXP",
+          "19:50"
+        ],
+        [
+          "Centrale–MXP",
+          "21:50"
+        ],
+        [
+          "Centrale–MXP",
+          "22:50"
+        ],
+        [
+          "Centrale–MXP",
+          "23:20"
+        ]
+      ],
+      "note": "Autostradale: zvláštní jízdní řád jen na 25. 12. 2026."
+    },
+    {
+      "op": "Autostradale",
+      "mode": "AIRPORT",
+      "source": "https://autostradale.it/wp-content/uploads/2026/12/Malpensa-Aeroporto-Milano-Centrale_25.12.2026.pdf",
+      "kind": "published",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          5
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        70
+      ],
+      "runs": [
+        [
+          "MXP–Centrale",
+          "05:00"
+        ],
+        [
+          "MXP–Centrale",
+          "07:00"
+        ],
+        [
+          "MXP–Centrale",
+          "08:00"
+        ],
+        [
+          "MXP–Centrale",
+          "09:30"
+        ],
+        [
+          "MXP–Centrale",
+          "10:30"
+        ],
+        [
+          "MXP–Centrale",
+          "11:30"
+        ],
+        [
+          "MXP–Centrale",
+          "12:30"
+        ],
+        [
+          "MXP–Centrale",
+          "13:30"
+        ],
+        [
+          "MXP–Centrale",
+          "18:00"
+        ],
+        [
+          "MXP–Centrale",
+          "19:00"
+        ],
+        [
+          "MXP–Centrale",
+          "20:00"
+        ],
+        [
+          "MXP–Centrale",
+          "21:30"
+        ],
+        [
+          "MXP–Centrale",
+          "23:30"
+        ],
+        [
+          "MXP–Centrale",
+          "00:30"
+        ],
+        [
+          "MXP–Centrale",
+          "01:00"
+        ]
+      ],
+      "note": "Autostradale: zvláštní jízdní řád jen na 25. 12. 2026; Lotto na vyžádání, přesný čas nepublikován."
+    }
+  ]
+}
