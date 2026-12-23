@@ -25,6 +25,21 @@ D.expectedTotal=D.services.length;D.xmasDec19={added,matched,evidence,rows:rows.
 
 /* Additional date-specific rail and bus evidence. */
 
+
+/* January rail timetable: distinct from dated booking evidence. */
+(()=>{"use strict";const D=window.INDOCHINA_DATA;if(!D||!D.city)return;
+const src="laJanRail2027",rows=[{"id":"D88","mode":"rail","calls":[["Vientiane",480,480],["Vang Vieng",535,535],["Luang Prabang",586,590],["Muang Xai",644,644],["Boten",675,727],["Mohan",739,791],["Kunming South",1054,1054]],"international":true,"operator":"Laos–China Railway"},{"id":"V160","mode":"rail","calls":[["Vientiane",505,505],["Vang Vieng",589,589],["Luang Prabang",669,675],["Muang Xai",748,748],["Boten",804,804]],"international":false,"operator":"Laos–China Railway"},{"id":"C92","mode":"rail","calls":[["Vientiane",560,560],["Vang Vieng",616,616],["Luang Prabang",698,698]],"international":false,"operator":"Laos–China Railway"},{"id":"D84","mode":"rail","calls":[["Vientiane",685,685],["Vang Vieng",740,740],["Luang Prabang",791,795],["Boten",871,925],["Mohan",937,989],["Kunming South",1244,1244],["Kunming",1268,1268]],"international":true,"operator":"Laos–China Railway"},{"id":"C96","mode":"rail","calls":[["Vientiane",845,845],["Vang Vieng",915,915],["Luang Prabang",1008,1008],["Muang Xai",1073,1073],["Boten",1115,1115]],"international":false,"operator":"Laos–China Railway"},{"id":"C86","mode":"rail","calls":[["Vientiane",915,915],["Vang Vieng",990,990],["Luang Prabang",1046,1046]],"international":false,"operator":"Laos–China Railway"},{"id":"C95","mode":"rail","calls":[["Boten",480,480],["Muang Xai",528,528],["Luang Prabang",575,588],["Vang Vieng",646,646],["Vientiane",707,707]],"international":false,"operator":"Laos–China Railway"},{"id":"C91","mode":"rail","calls":[["Luang Prabang",748,748],["Vang Vieng",818,818],["Vientiane",871,871]],"international":false,"operator":"Laos–China Railway"},{"id":"D87","mode":"rail","calls":[["Kunming South",428,428],["Mohan",691,743],["Boten",755,807],["Muang Xai",844,844],["Luang Prabang",894,898],["Vang Vieng",952,952],["Vientiane",1004,1004]],"international":true,"operator":"Laos–China Railway"},{"id":"V159","mode":"rail","calls":[["Boten",850,850],["Muang Xai",913,913],["Luang Prabang",984,991],["Vang Vieng",1086,1086],["Vientiane",1165,1165]],"international":false,"operator":"Laos–China Railway"},{"id":"D83","mode":"rail","calls":[["Kunming",595,595],["Kunming South",620,620],["Mohan",890,942],["Boten",954,1004],["Muang Xai",1038,1038],["Luang Prabang",1087,1091],["Vang Vieng",1146,1146],["Vientiane",1199,1199]],"international":true,"operator":"Laos–China Railway"},{"id":"C85","mode":"rail","calls":[["Luang Prabang",1115,1115],["Vang Vieng",1175,1175],["Vientiane",1228,1228]],"international":false,"operator":"Laos–China Railway"},{"id":"133","mode":"sleeperRail","calls":[["Bangkok",1285,1285],["Don Muang",1302,1302],["Ayutthaya",1350,1350],["Nong Khai",1915,1955],["Vientiane Khamsavath",1985,1985]],"international":true,"operator":"State Railway of Thailand"},{"id":"134","mode":"sleeperRail","calls":[["Vientiane Khamsavath",1105,1105],["Nong Khai",1135,1215],["Ayutthaya",1813,1813],["Don Muang",1863,1863],["Bangkok",1880,1880]],"international":true,"operator":"State Railway of Thailand"},{"id":"147","mode":"rail","calls":[["Nong Khai",1045,1045],["Vientiane Khamsavath",1075,1075]],"international":true,"operator":"State Railway of Thailand"},{"id":"148","mode":"rail","calls":[["Vientiane Khamsavath",575,575],["Nong Khai",605,605]],"international":true,"operator":"State Railway of Thailand"}];
+D.sourceCatalog[src]=["Seat61 – jízdní řád Laos–China Railway 2027 / Thailand connections","https://www.seat61.com/Laos.htm"];
+
+let made=0;for(const row of rows){if(!row.calls.every(c=>D.city[c[0]]))continue;
+const same=D.services.filter(x=>x.id===row.id||String(x.id).split("/")[0]===row.id).filter(x=>x.mode==="rail"||x.mode==="sleeperRail");
+const model={...row,src,quality:"timetable",from:"2027-01-01",to:"2027-01-31",offers:[],notes:["Pravidelný jízdní řád jako lednový výhled, nikoli potvrzení provozu v konkrétní den nebo dostupnosti místa. Pohyb je odhad, ne GPS.","Časy na přechodných zastávkách jsou plánované, některé mezilehlé zastávky zdroj neuvádí."],extraSources:[],approxCity:false,approxArrival:false,january2027:true};
+if(row.id==="C96")model.notes.push("Čas Luang Prabang podle datovaného výpisu Baolau (16:48); jiné publikované časy jsou rozporné.");
+for(const x of same){if(x.from<"2027-01-01"&&x.to>="2027-01-01")x.to="2026-12-31";}
+if(!same.some(x=>x.from>="2027-01-01"&&x.from<="2027-01-31")){D.services.push(model);made++;}}
+D.expectedTotal=D.services.length;D.januaryRailModels=made;if(made&&D.coverage&&D.coverage.to<"2027-01-31")D.coverage.to="2027-01-31";
+})();
+
 (function applyDatedIndochina(rows){
 "use strict";
 const D=window.INDOCHINA_DATA;if(!D||!Array.isArray(D.services)||!D.city)return;
@@ -56,6 +71,12 @@ for(const [key,rs] of groups){
  D.sourceCatalog[src]=[label,r.url];
  const candidates=(isRail?[...(byCode.get(norm(r.code))||[]),...(byCode.get(alias[norm(r.code)])||[])]:byBus.get(norm(r.op))||[]).filter(x=>eligible(x,date)&&(!isRail||codeMatch(x,r))).map(x=>({x,s:segments(x,r)})).filter(t=>t.s&&t.s.delta===0&&t.s.arrival<=5).sort((a,b)=>a.s.arrival-b.s.arrival);
  let result=candidates[0],x=result?.x;
+ if(!x&&isRail){
+  const model=[...(byCode.get(norm(r.code))||[]),...(byCode.get(alias[norm(r.code)])||[])].filter(x=>x.january2027&&eligible(x,date)).map(x=>({x,s:segments(x,r)})).find(t=>t.s&&t.s.delta<=30);
+  if(model){model.x.notes=[...(model.x.notes||[]),date+" – novější datovaný výpis uvádí odlišný čas pro "+r.a+" → "+r.b+"; viz nabídka."];
+   if(model.s.i===0){model.x.skipDates=[...new Set([...(model.x.skipDates||[]),date])];}else{result=model;x=model.x;}
+  }
+ }
  if(!x){
   const a=pick(r.a),b=pick(r.b),op=isRail?(r.code.startsWith("SP")||r.code.startsWith("SE")?"Vietnam Railways":r.op):r.op;
   x={id:isRail?r.code:r.op+" "+String(Math.floor(r.dep/60)).padStart(2,"0")+":"+String(r.dep%60).padStart(2,"0")+" "+a+"–"+b+" "+date,operator:op,mode:r.mode,calls:[[a,r.dep,r.dep],[b,r.arr,r.arr]],src,quality:rs.some(o=>o.status==="listed")?"booking":"timetable",from:date,to:date,confirmedDates:[date],offers:[],notes:["Datovaný veřejný výpis pouze pro tento den a úsek. Pohyb je odhad podle jízdního řádu, nikoli živá GPS."],extraSources:[],international:false,approxCity:true,approxArrival:false};

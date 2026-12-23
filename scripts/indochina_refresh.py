@@ -16,11 +16,11 @@ ROUTES = {
     'cambodia-extra-v29-20261219.js': [
         ('Siem Reap','Phnom Penh','bus'), ('Phnom Penh','Siem Reap','bus'),
         ('Phnom Penh','Sihanoukville','train'), ('Sihanoukville','Phnom Penh','train'),
-        ('Phnom Penh','Sihanoukville','bus')],
+        ('Phnom Penh','Sihanoukville','bus'), ('Phnom Penh','Battambang','train'), ('Battambang','Phnom Penh','train')],
     'vietnam-extra-v12-20261219.js': [
         ('Hanoi','Lao Cai','train'), ('Lao Cai','Hanoi','train'),
         ('Hanoi','Da Nang','train'), ('Da Nang','Hanoi','train'),
-        ('Hanoi','Ha Giang','bus'), ('Ho Chi Minh','Da Lat','bus')]
+        ('Hanoi','Ha Giang','bus'), ('Ho Chi Minh','Da Lat','bus'), ('Da Nang','Ho Chi Minh','train'), ('Ho Chi Minh','Da Nang','train')]
 }
 MARK = re.compile(r'(/\*INDO_REFRESH_BEGIN\*/)(.*?)(/\*INDO_REFRESH_END\*/)', re.S)
 class Rows(HTMLParser):
