@@ -21,6 +21,19 @@ function queueDraw(){if(redrawFrame)return;redrawFrame=requestAnimationFrame(()=
 let building=false,rebuildPending=false,feedRefresh=false,bookingRefresh=false;
 let manifest=null, all=[], active=[], selected=null,popup=null,rt=new Map(),live=new Map(),rtStatus="zpoždění jen při dostupném hlášení",loading=true,loadingFiles=new Set(),lastBuilt=0;
 function km(a,b){let r=Math.PI/180;return 111.2*Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos((a[0]+b[0])/2*r))}
+// Conservative geographic guard for unsupported straight-line ground positions at MXP.
+const mxpBox=p=>Array.isArray(p)&&p[0]>=45.604&&p[0]<=45.657&&p[1]>=8.69&&p[1]<=8.76;
+// Approximate airfield exclusion envelope, not a surveyed airfield boundary.
+const mxpAirside=[[45.607,8.722],[45.616,8.717],[45.636,8.716],[45.646,8.722],[45.646,8.738],[45.631,8.748],[45.608,8.751]];
+function inMxpAirside(p){if(!mxpBox(p))return false;let inside=false;for(let i=0,j=mxpAirside.length-1;i<mxpAirside.length;j=i++){const [y,x]=mxpAirside[i],[yy,xx]=mxpAirside[j];if((y>p[0])!==(yy>p[0])&&p[1]<(xx-x)*(p[0]-y)/(yy-y)+x)inside=!inside}return inside}
+function mxpTerminal(st){if(!st||!mxpBox(st.slice(1,3)))return null;const n=String(st[0]);if(!/malpensa|\bmxp\b|aeroporto|airport|terminal/i.test(n))return null;const m=n.match(/\b(?:terminal|term\.?|t)\s*[-.]?\s*([12])\b/i);return m?m[1]:null}
+function mxpUnknown(st){if(!st||!mxpBox(st.slice(1,3))||mxpTerminal(st))return false;const n=String(st[0]);return /(?:malpensa|\bmxp\b)/i.test(n)&&/(?:airport|aeroporto|termin[aá]l|\bmxp\b)/i.test(n)&&!/(?:logistic|cargo|hotel)/i.test(n)}
+const mxpGround=v=>/RAIL|BUS|COACH|AIRPORT|TRAM|SUBWAY|TROLLEY/.test(v.mode);
+const mxpRoad=v=>/BUS|COACH|AIRPORT|TROLLEY/.test(v.mode);
+function safeMxpEstimate(v,p,a,b,shapeUsed){if(!mxpGround(v)||!mxpBox(p))return true;if((mxpUnknown(a)||mxpUnknown(b))&&!shapeUsed)return false;return !inMxpAirside(p)||(!mxpRoad(v)&&shapeUsed)}
+const mxpBoardStop=terminal=>["Malpensa Airport T"+terminal+" – autobusy a vlaky",...(terminal==="1"?[45.6291,8.7118]:[45.6493,8.7211]),"",""];
+const mxpShuttleSource="https://resourcesols3cms.seamilano.eu/Resources/C_1_document_135_file_it.pdf#page=15";
+function airportShuttle(terminal){const night=terminal==="1"?"02:30–04:00":"02:15–03:45",stop=terminal==="1"?"Před hotelem Sheraton":"U železniční stanice (směr T1)";return '<p><b>Bezplatný shuttle T1 ↔ T2</b><br>'+stop+' · přibližně každých 15 min, v noci ('+night+') přibližně každých 30 min. Bez pevných časů a bez teček GPS. <a href="'+mxpShuttleSource+'" target="_blank" rel="noopener">Zdroj letiště</a></p>'}
 function cityMode(t,f){let s=(t[1]+" "+t[2]+" "+t[8]).toLowerCase(),m=t[3];if((m==="RAIL"||m==="REGIONAL_RAIL")&&/intercity notte|nightjet|euro.?night/.test(s))return "NIGHT_RAIL";if(m==="RAIL"&&/frecciarossa|frecciargento|italo/.test(s))return "HIGHSPEED_RAIL";if(m==="RAIL"&&/trenord/.test(s)&&/^s\d/i.test(t[1]))return "SUBURBAN";if((m==="BUS"||m==="COACH")&&/malpensa|linate|orio al serio|airport|aeroporto|shuttle/.test(s))return "AIRPORT";if(["flix","blabla"].includes(f.key))return "COACH";return m}
 function addFeed(f){
  if(!f||!Array.isArray(f.trips)||!Array.isArray(f.stops)||!Array.isArray(f.dates))return;
@@ -91,13 +104,27 @@ function seasonalRows(data, now=new Date()){
  }
  return rows;
 }
+// Comazzi's official winter timetable is reservation-dependent; keep public offers
+// in the departure boards unless the same trip is already supported by a timetable feed.
+function comazziRows(now=new Date()){
+ const base=Date.parse(df.format(now)+"T12:00:00Z"),rows=[],src="https://www.comazzibus.com/wp/wp-content/uploads/2024/10/DOMO-MALPENSA-24_10.pdf",book="https://comazzialibus.com/ComazziAlibus/";
+ const inward=[["06:00","06:13","06:30","07:20"],["08:35","08:48","09:05","10:00"],["09:35","09:48","10:05","11:00"],["11:35","11:48","12:05","13:00"],["13:25","13:38","13:55","14:50"],["16:25","16:38","16:55","17:50"],["19:35","19:48","20:05","20:50"]];
+ const outward=[["07:20","07:25","08:10","08:27","08:40"],["10:00","10:05","10:55","11:12","11:25"],["11:00","11:05","11:55","12:12","12:25"],["13:00","13:05","13:55","14:12","14:25"],["14:50","14:55","15:45","16:02","16:15"],["17:50","17:55","18:45","19:02","19:15"],["20:50","20:55","21:35","21:52","22:05"]];
+ const dom=["Domodossola FS",46.115842,8.296319],terminal1=["Malpensa Airport T1",45.6291,8.7118],terminal2=["Malpensa Airport T2",45.6493,8.7211],unknown=["Malpensa Airport – terminál neurčen",45.6291,8.7118];
+ const point=([name,lat,lon],time)=>({name,lat,lon,time});
+ for(let day=-2;day<=2;day++){const date=new Date(base+day*86400000).toISOString().slice(0,10);if(date<"2026-09-14"||date>"2027-06-10"||date.endsWith("-12-25"))continue;
+ const row=(line,stops,names,times)=>({date,op:"Autoservizi Comazzi",line,mode:"AIRPORT",source:src,additionalSources:[book],kind:"published",evidenceOnly:true,marketplace:true,stops,fullStopTimes:names.map((name,i)=>[name,times[i]]),note:"Comazzi Alibus: pouze na rezervaci; zveřejněný čas nepotvrzuje objednávku ani skutečný provoz. Mezi zastávkami nevytváříme novou tečku. Některé mezilehlé zastávky nejsou samostatně geolokalizované."});
+ for(const t of inward)rows.push(row("Alibus 003 · Domodossola → Malpensa",[point(dom,t[0]),point(unknown,t[3])],["Domodossola FS","Piedimulera Zona industriale","Gravellona Toce","Malpensa (terminál neurčen)"],t));
+ for(const t of outward)rows.push(row("Alibus 003 · Malpensa → Domodossola",[point(terminal1,t[0]),point(terminal2,t[1]),point(dom,t[4])],["Malpensa T1","Malpensa T2","Gravellona Toce","Piedimulera Zona industriale","Domodossola FS"],t));
+ }return rows;
+}
 async function getBookings(){
  if(bookingRefresh)return;bookingRefresh=true;try{
  const results=await Promise.allSettled([getJSON("milan-data/booking-snapshot.json"),getJSON("milan-data/seasonal-timetables.json"),getJSON("milan-data/terravision-daily.json"),getJSON("milan-data/marketplace-snapshot.json"),getJSON("milan-data/marketplace-extra.json"),getJSON("milan-data/marketplace-extended.json"),getJSON("milan-data/marketplace-crossborder.json"),getJSON("milan-data/marketplace-south.json"),getJSON("milan-data/marketplace-alpine.json"),getJSON("milan-data/marketplace-airports.json")]);
  const rows=[];
  if(results[0].status==="fulfilled")rows.push(...(results[0].value.trips||[]));
  for(const result of results.slice(1,3))if(result.status==="fulfilled")rows.push(...seasonalRows(result.value));
- const publicRows=results.slice(3).filter(r=>r.status==="fulfilled").flatMap(r=>r.value.trips||[]);if(results.slice(3).some(r=>r.status==="fulfilled")){const market=await bookingFeed({trips:publicRows});market.key="market";market.source="Datované veřejné výpisy Omio / Trainline / Rome2Rio / BusMaps";addFeed(market);}
+ const publicRows=results.slice(3).filter(r=>r.status==="fulfilled").flatMap(r=>r.value.trips||[]);publicRows.push(...comazziRows());if(publicRows.length){const market=await bookingFeed({trips:publicRows});market.key="market";market.source="Datované veřejné výpisy Omio / Trainline / Rome2Rio / BusMaps a jízdní řády dopravců";addFeed(market);}
  // Prefer dated sale evidence over an identical published departure. Preserve distinct lines.
  const unique=new Map();for(const t of rows){const a=t.stops?.[0],z=t.stops?.at(-1);if(!a||!z)continue;const key=[t.date,t.op,t.line,a.name,a.time,z.name,z.time].join("|");if(!unique.has(key)||t.kind==="booking"&&unique.get(key).kind!=="booking")unique.set(key,t)}
  if(results.some(r=>r.status==="fulfilled")){addFeed(await bookingFeed({trips:[...unique.values()]}));void rebuild()}
@@ -140,7 +167,7 @@ function sig(v){
 }
 // Match dated public offers to the underlying timetable to avoid duplicate dots.
 const marketGroup=v=>/RAIL/.test(v.mode)?"rail":/BUS|COACH|AIRPORT/.test(v.mode)?"road":null;
-function knownCarrier(v){const op=(v.t[2]+" "+v.t[1]+" "+v.f.key).toLowerCase();if(/dopravce neuveden|euroticket/.test(op))return null;if(/freccia|intercity|eurocity|trenitalia/.test(op))return "trenitalia";for(const k of ["trenord","italo","flix","flibco","autostradale","terravision","itabus","blablacar","marino","salemi","busitalia","livigno express","goopti"])if(op.includes(k))return k;return null;}
+function knownCarrier(v){const op=(v.t[2]+" "+v.t[1]+" "+v.f.key).toLowerCase();if(/dopravce neuveden|euroticket/.test(op))return null;if(/freccia|intercity|eurocity|trenitalia/.test(op))return "trenitalia";for(const k of ["trenord","italo","flix","flibco","autostradale","terravision","itabus","blablacar","marino","salemi","busitalia","livigno express","goopti","comazzi"])if(op.includes(k))return k;return null;}
 function indexMarketVehicle(idx,v,wanted){const grp=marketGroup(v);if(!grp||v.offerOnly||v.referenceOnly)return;const ss=v.t[6];for(let i=0;i<ss.length;i++){const st=v.f.stops[ss[i][0]];if(!local(st))continue;for(const [kind,secs] of [["a",ss[i][1]],["d",ss[i][2]]]){const k=[grp,kind,Math.round((v.epoch+secs)/60)].join("|");if(wanted&&!wanted.has(k))continue;let a=idx.get(k);if(!a){a=[];idx.set(k,a)}a.push({v,st});}}}
 async function buildMarketIndex(all,wanted){const idx=new Map();let work=performance.now();for(const v of all){indexMarketVehicle(idx,v,wanted);if(performance.now()-work>10){await breathe();work=performance.now()}}return idx;}
 function marketKeys(f,now){const wanted=new Set();if(!f)return wanted;for(const t of f.trips)for(const v of instances(f,t,now)){const grp=marketGroup(v),ss=t[6];if(!grp||!ss?.length)continue;for(const [kind,x,secs] of [["d",ss[0],ss[0][2]],["a",ss.at(-1),ss.at(-1)[1]]]){if(!local(f.stops[x[0]]))continue;const m=Math.round((v.epoch+secs)/60);for(let n=m-1;n<=m+1;n++)wanted.add([grp,kind,n].join("|"))}}return wanted;}
@@ -221,12 +248,17 @@ function scheduledPosition(v,now){
  for(let i=1;i<s.length;i++){
   const a=f.stops[s[i-1][0]],b=f.stops[s[i][0]],ta=timing(v,i-1),tb=timing(v,i);
   if(now<=Math.max(ta[1],tb[0])){
-   let duration=Math.max(1,tb[0]-ta[1]),q=Math.max(0,Math.min(1,(now-ta[1])/duration)),p,dist;
-   if(sh&&Number.isFinite(s[i-1][3])&&Number.isFinite(s[i][3])&&s[i][3]>=s[i-1][3]){dist=s[i][3]-s[i-1][3];p=atDist(sh,s[i-1][3]+q*dist);}
-   else{dist=km(a.slice(1,3),b.slice(1,3));p=[a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q]}
-   return {p,speed:Math.round(dist*3600/duration),i,delay:tb[2],shape:!!sh};
+   let duration=Math.max(1,tb[0]-ta[1]),q=Math.max(0,Math.min(1,(now-ta[1])/duration)),p,dist,shapeUsed=false;
+   if(sh?.length>=2&&Number.isFinite(s[i-1][3])&&Number.isFinite(s[i][3])&&s[i][3]>=s[i-1][3]){
+     dist=s[i][3]-s[i-1][3];p=atDist(sh,s[i-1][3]+q*dist);shapeUsed=true;
+     // Near MXP accept rail geometry only when its referenced slice actually matches both stops.
+     if(mxpBox(p)&&!mxpRoad(v)){const x=atDist(sh,s[i-1][3]),y=atDist(sh,s[i][3]);if(s[i][3]<=s[i-1][3]||s[i-1][3]<sh[0][2]||s[i][3]>sh.at(-1)[2]+1e-6||km(x,a.slice(1,3))>.35||km(y,b.slice(1,3))>.35){p=null;shapeUsed=false}}
+   }
+   if(!p){dist=km(a.slice(1,3),b.slice(1,3));p=[a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q]}
+   if(!safeMxpEstimate(v,p,a,b,shapeUsed))return null;
+   return {p,speed:Math.round(dist*3600/duration),i,delay:tb[2],shape:shapeUsed};
   }
-  if(now<=tb[1])return {p:b.slice(1,3),speed:0,i,delay:tb[2],shape:!!sh};
+  if(now<=tb[1]){const p=b.slice(1,3);if(!safeMxpEstimate(v,p,b,b,false))return null;return {p,speed:0,i,delay:tb[2],shape:false};}
  }return null;
 }
 function position(v,now){
@@ -235,6 +267,8 @@ function position(v,now){
  // A reported location is accepted only for an unambiguous date and matching trip ID.
  const obs=m?.get(v.t[0]+"|"+v.date)||m?.get(v.t[0]+"|");
  if(obs&&v.off===0&&(!obs.date?!!est:true)&&Math.abs(now-obs.stamp)<180&&delayFor(v,0)!=="cancelled"){
+  // A provider's inferred position is not GPS; suppress unsupported points on the airfield.
+  if(!obs.gps&&mxpGround(v)&&inMxpAirside(obs.p))return est;
   let i=est?.i;
   if(Number.isFinite(obs.seq)){let ix=v.t[9]?.indexOf(obs.seq);if(ix>=0)i=ix;}
   return {p:obs.p,speed:obs.speed,i,delay:delayFor(v,i??0),observed:true,gps:obs.gps,shape:false};
@@ -244,33 +278,35 @@ function position(v,now){
 function details(v,p){
  const {t,f}=v,ss=t[6],a=f.stops[ss[0][0]],b=f.stops[ss.at(-1)[0]],meta=t[11],d=p?.delay,delay=Number.isFinite(d)?(d>=0?"+":"")+Math.round(d/60)+" min":"neznámé";
  const mode=labels[v.mode]||v.mode,source=meta?.kind==="nap"?"CCISS / Regione Lombardia · "+meta.asset:meta?.source?String(meta.source):f.source,link=safeLink(meta?.source||f.source_url);
- return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(meta?.fullStopTimes?.[0]?.[0]||a[0])+' → '+esc(meta?.fullStopTimes?.at(-1)?.[0]||b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(v.offerOnly?'nabídka na objednávku – bez polohy':v.referenceOnly?'veřejný výpis – více odpovídajících vozidel':p?.observed?(p.gps?'GPS hlášená dopravcem':'pozorovaná poloha'):'odhad podle JŘ')+'</b>'+(!v.offerOnly&&!v.referenceOnly&&!p?.observed?(p?.shape?' po publikované geometrii':' mezi známými zastávkami'):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+(meta?.fullStopTimes?.length?meta.fullStopTimes.map(([name,time])=>'<li><span>'+esc(name)+'</span><time>'+esc(time)+'</time></li>'):ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+((meta?.estimatedArrival&&i===ss.length-1)||meta?.estimatedStops?.includes(i)?'≈ ':'')+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'})).join("")+'</ul><p class="muted">'+(meta?.estimatedArrival?"Čas příjezdu je odhad z běžné délky jízdy zveřejněné dopravcem. ":"")+((f.key==="booking"||f.key==="market")?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+(meta?.estimatedStops?.length?"Časy s ≈ jsou odhady. ":"")+(v.possibleOverlap?"Možná shoda s jiným spojem; tato tečka je odhad podle zveřejněných časů. ":"")+(meta?.note?esc(meta.note)+" ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+[...new Set([...(meta?.additionalSources||[]),...(v.marketSources||[])])].map(u=>safeLink(u)).filter(Boolean).map(u=>' · <a rel="noopener" target="_blank" href="'+esc(u)+'">'+(u.includes("thetrainline.com")?"Trainline":u.includes("omio.")?"Omio":u.includes("rome2rio.com")?"Rome2Rio":u.includes("busmaps.com")?"BusMaps":"Další zdroj")+'</a>').join('')+'</p>';
+ return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(meta?.fullStopTimes?.[0]?.[0]||a[0])+' → '+esc(meta?.fullStopTimes?.at(-1)?.[0]||b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(v.offerOnly?'nabídka na objednávku – bez polohy':v.referenceOnly?'veřejný výpis – více odpovídajících vozidel':p?.observed?(p.gps?'GPS hlášená dopravcem':'poloha hlášená zdrojem, GPS nepotvrzena'):p?'odhad podle JŘ':'nedostupná – bez tečky')+'</b>'+(!v.offerOnly&&!v.referenceOnly&&p&&!p.observed?(p?.shape?' po publikované geometrii':' mezi známými zastávkami'):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+(meta?.fullStopTimes?.length?meta.fullStopTimes.map(([name,time])=>'<li><span>'+esc(name)+'</span><time>'+esc(time)+'</time></li>'):ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+((meta?.estimatedArrival&&i===ss.length-1)||meta?.estimatedStops?.includes(i)?'≈ ':'')+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'})).join("")+'</ul><p class="muted">'+(meta?.estimatedArrival?"Čas příjezdu je odhad z běžné délky jízdy zveřejněné dopravcem. ":"")+((f.key==="booking"||f.key==="market")?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+(meta?.estimatedStops?.length?"Časy s ≈ jsou odhady. ":"")+(v.possibleOverlap?"Možná shoda s jiným spojem; tato tečka je odhad podle zveřejněných časů. ":"")+(meta?.note?esc(meta.note)+" ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+[...new Set([...(meta?.additionalSources||[]),...(v.marketSources||[])])].map(u=>safeLink(u)).filter(Boolean).map(u=>' · <a rel="noopener" target="_blank" href="'+esc(u)+'">'+(u.includes("thetrainline.com")?"Trainline":u.includes("omio.")?"Omio":u.includes("rome2rio.com")?"Rome2Rio":u.includes("busmaps.com")?"BusMaps":"Další zdroj")+'</a>').join('')+'</p>';
 }
-function showVehicle(v,p){popup=L.popup({closeButton:false,maxWidth:330,autoPan:false}).setLatLng(p?.p||v.f.stops[v.t[6][0][0]].slice(1,3)).setContent(details(v,p)).openOn(map);selected=v.id}
-function stationKey(p){return p[0].trim().toLowerCase()+"|"+p[1].toFixed(3)+"|"+p[2].toFixed(3)}
+function showVehicle(v,p,anchor){popup=L.popup({closeButton:false,maxWidth:330,autoPan:false}).setLatLng(p?.p||anchor||v.f.stops[v.t[6][0][0]].slice(1,3)).setContent(details(v,p)).openOn(map);selected=v.id}
+function stationKey(p){const terminal=mxpTerminal(p);return terminal?"mxp|"+terminal:p[0].trim().toLowerCase()+"|"+p[1].toFixed(3)+"|"+p[2].toFixed(3)}
+let mxpUnassigned=[];
 async function buildStations(){
- const next=new Map(),now=Date.now()/1000;let work=performance.now();
+ const next=new Map(),unassigned=[],now=Date.now()/1000;let work=performance.now();
  for(const v of all){if(performance.now()-work>10){await breathe();work=performance.now()}
   if(v.start>now+86400||v.end<now-1800)continue;
   for(let i=0;i<v.t[6].length;i++){
    const s=v.t[6][i],p=v.f.stops[s[0]];if(!local(p)||v.epoch+s[2]<now-600||v.epoch+s[2]>now+86400)continue;
-   const key=stationKey(p);let z=next.get(key);
-   if(!z)next.set(key,z={key,p,items:[],major:false});
+   if(mxpUnknown(p)){unassigned.push([v,i]);continue}
+   const terminal=mxpTerminal(p),key=stationKey(p);let z=next.get(key);
+   if(!z)next.set(key,z={key,p:terminal?mxpBoardStop(terminal):p,items:[],major:!!terminal,terminal});
    z.major=z.major||(/centrale|cadorna|garibaldi|rogoredo|lampugnano|malpensa|linate|aeroporto|autostazione|monza|bergamo|como s\.? giovanni|pavia|varese/i.test(p[0])&&["RAIL","NIGHT_RAIL","HIGHSPEED_RAIL","SUBURBAN","REGIONAL_RAIL","COACH","AIRPORT"].includes(v.mode));
    z.items.push([v,i]);
   }
  }
- stations=next;
+ stations=next;mxpUnassigned=unassigned;
 }
 function showStation(z){
  selected=null;const now=Date.now()/1000;
- let div=document.createElement("div");div.innerHTML="<h3>"+esc(z.p[0])+"</h3><p>Všechny načtené odjezdy na 24 h · místní čas</p>";
+ let div=document.createElement("div");div.innerHTML="<h3>"+esc(z.p[0])+"</h3><p>Všechny načtené odjezdy na 24 h · místní čas</p>"+(z.terminal?airportShuttle(z.terminal)+"<p class='muted'>Spoje bez ověřeného terminálu jsou označené samostatně a nepatří automaticky k T"+z.terminal+".</p>":"");
  let list=document.createElement("div");list.className="stops";list.textContent="Načítám odjezdy…";div.append(list);
  const board=L.popup({closeButton:false,maxWidth:330,autoPan:false}).setLatLng(z.p.slice(1,3)).setContent(div).openOn(map);popup=board;
  // Render long airport/rail departure boards incrementally, not as thousands of DOM nodes at once.
- void (async()=>{const items=[];let work=performance.now();for(const [v,i] of z.items){if(i<v.t[6].length-1){const when=timing(v,i);if(when[1]>=now-60&&when[2]!=="cancelled")items.push({v,i,when})}if(performance.now()-work>10){await breathe();if(popup!==board)return;work=performance.now()}}
+ void (async()=>{const items=[],seen=new Set();let work=performance.now();for(const [v,i] of (z.terminal?z.items.concat(mxpUnassigned):z.items)){const key=v.id+"|"+i;if(seen.has(key))continue;seen.add(key);if(i<v.t[6].length-1){const when=timing(v,i);if(when[1]>=now-60&&when[2]!=="cancelled")items.push({v,i,when})}if(performance.now()-work>10){await breathe();if(popup!==board)return;work=performance.now()}}
  items.sort((a,b)=>a.when[1]-b.when[1]);list.textContent=items.length?"":"Žádné načtené odjezdy v příštích 24 hodinách.";const today=dateNow();
- for(let j=0;j<items.length;j+=60){if(popup!==board)return;const fragment=document.createDocumentFragment();for(const {v,i,when} of items.slice(j,j+60)){const s=v.t[6][i],plat=v.f.stops[s[0]][3],last=v.f.stops[v.t[6].at(-1)[0]][0],el=document.createElement("a");el.href="#";el.className="boardrow";const day=df.format(new Date(when[1]*1000));el.innerHTML="<strong>"+(v.t[11]?.estimatedStops?.includes(i)?"≈ ":"")+esc((today!==day.replace(/-/g,"")?day.slice(5)+" ":"")+tm(when[1]))+" · "+esc(v.t[1])+" → "+esc(last)+"</strong><small>"+esc(v.t[2])+(v.offerOnly?" · nabídka na objednávku":v.referenceOnly?" · veřejný výpis, existující tečka":v.possibleOverlap?" · odhad, možná shoda":"")+(plat?" · stanoviště "+esc(plat):"")+(Number.isFinite(when[2])?" · "+Math.round(when[2]/60)+" min":" · zpoždění neznámé")+"</small>";el.onclick=e=>{e.preventDefault();showVehicle(v,position(v,Date.now()/1000))};fragment.append(el)}list.append(fragment);await breathe()}
+ for(let j=0;j<items.length;j+=60){if(popup!==board)return;const fragment=document.createDocumentFragment();for(const {v,i,when} of items.slice(j,j+60)){const s=v.t[6][i],plat=v.f.stops[s[0]][3],last=v.f.stops[v.t[6].at(-1)[0]][0],el=document.createElement("a");el.href="#";el.className="boardrow";const day=df.format(new Date(when[1]*1000));el.innerHTML="<strong>"+(v.t[11]?.estimatedStops?.includes(i)?"≈ ":"")+esc((today!==day.replace(/-/g,"")?day.slice(5)+" ":"")+tm(when[1]))+" · "+esc(v.t[1])+" → "+esc(last)+"</strong><small>"+esc(v.t[2])+(mxpUnknown(v.f.stops[s[0]])?" · terminál neurčen":"")+(v.offerOnly?" · nabídka na objednávku":v.referenceOnly?" · veřejný výpis, existující tečka":v.possibleOverlap?" · odhad, možná shoda":"")+(plat?" · stanoviště "+esc(plat):"")+(Number.isFinite(when[2])?" · "+Math.round(when[2]/60)+" min":" · zpoždění neznámé")+"</small>";el.onclick=e=>{e.preventDefault();showVehicle(v,position(v,Date.now()/1000),z.p.slice(1,3))};fragment.append(el)}list.append(fragment);await breathe()}
  })();
 }
 let cachedStationRef=null,cachedStationView=-1,cachedStations=[],lastStatus="";
@@ -309,7 +345,7 @@ async function draw(){
  if(selected&&popup&&map.hasLayer(popup)){const v=byId.get(selected),p=v&&position(v,now);if(p)popup.setLatLng(p.p)}
  const current=[...feeds.values()].filter(f=>f.key!=="booking"&&f.key!=="market"&&f.serviceDates.has(dateNow())),bookings=feeds.get("booking");let b=bookings?.serviceDates.has(dateNow())||feeds.get("market")?.serviceDates.has(dateNow());
  const have=current.map(f=>feedNames[f.key]||f.key);const missing=Object.keys(feedNames).filter(k=>!current.some(f=>f.key===k)).map(k=>feedNames[k]);
- const html='<strong>Milán &amp; okolí</strong><small><span style="color:#e98216">●</span> bus · <span style="color:#18a34a">●</span> dálkový · <span style="color:#e34f4f">●</span> tram · <span style="color:#a73ccc">●</span> metro · <span style="color:#1768d0">●</span> vlak · <span style="color:#008b85">●</span> letiště · <span style="color:#0891b2">●</span> loď</small><small>'+esc((have.length?have.length+" zdrojů":loading?"Načítání zdrojů…":"Oficiální JŘ nyní nedostupné")+(b?" · datované doplnění":""))+'</small><small>GPS, kde je dostupná · jinak odhad · '+esc(rtStatus)+(missing.length&&!loading?' · neúplné pokrytí':'')+'</small>';
+ const html='<strong>Milán &amp; okolí</strong><small><span style="color:#e98216">●</span> bus · <span style="color:#18a34a">●</span> dálkový · <span style="color:#e34f4f">●</span> tram · <span style="color:#a73ccc">●</span> metro · <span style="color:#1768d0">●</span> vlak · <span style="color:#008b85">●</span> letiště · <span style="color:#0891b2">●</span> loď</small><small>'+esc((have.length?have.length+" zdrojů":loading?"Načítání zdrojů…":"Oficiální JŘ nyní nedostupné")+(b?" · datované doplnění":""))+'</small><small>GPS / odhad · nedoložené polohy MXP skryty · '+esc(rtStatus)+(missing.length&&!loading?' · neúplné pokrytí':'')+'</small>';
  if(html!==lastStatus){status.innerHTML=html;lastStatus=html}
  }finally{drawing=false;if(drawPending){drawPending=false;queueDraw()}}
 }
