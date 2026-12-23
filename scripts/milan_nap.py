@@ -187,10 +187,15 @@ def one(item):
         with urllib.request.urlopen(req,timeout=70) as r:
             raw=r.read(75_000_001)
         if len(raw)>75_000_000:raise ValueError("download too large")
+        # ATB's published XML was larger than the normal cap. Retry only
+        # this missing provider with a bounded larger limit, separately
+        # from other XML parsers to avoid concurrent memory pressure.
+        limit=320_000_000 if label=="ATB" else 180_000_000
         if raw[:2]==b"\x1f\x8b":
-            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:body=z.read(180_000_001)
+            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:body=z.read(limit+1)
         else:body=raw
-        if len(body)>180_000_000:raise ValueError("XML too large")
+        if len(body)>limit:raise ValueError("XML too large")
+        del raw
         # ElementTree does not resolve remote entities; additionally reject DTD.
         if b"<!DOCTYPE" in body[:65536].upper():raise ValueError("unexpected DTD")
         stops,trips=parse(body,asset,label)
@@ -217,15 +222,20 @@ def main():
     except Exception:old={}
     allst=[];allt=[];manifest=[]
     # Restrict concurrency to two because this is a shared public data service.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        for asset,label,st,tr,err in pool.map(one,ASSETS.items()):
-            result="ok" if tr else "unavailable"
-            if not tr and asset in old:st,tr=old[asset];result="retained"
-            base=len(allst)
-            for t in tr:
-                for s in t[6]:s[0]+=base
-            allst.extend(st);allt.extend(tr)
-            manifest.append({"asset":asset,"provider":label,"status":result,"trips":len(tr),"error":err})
+    # Run the larger ATB parse alone after all normal capped assets.
+    def results():
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+            yield from pool.map(one,[(a,n) for a,n in ASSETS.items() if n!="ATB"])
+        for a,n in ASSETS.items():
+            if n=="ATB":yield one((a,n))
+    for asset,label,st,tr,err in results():
+        result="ok" if tr else "unavailable"
+        if not tr and asset in old:st,tr=old[asset];result="retained"
+        base=len(allst)
+        for t in tr:
+            for s in t[6]:s[0]+=base
+        allst.extend(st);allt.extend(tr)
+        manifest.append({"asset":asset,"provider":label,"status":result,"trips":len(tr),"error":err})
     data={"key":"nap","generated":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"Regione Lombardia / Italian NAP / original operators (NeTEx)","source_url":CAT,"dates":DATES,"starts":STARTS,"stops":allst,"trips":allt,"shapes":{}}
     if allt:
         tmp=OUT/"nap.tmp.gz"
