@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T13:12:17.063712+00:00",
+  "checked": "2026-12-23T16:15:22.449225+00:00",
   "dates": [
     "20261222",
     "20261223",
@@ -55,27 +55,6 @@
       "status": "ok",
       "trips": 1760,
       "error": null
-    },
-    {
-      "asset": 132275,
-      "provider": "CTB",
-      "status": "ok",
-      "trips": 139,
-      "error": null
-    },
-    {
-      "asset": 132312,
-      "provider": "BRESCIATRASP",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "XML too large"
-    },
-    {
-      "asset": 132349,
-      "provider": "STAR-MOB",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "XML too large"
     },
     {
       "asset": 132386,
@@ -197,13 +176,6 @@
       "error": null
     },
     {
-      "asset": 131531,
-      "provider": "BGTRASP-SUD",
-      "status": "ok",
-      "trips": 863,
-      "error": null
-    },
-    {
       "asset": 131568,
       "provider": "BGTRASP-OV",
       "status": "ok",
@@ -223,13 +195,6 @@
       "status": "ok",
       "trips": 291,
       "error": null
-    },
-    {
-      "asset": 191301,
-      "provider": "ATM",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "XML too large"
     },
     {
       "asset": 310527,
@@ -258,13 +223,6 @@
       "status": "ok",
       "trips": 361,
       "error": null
-    },
-    {
-      "asset": 686247,
-      "provider": "AUTOGUIDOVIE",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "XML too large"
     },
     {
       "asset": 1251813,
@@ -316,13 +274,6 @@
       "error": null
     },
     {
-      "asset": 2000246,
-      "provider": "SKIVALCH",
-      "status": "ok",
-      "trips": 18,
-      "error": null
-    },
-    {
       "asset": 2000308,
       "provider": "GORGONZOLA",
       "status": "ok",
@@ -351,11 +302,60 @@
       "error": null
     },
     {
+      "asset": 132275,
+      "provider": "CTB",
+      "status": "ok",
+      "trips": 139,
+      "error": null
+    },
+    {
+      "asset": 131531,
+      "provider": "BGTRASP-SUD",
+      "status": "ok",
+      "trips": 863,
+      "error": null
+    },
+    {
+      "asset": 2000246,
+      "provider": "SKIVALCH",
+      "status": "ok",
+      "trips": 18,
+      "error": null
+    },
+    {
+      "asset": 132312,
+      "provider": "BRESCIATRASP",
+      "status": "ok",
+      "trips": 2542,
+      "error": null
+    },
+    {
+      "asset": 132349,
+      "provider": "STAR-MOB",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "XML too large"
+    },
+    {
       "asset": 131309,
       "provider": "ATB",
       "status": "ok",
       "trips": 5429,
       "error": null
+    },
+    {
+      "asset": 191301,
+      "provider": "ATM",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "XML too large"
+    },
+    {
+      "asset": 686247,
+      "provider": "AUTOGUIDOVIE",
+      "status": "unavailable",
+      "trips": 0,
+      "error": "XML too large"
     }
   ]
 }
