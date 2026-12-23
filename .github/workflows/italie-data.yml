@@ -1,0 +1,46 @@
+name: Italy transport radar data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 2 * * *'
+  push:
+    paths:
+      - 'scripts/italie_gtfs.py'
+      - '.github/workflows/italie-data.yml'
+permissions:
+  contents: write
+concurrency:
+  group: italy-gtfs
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/italie_gtfs.py
+            italie-data
+          sparse-checkout-cone-mode: false
+      - name: Import priority national and major urban timetables
+        run: ITALY_CORE=1 python3 scripts/italie_gtfs.py
+        continue-on-error: true
+      - name: Save priority feeds
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- italie-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Italy priority timetable data"
+          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep 2; done
+          exit 1
+      - name: Import all discoverable public Italy feeds
+        run: python3 scripts/italie_gtfs.py
+      - name: Save complete available timetable cache
+        run: |
+          git add -A -- italie-data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Italy regional and international timetable data"
+          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep 2; done
+          exit 1
