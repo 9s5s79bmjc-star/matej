@@ -198,14 +198,22 @@
           "lon": 12.5315,
           "platform": "",
           "time": "18:30"
+        },
+        {
+          "name": "Salerno – Piazza della Concordia",
+          "lat": 40.67389,
+          "lon": 14.77026,
+          "platform": "",
+          "time": "22:35"
         }
       ],
       "additionalSources": [
-        "https://www.omio.ie/buses/milan/bologna"
+        "https://www.omio.ie/buses/milan/bologna",
+        "https://www.omio.it/autobus/milano/pontecagnano-u4dby"
       ]
     },
     {
-      "date": "2026-12-23",
+      "date": "2026-12-22",
       "op": "Itabus",
       "line": "3827",
       "mode": "COACH",
@@ -214,29 +222,53 @@
       "marketplace": true,
       "stops": [
         {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "23:50"
+        },
+        {
           "name": "Milano – San Donato bus station",
           "lat": 45.4338,
           "lon": 9.2562,
           "platform": "",
-          "time": "00:30"
+          "time": "24:30"
         },
         {
           "name": "Bologna Autostazione",
           "lat": 44.5054,
           "lon": 11.3477,
           "platform": "",
-          "time": "03:00"
+          "time": "27:00"
         },
         {
           "name": "Roma Tiburtina bus station",
           "lat": 41.9091,
           "lon": 12.5315,
           "platform": "",
-          "time": "08:50"
+          "time": "32:50"
+        },
+        {
+          "name": "Messina – Piazza della Repubblica bus terminal",
+          "lat": 38.18513,
+          "lon": 15.56093,
+          "platform": "",
+          "time": "43:10"
+        },
+        {
+          "name": "Catania – Via D'Amico bus station",
+          "lat": 37.5075,
+          "lon": 15.0979,
+          "platform": "",
+          "time": "44:55"
         }
       ],
       "additionalSources": [
-        "https://www.omio.ie/buses/milan-centrale/bologna-centrale-0oter"
+        "https://www.omio.ie/buses/milan-centrale/bologna-centrale-0oter",
+        "https://www.omio.it/autobus/milano/sicily-vl5oa",
+        "https://www.omio.it/autobus/milano/messina",
+        "https://www.omio.com/buses/milan/catania"
       ]
     },
     {

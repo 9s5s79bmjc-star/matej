@@ -85,7 +85,7 @@ function seasonalRows(data, now=new Date()){
  return rows;
 }
 async function getBookings(){
- const results=await Promise.allSettled([getJSON("milan-data/booking-snapshot.json"),getJSON("milan-data/seasonal-timetables.json"),getJSON("milan-data/terravision-daily.json"),getJSON("milan-data/marketplace-snapshot.json"),getJSON("milan-data/marketplace-extra.json"),getJSON("milan-data/marketplace-extended.json"),getJSON("milan-data/marketplace-crossborder.json")]);
+ const results=await Promise.allSettled([getJSON("milan-data/booking-snapshot.json"),getJSON("milan-data/seasonal-timetables.json"),getJSON("milan-data/terravision-daily.json"),getJSON("milan-data/marketplace-snapshot.json"),getJSON("milan-data/marketplace-extra.json"),getJSON("milan-data/marketplace-extended.json"),getJSON("milan-data/marketplace-crossborder.json"),getJSON("milan-data/marketplace-south.json")]);
  const rows=[];
  if(results[0].status==="fulfilled")rows.push(...(results[0].value.trips||[]));
  for(const result of results.slice(1,3))if(result.status==="fulfilled")rows.push(...seasonalRows(result.value));
@@ -131,7 +131,7 @@ function sig(v){
 }
 // Match dated public offers to the underlying timetable to avoid duplicate dots.
 const marketGroup=v=>/RAIL/.test(v.mode)?"rail":/BUS|COACH|AIRPORT/.test(v.mode)?"road":null;
-function knownCarrier(v){const op=(v.t[2]+" "+v.t[1]+" "+v.f.key).toLowerCase();if(/dopravce neuveden|euroticket/.test(op))return null;if(/freccia|intercity|eurocity|trenitalia/.test(op))return "trenitalia";for(const k of ["trenord","italo","flix","flibco","autostradale","terravision","itabus","blablacar","marino","goopti"])if(op.includes(k))return k;return null;}
+function knownCarrier(v){const op=(v.t[2]+" "+v.t[1]+" "+v.f.key).toLowerCase();if(/dopravce neuveden|euroticket/.test(op))return null;if(/freccia|intercity|eurocity|trenitalia/.test(op))return "trenitalia";for(const k of ["trenord","italo","flix","flibco","autostradale","terravision","itabus","blablacar","marino","salemi","goopti"])if(op.includes(k))return k;return null;}
 function indexMarketVehicle(idx,v){const grp=marketGroup(v);if(!grp||v.offerOnly||v.referenceOnly)return;const ss=v.t[6];for(let i=0;i<ss.length;i++){const st=v.f.stops[ss[i][0]];if(!local(st))continue;for(const [kind,secs] of [["a",ss[i][1]],["d",ss[i][2]]]){const k=[grp,kind,Math.round((v.epoch+secs)/60)].join("|");let a=idx.get(k);if(!a){a=[];idx.set(k,a)}a.push({v,st});}}}
 function buildMarketIndex(all){const idx=new Map();for(const v of all)indexMarketVehicle(idx,v);return idx;}
 function marketMatch(v,idx){const ss=v.t[6],first=v.f.stops[ss[0][0]],last=v.f.stops[ss.at(-1)[0]],group=marketGroup(v);if(!group)return {exact:null,local:false};const operator=knownCarrier(v),candidates=new Set();

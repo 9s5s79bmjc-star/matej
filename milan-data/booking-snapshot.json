@@ -6862,10 +6862,19 @@
           "lon": 16.866713,
           "platform": "",
           "time": "31:25"
+        },
+        {
+          "name": "Matera – Via Don Luigi Sturzo bus terminal",
+          "lat": 40.67718,
+          "lon": 16.59017,
+          "platform": "",
+          "time": "32:30"
         }
       ],
       "additionalSources": [
-        "https://www.omio.it/autobus/stazione-di-milano-centrale/stazione-di-foggia-lpcvk"
+        "https://www.omio.it/autobus/stazione-di-milano-centrale/stazione-di-foggia-lpcvk",
+        "https://www.omio.it/autobus/milano/matera",
+        "https://www.omio.it/autobus/milano/bari"
       ]
     },
     {
@@ -6913,7 +6922,18 @@
           "lon": 16.866713,
           "platform": "",
           "time": "32:40"
+        },
+        {
+          "name": "Lecce – Ex Foro Boario bus terminal",
+          "lat": 40.362357,
+          "lon": 18.169599,
+          "platform": "",
+          "time": "35:40"
         }
+      ],
+      "additionalSources": [
+        "https://www.omio.it/autobus/milano/lecce",
+        "https://www.omio.it/autobus/milano/bari"
       ]
     },
     {
@@ -6944,7 +6964,18 @@
           "lon": 16.866713,
           "platform": "",
           "time": "30:05"
+        },
+        {
+          "name": "Lecce – Ex Foro Boario bus terminal",
+          "lat": 40.362357,
+          "lon": 18.169599,
+          "platform": "",
+          "time": "33:00"
         }
+      ],
+      "additionalSources": [
+        "https://www.omio.it/autobus/milano/lecce",
+        "https://www.omio.it/autobus/milano/bari"
       ]
     },
     {
@@ -7235,30 +7266,6 @@
     {
       "date": "2026-12-22",
       "op": "Itabus",
-      "line": "3827",
-      "source": "https://www.omio.com/buses/milan/catania",
-      "mode": "COACH",
-      "kind": "booking",
-      "stops": [
-        {
-          "name": "Milano – Lampugnano bus station",
-          "lat": 45.4891,
-          "lon": 9.1279,
-          "platform": "",
-          "time": "23:50"
-        },
-        {
-          "name": "Catania – Via D'Amico bus station",
-          "lat": 37.5075,
-          "lon": 15.0979,
-          "platform": "",
-          "time": "44:55"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
-      "op": "Itabus",
       "line": "2125",
       "source": "https://www.omio.com/buses/milan/catania",
       "mode": "COACH",
@@ -7270,6 +7277,13 @@
           "lon": 9.1279,
           "platform": "",
           "time": "10:40"
+        },
+        {
+          "name": "Messina – Piazza della Repubblica bus terminal",
+          "lat": 38.18513,
+          "lon": 15.56093,
+          "platform": "",
+          "time": "29:45"
         },
         {
           "name": "Catania – Via D'Amico bus station",
@@ -7285,6 +7299,10 @@
           "platform": "",
           "time": "31:25"
         }
+      ],
+      "additionalSources": [
+        "https://www.omio.it/autobus/milano/sicily-vl5oa",
+        "https://www.omio.it/autobus/milano/messina"
       ]
     },
     {

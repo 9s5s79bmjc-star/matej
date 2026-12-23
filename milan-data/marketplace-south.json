@@ -1,0 +1,2086 @@
+{
+  "asOf": "2026-12-23",
+  "note": "Direct dated public Omio itinerary records for December 22–24 with named services and stop times. Overnight times use 24+ hour notation. Station coordinates approximate. Not a complete booking inventory, GPS or passenger reservation data.",
+  "trips": [
+    {
+      "date": "2026-12-23",
+      "op": "Marino Autolinee",
+      "line": "043",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/lecce",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "21:05"
+        },
+        {
+          "name": "Lecce – Ex Foro Boario bus terminal",
+          "lat": 40.362357,
+          "lon": 18.169599,
+          "platform": "",
+          "time": "34:20"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "047",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/matera",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Matera – Via Don Luigi Sturzo bus terminal",
+          "lat": 40.67718,
+          "lon": 16.59017,
+          "platform": "",
+          "time": "32:45"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Marino Autolinee",
+      "line": "051",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/lamezia-terme",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "21:05"
+        },
+        {
+          "name": "Lamezia Terme – Stazione FS",
+          "lat": 38.9211,
+          "lon": 16.25556,
+          "platform": "",
+          "time": "35:45"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "051",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/santa-eufemia-lamezia-ch3n9",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Lamezia Terme – Stazione FS",
+          "lat": 38.9211,
+          "lon": 16.25556,
+          "platform": "",
+          "time": "35:45"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2125",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/lamezia-terme",
+      "additionalSources": [
+        "https://www.omio.it/autobus/milano/catania",
+        "https://www.omio.it/autobus/milano/santa-eufemia-lamezia-ch3n9",
+        "https://www.omio.it/autobus/milano/messina"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "10:40"
+        },
+        {
+          "name": "Lamezia Terme – Stazione FS",
+          "lat": 38.9211,
+          "lon": 16.25556,
+          "platform": "",
+          "time": "27:20"
+        },
+        {
+          "name": "Messina – Piazza della Repubblica bus terminal",
+          "lat": 38.18513,
+          "lon": 15.56093,
+          "platform": "",
+          "time": "29:45"
+        },
+        {
+          "name": "Catania – Via D'Amico bus station",
+          "lat": 37.5075,
+          "lon": 15.0979,
+          "platform": "",
+          "time": "31:05"
+        },
+        {
+          "name": "Catania Fontanarossa Airport – P2",
+          "lat": 37.4671,
+          "lon": 15.0664,
+          "platform": "",
+          "time": "31:25"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2205",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/lecce",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "21:05"
+        },
+        {
+          "name": "Lecce – Ex Foro Boario bus terminal",
+          "lat": 40.362357,
+          "lon": 18.169599,
+          "platform": "",
+          "time": "35:40"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2213",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/matera",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "19:20"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "20:05"
+        },
+        {
+          "name": "Matera – Via Don Luigi Sturzo bus terminal",
+          "lat": 40.67718,
+          "lon": 16.59017,
+          "platform": "",
+          "time": "32:30"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2413",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/pontecagnano-u4dby",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "21:00"
+        },
+        {
+          "name": "Salerno – Piazza della Concordia",
+          "lat": 40.67389,
+          "lon": 14.77026,
+          "platform": "",
+          "time": "32:25"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2421",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/bari",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "21:35"
+        },
+        {
+          "name": "Bari – Via Capruzzi T-Bus",
+          "lat": 41.117126,
+          "lon": 16.866713,
+          "platform": "",
+          "time": "36:00"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "3505",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/pontecagnano-u4dby",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Salerno – Piazza della Concordia",
+          "lat": 40.67389,
+          "lon": 14.77026,
+          "platform": "",
+          "time": "34:15"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Intercity",
+      "line": "606",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "05:55"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:31"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Intercity",
+      "line": "606",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/bari-centrale/milan-bx3gc"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "05:55"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:31"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Intercity",
+      "line": "608",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "08:06"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "17:51"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Intercity",
+      "line": "608",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "08:06"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "17:51"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Intercity",
+      "line": "612",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "11:52"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "21:41"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Intercity",
+      "line": "614",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/bari-centrale/milan-bx3gc"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "13:53"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "23:41"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Salemi",
+      "line": "701",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/lamezia-terme",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "10:00"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "10:45"
+        },
+        {
+          "name": "Lamezia Terme – Stazione FS",
+          "lat": 38.9211,
+          "lon": 16.25556,
+          "platform": "",
+          "time": "26:15"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "702",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/matera",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "21:05"
+        },
+        {
+          "name": "Matera – Via Don Luigi Sturzo bus terminal",
+          "lat": 40.67718,
+          "lon": 16.59017,
+          "platform": "",
+          "time": "32:45"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "718",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/matera",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "18:50"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "19:35"
+        },
+        {
+          "name": "Matera – Via Don Luigi Sturzo bus terminal",
+          "lat": 40.67718,
+          "lon": 16.59017,
+          "platform": "",
+          "time": "31:20"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Marino Autolinee",
+      "line": "727",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/lecce",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "18:50"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "19:35"
+        },
+        {
+          "name": "Lecce – Ex Foro Boario bus terminal",
+          "lat": 40.362357,
+          "lon": 18.169599,
+          "platform": "",
+          "time": "33:00"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "727",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/santa-eufemia-lamezia-ch3n9",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "21:05"
+        },
+        {
+          "name": "Lamezia Terme – Stazione FS",
+          "lat": 38.9211,
+          "lon": 16.25556,
+          "platform": "",
+          "time": "35:45"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "738",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/potenza",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "21:05"
+        },
+        {
+          "name": "Potenza – Viale del Basento bus terminal",
+          "lat": 40.62912,
+          "lon": 15.80711,
+          "platform": "",
+          "time": "32:35"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "740",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/matera",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "21:05"
+        },
+        {
+          "name": "Matera – Via Don Luigi Sturzo bus terminal",
+          "lat": 40.67718,
+          "lon": 16.59017,
+          "platform": "",
+          "time": "32:45"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "742",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/lecce",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "20:25"
+        },
+        {
+          "name": "Lecce – Ex Foro Boario bus terminal",
+          "lat": 40.362357,
+          "lon": 18.169599,
+          "platform": "",
+          "time": "34:20"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Marino Autolinee",
+      "line": "749",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/potenza/milano",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Potenza – Viale del Basento bus terminal",
+          "lat": 40.62912,
+          "lon": 15.80711,
+          "platform": "",
+          "time": "18:55"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "30:25"
+        },
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "31:00"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Intercity Notte",
+      "line": "752",
+      "mode": "NIGHT_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "21:44"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "31:11"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Intercity Notte",
+      "line": "752",
+      "mode": "NIGHT_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/brindisi/milan-feiwf",
+        "https://www.omio.com/trains/bari-centrale/milan-bx3gc"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "20:17"
+        },
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "21:44"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "31:11"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Intercity Notte",
+      "line": "758",
+      "mode": "NIGHT_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "21:30"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "31:06"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Intercity Notte",
+      "line": "758",
+      "mode": "NIGHT_RAIL",
+      "source": "https://www.omio.com/trains/brindisi/milan-feiwf",
+      "additionalSources": [
+        "https://www.omio.com/trains/bari-centrale/milan-bx3gc"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "19:01"
+        },
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "21:30"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "31:06"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Intercity Notte",
+      "line": "797",
+      "mode": "NIGHT_RAIL",
+      "source": "https://www.omio.com/trains/milan/rome",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Porta Garibaldi",
+          "lat": 45.4857,
+          "lon": 9.1879,
+          "platform": "",
+          "time": "22:18"
+        },
+        {
+          "name": "Roma Tiburtina",
+          "lat": 41.911,
+          "lon": 12.5303,
+          "platform": "",
+          "time": "29:55"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciabianca",
+      "line": "8619",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan/rome",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:09"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "20:03"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "8809",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/brindisi-chz86",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:34"
+        },
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "20:36"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "8810",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "05:20"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:31"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "8810",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/bari-centrale/milan-bx3gc"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "05:20"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:31"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "8813",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/brindisi-chz86",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:34"
+        },
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "22:32"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "8814",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "07:30"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:26"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "8814",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/brindisi/milan-feiwf",
+        "https://www.omio.com/trains/bari-centrale/milan-bx3gc"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "06:22"
+        },
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "07:30"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:26"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "8830",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "16:30"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "23:26"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "8830",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/bari-centrale/milan-bx3gc"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "16:30"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "23:26"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9505",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "additionalSources": [
+        "https://www.omio.com/trains/milan-centrale/naples-opni8"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "05:09"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "09:10"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "10:33"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9535",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.it/treni/milano-centrale/reggio-calabria-fdt7t",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:09"
+        },
+        {
+          "name": "Reggio di Calabria Centrale",
+          "lat": 38.1037056,
+          "lon": 15.6360333,
+          "platform": "",
+          "time": "22:08"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "9547",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.it/treni/milano/taranto",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:09"
+        },
+        {
+          "name": "Taranto railway station",
+          "lat": 40.48355,
+          "lon": 17.22438,
+          "platform": "",
+          "time": "23:42"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9560",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/brindisi/milan-feiwf"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "13:05"
+        },
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "14:10"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "22:51"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9561",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/brindisi-chz86",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "22:44"
+        },
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "31:34"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9562",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/brindisi/milan-feiwf"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "21:22"
+        },
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "22:40"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "31:41"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9563",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "19:09"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "23:20"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9567",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "20:09"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "23:59"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9573",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.it/treni/milano-centrale/reggio-calabria-fdt7t",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "21:19"
+        },
+        {
+          "name": "Reggio di Calabria Centrale",
+          "lat": 38.1037056,
+          "lon": 15.6360333,
+          "platform": "",
+          "time": "32:44"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9601",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "additionalSources": [
+        "https://www.omio.com/trains/milan-centrale/naples-opni8"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "05:19"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "08:43"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "10:03"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9603",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/naples-opni8",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "05:59"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "10:38"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9605",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/naples-opni8",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "06:34"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "11:03"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "9605",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome-termini",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "06:34"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "09:40"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "9617",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome-termini",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "09:34"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "12:41"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9639",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.it/treni/milano/reggio-calabria",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:29"
+        },
+        {
+          "name": "Reggio di Calabria Centrale",
+          "lat": 38.1037056,
+          "lon": 15.6360333,
+          "platform": "",
+          "time": "23:21"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "9651",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome-termini",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "17:34"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "20:40"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9661",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/naples-opni8",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "18:59"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "23:38"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9663",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome-termini",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "19:34"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "22:39"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "9806",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "06:35"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:26"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9806",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari-centrale/milan-bx3gc",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "06:35"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:26"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Frecciarossa",
+      "line": "9808",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "13:30"
+        },
+        {
+          "name": "Milano Porta Garibaldi",
+          "lat": 45.4857,
+          "lon": 9.1879,
+          "platform": "",
+          "time": "20:47"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Frecciarossa",
+      "line": "9808",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [
+        "https://www.omio.com/trains/brindisi/milan-feiwf",
+        "https://www.omio.com/trains/bari-centrale/milan-bx3gc"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Brindisi station",
+          "lat": 40.63444,
+          "lon": 17.93889,
+          "platform": "",
+          "time": "12:26"
+        },
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "13:30"
+        },
+        {
+          "name": "Milano Porta Garibaldi",
+          "lat": 45.4857,
+          "lon": 9.1879,
+          "platform": "",
+          "time": "20:47"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Italo",
+      "line": "9923",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome-termini",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "09:39"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "13:24"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Italo",
+      "line": "9928",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/bari/milan",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bari Centrale",
+          "lat": 41.1178,
+          "lon": 16.8697,
+          "platform": "",
+          "time": "06:50"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:21"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Italo",
+      "line": "9961",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "additionalSources": [
+        "https://www.omio.com/trains/milan-centrale/rome-termini"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "19:44"
+        },
+        {
+          "name": "Roma Tiburtina",
+          "lat": 41.911,
+          "lon": 12.5303,
+          "platform": "",
+          "time": "23:12"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "23:24"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Italo",
+      "line": "9963",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "additionalSources": [
+        "https://www.omio.com/trains/milan/rome",
+        "https://www.omio.com/trains/milan-centrale/rome-termini"
+      ],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "20:39"
+        },
+        {
+          "name": "Roma Tiburtina",
+          "lat": 41.911,
+          "lon": 12.5303,
+          "platform": "",
+          "time": "24:09"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "24:24"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Italo",
+      "line": "9963",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan/rome",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "20:39"
+        },
+        {
+          "name": "Roma Tiburtina",
+          "lat": 41.911,
+          "lon": 12.5303,
+          "platform": "",
+          "time": "24:09"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Italo",
+      "line": "9981",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome-termini",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:19"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "15:30"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Italo",
+      "line": "9983",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome-termini",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:19"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "16:30"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Salemi",
+      "line": "S121",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/messina",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "10:00"
+        },
+        {
+          "name": "Messina – Piazza della Repubblica bus terminal",
+          "lat": 38.18513,
+          "lon": 15.56093,
+          "platform": "",
+          "time": "28:40"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    },
+    {
+      "date": "2026-12-22",
+      "op": "Salemi",
+      "line": "S121",
+      "mode": "COACH",
+      "source": "https://www.omio.it/autobus/milano/messina",
+      "additionalSources": [],
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "10:00"
+        },
+        {
+          "name": "Messina – Piazza della Repubblica bus terminal",
+          "lat": 38.18513,
+          "lon": 15.56093,
+          "platform": "",
+          "time": "28:40"
+        }
+      ],
+      "note": "Omio: datovaný přímý veřejný výpis, pouze doložené zastávky a časy; bez potvrzení GPS či rezervace cestujícího."
+    }
+  ]
+}
