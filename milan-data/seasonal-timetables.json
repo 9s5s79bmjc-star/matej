@@ -1,6 +1,6 @@
 {
-  "asOf": "2026-12-22",
-  "note": "Official winter published timetable subsets; sample TEB dates only. Service dates/weekday rules from source, conservative holiday exclusions. Coordinates approximate OSM; no actual booking or measured location. Lake Como direct legs only, not the entire network. Airport coach supplements: exact published times; validity limited pending re-verification of schedules with no end date; holiday exclusions conservative. Terravision's daily departure list is captured for Dec 22 only. Flibco's regular schedule is used only after Christmas special period; no unknown intermediate times inferred. Terravision departure times come from the public booking-derived timetable; endpoint arrivals are estimates based on the stated typical journey time, not exact booked arrivals. Caronte ordinary-day timetable reproduced only for Dec 27–Jan 3, not reduced holidays.",
+  "asOf": "2026-12-23",
+  "note": "Official winter published timetable subsets; sample TEB dates only. Service dates/weekday rules from source, conservative holiday exclusions. Coordinates approximate OSM; no actual booking or measured location. Lake Como direct legs only, not the entire network. Airport coach supplements: exact published times; validity limited pending re-verification of schedules with no end date; holiday exclusions conservative. Terravision's daily departure list is captured for Dec 22 only. Flibco's regular schedule is used only after Christmas special period; no unknown intermediate times inferred. Terravision departure times come from the public booking-derived timetable; endpoint arrivals are estimates based on the stated typical journey time, not exact booked arrivals. Caronte ordinary-day timetable reproduced only for Dec 27–Jan 3, not reduced holidays.\n2026-12-23: Flibco official winter schedule, Autostradale airport PDF. Intermediate times marked approximate where necessary; regular schedules may differ on holidays. No seat availability or GPS inferred.",
   "groups": [
     {
       "source": "https://www.navigazionelaghi.it/wp-content/uploads/2026/11/Orario-Web-TRAGHETTI-2.pdf",
@@ -6450,6 +6450,1241 @@
           "Malpensa Bus Express",
           "26:45"
         ]
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/navetta-aeroporto-malpensa-milano-lampugnano",
+      "calendar": {
+        "from": "2026-10-04",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Rho Fiera FS – Mind",
+          45.52113,
+          9.08858,
+          ""
+        ],
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        5,
+        30,
+        45
+      ],
+      "runs": [
+        [
+          "MXP–Lampugnano",
+          "04:15"
+        ],
+        [
+          "MXP–Lampugnano",
+          "07:00"
+        ],
+        [
+          "MXP–Lampugnano",
+          "08:30"
+        ],
+        [
+          "MXP–Lampugnano",
+          "09:45"
+        ],
+        [
+          "MXP–Lampugnano",
+          "11:00"
+        ],
+        [
+          "MXP–Lampugnano",
+          "12:30"
+        ],
+        [
+          "MXP–Lampugnano",
+          "13:30"
+        ],
+        [
+          "MXP–Lampugnano",
+          "15:00"
+        ],
+        [
+          "MXP–Lampugnano",
+          "16:15"
+        ],
+        [
+          "MXP–Lampugnano",
+          "17:45"
+        ],
+        [
+          "MXP–Lampugnano",
+          "19:00"
+        ],
+        [
+          "MXP–Lampugnano",
+          "20:15"
+        ],
+        [
+          "MXP–Lampugnano",
+          "21:30"
+        ]
+      ],
+      "estimatedStops": [
+        2
+      ],
+      "additionalSources": [
+        "https://www.busbud.com/en/bus-milan-mxp-airport-milan-bus_station/i/u0n5wdg-u0n6z9nh6"
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/navetta-aeroporto-malpensa-milano-lampugnano",
+      "calendar": {
+        "from": "2026-10-04",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano – Lampugnano bus station",
+          45.4891,
+          9.1279,
+          ""
+        ],
+        [
+          "Rho Fiera FS – Mind",
+          45.52113,
+          9.08858,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        40,
+        45
+      ],
+      "runs": [
+        [
+          "Lampugnano–MXP",
+          "03:15"
+        ],
+        [
+          "Lampugnano–MXP",
+          "05:45"
+        ],
+        [
+          "Lampugnano–MXP",
+          "06:45"
+        ],
+        [
+          "Lampugnano–MXP",
+          "08:30"
+        ],
+        [
+          "Lampugnano–MXP",
+          "09:45"
+        ],
+        [
+          "Lampugnano–MXP",
+          "11:00"
+        ],
+        [
+          "Lampugnano–MXP",
+          "12:15"
+        ],
+        [
+          "Lampugnano–MXP",
+          "13:45"
+        ],
+        [
+          "Lampugnano–MXP",
+          "15:00"
+        ],
+        [
+          "Lampugnano–MXP",
+          "16:15"
+        ],
+        [
+          "Lampugnano–MXP",
+          "17:45"
+        ],
+        [
+          "Lampugnano–MXP",
+          "19:00"
+        ],
+        [
+          "Lampugnano–MXP",
+          "20:15"
+        ]
+      ],
+      "estimatedStops": [
+        1,
+        2
+      ],
+      "additionalSources": [
+        "https://www.busbud.com/en/bus-milano-milan-mxp-airport/i/u0nd9h-u0n5wdg"
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-milano-malpensa-aeroporto",
+      "calendar": {
+        "from": "2026-10-04",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "Centrale–MXP",
+          "02:10"
+        ],
+        [
+          "Centrale–MXP",
+          "03:40"
+        ],
+        [
+          "Centrale–MXP",
+          "04:10"
+        ],
+        [
+          "Centrale–MXP",
+          "04:40"
+        ],
+        [
+          "Centrale–MXP",
+          "05:10"
+        ],
+        [
+          "Centrale–MXP",
+          "05:40"
+        ],
+        [
+          "Centrale–MXP",
+          "06:10"
+        ],
+        [
+          "Centrale–MXP",
+          "06:40"
+        ],
+        [
+          "Centrale–MXP",
+          "07:10"
+        ],
+        [
+          "Centrale–MXP",
+          "07:40"
+        ],
+        [
+          "Centrale–MXP",
+          "08:10"
+        ],
+        [
+          "Centrale–MXP",
+          "08:40"
+        ],
+        [
+          "Centrale–MXP",
+          "09:10"
+        ],
+        [
+          "Centrale–MXP",
+          "09:40"
+        ],
+        [
+          "Centrale–MXP",
+          "10:10"
+        ],
+        [
+          "Centrale–MXP",
+          "10:40"
+        ],
+        [
+          "Centrale–MXP",
+          "11:10"
+        ],
+        [
+          "Centrale–MXP",
+          "11:40"
+        ],
+        [
+          "Centrale–MXP",
+          "12:10"
+        ],
+        [
+          "Centrale–MXP",
+          "12:40"
+        ],
+        [
+          "Centrale–MXP",
+          "13:10"
+        ],
+        [
+          "Centrale–MXP",
+          "13:40"
+        ],
+        [
+          "Centrale–MXP",
+          "14:10"
+        ],
+        [
+          "Centrale–MXP",
+          "14:40"
+        ],
+        [
+          "Centrale–MXP",
+          "15:10"
+        ],
+        [
+          "Centrale–MXP",
+          "15:40"
+        ],
+        [
+          "Centrale–MXP",
+          "16:10"
+        ],
+        [
+          "Centrale–MXP",
+          "16:40"
+        ],
+        [
+          "Centrale–MXP",
+          "17:10"
+        ],
+        [
+          "Centrale–MXP",
+          "17:40"
+        ],
+        [
+          "Centrale–MXP",
+          "18:10"
+        ],
+        [
+          "Centrale–MXP",
+          "18:40"
+        ],
+        [
+          "Centrale–MXP",
+          "19:10"
+        ],
+        [
+          "Centrale–MXP",
+          "19:40"
+        ],
+        [
+          "Centrale–MXP",
+          "20:10"
+        ],
+        [
+          "Centrale–MXP",
+          "20:40"
+        ],
+        [
+          "Centrale–MXP",
+          "21:10"
+        ],
+        [
+          "Centrale–MXP",
+          "21:40"
+        ],
+        [
+          "Centrale–MXP",
+          "22:10"
+        ],
+        [
+          "Centrale–MXP",
+          "22:40"
+        ],
+        [
+          "Centrale–MXP",
+          "23:10"
+        ],
+        [
+          "Centrale–MXP",
+          "23:40"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.omio.fr/bus/milan/aeroport-de-milan-malpensa-w9l92"
+      ],
+      "note": "Piazzale Lotto: fermata intermedia senza orario verificato."
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/bus-milano-malpensa-aeroporto",
+      "calendar": {
+        "from": "2026-10-04",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        70
+      ],
+      "runs": [
+        [
+          "MXP–Centrale",
+          "00:20"
+        ],
+        [
+          "MXP–Centrale",
+          "00:50"
+        ],
+        [
+          "MXP–Centrale",
+          "01:20"
+        ],
+        [
+          "MXP–Centrale",
+          "04:50"
+        ],
+        [
+          "MXP–Centrale",
+          "05:20"
+        ],
+        [
+          "MXP–Centrale",
+          "05:50"
+        ],
+        [
+          "MXP–Centrale",
+          "06:20"
+        ],
+        [
+          "MXP–Centrale",
+          "06:50"
+        ],
+        [
+          "MXP–Centrale",
+          "07:20"
+        ],
+        [
+          "MXP–Centrale",
+          "07:50"
+        ],
+        [
+          "MXP–Centrale",
+          "08:20"
+        ],
+        [
+          "MXP–Centrale",
+          "08:50"
+        ],
+        [
+          "MXP–Centrale",
+          "09:20"
+        ],
+        [
+          "MXP–Centrale",
+          "09:50"
+        ],
+        [
+          "MXP–Centrale",
+          "10:20"
+        ],
+        [
+          "MXP–Centrale",
+          "10:50"
+        ],
+        [
+          "MXP–Centrale",
+          "11:20"
+        ],
+        [
+          "MXP–Centrale",
+          "11:50"
+        ],
+        [
+          "MXP–Centrale",
+          "12:20"
+        ],
+        [
+          "MXP–Centrale",
+          "12:50"
+        ],
+        [
+          "MXP–Centrale",
+          "13:20"
+        ],
+        [
+          "MXP–Centrale",
+          "13:50"
+        ],
+        [
+          "MXP–Centrale",
+          "14:20"
+        ],
+        [
+          "MXP–Centrale",
+          "14:50"
+        ],
+        [
+          "MXP–Centrale",
+          "15:20"
+        ],
+        [
+          "MXP–Centrale",
+          "15:50"
+        ],
+        [
+          "MXP–Centrale",
+          "16:20"
+        ],
+        [
+          "MXP–Centrale",
+          "16:50"
+        ],
+        [
+          "MXP–Centrale",
+          "17:20"
+        ],
+        [
+          "MXP–Centrale",
+          "17:50"
+        ],
+        [
+          "MXP–Centrale",
+          "18:20"
+        ],
+        [
+          "MXP–Centrale",
+          "18:50"
+        ],
+        [
+          "MXP–Centrale",
+          "19:20"
+        ],
+        [
+          "MXP–Centrale",
+          "19:50"
+        ],
+        [
+          "MXP–Centrale",
+          "20:20"
+        ],
+        [
+          "MXP–Centrale",
+          "20:50"
+        ],
+        [
+          "MXP–Centrale",
+          "21:20"
+        ],
+        [
+          "MXP–Centrale",
+          "21:50"
+        ],
+        [
+          "MXP–Centrale",
+          "22:20"
+        ],
+        [
+          "MXP–Centrale",
+          "22:50"
+        ],
+        [
+          "MXP–Centrale",
+          "23:20"
+        ],
+        [
+          "MXP–Centrale",
+          "23:50"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.omio.com/buses/milan-malpensa-airport/milan-centrale-kkbic"
+      ],
+      "note": "Piazzale Lotto: fermata intermedia senza orario verificato."
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/navetta-aeroporto-malpensa-como",
+      "calendar": {
+        "from": "2026-10-04",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Como San Giovanni FS",
+          45.80902,
+          9.072796,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        40,
+        50
+      ],
+      "runs": [
+        [
+          "Como–MXP",
+          "06:45"
+        ],
+        [
+          "Como–MXP",
+          "08:15"
+        ],
+        [
+          "Como–MXP",
+          "09:30"
+        ],
+        [
+          "Como–MXP",
+          "11:00"
+        ],
+        [
+          "Como–MXP",
+          "12:15"
+        ],
+        [
+          "Como–MXP",
+          "13:45"
+        ],
+        [
+          "Como–MXP",
+          "15:00"
+        ],
+        [
+          "Como–MXP",
+          "16:30"
+        ],
+        [
+          "Como–MXP",
+          "17:45"
+        ],
+        [
+          "Como–MXP",
+          "20:30"
+        ]
+      ],
+      "estimatedStops": [
+        1
+      ]
+    },
+    {
+      "op": "Flibco",
+      "source": "https://www.flibco.com/it/shuttle/navetta-aeroporto-malpensa-como",
+      "calendar": {
+        "from": "2026-10-04",
+        "to": "2027-03-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Como San Giovanni FS",
+          45.80902,
+          9.072796,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        50
+      ],
+      "runs": [
+        [
+          "MXP–Como",
+          "08:15"
+        ],
+        [
+          "MXP–Como",
+          "09:45"
+        ],
+        [
+          "MXP–Como",
+          "11:00"
+        ],
+        [
+          "MXP–Como",
+          "12:15"
+        ],
+        [
+          "MXP–Como",
+          "13:30"
+        ],
+        [
+          "MXP–Como",
+          "15:15"
+        ],
+        [
+          "MXP–Como",
+          "16:30"
+        ],
+        [
+          "MXP–Como",
+          "19:00"
+        ],
+        [
+          "MXP–Como",
+          "22:00"
+        ]
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/MalpensaAeroporto-MilanoCentrale.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ],
+        [
+          "Milano Lotto – Via Monte Bianco 64",
+          45.47914,
+          9.14497,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        20,
+        60,
+        70
+      ],
+      "runs": [
+        [
+          "Centrale–MXP",
+          "00:50"
+        ],
+        [
+          "Centrale–MXP",
+          "03:20"
+        ],
+        [
+          "Centrale–MXP",
+          "05:20"
+        ],
+        [
+          "Centrale–MXP",
+          "05:50"
+        ],
+        [
+          "Centrale–MXP",
+          "06:20"
+        ],
+        [
+          "Centrale–MXP",
+          "06:50"
+        ],
+        [
+          "Centrale–MXP",
+          "07:20"
+        ],
+        [
+          "Centrale–MXP",
+          "07:50"
+        ],
+        [
+          "Centrale–MXP",
+          "08:20"
+        ],
+        [
+          "Centrale–MXP",
+          "08:50"
+        ],
+        [
+          "Centrale–MXP",
+          "09:20"
+        ],
+        [
+          "Centrale–MXP",
+          "09:50"
+        ],
+        [
+          "Centrale–MXP",
+          "10:20"
+        ],
+        [
+          "Centrale–MXP",
+          "10:50"
+        ],
+        [
+          "Centrale–MXP",
+          "11:20"
+        ],
+        [
+          "Centrale–MXP",
+          "11:50"
+        ],
+        [
+          "Centrale–MXP",
+          "12:20"
+        ],
+        [
+          "Centrale–MXP",
+          "12:50"
+        ],
+        [
+          "Centrale–MXP",
+          "13:20"
+        ],
+        [
+          "Centrale–MXP",
+          "13:50"
+        ],
+        [
+          "Centrale–MXP",
+          "14:20"
+        ],
+        [
+          "Centrale–MXP",
+          "14:50"
+        ],
+        [
+          "Centrale–MXP",
+          "15:20"
+        ],
+        [
+          "Centrale–MXP",
+          "15:50"
+        ],
+        [
+          "Centrale–MXP",
+          "16:20"
+        ],
+        [
+          "Centrale–MXP",
+          "17:20"
+        ],
+        [
+          "Centrale–MXP",
+          "18:20"
+        ],
+        [
+          "Centrale–MXP",
+          "18:50"
+        ],
+        [
+          "Centrale–MXP",
+          "19:20"
+        ],
+        [
+          "Centrale–MXP",
+          "19:50"
+        ],
+        [
+          "Centrale–MXP",
+          "20:50"
+        ],
+        [
+          "Centrale–MXP",
+          "21:50"
+        ],
+        [
+          "Centrale–MXP",
+          "22:20"
+        ],
+        [
+          "Centrale–MXP",
+          "22:50"
+        ],
+        [
+          "Centrale–MXP",
+          "23:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.omio.fr/bus/milan/aeroport-de-milan-malpensa-w9l92"
+      ]
+    },
+    {
+      "op": "Autostradale",
+      "source": "https://autostradale.it/wp-content/uploads/2026/11/MalpensaAeroporto-MilanoCentrale.pdf",
+      "calendar": {
+        "from": "2026-12-23",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2026-12-26",
+          "2027-01-01"
+        ]
+      },
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Malpensa Airport T2",
+          45.6493,
+          8.7211,
+          ""
+        ],
+        [
+          "Milano Lotto – Via Monte Bianco 64",
+          45.47914,
+          9.14497,
+          ""
+        ],
+        [
+          "Milano Centrale – Via Sammartini",
+          45.4876,
+          9.2046,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        10,
+        50,
+        70
+      ],
+      "runs": [
+        [
+          "MXP–Centrale",
+          "00:00"
+        ],
+        [
+          "MXP–Centrale",
+          "00:30"
+        ],
+        [
+          "MXP–Centrale",
+          "01:00"
+        ],
+        [
+          "MXP–Centrale",
+          "02:30"
+        ],
+        [
+          "MXP–Centrale",
+          "05:00"
+        ],
+        [
+          "MXP–Centrale",
+          "07:00"
+        ],
+        [
+          "MXP–Centrale",
+          "07:30"
+        ],
+        [
+          "MXP–Centrale",
+          "08:00"
+        ],
+        [
+          "MXP–Centrale",
+          "08:30"
+        ],
+        [
+          "MXP–Centrale",
+          "09:00"
+        ],
+        [
+          "MXP–Centrale",
+          "09:30"
+        ],
+        [
+          "MXP–Centrale",
+          "10:00"
+        ],
+        [
+          "MXP–Centrale",
+          "10:30"
+        ],
+        [
+          "MXP–Centrale",
+          "11:00"
+        ],
+        [
+          "MXP–Centrale",
+          "11:30"
+        ],
+        [
+          "MXP–Centrale",
+          "12:00"
+        ],
+        [
+          "MXP–Centrale",
+          "12:30"
+        ],
+        [
+          "MXP–Centrale",
+          "13:00"
+        ],
+        [
+          "MXP–Centrale",
+          "13:30"
+        ],
+        [
+          "MXP–Centrale",
+          "14:00"
+        ],
+        [
+          "MXP–Centrale",
+          "14:30"
+        ],
+        [
+          "MXP–Centrale",
+          "15:00"
+        ],
+        [
+          "MXP–Centrale",
+          "15:30"
+        ],
+        [
+          "MXP–Centrale",
+          "16:00"
+        ],
+        [
+          "MXP–Centrale",
+          "16:30"
+        ],
+        [
+          "MXP–Centrale",
+          "17:00"
+        ],
+        [
+          "MXP–Centrale",
+          "17:30"
+        ],
+        [
+          "MXP–Centrale",
+          "18:00"
+        ],
+        [
+          "MXP–Centrale",
+          "19:00"
+        ],
+        [
+          "MXP–Centrale",
+          "20:00"
+        ],
+        [
+          "MXP–Centrale",
+          "20:30"
+        ],
+        [
+          "MXP–Centrale",
+          "21:00"
+        ],
+        [
+          "MXP–Centrale",
+          "21:30"
+        ],
+        [
+          "MXP–Centrale",
+          "22:30"
+        ],
+        [
+          "MXP–Centrale",
+          "23:30"
+        ]
+      ],
+      "estimatedStops": [
+        2
+      ],
+      "note": "Lotto: fermata a richiesta.",
+      "additionalSources": [
+        "https://www.omio.com/buses/milan-malpensa-airport/milan-centrale-kkbic",
+        "https://moovitapp.com/index/it/mezzi_pubblici-time-%E2%9C%88_autostradale-Milano_e_Lombardia-223-856408-531858-4296083-0"
       ]
     }
   ]

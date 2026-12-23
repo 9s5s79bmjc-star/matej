@@ -28,16 +28,23 @@ async function getJSON(url,gz=false){
  return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();
 }
 async function getFeed(key){if(loadingFiles.has(key))return;loadingFiles.add(key);try{const f=await getJSON("milan-data/"+key+".json.gz?v="+Math.floor(Date.now()/3600000),true);addFeed(f);if(!f.serviceDates.has(dateNow())&&!Array.from(f.serviceDates).some(d=>d>dateNow()))feeds.delete(key);rebuild();}catch(e){console.debug(key,e.message)}finally{loadingFiles.delete(key)}}
+// Translate wall clock times to Rome epoch, including overnight services and DST.
+const rf=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+function romeEpoch(date,seconds){
+ const wall=Date.parse(date+"T00:00:00Z")+seconds*1000;let epoch=wall-3600000;
+ for(let k=0;k<4;k++){const parts=Object.fromEntries(rf.formatToParts(new Date(epoch)).map(p=>[p.type,p.value]));const got=Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second);const delta=wall-got;if(!delta)return epoch/1000;epoch+=delta;}
+ // Nonexistent local times during the spring transition are not published as vehicles.
+ return NaN;
+}
 function bookingFeed(seed){
  const f={key:"booking",source:"Datované veřejné výpisy prodeje / jízdní řád dopravce",stops:[],trips:[],dates:[],starts:[],shapes:{}},di=new Map(),si=new Map();
  for(const x of seed.trips||[]){
    if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date)||!Array.isArray(x.stops)||x.stops.length<2)continue;
-   // These snapshots are from December, when Italy is UTC+1. Explicit date, never repeated.
-   const d=x.date.replace(/-/g,""),base=Date.parse(x.date+"T00:00:00+01:00")/1000;
+   const d=x.date.replace(/-/g,""),base=romeEpoch(x.date,0);if(!Number.isFinite(base))continue;
    if(!di.has(d)){di.set(d,f.dates.length);f.dates.push(d);f.starts.push(base);}
-   const ss=[];for(const p of x.stops){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon))continue;let key=[p.name,p.lat,p.lon,p.platform].join("|");if(!si.has(key)){si.set(key,f.stops.length);f.stops.push([p.name,p.lat,p.lon,p.platform||"",""]);}let [h,m]=p.time.split(":").map(Number);let v=h*3600+m*60;let dep=v;if(p.departure){const [dh,dm]=p.departure.split(":").map(Number);dep=dh*3600+dm*60;}ss.push([si.get(key),v,Math.max(v,dep),null]);}
-   if(ss.length<2||ss.some((p,i)=>i>0&&p[1]<ss[i-1][2]))continue;
-   f.trips.push(["b"+f.trips.length,x.line,x.op,x.mode,[di.get(d)],"",ss,[],"",[],[],{kind:x.kind,source:x.source,additionalSources:x.additionalSources||[],estimatedArrival:!!x.estimatedArrival}]);
+   const ss=[];for(const p of x.stops){if(!Number.isFinite(p.lat)||!Number.isFinite(p.lon))continue;let key=[p.name,p.lat,p.lon,p.platform].join("|");if(!si.has(key)){si.set(key,f.stops.length);f.stops.push([p.name,p.lat,p.lon,p.platform||"",""]);}let [h,m]=p.time.split(":").map(Number);let v=h*3600+m*60;let dep=v;if(p.departure){const [dh,dm]=p.departure.split(":").map(Number);dep=dh*3600+dm*60;}let va=romeEpoch(x.date,v)-base,vd=romeEpoch(x.date,dep)-base;ss.push([si.get(key),va,Math.max(va,vd),null]);}
+   if(ss.length<2||ss.some((p,i)=>!Number.isFinite(p[1])||!Number.isFinite(p[2])||(i>0&&p[1]<ss[i-1][2])))continue;
+   f.trips.push(["b"+f.trips.length,x.line,x.op,x.mode,[di.get(d)],"",ss,[],"",[],[],{kind:x.kind,source:x.source,additionalSources:x.additionalSources||[],estimatedArrival:!!x.estimatedArrival,estimatedStops:x.estimatedStops||[],note:x.note||""}]);
  }
  return f;
 }
@@ -53,7 +60,7 @@ function seasonalRows(data, now=new Date()){
    for(const [line,time] of g.runs){
     const start=minute(time);if(!Number.isFinite(start))continue;
     const stops=g.stops.map(([name,lat,lon,platform],i)=>({name,lat,lon,platform,time:fmt(start+g.offsets[i])}));
-    legs.push({date,op:g.op,mode:g.mode,line,source:g.source,kind:g.kind||"published",estimatedArrival:!!g.estimatedArrival,stops});
+    legs.push({date,op:g.op,mode:g.mode,line,source:g.source,kind:g.kind||"published",estimatedArrival:!!g.estimatedArrival,estimatedStops:g.estimatedStops||[],additionalSources:g.additionalSources||[],note:g.note||"",stops});
    }
   }
   // Merge connecting published ferry legs with the same operator/service ID.
@@ -78,11 +85,13 @@ function seasonalRows(data, now=new Date()){
  return rows;
 }
 async function getBookings(){
- const results=await Promise.allSettled([getJSON("milan-data/booking-snapshot.json"),getJSON("milan-data/seasonal-timetables.json")]);
+ const results=await Promise.allSettled([getJSON("milan-data/booking-snapshot.json"),getJSON("milan-data/seasonal-timetables.json"),getJSON("milan-data/terravision-daily.json")]);
  const rows=[];
  if(results[0].status==="fulfilled")rows.push(...(results[0].value.trips||[]));
- if(results[1].status==="fulfilled")rows.push(...seasonalRows(results[1].value));
- if(results.some(r=>r.status==="fulfilled")){addFeed(bookingFeed({trips:rows}));rebuild()}
+ for(const result of results.slice(1))if(result.status==="fulfilled")rows.push(...seasonalRows(result.value));
+ // Prefer dated sale evidence over an identical published departure. Preserve distinct lines.
+ const unique=new Map();for(const t of rows){const a=t.stops?.[0],z=t.stops?.at(-1);if(!a||!z)continue;const key=[t.date,t.op,t.line,a.name,a.time,z.name,z.time].join("|");if(!unique.has(key)||t.kind==="booking"&&unique.get(key).kind!=="booking")unique.set(key,t)}
+ if(results.some(r=>r.status==="fulfilled")){addFeed(bookingFeed({trips:[...unique.values()]}));rebuild()}
 }
 function convertFlix(d){
  const f={key:"flix",source:"FlixBus – veřejný evropský GTFS",stops:[],trips:[],dates:[],starts:[],shapes:{}},dayMap=new Map(),stopMap=new Map();
@@ -183,7 +192,7 @@ function position(v,now){
 function details(v,p){
  const {t,f}=v,ss=t[6],a=f.stops[ss[0][0]],b=f.stops[ss.at(-1)[0]],meta=t[11],d=p?.delay,delay=Number.isFinite(d)?(d>=0?"+":"")+Math.round(d/60)+" min":"neznámé";
  const mode=labels[v.mode]||v.mode,source=meta?.kind==="nap"?"CCISS / Regione Lombardia · "+meta.asset:meta?.source?String(meta.source):f.source,link=safeLink(meta?.source||f.source_url);
- return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(a[0])+' → '+esc(b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(p?.observed?(p.gps?'GPS hlášená dopravcem':'pozorovaná poloha'):'odhad podle JŘ')+'</b>'+(!p?.observed?(p?.shape?' po publikované geometrii':' mezi známými zastávkami'):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+(meta?.estimatedArrival&&i===ss.length-1?'≈ ':'')+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'}).join("")+'</ul><p class="muted">'+(meta?.estimatedArrival?"Čas příjezdu je odhad z běžné délky jízdy zveřejněné dopravcem. ":"")+(f.key==="booking"?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+(meta?.additionalSources||[]).map(u=>safeLink(u)).filter(Boolean).map(u=>' · <a rel="noopener" target="_blank" href="'+esc(u)+'">Další zdroj</a>').join('')+'</p>';
+ return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(a[0])+' → '+esc(b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(p?.observed?(p.gps?'GPS hlášená dopravcem':'pozorovaná poloha'):'odhad podle JŘ')+'</b>'+(!p?.observed?(p?.shape?' po publikované geometrii':' mezi známými zastávkami'):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: '+esc(delay)+(Number.isFinite(d)?" (hlášené)":"")+'</p><ul class="stops">'+ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+((meta?.estimatedArrival&&i===ss.length-1)||meta?.estimatedStops?.includes(i)?'≈ ':'')+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'}).join("")+'</ul><p class="muted">'+(meta?.estimatedArrival?"Čas příjezdu je odhad z běžné délky jízdy zveřejněné dopravcem. ":"")+(f.key==="booking"?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+(meta?.estimatedStops?.length?"Časy s ≈ jsou odhady. ":"")+(meta?.note?esc(meta.note)+" ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+(meta?.additionalSources||[]).map(u=>safeLink(u)).filter(Boolean).map(u=>' · <a rel="noopener" target="_blank" href="'+esc(u)+'">Další zdroj</a>').join('')+'</p>';
 }
 function showVehicle(v,p){selected=v.id;popup=L.popup({closeButton:false,maxWidth:330,autoPan:true}).setLatLng(p?.p||v.f.stops[v.t[6][0][0]].slice(1,3)).setContent(details(v,p)).openOn(map)}
 function stationKey(p){return p[0].trim().toLowerCase()+"|"+p[1].toFixed(3)+"|"+p[2].toFixed(3)}
@@ -205,7 +214,7 @@ function showStation(z){
  selected=null;const now=Date.now()/1000;let items=z.items.filter(([v,i])=>i<v.t[6].length-1&&timing(v,i)[1]>=now-60&&timing(v,i)[2]!=="cancelled").sort((a,b)=>timing(a[0],a[1])[1]-timing(b[0],b[1])[1]).slice(0,40);
  let div=document.createElement("div");div.innerHTML="<h3>"+esc(z.p[0])+"</h3><p>Nejbližší odjezdy · místní čas</p>";
  let list=document.createElement("div");list.className="stops";
- for(const [v,i] of items){const s=v.t[6][i],when=timing(v,i),plat=v.f.stops[s[0]][3],last=v.f.stops[v.t[6].at(-1)[0]][0],el=document.createElement("a");el.href="#";el.className="boardrow";el.innerHTML="<strong>"+esc(tm(when[1]))+" · "+esc(v.t[1])+" → "+esc(last)+"</strong><small>"+esc(v.t[2])+(plat?" · stanoviště "+esc(plat):"")+(Number.isFinite(when[2])?" · "+Math.round(when[2]/60)+" min":" · zpoždění neznámé")+"</small>";el.onclick=e=>{e.preventDefault();showVehicle(v,position(v,Date.now()/1000))};list.append(el)}
+ for(const [v,i] of items){const s=v.t[6][i],when=timing(v,i),plat=v.f.stops[s[0]][3],last=v.f.stops[v.t[6].at(-1)[0]][0],el=document.createElement("a");el.href="#";el.className="boardrow";el.innerHTML="<strong>"+(v.t[11]?.estimatedStops?.includes(i)?"≈ ":"")+esc(tm(when[1]))+" · "+esc(v.t[1])+" → "+esc(last)+"</strong><small>"+esc(v.t[2])+(plat?" · stanoviště "+esc(plat):"")+(Number.isFinite(when[2])?" · "+Math.round(when[2]/60)+" min":" · zpoždění neznámé")+"</small>";el.onclick=e=>{e.preventDefault();showVehicle(v,position(v,Date.now()/1000))};list.append(el)}
  if(!items.length)list.textContent="Žádné načtené odjezdy v příštích 24 hodinách.";div.append(list);
  popup=L.popup({closeButton:false,maxWidth:330}).setLatLng(z.p.slice(1,3)).setContent(div).openOn(map)
 }
