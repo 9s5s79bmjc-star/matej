@@ -1,4 +1,4 @@
-/* Italy: official timetable departures at stationary stops. No estimated vehicle positions. */
+/* Italy: public timetable-based estimated positions, clearly separate from GPS. */
 (function(){
 'use strict';
 let cfg,index=null,cache=new Map(),pending=new Set(),failed=new Map(),wanted=[],layer,stopLayer,renderer,stationRenderer,moveTimer,paintTimer,lastIndex=0,loadingIndex=false;
@@ -18,7 +18,8 @@ async function load(force=false){
  if(!index)return;
  let b=cfg.map.getBounds().pad(.1);
  // Every available intersecting dataset is loaded automatically. No top-N or manual switch.
- const candidate=index.feeds.filter(f=>f.status==='ok'&&(f.id==='reservations'||(cfg.map.getZoom()>=13&&overlap(f.bounds,b))));
+ const nationwide=new Set(['it-flixbus','it-italo','it-trenitalia','it-trenord','it-bla','it-sic-coaches','it-sard-mare','it-thello','it-fce','mdb-3569','mdb-3571','mdb-1052','mdb-1063','mdb-1068','mdb-891','tld-7005']);
+ const candidate=index.feeds.filter(f=>f.status==='ok'&&(f.id==='reservations'||(overlap(f.bounds,b)&&(nationwide.has(f.id)||cfg.map.getZoom()>=13||(cfg.map.getZoom()>=11&&(f.bytes||0)<=3000000)))));
  // Disable only known mirrored feeds when the primary dataset has exactly the same timetable dimensions and extent.
  const mirror={'mdb-2666':'it-atm','mdb-895':'it-arst','mdb-2373':'it-palermo','mdb-2008':'it-aspo','mdb-855':'it-trenord','mdb-1294':'it-roma','mdb-3718':'it-trenitalia','mdb-3719':'it-italo','mdb-1047':'it-sard-mare','mdb-3779':'it-messina','mdb-3791':'it-catania','tld-47':'mdb-893','mdb-3740':'mdb-893'};
  wanted=candidate.filter(f=>{let p=candidate.find(x=>x.id===mirror[f.id]);return !p||p.trips!==f.trips||p.routes!==f.routes||p.stops!==f.stops||JSON.stringify(p.bounds)!==JSON.stringify(f.bounds)});
@@ -38,12 +39,12 @@ function board(refs,at){
  for(const {f,d,i} of refs){let c=clock(d.tz),pats=new Map();
  for(let p=0;p<d.patterns.length;p++){const seq=d.patterns[p][2],rows=seq.filter(s=>s[0]===i);if(rows.length)pats.set(p,rows)}
  for(const dep of d.departures){const [pid,start,mask,trip]=dep,rows=pats.get(pid);if(!rows)continue;const p=d.patterns[pid],r=d.routes[p[0]],op=nameOf(f,r);
- for(const [di,sec,offset] of occurrences(d,c)){if(!(mask&(1<<di)))continue;for(const s of rows){let t=start+s[2]-sec;if(t< -30||t>12*3600)continue;let tm=h(start+s[2]),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip})}}}
+ for(const [di,sec,offset] of occurrences(d,c)){if(!(mask&(1<<di)))continue;for(const s of rows){let t=start+s[2]-sec;if(t< -30||t>12*3600)continue;let tm=h(start+s[2]),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,d,start,date:d.dates[di]})}}}
  }
  out.sort((a,b)=>a.t-b.t);
- cfg.panel('<h2>'+esc(title)+'</h2><p>Nejbližší odjezdy podle JŘ · místní čas · zpoždění neznámé</p><table><thead><tr><th>Odj.</th><th>Linka / směr</th><th>Nást.</th></tr></thead><tbody>'+out.slice(0,50).map(x=>'<tr><td>'+x.tm+'</td><td>'+esc(x.r[0]+' · '+(x.p[1]||x.r[1]||x.op))+'<br><small>'+esc(x.op)+'</small></td><td>'+esc(x.platform||'—')+'</td></tr>').join('')+'</tbody></table>'+(out.length?'':'<p>Žádný další odjezd v dostupných datech.</p>'),at)
+ cfg.panel('<h2>'+esc(title)+'</h2><p>Nejbližší odjezdy podle JŘ · místní čas · zpoždění neznámé</p><table><thead><tr><th>Odj.</th><th>Linka / směr</th><th>Nást.</th></tr></thead><tbody>'+out.slice(0,50).map((x,i)=>'<tr data-trip="'+i+'" tabindex="0" role="button"><td>'+x.tm+'</td><td>'+esc(x.r[0]+' · '+(x.p[1]||x.r[1]||x.op))+'<br><small>'+esc(x.op)+'</small></td><td>'+esc(x.platform||'—')+'</td></tr>').join('')+'</tbody></table>'+(out.length?'':'<p>Žádný další odjezd v dostupných datech.</p>'),at);bindRows(out.slice(0,50),at,false)
 }
-// Reservation and ferry timetable records are stationary origin pins, never vehicles.
+// Fixed reservation origin pins remain available alongside estimated moving vehicles.
 function reservationGroups(d,b){
  const c=clock(d.tz),groups=new Map();
  for(const dep of d.departures){
@@ -56,7 +57,7 @@ function reservationGroups(d,b){
    if(!v){v={lat:origin[1],lon:origin[2],rows:[],seen:new Set()};groups.set(key,v)}
    let t=start+first[2],a=start+last[1],id=[day,t,a,r[3],r[2],origin[0],dest[0]].join('|');
    if(v.seen.has(id))continue;v.seen.add(id);
-   v.rows.push({date:day,t,a,origin:origin[0],dest:dest[0],operator:r[3],mode:r[2],line:r[0],p,start});
+   v.rows.push({date:day,t,a,origin:origin[0],dest:dest[0],operator:r[3],mode:r[2],line:r[0],p,start,d,r});
   }
  }
  for(const v of groups.values())v.rows.sort((a,b)=>a.date.localeCompare(b.date)||a.t-b.t);
@@ -67,26 +68,86 @@ const fmtServiceTime=t=>h(t)+(t>=86400?' +'+Math.floor(t/86400)+' d':'');
 function reservationBoard(pin,at){
  let names=[...new Set(pin.rows.map(x=>x.origin))],title=names.length===1?names[0]:'Rezervační odjezdy v této oblasti';
  let body='',date='';
- for(const x of pin.rows){
+ for(const [i,x] of pin.rows.entries()){
   if(x.date!==date){if(date)body+='</tbody></table>';date=x.date;body+='<h3 style="margin:12px 0 3px">'+esc(fmtDate(date))+'</h3><table><thead><tr><th>Odj.</th><th>Spoj / směr</th><th>Příj.</th></tr></thead><tbody>'}
-  body+='<tr><td>'+fmtServiceTime(x.t)+'</td><td><span style="color:'+esc(cfg.colors[x.mode]||'#64748b')+'">●</span> '+esc(x.dest)+'<br><small>'+esc(x.operator||'')+' · '+esc(x.line||'')+'<br>'+esc(x.origin)+'</small></td><td>'+fmtServiceTime(x.a)+'</td></tr>';
+  body+='<tr data-trip="'+i+'" tabindex="0" role="button"><td>'+fmtServiceTime(x.t)+'</td><td><span style="color:'+esc(cfg.colors[x.mode]||'#64748b')+'">●</span> '+esc(x.dest)+'<br><small>'+esc(x.operator||'')+' · '+esc(x.line||'')+'<br>'+esc(x.origin)+'</small></td><td>'+fmtServiceTime(x.a)+'</td></tr>';
  }
  if(date)body+='</tbody></table>';
- cfg.panel('<h2>'+esc(title)+'</h2><p>Rezervační odjezdy a lodní JŘ · pevná orientační poloha nástupu, nikoli poloha vozidla.</p><p class="muted">Všechny dostupné odjezdy od dneška podle zveřejněných dat. Volná místa a skutečné zpoždění neověřeny.</p>'+body,at);
+ cfg.panel('<h2>'+esc(title)+'</h2><p>Rezervační odjezdy a lodní JŘ · pevné místo nástupu.</p><p class="muted">Klepni na konkrétní spoj. Volná místa a skutečné zpoždění neověřeny.</p>'+body,at);
+ bindRows(pin.rows,at,true);
 }
 function paintReservations(b,zoom){
  let d=cache.get('reservations'),groups=d?reservationGroups(d,b):new Map();
  for(const [key,g] of groups){
   let marker=reservationPins.get(key);
   if(!marker){
-   marker=L.circleMarker([g.lat,g.lon],{renderer,pane:'scheduled',interactive:false,bubblingMouseEvents:false,radius:zoom>=11?9:6.5,color:'#b7791f',weight:2.5,fillColor:'#ffffff',fillOpacity:.75}).addTo(layer);
+   marker=L.circleMarker([g.lat,g.lon],{renderer,pane:'scheduled',interactive:false,bubblingMouseEvents:false,radius:zoom>=11?9:6.5,color:cfg.colors[g.rows[0]?.mode]||cfg.colors.unknown,weight:2.5,fillColor:'#ffffff',fillOpacity:.75}).addTo(layer);
    cfg.registerTap(marker,'reservation',at=>reservationBoard(marker.group,at));reservationPins.set(key,marker);
   }
-  marker.group=g;marker.setRadius(zoom>=11?9:6.5);
+  marker.group=g;marker.setStyle({color:cfg.colors[g.rows[0]?.mode]||cfg.colors.unknown});marker.setRadius(zoom>=11?9:6.5);
  }
  for(const [key,marker] of reservationPins)if(!groups.has(key)){layer.removeLayer(marker);reservationPins.delete(key)}
  return groups.size;
 }
+
+const valid=(s)=>Array.isArray(s)&&Number.isFinite(s[1])&&Number.isFinite(s[2])&&Math.abs(s[1])<=90&&Math.abs(s[2])<=180;
+function position(d,p,start,sec){
+ const seq=p?.[2];if(!Array.isArray(seq)||seq.length<2)return null;
+ const first=seq[0],last=seq.at(-1),elapsed=sec-start;
+ if(!Number.isFinite(elapsed)||elapsed<first[2]||elapsed>=last[1]||last[1]<=first[2])return null;
+ for(let i=0;i<seq.length-1;i++){
+  const a=seq[i],z=seq[i+1],s=d.stops[a[0]],e=d.stops[z[0]];
+  if(!valid(s)||!valid(e))continue;
+  if(elapsed>=a[1]&&elapsed<=a[2])return {lat:s[1],lon:s[2],quality:'Plánovaný pobyt v zastávce podle jízdního řádu; bez GPS.'};
+  if(elapsed>=a[2]&&elapsed<z[1]&&z[1]>a[2]){
+   const k=(elapsed-a[2])/(z[1]-a[2]);
+   return {lat:s[1]+(e[1]-s[1])*k,lon:s[2]+(e[2]-s[2])*k,quality:'Časový odhad mezi zveřejněnými zastávkami po přímce. Skutečná trasa ani GPS nejsou známy.'};
+  }
+ }
+ return null;
+}
+function modeGroup(r){return cfg.colors[r[2]]?r[2]:'unknown'}
+function canonical(op){let n=norm(op);for(const x of ['trenitalia','trenord','italo','flixbus','blablacar','marinobus','itabus','actv','toremar'])if(n.includes(x))return x;return n}
+function showTrip(x,at,reservation=false,quality=''){
+ const {d,p,r,start,date}=x;if(!d||!p||!r)return;
+ const seq=p[2],origin=d.stops[seq[0][0]],dest=d.stops[seq.at(-1)[0]],op=x.op||x.operator||r[3]||'';
+ const table=seq.map((a,i)=>{const s=d.stops[a[0]];return '<tr><td>'+esc(s?.[0])+(s?.[3]?'<br><small>Nástupiště '+esc(s[3])+'</small>':'')+'</td><td>'+(i===0?'—':fmtServiceTime(start+a[1]))+'</td><td>'+(i===seq.length-1?'—':fmtServiceTime(start+a[2]))+'</td></tr>'}).join('');
+ cfg.panel('<h2>'+esc(r[0]||op)+' · '+esc(dest?.[0])+'</h2><p>'+esc(op)+' · '+esc(origin?.[0])+' → '+esc(dest?.[0])+'</p><p>'+esc(fmtDate(date))+' · místní čas</p>'+(quality?'<p><strong>Odhad polohy:</strong> '+esc(quality)+'</p>':'')+(reservation?'<p>Rezervační jízdní řád · volná místa neověřena. Mezilehlé zastávky nejsou u všech spojů zveřejněné.</p>':'')+'<table><thead><tr><th>Zastávka</th><th>Příj.</th><th>Odj.</th></tr></thead><tbody>'+table+'</tbody></table><p class="muted">Zpoždění a skutečná rychlost: neznámé. Zdroj: '+esc(x.f?.name||op||'zveřejněný jízdní řád')+'</p>',at);
+}
+function bindRows(rows,at,isReservation){
+ const el=cfg.map._popup?.getElement();
+ for(const tr of el?.querySelectorAll('[data-trip]')||[]){
+  const click=()=>{const x=rows[Number(tr.dataset.trip)];if(x)showTrip(x,at,isReservation)};
+  tr.addEventListener('click',click);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();click()}});
+ }
+}
+function paintEstimates(b,zoom){
+ const keep=new Set(),seen=new Set(),gps=new Set((cfg.live?.()||[]).filter(v=>v.trip).map(v=>canonical(v.operator)+'|'+String(v.trip)));
+ for(const f of wanted){
+  const d=cache.get(f.id);if(!d)continue;const c=clock(d.tz),active=occurrences(d,c),reservation=f.id==='reservations';
+  if(!active.length)continue;
+  for(let di=0;di<d.departures.length;di++){
+   const [pid,start,mask,trip]=d.departures[di],p=d.patterns[pid];if(!p)continue;
+   const r=d.routes[p[0]];if(!r)continue;const mode=modeGroup(r),op=nameOf(f,r);
+   if(zoom<10&&!reservation&&!['rail','coach','ferry'].includes(mode))continue;
+   if(trip&&gps.has(canonical(op)+'|'+String(trip)))continue;
+   for(const [dateIndex,sec] of active){
+    if(!(mask&(1<<dateIndex)))continue;
+    const q=position(d,p,start,sec);if(!q||!b.contains([q.lat,q.lon]))continue;
+    const date=d.dates[dateIndex],a=d.stops[p[2][0][0]],z=d.stops[p[2].at(-1)[0]];
+    const dedup=[canonical(op),mode,date,start+p[2][0][2],start+p[2].at(-1)[1],a?.[1]?.toFixed(3),a?.[2]?.toFixed(3),z?.[1]?.toFixed(3),z?.[2]?.toFixed(3)].join('|');
+    if(seen.has(dedup))continue;seen.add(dedup);
+    const key=[f.id,di,date].join('|');keep.add(key);let m=markers.get(key);
+    const col=cfg.colors[mode]||cfg.colors.unknown;
+    if(!m){m=L.circleMarker([q.lat,q.lon],{renderer,pane:'scheduled',interactive:false,bubblingMouseEvents:false,radius:zoom>=11?6.5:5.5,color:col,dashArray:'2 2',weight:1.6,fillColor:col,fillOpacity:.48}).addTo(layer);cfg.registerTap(m,'estimate',at=>showTrip(m.record,at,m.reservation,m.quality));markers.set(key,m)}
+    m.record={d,p,r,start,date,op,f};m.reservation=reservation;m.quality=q.quality+(reservation?' U přímého rezervačního spoje jde o odhad mezi výchozím a cílovým bodem.':'');m.setLatLng([q.lat,q.lon]);m.setRadius(zoom>=11?6.5:5.5);
+   }
+  }
+ }
+ for(const [k,m] of markers)if(!keep.has(k)){layer.removeLayer(m);markers.delete(k)}
+ return keep.size;
+}
+
 function render(){
  if(!cfg||!index)return;
  const b=cfg.map.getBounds().pad(.03),zoom=cfg.map.getZoom(),showStops=zoom>=13,stopRefs=new Map();
@@ -94,12 +155,11 @@ function render(){
  for(const f of wanted){const d=cache.get(f.id);if(!d)continue;loaded++;let c=clock(d.tz);if(d.dates.includes(c.d))availableToday=true;
  if(showStops&&f.id!=='reservations')for(let i=0;i<d.stops.length;i++){let p=d.stops[i];if(!b.contains([p[1],p[2]]))continue;let key=norm(p[0])+'|'+p[1].toFixed(4)+'|'+p[2].toFixed(4),v=stopRefs.get(key);if(!v){v={s:p,refs:[]};stopRefs.set(key,v)}v.refs.push({f,d,i})}
  }
- for(const [k,m] of markers){layer.removeLayer(m);markers.delete(k)}
- const reservationCount=paintReservations(b,zoom);
+ const reservationCount=paintReservations(b,zoom),estimateCount=cfg.showEstimated?paintEstimates(b,zoom):0;
  for(const [key,v] of stopRefs){let m=stations.get(key);if(!m){m=L.circleMarker([v.s[1],v.s[2]],{renderer:stationRenderer,pane:'stations',interactive:false,bubblingMouseEvents:false,radius:3.5,color:'#45576a',weight:1,fillColor:'#fff',fillOpacity:1}).addTo(stopLayer);m.bindTooltip(esc(v.s[0]));cfg.registerTap(m,'station',at=>board(m.refs,at));stations.set(key,m)}m.refs=v.refs}
  for(const [k,m] of stations)if(!stopRefs.has(k)){stopLayer.removeLayer(m);stations.delete(k)}
- cfg.status(!showStops?(reservationCount?'Rezervační odjezdy · pevné body':'Rezervační data: '+(pending.has('reservations')?'načítám':'bez platných odjezdů')):pending.size?'JŘ: načítám další oblasti':!loaded?'JŘ: mimo dostupný katalog':!availableToday?'JŘ: čeká na aktuální datum':'JŘ a rezervace u zastávek');
+ cfg.status(pending.size?'JŘ: načítám další oblasti'+(estimateCount?' · odhady polohy':''):!loaded?'JŘ: mimo dostupný katalog':!availableToday?'JŘ: čeká na aktuální datum':estimateCount?'Pohyblivé odhady podle JŘ a rezervací':reservationCount?'Rezervační odjezdy · pevné body':'JŘ a rezervace u zastávek');
 }
 window.ItalySchedule={init(c){cfg=c;c.map.createPane('stations');c.map.getPane('stations').style.zIndex=410;renderer=L.canvas({pane:'scheduled',padding:.12,tolerance:4});stationRenderer=L.canvas({pane:'stations',padding:.1,tolerance:3});layer=L.layerGroup().addTo(c.map);stopLayer=L.layerGroup().addTo(c.map);
- c.map.on('moveend',()=>{clearTimeout(moveTimer);moveTimer=setTimeout(load,180)});load();setInterval(()=>{if(!document.hidden){render();if(!index||Date.now()-lastIndex>900000)load(true);else pump()}},15000)},render,load,stopName};
+ c.map.on('moveend',()=>{clearTimeout(moveTimer);moveTimer=setTimeout(load,180)});load();setInterval(()=>{if(!document.hidden){render();if(!index||Date.now()-lastIndex>900000)load(true);else pump()}},10000)},render,load,stopName};
 })();

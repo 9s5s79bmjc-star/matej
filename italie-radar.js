@@ -26,7 +26,7 @@ function hitTest(point){
   const limit=Math.max(entry.kind==='station'?17:23,radius+10);
   if(distance>limit)continue;
   // Prefer a vehicle when its point overlaps a station, and GPS on a tie.
-  const rank=distance+(entry.kind==='station'?5:entry.kind==='gps'?(distance<=4?-3:0):entry.kind==='reservation'?(distance>4?-1:1):0);
+  const rank=distance+(entry.kind==='station'?5:entry.kind==='gps'?(distance<=4?-3:0):entry.kind==='reservation'?(distance>4?-1:1):entry.kind==='estimate'?(distance<=4?-1.5:0):0);
   if(rank<score){score=rank;best={marker,...entry}}
  }
  return best;
@@ -38,7 +38,7 @@ map.on('click',e=>{
 });
 
 
-const colors={rail:'#dc2626',coach:'#4f46e5',bus:'#2563eb',metro:'#9333ea',tram:'#ea580c',trolley:'#059669',ferry:'#0891b2',cable:'#b58c17',unknown:'#367789'};
+const colors={rail:'#dc2626',coach:'#4f46e5',bus:'#2563eb',metro:'#9333ea',tram:'#ea580c',trolley:'#059669',ferry:'#0891b2',cable:'#059669',unknown:'#367789'};
 const feeds=[{name:'Roma Mobilità',mode:'unknown',url:'https://romamobilita.it/sites/default/files/rome_rtgtfs_vehicle_positions_feed.pb'},{name:'ATM Messina',mode:'bus',url:'https://rt.annacati.com/atm-messina/messina.pb'}];
 let live=[],liveMarkers=new Map(),busy=false,liveStatus='GPS: ověřuji zdroje',planStatus='Načítám jízdní řády';
 function status(){ $('status').textContent=liveStatus+' · '+planStatus }
@@ -102,7 +102,7 @@ function renderLive(){
  const keep=new Set();
  for(const v of live){keep.add(v.key);let m=liveMarkers.get(v.key);if(!m){m=L.circleMarker([v.lat,v.lon],{renderer:liveCanvas,pane:'gps',radius:6,weight:1.5,color:'#fff',fillColor:colors[v.mode]||colors.unknown,fillOpacity:.95,interactive:false}).addTo(vehicles);registerTap(m,'gps',at=>openLive(m.record,at));liveMarkers.set(v.key,m)}m.record=v;m.setLatLng([v.lat,v.lon]);}
  for(const [k,m] of liveMarkers)if(!keep.has(k)){vehicles.removeLayer(m);liveMarkers.delete(k)}
- liveStatus=live.length?'Živé polohy · bez simulací':'Bez čerstvých skutečných poloh';status();
+ liveStatus=live.length?'Živé GPS polohy':'Bez čerstvých skutečných poloh';status();
 }
 async function refresh(){if(busy)return;busy=true;try{const results=await Promise.all(feeds.map(async f=>{try{return normalized(await read(f.url),f,null)}catch{return []}}));directPositions=results.flat();renderLive()}finally{busy=false}}
 async function refreshBusOne(){
@@ -128,7 +128,7 @@ async function refreshBusOne(){
   renderLive();
  }catch(e){if(!boCatalog.length)boPositions.clear();renderLive()}finally{boBusy=false}
 }
-window.ItalySchedule.init({map,colors,registerTap,panel,booking:()=>'',live:()=>live,showEstimated:false,status:s=>{planStatus=s;status()}});
+window.ItalySchedule.init({map,colors,registerTap,panel,booking:()=>'',live:()=>live,showEstimated:true,status:s=>{planStatus=s;status()}});
 refresh();refreshBusOne();
 setInterval(()=>{if(!document.hidden){refresh();renderLive()}},20000);
 setInterval(refreshBusOne,60000);
