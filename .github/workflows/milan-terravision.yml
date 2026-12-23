@@ -1,0 +1,30 @@
+name: Milan Terravision public departure refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 0,6,12,18 * * *'
+  push:
+    paths:
+      - 'scripts/milan_terravision.py'
+      - '.github/workflows/milan-terravision.yml'
+permissions:
+  contents: write
+concurrency:
+  group: milan-terravision
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/milan_terravision.py
+      - name: Save validated dated snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add milan-data/terravision-daily.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh Terravision Malpensa public departure list"
+          git pull --rebase
+          git push

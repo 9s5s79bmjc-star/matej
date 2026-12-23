@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Refresh the public Terravision Malpensa departure list without passenger data."""
+import json
+import re
+from datetime import datetime, timedelta
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "milan-data" / "terravision-daily.json"
+URL = "https://www.terravision.eu/airport_transfer/busmalpensa-airport-milan/"
+T1 = ["Malpensa Airport T1", 45.6301, 8.7128, ""]
+T2 = ["Malpensa Airport T2", 45.6493, 8.7211, ""]
+CENTRAL = ["Milano Centrale – Via Sammartini", 45.4876, 9.2046, ""]
+TIME = re.compile(r"\b(?:[01]\d|2[0-3]):[0-5]\d\b")
+
+class Visible(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.hidden = 0
+        self.parts = []
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript"):
+            self.hidden += 1
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript") and self.hidden:
+            self.hidden -= 1
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
+def parse(html):
+    parser = Visible()
+    parser.feed(html)
+    txt = " ".join(" ".join(parser.parts).split())
+    # The official page presents two Night/Morning/Afternoon/Evening lists.
+    end = re.search(r"Times are updated daily from our booking system", txt, re.I)
+    if not end:
+        raise ValueError("No current public departure-list footer")
+    previous = txt[:end.start()]
+    nights = list(re.finditer(r"\bNight\b", previous, re.I))
+    if len(nights) < 2:
+        raise ValueError("Two direction lists not found")
+    blocks = [previous[nights[-2].end():nights[-1].start()], previous[nights[-1].end():]]
+    result = []
+    for block in blocks:
+        if not all(re.search(r"\b" + day + r"\b", block, re.I) for day in ("Morning","Afternoon","Evening")):
+            raise ValueError("Incomplete departure-list sections")
+        times = TIME.findall(block)
+        if not 15 <= len(times) <= 80 or len(set(times)) != len(times) or times != sorted(times):
+            raise ValueError("Departure-list validation failed")
+        result.append(times)
+    return result
+
+def refresh():
+    request = Request(URL, headers={"User-Agent": "Milan public timetable refresh/1.0", "Accept": "text/html"})
+    with urlopen(request, timeout=40) as response:
+        body = response.read(3_000_001)
+        if len(body) > 3_000_000:
+            raise ValueError("Unexpected response size")
+        html = body.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+    inbound, outbound = parse(html)
+    today = datetime.now(ZoneInfo("Europe/Rome")).date()
+    date = today.isoformat()
+    calendar = {"from": date, "to": date, "weekdays": list(range(7)), "exclude": []}
+    def group(stops, offsets, line, times):
+        return {"op":"Terravision","source":URL,"calendar":calendar,"mode":"AIRPORT","stops":stops,"offsets":offsets,
+                "runs":[[line,t] for t in times],"estimatedArrival":True,"estimatedStops":[1]}
+    old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    cutoff = (today - timedelta(days=2)).isoformat()
+    groups = [g for g in old.get("groups",[]) if cutoff <= g.get("calendar",{}).get("from","") < date]
+    groups += [group([T1,T2,CENTRAL],[0,10,50],"MXP–Centrale",inbound),
+               group([CENTRAL,T2,T1],[0,40,50],"Centrale–MXP",outbound)]
+    data = {"asOf":date,"note":"Daily public timetable snapshot; estimated journey times, no GPS or seat availability. Prior dated snapshots retained briefly for overnight trips.", "groups":groups}
+    tmp = OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    tmp.replace(OUT)
+    print(f"{date}: {len(inbound)} airport departures and {len(outbound)} city departures")
+if __name__ == "__main__":
+    refresh()
