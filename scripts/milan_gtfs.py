@@ -185,6 +185,10 @@ def build(key,urls,source):
                         w.write(chunk)
                 actual_source=("BusOne (https://busone.app) + "+{"trenitalia":"Trenitalia","italo":"Italo / official NeTEx · OSM","flix":"FlixBus","star":"STAR Mobility"}.get(key,source)) if urllib.parse.urlparse(url).hostname=="proxy.busone.app" else ("Transitous + "+source if url.startswith(LIST) else source)
                 with zipfile.ZipFile(p) as z:data=extract(z,key,actual_source)
+                if key=="atm":
+                    import milan_atm_geometry
+                    index=milan_atm_geometry.download_index()
+                    if index: milan_atm_geometry.supplement(data,index)
                 if not any(DATES.index(TODAY.strftime("%Y%m%d")) in t[4] or any(DATES[i]>TODAY.strftime("%Y%m%d") for i in t[4]) for t in data["trips"]):raise ValueError("all service dates already expired")
                 data["source_url"]=url
                 OUT.mkdir(exist_ok=True)
