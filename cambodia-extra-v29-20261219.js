@@ -22,3 +22,54 @@ for(const r of rows){
 D.expectedTotal=D.services.length;D.xmasDec19={added,matched,evidence,rows:rows.length};
 })();
 (()=>{const D=window.INDOCHINA_DATA;if(!D)return;const src="kep26listed";D.sourceCatalog[src]=["Baolau – Royal Railway Phnom Penh–Kep 26.12., 07:00–10:50","https://www.baolau.com/en/s/phnom-penh/krong-kep/train/saturday/"];for(const x of D.services.filter(x=>x.mode==="rail"&&!x.suspended&&x.from<="2026-12-26"&&x.to>="2026-12-26"&&x.calls[0][0]==="Phnom Penh"&&Math.abs(x.calls[0][2]-420)<=5&&x.calls.some(z=>z[0]==="Kep"&&Math.abs(z[1]-650)<=10))){x.extraSources=[...new Set([...(x.extraSources||[]),src])];x.notes=[...(x.notes||[]),"26.12. zveřejněný čas do Kep 10:50, nabídka 9 USD; dostupnost nebyla jednoznačně potvrzena."];}})();
+
+/* Additional date-specific rail and bus evidence. */
+
+(function applyDatedIndochina(rows){
+"use strict";
+const D=window.INDOCHINA_DATA;if(!D||!Array.isArray(D.services)||!D.city)return;
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[^a-z0-9]/g,"");
+const rail=x=>/rail/i.test(x.mode);
+const alias={"ppshv":"ppesih","shvpp":"sihppe","pppoi":"ppebat","poipp":"batppe"};
+const cityIndex=new Map(Object.keys(D.city).map(k=>[norm(k),k]));
+const pick=a=>D.city[a]?a:cityIndex.get(norm(a));
+const eligible=(x,d)=>!x.suspended&&x.from<=d&&d<=x.to&&!x.skipDates?.includes(d);
+const segments=(x,r)=>{
+ if(!Array.isArray(x.calls)||x.calls.length<2)return null;
+ let i=x.calls.findIndex(s=>norm(s[0])===norm(r.a)),j=x.calls.findIndex((s,k)=>k>i&&norm(s[0])===norm(r.b));
+ if(i<0||j<=i)return null;
+ let delta=Math.abs(x.calls[i][2]-r.dep);
+ return {i,j,delta,arrival:Math.abs(x.calls[j][1]-r.arr)};
+};
+const codeMatch=(x,r)=>{let a=norm(x.id),b=norm(r.code);return b&&(a===b||a===alias[b]||String(x.id).split(/\s/)[0]===r.code);};
+const groups=new Map();
+for(const r of rows){
+ if(!/^20\d\d-\d\d-\d\d$/.test(r.date)||!Number.isInteger(r.dep)||!Number.isInteger(r.arr)||r.dep<0||r.dep>=1440||r.arr<=r.dep||r.arr-r.dep>4320||!pick(r.a)||!pick(r.b))continue;
+ const key=[r.date,norm(r.a),norm(r.b),rail(r)?norm(r.code):norm(r.op),r.dep,rail(r)?"rail":r.mode,r.arr].join("|");
+ if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);
+}
+let added=0,matched=0,evidence=0,maxDate=D.coverage?.to||"";
+const byCode=new Map(),byBus=new Map();for(const x of D.services){if(rail(x)){const key=norm(x.id);if(!byCode.has(key))byCode.set(key,[]);byCode.get(key).push(x);}else{const k=norm(x.operator);if(!byBus.has(k))byBus.set(k,[]);byBus.get(k).push(x);}}
+for(const [key,rs] of groups){
+ const r=rs[0],isRail=rail(r),date=r.date,src="dated-2027-"+r.date+"-"+norm(r.a)+"-"+norm(r.b);
+ const label="Baolau – veřejný datovaný výpis "+date+" (ověřený čas, nikoli rezervace cestujícího)";
+ D.sourceCatalog[src]=[label,r.url];
+ const candidates=(isRail?[...(byCode.get(norm(r.code))||[]),...(byCode.get(alias[norm(r.code)])||[])]:byBus.get(norm(r.op))||[]).filter(x=>eligible(x,date)&&(!isRail||codeMatch(x,r))).map(x=>({x,s:segments(x,r)})).filter(t=>t.s&&t.s.delta===0&&t.s.arrival<=5).sort((a,b)=>a.s.arrival-b.s.arrival);
+ let result=candidates[0],x=result?.x;
+ if(!x){
+  const a=pick(r.a),b=pick(r.b),op=isRail?(r.code.startsWith("SP")||r.code.startsWith("SE")?"Vietnam Railways":r.op):r.op;
+  x={id:isRail?r.code:r.op+" "+String(Math.floor(r.dep/60)).padStart(2,"0")+":"+String(r.dep%60).padStart(2,"0")+" "+a+"–"+b+" "+date,operator:op,mode:r.mode,calls:[[a,r.dep,r.dep],[b,r.arr,r.arr]],src,quality:rs.some(o=>o.status==="listed")?"booking":"timetable",from:date,to:date,confirmedDates:[date],offers:[],notes:["Datovaný veřejný výpis pouze pro tento den a úsek. Pohyb je odhad podle jízdního řádu, nikoli živá GPS."],extraSources:[],international:false,approxCity:true,approxArrival:false};
+  D.services.push(x);added++;
+ }else{matched++;x.extraSources=[...new Set([...(x.extraSources||[]),src])];x.confirmedDates=[...new Set([...(x.confirmedDates||[]),date])];}
+ x.offers=x.offers||[];x.notes=x.notes||[];
+ for(const o of rs){
+  if(o.status!=="listed"){let note=date+" – "+o.op+": "+(o.status==="not-open"?"Prodej zatím neotevřen.":o.status==="sold-out"?"Nabídka vyprodaná, nikoli zrušení spoje.":"Zveřejněný jízdní řád; dostupnost místa neověřena.");if(!x.notes.includes(note))x.notes.push(note);continue;}
+  const a=result?x.calls[result.s.i][0]:x.calls[0][0],b=result?x.calls[result.s.j][0]:x.calls.at(-1)[0];
+  const entry={date,src,dep:o.dep,end:o.arr,price:o.price||null,seatClass:o.op,serviceLabel:"Veřejná nabídka – dostupnost se může změnit",pickup:o.pickup||a,dropoff:o.dropoff||b,fromStop:a,toStop:b,segment:!!isRail};
+  if(!x.offers.some(z=>z.date===date&&z.src===src&&z.seatClass===entry.seatClass&&z.dep===entry.dep&&z.end===entry.end)){x.offers.push(entry);evidence++;}
+ }
+ if(date>maxDate)maxDate=date;
+}
+D.expectedTotal=D.services.length;D.datedRefresh={added,matched,evidence,rows:rows.length};
+if(D.coverage&&maxDate>D.coverage.to)D.coverage.to=maxDate;
+})(/*INDO_REFRESH_BEGIN*/[{"date":"2027-01-05","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Saly VIP","code":"","dep":1110,"arr":1410,"status":"listed","price":"US$ 12.50","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-05/","pickup":"Wat Bo","dropoff":"Sangkat Mittapheap"},{"date":"2027-01-05","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Vireak Buntham","code":"","dep":390,"arr":690,"status":"listed","price":"US$ 12.64","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-05/","pickup":"Chong Kaosou","dropoff":"Cannon Rifle"},{"date":"2027-01-05","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Vireak Buntham","code":"","dep":540,"arr":840,"status":"listed","price":"US$ 12.64","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-05/","pickup":"Chong Kaosou","dropoff":"Cannon Rifle"},{"date":"2027-01-05","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Vireak Buntham","code":"","dep":600,"arr":900,"status":"listed","price":"US$ 12.64","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-05/","pickup":"Chong Kaosou","dropoff":"Cannon Rifle"},{"date":"2027-01-05","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Saly VIP","code":"","dep":1020,"arr":1350,"status":"listed","price":"US$ 12.50","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-05/","pickup":"Wat Bo","dropoff":"Sangkat Mittapheap"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Saly VIP","code":"","dep":1110,"arr":1410,"status":"listed","price":"US$ 12.50","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Wat Bo","dropoff":"Sangkat Mittapheap"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Vireak Buntham","code":"","dep":390,"arr":690,"status":"listed","price":"US$ 12.64","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Chong Kaosou","dropoff":"Cannon Rifle"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Vireak Buntham","code":"","dep":540,"arr":840,"status":"listed","price":"US$ 12.64","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Chong Kaosou","dropoff":"Cannon Rifle"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Vireak Buntham","code":"","dep":600,"arr":900,"status":"listed","price":"US$ 12.64","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Chong Kaosou","dropoff":"Cannon Rifle"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Saly VIP","code":"","dep":1020,"arr":1350,"status":"listed","price":"US$ 12.50","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Wat Bo","dropoff":"Sangkat Mittapheap"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Saly VIP","code":"","dep":1050,"arr":1380,"status":"listed","price":"US$ 12.50","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Wat Bo","dropoff":"Sangkat Mittapheap"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Kim Seng Express","code":"","dep":380,"arr":710,"status":"listed","price":"US$ 13.00","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Samaki Market","dropoff":"Olympic Market"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Kim Seng Express","code":"","dep":440,"arr":770,"status":"listed","price":"US$ 13.00","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Samaki Market","dropoff":"Olympic Market"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Kim Seng Express","code":"","dep":500,"arr":830,"status":"listed","price":"US$ 13.00","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Samaki Market","dropoff":"Olympic Market"},{"date":"2027-01-10","a":"Siem Reap","b":"Phnom Penh","mode":"bus","op":"Kim Seng Express","code":"","dep":560,"arr":890,"status":"listed","price":"US$ 13.00","url":"https://www.baolau.com/en/s/siem-reap/phnom-penh/bus/2027-01-10/","pickup":"Samaki Market","dropoff":"Olympic Market"},{"date":"2026-12-28","a":"Phnom Penh","b":"Sihanoukville","mode":"rail","op":"Royal Railway","code":"PP-SHV","dep":420,"arr":810,"status":"listed","price":"US$ 12.00","url":"https://www.baolau.com/en/s/phnom-penh/sihanoukville","pickup":"","dropoff":""},{"date":"2026-12-28","a":"Phnom Penh","b":"Sihanoukville","mode":"bus","op":"Vireak Buntham","code":"","dep":60,"arr":360,"status":"listed","price":"US$ 14.66","url":"https://www.baolau.com/en/s/phnom-penh/sihanoukville","pickup":"","dropoff":""},{"date":"2026-12-28","a":"Phnom Penh","b":"Sihanoukville","mode":"bus","op":"Vireak Buntham","code":"","dep":75,"arr":285,"status":"listed","price":"US$ 14.66","url":"https://www.baolau.com/en/s/phnom-penh/sihanoukville","pickup":"","dropoff":""}]/*INDO_REFRESH_END*/);

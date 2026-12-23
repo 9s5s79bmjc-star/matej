@@ -1,0 +1,30 @@
+name: Indochina dated timetable refresh
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '45 21 * * *'
+  push:
+    paths:
+      - 'scripts/indochina_refresh.py'
+      - '.github/workflows/indochina-refresh.yml'
+permissions:
+  contents: write
+concurrency:
+  group: indochina-dated-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/indochina_refresh.py
+      - name: Save verified dated changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add laos-extra-v10-20261219.js cambodia-extra-v29-20261219.js vietnam-extra-v12-20261219.js
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh verified Indochina public timetables"
+          git pull --rebase origin main
+          git push origin HEAD:main
