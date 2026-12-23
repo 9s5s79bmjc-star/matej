@@ -53,7 +53,7 @@ function build(){
    const tripKey=d.source+'|'+k+'|'+base;
    if(seen.has(tripKey))continue;seen.add(tripKey);
    const r=d.routes[ri];if(!r)continue;
-   const cat=category(r,t),reservation=d.source==='tr-tcdd'||d.source==='tr-flixbus'||d.source==='tr-rayatlas';
+   const cat=category(r,t),reservation=d.source==='tr-tcdd'||d.source==='tr-flixbus';
    const first=base+calls[0][2],last=base+calls.at(-1)[1];const night=last-first>=3600&&Math.floor((first+10800)/86400)!==Math.floor((last+10800)/86400);let entry={id:tripKey,d,t,r,cat,reservation,night};
    for(let i=0;i<calls.length-1;i++){
     const c=calls[i], s=d.stops[c[0]], departure=base+c[2];
