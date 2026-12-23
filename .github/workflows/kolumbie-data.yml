@@ -7,6 +7,7 @@ on:
     paths:
       - 'scripts/import-kolumbie.py'
       - 'scripts/import-kolumbie-reservations.py'
+      - 'scripts/import-kolumbie-checkmybus.py'
       - '.github/workflows/kolumbie-data.yml'
 permissions:
   contents: write
@@ -23,12 +24,14 @@ jobs:
           sparse-checkout: |
             scripts/import-kolumbie.py
             scripts/import-kolumbie-reservations.py
+            scripts/import-kolumbie-checkmybus.py
             kolumbie-data
           sparse-checkout-cone-mode: false
       - run: |
           python -m pip install beautifulsoup4
           python scripts/import-kolumbie.py || echo 'Bogotá feed unavailable; retaining previous dated data'
-          python scripts/import-kolumbie-reservations.py || echo 'Reservation source unavailable; retaining previous dated data'
+          python scripts/import-kolumbie-reservations.py || echo 'Busbud source unavailable; retaining previous dated data'
+          python scripts/import-kolumbie-checkmybus.py || echo 'CheckMyBus source unavailable; retaining previous dated data'
       - run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

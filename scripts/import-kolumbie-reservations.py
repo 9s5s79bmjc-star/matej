@@ -1,4 +1,4 @@
-import datetime as dt, json, os, re, time, urllib.parse, urllib.request, urllib.robotparser
+import datetime as dt, json, os, re, time, urllib.parse, urllib.request, urllib.robotparser, urllib.error
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 from concurrent.futures import ThreadPoolExecutor
@@ -15,6 +15,10 @@ def get(url):
         req=urllib.request.Request(url,headers={'User-Agent':agent,'Accept-Language':'es-CO,es;q=0.9'})
         with urllib.request.urlopen(req,timeout=22) as r:
             return BeautifulSoup(r.read(),'html.parser')
+    except urllib.error.HTTPError as e:
+        print(url,e)
+        if e.code in (401,403,429): raise SystemExit('Busbud does not permit this automated request; no further attempts in this run')
+        return None
     except Exception as e:print(url,str(e)[:160]);return None
 def route_links(soup):
     if not soup:return []
@@ -34,7 +38,7 @@ if country:
         if re.fullmatch(r'https://www\.busbud\.com/es-419/autobus-[^/]+/c/[0-9a-z]+',p):cities.append(p)
 for p in list(dict.fromkeys(cities))[:24]:
     paths+=route_links(get(p));time.sleep(.4)
-paths=list(dict.fromkeys(paths))[:125]
+paths=list(dict.fromkeys(paths))[:72]
 months={m:i for i,m in enumerate('enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(),1)}
 def getdate(text):
     m=re.search(r'(?:el|del)\s+(\d{1,2})\s+de\s+('+'|'.join(months)+r')',text.lower())
@@ -71,7 +75,7 @@ try:old=json.load(open(DIR+'/reservations.json'))
 except Exception:pass
 with ThreadPoolExecutor(max_workers=3) as pool:
     new=[x for batch in pool.map(parse,paths) for x in batch]
-key=lambda x:tuple(x.get(k,'') for k in ['a','b','day','operator','dep','arr','from','to'])
+key=lambda x:tuple(x.get(k,'') for k in ['a','b','day','operator','dep','arr'])
 valid=lambda x:(TODAY-dt.timedelta(days=2)).strftime('%Y%m%d')<=x.get('day','')<=(TODAY+dt.timedelta(days=10)).strftime('%Y%m%d')
 merged=list({key(x):x for x in old+new if valid(x)}.values())
 if new:
