@@ -27,12 +27,13 @@ function hitTest(point){
   if(distance>limit)continue;
   // Prefer a vehicle when its point overlaps a station, and GPS on a tie.
   const rank=distance+(entry.kind==='station'?5:entry.kind==='gps'?(distance<=4?-3:0):entry.kind==='reservation'?(distance>4?-1:1):entry.kind==='estimate'?(distance<=4?-1.5:0):0);
-  if(rank<score){score=rank;best={marker,...entry}}
+  if(rank<score){score=rank;best={marker,...entry,score}}
  }
  return best;
 }
 map.on('click',e=>{
- const hit=hitTest(e.containerPoint||map.latLngToContainerPoint(e.latlng));
+ const pt=e.containerPoint||map.latLngToContainerPoint(e.latlng),hit=hitTest(pt),ov=window.ItalySchedule?.hitOverview?.(pt);
+ if(ov&&(!hit||ov.distance<hit.score)&&!(hit?.kind==='gps'&&hit.score<4)){ov.open();return}
  if(!hit){map.closePopup();return}
  hit.open(hit.marker.getLatLng());
 });

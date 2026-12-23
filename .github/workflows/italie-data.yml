@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - 'scripts/italie_gtfs.py'
+      - 'scripts/italie_overview.py'
       - '.github/workflows/italie-data.yml'
 permissions:
   contents: write
@@ -21,6 +22,7 @@ jobs:
         with:
           sparse-checkout: |
             scripts/italie_gtfs.py
+            scripts/italie_overview.py
             italie-data
           sparse-checkout-cone-mode: false
       - name: Import priority national and major urban timetables
@@ -37,6 +39,9 @@ jobs:
           exit 1
       - name: Import all discoverable public Italy feeds
         run: python3 scripts/italie_gtfs.py
+      - name: Build nationwide timetable radar slices
+        run: python3 scripts/italie_overview.py
+        continue-on-error: true
       - name: Save complete available timetable cache
         run: |
           git add -A -- italie-data

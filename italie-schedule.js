@@ -124,7 +124,7 @@ function bindRows(rows,at,isReservation){
 function paintEstimates(b,zoom){
  const keep=new Set(),seen=new Set(),gps=new Set((cfg.live?.()||[]).filter(v=>v.trip).map(v=>canonical(v.operator)+'|'+String(v.trip)));
  for(const f of wanted){
-  const d=cache.get(f.id);if(!d)continue;const c=clock(d.tz),active=occurrences(d,c),reservation=f.id==='reservations';
+  const d=cache.get(f.id);if(!d)continue;const c=clock(d.tz),active=occurrences(d,c),reservation=f.id==='reservations';if(overviewValid()&&!reservation)continue;
   if(!active.length)continue;
   for(let di=0;di<d.departures.length;di++){
    const [pid,start,mask,trip]=d.departures[di],p=d.patterns[pid];if(!p)continue;
@@ -148,6 +148,79 @@ function paintEstimates(b,zoom){
  return keep.size;
 }
 
+
+let overview=null,overviewLoading=false,overviewTry=0,overviewCanvas=null,overviewPoints=[],overviewFrame=null;
+const epochHour=()=>Math.floor(Date.now()/3600000)*3600;
+const overviewValid=()=>overview?.key===epochHour()&&overview.manifest?.dataUpdated===index?.updated&&cfg.map.getZoom()<13;
+async function overviewFetch(path){
+ let err;for(const base of [new URL('italie-data/overview/',location.href).href,'https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/italie-data/overview/']){
+  try{const r=await fetch(base+path,{cache:'no-cache',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('HTTP '+r.status);return r}catch(e){err=e}
+ }throw err
+}
+async function loadOverview(){
+ if(!cfg||!index||cfg.map.getZoom()>=13||overviewLoading||overviewValid()||Date.now()-overviewTry<90000||typeof DecompressionStream==='undefined')return;
+ overviewLoading=true;overviewTry=Date.now();
+ try{
+  const m=await (await overviewFetch('index.json')).json(),key=epochHour(),hour=m.hours?.[key];
+  if(!hour||!Array.isArray(m.sources)||m.dataUpdated!==index.updated||!/^[0-9]+\.jsonl\.gz$/.test(hour.file))return;
+  const response=await overviewFetch(hour.file);
+  const raw=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).text();
+  const lines=raw.trim().split('\n').filter(Boolean).map(x=>JSON.parse(x));
+  if(!lines.every(a=>Array.isArray(a)&&Array.isArray(a[1])&&m.sources[a[0]]))return;
+  overview={key,manifest:m,lines};requestPaint();
+ }catch{}finally{overviewLoading=false}
+}
+function overviewPosition(pts,sec){
+ if(!Array.isArray(pts)||pts.length<6||sec<pts[0]||sec>=pts[pts.length-3])return null;
+ let lo=0,hi=pts.length/3-1;while(hi-lo>1){let mid=(lo+hi)>>1;if(pts[mid*3]<=sec)lo=mid;else hi=mid}
+ const a=lo*3,b=hi*3,dt=pts[b]-pts[a];if(dt<=0)return null;const f=(sec-pts[a])/dt;
+ return [(pts[a+1]+(pts[b+1]-pts[a+1])*f)/10000,(pts[a+2]+(pts[b+2]-pts[a+2])*f)/10000]
+}
+function setupOverview(){
+ overviewCanvas=L.DomUtil.create('canvas','italy-overview-dots',cfg.map.getPane('scheduled'));overviewCanvas.style.position='absolute';overviewCanvas.style.pointerEvents='none';overviewCanvas.setAttribute('aria-hidden','true');
+ cfg.map.on('move zoom resize',()=>{if(!overviewFrame)overviewFrame=requestAnimationFrame(()=>{overviewFrame=null;paintOverview()})});
+}
+function paintOverview(){
+ if(!overviewCanvas||!cfg)return;
+ overviewPoints=[];const map=cfg.map,size=map.getSize(),dpr=Math.min(window.devicePixelRatio||1,2);
+ if(overviewCanvas.width!==Math.round(size.x*dpr)||overviewCanvas.height!==Math.round(size.y*dpr)){
+  overviewCanvas.width=Math.round(size.x*dpr);overviewCanvas.height=Math.round(size.y*dpr);overviewCanvas.style.width=size.x+'px';overviewCanvas.style.height=size.y+'px';
+ }
+ L.DomUtil.setPosition(overviewCanvas,map.containerPointToLayerPoint([0,0]));
+ const ctx=overviewCanvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,size.x,size.y);
+ if(!overviewValid())return;
+ const sec=Date.now()/1000-overview.key,zoom=map.getZoom(),groups=new Map();
+ for(const [sid,rows] of overview.lines){
+  for(const row of rows){
+   const ll=overviewPosition(row[5],sec);if(!ll)continue;const pixel=map.latLngToContainerPoint(ll);if(pixel.x<-8||pixel.y<-8||pixel.x>size.x+8||pixel.y>size.y+8)continue;
+   const mode=overview.manifest.modes[row[4]]||'unknown',major=['rail','coach','ferry'].includes(mode),radius=zoom<9?(major?4.6:2.5):zoom<11?(major?5:3.7):5.6,col=cfg.colors[mode]||cfg.colors.unknown;
+   const group=mode+'|'+radius;let g=groups.get(group);if(!g){g={col,radius,points:[]};groups.set(group,g)}
+   const obj={x:pixel.x,y:pixel.y,ll,sid,row,radius};g.points.push(obj);overviewPoints.push(obj);
+  }
+ }
+ const batches=[...groups.values()].sort((a,b)=>a.radius-b.radius);
+ for(const g of batches){ctx.fillStyle=g.col;ctx.strokeStyle=g.col;ctx.globalAlpha=.48;ctx.beginPath();for(const p of g.points){ctx.moveTo(p.x+g.radius,p.y);ctx.arc(p.x,p.y,g.radius,0,Math.PI*2)}ctx.fill();ctx.globalAlpha=.9;ctx.lineWidth=.85;ctx.stroke()}ctx.globalAlpha=1;
+}
+function hitOverview(point){
+ if(!overviewValid())return null;let best=null,score=Infinity;
+ for(const p of overviewPoints){const d=Math.hypot(p.x-point.x,p.y-point.y);if(d<=Math.max(14,p.radius+8)&&d<score){score=d;best=p}}
+ return best&&{distance:score,open:()=>openOverviewTrip(best)};
+}
+async function openOverviewTrip(p){
+ const snap=overview;if(!snap||!snap.manifest.sources[p.sid])return;
+ const f=snap.manifest.sources[p.sid],[di,day,pi,start]=p.row,at=p.ll;
+ cfg.panel('<h2>'+esc(f.name)+'</h2><p>Odhad podle jízdního řádu · načítám zastávky a časy…</p>',at);
+ const popup=cfg.map._popup;
+ try{
+  const d=cache.get(f.id)||await get(f.id+'.json');
+  if(cfg.map._popup!==popup)return;
+  const dep=d.departures?.[di],date=f.dates[day];
+  if(!dep||dep[0]!==pi||dep[1]!==start||d.dates[day]!==date||!(dep[2]&(1<<day)))throw Error('Data se aktualizovala');
+  const pat=d.patterns[pi],r=d.routes[pat[0]];
+  showTrip({d,p:pat,r,start,date,op:r[3]||f.provider,f},at,false,'Časový odhad mezi zastávkami po přímce podle jízdního řádu; bez GPS.');
+ }catch{if(cfg.map._popup===popup)popup.setContent('<h2>'+esc(f.name)+'</h2><p>Odhad podle JŘ · podrobné časy se nepodařilo načíst. Zkus spoj znovu za chvíli.</p>')}
+}
+
 function render(){
  if(!cfg||!index)return;
  const b=cfg.map.getBounds().pad(.03),zoom=cfg.map.getZoom(),showStops=zoom>=13,stopRefs=new Map();
@@ -155,11 +228,11 @@ function render(){
  for(const f of wanted){const d=cache.get(f.id);if(!d)continue;loaded++;let c=clock(d.tz);if(d.dates.includes(c.d))availableToday=true;
  if(showStops&&f.id!=='reservations')for(let i=0;i<d.stops.length;i++){let p=d.stops[i];if(!b.contains([p[1],p[2]]))continue;let key=norm(p[0])+'|'+p[1].toFixed(4)+'|'+p[2].toFixed(4),v=stopRefs.get(key);if(!v){v={s:p,refs:[]};stopRefs.set(key,v)}v.refs.push({f,d,i})}
  }
- const reservationCount=paintReservations(b,zoom),estimateCount=cfg.showEstimated?paintEstimates(b,zoom):0;
+ const reservationCount=paintReservations(b,zoom),estimateCount=cfg.showEstimated?paintEstimates(b,zoom):0;paintOverview();loadOverview();
  for(const [key,v] of stopRefs){let m=stations.get(key);if(!m){m=L.circleMarker([v.s[1],v.s[2]],{renderer:stationRenderer,pane:'stations',interactive:false,bubblingMouseEvents:false,radius:3.5,color:'#45576a',weight:1,fillColor:'#fff',fillOpacity:1}).addTo(stopLayer);m.bindTooltip(esc(v.s[0]));cfg.registerTap(m,'station',at=>board(m.refs,at));stations.set(key,m)}m.refs=v.refs}
  for(const [k,m] of stations)if(!stopRefs.has(k)){stopLayer.removeLayer(m);stations.delete(k)}
- cfg.status(pending.size?'JŘ: načítám další oblasti'+(estimateCount?' · odhady polohy':''):!loaded?'JŘ: mimo dostupný katalog':!availableToday?'JŘ: čeká na aktuální datum':estimateCount?'Pohyblivé odhady podle JŘ a rezervací':reservationCount?'Rezervační odjezdy · pevné body':'JŘ a rezervace u zastávek');
+ cfg.status(pending.size?'JŘ: načítám další oblasti'+(estimateCount?' · odhady polohy':''):!loaded?'JŘ: mimo dostupný katalog':!availableToday?'JŘ: čeká na aktuální datum':(estimateCount||overviewValid())?'Pohyblivé odhady podle JŘ a rezervací':reservationCount?'Rezervační odjezdy · pevné body':'JŘ a rezervace u zastávek');
 }
-window.ItalySchedule={init(c){cfg=c;c.map.createPane('stations');c.map.getPane('stations').style.zIndex=410;renderer=L.canvas({pane:'scheduled',padding:.12,tolerance:4});stationRenderer=L.canvas({pane:'stations',padding:.1,tolerance:3});layer=L.layerGroup().addTo(c.map);stopLayer=L.layerGroup().addTo(c.map);
- c.map.on('moveend',()=>{clearTimeout(moveTimer);moveTimer=setTimeout(load,180)});load();setInterval(()=>{if(!document.hidden){render();if(!index||Date.now()-lastIndex>900000)load(true);else pump()}},10000)},render,load,stopName};
+window.ItalySchedule={init(c){cfg=c;c.map.createPane('stations');c.map.getPane('stations').style.zIndex=410;renderer=L.canvas({pane:'scheduled',padding:.12,tolerance:4});stationRenderer=L.canvas({pane:'stations',padding:.1,tolerance:3});layer=L.layerGroup().addTo(c.map);stopLayer=L.layerGroup().addTo(c.map);setupOverview();
+ c.map.on('moveend',()=>{clearTimeout(moveTimer);moveTimer=setTimeout(load,180)});load();setInterval(()=>{if(!document.hidden){render();if(!index||Date.now()-lastIndex>900000)load(true);else pump()}},10000)},render,load,stopName,hitOverview};
 })();
