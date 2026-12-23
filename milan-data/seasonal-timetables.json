@@ -7686,6 +7686,1760 @@
         "https://www.omio.com/buses/milan-malpensa-airport/milan-centrale-kkbic",
         "https://moovitapp.com/index/it/mezzi_pubblici-time-%E2%9C%88_autostradale-Milano_e_Lombardia-223-856408-531858-4296083-0"
       ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "COACH",
+      "source": "https://www.fsbusitalia.it/eng/tourism/milan-bormio-livigno.html",
+      "calendar": {
+        "from": "2026-12-07",
+        "to": "2027-02-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Milano Centrale – Piazza IV Novembre",
+          45.485249,
+          9.20323,
+          ""
+        ],
+        [
+          "Lecco – Via Lorenzo Balicco",
+          45.8557,
+          9.3964,
+          ""
+        ],
+        [
+          "Bormio – TC Mall, Via Virginia Castellazzi",
+          46.46333,
+          10.3662,
+          ""
+        ],
+        [
+          "Valdidentro – Isolaccia, Piazza IV Novembre",
+          46.4889,
+          10.296,
+          ""
+        ],
+        [
+          "Trepalle – Passo d'Eira",
+          46.539203,
+          10.164375,
+          ""
+        ],
+        [
+          "Livigno – Via Isola (Centro bus station)",
+          46.5367,
+          10.13663,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        70,
+        220,
+        235,
+        275,
+        290
+      ],
+      "runs": [
+        [
+          "Livigno Link",
+          "09:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/milan-bormio-livigno/stops.html"
+      ],
+      "note": "Poloha zastávek přibližná. Lecco doloženo od 7.12.2026."
+    },
+    {
+      "op": "Busitalia",
+      "mode": "COACH",
+      "source": "https://www.fsbusitalia.it/eng/tourism/milan-bormio-livigno.html",
+      "calendar": {
+        "from": "2026-12-07",
+        "to": "2027-02-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Livigno – Via Isola (Centro bus station)",
+          46.5367,
+          10.13663,
+          ""
+        ],
+        [
+          "Trepalle – Passo d'Eira",
+          46.539203,
+          10.164375,
+          ""
+        ],
+        [
+          "Valdidentro – Isolaccia, Piazza IV Novembre",
+          46.4889,
+          10.296,
+          ""
+        ],
+        [
+          "Bormio – TC Mall, Via Virginia Castellazzi",
+          46.46333,
+          10.3662,
+          ""
+        ],
+        [
+          "Lecco – Via Lorenzo Balicco",
+          45.8557,
+          9.3964,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza IV Novembre",
+          45.485249,
+          9.20323,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        55,
+        70,
+        220,
+        305
+      ],
+      "runs": [
+        [
+          "Livigno Link",
+          "14:40"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/milan-bormio-livigno/stops.html"
+      ],
+      "note": "Poloha zastávek přibližná."
+    },
+    {
+      "op": "Busitalia",
+      "mode": "COACH",
+      "source": "https://www.fsbusitalia.it/eng/tourism/milan-bormio-livigno.html",
+      "calendar": {
+        "from": "2027-03-01",
+        "to": "2027-04-04",
+        "weekdays": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Milano Centrale – Piazza IV Novembre",
+          45.485249,
+          9.20323,
+          ""
+        ],
+        [
+          "Lecco – Via Lorenzo Balicco",
+          45.8557,
+          9.3964,
+          ""
+        ],
+        [
+          "Bormio – TC Mall, Via Virginia Castellazzi",
+          46.46333,
+          10.3662,
+          ""
+        ],
+        [
+          "Valdidentro – Isolaccia, Piazza IV Novembre",
+          46.4889,
+          10.296,
+          ""
+        ],
+        [
+          "Trepalle – Passo d'Eira",
+          46.539203,
+          10.164375,
+          ""
+        ],
+        [
+          "Livigno – Via Isola (Centro bus station)",
+          46.5367,
+          10.13663,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        70,
+        220,
+        235,
+        275,
+        290
+      ],
+      "runs": [
+        [
+          "Livigno Link",
+          "09:20"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/milan-bormio-livigno/stops.html"
+      ],
+      "note": "Poloha zastávek přibližná. Lecco doloženo od 7.12.2026."
+    },
+    {
+      "op": "Busitalia",
+      "mode": "COACH",
+      "source": "https://www.fsbusitalia.it/eng/tourism/milan-bormio-livigno.html",
+      "calendar": {
+        "from": "2027-03-01",
+        "to": "2027-04-04",
+        "weekdays": [
+          0,
+          1,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Livigno – Via Isola (Centro bus station)",
+          46.5367,
+          10.13663,
+          ""
+        ],
+        [
+          "Trepalle – Passo d'Eira",
+          46.539203,
+          10.164375,
+          ""
+        ],
+        [
+          "Valdidentro – Isolaccia, Piazza IV Novembre",
+          46.4889,
+          10.296,
+          ""
+        ],
+        [
+          "Bormio – TC Mall, Via Virginia Castellazzi",
+          46.46333,
+          10.3662,
+          ""
+        ],
+        [
+          "Lecco – Via Lorenzo Balicco",
+          45.8557,
+          9.3964,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza IV Novembre",
+          45.485249,
+          9.20323,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        15,
+        55,
+        70,
+        220,
+        305
+      ],
+      "runs": [
+        [
+          "Livigno Link",
+          "14:40"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/milan-bormio-livigno/stops.html"
+      ],
+      "note": "Poloha zastávek přibližná."
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2026-12-18",
+        "to": "2027-01-11",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "stops": [
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50,
+        95
+      ],
+      "runs": [
+        [
+          "Verona–BGY",
+          "02:45"
+        ],
+        [
+          "Verona–BGY",
+          "04:30"
+        ],
+        [
+          "Verona–BGY",
+          "06:15"
+        ],
+        [
+          "Verona–BGY",
+          "07:45"
+        ],
+        [
+          "Verona–BGY",
+          "09:15"
+        ],
+        [
+          "Verona–BGY",
+          "11:00"
+        ],
+        [
+          "Verona–BGY",
+          "12:30"
+        ],
+        [
+          "Verona–BGY",
+          "13:45"
+        ],
+        [
+          "Verona–BGY",
+          "15:15"
+        ],
+        [
+          "Verona–BGY",
+          "16:45"
+        ],
+        [
+          "Verona–BGY",
+          "18:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2026-12-18",
+        "to": "2027-01-11",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-25",
+          "2027-01-01"
+        ]
+      },
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        45,
+        95
+      ],
+      "runs": [
+        [
+          "BGY–Verona",
+          "04:35"
+        ],
+        [
+          "BGY–Verona",
+          "06:35"
+        ],
+        [
+          "BGY–Verona",
+          "08:30"
+        ],
+        [
+          "BGY–Verona",
+          "10:00"
+        ],
+        [
+          "BGY–Verona",
+          "11:30"
+        ],
+        [
+          "BGY–Verona",
+          "13:00"
+        ],
+        [
+          "BGY–Verona",
+          "14:30"
+        ],
+        [
+          "BGY–Verona",
+          "15:45"
+        ],
+        [
+          "BGY–Verona",
+          "17:15"
+        ],
+        [
+          "BGY–Verona",
+          "19:00"
+        ],
+        [
+          "BGY–Verona",
+          "20:15"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2026-12-18",
+        "to": "2027-01-11",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-31",
+          "2027-01-01"
+        ]
+      },
+      "stops": [
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50,
+        95
+      ],
+      "runs": [
+        [
+          "Verona–BGY",
+          "19:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2026-12-18",
+        "to": "2027-01-11",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-12-24",
+          "2026-12-25",
+          "2026-12-31",
+          "2027-01-01"
+        ]
+      },
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        45,
+        95
+      ],
+      "runs": [
+        [
+          "BGY–Verona",
+          "21:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50,
+        95
+      ],
+      "runs": [
+        [
+          "Verona–BGY",
+          "07:45"
+        ],
+        [
+          "Verona–BGY",
+          "10:45"
+        ],
+        [
+          "Verona–BGY",
+          "17:00"
+        ],
+        [
+          "Verona–BGY",
+          "19:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2026-12-25",
+        "to": "2026-12-25",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        45,
+        95
+      ],
+      "runs": [
+        [
+          "BGY–Verona",
+          "08:30"
+        ],
+        [
+          "BGY–Verona",
+          "12:45"
+        ],
+        [
+          "BGY–Verona",
+          "19:00"
+        ],
+        [
+          "BGY–Verona",
+          "21:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2027-01-01",
+        "to": "2027-01-01",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50,
+        95
+      ],
+      "runs": [
+        [
+          "Verona–BGY",
+          "06:15"
+        ],
+        [
+          "Verona–BGY",
+          "07:45"
+        ],
+        [
+          "Verona–BGY",
+          "09:15"
+        ],
+        [
+          "Verona–BGY",
+          "11:00"
+        ],
+        [
+          "Verona–BGY",
+          "12:30"
+        ],
+        [
+          "Verona–BGY",
+          "13:50"
+        ],
+        [
+          "Verona–BGY",
+          "15:15"
+        ],
+        [
+          "Verona–BGY",
+          "16:45"
+        ],
+        [
+          "Verona–BGY",
+          "18:00"
+        ],
+        [
+          "Verona–BGY",
+          "19:40"
+        ],
+        [
+          "Verona–BGY",
+          "21:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2027-01-01",
+        "to": "2027-01-01",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        45,
+        95
+      ],
+      "runs": [
+        [
+          "BGY–Verona",
+          "08:30"
+        ],
+        [
+          "BGY–Verona",
+          "10:00"
+        ],
+        [
+          "BGY–Verona",
+          "11:30"
+        ],
+        [
+          "BGY–Verona",
+          "13:00"
+        ],
+        [
+          "BGY–Verona",
+          "14:30"
+        ],
+        [
+          "BGY–Verona",
+          "16:20"
+        ],
+        [
+          "BGY–Verona",
+          "17:30"
+        ],
+        [
+          "BGY–Verona",
+          "19:00"
+        ],
+        [
+          "BGY–Verona",
+          "20:15"
+        ],
+        [
+          "BGY–Verona",
+          "21:30"
+        ],
+        [
+          "BGY–Verona",
+          "23:30"
+        ],
+        [
+          "BGY–Verona",
+          "25:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2027-01-01",
+        "to": "2027-01-01",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "stops": [
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        45,
+        80
+      ],
+      "runs": [
+        [
+          "Verona–BGY",
+          "23:35"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2027-01-12",
+        "to": "2027-04-12",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2027-03-28"
+        ]
+      },
+      "stops": [
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        50,
+        95
+      ],
+      "runs": [
+        [
+          "Verona–BGY",
+          "02:45"
+        ],
+        [
+          "Verona–BGY",
+          "04:30"
+        ],
+        [
+          "Verona–BGY",
+          "06:15"
+        ],
+        [
+          "Verona–BGY",
+          "07:45"
+        ],
+        [
+          "Verona–BGY",
+          "09:15"
+        ],
+        [
+          "Verona–BGY",
+          "11:00"
+        ],
+        [
+          "Verona–BGY",
+          "13:00"
+        ],
+        [
+          "Verona–BGY",
+          "15:00"
+        ],
+        [
+          "Verona–BGY",
+          "16:45"
+        ],
+        [
+          "Verona–BGY",
+          "19:00"
+        ],
+        [
+          "Verona–BGY",
+          "21:00"
+        ],
+        [
+          "Verona–BGY",
+          "23:00"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2027-01-12",
+        "to": "2027-04-12",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2027-03-28"
+        ]
+      },
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        45,
+        95
+      ],
+      "runs": [
+        [
+          "BGY–Verona",
+          "04:35"
+        ],
+        [
+          "BGY–Verona",
+          "06:35"
+        ],
+        [
+          "BGY–Verona",
+          "08:30"
+        ],
+        [
+          "BGY–Verona",
+          "10:00"
+        ],
+        [
+          "BGY–Verona",
+          "11:45"
+        ],
+        [
+          "BGY–Verona",
+          "13:30"
+        ],
+        [
+          "BGY–Verona",
+          "15:30"
+        ],
+        [
+          "BGY–Verona",
+          "17:30"
+        ],
+        [
+          "BGY–Verona",
+          "19:00"
+        ],
+        [
+          "BGY–Verona",
+          "21:30"
+        ],
+        [
+          "BGY–Verona",
+          "23:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ]
+    },
+    {
+      "op": "Livigno Express",
+      "mode": "AIRPORT",
+      "source": "https://www.livignoexpress.com/transfer/malpensa-t1/",
+      "calendar": {
+        "from": "2026-11-13",
+        "to": "2027-05-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-12-25"
+        ]
+      },
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Livigno – Centro sci di fondo",
+          46.53668,
+          10.1371,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        310
+      ],
+      "runs": [
+        [
+          "MXP–Livigno",
+          "13:00"
+        ]
+      ],
+      "estimatedArrival": true,
+      "estimatedStops": [
+        1
+      ],
+      "additionalSources": [
+        "https://www.livignoexpress.com/wp-content/uploads/2026/05/listino-lex-2026-2027.pdf"
+      ],
+      "note": "Rezervace povinná; příjezd je odhad (4 h 40 min + přestávka 30 min). Zastávky Bormio a Valdidentro bez veřejného času příjezdu; možné drobné odchylky trasy."
+    },
+    {
+      "op": "Livigno Express",
+      "mode": "AIRPORT",
+      "source": "https://www.livignoexpress.com/transfer/malpensa-t1/",
+      "calendar": {
+        "from": "2026-11-13",
+        "to": "2027-05-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-12-25"
+        ]
+      },
+      "stops": [
+        [
+          "Livigno – Centro sci di fondo",
+          46.53668,
+          10.1371,
+          ""
+        ],
+        [
+          "Valdidentro – Isolaccia, Piazza della Chiesa",
+          46.4889,
+          10.296,
+          ""
+        ],
+        [
+          "Bormio – Autostazione Perego",
+          46.46629,
+          10.37041,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        40,
+        60,
+        310
+      ],
+      "runs": [
+        [
+          "Livigno–MXP",
+          "07:00"
+        ]
+      ],
+      "estimatedArrival": true,
+      "estimatedStops": [
+        3
+      ],
+      "additionalSources": [
+        "https://www.livignoexpress.com/wp-content/uploads/2026/05/listino-lex-2026-2027.pdf"
+      ],
+      "note": "Rezervace povinná; příjezd na letiště je odhad z časového údaje dopravce včetně 30min přestávky."
+    },
+    {
+      "op": "Livigno Express",
+      "mode": "AIRPORT",
+      "source": "https://www.livignoexpress.com/transfer/malpensa-t1/",
+      "calendar": {
+        "from": "2026-11-13",
+        "to": "2027-05-03",
+        "weekdays": [
+          6
+        ],
+        "exclude": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-12-25"
+        ]
+      },
+      "stops": [
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ],
+        [
+          "Livigno – Centro sci di fondo",
+          46.53668,
+          10.1371,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        310
+      ],
+      "runs": [
+        [
+          "MXP–Livigno",
+          "12:00"
+        ],
+        [
+          "MXP–Livigno",
+          "16:00"
+        ]
+      ],
+      "estimatedArrival": true,
+      "estimatedStops": [
+        1
+      ],
+      "additionalSources": [
+        "https://www.livignoexpress.com/wp-content/uploads/2026/05/listino-lex-2026-2027.pdf"
+      ],
+      "note": "Rezervace povinná; příjezd je odhad (4 h 40 min + přestávka 30 min). Zastávky Bormio a Valdidentro bez veřejného času příjezdu; možné drobné odchylky trasy."
+    },
+    {
+      "op": "Livigno Express",
+      "mode": "AIRPORT",
+      "source": "https://www.livignoexpress.com/transfer/malpensa-t1/",
+      "calendar": {
+        "from": "2026-11-13",
+        "to": "2027-05-03",
+        "weekdays": [
+          6
+        ],
+        "exclude": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-12-25"
+        ]
+      },
+      "stops": [
+        [
+          "Livigno – Centro sci di fondo",
+          46.53668,
+          10.1371,
+          ""
+        ],
+        [
+          "Valdidentro – Isolaccia, Piazza della Chiesa",
+          46.4889,
+          10.296,
+          ""
+        ],
+        [
+          "Bormio – Autostazione Perego",
+          46.46629,
+          10.37041,
+          ""
+        ],
+        [
+          "Malpensa Airport T1",
+          45.6301,
+          8.7128,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        40,
+        60,
+        310
+      ],
+      "runs": [
+        [
+          "Livigno–MXP",
+          "05:00"
+        ],
+        [
+          "Livigno–MXP",
+          "09:00"
+        ]
+      ],
+      "estimatedArrival": true,
+      "estimatedStops": [
+        3
+      ],
+      "additionalSources": [
+        "https://www.livignoexpress.com/wp-content/uploads/2026/05/listino-lex-2026-2027.pdf"
+      ],
+      "note": "Rezervace povinná; příjezd na letiště je odhad z časového údaje dopravce včetně 30min přestávky."
+    },
+    {
+      "op": "Livigno Express",
+      "mode": "AIRPORT",
+      "source": "https://www.livignoexpress.com/transfer/orio-al-serio/",
+      "calendar": {
+        "from": "2026-11-13",
+        "to": "2027-05-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-12-25"
+        ]
+      },
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Livigno – Centro sci di fondo",
+          46.53668,
+          10.1371,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        310
+      ],
+      "runs": [
+        [
+          "BGY–Livigno",
+          "14:00"
+        ]
+      ],
+      "estimatedArrival": true,
+      "estimatedStops": [
+        1
+      ],
+      "additionalSources": [
+        "https://www.livignoexpress.com/wp-content/uploads/2026/05/listino-lex-2026-2027.pdf"
+      ],
+      "note": "Rezervace povinná; příjezd je odhad (4 h 40 min + přestávka 30 min). Zastávky Bormio a Valdidentro bez veřejného času příjezdu; možné drobné odchylky trasy."
+    },
+    {
+      "op": "Livigno Express",
+      "mode": "AIRPORT",
+      "source": "https://www.livignoexpress.com/transfer/orio-al-serio/",
+      "calendar": {
+        "from": "2026-11-13",
+        "to": "2027-05-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-12-25"
+        ]
+      },
+      "stops": [
+        [
+          "Livigno – Centro sci di fondo",
+          46.53668,
+          10.1371,
+          ""
+        ],
+        [
+          "Valdidentro – Isolaccia, Piazza della Chiesa",
+          46.4889,
+          10.296,
+          ""
+        ],
+        [
+          "Bormio – Autostazione Perego",
+          46.46629,
+          10.37041,
+          ""
+        ],
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        40,
+        60,
+        310
+      ],
+      "runs": [
+        [
+          "Livigno–BGY",
+          "07:00"
+        ]
+      ],
+      "estimatedArrival": true,
+      "estimatedStops": [
+        3
+      ],
+      "additionalSources": [
+        "https://www.livignoexpress.com/wp-content/uploads/2026/05/listino-lex-2026-2027.pdf"
+      ],
+      "note": "Rezervace povinná; příjezd na letiště je odhad z časového údaje dopravce včetně 30min přestávky."
+    },
+    {
+      "op": "Livigno Express",
+      "mode": "AIRPORT",
+      "source": "https://www.livignoexpress.com/transfer/linate/",
+      "calendar": {
+        "from": "2026-11-13",
+        "to": "2027-05-03",
+        "weekdays": [
+          6
+        ],
+        "exclude": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-12-25"
+        ]
+      },
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Livigno – Centro sci di fondo",
+          46.53668,
+          10.1371,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        310
+      ],
+      "runs": [
+        [
+          "LIN–Livigno",
+          "15:00"
+        ]
+      ],
+      "estimatedArrival": true,
+      "estimatedStops": [
+        1
+      ],
+      "additionalSources": [
+        "https://www.livignoexpress.com/wp-content/uploads/2026/05/listino-lex-2026-2027.pdf"
+      ],
+      "note": "Rezervace povinná; příjezd je odhad (4 h 40 min + přestávka 30 min). Zastávky Bormio a Valdidentro bez veřejného času příjezdu; možné drobné odchylky trasy."
+    },
+    {
+      "op": "Livigno Express",
+      "mode": "AIRPORT",
+      "source": "https://www.livignoexpress.com/transfer/linate/",
+      "calendar": {
+        "from": "2026-11-13",
+        "to": "2027-05-03",
+        "weekdays": [
+          6
+        ],
+        "exclude": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-23",
+          "2026-11-24",
+          "2026-11-25",
+          "2026-11-26",
+          "2026-12-25"
+        ]
+      },
+      "stops": [
+        [
+          "Livigno – Centro sci di fondo",
+          46.53668,
+          10.1371,
+          ""
+        ],
+        [
+          "Valdidentro – Isolaccia, Piazza della Chiesa",
+          46.4889,
+          10.296,
+          ""
+        ],
+        [
+          "Bormio – Autostazione Perego",
+          46.46629,
+          10.37041,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        40,
+        60,
+        310
+      ],
+      "runs": [
+        [
+          "Livigno–LIN",
+          "07:00"
+        ]
+      ],
+      "estimatedArrival": true,
+      "estimatedStops": [
+        3
+      ],
+      "additionalSources": [
+        "https://www.livignoexpress.com/wp-content/uploads/2026/05/listino-lex-2026-2027.pdf"
+      ],
+      "note": "Rezervace povinná; příjezd na letiště je odhad z časového údaje dopravce včetně 30min přestávky."
+    },
+    {
+      "op": "Busitalia",
+      "mode": "AIRPORT",
+      "source": "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio.html",
+      "calendar": {
+        "from": "2027-01-12",
+        "to": "2027-04-12",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": [
+          "2027-03-28",
+          "2027-03-27"
+        ]
+      },
+      "stops": [
+        [
+          "Bergamo Airport – bus station",
+          45.6681,
+          9.6995,
+          ""
+        ],
+        [
+          "Brescia – Metro Poliambulanza, Via Dario Morelli",
+          45.5177,
+          10.2361,
+          ""
+        ],
+        [
+          "Verona Porta Nuova – Piazzale XXV Aprile",
+          45.429167,
+          10.982222,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        45,
+        95
+      ],
+      "runs": [
+        [
+          "BGY–Verona",
+          "25:30"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.fsbusitalia.it/eng/tourism/verona-brescia-orio-al-serio/stops.html"
+      ],
+      "note": "Noční spoj na 28. března vynechán: změna času a zvláštní JŘ nebyl zveřejněn."
     }
   ]
 }

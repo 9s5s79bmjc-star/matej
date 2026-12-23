@@ -6568,30 +6568,6 @@
     },
     {
       "date": "2026-12-22",
-      "op": "Busitalia",
-      "mode": "COACH",
-      "line": "LIVIGNO LINK LI002",
-      "source": "https://www.omio.com/buses/milan/st-moritz-7tfit",
-      "kind": "booking",
-      "stops": [
-        {
-          "name": "Milano Centrale",
-          "lat": 45.4863,
-          "lon": 9.2047,
-          "platform": "",
-          "time": "09:20"
-        },
-        {
-          "name": "St. Moritz (zastávka neupřesněna)",
-          "lat": 46.4989,
-          "lon": 9.843,
-          "platform": "",
-          "time": "14:10"
-        }
-      ]
-    },
-    {
-      "date": "2026-12-22",
       "op": "Itabus",
       "mode": "COACH",
       "line": "2805",

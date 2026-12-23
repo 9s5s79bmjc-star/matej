@@ -8,7 +8,7 @@ const status=document.getElementById("status"), feedNames={atm:"ATM",trenord:"Tr
 const colors={BUS:"#e98216",COACH:"#18a34a",AIRPORT:"#008b85",TRAM:"#e34f4f",SUBWAY:"#a73ccc",TROLLEY:"#ca4cab",RAIL:"#1768d0",HIGHSPEED_RAIL:"#0a409c",REGIONAL_RAIL:"#277ac9",SUBURBAN:"#2678a9",NIGHT_RAIL:"#25327b",FERRY:"#0891b2",CABLE:"#8b6a36",OTHER:"#596d7d"};
 const labels={BUS:"Autobus",COACH:"Dálkový autobus",AIRPORT:"Letištní autobus",TRAM:"Tramvaj",SUBWAY:"Metro",TROLLEY:"Trolejbus",RAIL:"Vlak",HIGHSPEED_RAIL:"Rychlovlak",REGIONAL_RAIL:"Regionální vlak",SUBURBAN:"Příměstský vlak",NIGHT_RAIL:"Noční vlak",FERRY:"Loď",CABLE:"Lanovka",OTHER:"Doprava"};
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
-const local=p=>p&&p[1]>=44.75&&p[1]<=46.2&&p[2]>=8.35&&p[2]<=10.7;
+const local=p=>p&&p[1]>=44.75&&p[1]<=46.65&&p[2]>=8.25&&p[2]<=11.05;
 const tf=new Intl.DateTimeFormat("cs-CZ",{timeZone:"Europe/Rome",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
 const df=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"});
 const dateNow=()=>df.format(new Date()).replace(/-/g,""),tm=t=>tf.format(new Date(t*1000));
@@ -85,7 +85,7 @@ function seasonalRows(data, now=new Date()){
  return rows;
 }
 async function getBookings(){
- const results=await Promise.allSettled([getJSON("milan-data/booking-snapshot.json"),getJSON("milan-data/seasonal-timetables.json"),getJSON("milan-data/terravision-daily.json"),getJSON("milan-data/marketplace-snapshot.json"),getJSON("milan-data/marketplace-extra.json"),getJSON("milan-data/marketplace-extended.json"),getJSON("milan-data/marketplace-crossborder.json"),getJSON("milan-data/marketplace-south.json")]);
+ const results=await Promise.allSettled([getJSON("milan-data/booking-snapshot.json"),getJSON("milan-data/seasonal-timetables.json"),getJSON("milan-data/terravision-daily.json"),getJSON("milan-data/marketplace-snapshot.json"),getJSON("milan-data/marketplace-extra.json"),getJSON("milan-data/marketplace-extended.json"),getJSON("milan-data/marketplace-crossborder.json"),getJSON("milan-data/marketplace-south.json"),getJSON("milan-data/marketplace-alpine.json")]);
  const rows=[];
  if(results[0].status==="fulfilled")rows.push(...(results[0].value.trips||[]));
  for(const result of results.slice(1,3))if(result.status==="fulfilled")rows.push(...seasonalRows(result.value));
@@ -131,7 +131,7 @@ function sig(v){
 }
 // Match dated public offers to the underlying timetable to avoid duplicate dots.
 const marketGroup=v=>/RAIL/.test(v.mode)?"rail":/BUS|COACH|AIRPORT/.test(v.mode)?"road":null;
-function knownCarrier(v){const op=(v.t[2]+" "+v.t[1]+" "+v.f.key).toLowerCase();if(/dopravce neuveden|euroticket/.test(op))return null;if(/freccia|intercity|eurocity|trenitalia/.test(op))return "trenitalia";for(const k of ["trenord","italo","flix","flibco","autostradale","terravision","itabus","blablacar","marino","salemi","goopti"])if(op.includes(k))return k;return null;}
+function knownCarrier(v){const op=(v.t[2]+" "+v.t[1]+" "+v.f.key).toLowerCase();if(/dopravce neuveden|euroticket/.test(op))return null;if(/freccia|intercity|eurocity|trenitalia/.test(op))return "trenitalia";for(const k of ["trenord","italo","flix","flibco","autostradale","terravision","itabus","blablacar","marino","salemi","busitalia","livigno express","goopti"])if(op.includes(k))return k;return null;}
 function indexMarketVehicle(idx,v){const grp=marketGroup(v);if(!grp||v.offerOnly||v.referenceOnly)return;const ss=v.t[6];for(let i=0;i<ss.length;i++){const st=v.f.stops[ss[i][0]];if(!local(st))continue;for(const [kind,secs] of [["a",ss[i][1]],["d",ss[i][2]]]){const k=[grp,kind,Math.round((v.epoch+secs)/60)].join("|");let a=idx.get(k);if(!a){a=[];idx.set(k,a)}a.push({v,st});}}}
 function buildMarketIndex(all){const idx=new Map();for(const v of all)indexMarketVehicle(idx,v);return idx;}
 function marketMatch(v,idx){const ss=v.t[6],first=v.f.stops[ss[0][0]],last=v.f.stops[ss.at(-1)[0]],group=marketGroup(v);if(!group)return {exact:null,local:false};const operator=knownCarrier(v),candidates=new Set();
