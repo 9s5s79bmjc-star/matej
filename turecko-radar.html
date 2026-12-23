@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Turecko · dopravní radar</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}html,body,#map{height:100%;height:100dvh;width:100%;margin:0;background:#e6edf2;font:15px system-ui,-apple-system,sans-serif;color:#142738}#map{touch-action:none}.leaflet-container{touch-action:none}.leaflet-control-attribution{font-size:10px!important}
+#info{position:absolute;z-index:600;top:max(8px,env(safe-area-inset-top));left:8px;right:auto;max-width:calc(100% - 16px);background:#fffffff5;border:1px solid #d9e3eb;border-radius:12px;padding:8px 11px;box-shadow:0 2px 12px #20304018;pointer-events:none}
+#info strong{font-size:17px;display:block;margin-bottom:4px}#legend{display:flex;flex-wrap:wrap;gap:4px 11px;font-size:12px;line-height:1.2}.dot{display:inline-block;width:11px;height:11px;vertical-align:-1px;border-radius:50%;margin-right:4px;box-sizing:border-box}#status{margin-top:5px;font-size:11px;color:#526174;line-height:1.3}
+.leaflet-popup-content{min-width:215px;max-width:310px;max-height:53dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;margin:14px 16px;line-height:1.4}.leaflet-popup-content h2{font-size:17px;margin:0 12px 5px 0;line-height:1.2}.leaflet-popup-content p{margin:5px 0}.leaflet-popup-content .muted{color:#596b7d;font-size:12px}.leaflet-popup-content table{border-collapse:collapse;width:100%;font-size:13px}.leaflet-popup-content th,.leaflet-popup-content td{padding:7px 4px;vertical-align:top;text-align:left;border-bottom:1px solid #e1e7ed}.leaflet-popup-content th{font-size:11px;color:#526174;font-weight:600}.leaflet-popup-content td.time{white-space:nowrap;font-variant-numeric:tabular-nums}.leaflet-popup-content tr[data-trip]{cursor:pointer}.leaflet-popup-content tr[data-trip]:hover{background:#edf5fb}.linklike{color:#075d9b;font-weight:650;text-decoration:underline;text-underline-offset:2px}.err{color:#a12716}.ok{color:#087044}.small{font-size:12px}.leaflet-popup-close-button{font-size:24px!important}.leaflet-tooltip{font-size:12px}
+#map .leaflet-pane canvas{pointer-events:none!important}.leaflet-popup{pointer-events:auto}.sourcebox{font-size:11px;color:#596b7d}
+</style></head>
+<body><main id="map" aria-label="Dopravní mapa Turecka"></main><aside id="info"><strong>🇹🇷 Turecko · dopravní radar</strong><div id="legend"><span><i class="dot" style="background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 1px #2563eb"></i>hlášená poloha</span><span><i class="dot" style="background:white;border:2px solid #dc2626"></i>vlak</span><span><i class="dot" style="background:white;border:2px solid #2563eb"></i>bus</span><span><i class="dot" style="background:white;border:2px solid #7c3aed"></i>metro / tramvaj</span><span><i class="dot" style="background:white;border:2px solid #0891b2"></i>trajekt</span><span><i class="dot" style="background:white;border:2px solid #b7791f"></i>rezervační JŘ</span></div><div id="status" role="status">Načítám veřejné zdroje…</div></aside>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+(()=>{'use strict';
+const status=document.getElementById('status');
+if(!window.L){status.textContent='Mapové rozhraní se nepodařilo načíst.';return}
+const map=L.map('map',{zoomControl:false,preferCanvas:true,touchZoom:true,scrollWheelZoom:true,worldCopyJump:true,minZoom:3,maxZoom:19,closePopupOnClick:false,tapTolerance:22});
+const city=new URLSearchParams(location.search).get('city');
+const views={istanbul:[41.01,28.96],ankara:[39.93,32.85],izmir:[38.42,27.14],antalya:[36.89,30.70],konya:[37.87,32.49]};
+if(views[city])map.setView(views[city],12);else map.fitBounds([[35.4,25.4],[42.4,45.1]],{padding:[15,30]});
+L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+const colors={rail:'#dc2626',highspeed:'#b91c1c',sleeper:'#901b89',intlrail:'#b91c1c',coach:'#4f46e5',intlbus:'#4f46e5',bus:'#2563eb',airportbus:'#2563eb',metro:'#7c3aed',tram:'#7c3aed',ferry:'#0891b2',trolley:'#059669',monorail:'#7c3aed',unknown:'#64748b'};
+const types={rail:'Train',highspeed:'High-speed train',sleeper:'Sleeper train',intlrail:'International train',coach:'Long-distance coach',intlbus:'International coach',bus:'Bus',airportbus:'Airport bus',metro:'Metro',tram:'Tram',ferry:'Ferry',trolley:'Trolleybus',monorail:'Monorail',unknown:'Transport'};
+const paint=L.canvas({padding:.15,tolerance:12}),layer=L.layerGroup().addTo(map);let pins=[],live=[],targets=[],generated='',sourceCatalog=[],failed=[],scheduleState='Načítám jízdní řády',liveState='ESHOT: přibliž İzmir',rtState='',selected=null,popup=null,busyPaint=false;
+const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function english(s){return String(s||'').replace(/\bOtogar\b/giu,'Bus Station').replace(/Havalimanı|Havaalanı/giu,'Airport').replace(/\bGar\b/giu,'Station').replace(/İstasyon/giu,'Station').replace(/İskele/giu,'Pier').replace(/Hastane/giu,'Hospital')}
+const fmt=n=>Number.isFinite(n)?new Date(n*1000).toLocaleTimeString('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'}):'—';
+function timeLabel(n){if(!Number.isFinite(n))return '—';const date=new Date(n*1000);let today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'});let d=date.toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'});return (today!==d?date.toLocaleDateString('cs-CZ',{timeZone:'Europe/Istanbul',day:'numeric',month:'numeric'})+' ':'')+fmt(n)}
+function delay(x){if(x?.cancelled)return '<span class="err">Zrušen</span>';if(x?.skipped)return '<span class="err">Nezastavuje</span>';if(!Number.isFinite(x?.delay))return '<span class="muted">—</span>';let n=Math.round(x.delay/60);return '<span class="'+(n>0?'err':'ok')+'">'+(n>0?'+':'')+n+' min</span>'}
+function updateStatus(){status.textContent=[scheduleState,liveState,rtState].filter(Boolean).join(' · ')}
+function redraw(){busyPaint=false;layer.clearLayers();targets=[];const b=map.getBounds().pad(.1),zoom=map.getZoom(),grid=new Map();
+ // Fixed departure stands, not vehicle estimates. Automatically group dense map points
+ // in the national overview and split with zoom.
+ const size=zoom<9?31:zoom<12?23:zoom<14?13:7;
+ for(const p of pins){if(!b.contains([p.lat,p.lon]))continue;
+   if(zoom<9&&!p.reservation&&!['rail','highspeed','sleeper','intlrail','ferry'].includes(p.cat))continue;
+   const xy=map.latLngToContainerPoint([p.lat,p.lon]),k=Math.floor(xy.x/size)+':'+Math.floor(xy.y/size);
+   let g=grid.get(k);if(!g){g={anchors:[p],ref:p};grid.set(k,g)}else{g.anchors.push(p);if(p.reservation&&!g.ref.reservation)g.ref=p}
+ }
+ for(const g of grid.values()){
+  const p=g.ref, count=g.anchors.length,res=p.reservation;
+  const marker=L.circleMarker([p.lat,p.lon],{renderer:paint,interactive:false,radius:zoom<9?5.5:zoom<12?5:6,weight:2,fillColor:'#ffffff',fillOpacity:1,color:res?'#b7791f':(colors[p.cat]||colors.unknown)}).addTo(layer);
+  targets.push({marker,kind:'station',g});
+ }
+ for(const p of live){if(!b.contains([p.lat,p.lon]))continue;
+  const marker=L.circleMarker([p.lat,p.lon],{renderer:paint,interactive:false,radius:7,weight:2,color:'#fff',fillColor:'#2563eb',fillOpacity:1}).addTo(layer);
+  targets.push({marker,kind:'live',p});
+ }
+}
+function queuePaint(){if(!busyPaint){busyPaint=true;requestAnimationFrame(redraw)}}
+function hit(point){let best=null,score=Infinity;for(const t of targets){const m=t.marker,p=map.latLngToContainerPoint(m.getLatLng()),d=Math.hypot(p.x-point.x,p.y-point.y);if(d>Math.max(19,m.getRadius()+11))continue;let rank=d-(t.kind==='live'?3:0);if(rank<score){score=rank;best=t}}return best}
+function panel(at,html){const next=L.popup({maxWidth:350,minWidth:215,closeButton:true,autoPan:true,keepInView:false}).setLatLng(at).setContent(html);popup=next;next.openOn(map);return next}
+function showLive(p,at){selected={kind:'live',id:p.id};panel(at,'<h2>ESHOT İzmir · '+esc(p.line)+'</h2><p>'+esc(english(p.name))+'</p><p><strong class="ok">Poloha hlášená API</strong></p><p>Vozidlo: '+esc(p.id.split('|')[1])+'<br>Odpověď načtena: '+fmt(p.read)+' (čas v Turecku)</p><p>Zpoždění: neznámé<br>Rychlost: neznámá</p><p class="muted">Zdroj neuvádí čas GPS měření ani úplnou trasu tohoto vozidla. Poloha není simulovaná.</p>')}
+function showBoard(g,at){
+ let z=map.getZoom();if(z<13&&g.anchors.length>1){let spread=g.anchors.some(p=>map.distance([p.lat,p.lon],[g.ref.lat,g.ref.lon])>150);if(spread){map.setView(at,Math.min(14,z+3));return}}
+ const same=g.anchors.filter(p=>map.distance([p.lat,p.lon],[g.ref.lat,g.ref.lon])<(z>=14?90:150));let sameName=p=>english(p.name).toLocaleLowerCase('tr')===english(g.ref.name).toLocaleLowerCase('tr');
+ const ids=same.filter(p=>sameName(p)||map.distance([p.lat,p.lon],[g.ref.lat,g.ref.lon])<30).map(p=>p.id);
+ selected={kind:'board',ids,at};panel(at,'<h2>'+esc(english(g.ref.name))+'</h2><p>Načítám odjezdy…</p>');worker.postMessage({type:'board',ids})
+}
+map.on('click',e=>{const h=hit(e.containerPoint||map.latLngToContainerPoint(e.latlng));if(!h){map.closePopup();return}const at=h.marker.getLatLng();if(h.kind==='live')showLive(h.p,at);else showBoard(h.g,at)});
+map.on('popupclose',e=>{if(e.popup===popup){selected=null;popup=null}});
+function presentBoard(m){
+ if(!selected||selected.kind!=='board'||m.ids.join()!==selected.ids.join()||!popup)return;
+ const rows=m.rows.map(r=>'<tr data-trip="'+esc(r.id)+'" tabindex="0" role="button" aria-label="'+esc(r.title+' '+r.destination)+'"><td class="time">'+esc(timeLabel(r.departure))+'<br>'+delay(r.delay)+'</td><td><span class="linklike">'+esc(r.short||r.title)+'</span> · '+esc(english(r.destination))+'<br><span class="muted">'+esc(r.name)+(r.reservation?' · rezervační JŘ':'')+(r.night?' · noční spoj':'')+(r.interval?' · intervalový čas':'')+'</span>'+(r.platform?'<br>Nástupiště '+esc(r.platform):'')+'</td></tr>').join('');
+ popup.setContent('<h2>'+esc(english(m.station))+'</h2><p class="muted">Odjezdy · turecký čas (TRT) · klepni na spoj</p>'+(rows?'<table><thead><tr><th>Odjezd / zpož.</th><th>Spoj a cíl</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p>Žádný další odjezd v dostupném časovém výřezu.</p>')+'<p class="muted">Rezervační JŘ = publikovaný jízdní řád, dostupnost míst není potvrzená.</p>');
+ const el=popup.getElement();for(const tr of el?.querySelectorAll('[data-trip]')||[]){const open=()=>{const id=tr.dataset.trip;selected={kind:'trip',id,at:selected.at};worker.postMessage({type:'trip',id})};tr.addEventListener('click',open);tr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})}
+}
+function presentTrip(t){
+ if(!selected||selected.kind!=='trip'||selected.id!==t.id||!popup)return;
+ const calls=t.calls.map((c,i)=>'<tr><td>'+esc(english(c.name))+(c.platform?'<br><span class="muted">Platform '+esc(c.platform)+'</span>':'')+'</td><td class="time">'+(i===0?'—':esc(timeLabel(c.arr)))+'</td><td class="time">'+(i===t.calls.length-1?'—':esc(timeLabel(c.dep)))+'<br>'+delay(c.delay)+'</td></tr>').join('');
+ popup.setContent('<h2>'+esc(t.short||t.route)+' · '+esc(english(t.calls.at(-1)?.name))+'</h2><p>'+esc(t.agency)+' · '+esc(types[t.cat]||t.cat)+(t.cross?' · mezinárodní':'')+(t.night?' · noční spoj':'')+'</p><p>'+esc(english(t.calls[0]?.name))+' → '+esc(english(t.calls.at(-1)?.name))+'</p>'+(t.reservation?'<p style="color:#9a6510"><strong>Rezervační jízdní řád</strong> · prodej a volná místa neověřeny</p>':'')+'<p class="muted">Plánované časy · TRT · '+(t.interval?'interval, časy orientační':'zveřejněné časy')+' · bez GPS, bez odhadu polohy</p><table><thead><tr><th>Stop</th><th>Arrival</th><th>Departure</th></tr></thead><tbody>'+calls+'</tbody></table><p class="muted">Nástupiště a zpoždění jsou uvedena pouze, pokud je poskytuje zdroj.</p>')
+}
+let worker;try{worker=new Worker('./turecko-radar-worker.js?v=20261223-1')}catch(e){scheduleState='Prohlížeč nepodporuje načítání mapy';updateStatus();return}
+worker.onmessage=e=>{const m=e.data;if(m.type==='stations'){pins=m.points;scheduleState=m.status;queuePaint()}else if(m.type==='coverage'){generated=m.generated;sourceCatalog=m.sources;failed=m.failed}else if(m.type==='schedule'){scheduleState=m.status}else if(m.type==='live'){live=m.points;liveState=m.status;queuePaint()}else if(m.type==='rt'){rtState=m.status}else if(m.type==='board'){presentBoard(m)}else if(m.type==='trip'){presentTrip(m.trip)}updateStatus()};
+worker.onerror=()=>{scheduleState='Načítání zdrojů selhalo';updateStatus()};
+function sendView(){const b=map.getBounds();worker.postMessage({type:'view',view:{s:b.getSouth(),n:b.getNorth(),w:b.getWest(),e:b.getEast(),zoom:map.getZoom()}})}
+map.on('moveend',()=>{queuePaint();sendView()});sendView();worker.postMessage({type:'load'});
+setInterval(()=>{if(!document.hidden){worker.postMessage({type:'tick'});if(selected?.kind==='board')worker.postMessage({type:'board',ids:selected.ids})}},30000);
+setInterval(()=>{if(!document.hidden)worker.postMessage({type:'live'})},45000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){worker.postMessage({type:'tick'});worker.postMessage({type:'live'});sendView()}});
+})();
+</script></body></html>
