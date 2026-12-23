@@ -3,6 +3,7 @@ import concurrent.futures
 import json
 import math
 import time
+import urllib.error
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -18,11 +19,22 @@ TERMINALS = [17902007,17902006,214017000,10204003,10204002,17902017,17902022,
              8949685001,8949685002,8949685003,8949685004,8949685005]
 BRANDS = {"FUN_RELAX_PLUS", "FUN_RELAX_SELF_SERVICE"}
 
-def get(path):
+def get(path, attempts=1):
     req = urllib.request.Request(BASE + path, headers={"Accept":"application/json",
                                   "User-Agent":"RegioJet personal timetable map/1.0"})
-    with urllib.request.urlopen(req, timeout=16) as response:
-        return json.load(response)
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(req, timeout=16) as response:
+                return json.load(response)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as error:
+            # Retry a transient transport/server failure, not a rejected request.
+            if isinstance(error, urllib.error.HTTPError) and error.code not in (408, 500, 502, 503, 504):
+                raise
+            if attempt + 1 == attempts:
+                raise
+            wait = 3 * (attempt + 1)
+            print(f"Temporary connection failure for {path}; retrying in {wait}s ({attempt + 1}/{attempts - 1})", flush=True)
+            time.sleep(wait)
 
 def epoch(s):
     try:
@@ -33,7 +45,7 @@ def epoch(s):
 
 def stations():
     result = {}
-    for country in get("/consts/locations"):
+    for country in get("/consts/locations", attempts=3):
         for city in country.get("cities", []):
             for s in city.get("stations", []):
                 try:
