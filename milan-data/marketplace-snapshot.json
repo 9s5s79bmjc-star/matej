@@ -2921,6 +2921,28 @@
           "platform": "",
           "time": "09:05"
         }
+      ],
+      "fullStopTimes": [
+        [
+          "Malpensa Airport T1",
+          "08:10"
+        ],
+        [
+          "Novara – Via Verbano",
+          "08:48"
+        ],
+        [
+          "Novara Piazza Garibaldi FS",
+          "09:03"
+        ],
+        [
+          "Novara Largo Giulio Pastore",
+          "09:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+        "https://www.flibco.com/it/shuttle/bus-novara-aeroporto-malpensa"
       ]
     },
     {

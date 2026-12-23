@@ -1,0 +1,2505 @@
+{
+  "asOf": "2026-12-23",
+  "note": "Dated direct public timetable and sale extracts, not complete inventory, GPS or reservation availability. Terminals not specified by a source are approximate airport locations; overlapping route excerpts merged only when dates and times agree. Existing dated K358 / OS3 listings take precedence.",
+  "trips": [
+    {
+      "date": "2026-12-23",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "05:30"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:40"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "06:14"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "05:30"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:40"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "06:14"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "12:10"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:20"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "12:54"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "05:30"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:40"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "06:14"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "12:10"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:20"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "12:54"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "05:30"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:40"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "06:14"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "12:10"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:20"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "12:54"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "05:30"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:40"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "06:14"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "12:10"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:20"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "12:54"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "05:30"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:40"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "06:14"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "12:10"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:20"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "12:54"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport T2 → Novara Largo Giulio Pastore",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Novara",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "05:30"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:40"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "06:14"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Malpensa-Aeroporto-T1/Novara"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Novara Piazza Garibaldi FS → Malpensa Airport T2",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Novara/Milano-Malpensa-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "19:30"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "20:15"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Novara Piazza Garibaldi FS → Malpensa Airport T2",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Novara/Milano-Malpensa-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "16:45"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "17:25"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Novara Piazza Garibaldi FS → Malpensa Airport T2",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Novara/Milano-Malpensa-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "19:30"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "20:15"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Novara Piazza Garibaldi FS → Malpensa Airport T2",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Novara/Milano-Malpensa-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "16:45"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "17:25"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Novara Piazza Garibaldi FS → Malpensa Airport T2",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Novara/Milano-Malpensa-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "19:30"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "20:15"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "05:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "07:10"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "05:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "07:10"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "09:20"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "10:05"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "10:50"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+        "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "11:35"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "12:20"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "13:05"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+        "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "12:50"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "13:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "14:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+        "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "05:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "07:10"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "09:20"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "10:50"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "11:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "13:05"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "12:50"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "14:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "15:50"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:35"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "09:20"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "10:05"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "11:35"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "12:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "12:50"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "13:35"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "15:50"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:35"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "09:20"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "10:05"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "11:35"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "12:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "12:50"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "13:35"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "15:50"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:35"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "09:20"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "10:05"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "11:35"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "12:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "12:50"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "13:35"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Malpensa Airport – terminál neurčen → Monza – Via Falcone e Borsellino",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milano-Malpensa-Airport/Monza-Station",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "platform": "",
+          "time": "15:50"
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:35"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "17:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "10:05"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "10:50"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "12:20"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "13:05"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "13:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "14:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "17:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "10:05"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "10:50"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "12:20"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "13:05"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "13:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "14:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Monza – Via Falcone e Borsellino → Bergamo Airport – bus station",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Monza/Milan-Bergamo-Orio-al-Serio-Airport",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:35"
+        },
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "platform": "",
+          "time": "17:20"
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio; terminál pouze tam, kde je doložen. Poloha podle jízdního řádu, nikoli GPS."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Novara",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "10:00"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "11:03"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "11:05"
+        }
+      ],
+      "fullStopTimes": [
+        [
+          "Malpensa Airport T1",
+          "10:00"
+        ],
+        [
+          "Novara – Via Verbano",
+          "10:48"
+        ],
+        [
+          "Novara Piazza Garibaldi FS",
+          "11:03"
+        ],
+        [
+          "Novara Largo Giulio Pastore",
+          "11:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.flibco.com/it/shuttle/bus-novara-aeroporto-malpensa"
+      ],
+      "note": "Datovaný výpis Omio, jedna jízda sloučena z více výstupních zastávek; nejsou to údaje o volných místech ani GPS."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Novara",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:00"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "13:03"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "13:05"
+        }
+      ],
+      "fullStopTimes": [
+        [
+          "Malpensa Airport T1",
+          "12:00"
+        ],
+        [
+          "Novara – Via Verbano",
+          "12:48"
+        ],
+        [
+          "Novara Piazza Garibaldi FS",
+          "13:03"
+        ],
+        [
+          "Novara Largo Giulio Pastore",
+          "13:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.flibco.com/it/shuttle/bus-novara-aeroporto-malpensa"
+      ],
+      "note": "Datovaný výpis Omio, jedna jízda sloučena z více výstupních zastávek; nejsou to údaje o volných místech ani GPS."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Novara",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "14:00"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "15:03"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "15:05"
+        }
+      ],
+      "fullStopTimes": [
+        [
+          "Malpensa Airport T1",
+          "14:00"
+        ],
+        [
+          "Novara – Via Verbano",
+          "14:48"
+        ],
+        [
+          "Novara Piazza Garibaldi FS",
+          "15:03"
+        ],
+        [
+          "Novara Largo Giulio Pastore",
+          "15:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.flibco.com/it/shuttle/bus-novara-aeroporto-malpensa"
+      ],
+      "note": "Datovaný výpis Omio, jedna jízda sloučena z více výstupních zastávek; nejsou to údaje o volných místech ani GPS."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Novara",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "16:00"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "17:03"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "17:05"
+        }
+      ],
+      "fullStopTimes": [
+        [
+          "Malpensa Airport T1",
+          "16:00"
+        ],
+        [
+          "Novara – Via Verbano",
+          "16:48"
+        ],
+        [
+          "Novara Piazza Garibaldi FS",
+          "17:03"
+        ],
+        [
+          "Novara Largo Giulio Pastore",
+          "17:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.flibco.com/it/shuttle/bus-novara-aeroporto-malpensa"
+      ],
+      "note": "Datovaný výpis Omio, jedna jízda sloučena z více výstupních zastávek; nejsou to údaje o volných místech ani GPS."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Novara",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "17:00"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "18:03"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "18:05"
+        }
+      ],
+      "fullStopTimes": [
+        [
+          "Malpensa Airport T1",
+          "17:00"
+        ],
+        [
+          "Novara – Via Verbano",
+          "17:48"
+        ],
+        [
+          "Novara Piazza Garibaldi FS",
+          "18:03"
+        ],
+        [
+          "Novara Largo Giulio Pastore",
+          "18:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.flibco.com/it/shuttle/bus-novara-aeroporto-malpensa"
+      ],
+      "note": "Datovaný výpis Omio, jedna jízda sloučena z více výstupních zastávek; nejsou to údaje o volných místech ani GPS."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Novara",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "18:00"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "19:03"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "19:05"
+        }
+      ],
+      "fullStopTimes": [
+        [
+          "Malpensa Airport T1",
+          "18:00"
+        ],
+        [
+          "Novara – Via Verbano",
+          "18:48"
+        ],
+        [
+          "Novara Piazza Garibaldi FS",
+          "19:03"
+        ],
+        [
+          "Novara Largo Giulio Pastore",
+          "19:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.flibco.com/it/shuttle/bus-novara-aeroporto-malpensa"
+      ],
+      "note": "Datovaný výpis Omio, jedna jízda sloučena z více výstupních zastávek; nejsou to údaje o volných místech ani GPS."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Novara",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "19:00"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "20:03"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "20:05"
+        }
+      ],
+      "fullStopTimes": [
+        [
+          "Malpensa Airport T1",
+          "19:00"
+        ],
+        [
+          "Novara – Via Verbano",
+          "19:48"
+        ],
+        [
+          "Novara Piazza Garibaldi FS",
+          "20:03"
+        ],
+        [
+          "Novara Largo Giulio Pastore",
+          "20:05"
+        ]
+      ],
+      "additionalSources": [
+        "https://www.flibco.com/it/shuttle/bus-novara-aeroporto-malpensa"
+      ],
+      "note": "Datovaný výpis Omio, jedna jízda sloučena z více výstupních zastávek; nejsou to údaje o volných místech ani GPS."
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "05:10",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "06:00"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "06:45",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "06:25",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "07:15"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "08:20",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "08:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "09:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "10:35",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "10:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "11:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "12:30",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "05:10",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "06:00"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "06:45",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "06:25",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "07:15"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "08:20",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "08:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "09:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "10:35",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-25",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "10:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "11:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "12:30",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "06:25",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "07:15"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "08:10",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "08:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "09:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "10:35",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "12:25",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "13:15"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "14:10",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "15:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "17:35",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "06:25",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "07:15"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "08:10",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "08:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "09:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "10:35",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "12:25",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "13:15"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "14:10",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-27",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "15:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "16:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "17:35",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "05:10",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "06:00"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "06:45",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "06:25",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "07:15"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "08:20",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "08:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "09:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "10:35",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "op": "Dopravce neuveden (Rome2Rio)",
+      "line": "Bergamo Airport – bus station → Malpensa Airport – terminál neurčen",
+      "mode": "COACH",
+      "source": "https://www.rome2rio.com/Bus/Milan-Bergamo-Airport-BGY/Malpensa-Airport-Milan",
+      "kind": "published",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Bergamo Airport – bus station",
+          "lat": 45.6681,
+          "lon": 9.6995,
+          "time": "10:40",
+          "platform": ""
+        },
+        {
+          "name": "Monza – Via Falcone e Borsellino",
+          "lat": 45.5781,
+          "lon": 9.2706,
+          "platform": "",
+          "time": "11:30"
+        },
+        {
+          "name": "Malpensa Airport – terminál neurčen",
+          "lat": 45.64,
+          "lon": 8.717,
+          "time": "12:30",
+          "platform": ""
+        }
+      ],
+      "note": "Datovaný přímý výpis Rome2Rio. Terminál Malpensa v tomto výpisu není určen; poloha letiště orientační, nikoli GPS.",
+      "additionalSources": [
+        "https://www.rome2rio.com/Bus/Monza/Milan-Malpensa-Airport-MXP"
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 No calendar extension, no inferred service days, no live position claims.
 Only timetabled passing times with known coordinates are retained.
 """
-import collections, concurrent.futures, datetime as dt, gzip, io, json, math, pathlib, re, urllib.request, xml.etree.ElementTree as ET
+import collections, concurrent.futures, datetime as dt, gzip, io, json, math, pathlib, re, time, urllib.request, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 BASE=pathlib.Path(__file__).resolve().parents[1]
 OUT=BASE/"milan-data"
@@ -58,7 +58,7 @@ def valid_location(e):
         except ValueError:return None
     if not (math.isfinite(lat) and math.isfinite(lon) and 35<=lat<=60 and -12<=lon<=35):return None
     return round(lat,6),round(lon,6)
-def local(p):return 44.75<=p[1]<=46.2 and 8.35<=p[2]<=10.7
+def local(p):return 44.75<=p[1]<=46.65 and 8.25<=p[2]<=11.05
 def display_name(e):
     n=value(e,"Name");s=value(e,"ShortName")
     return s if s and (not n or n in (value(e,"PublicCode"),value(e,"PrivateCode")) or n.isdigit()) else n or s
@@ -83,7 +83,7 @@ def calendar(root):
         if d in DAYS:days.add(DAYS.index(d))
         day=operating_days.get(ref(e,"OperatingDayRef"))
         if day is not None:days.add(day)
-        (active if flag(value(e,"IsAvailable")) else excluded)[k].update(days)
+        (active if flag(value(e,"isAvailable") or value(e,"IsAvailable")) else excluded)[k].update(days)
     return {k:v-excluded[k] for k,v in active.items()}
 def seconds(e,kind):
     text=value(e,kind+"Time")
@@ -97,7 +97,7 @@ def seconds(e,kind):
 def parse(body,asset,label):
     root=ET.fromstring(body)
     daytypes=calendar(root)
-    if not any(daytypes.values()):return [],[]
+    if not any(daytypes.values()):raise ValueError("no date-valid service calendars")
     ops={e.get("id"):display_name(e) for e in descendants(root,"Operator") if e.get("id")}
     places={};quays={};point_map={};point_names={}
     for e in descendants(root,"StopPlace"):
@@ -224,8 +224,16 @@ def main():
     # Restrict concurrency to two because this is a shared public data service.
     # Run the larger ATB parse alone after all normal capped assets.
     def results():
+        failed=[]
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-            yield from pool.map(one,[(a,n) for a,n in ASSETS.items() if n!="ATB"])
+            for a,n,st,tr,err in pool.map(one,[(a,n) for a,n in ASSETS.items() if n!="ATB"]):
+                if not tr and err and any(x in err.lower() for x in ("reset","incompleteread","timed out","timeout","temporarily unavailable","remote end closed","connection aborted","connection refused")):
+                    failed.append((a,n))
+                else:yield a,n,st,tr,err
+        # Retry failed transport downloads serially, never parser errors.
+        for a,n in failed:
+            time.sleep(8)
+            yield one((a,n))
         for a,n in ASSETS.items():
             if n=="ATB":yield one((a,n))
     for asset,label,st,tr,err in results():

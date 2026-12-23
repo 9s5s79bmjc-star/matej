@@ -30,7 +30,7 @@ def sec(s):
     try:
         h,m,v=map(int,s.split(":"));return h*3600+m*60+v
     except (ValueError,AttributeError):return None
-def near(p):return 44.75<=p[0]<=46.2 and 8.35<=p[1]<=10.7
+def near(p):return 44.75<=p[0]<=46.65 and 8.25<=p[1]<=11.05
 def number(x):
     try:
         f=float(x);return f if math.isfinite(f) else None
