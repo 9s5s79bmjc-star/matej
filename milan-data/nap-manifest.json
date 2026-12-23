@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-23T12:33:12.972096+00:00",
+  "checked": "2026-12-23T13:12:17.063712+00:00",
   "dates": [
     "20261222",
     "20261223",
@@ -52,36 +52,36 @@
     {
       "asset": 132058,
       "provider": "TRASPBS-SUD",
-      "status": "retained",
-      "trips": 625,
-      "error": "[Errno 104] Connection reset by peer"
+      "status": "ok",
+      "trips": 1760,
+      "error": null
     },
     {
       "asset": 132275,
       "provider": "CTB",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "no date-valid local trips"
+      "status": "ok",
+      "trips": 139,
+      "error": null
     },
     {
       "asset": 132312,
       "provider": "BRESCIATRASP",
       "status": "unavailable",
       "trips": 0,
-      "error": "[Errno 104] Connection reset by peer"
+      "error": "XML too large"
     },
     {
       "asset": 132349,
       "provider": "STAR-MOB",
       "status": "unavailable",
       "trips": 0,
-      "error": "IncompleteRead(10569103 bytes read)"
+      "error": "XML too large"
     },
     {
       "asset": 132386,
       "provider": "STPS",
       "status": "ok",
-      "trips": 705,
+      "trips": 871,
       "error": null
     },
     {
@@ -109,14 +109,14 @@
       "asset": 131790,
       "provider": "BGTRASP-EST",
       "status": "ok",
-      "trips": 2176,
+      "trips": 2202,
       "error": null
     },
     {
       "asset": 132121,
       "provider": "PEREGO",
       "status": "ok",
-      "trips": 91,
+      "trips": 547,
       "error": null
     },
     {
@@ -137,7 +137,7 @@
       "asset": 132232,
       "provider": "APAM",
       "status": "ok",
-      "trips": 1019,
+      "trips": 2838,
       "error": null
     },
     {
@@ -214,7 +214,7 @@
       "asset": 131605,
       "provider": "TRASPBS-NORD",
       "status": "ok",
-      "trips": 1794,
+      "trips": 1843,
       "error": null
     },
     {
@@ -235,7 +235,7 @@
       "asset": 310527,
       "provider": "TRENITALIA",
       "status": "ok",
-      "trips": 307,
+      "trips": 379,
       "error": null
     },
     {
@@ -243,7 +243,7 @@
       "provider": "SAI",
       "status": "unavailable",
       "trips": 0,
-      "error": "no date-valid local trips"
+      "error": "no date-valid service calendars"
     },
     {
       "asset": 502800,
@@ -318,9 +318,9 @@
     {
       "asset": 2000246,
       "provider": "SKIVALCH",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "no date-valid local trips"
+      "status": "ok",
+      "trips": 18,
+      "error": null
     },
     {
       "asset": 2000308,
@@ -332,9 +332,9 @@
     {
       "asset": 1999687,
       "provider": "SILVESTRI",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "no date-valid local trips"
+      "status": "ok",
+      "trips": 254,
+      "error": null
     },
     {
       "asset": 1999724,
