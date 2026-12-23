@@ -14,11 +14,14 @@ const nameOf=(f,r)=>r[3]||f.provider||f.name;
 function requestPaint(){clearTimeout(paintTimer);paintTimer=setTimeout(render,250)}
 async function load(force=false){
  if(!cfg)return;
- if((!index||force)&&!loadingIndex){loadingIndex=true;try{const next=await get('index.json');if(!Array.isArray(next.feeds))throw Error('Katalog');if(!next.feeds.some(f=>f.id==='reservations'))next.feeds.unshift({"id":"reservations","name":"Veřejné rezervační odjezdy Busbud","provider":"Busbud","status":"ok","bounds":[35,5,55,22],"dates":["2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"]});if(index?.updated!==next.updated){cache.clear();failed.clear()}index=next;lastIndex=Date.now()}catch(e){if(!index){index={updated:'reservations-only',feeds:[{"id":"reservations","name":"Veřejné rezervační odjezdy Busbud","provider":"Busbud","status":"ok","bounds":[35,5,55,22],"dates":["2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"]}]};cfg.status('JŘ: pouze ověřené rezervační odjezdy')}}finally{loadingIndex=false}}
+ if((!index||force)&&!loadingIndex){loadingIndex=true;try{const next=await get('index.json');if(!Array.isArray(next.feeds))throw Error('Katalog');if(!next.feeds.some(f=>f.id==='reservations'))next.feeds.unshift({"id":"reservations","name":"Veřejné rezervační odjezdy Busbud / FerryBooking24","provider":"Busbud / FerryBooking24","status":"ok","bounds":[35,5,55,22],"dates":["2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"]});if(index?.updated!==next.updated){cache.clear();failed.clear()}index=next;lastIndex=Date.now()}catch(e){if(!index){index={updated:'reservations-only',feeds:[{"id":"reservations","name":"Veřejné rezervační odjezdy Busbud / FerryBooking24","provider":"Busbud / FerryBooking24","status":"ok","bounds":[35,5,55,22],"dates":["2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"]}]};cfg.status('JŘ: pouze ověřené rezervační odjezdy')}}finally{loadingIndex=false}}
  if(!index)return;
  let b=cfg.map.getBounds().pad(.1);
  // Every available intersecting dataset is loaded automatically. No top-N or manual switch.
- wanted=index.feeds.filter(f=>f.status==='ok'&&overlap(f.bounds,b));
+ const candidate=index.feeds.filter(f=>f.status==='ok'&&overlap(f.bounds,b));
+ // Disable only known mirrored feeds when the primary dataset has exactly the same timetable dimensions and extent.
+ const mirror={'mdb-2666':'it-atm','mdb-895':'it-arst','mdb-2373':'it-palermo','mdb-2008':'it-aspo','mdb-855':'it-trenord','mdb-1294':'it-roma','mdb-3718':'it-trenitalia','mdb-3719':'it-italo','mdb-1047':'it-sard-mare','mdb-3779':'it-messina','mdb-3791':'it-catania','tld-47':'mdb-893','mdb-3740':'mdb-893'};
+ wanted=candidate.filter(f=>{let p=candidate.find(x=>x.id===mirror[f.id]);return !p||p.trips!==f.trips||p.routes!==f.routes||p.stops!==f.stops||JSON.stringify(p.bounds)!==JSON.stringify(f.bounds)});
  const ids=new Set(wanted.map(f=>f.id));
  for(const k of cache.keys())if(!ids.has(k))cache.delete(k);
  requestPaint();pump();
@@ -32,7 +35,7 @@ function stopName(op,id){if(!id)return '';let found='';const group=norm(op);for(
 function stopRows(d,p,start,serviceOffset){return p[2].map(x=>{const s=d.stops[x[0]];return '<tr><td>'+esc(s?.[0])+(s?.[3]?'<br><small>Nástupiště '+esc(s[3])+'</small>':'')+'</td><td>'+h(start+x[1]+serviceOffset*86400)+'</td><td>'+h(start+x[2]+serviceOffset*86400)+'</td></tr>'}).join('')}
 function detail(f,d,p,start,trip,at,offset,from,to){
  let r=d.routes[p[0]],op=nameOf(f,r);
- cfg.panel('<h2>'+esc(r[0]+' · '+(p[1]||r[1]||d.stops[p[2].at(-1)[0]]?.[0]||''))+'</h2><p>'+esc(op)+(f.id==='reservations'?' · rezervační jízdní řád Busbud; dostupnost míst neověřena; přibližné souřadnice města':' · poloha vypočtená z JŘ, nikoli GPS')+'</p><p>'+esc(from?.[0])+(to&&to!==from?' → '+esc(to[0]):'')+'</p><p>Zpoždění: neznámé · skutečná rychlost: neznámá</p>'+(trip?'<p>Spoj: '+esc(trip)+'</p>':'')+'<table><thead><tr><th>Zastávka</th><th>Příj.</th><th>Odj.</th></tr></thead><tbody>'+stopRows(d,p,start,offset)+'</tbody></table>'+cfg.booking(op,r[0],p[1])+'<p class="muted">Dle časů dopravce · '+esc(d.tz)+' · pohyb mezi zastávkami je přibližný, není průběhem skutečné trasy.</p>',at)
+ cfg.panel('<h2>'+esc(r[0]+' · '+(p[1]||r[1]||d.stops[p[2].at(-1)[0]]?.[0]||''))+'</h2><p>'+esc(op)+(f.id==='reservations'?' · rezervační jízdní řád Busbud / FerryBooking24; dostupnost míst neověřena; přibližné souřadnice města či přístavu':' · poloha vypočtená z JŘ, nikoli GPS')+'</p><p>'+esc(from?.[0])+(to&&to!==from?' → '+esc(to[0]):'')+'</p><p>Zpoždění: neznámé · skutečná rychlost: neznámá</p>'+(trip?'<p>Spoj: '+esc(trip)+'</p>':'')+'<table><thead><tr><th>Zastávka</th><th>Příj.</th><th>Odj.</th></tr></thead><tbody>'+stopRows(d,p,start,offset)+'</tbody></table>'+cfg.booking(op,r[0],p[1])+'<p class="muted">Dle časů dopravce · '+esc(d.tz)+' · pohyb mezi zastávkami je přibližný, není průběhem skutečné trasy.</p>',at)
 }
 function board(refs,at){
  let title=refs[0]?.d.stops[refs[0].i]?.[0]||'Zastávka',out=[],seen=new Set();
@@ -53,8 +56,10 @@ function render(){
  if(showStops)for(let i=0;i<d.stops.length;i++){let s=d.stops[i];if(!b.contains([s[1],s[2]]))continue;let key=norm(s[0])+'|'+s[1].toFixed(4)+'|'+s[2].toFixed(4),v=stopRefs.get(key);if(!v){v={s,refs:[]};stopRefs.set(key,v)}v.refs.push({f,d,i})}
  for(const dep of d.departures){
   const [pid,start,mask,trip]=dep,p=d.patterns[pid];if(!p)continue;const r=d.routes[p[0]],seq=p[2];if(!r||!seq?.length)continue;let op=nameOf(f,r);
-  if(f.id==='reservations'&&/flixbus/i.test(op)&&cache.has('it-flixbus'))continue;
-  if(f.id==='reservations'&&/blablacar/i.test(op)&&cache.has('it-bla'))continue;
+  if(f.id==='reservations'&&/flixbus/i.test(op)&&cache.get('it-flixbus')?.dates.includes(c.d))continue;
+  if(f.id==='reservations'&&/blablacar/i.test(op)&&cache.get('it-bla')?.dates.includes(c.d))continue;
+  if(f.id==='reservations'&&r[2]==='rail'&&/trenitalia/i.test(op)&&cache.get('it-trenitalia')?.dates.includes(c.d))continue;
+  if(f.id==='reservations'&&r[2]==='rail'&&/italo/i.test(op)&&cache.get('it-italo')?.dates.includes(c.d))continue;
   if(trip&&liveTrip.has((/trenitalia/i.test(op+' '+f.provider)?'trenitalia':norm(op))+':'+trip))continue;
   for(let [di,sec,offset] of days){if(!(mask&(1<<di)))continue;let t=sec-start;if(t<seq[0][1]||t>seq.at(-1)[2])continue;
    let lo=0,hi=seq.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(seq[mid][1]<=t)lo=mid;else hi=mid-1}
@@ -63,7 +68,7 @@ function render(){
    let k=n&&t>x[2]&&y[1]>x[2]?Math.max(0,Math.min(1,(t-x[2])/(y[1]-x[2]))):0;
    let lat=s[1]+(n?n[1]-s[1]:0)*k,lon=s[2]+(n?n[2]-s[2]:0)*k;
    if(!b.contains([lat,lon]))continue;
-   let key=[r[2],norm(r[0]),norm(p[1]||r[1]),start+offset*86400,lat.toFixed(3),lon.toFixed(3)].join('|');
+   let key=[r[2],norm(op),norm(r[0]),norm(p[1]||r[1]),start+offset*86400,lat.toFixed(3),lon.toFixed(3)].join('|');
    if(dedup.has(key))continue;dedup.add(key);activeHere++;
    let id=f.id+'|'+pid+'|'+start+'|'+offset,mark=markers.get(id);keep.add(id);
    if(!mark){mark=L.circleMarker([lat,lon],{renderer,pane:'scheduled',interactive:false,bubblingMouseEvents:false,radius:zoom>=11?7:4.5,color:cfg.colors[r[2]]||'#64748b',weight:2,fillColor:cfg.colors[r[2]]||'#64748b',fillOpacity:.27,dashArray:'2 2'}).addTo(layer);mark.bindTooltip('');cfg.registerTap(mark,'planned',at=>{let z=mark.record;detail(z.f,z.d,z.p,z.start,z.trip,at,z.offset,z.s,z.n)});markers.set(id,mark)}

@@ -3,7 +3,7 @@ from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 root=pathlib.Path('italie-data');root.mkdir(exist_ok=True)
 now=datetime.datetime.now(datetime.timezone.utc)
-days=[(now.astimezone(ZoneInfo('Europe/Rome')).date()+datetime.timedelta(days=i)) for i in range(-1,4)]
+days=[(now.astimezone(ZoneInfo('Europe/Rome')).date()+datetime.timedelta(days=i)) for i in range(-1,9)]
 def fetch(u,limit):
     with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Italy public transport timetable importer/1.0'}),timeout=35) as r:
         b=r.read(limit+1)
@@ -55,12 +55,13 @@ for r in catalog:
 def priority(f):
     n=(f['name']+' '+f['provider']+' '+f['region']).lower()
     return (0 if f['id'] in ('it-trenitalia','it-italo','it-flixbus','it-roma','it-atm','it-trenord') else 1 if f['id'].startswith('it-') or re.search(r'napoli|venezia|toscana|piemonte|bologna|sardegna|sicilia|trenord',n) else 2,f['id'])
-extra=[["it-trenitalia","Trenitalia (GTFS Clément Desouche)","https://raw.githubusercontent.com/deryclem/trenitalia-gtfs/refs/heads/main/gtfs-trenitalia.zip","https://creativecommons.org/licenses/by/4.0/"],["it-italo","Italo (GTFS Clément Desouche)","https://raw.githubusercontent.com/deryclem/italo-gtfs/main/gtfs-italo.zip","https://creativecommons.org/licenses/by/4.0/"],["it-flixbus","FlixBus Europe","https://gtfs.gis.flix.tech/gtfs_generic_eu.zip","https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1"],["it-roma","Roma Mobilità","https://romamobilita.it/sites/default/files/rome_static_gtfs.zip","https://romamobilita.it/sistemi-e-tecnologie/open-data/"],["it-atm","ATM Milano","https://dati.comune.milano.it/gtfs.zip","https://dati.comune.milano.it/"],["it-trenord","Trenord","https://www.dati.lombardia.it/download/3z4k-mxz9/application/zip","https://www.dati.lombardia.it/"],["it-amt","AMT Genova","https://www.amt.genova.it/amt/GTFS/GTFS_AMT_GENOVA.zip","https://www.amt.genova.it/"],["it-palermo","AMAT Palermo","https://opendata.comune.palermo.it/js/server/uploads/dataset/gtfs/amat_gtfs.zip","https://opendata.comune.palermo.it/"],["it-arst","ARST Sardegna","https://www.arstspa.info/arst-cagliari-it.zip","https://www.sardegnamobilita.it/open-data"],["it-aspo","ASPO Olbia","https://www.aspo.it/wp-content/uploads/open_data.zip","https://www.sardegnamobilita.it/open-data"],["it-sard-mare","Sardegna traghetti","https://www.sardegnamobilita.it/opendata/dati_mare.zip","https://www.sardegnamobilita.it/open-data"],["it-sard-corsica","Sardegna Corsica traghetti","https://www.sardegnamobilita.it/opendata/R_SARDEGTRASP_00010_1_dati_mare_corsica.zip","https://www.sardegnamobilita.it/open-data"],["it-bla","BlaBlaCar Bus","https://bus-api.blablacar.com/gtfs.zip","https://transport.data.gouv.fr/"],["it-thello","Trenitalia France","https://thello.axelor.com/public/gtfs/gtfs.zip",""],["it-catania","AMTS Catania","https://www.amts.ct.it/GTFS/AMTCT.zip",""],["it-messina","ATM Messina","https://www.atmmessinaspa.it/GTFS/GTFS_ATM_SPA.zip",""],["it-fce","Ferrovia Circumetnea","https://it.mangonese.dev/gtfs/fce.gtfs.zip","https://www.circumetnea.it/pubblicazione-orari-del-trasporto-pubblico-locale-in-formato-gtfs/"],["it-sic-coaches","Sicilia intercity coaches","https://it.mangonese.dev/gtfs/sicily-coaches.gtfs.zip",""]]
+extra=[["it-trenitalia","Trenitalia (GTFS Clément Desouche)","https://raw.githubusercontent.com/deryclem/trenitalia-gtfs/refs/heads/main/gtfs-trenitalia.zip","https://creativecommons.org/licenses/by/4.0/"],["it-italo","Italo (GTFS Clément Desouche)","https://raw.githubusercontent.com/deryclem/italo-gtfs/main/gtfs-italo.zip","https://creativecommons.org/licenses/by/4.0/"],["it-flixbus","FlixBus Europe","https://gtfs.gis.flix.tech/gtfs_generic_eu.zip","https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1"],["it-roma","Roma Mobilità","https://romamobilita.it/sites/default/files/rome_static_gtfs.zip","https://romamobilita.it/sistemi-e-tecnologie/open-data/"],["it-atm","ATM Milano","https://dati.comune.milano.it/gtfs.zip","https://dati.comune.milano.it/"],["it-trenord","Trenord","https://www.dati.lombardia.it/download/3z4k-mxz9/application/zip","https://www.dati.lombardia.it/"],["it-amt","AMT Genova","https://www.amt.genova.it/amt/GTFS/GTFS_AMT_GENOVA.zip","https://www.amt.genova.it/"],["it-palermo","AMAT Palermo","https://opendata.comune.palermo.it/js/server/uploads/dataset/gtfs/amat_gtfs.zip","https://opendata.comune.palermo.it/"],["it-arst","ARST Sardegna","https://www.arstspa.info/arst-cagliari-it.zip","https://www.sardegnamobilita.it/open-data"],["it-aspo","ASPO Olbia","https://www.aspo.it/wp-content/uploads/open_data.zip","https://www.sardegnamobilita.it/open-data"],["it-sard-mare","Sardegna traghetti","https://www.sardegnamobilita.it/opendata/dati_mare.zip","https://www.sardegnamobilita.it/open-data"],["it-sard-corsica","Sardegna Corsica traghetti","https://www.sardegnamobilita.it/opendata/R_SARDEGTRASP_00010_1_dati_mare_corsica.zip","https://www.sardegnamobilita.it/open-data"],["it-bla","BlaBlaCar Bus","https://drive.google.com/uc?export=download&id=1VXd01yQl2Mb67C9bkrx0P8sqNIL532_o","https://transport.data.gouv.fr/datasets/blablacar-bus-horaires-theoriques-et-temps-reel-du-reseau-europeen"],["it-thello","Trenitalia France","https://thello.axelor.com/public/gtfs/gtfs.zip",""],["it-catania","AMTS Catania","https://www.amts.ct.it/GTFS/AMTCT.zip",""],["it-messina","ATM Messina","https://www.atmmessinaspa.it/GTFS/GTFS_ATM_SPA.zip",""],["it-fce","Ferrovia Circumetnea","https://it.mangonese.dev/gtfs/fce.gtfs.zip","https://www.circumetnea.it/pubblicazione-orari-del-trasporto-pubblico-locale-in-formato-gtfs/"],["it-sic-coaches","Sicilia intercity coaches","https://it.mangonese.dev/gtfs/sicily-coaches.gtfs.zip",""]]
 for fid,name,url,license in extra:
     if fid not in seen:feeds.append({'id':fid,'name':name,'provider':name,'url':url,'license':license,'region':'Italy','city':''})
 feeds.sort(key=priority)
-if os.environ.get('ITALY_CORE')=='1':feeds=[f for f in feeds if f['id'] in ('it-trenitalia','it-italo','it-flixbus','it-roma','it-atm','it-trenord','it-palermo','it-arst','it-messina')]
-ALTERNATES={'it-flixbus':['https://transport.beta.gouv.fr/resources/11681/download'],'it-sard-mare':['https://www.sardegnamobilita.it/opendata/R_SARDEGTRASP_00006_1_dati_mare.zip']}
+core_mode=os.environ.get('ITALY_CORE')=='1'
+if core_mode:feeds=[f for f in feeds if f['id'] in ('it-trenitalia','it-italo','it-flixbus','it-roma','it-atm','it-trenord','it-bla','it-palermo','it-arst','it-messina')]
+ALTERNATES={'it-bla':['https://transport.beta.gouv.fr/resources/52605/download'],'it-flixbus':['https://transport.beta.gouv.fr/resources/11681/download'],'it-sard-mare':['https://www.sardegnamobilita.it/opendata/R_SARDEGTRASP_00006_1_dati_mare.zip']}
 def convert(f):
     # Spool large archives to disk instead of keeping the compressed archive in RAM.
     with tempfile.TemporaryFile() as tmp:
@@ -177,7 +178,7 @@ index=[];total=0
 # Reuse successful feeds during retries on the same calendar days.
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
-keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and old.get('dates')==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
+keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
 for f in feeds:
     if f['id'] in keep:
         index.append(keep[f['id']]);total+=keep[f['id']]['bytes']
@@ -190,8 +191,14 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         blob,item=result
         if total+len(blob)>220000000:
             index.append(dict(f,status='unavailable',reason='total storage limit'));continue
-        total+=len(blob);(root/(f['id']+'.json')).write_bytes(blob);index.append(item)
+        total+=len(blob);(root/(f['id']+'.json')).write_bytes(blob);item['cache_dates']=[d.isoformat() for d in days];index.append(item)
         print(f['id'],item['name'],item['trips'],flush=True)
+if core_mode:
+    # Priority refresh must not temporarily delete the existing regional caches.
+    current={x['id'] for x in index}
+    for item in old.get('feeds',[]):
+        if item['id'] not in current and item.get('status')=='ok' and (root/(item['id']+'.json')).exists():
+            index.append(dict(item,cache_dates=item.get('cache_dates',old.get('dates',[]))))
 ok=[x for x in index if x['status']=='ok']
 if not ok:raise RuntimeError('No verified feed imported')
 write(root/'index.json',{'updated':now.isoformat(),'feeds':index,'dates':[d.isoformat() for d in days],'source':'Mobility Database / original Italian publishers; Trenitalia and Italo GTFS by Clément Desouche CC BY 4.0'})
