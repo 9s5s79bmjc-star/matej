@@ -1,0 +1,3782 @@
+{
+  "asOf": "2026-12-23",
+  "note": "Public dated search results, not guaranteed availability or complete marketplace coverage. Omio: 23 December; Trainline: 29 December 2026. Station coordinates approximate. Demand-responsive offers do not generate a map dot.",
+  "trips": [
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Napoli",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/naples",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "08:15"
+        },
+        {
+          "name": "Napoli – Metropark bus terminal",
+          "lat": 40.85116,
+          "lon": 14.27536,
+          "platform": "",
+          "time": "21:45"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Napoli",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/naples",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "08:20"
+        },
+        {
+          "name": "Napoli – Metropark bus terminal",
+          "lat": 40.85116,
+          "lon": 14.27536,
+          "platform": "",
+          "time": "20:40"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Napoli",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/naples",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "07:55"
+        },
+        {
+          "name": "Napoli – Metropark bus terminal",
+          "lat": 40.85116,
+          "lon": 14.27536,
+          "platform": "",
+          "time": "19:15"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Napoli",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/naples",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "08:50"
+        },
+        {
+          "name": "Napoli – Metropark bus terminal",
+          "lat": 40.85116,
+          "lon": 14.27536,
+          "platform": "",
+          "time": "19:15"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2409",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/naples",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "08:00"
+        },
+        {
+          "name": "Bologna Autostazione",
+          "lat": 44.5054,
+          "lon": 11.3477,
+          "platform": "",
+          "time": "10:50"
+        },
+        {
+          "name": "Napoli – Metropark bus terminal",
+          "lat": 40.85116,
+          "lon": 14.27536,
+          "platform": "",
+          "time": "18:20"
+        }
+      ],
+      "additionalSources": [
+        "https://www.omio.ie/buses/milan/bologna"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Roma",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan-centrale/rome-tiburtina-rfmew",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "08:20"
+        },
+        {
+          "name": "Roma Tiburtina bus station",
+          "lat": 41.9091,
+          "lon": 12.5315,
+          "platform": "",
+          "time": "17:45"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2411",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan-centrale/rome-tiburtina-rfmew",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "09:10"
+        },
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "10:00"
+        },
+        {
+          "name": "Bologna Autostazione",
+          "lat": 44.5054,
+          "lon": 11.3477,
+          "platform": "",
+          "time": "12:35"
+        },
+        {
+          "name": "Roma Tiburtina bus station",
+          "lat": 41.9091,
+          "lon": 12.5315,
+          "platform": "",
+          "time": "18:30"
+        }
+      ],
+      "additionalSources": [
+        "https://www.omio.ie/buses/milan/bologna"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "3827",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan-centrale/rome-tiburtina-rfmew",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "00:30"
+        },
+        {
+          "name": "Bologna Autostazione",
+          "lat": 44.5054,
+          "lon": 11.3477,
+          "platform": "",
+          "time": "03:00"
+        },
+        {
+          "name": "Roma Tiburtina bus station",
+          "lat": 41.9091,
+          "lon": 12.5315,
+          "platform": "",
+          "time": "08:50"
+        }
+      ],
+      "additionalSources": [
+        "https://www.omio.ie/buses/milan-centrale/bologna-centrale-0oter"
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Roma",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan-centrale/rome-tiburtina-rfmew",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "10:30"
+        },
+        {
+          "name": "Roma Tiburtina bus station",
+          "lat": 41.9091,
+          "lon": 12.5315,
+          "platform": "",
+          "time": "18:45"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-paris-gare-de-lyon",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:49"
+        },
+        {
+          "name": "Paris Gare de Lyon",
+          "lat": 48.8443,
+          "lon": 2.3739,
+          "platform": "",
+          "time": "22:36"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-napoli-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:09"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "17:18"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-napoli-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:09"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "19:13"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9303",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "05:49"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "10:40"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-napoli-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:59"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "18:43"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-napoli-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:29"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "18:08"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-napoli-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:29"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "20:08"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-napoli-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "11:59"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "16:33"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-napoli-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:59"
+        },
+        {
+          "name": "Napoli Centrale",
+          "lat": 40.8527,
+          "lon": 14.2723,
+          "platform": "",
+          "time": "17:33"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "BlaBlaCar Bus",
+      "line": "4743",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/zurich",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "15:20"
+        },
+        {
+          "name": "Zürich Sihlquai Bus Terminal",
+          "lat": 47.3808,
+          "lon": 8.53767,
+          "platform": "",
+          "time": "19:40"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2494",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/zurich",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "07:30"
+        },
+        {
+          "name": "Zürich Sihlquai Bus Terminal",
+          "lat": 47.3808,
+          "lon": 8.53767,
+          "platform": "",
+          "time": "11:35"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9505",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "05:09"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "09:10"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Italo",
+      "line": "9907",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "05:39"
+        },
+        {
+          "name": "Roma Tiburtina",
+          "lat": 41.911,
+          "lon": 12.5303,
+          "platform": "",
+          "time": "09:12"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "09:25"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Bologna",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan/bologna",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "08:20"
+        },
+        {
+          "name": "Bologna Autostazione",
+          "lat": 44.5054,
+          "lon": 11.3477,
+          "platform": "",
+          "time": "12:05"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9511",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "06:09"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "09:50"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9515",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "07:09"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "10:49"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9601",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "05:19"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "08:43"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "11:10"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:31"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 10",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "07:09"
+        },
+        {
+          "name": "Zug Bahnhof",
+          "lat": 47.1735,
+          "lon": 8.5155,
+          "platform": "",
+          "time": "10:00"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "10:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 12",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "08:09"
+        },
+        {
+          "name": "Zug Bahnhof",
+          "lat": 47.1735,
+          "lon": 8.5155,
+          "platform": "",
+          "time": "11:00"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "11:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 14",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "09:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "12:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 150",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "11:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "14:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 22",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "16:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 26",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "18:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 28",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "19:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 30",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "17:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "20:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 232",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "18:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "21:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 34",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "19:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "22:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "EuroCity 36",
+      "mode": "RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/zuerich-hb-it5qs",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "20:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "23:27"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-central-station-to-zurich-hb",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "11:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "14:27"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-central-station-to-zurich-hb",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "16:27"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-central-station-to-zurich-hb",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "18:27"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-central-station-to-zurich-hb",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:09"
+        },
+        {
+          "name": "Zürich HB",
+          "lat": 47.37817,
+          "lon": 8.54018,
+          "platform": "",
+          "time": "19:27"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9603",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "05:59"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "09:15"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Italo",
+      "line": "9971",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "07:14"
+        },
+        {
+          "name": "Milano Rogoredo",
+          "lat": 45.4328,
+          "lon": 9.2371,
+          "platform": "",
+          "time": "07:24"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "10:30"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "11:45"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:01"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "12:15"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:31"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "13:15"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:31"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "14:15"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "17:31"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "15:15"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "18:31"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "15:45"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "19:01"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Bologna",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan/bologna",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "09:45"
+        },
+        {
+          "name": "Bologna Autostazione",
+          "lat": 44.5054,
+          "lon": 11.3477,
+          "platform": "",
+          "time": "13:00"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Italo",
+      "line": "9967",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "06:14"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "09:29"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "14:46"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "18:01"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9607",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "06:59"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "10:13"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "13:48"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "17:01"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/roma-termini-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "12:50"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:01"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9605",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan-centrale/rome",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "06:34"
+        },
+        {
+          "name": "Roma Termini",
+          "lat": 41.901,
+          "lon": 12.501,
+          "platform": "",
+          "time": "09:40"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Bologna",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan/bologna",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "05:35"
+        },
+        {
+          "name": "Bologna Autostazione",
+          "lat": 44.5054,
+          "lon": 11.3477,
+          "platform": "",
+          "time": "08:40"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "BlaBlaCar Bus",
+      "line": "94763",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan/bologna",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – Lampugnano bus station",
+          "lat": 45.4891,
+          "lon": 9.1279,
+          "platform": "",
+          "time": "06:25"
+        },
+        {
+          "name": "Bologna Autostazione",
+          "lat": 44.5054,
+          "lon": 11.3477,
+          "platform": "",
+          "time": "09:20"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-venezia-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:04"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "14:42"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka Milano–Bologna",
+      "mode": "COACH",
+      "source": "https://www.omio.ie/buses/milan/bologna",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "09:40"
+        },
+        {
+          "name": "Bologna Autostazione",
+          "lat": 44.5054,
+          "lon": 11.3477,
+          "platform": "",
+          "time": "12:10"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9715",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan/venice-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Porta Garibaldi",
+          "lat": 45.4857,
+          "lon": 9.1879,
+          "platform": "",
+          "time": "09:13"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "11:42"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9705",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan/venice-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "07:14"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "09:42"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenitalia",
+      "line": "Frecciarossa 9710",
+      "mode": "HIGHSPEED_RAIL",
+      "source": "https://www.omio.com/trains/milan/venice-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "08:44"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "11:12"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-venezia-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "11:44"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "14:12"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-venezia-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:44"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "15:12"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-venezia-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:44"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "16:12"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-venezia-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:14"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "16:42"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-venezia-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:44"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "17:12"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-venezia-santa-lucia",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:44"
+        },
+        {
+          "name": "Venezia Santa Lucia",
+          "lat": 45.44083,
+          "lon": 12.32083,
+          "platform": "",
+          "time": "18:12"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Euroticket (dopravce neuveden)",
+      "line": "000020",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/turin-caselle-airport-nv0gf",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "07:50"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "07:55"
+        },
+        {
+          "name": "Torino Autostazione Corso Bolzano",
+          "lat": 45.0736,
+          "lon": 7.6684,
+          "platform": "",
+          "time": "09:50"
+        }
+      ],
+      "note": "Euroticket je prodejní zdroj, skutečný dopravce v nabídce neuveden."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Euroticket (dopravce neuveden)",
+      "line": "000020",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/turin-caselle-airport-nv0gf",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "09:00"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "09:05"
+        },
+        {
+          "name": "Torino Autostazione Corso Bolzano",
+          "lat": 45.0736,
+          "lon": 7.6684,
+          "platform": "",
+          "time": "11:00"
+        }
+      ],
+      "note": "Euroticket je prodejní zdroj, skutečný dopravce v nabídce neuveden."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Euroticket (dopravce neuveden)",
+      "line": "000020",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/turin-caselle-airport-nv0gf",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "10:00"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "10:05"
+        },
+        {
+          "name": "Torino Autostazione Corso Bolzano",
+          "lat": 45.0736,
+          "lon": 7.6684,
+          "platform": "",
+          "time": "12:00"
+        }
+      ],
+      "note": "Euroticket je prodejní zdroj, skutečný dopravce v nabídce neuveden."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Euroticket (dopravce neuveden)",
+      "line": "000020",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/turin-caselle-airport-nv0gf",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "11:00"
+        },
+        {
+          "name": "Torino Autostazione Corso Bolzano",
+          "lat": 45.0736,
+          "lon": 7.6684,
+          "platform": "",
+          "time": "13:00"
+        }
+      ],
+      "note": "Euroticket je prodejní zdroj, skutečný dopravce v nabídce neuveden."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:14"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "14:11"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:14"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "15:11"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "17:14"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "19:11"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "11:54"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:50"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "13:54"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:50"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "14:54"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:50"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-firenze-santa-maria-novella",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "11:09"
+        },
+        {
+          "name": "Firenze Santa Maria Novella",
+          "lat": 43.77611,
+          "lon": 11.24806,
+          "platform": "",
+          "time": "13:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-firenze-santa-maria-novella",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:09"
+        },
+        {
+          "name": "Firenze Santa Maria Novella",
+          "lat": 43.77611,
+          "lon": 11.24806,
+          "platform": "",
+          "time": "14:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-firenze-santa-maria-novella",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:09"
+        },
+        {
+          "name": "Firenze Santa Maria Novella",
+          "lat": 43.77611,
+          "lon": 11.24806,
+          "platform": "",
+          "time": "15:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-firenze-santa-maria-novella",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:09"
+        },
+        {
+          "name": "Firenze Santa Maria Novella",
+          "lat": 43.77611,
+          "lon": 11.24806,
+          "platform": "",
+          "time": "16:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milan-central-station-to-firenze-santa-maria-novella",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:09"
+        },
+        {
+          "name": "Firenze Santa Maria Novella",
+          "lat": 43.77611,
+          "lon": 11.24806,
+          "platform": "",
+          "time": "17:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "GoOpti",
+      "line": "Nabídka transferu",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/milano-nord-cadorna-pb3wp",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "07:30"
+        },
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "09:00"
+        }
+      ],
+      "evidenceOnly": true,
+      "note": "Transfer na objednávku; zveřejněná nabídka neprokazuje, že vozidlo vyjede."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "GoOpti",
+      "line": "Nabídka transferu",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/milano-nord-cadorna-pb3wp",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "08:00"
+        },
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "09:30"
+        }
+      ],
+      "evidenceOnly": true,
+      "note": "Transfer na objednávku; zveřejněná nabídka neprokazuje, že vozidlo vyjede."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Centrale",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/milan-centrale-kkbic",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "07:50"
+        },
+        {
+          "name": "Milano Centrale – Via Sammartini",
+          "lat": 45.4876,
+          "lon": 9.2046,
+          "platform": "",
+          "time": "09:00"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Autostradale",
+      "line": "MXP–Centrale",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/milan-centrale-kkbic",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "08:00"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "08:10"
+        },
+        {
+          "name": "Milano Centrale – Via Sammartini",
+          "lat": 45.4876,
+          "lon": 9.2046,
+          "platform": "",
+          "time": "09:10"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "Centrale–MXP",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.fr/bus/milan/aeroport-de-milan-malpensa-w9l92",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale – Via Sammartini",
+          "lat": 45.4876,
+          "lon": 9.2046,
+          "platform": "",
+          "time": "03:40"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "04:50"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "Centrale–MXP",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.fr/bus/milan/aeroport-de-milan-malpensa-w9l92",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale – Via Sammartini",
+          "lat": 45.4876,
+          "lon": 9.2046,
+          "platform": "",
+          "time": "04:10"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:20"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "11:09"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "12:15"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:09"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "15:15"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:15"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "14:20"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "15:05"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:10"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "11:59"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "13:00"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "11:00"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:01"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "13:50"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:51"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "14:50"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:51"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "15:50"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:51"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "GoOpti",
+      "line": "Nabídka transferu",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "07:50"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "08:50"
+        }
+      ],
+      "evidenceOnly": true,
+      "note": "Transfer na objednávku; zveřejněná nabídka neprokazuje, že vozidlo vyjede."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2422",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/bergamo",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "07:45"
+        },
+        {
+          "name": "Bergamo Autostazione",
+          "lat": 45.6905,
+          "lon": 9.675,
+          "platform": "",
+          "time": "08:45"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Itabus",
+      "line": "2418",
+      "mode": "COACH",
+      "source": "https://www.omio.com/buses/milan/bergamo",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano – San Donato bus station",
+          "lat": 45.4338,
+          "lon": 9.2562,
+          "platform": "",
+          "time": "08:15"
+        },
+        {
+          "name": "Bergamo Autostazione",
+          "lat": 45.6905,
+          "lon": 9.675,
+          "platform": "",
+          "time": "09:15"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:04"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "16:00"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:04"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "17:00"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-torino-porta-nuova",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "17:04"
+        },
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "18:00"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "10:00"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "10:56"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Dopravce neuveden",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/torino-porta-nuova-to-milano-centrale",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Torino Porta Nuova",
+          "lat": 45.0625,
+          "lon": 7.67889,
+          "platform": "",
+          "time": "13:00"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:56"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Novara",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "08:10"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "09:03"
+        },
+        {
+          "name": "Novara Largo Giulio Pastore",
+          "lat": 45.44585,
+          "lon": 8.63,
+          "platform": "",
+          "time": "09:05"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Trenord",
+      "line": "Autobus 306A",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/milano-nord-cadorna-pb3wp",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "01:20"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "01:30"
+        },
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "02:15"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "FlixBus",
+      "line": "Nabídka MXP–Como",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport-mxp/como",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "07:50"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "08:00"
+        },
+        {
+          "name": "Como San Giovanni FS",
+          "lat": 45.80902,
+          "lon": 9.072796,
+          "platform": "",
+          "time": "08:45"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-malpensa-airport-t1-to-milan-central-station",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:41"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:36"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-malpensa-airport-t1-to-milan-central-station",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "13:11"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:06"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-malpensa-airport-t1-to-milan-central-station",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "13:41"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:36"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-malpensa-airport-t1-to-milan-central-station",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "14:11"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:06"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-malpensa-airport-t1-to-milan-central-station",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "14:41"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:36"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/train-times/milan-malpensa-airport-t1-to-milan-central-station",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "15:11"
+        },
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "16:06"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-malpensa-aeroporto-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:24"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "13:18"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-malpensa-aeroporto-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "12:54"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "13:48"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-malpensa-aeroporto-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:24"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "14:18"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-malpensa-aeroporto-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "13:54"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "14:48"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-malpensa-aeroporto-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:24"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "15:18"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-malpensa-aeroporto-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "14:54"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "15:48"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-centrale-to-malpensa-aeroporto-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale",
+          "lat": 45.4863,
+          "lon": 9.2047,
+          "platform": "",
+          "time": "15:24"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "16:18"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Como",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport-mxp/como",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "08:15"
+        },
+        {
+          "name": "Como San Giovanni FS",
+          "lat": 45.80902,
+          "lon": 9.072796,
+          "platform": "",
+          "time": "09:05"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Flibco",
+      "line": "MXP–Como",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport-mxp/como",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "09:45"
+        },
+        {
+          "name": "Como San Giovanni FS",
+          "lat": 45.80902,
+          "lon": 9.072796,
+          "platform": "",
+          "time": "10:35"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Terravision",
+      "line": "MXP–Centrale",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/milan-centrale-kkbic",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "07:40"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "07:50"
+        },
+        {
+          "name": "Milano Centrale – Via Sammartini",
+          "lat": 45.4876,
+          "lon": 9.2046,
+          "platform": "",
+          "time": "08:30"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Terravision",
+      "line": "MXP–Centrale",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/milan-centrale-kkbic",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "08:10"
+        },
+        {
+          "name": "Milano Centrale – Via Sammartini",
+          "lat": 45.4876,
+          "lon": 9.2046,
+          "platform": "",
+          "time": "09:00"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Terravision",
+      "line": "Centrale–MXP",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.fr/bus/milan/aeroport-de-milan-malpensa-w9l92",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale – Via Sammartini",
+          "lat": 45.4876,
+          "lon": 9.2046,
+          "platform": "",
+          "time": "03:30"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "04:10"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "04:20"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "Terravision",
+      "line": "Centrale–MXP",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.fr/bus/milan/aeroport-de-milan-malpensa-w9l92",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Centrale – Via Sammartini",
+          "lat": 45.4876,
+          "lon": 9.2046,
+          "platform": "",
+          "time": "04:30"
+        },
+        {
+          "name": "Malpensa Airport T2",
+          "lat": 45.6493,
+          "lon": 8.7211,
+          "platform": "",
+          "time": "05:10"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "05:20"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "op": "GoOpti",
+      "line": "Nabídka transferu",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan-malpensa-airport/novara-t2ge0",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "08:05"
+        },
+        {
+          "name": "Novara Piazza Garibaldi FS",
+          "lat": 45.45083,
+          "lon": 8.62528,
+          "platform": "",
+          "time": "08:50"
+        }
+      ],
+      "evidenceOnly": true,
+      "note": "Transfer na objednávku; zveřejněná nabídka neprokazuje, že vozidlo vyjede."
+    },
+    {
+      "date": "2026-12-23",
+      "op": "GoOpti",
+      "line": "Nabídka transferu",
+      "mode": "AIRPORT",
+      "source": "https://www.omio.com/buses/milan/bergamo",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Linate Airport – arrivals",
+          "lat": 45.4616,
+          "lon": 9.2763,
+          "platform": "",
+          "time": "05:35"
+        },
+        {
+          "name": "Bergamo Autostazione",
+          "lat": 45.6905,
+          "lon": 9.675,
+          "platform": "",
+          "time": "06:20"
+        }
+      ],
+      "evidenceOnly": true,
+      "note": "Transfer na objednávku; zveřejněná nabídka neprokazuje, že vozidlo vyjede."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "11:26"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "11:56"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "12:34"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "12:26"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "13:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "12:56"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "13:34"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "13:26"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "14:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "13:56"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "14:34"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "14:26"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "15:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "14:56"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "15:34"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "15:26"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "16:04"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    },
+    {
+      "date": "2026-12-29",
+      "op": "Trenord",
+      "line": "Přímý vlak",
+      "mode": "RAIL",
+      "source": "https://www.thetrainline.com/en/train-times/milano-nord-cadorna-to-milan-malpensa-airport-t1",
+      "kind": "booking",
+      "marketplace": true,
+      "stops": [
+        {
+          "name": "Milano Cadorna",
+          "lat": 45.46841,
+          "lon": 9.17552,
+          "platform": "",
+          "time": "15:56"
+        },
+        {
+          "name": "Malpensa Airport T1",
+          "lat": 45.6301,
+          "lon": 8.7128,
+          "platform": "",
+          "time": "16:34"
+        }
+      ],
+      "note": "Trainline – datovaný veřejný výpis přímých spojů; číslo vlaku nebylo zveřejněno."
+    }
+  ]
+}
