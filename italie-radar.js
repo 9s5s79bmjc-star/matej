@@ -26,7 +26,7 @@ function hitTest(point){
   const limit=Math.max(entry.kind==='station'?17:23,radius+10);
   if(distance>limit)continue;
   // Prefer a vehicle when its point overlaps a station, and GPS on a tie.
-  const rank=distance+(entry.kind==='station'?5:entry.kind==='gps'?-0.25:0);
+  const rank=distance+(entry.kind==='station'?5:entry.kind==='gps'?(distance<=4?-3:0):entry.kind==='reservation'?(distance>4?-1:1):0);
   if(rank<score){score=rank;best={marker,...entry}}
  }
  return best;
