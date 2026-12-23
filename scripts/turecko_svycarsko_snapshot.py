@@ -17,6 +17,11 @@ sources.append({'id':'cz-rail','name':'České železniční jízdní řády –
 sources.append({'id':'tr-izban-api','name':'İZBAN – oficiální API, přímé vlaky Tepeköy–Selçuk','url':'https://openapi.izmir.bel.tr/api/izban/istasyonlar','license':'İzmir Metropolitan Municipality Open Data License','zone':'Europe/Istanbul','note':'Denní plánované časy z API, nikoli GPS. Pouze ověřitelné přímé spoje.'})
 sources.append(json.loads("{\"id\":\"ch-blablabus\",\"name\":\"BlaBlaCar Bus – evropská síť, spoje se zastávkou ve Švýcarsku\",\"url\":\"https://www.data.gouv.fr/api/1/datasets/r/fd54f81f-4389-4e73-be75-491133d011c3\",\"license\":\"ODbL-1.0; BlaBlaCar Bus\",\"zone\":\"Europe/Zurich\"}"))
 sources.append(json.loads("{\"id\":\"ch-cz-coach\",\"name\":\"CIS JŘ / Oběhy – mezinárodní autobusy RegioJet, Student Agency a další české linky do Švýcarska\",\"url\":\"https://motis.obehy.cz/get-feeds/cz-jdf-filtered-gtfs.zip\",\"license\":\"CIS JŘ / Oběhy, CC0-1.0\",\"zone\":\"Europe/Prague\",\"large\":true,\"coach_filter\":true}"))
+# Additional Turkish maritime and rail sources: valid service calendar required.
+sources.extend([
+    {'id':'tr-izdeniz','name':'İZDENİZ – trajekty İzmir','url':'https://www.izdeniz.com.tr/gtfs/ship-izdeniz-gtfs.zip','license':'İzmir Metropolitan Municipality Open Data License','zone':'Europe/Istanbul'},
+    {'id':'tr-rayatlas','name':'Ray Atlas – Türkiye Demiryollar (komunitní GTFS)','url':'https://ttezer.github.io/tr-railways/gtfs/latest.zip','license':'Podmínky vydavatele a původních zdrojů','zone':'Europe/Istanbul'}
+])
 from shapely.geometry import shape, Point, LineString
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -136,7 +141,9 @@ def process(src):
     src['attribution']=list({json.dumps(x,sort_keys=True):x for x in attribution}.values())
     routes={}
     for r in rows('routes'):
-        try:m=mode(int(r['route_type']))
+        try:
+            route_type=int(r['route_type'])
+            m='ferry' if src['id'].startswith('tr-') and (route_type==4 or 1000<=route_type<1100 or 1200<=route_type<1300) else mode(route_type)
         except:continue
         if m:
             agency=agencies.get(r.get('agency_id',''),next(iter(agencies.values()),src['name']))
