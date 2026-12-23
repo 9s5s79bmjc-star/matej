@@ -20,7 +20,7 @@ const interacting=()=>moving||touching||document.hidden;
 async function breathe(){while(interacting())await new Promise(r=>setTimeout(r,60));await pause();}
 function queueDraw(){if(redrawFrame)return;redrawFrame=requestAnimationFrame(()=>{redrawFrame=0;void draw()})}
 let building=false,rebuildPending=false,feedRefresh=false,bookingRefresh=false;
-let manifest=null, all=[], active=[], selected=null,popup=null,rt=new Map(),live=new Map(),rtStatus="zpoždění jen při dostupném hlášení",loading=true,loadingFiles=new Set(),lastBuilt=0;
+let manifest=null, napManifest=null, all=[], active=[], selected=null,popup=null,rt=new Map(),live=new Map(),rtStatus="zpoždění jen při dostupném hlášení",loading=true,loadingFiles=new Set(),lastBuilt=0;
 function km(a,b){let r=Math.PI/180;return 111.2*Math.hypot(a[0]-b[0],(a[1]-b[1])*Math.cos((a[0]+b[0])/2*r))}
 // Conservative geographic guard for unsupported straight-line ground positions at MXP.
 const mxpBox=p=>Array.isArray(p)&&p[0]>=45.604&&p[0]<=45.657&&p[1]>=8.69&&p[1]<=8.76;
@@ -38,7 +38,7 @@ function airportShuttle(terminal){const night=terminal==="1"?"02:30–04:00":"02
 function cityMode(t,f){let s=(t[1]+" "+t[2]+" "+t[8]).toLowerCase(),m=t[3];if((m==="RAIL"||m==="REGIONAL_RAIL")&&/intercity notte|nightjet|euro.?night/.test(s))return "NIGHT_RAIL";if(m==="RAIL"&&/frecciarossa|frecciargento|italo/.test(s))return "HIGHSPEED_RAIL";if(m==="RAIL"&&/trenord/.test(s)&&/^s\d/i.test(t[1]))return "SUBURBAN";if((m==="BUS"||m==="COACH")&&/malpensa|linate|orio al serio|airport|aeroporto|shuttle/.test(s))return "AIRPORT";if(["flix","blabla"].includes(f.key))return "COACH";return m}
 function addFeed(f){
  if(!f||!Array.isArray(f.trips)||!Array.isArray(f.stops)||!Array.isArray(f.dates))return;
- const usable=new Set();for(const t of f.trips)for(const d of t[4]||[])if(f.dates[d])usable.add(f.dates[d]);f.serviceDates=usable;const prev=feeds.get(f.key);if(prev&&prev.source_url!==f.source_url){rt.delete(f.key);live.delete(f.key)}feeds.set(f.key,f);
+ const usable=new Set(),assetsByDate=new Map();for(const t of f.trips)for(const d of t[4]||[])if(f.dates[d]){const day=f.dates[d];usable.add(day);if(f.key==="nap"&&t[11]?.asset){if(!assetsByDate.has(day))assetsByDate.set(day,new Set());assetsByDate.get(day).add(t[11].asset)}}f.serviceDates=usable;f.assetsByDate=assetsByDate;const prev=feeds.get(f.key);if(prev&&prev.source_url!==f.source_url){rt.delete(f.key);live.delete(f.key)}feeds.set(f.key,f);
 }
 async function getJSON(url,gz=false){
  const r=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status);
@@ -495,14 +495,21 @@ async function draw(){
  }
  if(interacting()||version!==viewVersion)return;
  paint(dots,stationPixels(bounds,zoom),zoom);
- if(selected&&popup&&map.hasLayer(popup)){const v=byId.get(selected),p=v&&position(v,now);if(p&&bounds.contains(p.p))popup.setLatLng(p.p);if(v&&now-lastPopupRefresh>=12){lastPopupRefresh=now;const next=details(v,p);if(next!==lastPopupHTML){const old=popup.getElement()?.querySelector(".stops"),scroll=old?.scrollTop||0;popup.setContent(next);const list=popup.getElement()?.querySelector(".stops");if(list)list.scrollTop=scroll;lastPopupHTML=next}}}
+ if(selected&&popup&&map.hasLayer(popup)){const v=byId.get(selected),p=v&&position(v,now);if(p&&bounds.contains(p.p)&&map.getSize().x>600)popup.setLatLng(p.p);if(v&&now-lastPopupRefresh>=12){lastPopupRefresh=now;const next=details(v,p);if(next!==lastPopupHTML){const old=popup.getElement()?.querySelector(".stops"),scroll=old?.scrollTop||0;popup.setContent(next);const list=popup.getElement()?.querySelector(".stops");if(list)list.scrollTop=scroll;lastPopupHTML=next}}}
  const current=[...feeds.values()].filter(f=>f.key!=="booking"&&f.key!=="market"&&f.serviceDates.has(dateNow())),bookings=feeds.get("booking");let b=bookings?.serviceDates.has(dateNow())||feeds.get("market")?.serviceDates.has(dateNow());
- const have=current.map(f=>feedNames[f.key]||f.key);const missing=Object.keys(feedNames).filter(k=>!current.some(f=>f.key===k)).map(k=>feedNames[k]);
- const html='<strong>Milán &amp; okolí</strong><small><span style="color:#e98216">●</span> bus · <span style="color:#18a34a">●</span> dálkový · <span style="color:#e34f4f">●</span> tram · <span style="color:#a73ccc">●</span> metro · <span style="color:#1768d0">●</span> vlak · <span style="color:#008b85">●</span> letiště · <span style="color:#0891b2">●</span> loď</small><small>'+esc((have.length?have.length+" zdrojů":loading?"Načítání zdrojů…":"Oficiální JŘ nyní nedostupné")+(b?" · datované doplnění":""))+'</small><small>GPS / odhad · červený okraj zpoždění ≥ 5 min, oranžový odhad · '+esc(rtStatus)+(missing.length&&!loading?' · neúplné pokrytí':'')+'</small>';
+ const directKeys=Object.keys(feedNames).filter(k=>k!=="nap"),direct=current.filter(f=>f.key!=="nap"),missing=directKeys.filter(k=>!direct.some(f=>f.key===k));const regional=current.find(f=>f.key==="nap");
+ const regionalAssets=regional?.assetsByDate?.get(dateNow())||new Set();
+ const napTotal=napManifest?.sources?.length||0,regionalText=regional?" · NAP "+regionalAssets.size+" sad dnes":" · NAP "+(loading?"načítám":"nedostupné");
+ const napDirectFallback={movibus:"MOVIBUS",net:"NET",stav:"STAV",atm:"ATM",trenord:"TRENORD",trenitalia:"TRENITALIA",star:"STAR-MOB",brescia:"BRESCIATRASP",arriva:"ARRIVA-ITA",autoguidovie:"AUTOGUIDOVIE",varesine:"VARESINE"};
+ const substituted=missing.filter(k=>regionalAssets.has(napDirectFallback[k])),unconfirmed=missing.filter(k=>!substituted.includes(k)),hasGaps=missing.length||!regional||!napManifest||napManifest.sources?.some(x=>x.status==="unavailable");
+ const coverage="Přímé JŘ "+direct.length+"/"+directKeys.length+regionalText+(b?" · datované doplnění":"");
+ const fallbackText=!loading&&missing.length?(substituted.length?"Regionální náhrada (část): "+substituted.map(k=>feedNames[k]).join(", ")+". ":"")+(unconfirmed.length?"Bez přímých dat: "+unconfirmed.map(k=>feedNames[k]).join(", ")+".":""):"";
+ const html='<strong>Milán &amp; okolí</strong><small><span style="color:#e98216">●</span> bus · <span style="color:#18a34a">●</span> dálkový · <span style="color:#e34f4f">●</span> tram · <span style="color:#a73ccc">●</span> metro · <span style="color:#1768d0">●</span> vlak · <span style="color:#008b85">●</span> letiště · <span style="color:#0891b2">●</span> loď</small><small>'+esc(coverage)+'</small><small>GPS / odhad · červený okraj zpoždění ≥ 5 min, oranžový odhad · '+esc(rtStatus)+(hasGaps&&!loading?' · neúplné pokrytí':'')+'</small>'+(fallbackText?'<small>'+esc(fallbackText)+'</small>':'');
  if(html!==lastStatus){status.innerHTML=html;lastStatus=html}
  }finally{drawing=false;if(drawPending){drawPending=false;queueDraw()}}
 }
-map.on("popupclose",e=>{if(e.popup===popup){selected=null;popup=null;clearSelectedRoute()}});
+map.on("popupopen",()=>document.body.classList.add("details-open"));
+map.on("popupclose",e=>{document.body.classList.remove("details-open");if(e.popup===popup){selected=null;popup=null;clearSelectedRoute()}});
 map.on("movestart zoomstart",()=>{moving=true;viewVersion++;visibleHits=[]});
 map.on("moveend zoomend resize",()=>{moving=false;viewVersion++;queueDraw()});
 const mapEl=map.getContainer();
@@ -577,7 +584,7 @@ async function refreshRT(){
 }
 async function refreshFeeds(){
  if(feedRefresh)return;feedRefresh=true;loading=true;try{
- try{manifest=await getJSON("milan-data/manifest.json?v="+Math.floor(Date.now()/3600000))}catch{}
+ await Promise.allSettled([getJSON("milan-data/manifest.json?v="+Math.floor(Date.now()/3600000)).then(m=>{manifest=m}),getJSON("milan-data/nap-manifest.json?v="+Math.floor(Date.now()/3600000)).then(m=>{napManifest=m})]);
  const keys=Object.keys(feedNames);let next=0,done=0;await Promise.all(Array.from({length:3},async()=>{while(next<keys.length){await breathe();const key=keys[next++];if(!key)break;await getFeed(key);if(++done===4)void rebuild()}}));
  if(!feeds.get("flix")?.serviceDates.has(dateNow()))await fallbackFlix();
  loading=false;void rebuild();void refreshRT()

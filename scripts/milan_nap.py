@@ -180,6 +180,8 @@ def parse(body,asset,label):
         meta={"kind":"nap","source":API+str(asset)+"/checkedResource","primary":PRIMARY.get(label),"asset":label}
         trips.append([str(asset)+":"+tid,num,op,m,sorted(days),"",st,[],display_name(sj),[x[4] for x in seq],[x[0] for x in seq],meta])
     return stops,trips
+# Try larger official assets serially, never in the concurrent parsing pool.
+LARGE_ASSETS={"ATB","ATM","BRESCIATRASP","STAR-MOB","AUTOGUIDOVIE"}
 def one(item):
     asset,label=item;url=API+str(asset)+"/checkedResource"
     try:
@@ -187,10 +189,8 @@ def one(item):
         with urllib.request.urlopen(req,timeout=70) as r:
             raw=r.read(75_000_001)
         if len(raw)>75_000_000:raise ValueError("download too large")
-        # ATB's published XML was larger than the normal cap. Retry only
-        # this missing provider with a bounded larger limit, separately
-        # from other XML parsers to avoid concurrent memory pressure.
-        limit=320_000_000 if label=="ATB" else 180_000_000
+        # Large assets use the bounded larger limit and run alone.
+        limit=320_000_000 if label in LARGE_ASSETS else 180_000_000
         if raw[:2]==b"\x1f\x8b":
             with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:body=z.read(limit+1)
         else:body=raw
@@ -222,11 +222,11 @@ def main():
     except Exception:old={}
     allst=[];allt=[];manifest=[]
     # Restrict concurrency to two because this is a shared public data service.
-    # Run the larger ATB parse alone after all normal capped assets.
+    # Run larger assets sequentially after all normal capped assets.
     def results():
         failed=[]
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-            for a,n,st,tr,err in pool.map(one,[(a,n) for a,n in ASSETS.items() if n!="ATB"]):
+            for a,n,st,tr,err in pool.map(one,[(a,n) for a,n in ASSETS.items() if n not in LARGE_ASSETS]):
                 if not tr and err and any(x in err.lower() for x in ("reset","incompleteread","timed out","timeout","temporarily unavailable","remote end closed","connection aborted","connection refused")):
                     failed.append((a,n))
                 else:yield a,n,st,tr,err
@@ -235,7 +235,7 @@ def main():
             time.sleep(8)
             yield one((a,n))
         for a,n in ASSETS.items():
-            if n=="ATB":yield one((a,n))
+            if n in LARGE_ASSETS:yield one((a,n))
     for asset,label,st,tr,err in results():
         result="ok" if tr else "unavailable"
         if not tr and asset in old:st,tr=old[asset];result="retained"

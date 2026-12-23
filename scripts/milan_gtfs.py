@@ -242,7 +242,7 @@ FEEDS += [
     ("setapc","SETA Piacenza",[]),
     ("blabla","BlaBlaCar Bus · Open Database License (ODbL) 1.0",["https://drive.google.com/uc?export=download&id=1VXd01yQl2Mb67C9bkrx0P8sqNIL532_o","https://bus-api.blablacar.com/gtfs.zip"]),
     ("sncf","SNCF Voyageurs · French national transport open data",["https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip"]),
-    ("thello","Trenitalia France · Licence Ouverte",["https://thello.axelor.com/public/gtfs/gtfs.zip"]),
+    ("thello","Trenitalia France · Licence Ouverte",["https://thello.axelor.com/public/gtfs/gtfs.zip","https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81653/81653.20261222.182039.715042.zip","https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81653/81653.20261220.181121.492090.zip"]),
     ("swiss","Swiss public transport / SKI SBB CFF FFS · timetable 2027",["https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink","https://data.opentransportdata.swiss/dataset/10155d9d-5625-43a4-988c-88a69b3874ac/resource/2804b0d3-76d4-4533-bee9-5d8259c5cafd/download/gtfs_fp2027_20261219.zip"]),
     ("tep","TEP Parma",[]),
     ("atv","ATV Verona / Lake Garda",[]),
