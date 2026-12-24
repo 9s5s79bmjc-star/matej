@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dopravní radar Německa: hlášené polohy, odhady podle jízdních řádů, zastávky a rezervace.">
+<title>Německo · dopravní radar</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{font-family:system-ui,-apple-system,sans-serif;background:#e6edf2;color:#23364a}#map{background:#e6edf2;touch-action:none}#info{position:absolute;top:max(8px,env(safe-area-inset-top));left:8px;right:auto;max-width:calc(100% - 16px);z-index:500;background:#fffF;border:1px solid #d5dfe6;border-radius:12px;padding:8px 11px;box-shadow:0 2px 10px #182f4820;pointer-events:none}h1{font-size:16px;margin:0 0 4px;line-height:1.2}.legend{display:flex;flex-wrap:wrap;gap:3px 9px;font-size:11px;line-height:1.5}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:0;background:var(--c)}.dot.hollow{background:white;border:2px solid #53677b}.dot.live{border:1px solid white;box-shadow:0 0 0 1px #53677b;background:#53677b}.dot.station{width:7px;height:7px;border:1px solid #53677b;background:white}#status{font-size:11px;margin-top:3px;color:#516477;max-width:540px}.leaflet-popup-content{font-size:13px;line-height:1.45;max-height:53dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;min-width:220px}.leaflet-popup-content h2{margin:0 0 5px;font-size:17px}.leaflet-popup-content p{margin:5px 0}.leaflet-popup-content a{color:#075b9c}.muted{color:#53677b;font-size:12px}.delay{color:#b42318;font-weight:650}table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}td,th{padding:5px 3px;border-top:1px solid #e5eaf0;text-align:left}td:not(:first-child){white-space:nowrap}tr[data-trip]{cursor:pointer}tr[data-trip]:hover{background:#eaf3fa}.leaflet-control-attribution{font-size:9px!important;max-width:100%;white-space:normal}.leaflet-tooltip{font-size:11px}
+</style>
+</head>
+<body><main id="map" aria-label="Dopravní mapa Německa"></main><aside id="info"><h1>🇩🇪 Německo · dopravní radar</h1><div class="legend"><span><i class="dot" style="--c:#dc2626"></i>vlak</span><span><i class="dot" style="--c:#7c3aed"></i>noční vlak</span><span><i class="dot" style="--c:#2563eb"></i>bus</span><span><i class="dot" style="--c:#4f46e5"></i>dálkový bus</span><span><i class="dot" style="--c:#ea580c"></i>tramvaj</span><span><i class="dot" style="--c:#059669"></i>metro</span><span><i class="dot" style="--c:#0891b2"></i>trajekt</span></div><div class="legend"><span><i class="dot live"></i>hlášená poloha</span><span><i class="dot hollow"></i>odhad podle JŘ</span><span><i class="dot station"></i>zastávka</span></div><div id="status" role="status">Připojuji veřejné zdroje jízdních řádů a poloh…</div></aside>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+/* SPDX-License-Identifier: MIT — Germany radar. Source: https://github.com/9s5s79bmjc-star/matej ; contact via repository issues.
+Copyright (c) 2026 Radar contributors
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the Software), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED AS IS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+The schedule data and live feeds retain their own licenses. */
+'use strict';
+const statusEl=document.getElementById('status');
+if(!window.L){statusEl.textContent='Mapu se nepodařilo načíst. Zkontroluj připojení.';throw Error('Leaflet unavailable')}
+const map=L.map('map',{zoomControl:false,touchZoom:true,scrollWheelZoom:true,preferCanvas:true,minZoom:4,maxZoom:19,worldCopyJump:true,closePopupOnClick:true,tapTolerance:20});
+const germany=L.latLngBounds([47.15,5.5],[55.2,15.2]);
+map.setMaxBounds([[44,1],[58,21]]);
+map.fitBounds(germany,{paddingTopLeft:[8,85],paddingBottomRight:[8,10]});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://transitous.org/sources/">Transitous / DELFI</a> · <a href="https://proxy.busone.app/">BusOne</a> · <a href="https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1">Flix data ODbL</a> · <a href="https://github.com/9s5s79bmjc-star/matej/issues">Kontakt</a>'}).addTo(map);
+const renderer=L.canvas({padding:.15,tolerance:7});
+const stopLayer=L.layerGroup().addTo(map),estimateLayer=L.layerGroup().addTo(map),liveLayer=L.layerGroup().addTo(map);
+const bookers=[
+ [/flixtrain|\bflx\b|\bflx\s*\d/i,'FlixTrain','https://www.flixtrain.com/'],
+ [/flixbus|flix/i,'FlixBus','https://www.flixbus.de/'],
+ [/european sleeper|\bes\s*\d/i,'European Sleeper','https://www.europeansleeper.eu/'],
+ [/nightjet|euro.?night|\b(nj|en)\s*\d/i,'Nightjet','https://www.nightjet.com/'],
+ [/regiojet/i,'RegioJet','https://regiojet.cz/'],
+ [/leo express/i,'Leo Express','https://www.leoexpress.com/'],
+ [/eurostar/i,'Eurostar','https://www.eurostar.com/'],
+ [/sncf|\btgv\b/i,'SNCF Connect','https://www.sncf-connect.com/'],
+ [/\böbb\b|\bobb\b|railjet|\brjx?\s*\d/i,'ÖBB','https://www.oebb.at/'],
+ [/\bsbb\b|schweizerische/i,'SBB','https://www.sbb.ch/'],
+ [/\bpkp\b/i,'PKP Intercity','https://www.intercity.pl/'],
+ [/české dráhy|\bcd\b|\bčd\b/i,'České dráhy','https://www.cd.cz/'],
+ [/blablacar|blablabus/i,'BlaBlaCar Bus','https://www.blablacar.com/'],
+ [/eurolines/i,'Eurolines','https://www.eurolines.de/'],
+ [/student agency/i,'RegioJet','https://regiojet.cz/'],
+ [/\bmvg\b|münchner verkehr/i,'MVG','https://www.mvg.de/'],
+ [/\bavv\b/i,'AVV Augsburg','https://www.avv-augsburg.de/']
+];
+const colors={HIGHSPEED_RAIL:'#dc2626',LONG_DISTANCE:'#dc2626',RAIL:'#dc2626',REGIONAL_FAST_RAIL:'#dc2626',REGIONAL_RAIL:'#dc2626',SUBURBAN:'#dc2626',NIGHT_RAIL:'#7c3aed',BUS:'#2563eb',COACH:'#4f46e5',TRAM:'#ea580c',SUBWAY:'#059669',METRO:'#059669',FERRY:'#0891b2',FUNICULAR:'#0891b2',AERIAL_LIFT:'#0891b2',ODM:'#2563eb',OTHER:'#60758a'};
+const names={HIGHSPEED_RAIL:'Rychlovlak',LONG_DISTANCE:'Dálkový vlak',RAIL:'Vlak',REGIONAL_FAST_RAIL:'Regionální expres',REGIONAL_RAIL:'Regionální vlak',SUBURBAN:'S-Bahn',NIGHT_RAIL:'Noční / lůžkový vlak',BUS:'Autobus',COACH:'Dálkový autobus',TRAM:'Tramvaj',SUBWAY:'Metro',METRO:'Metro',FERRY:'Trajekt',FUNICULAR:'Pozemní lanovka',AERIAL_LIFT:'Lanovka',ODM:'Autobus na objednání',OTHER:'Druh dopravy neuveden'};
+const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const time=x=>{if(x==null||x==='')return NaN;let n=Number(x);return Number.isFinite(n)?(n<1e12?n*1000:n):Date.parse(x)};
+const fmt=x=>{let t=time(x);return Number.isFinite(t)?new Date(t).toLocaleTimeString('cs-CZ',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit'}):'—'};
+const delay=(a,b)=>{let x=time(a),y=time(b);return Number.isFinite(x)&&Number.isFinite(y)?Math.round((x-y)/60000):null};
+const delayHtml=d=>Number.isFinite(d)?'<span class="'+(d>0?'delay':'')+'">'+(d>0?'+':'')+d+' min</span>':'neznámé';
+const coord=p=>p&&p.lat!=null&&p.lon!=null&&Number.isFinite(+p.lat)&&Number.isFinite(+p.lon)?[+p.lat,+p.lon]:null;
+const label=t=>t?.displayName||t?.routeShortName||t?.route_short_name||t?.headsign||'Spoj';
+const tripId=t=>t?.tripId||t?.trip_id;
+function classify(mode,s=''){if(/nightjet|euro.?night|european sleeper|\b(nj|en)\s*\d/i.test(s))return 'NIGHT_RAIL';if(/flixbus|regiojet.*bus|fernbus/i.test(s))return 'COACH';return colors[mode]?mode:'OTHER'}
+function booking(name,mode){
+ const pick=bookers.find(v=>v[0].test(name||''));const primary=pick||(/RAIL|DISTANCE|SUBURBAN/.test(mode||'')?[/./,'Deutsche Bahn','https://int.bahn.de/']:null);
+ const link=(x)=>'<a target="_blank" rel="noopener noreferrer" href="'+x[2]+'">'+esc(x[1])+'</a>';
+ const links=primary?link(primary):'<a target="_blank" rel="noopener noreferrer" href="https://int.bahn.de/">Vyhledat spoj v DB</a>';
+ return '<p><b>Jízdenky a rezervace</b><br>'+links+' · <a href="https://www.omio.com/" target="_blank" rel="noopener noreferrer">Omio</a> · <a href="https://www.thetrainline.com/" target="_blank" rel="noopener noreferrer">Trainline</a></p><p class="muted">Dostupnost sedadel, lůžek a cena se ověřují u prodejce. Radar nevidí inventář rezervací.</p>';
+}
+async function request(url,headers={},signal){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),20000);
+ if(signal){if(signal.aborted)c.abort();else signal.addEventListener('abort',()=>c.abort(),{once:true})}
+ try{const r=await fetch(url,{headers,signal:c.signal,cache:'no-store',credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok)throw Object.assign(Error('HTTP '+r.status),{status:r.status});return await r.json()}finally{clearTimeout(timer)}
+}
+const base='https://api.transitous.org/api/';
+let apiVersion='v6';
+async function transit(path,params,signal){const q=new URLSearchParams(params);try{return await request(base+apiVersion+'/'+path+'?'+q,{},signal)}catch(e){if(e.status===404&&apiVersion==='v6'){apiVersion='v5';return request(base+apiVersion+'/'+path+'?'+q,{},signal)}throw e}}
+function viewport(){const b=map.getBounds().pad(.07);return {min:[b.getSouth(),b.getWest()].join(','),max:[b.getNorth(),b.getEast()].join(',')}}
+function within(p){return p&&map.getBounds().pad(.1).contains(p)&&p[0]>=46&&p[0]<=56&&p[1]>=4&&p[1]<=17}
+function decode(s,precision=5){if(typeof s!=='string'||!s.length)return [];let i=0,lat=0,lon=0,out=[],factor=10**precision;const read=()=>{let b,r=0,shift=0;do{if(i>=s.length||shift>30)throw Error('Invalid polyline');b=s.charCodeAt(i++)-63;if(b<0||b>63)throw Error('Invalid polyline');r|=(b&31)<<shift;shift+=5}while(b>=32);return(r&1)?~(r>>1):r>>1};try{while(i<s.length){lat+=read();lon+=read();const p=[lat/factor,lon/factor];if(Math.abs(p[0])>90||Math.abs(p[1])>180)return [];out.push(p)}}catch{return []}return out}
+function shape(segment){const p=decode(segment.polyline,5);if(p.length<2)return null;const distances=[0];for(let i=1;i<p.length;i++)distances.push(distances[i-1]+map.distance(p[i-1],p[i]));const d=distances.at(-1);if(!Number.isFinite(d)||d<0)return null;return {p,distances,d}}
+function along(s,f){const target=s.d*Math.max(0,Math.min(1,f));let lo=0,hi=s.distances.length-1;while(lo+1<hi){const m=(lo+hi)>>1;if(s.distances[m]<target)lo=m;else hi=m}const t=(target-s.distances[lo])/(s.distances[hi]-s.distances[lo]||1),a=s.p[lo],b=s.p[hi];return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
+let plan=[],planFetched=0,planState='Jízdní řády: načítám',live=[],liveState='Živé polohy: načítám',planAbort,planBusy=false,lastMove=0;
+function status(){statusEl.textContent=liveState+' · '+planState+(map.getZoom()<10?' · Přibliž mapu pro místní dopravu.':'')}
+function openPopup(at,html){return L.popup({closeButton:false,maxWidth:365,minWidth:220,autoPan:true}).setLatLng(at).setContent(html).openOn(map)}
+const tripCache=new Map();
+async function detail(id){const c=tripCache.get(id);if(c&&Date.now()-c.at<60000)return c.promise;const promise=transit('trip',{tripId:id,detailedLegs:'false',withScheduledSkippedStops:'true'});tripCache.set(id,{at:Date.now(),promise});promise.catch(()=>tripCache.delete(id));if(tripCache.size>100)tripCache.delete(tripCache.keys().next().value);return promise}
+function stopRows(stops){return '<table><thead><tr><th>Zastávka</th><th>Příj.</th><th>Odj.</th><th>Nást.</th></tr></thead><tbody>'+stops.map(s=>'<tr><td>'+esc(s.name||s.stopName||s.stopId)+(s.cancelled?' · zrušeno':'')+'</td><td>'+fmt(s.arrival??s.scheduledArrival)+'</td><td>'+fmt(s.departure??s.scheduledDeparture)+'</td><td>'+esc(s.track??s.scheduledTrack)+'</td></tr>').join('')+'</tbody></table>'}
+function estimatedDetails(z){const s=z.segment,t=z.trip,mode=z.mode,n=label(t);return '<h2>'+esc(n)+'</h2><p>'+esc(names[mode])+' · '+(s.realTime?'odhad z aktualizovaných časů':'odhad podle jízdního řádu')+'</p><p><b>'+esc(s.from?.name)+' → '+esc(s.to?.name)+'</b></p><p>Odjezd '+fmt(s.departure)+' · příjezd '+fmt(s.arrival)+'</p><p>Zpoždění: '+(s.realTime?delayHtml(delay(s.arrival,s.scheduledArrival)):'neznámé')+'</p><p>Nástupiště: '+esc(s.from?.track??s.from?.scheduledTrack)+' / '+esc(s.to?.track??s.to?.scheduledTrack)+'</p><p>Rychlost: skutečná neznámá</p>'}
+async function openEstimate(z,at){const id=tripId(z.trip);const initial=estimatedDetails(z);const pop=openPopup(at,initial+'<p class="muted">Načítám všechny zastávky…</p>'+booking(label(z.trip),z.mode));if(!id){pop.setContent(initial+booking(label(z.trip),z.mode));return}try{const data=await detail(id);if(map._popup!==pop)return;const legs=(data.legs||[]).filter(l=>!['WALK','BIKE'].includes(l.mode));let html=initial;let op='';for(const leg of legs){op=leg.agencyName||leg.agency?.name||op;html+='<p><b>'+esc(label(leg))+' '+esc(op||'')+'</b><br>'+esc(leg.from?.name)+' → '+esc(leg.to?.name)+'</p>'+stopRows([leg.from,...(leg.intermediateStops||[]),leg.to].filter(Boolean))}if(!legs.length)html+='<p class="muted">Detail zastávek zdroj neposkytl.</p>';pop.setContent(html+booking(op+' '+label(z.trip),z.mode))}catch{if(map._popup===pop)pop.setContent(initial+'<p class="muted">Detail dalších zastávek není dostupný.</p>'+booking(label(z.trip),z.mode))}}
+const estimatedMarkers=new Map();
+function mark(layer,at,color,filled,click,r=6){return L.circleMarker(at,{renderer,radius:r,weight:filled?1.5:2,color:filled?'#fff':color,fillColor:filled?color:'#fff',fillOpacity:filled?1:.75,interactive:true,bubblingMouseEvents:false}).on('click',click).addTo(layer)}
+function renderEstimates(){
+ const now=Date.now(),active=new Map();
+ if(now-planFetched<180000)for(const z of plan){const s=z.segment,a=time(s.departure),b=time(s.arrival);if(!Number.isFinite(a)||!Number.isFinite(b)||now<a||now>b||b<=a)continue;const at=along(z.shape,(now-a)/(b-a));if(!within(at))continue;const key=tripId(z.trip)||label(z.trip)+'|'+a+'|'+s.from?.name;if(active.has(key))continue;active.set(key,{...z,at})}
+ for(const [k,v] of active){let marker=estimatedMarkers.get(k);if(!marker){marker=mark(estimateLayer,v.at,colors[v.mode]||colors.OTHER,false,e=>openEstimate(marker.record,e.latlng),map.getZoom()<8?4.5:6);estimatedMarkers.set(k,marker)}marker.record=v;marker.setStyle({color:colors[v.mode]||colors.OTHER});marker.setLatLng(v.at)}
+ for(const [k,m] of estimatedMarkers)if(!active.has(k)){estimateLayer.removeLayer(m);estimatedMarkers.delete(k)}
+}
+async function fetchPlan(){
+ if(document.hidden)return;if(planAbort)planAbort.abort();const ctl=new AbortController();planAbort=ctl;planBusy=true;const now=Date.now(),z=map.getZoom();
+ try{
+  const args={...viewport(),zoom:String(Math.max(6,z)),precision:'5',startTime:new Date(now-90000).toISOString(),endTime:new Date(now+150000).toISOString()};
+  const data=await transit('map/trips',args,ctl.signal);if(ctl.signal.aborted)return;
+  if(!Array.isArray(data))throw Error('Neznámý formát');
+  plan=data.flatMap(segment=>{if(segment.mode==='AIRPLANE')return [];const sh=shape(segment);if(!sh)return [];return (segment.trips||[]).map(trip=>({segment,trip,shape:sh,mode:classify(segment.mode,label(trip))}))});planFetched=Date.now();planState='Jízdní řády: '+(plan.length?'připojeny':'bez spojů v oblasti');renderEstimates();status();
+ }catch(e){if(!ctl.signal.aborted){planState='Jízdní řády: zdroj nedostupný';status()}}finally{if(planAbort===ctl)planBusy=false}
+}
+let stopAbort,stopsKey;
+async function openStation(s,at){
+ let pop=openPopup(at,'<h2>'+esc(s.name)+'</h2><p>Načítám odjezdy…</p>');
+ try{const x=await transit('stoptimes',{stopId:s.stopId,n:'35',time:new Date().toISOString()});if(map._popup!==pop)return;const rows=x.stopTimes||[];
+ let h='<h2>'+esc(s.name)+'</h2><p>Nejbližší odjezdy · německý čas</p><table><thead><tr><th>Spoj / směr</th><th>Čas</th><th>Zp.</th><th>Nást.</th></tr></thead><tbody>';
+ h+=rows.map((r,i)=>{const a=r.place||{},d=r.realTime?delay(a.departure,a.scheduledDeparture):null;return '<tr data-trip="'+i+'"><td>'+esc(label(r))+' '+esc(r.headsign||r.tripTo?.name||'')+(r.cancelled?' · zrušeno':'')+'</td><td>'+fmt(a.departure??a.scheduledDeparture)+'</td><td>'+delayHtml(d)+'</td><td>'+esc(a.track??a.scheduledTrack)+'</td></tr>'}).join('');
+ pop.setContent(h+'</tbody></table>'+(rows.length?'':'<p>Žádné dostupné odjezdy.</p>')+'<p class="muted">Klepni na odjezd pro detail a rezervace.</p>');
+ pop.getElement()?.querySelectorAll('tr[data-trip]').forEach(tr=>tr.addEventListener('click',async ()=>{const r=rows[Number(tr.dataset.trip)];if(!tripId(r))return;const p=openPopup(at,'<h2>'+esc(label(r))+'</h2><p>Načítám spoj…</p>');try{const d=await detail(tripId(r));if(map._popup!==p)return;let h='<h2>'+esc(label(r))+'</h2>';let op='';for(let l of d.legs||[]){op=l.agencyName||op;h+='<p>'+esc(op)+' · '+esc(l.from?.name)+' → '+esc(l.to?.name)+'</p>'+stopRows([l.from,...(l.intermediateStops||[]),l.to].filter(Boolean))}p.setContent(h+booking(op+' '+label(r),r.mode))}catch{if(map._popup===p)p.setContent('<h2>'+esc(label(r))+'</h2><p>Detail není dostupný.</p>'+booking(label(r),r.mode))}}));
+ }catch{if(map._popup===pop)pop.setContent('<h2>'+esc(s.name)+'</h2><p>Odjezdy nejsou právě dostupné.</p><a href="https://int.bahn.de/" target="_blank" rel="noopener noreferrer">Vyhledat v DB</a>')}
+}
+async function fetchStops(){
+ if(stopAbort)stopAbort.abort();if(map.getZoom()<11){stopLayer.clearLayers();stopsKey=null;return}const v=viewport(),key=v.min+'|'+v.max;if(key===stopsKey)return;
+ const ctl=new AbortController();stopAbort=ctl;
+ try{const data=await transit('map/stops',{...v,grouped:'true'},ctl.signal);if(ctl.signal.aborted)return;stopLayer.clearLayers();stopsKey=key;for(const s of Array.isArray(data)?data:[]){const p=coord(s);if(!s.stopId||!within(p))continue;mark(stopLayer,p,'#62778a',false,e=>openStation(s,e.latlng),3.2)}}catch{}
+}
+const boBase='https://proxy.busone.app/',headers={'X-BusOne-Client':'Matej Germany radar 1.0; https://github.com/9s5s79bmjc-star/matej/issues','X-BusOne-Use':'personal'};
+const liveSources=[{id:'deutschebahn',title:'Deutsche Bahn',mode:'RAIL'},{id:'mvg',title:'MVG München',mode:'OTHER',center:[48.14,11.58]},{id:'avv',title:'AVV Augsburg',mode:'OTHER',center:[48.37,10.89]}];
+const liveMarkers=new Map(),tuCache=new Map();let liveBusy=false;
+function normalizer(data,source){return (data.entity||[]).flatMap(e=>{
+ const v=e.vehicle,p=v?.position;if(!p||p.latitude==null||p.longitude==null)return [];
+ const lat=+p.latitude,lon=+p.longitude,stamp=time(v.timestamp??data.header?.timestamp);
+ if(!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(stamp)||Date.now()-stamp>180000||stamp>Date.now()+60000||lat<46||lat>56||lon<4||lon>17)return [];
+ const t=v.trip||{},rail=v.busone_rail||v.busoneRail||{},line=rail.line||{},lineName=typeof line==='string'?line:[line.category,line.name,line.number].filter(Boolean).join(' ');
+ const name=lineName||v.vehicle?.label||v.vehicle?.id||tripId(t)||e.id||source.title;
+ const route=t.routeId||t.route_id||'',mt=source.mode==='OTHER'?(/tram/i.test(route+' '+name)?'TRAM':/^(U\d+|U-Bahn)/i.test(name)?'SUBWAY':/bus/i.test(route+' '+name)?'BUS':'OTHER'):source.mode;
+ return [{source,key:source.id+':'+(e.id||v.vehicle?.id||tripId(t)),trip:tripId(t),name,mode:classify(mt,name),at:[lat,lon],stamp,speed:p.speed==null?null:Math.round(Number(p.speed)*3.6),rail,stop:v.stopId||v.stop_id,route}]
+ })}
+async function getTU(source){const c=tuCache.get(source.id);if(c&&Date.now()-c.at<60000)return c.promise;const promise=request(boBase+source.id+'/gtfs-rt/trip-updates.json',headers);tuCache.set(source.id,{at:Date.now(),promise});promise.catch(()=>tuCache.delete(source.id));return promise}
+function liveDetails(z,update){
+ const r=z.rail,g=(r.groups||[])[0]||{},d=Number(update?.delay),stops=update?.stopTimeUpdate||update?.stop_time_update||[];
+ let h='<h2>'+esc(z.name)+'</h2><p><b>'+esc(z.source.title)+'</b> · '+esc(names[z.mode])+'</p><p>Hlášená poloha '+fmt(z.stamp)+' · rychlost '+(Number.isFinite(z.speed)?z.speed+' km/h':'neznámá')+'</p>';
+ if(g.origin?.name||g.destination?.name)h+='<p>'+esc(g.origin?.name)+' → '+esc(g.destination?.name)+'</p>';
+ if(r.station_name||r.stationName)h+='<p>Zaznamenaná stanice: '+esc(r.station_name||r.stationName)+' · '+fmt(r.expected_at||r.scheduled_at)+' · nástupiště '+esc(r.platform||r.scheduled_platform)+'</p>';
+ h+='<p>Odhad zpoždění: '+delayHtml(update?.delay!=null&&Number.isFinite(d)?Math.round(d/60):delay(r.expected_at,r.scheduled_at))+'</p>';
+ if(g.model)h+='<p>Typ vozidla: '+esc(g.model)+'</p>';
+ if(stops.length)h+='<table><thead><tr><th>Zastávka / ID</th><th>Příj.</th><th>Odj.</th></tr></thead><tbody>'+stops.slice(0,40).map(s=>'<tr><td>'+esc(s.stopName||s.stop_name||s.stopId||s.stop_id)+'</td><td>'+fmt(s.arrival?.time)+'</td><td>'+fmt(s.departure?.time)+'</td></tr>').join('')+'</tbody></table><p class="muted">Nejsou-li k dispozici názvy, zdroj posílá pouze identifikátory zastávek.</p>';
+ return h+booking(z.source.title+' '+z.name,z.mode)+'<p class="muted">Zdroj: BusOne. Zpoždění může být prognóza.</p>'
+}
+async function openLive(z,at){let p=openPopup(at,liveDetails(z));if(!z.trip)return;try{const x=await getTU(z.source),u=(x.entity||[]).map(e=>e.tripUpdate||e.trip_update).find(u=>tripId(u?.trip)===z.trip);if(map._popup===p&&u)p.setContent(liveDetails(z,u))}catch{}}
+function renderLive(){const keep=new Set();for(const z of live){if(Date.now()-z.stamp>180000||!within(z.at))continue;keep.add(z.key);let m=liveMarkers.get(z.key);if(!m){m=mark(liveLayer,z.at,colors[z.mode]||colors.OTHER,true,e=>openLive(m.record,e.latlng),6.5);liveMarkers.set(z.key,m)}m.record=z;m.setLatLng(z.at);m.setStyle({fillColor:colors[z.mode]||colors.OTHER});m.bringToFront()}for(const[k,m]of liveMarkers)if(!keep.has(k)){liveLayer.removeLayer(m);liveMarkers.delete(k)}}
+async function fetchLive(){if(liveBusy||document.hidden)return;liveBusy=true;try{let src=liveSources.filter(s=>!s.center||map.getBounds().pad(.3).contains(s.center));let result=await Promise.allSettled(src.map(async s=>normalizer(await request(boBase+s.id+'/gtfs-rt/vehicle-positions.json',headers),s)));live=result.flatMap(r=>r.status==='fulfilled'?r.value:[]);liveState='Živé polohy: '+(result.some(r=>r.status==='fulfilled')?'připojeno (dle pokrytí)':'zdroj nedostupný');renderLive();status()}finally{liveBusy=false}}
+let debounce;
+map.on('moveend',()=>{lastMove=Date.now();renderEstimates();renderLive();clearTimeout(debounce);debounce=setTimeout(()=>{fetchPlan();fetchStops();fetchLive()},900)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){fetchPlan();fetchStops();fetchLive()}});
+fetchPlan();fetchStops();fetchLive();
+setInterval(()=>{if(!document.hidden){renderEstimates();renderLive()}},1500);
+setInterval(()=>{if(!document.hidden&&!planBusy&&Date.now()-lastMove>2500)fetchPlan()},90000);
+setInterval(fetchLive,30000);
+</script>
+</body></html>
