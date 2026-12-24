@@ -336,6 +336,30 @@ function atDist(shape,d){
  while(hi-lo>1){let x=(lo+hi)>>1;if(shape[x][2]<d)lo=x;else hi=x;}
  let a=shape[lo],b=shape[hi],q=(d-a[2])/Math.max(1e-10,b[2]-a[2]);return [a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q];
 }
+// Keep published distance references and raw GPS intact. Only round sparse city tram corners.
+const tramCurves=new WeakMap();
+function displayShape(v){
+ const sh=v.f.shapes?.[v.t[5]];
+ if(v.mode!=="TRAM"||!String(v.t[5]).startsWith("comune:")||!sh||sh.length<3)return sh;
+ if(tramCurves.has(sh))return tramCurves.get(sh);
+ const out=[sh[0]],mix=(a,b,t)=>[0,1,2].map(k=>a[k]+(b[k]-a[k])*t);
+ for(let i=1;i<sh.length-1;i++){
+  const a=sh[i-1],b=sh[i],c=sh[i+1],u=km(a,b),w=km(b,c);
+  if(u>=.012&&w>=.012&&a[2]<b[2]&&b[2]<c[2]){
+   const cos=(km(a,c)**2-u*u-w*w)/(2*u*w);
+   if(cos<.87&&cos>-.5){
+    const trim=Math.min(.016,.4*u,.4*w),p=mix(b,a,trim/u),q=mix(b,c,trim/w);
+    for(let j=0;j<=10;j++){
+     const t=j/10;
+     out.push(mix(mix(p,b,t),mix(b,q,t),t));
+    }
+    continue;
+   }
+  }
+  out.push(b);
+ }
+ out.push(sh.at(-1));tramCurves.set(sh,out);return out;
+}
 // Reject missing or mismatched tram stop references before interpolating.
 function tramSegmentOK(sh,left,right,a,b){
  const start=left[3],end=right[3];
@@ -344,7 +368,7 @@ function tramSegmentOK(sh,left,right,a,b){
  km(atDist(sh,start),a.slice(1,3))<=.15&&km(atDist(sh,end),b.slice(1,3))<=.15;
 }
 function scheduledPosition(v,now){
- const s=v.t[6],f=v.f,sh=f.shapes?.[v.t[5]],first=timing(v,0),last=timing(v,s.length-1);
+ const s=v.t[6],f=v.f,sh=displayShape(v),first=timing(v,0),last=timing(v,s.length-1);
  if(first[2]==="cancelled"||now<first[1]||now>last[0])return null;
  for(let i=1;i<s.length;i++){
   const a=f.stops[s[i-1][0]],b=f.stops[s[i][0]],ta=timing(v,i-1),tb=timing(v,i);
@@ -387,7 +411,7 @@ const routeLayer=L.layerGroup().addTo(map),roadRouteCache=new Map();
 let routeSelection=null,routeDescription="",routeRequest=0,lastRoadRequest=0;
 function routePoints(v){
  const ss=v.t[6],f=v.f,stops=ss.map(s=>f.stops[s[0]]?.slice(1,3)).filter(p=>p&&p.length===2&&p.every(Number.isFinite));
- const sh=f.shapes?.[v.t[5]],d0=ss[0]?.[3],d1=ss.at(-1)?.[3];
+ const sh=displayShape(v),d0=ss[0]?.[3],d1=ss.at(-1)?.[3];
  if(sh?.length>=2&&stops.length>=2){
   let points=null;
   if(v.mode==="TRAM"&&ss.some((s,i)=>i&&!tramSegmentOK(sh,ss[i-1],s,f.stops[ss[i-1][0]],f.stops[s[0]])))return {stops,points:[],kind:"unavailable"};
@@ -407,7 +431,7 @@ function drawSelectedRoute(v,data){
   L.polyline(data.points,{smoothFactor:v.mode==="TRAM"?0:1,pane:"selectedRoute",interactive:false,color,weight:4,opacity:.94,dashArray:dash,lineCap:"round"}).addTo(routeLayer);
  }
  for(let i=0;i<data.stops.length;i++)L.circleMarker(data.stops[i],{pane:"selectedRoute",interactive:false,radius:i===0||i===data.stops.length-1?5:3,color,fillColor:"#fff",fillOpacity:1,weight:2}).addTo(routeLayer);
- routeDescription=data.kind==="municipal"?"Trasa: oficiální geometrie Comune di Milano / AMAT (CC BY 4.0)":data.kind==="unavailable"?"Trasa: přesná geometrie nedostupná – pouze zastávky":data.kind==="published"?"Trasa: publikovaná geometrie":data.kind==="road"?"Trasa: odhad po silnicích (OSRM) – skutečná trasa se může lišit":"Trasa: orientační spojení známých zastávek (bez geometrie)";
+ routeDescription=data.kind==="municipal"?"Trasa: Comune di Milano / AMAT (CC BY 4.0)"+(v.mode==="TRAM"?" · oblouky přibližné":""):data.kind==="unavailable"?"Trasa: přesná geometrie nedostupná – pouze zastávky":data.kind==="published"?"Trasa: publikovaná geometrie":data.kind==="road"?"Trasa: odhad po silnicích (OSRM) – skutečná trasa se může lišit":"Trasa: orientační spojení známých zastávek (bez geometrie)";
 }
 async function selectRoute(v){
  clearSelectedRoute();routeSelection=v.id;const token=routeRequest,data=routePoints(v);drawSelectedRoute(v,data);
@@ -430,7 +454,7 @@ function popupWidth(){return Math.max(175,Math.min(330,map.getSize().x-58))}
 function details(v,p){
  const {t,f}=v,ss=t[6],a=f.stops[ss[0][0]],b=f.stops[ss.at(-1)[0]],meta=t[11],info=delayInfo(v,p),delay=delayText(info);
  const mode=labels[v.mode]||v.mode,source=meta?.kind==="nap"?"CCISS / Regione Lombardia · "+meta.asset:meta?.source?String(meta.source):f.source,link=safeLink(meta?.source||f.source_url);
- return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(meta?.fullStopTimes?.[0]?.[0]||a[0])+' → '+esc(meta?.fullStopTimes?.at(-1)?.[0]||b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(v.offerOnly?(meta?.note?.includes("Vánoční veřejný výpis")?'neověřený vánoční výpis – bez polohy':'nabídka na objednávku – bez polohy'):v.referenceOnly?'veřejný výpis – více odpovídajících vozidel':p?.observed?(p.gps?'GPS hlášená dopravcem':'poloha hlášená zdrojem, GPS nepotvrzena'):p?(v.uncertain?'odhad podle zveřejněného intervalu':'odhad podle JŘ'):'nedostupná – bez tečky')+'</b>'+(!v.offerOnly&&!v.referenceOnly&&p&&!p.observed?(p?.shape?(String(t[5]).startsWith("comune:")?' po oficiální geometrii města':' po publikované geometrii'):(p.speed===0?' u zastávky':' mezi známými zastávkami')):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: <b>'+esc(delay)+'</b>'+(info?.kind==="corridor"?'<br><small>Podklad: '+esc(info.sources.join(", "))+(info.count>1?' · rozpětí '+esc(minuteDelay(info.min))+' až '+esc(minuteDelay(info.max)):'')+'. Nejde o zpoždění tohoto vozidla; jeho časy v seznamu zůstávají podle JŘ.</small>':info?.kind==="gps"?'<br><small>Porovnání okamžiku posledního GPS hlášení u zastávky s jízdním řádem; nejedná se o hlášený čas příjezdu.</small>':info?.kind==="gpsShape"?'<br><small>Odhad podle GPS na publikované trase a plánovaného času mezi zastávkami. Nejde o hlášení dopravce.</small>':!info&&corridorRoad(v)?'<br><small>Odhad se objeví, až bude dostupný čerstvý srovnatelný spoj nebo GPS.</small>':'')+'</p>'+(routeSelection===v.id&&routeDescription?'<p class="routeinfo"><b>'+esc(routeDescription)+'</b>'+(routeDescription.includes("Comune di Milano")?' · <a href="https://dati.comune.milano.it/dataset/ds538_atm-percorsi-linee-di-superficie-urbane" target="_blank" rel="noopener">DS538</a> · <a href="https://dati.comune.milano.it/dataset/5d24ff16-26c7-4f3a-98dd-b5b8f0b65003/resource/df024fd8-9c4e-4e22-a39e-7e91295b7a7b" target="_blank" rel="noopener">DS539</a>':routeDescription.includes("OSRM")?' · <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Opravit mapu</a>':'')+'</p>':'')+'<ul class="stops">'+(meta?.fullStopTimes?.length?meta.fullStopTimes.map(([name,time])=>'<li><span>'+esc(name)+'</span><time>'+esc(time)+'</time></li>'):ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+(v.uncertain||(meta?.estimatedArrival&&i===ss.length-1)||meta?.estimatedStops?.includes(i)?'≈ ':'')+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'})).join("")+'</ul><p class="muted">'+(v.uncertain?"Intervalový provoz: časy a poloha jsou orientační, nikoli potvrzené odjezdy či GPS. ":"")+(meta?.estimatedArrival?"Čas příjezdu je odhad z běžné délky jízdy zveřejněné dopravcem. ":"")+((f.key==="booking"||f.key==="market")?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+(meta?.estimatedStops?.length?"Časy s ≈ jsou odhady. ":"")+(v.possibleOverlap?"Možná shoda s jiným spojem; tato tečka je odhad podle zveřejněných časů. ":"")+(meta?.note?esc(meta.note)+" ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+[...new Set([...(meta?.additionalSources||[]),...(v.marketSources||[])])].map(u=>safeLink(u)).filter(Boolean).map(u=>' · <a rel="noopener" target="_blank" href="'+esc(u)+'">'+(u.includes("thetrainline.com")?"Trainline":u.includes("omio.")?"Omio":u.includes("rome2rio.com")?"Rome2Rio":u.includes("busmaps.com")?"BusMaps":"Další zdroj")+'</a>').join('')+'</p>';
+ return '<h3>'+esc(t[2])+' · '+esc(t[1])+'</h3><b>'+esc(meta?.fullStopTimes?.[0]?.[0]||a[0])+' → '+esc(meta?.fullStopTimes?.at(-1)?.[0]||b[0])+'</b><p>'+esc(mode)+' · '+(meta?.kind==="booking"?"datovaný výpis prodeje":meta?.kind==="published"?"zveřejněný jízdní řád":meta?.kind==="nap"?"oficiální jízdní řád NeTEx":"jízdní řád GTFS")+'</p><p>Poloha: <b>'+(v.offerOnly?(meta?.note?.includes("Vánoční veřejný výpis")?'neověřený vánoční výpis – bez polohy':'nabídka na objednávku – bez polohy'):v.referenceOnly?'veřejný výpis – více odpovídajících vozidel':p?.observed?(p.gps?'GPS hlášená dopravcem':'poloha hlášená zdrojem, GPS nepotvrzena'):p?(v.uncertain?'odhad podle zveřejněného intervalu':'odhad podle JŘ'):'nedostupná – bez tečky')+'</b>'+(!v.offerOnly&&!v.referenceOnly&&p&&!p.observed?(p?.shape?(String(t[5]).startsWith("comune:")?(v.mode==='TRAM'?' po trase města s odhadnutými oblouky':' po oficiální geometrii města'):' po publikované geometrii'):(p.speed===0?' u zastávky':' mezi známými zastávkami')):'')+'<br>Rychlost: '+(p&&Number.isFinite(p.speed)?esc(p.speed)+" km/h"+(p.observed?" (hlášená)":" (odhad)"):"neznámá")+'<br>Zpoždění: <b>'+esc(delay)+'</b>'+(info?.kind==="corridor"?'<br><small>Podklad: '+esc(info.sources.join(", "))+(info.count>1?' · rozpětí '+esc(minuteDelay(info.min))+' až '+esc(minuteDelay(info.max)):'')+'. Nejde o zpoždění tohoto vozidla; jeho časy v seznamu zůstávají podle JŘ.</small>':info?.kind==="gps"?'<br><small>Porovnání okamžiku posledního GPS hlášení u zastávky s jízdním řádem; nejedná se o hlášený čas příjezdu.</small>':info?.kind==="gpsShape"?'<br><small>Odhad podle GPS na publikované trase a plánovaného času mezi zastávkami. Nejde o hlášení dopravce.</small>':!info&&corridorRoad(v)?'<br><small>Odhad se objeví, až bude dostupný čerstvý srovnatelný spoj nebo GPS.</small>':'')+'</p>'+(routeSelection===v.id&&routeDescription?'<p class="routeinfo"><b>'+esc(routeDescription)+'</b>'+(routeDescription.includes("Comune di Milano")?' · <a href="https://dati.comune.milano.it/dataset/ds538_atm-percorsi-linee-di-superficie-urbane" target="_blank" rel="noopener">DS538</a> · <a href="https://dati.comune.milano.it/dataset/5d24ff16-26c7-4f3a-98dd-b5b8f0b65003/resource/df024fd8-9c4e-4e22-a39e-7e91295b7a7b" target="_blank" rel="noopener">DS539</a>':routeDescription.includes("OSRM")?' · <a href="https://project-osrm.org/" target="_blank" rel="noopener">OSRM</a> · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Opravit mapu</a>':'')+'</p>':'')+'<ul class="stops">'+(meta?.fullStopTimes?.length?meta.fullStopTimes.map(([name,time])=>'<li><span>'+esc(name)+'</span><time>'+esc(time)+'</time></li>'):ss.map((s,i)=>{const st=f.stops[s[0]],time=timing(v,i),plat=st[3];return '<li class="'+(p?.i===i?"next":"")+'"><span>'+esc(st[0])+(plat?'<br><small>Nástupiště / stanoviště: '+esc(plat)+'</small>':'')+'</span><time>'+(v.uncertain||(meta?.estimatedArrival&&i===ss.length-1)||meta?.estimatedStops?.includes(i)?'≈ ':'')+esc(tm(v.epoch+s[1]))+(s[2]!==s[1]?' / '+esc(tm(v.epoch+s[2])):'')+(Number.isFinite(time[2])&&time[2]!==0?'<br>→ '+esc(tm(time[1])):'')+'</time></li>'})).join("")+'</ul><p class="muted">'+(v.uncertain?"Intervalový provoz: časy a poloha jsou orientační, nikoli potvrzené odjezdy či GPS. ":"")+(meta?.estimatedArrival?"Čas příjezdu je odhad z běžné délky jízdy zveřejněné dopravcem. ":"")+((f.key==="booking"||f.key==="market")?"Pouze doložené zastávky; neprokazuje aktuální provoz ani volná místa. Souřadnice zastávek přibližné. ":"")+(meta?.estimatedStops?.length?"Časy s ≈ jsou odhady. ":"")+(v.possibleOverlap?"Možná shoda s jiným spojem; tato tečka je odhad podle zveřejněných časů. ":"")+(meta?.note?esc(meta.note)+" ":"")+'Zdroj: '+(link?'<a rel="noopener" target="_blank" href="'+esc(link)+'">'+esc(source)+'</a>':esc(source))+[...new Set([...(meta?.additionalSources||[]),...(v.marketSources||[])])].map(u=>safeLink(u)).filter(Boolean).map(u=>' · <a rel="noopener" target="_blank" href="'+esc(u)+'">'+(u.includes("thetrainline.com")?"Trainline":u.includes("omio.")?"Omio":u.includes("rome2rio.com")?"Rome2Rio":u.includes("busmaps.com")?"BusMaps":"Další zdroj")+'</a>').join('')+'</p>';
 }
 let lastPopupRefresh=0,lastPopupHTML="";
 function showVehicle(v,p,anchor){
