@@ -336,12 +336,20 @@ function atDist(shape,d){
  while(hi-lo>1){let x=(lo+hi)>>1;if(shape[x][2]<d)lo=x;else hi=x;}
  let a=shape[lo],b=shape[hi],q=(d-a[2])/Math.max(1e-10,b[2]-a[2]);return [a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q];
 }
+// Reject missing or mismatched tram stop references before interpolating.
+function tramSegmentOK(sh,left,right,a,b){
+ const start=left[3],end=right[3];
+ return a&&b&&sh?.length>=2&&Number.isFinite(start)&&Number.isFinite(end)&&end>start&&
+ start>=sh[0][2]&&end<=sh.at(-1)[2]+1e-6&&
+ km(atDist(sh,start),a.slice(1,3))<=.15&&km(atDist(sh,end),b.slice(1,3))<=.15;
+}
 function scheduledPosition(v,now){
  const s=v.t[6],f=v.f,sh=f.shapes?.[v.t[5]],first=timing(v,0),last=timing(v,s.length-1);
  if(first[2]==="cancelled"||now<first[1]||now>last[0])return null;
  for(let i=1;i<s.length;i++){
   const a=f.stops[s[i-1][0]],b=f.stops[s[i][0]],ta=timing(v,i-1),tb=timing(v,i);
   if(now<=Math.max(ta[1],tb[0])){
+   if(v.mode==="TRAM"&&!tramSegmentOK(sh,s[i-1],s[i],a,b))return null;
    let duration=Math.max(1,tb[0]-ta[1]),q=Math.max(0,Math.min(1,(now-ta[1])/duration)),p,dist,shapeUsed=false;
    if(sh?.length>=2&&Number.isFinite(s[i-1][3])&&Number.isFinite(s[i][3])&&s[i][3]>=s[i-1][3]){
      dist=s[i][3]-s[i-1][3];p=atDist(sh,s[i-1][3]+q*dist);shapeUsed=true;
@@ -350,7 +358,7 @@ function scheduledPosition(v,now){
    }
    if(!p){
     // Do not move ATM vehicles through buildings if the route geometry is missing.
-    if(f.key==="atm"&&["TRAM","SUBWAY","BUS","TROLLEY"].includes(v.mode))return null;
+    if(v.mode==="TRAM"||(f.key==="atm"&&["SUBWAY","BUS","TROLLEY"].includes(v.mode)))return null;
     dist=km(a.slice(1,3),b.slice(1,3));p=[a[1]+(b[1]-a[1])*q,a[2]+(b[2]-a[2])*q]
    }
    if(!safeMxpEstimate(v,p,a,b,shapeUsed))return null;
@@ -382,20 +390,21 @@ function routePoints(v){
  const sh=f.shapes?.[v.t[5]],d0=ss[0]?.[3],d1=ss.at(-1)?.[3];
  if(sh?.length>=2&&stops.length>=2){
   let points=null;
+  if(v.mode==="TRAM"&&ss.some((s,i)=>i&&!tramSegmentOK(sh,ss[i-1],s,f.stops[ss[i-1][0]],f.stops[s[0]])))return {stops,points:[],kind:"unavailable"};
   if(Number.isFinite(d0)&&Number.isFinite(d1)&&d1>d0&&d0>=sh[0][2]&&d1<=sh.at(-1)[2]+1e-6){
    points=[atDist(sh,d0),...sh.filter(x=>x[2]>d0&&x[2]<d1).map(x=>x.slice(0,2)),atDist(sh,d1)];
   }else if(km(sh[0],stops[0])<.8&&km(sh.at(-1),stops.at(-1))<.8)points=sh.map(x=>x.slice(0,2));
   if(points?.length>1&&points.every(p=>p.every(Number.isFinite))&&km(points[0],stops[0])<.8&&km(points.at(-1),stops.at(-1))<.8)return {stops,points,kind:String(v.t[5]).startsWith("comune:")?"municipal":"published"};
  }
- if(f.key==="atm"&&["TRAM","SUBWAY","BUS","TROLLEY"].includes(v.mode))return {stops,points:[],kind:"unavailable"};
+ if(v.mode==="TRAM"||(f.key==="atm"&&["SUBWAY","BUS","TROLLEY"].includes(v.mode)))return {stops,points:[],kind:"unavailable"};
  return {stops,points:stops,kind:"schematic"};
 }
 function clearSelectedRoute(){routeRequest++;routeSelection=null;routeDescription="";routeLayer.clearLayers()}
 function drawSelectedRoute(v,data){
  routeLayer.clearLayers();const color=colors[v.mode]||colors.OTHER,dash=["published","municipal"].includes(data.kind)?null:data.kind==="road"?"8 5":"3 7";
  if(data.points.length>=2){
-  L.polyline(data.points,{pane:"selectedRoute",interactive:false,color:"#fff",weight:8,opacity:.88,lineCap:"round"}).addTo(routeLayer);
-  L.polyline(data.points,{pane:"selectedRoute",interactive:false,color,weight:4,opacity:.94,dashArray:dash,lineCap:"round"}).addTo(routeLayer);
+  L.polyline(data.points,{smoothFactor:v.mode==="TRAM"?0:1,pane:"selectedRoute",interactive:false,color:"#fff",weight:8,opacity:.88,lineCap:"round"}).addTo(routeLayer);
+  L.polyline(data.points,{smoothFactor:v.mode==="TRAM"?0:1,pane:"selectedRoute",interactive:false,color,weight:4,opacity:.94,dashArray:dash,lineCap:"round"}).addTo(routeLayer);
  }
  for(let i=0;i<data.stops.length;i++)L.circleMarker(data.stops[i],{pane:"selectedRoute",interactive:false,radius:i===0||i===data.stops.length-1?5:3,color,fillColor:"#fff",fillOpacity:1,weight:2}).addTo(routeLayer);
  routeDescription=data.kind==="municipal"?"Trasa: oficiální geometrie Comune di Milano / AMAT (CC BY 4.0)":data.kind==="unavailable"?"Trasa: přesná geometrie nedostupná – pouze zastávky":data.kind==="published"?"Trasa: publikovaná geometrie":data.kind==="road"?"Trasa: odhad po silnicích (OSRM) – skutečná trasa se může lišit":"Trasa: orientační spojení známých zastávek (bez geometrie)";
