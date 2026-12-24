@@ -87,11 +87,12 @@ async function detail(id){const c=tripCache.get(id);if(c&&Date.now()-c.at<60000)
 function stopRows(stops){return '<table><thead><tr><th>Zastávka</th><th>Příj.</th><th>Odj.</th><th>Nást.</th></tr></thead><tbody>'+stops.map(s=>'<tr><td>'+esc(s.name||s.stopName||s.stopId)+(s.cancelled?' · zrušeno':'')+'</td><td>'+fmt(s.arrival??s.scheduledArrival)+'</td><td>'+fmt(s.departure??s.scheduledDeparture)+'</td><td>'+esc(s.track??s.scheduledTrack)+'</td></tr>').join('')+'</tbody></table>'}
 function estimatedDetails(z){const s=z.segment,t=z.trip,mode=z.mode,n=label(t);return '<h2>'+esc(n)+'</h2><p>'+esc(names[mode])+' · '+(s.realTime?'odhad z aktualizovaných časů':'odhad podle jízdního řádu')+(reserveMode(mode,n)?' · dálkový / rezervační JŘ, prodej ověř u dopravce':'')+'</p><p><b>'+esc(s.from?.name)+' → '+esc(s.to?.name)+'</b></p><p>Odjezd '+fmt(s.departure)+' · příjezd '+fmt(s.arrival)+'</p><p>Zpoždění: '+(s.realTime?delayHtml(delay(s.arrival,s.scheduledArrival)):'neznámé')+'</p><p>Nástupiště: '+esc(s.from?.track??s.from?.scheduledTrack)+' / '+esc(s.to?.track??s.to?.scheduledTrack)+'</p><p>Rychlost: skutečná neznámá</p>'}
 async function openEstimate(z,at){const id=tripId(z.trip);const initial=estimatedDetails(z);const pop=openPopup(at,initial+'<p class="muted">Načítám všechny zastávky…</p>'+booking(label(z.trip),z.mode));if(!id){pop.setContent(initial+booking(label(z.trip),z.mode));return}try{const data=await detail(id);if(map._popup!==pop)return;const legs=(data.legs||[]).filter(l=>!['WALK','BIKE'].includes(l.mode));let html=initial;let op='';for(const leg of legs){op=leg.agencyName||leg.agency?.name||op;html+='<p><b>'+esc(label(leg))+' '+esc(op||'')+'</b><br>'+esc(leg.from?.name)+' → '+esc(leg.to?.name)+'</p>'+stopRows([leg.from,...(leg.intermediateStops||[]),leg.to].filter(Boolean))}if(!legs.length)html+='<p class="muted">Detail zastávek zdroj neposkytl.</p>';pop.setContent(html+booking(op+' '+label(z.trip),z.mode))}catch{if(map._popup===pop)pop.setContent(initial+'<p class="muted">Detail dalších zastávek není dostupný.</p>'+booking(label(z.trip),z.mode))}}
-const estimatedMarkers=new Map();
+const estimatedMarkers=new Map(),reservationIds={flix:new Set(),rj:new Set()};
+function exactBookingTrip(id){if(typeof id!=='string')return false;for(const ids of Object.values(reservationIds)){if(ids.has(id))return true;for(const v of ids){if(v.length<=10)continue;const i=id.indexOf(v),end=i+v.length;if(i>=0&&(i===0||'|_:; '.includes(id[i-1]))&&(end===id.length||'|_:; '.includes(id[end])))return true}}return false}
 function mark(layer,at,color,filled,click,r=6){return L.circleMarker(at,{renderer,radius:r,weight:filled?1.5:2,color:filled?'#fff':color,fillColor:filled?color:'#fff',fillOpacity:filled?1:.75,interactive:true,bubblingMouseEvents:false}).on('click',click).addTo(layer)}
 function renderEstimates(){
  const now=Date.now(),active=new Map();
- if(now-planFetched<180000)for(const z of plan){const s=z.segment,a=time(s.departure),b=time(s.arrival);if(!Number.isFinite(a)||!Number.isFinite(b)||now<a||now>b||b<=a)continue;const at=along(z.shape,(now-a)/(b-a));if(!within(at))continue;const key=tripId(z.trip)||label(z.trip)+'|'+a+'|'+s.from?.name;if(active.has(key))continue;active.set(key,{...z,at})}
+ if(now-planFetched<180000)for(const z of plan){const s=z.segment,a=time(s.departure),b=time(s.arrival);if(!Number.isFinite(a)||!Number.isFinite(b)||now<a||now>b||b<=a)continue;const at=along(z.shape,(now-a)/(b-a));if(!within(at))continue;const key=tripId(z.trip)||label(z.trip)+'|'+a+'|'+s.from?.name;if(active.has(key)||exactBookingTrip(tripId(z.trip)))continue;active.set(key,{...z,at})}
  for(const [k,v] of active){let marker=estimatedMarkers.get(k);if(!marker){marker=mark(estimateLayer,v.at,colors[v.mode]||colors.OTHER,false,e=>openEstimate(marker.record,e.latlng),map.getZoom()<8?4.5:6);estimatedMarkers.set(k,marker)}marker.record=v;marker.setStyle({color:colors[v.mode]||colors.OTHER,dashArray:reserveMode(v.mode,label(v.trip))?'3 2':null,fillColor:reserveMode(v.mode,label(v.trip))?colors[v.mode]||colors.OTHER:'#fff',fillOpacity:reserveMode(v.mode,label(v.trip))?.28:.75});marker.setLatLng(v.at)}
  for(const [k,m] of estimatedMarkers)if(!active.has(k)){estimateLayer.removeLayer(m);estimatedMarkers.delete(k)}
 }
@@ -454,18 +455,18 @@ function duplicateKey(t,start){return [t.type,t.support?t.id:t.name.toLowerCase(
 function tick(){
  if(!data)return;
  const today=dayFmt.format(new Date());if(today!==lastMergeDay){data=compose(freshData,verifiedData);lastMergeDay=today;}
- const now=Date.now()/1000,active=new Set(),dupes=new Set();let buses=0,missing=0;
+ const now=Date.now()/1000,active=new Set(),dupes=new Set(),ids=new Set();let buses=0,missing=0;
  for(let d=0;d<data.starts.length;d++){const start=data.starts[d];if(now<start+data.minStart-900||now>start+data.maxEnd+43200)continue;for(const t of data.byDay[d]){const key=t.source+':'+t.id+':'+d;const observation=boardObservation(t,start,now);let delay=observation?.delay??null;
  const time=now-start-(delay||0);
  if(time<t.stops[0][1]||time>t.stops.at(-1)[2])continue;
  const dedup=duplicateKey(t,start);if(dupes.has(dedup))continue;dupes.add(dedup);
  const p=locate(t,time,delay);if(!p||!validGeo(p.p)){missing++;continue}if(!area.contains(p.p)||!map.getBounds().pad(.1).contains(p.p))continue;p.delayObserved=observation?.observed??null;
- active.add(key);buses++;
+ active.add(key);if(t.id)ids.add(String(t.id));buses++;
  let m=markers.get(key);
  if(!m){m=L.circleMarker(p.p,{renderer,radius:7,weight:2.4,color:'#4f46e5',fillColor:'#4f46e5',fillOpacity:.35,dashArray:'3 2',bubblingMouseEvents:false}).addTo(map);m.bindPopup(()=>{m._rjPopup=popup(t,start,m._pos);return m._rjPopup;},{maxWidth:300,minWidth:220,autoPanPadding:[12,12],closeButton:false,className:'rj-popup'});markers.set(key,m);}
  m._pos=p;if(m._rjPopup&&m.isPopupOpen?.())updatePopup(m._rjPopup,t,start,p);m.setLatLng(p.p);if(m._delay!==delay){m.setStyle({color:delay!==null&&delay>=300?'#b42318':'#4f46e5'});m._delay=delay;}
  }}
- for(const [key,m] of markers)if(!active.has(key)){map.removeLayer(m);markers.delete(key)}
+ for(const [key,m] of markers)if(!active.has(key)){map.removeLayer(m);markers.delete(key)}reservationIds.rj=ids;
  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Prague',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const daily=data.byDay[data.dates.indexOf(day)]?.length;
  
@@ -544,7 +545,7 @@ async function refreshGPS(){
  }catch{gpsOK=false;}
  finally{gpsBusy=false;rebuild();}
 }
-function gpsStatus(now){return [...gpsPositions.values()].some(g=>freshGPS(g,now))?'GPS Itálie · jinak JŘ':gpsOK?'GPS Itálie bez čerstvých poloh · JŘ':'GPS Itálie nedostupná · JŘ';}
+function gpsStatus(now){return 'odhad z evropského JŘ';}
 
 let selected=null, selectedPopup=null, selectedSource=null;
 // Keep validated snapshots on this device so a weak connection does not remove buses.
@@ -759,7 +760,7 @@ function geometryFor(v,id,approx,a,b){
  if(geoShards.has(key)){const route=decodeRoute(geoShards.get(key)[id]);geoPaths.set(pathKey,route);return route;}
  // At a distant world view keep the inexpensive timetable estimate. As the user
  // zooms towards a route, request only nearby geometry; no routing-service traffic.
- if(geoBounds&&geoZoom>=6&&!geoPending.has(key)){
+ if(geoBounds&&geoZoom>=8&&!geoPending.has(key)){
   const margin=Math.max(.35,Math.min(3,Math.max(Math.abs(a[1]-b[1]),Math.abs(a[2]-b[2]))*.22));
   if(approx.lat>=geoBounds.getSouth()-margin&&approx.lat<=geoBounds.getNorth()+margin&&approx.lon>=geoBounds.getWest()-margin&&approx.lon<=geoBounds.getEast()+margin||v.key===selected){
    geoPending.add(key);geoQueue.push({f,shard,key});loadGeometry();
@@ -819,10 +820,10 @@ function popup(v,p){
 }
 function draw(){
  geoBounds=map.getBounds();geoZoom=map.getZoom();
- const now=Date.now()/1000,bounds=geoBounds.pad(.1),keep=new Set(), count=active.reduce((a,v)=>{
+ const now=Date.now()/1000,bounds=geoBounds.pad(.1),keep=new Set(),ids=new Set(), count=active.reduce((a,v)=>{
   const p=position(v,now);if(!p||!area.contains([p.lat,p.lon]))return a;
   if(!bounds.contains([p.lat,p.lon])&&v.key!==selected)return a+1;
-  keep.add(v.key);
+  keep.add(v.key);if(v.t?.[0])ids.add(String(v.t[0]));
   let marker=markers.get(v.key),train=/flixtrain|\bFLX\s*\d/i.test(v.label),color=train?'#dc2626':'#2563eb',outline=p.delay!==null&&p.delay>=300?'#c83c34':p.gps?'#fff':color,weight=p.gps?1.5:2.5;
   if(!marker){marker=L.circleMarker([p.lat,p.lon],{renderer,radius:7,color:outline,weight,fillColor:color,fillOpacity:p.gps?1:.32,dashArray:p.gps?null:'3 2',bubblingMouseEvents:false}).addTo(map);
    marker.on('click',()=>{if(selectedPopup)map.closePopup(selectedPopup);selected=v.key;const current=active.find(x=>x.key===selected);if(!current)return;const pos=position(current,Date.now()/1000);if(!pos)return;
@@ -831,26 +832,25 @@ function draw(){
   }else{const old=marker.getLatLng();if(old.lat!==p.lat||old.lng!==p.lon)marker.setLatLng([p.lat,p.lon]);if(marker.options.fillColor!==color||marker.options.color!==outline||marker.options.weight!==weight)marker.setStyle({fillColor:color,color:outline,weight,fillOpacity:p.gps?1:.32,dashArray:p.gps?null:'3 2'});}
   return a+1;
  },0);
- for(const [key,m] of markers)if(!keep.has(key)){map.removeLayer(m);markers.delete(key);}
+ for(const [key,m] of markers)if(!keep.has(key)){map.removeLayer(m);markers.delete(key);}reservationIds.flix=ids;
  const good=loaded.filter(f=>f.partial?f.trips.some(t=>(f.days[t[3]]||[]).some(([d,epoch])=>epoch+t[4].at(-1)[2]>=now)):Date.parse(f.through+'T23:59:59Z')>Date.now());
  const official=good.filter(f=>!f.partial),partial=good.filter(f=>f.partial);
  const north=official.some(f=>f.region==='us');
  const missing=Object.keys(zones).filter(k=>triedRegions.has(k)&&!readingRegions.has(k)&&!(north&&(k==='ca'||k==='mx'))&&!good.some(f=>f.region===k)).map(k=>zones[k]);
  const loading=Object.keys(zones).some(k=>!triedRegions.has(k)||readingRegions.has(k));
- stats.textContent='FlixBus: '+(loading?'načítám další oblasti…':official.length||partial.length?gpsStatus(now)+' · '+rtStatus:'jízdní řády nedostupné · '+gpsStatus(now))+(missing.length?' · chybí: '+missing.join(', '):'');
+ stats.textContent='FlixBus / FlixTrain: '+(loading?'načítám další oblasti…':official.length||partial.length?gpsStatus(now)+' · '+rtStatus:'jízdní řády nedostupné · '+gpsStatus(now))+(missing.length?' · chybí: '+missing.join(', '):'');
  if(selected&&selectedPopup){const v=active.find(x=>x.key===selected);const p=v&&position(v,now);if(p){selectedPopup.setLatLng([p.lat,p.lon]);const source=popupSignature(v,p);if(source!==selectedSource){selectedSource=source;const el=selectedPopup.getElement()?.querySelector('.stops'),scroll=el?.scrollTop||0;selectedPopup.setContent(popup(v,p));const next=selectedPopup.getElement()?.querySelector('.stops');if(next)next.scrollTop=scroll;}}else{map.closePopup(selectedPopup);selected=null;}}
 }
 map.on('popupclose',e=>{if(e.popup===selectedPopup){selected=null;selectedPopup=null;selectedSource=null;}});
 map.on('moveend',()=>{if(map.getZoom()>=12)allowRoadView();draw();});
 map.on('zoomend',draw);
 // Draw immediately and update each region independently.
-refreshSchedules(true);refreshRT();refreshGPS();
-setInterval(refreshGPS,60000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshGPS();});
+refreshSchedules(true);refreshRT();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refreshRT();refreshSchedules(false);}});
 setInterval(()=>{if(!document.hidden)rebuild()},15000);setInterval(()=>{if(!document.hidden)draw()},2000);setInterval(refreshRT,60000);
 setInterval(()=>refreshSchedules(false),180000);
 setInterval(()=>refreshSchedules(true),1800000);
-window.addEventListener('online',()=>{refreshSchedules(true);refreshRT();refreshGPS();});
+window.addEventListener('online',()=>{refreshSchedules(true);refreshRT();});
 window.addEventListener('offline',draw);
 
 })(map);
