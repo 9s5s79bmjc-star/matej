@@ -1,0 +1,298 @@
+[
+ {
+  "id": "720",
+  "from": "Čapljina",
+  "to": "Sarajevo",
+  "dep": "06:03",
+  "arr": "08:35",
+  "rule": "south720"
+ },
+ {
+  "id": "392",
+  "from": "Ploče",
+  "to": "Sarajevo",
+  "dep": "05:05",
+  "arr": "08:35",
+  "rule": "ploce392"
+ },
+ {
+  "id": "721",
+  "from": "Sarajevo",
+  "to": "Čapljina",
+  "dep": "16:46",
+  "arr": "19:18",
+  "rule": "south721"
+ },
+ {
+  "id": "393",
+  "from": "Sarajevo",
+  "to": "Ploče",
+  "dep": "16:46",
+  "arr": "20:15",
+  "rule": "ploce393"
+ },
+ {
+  "id": "722",
+  "from": "Čapljina",
+  "to": "Sarajevo",
+  "dep": "16:42",
+  "arr": "19:07",
+  "rule": "south722"
+ },
+ {
+  "id": "390",
+  "from": "Ploče",
+  "to": "Sarajevo",
+  "dep": "15:40",
+  "arr": "19:07",
+  "rule": "ploce390"
+ },
+ {
+  "id": "723",
+  "from": "Sarajevo",
+  "to": "Čapljina",
+  "dep": "07:15",
+  "arr": "09:40",
+  "rule": "south723"
+ },
+ {
+  "id": "391",
+  "from": "Sarajevo",
+  "to": "Ploče",
+  "dep": "07:15",
+  "arr": "10:36",
+  "rule": "ploce390"
+ },
+ {
+  "id": "1390",
+  "from": "Ploče",
+  "to": "Sarajevo",
+  "dep": "18:26",
+  "arr": "21:54",
+  "rule": "summerWeekend"
+ },
+ {
+  "id": "1391",
+  "from": "Sarajevo",
+  "to": "Ploče",
+  "dep": "07:15",
+  "arr": "10:36",
+  "rule": "summerWeekend"
+ },
+ {
+  "id": "710",
+  "from": "Sarajevo",
+  "to": "Maglaj",
+  "dep": "16:25",
+  "arr": "18:53",
+  "rule": "notSat"
+ },
+ {
+  "id": "711",
+  "from": "Maglaj",
+  "to": "Sarajevo",
+  "dep": "06:11",
+  "arr": "08:47",
+  "rule": "notSun"
+ },
+ {
+  "id": "2150",
+  "from": "Sarajevo",
+  "to": "Zenica",
+  "dep": "04:57",
+  "arr": "06:37",
+  "rule": "weekday"
+ },
+ {
+  "id": "2151",
+  "from": "Zenica",
+  "to": "Sarajevo",
+  "dep": "04:44",
+  "arr": "06:28",
+  "rule": "weekdayOrSummer"
+ },
+ {
+  "id": "2156",
+  "from": "Sarajevo",
+  "to": "Zenica",
+  "dep": "15:41",
+  "arr": "17:25",
+  "rule": "weekday"
+ },
+ {
+  "id": "2157",
+  "from": "Zenica",
+  "to": "Sarajevo",
+  "dep": "15:32",
+  "arr": "17:42",
+  "rule": "weekday"
+ },
+ {
+  "id": "2160",
+  "from": "Sarajevo",
+  "to": "Visoko",
+  "dep": "05:13",
+  "arr": "06:01",
+  "rule": "weekday"
+ },
+ {
+  "id": "2161",
+  "from": "Visoko",
+  "to": "Sarajevo",
+  "dep": "06:48",
+  "arr": "07:32",
+  "rule": "weekday"
+ },
+ {
+  "id": "2162",
+  "from": "Sarajevo",
+  "to": "Visoko",
+  "dep": "08:17",
+  "arr": "09:04",
+  "rule": "daily"
+ },
+ {
+  "id": "2163",
+  "from": "Visoko",
+  "to": "Sarajevo",
+  "dep": "09:29",
+  "arr": "10:13",
+  "rule": "daily"
+ },
+ {
+  "id": "2168",
+  "from": "Sarajevo",
+  "to": "Visoko",
+  "dep": "17:21",
+  "arr": "18:05",
+  "rule": "weekday"
+ },
+ {
+  "id": "2169",
+  "from": "Visoko",
+  "to": "Sarajevo",
+  "dep": "18:36",
+  "arr": "19:20",
+  "rule": "weekday"
+ },
+ {
+  "id": "2170",
+  "from": "Sarajevo",
+  "to": "Visoko",
+  "dep": "19:45",
+  "arr": "20:29",
+  "rule": "notSummerWeekend"
+ },
+ {
+  "id": "2171",
+  "from": "Visoko",
+  "to": "Sarajevo",
+  "dep": "20:40",
+  "arr": "21:24",
+  "rule": "notSummerWeekend"
+ },
+ {
+  "id": "2158",
+  "from": "Sarajevo",
+  "to": "Zenica",
+  "dep": "22:02",
+  "arr": "23:42",
+  "rule": "summerWeekend"
+ },
+ {
+  "id": "2402",
+  "from": "Pazarić",
+  "to": "Sarajevo",
+  "dep": "06:32",
+  "arr": "07:06",
+  "rule": "weekdayNoHoliday"
+ },
+ {
+  "id": "2403",
+  "from": "Sarajevo",
+  "to": "Pazarić",
+  "dep": "07:34",
+  "arr": "08:08",
+  "rule": "daily"
+ },
+ {
+  "id": "2404",
+  "from": "Pazarić",
+  "to": "Sarajevo",
+  "dep": "08:30",
+  "arr": "09:04",
+  "rule": "weekdayNoHoliday"
+ },
+ {
+  "id": "2405",
+  "from": "Sarajevo",
+  "to": "Pazarić",
+  "dep": "09:56",
+  "arr": "10:30",
+  "rule": "weekdayNoHoliday"
+ },
+ {
+  "id": "2406",
+  "from": "Pazarić",
+  "to": "Sarajevo",
+  "dep": "11:01",
+  "arr": "11:35",
+  "rule": "daily"
+ },
+ {
+  "id": "2407",
+  "from": "Sarajevo",
+  "to": "Pazarić",
+  "dep": "11:55",
+  "arr": "12:29",
+  "rule": "daily"
+ },
+ {
+  "id": "2408",
+  "from": "Pazarić",
+  "to": "Sarajevo",
+  "dep": "12:44",
+  "arr": "13:18",
+  "rule": "weekdayNoHoliday"
+ },
+ {
+  "id": "2409",
+  "from": "Sarajevo",
+  "to": "Pazarić",
+  "dep": "14:30",
+  "arr": "15:04",
+  "rule": "weekdayNoHoliday"
+ },
+ {
+  "id": "2410",
+  "from": "Pazarić",
+  "to": "Sarajevo",
+  "dep": "16:08",
+  "arr": "16:42",
+  "rule": "daily"
+ },
+ {
+  "id": "2411",
+  "from": "Sarajevo",
+  "to": "Pazarić",
+  "dep": "17:00",
+  "arr": "17:34",
+  "rule": "weekdayNoHoliday"
+ },
+ {
+  "id": "2412",
+  "from": "Pazarić",
+  "to": "Sarajevo",
+  "dep": "18:14",
+  "arr": "18:48",
+  "rule": "weekdayNoHoliday"
+ },
+ {
+  "id": "2413",
+  "from": "Sarajevo",
+  "to": "Pazarić",
+  "dep": "19:30",
+  "arr": "20:04",
+  "rule": "daily"
+ }
+]

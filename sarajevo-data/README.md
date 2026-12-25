@@ -1,0 +1,3 @@
+# Sarajevo public data
+
+Sources: official Canton Sarajevo public transport route catalogue and stop coordinates (https://javniprevozks.ba/account/timetable-public), Transitous public API and Bosnia feed manifest (https://github.com/public-transport/transitous/blob/main/feeds/ba.json), ŽFBiH official 2026–2027 timetables (https://www.zfbh.ba/en/time-table/), Centrotrans published airport departures and publicly advertised coach booking tables. Positions are scheduled estimates or last scheduled stops, never GPS. Public offers are not verified seat availability. GTFS cache, when available, contains factual schedule tables only. No account data or bookings are collected. Booking and schedule coverage is partial when sources are unavailable.

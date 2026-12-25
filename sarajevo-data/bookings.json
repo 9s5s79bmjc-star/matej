@@ -1,0 +1,1080 @@
+{
+ "verifiedAt": "2026-12-25",
+ "rows": [
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans (prodejce)",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "06:00",
+   "arr": "08:42",
+   "duration": 162,
+   "url": "https://centrotrans.com/en/booking/search/1/28",
+   "fromStop": "Sarajevo",
+   "toStop": "MOSTAR (I)",
+   "source": "Veřejná nabídka dopravce"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Babić – Bisstours Zenica",
+   "from": "Sarajevo",
+   "to": "Vienna",
+   "dep": "06:05",
+   "arr": "19:40",
+   "duration": 815,
+   "url": "https://sarajevo.autobuskastanica.com/en/bus/sarajevo/wien",
+   "fromStop": "Sarajevo",
+   "toStop": "Vienna Hauptbahnhof",
+   "source": "Veřejná nabídka dopravce"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "AROMA d.o.o.",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "06:30",
+   "arr": "15:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 510,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "AROMA d.o.o.",
+   "from": "Belgrade",
+   "to": "Sarajevo",
+   "dep": "07:00",
+   "arr": "15:00",
+   "fromStop": "Belgrade",
+   "toStop": "Sarajevo",
+   "duration": 480,
+   "url": "https://www.busbud.com/en-ca/bus-belgrade-sarajevo/r/srywcs-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans",
+   "from": "Belgrade",
+   "to": "Sarajevo",
+   "dep": "08:00",
+   "arr": "16:00",
+   "fromStop": "Belgrade",
+   "toStop": "Sarajevo",
+   "duration": 480,
+   "url": "https://www.busbud.com/en-ca/bus-belgrade-sarajevo/r/srywcs-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans",
+   "from": "Belgrade",
+   "to": "Sarajevo",
+   "dep": "08:00",
+   "arr": "15:40",
+   "fromStop": "Central Bus Station",
+   "toStop": "Dobrinja",
+   "duration": 460,
+   "url": "https://www.busbud.com/en-ca/bus-belgrade-sarajevo/r/srywcs-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "08:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 720,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans (prodejce)",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "09:00",
+   "arr": "11:42",
+   "duration": 162,
+   "url": "https://centrotrans.com/en/booking/search/1/28",
+   "fromStop": "Sarajevo",
+   "toStop": "MOSTAR (I)",
+   "source": "Veřejná nabídka dopravce"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Dobrinja",
+   "toStop": "Central Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Citylines",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en-gb/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "10:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 600,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "11:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 540,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans",
+   "from": "Belgrade",
+   "to": "Sarajevo",
+   "dep": "11:30",
+   "arr": "19:15",
+   "fromStop": "Central Bus Station",
+   "toStop": "Dobrinja",
+   "duration": 465,
+   "url": "https://www.busbud.com/en-ca/bus-belgrade-sarajevo/r/srywcs-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans",
+   "from": "Belgrade",
+   "to": "Sarajevo",
+   "dep": "11:30",
+   "arr": "19:30",
+   "fromStop": "Belgrade",
+   "toStop": "Sarajevo",
+   "duration": 480,
+   "url": "https://www.busbud.com/en-ca/bus-belgrade-sarajevo/r/srywcs-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Zagreb",
+   "dep": "11:30",
+   "arr": "23:45",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Autobusni kolodvor",
+   "duration": 735,
+   "url": "https://www.busbud.com/en/bus-sarajevo-zagreb-bus_station/i/srv16z-u25kefq5p",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans (prodejce)",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "11:30",
+   "arr": "14:12",
+   "duration": 162,
+   "url": "https://centrotrans.com/en/booking/search/1/28",
+   "fromStop": "Sarajevo",
+   "toStop": "MOSTAR (I)",
+   "source": "Veřejná nabídka dopravce"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "12:30",
+   "arr": "20:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Central Bus Station",
+   "duration": 450,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans",
+   "from": "Zagreb",
+   "to": "Sarajevo",
+   "dep": "12:30",
+   "arr": "20:55",
+   "fromStop": "Autobusni kolodvor",
+   "toStop": "Autobuska Stanica",
+   "duration": 505,
+   "url": "https://www.busbud.com/en/bus-zagreb-bus_station-sarajevo/i/u25kefq5p-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Globtour",
+   "from": "Sarajevo",
+   "to": "Zagreb",
+   "dep": "12:30",
+   "arr": "20:55",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Autobusni kolodvor",
+   "duration": 505,
+   "url": "https://www.busbud.com/en/bus-sarajevo-zagreb-bus_station/i/srv16z-u25kefq5p",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Zagreb",
+   "dep": "12:30",
+   "arr": "23:45",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Autobusni kolodvor",
+   "duration": 675,
+   "url": "https://www.busbud.com/en/bus-sarajevo-zagreb-bus_station/i/srv16z-u25kefq5p",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "12:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans (prodejce)",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "12:30",
+   "arr": "15:08",
+   "duration": 158,
+   "url": "https://centrotrans.com/en/booking/search/1/28",
+   "fromStop": "Sarajevo",
+   "toStop": "MOSTAR (I)",
+   "source": "Veřejná nabídka dopravce"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Zagreb",
+   "dep": "14:00",
+   "arr": "23:45",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Autobusni kolodvor",
+   "duration": 585,
+   "url": "https://www.busbud.com/en/bus-sarajevo-zagreb-bus_station/i/srv16z-u25kefq5p",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Babić – Bisstours Zenica",
+   "from": "Sarajevo",
+   "to": "Vienna",
+   "dep": "18:30",
+   "arr": "07:25",
+   "duration": 775,
+   "url": "https://sarajevo.autobuskastanica.com/en/bus/sarajevo/wien",
+   "fromStop": "Sarajevo",
+   "toStop": "Vienna Hauptbahnhof",
+   "source": "Veřejná nabídka dopravce"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Fils",
+   "from": "Zagreb",
+   "to": "Sarajevo",
+   "dep": "18:50",
+   "arr": "02:45",
+   "fromStop": "Autobusni kolodvor",
+   "toStop": "Autobuska Stanica",
+   "duration": 475,
+   "url": "https://www.busbud.com/en/bus-zagreb-bus_station-sarajevo/i/u25kefq5p-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-25",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Zagreb",
+   "dep": "22:00",
+   "arr": "06:00",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Autobusni kolodvor",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-zagreb-bus_station/i/srv16z-u25kefq5p",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "AROMA d.o.o.",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "06:30",
+   "arr": "15:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 510,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Nomago",
+   "from": "Split",
+   "to": "Sarajevo",
+   "dep": "07:00",
+   "arr": "19:15",
+   "fromStop": "Autobusni kolodvor (Split Central Bus Station)",
+   "toStop": "Autobuska Stanica",
+   "duration": 735,
+   "url": "https://www.busbud.com/en/bus-split-sarajevo/r/srexw0-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Nomago",
+   "from": "Split",
+   "to": "Sarajevo",
+   "dep": "07:00",
+   "arr": "21:15",
+   "fromStop": "Autobusni kolodvor (Split Central Bus Station)",
+   "toStop": "Autobuska Stanica",
+   "duration": 855,
+   "url": "https://www.busbud.com/en/bus-split-sarajevo/r/srexw0-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Nomago",
+   "from": "Split",
+   "to": "Sarajevo",
+   "dep": "07:00",
+   "arr": "20:25",
+   "fromStop": "Autobusni kolodvor (Split Central Bus Station)",
+   "toStop": "Autobuska Stanica",
+   "duration": 805,
+   "url": "https://www.busbud.com/en/bus-split-sarajevo/r/srexw0-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Dubrovnik",
+   "dep": "07:15",
+   "arr": "13:40",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Autobusni kolodvor",
+   "duration": 385,
+   "url": "https://www.busbud.com/en/bus-sarajevo-dubrovnik/r/srv16z-srsfes",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "08:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 720,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Centrotrans",
+   "from": "Split",
+   "to": "Sarajevo",
+   "dep": "09:30",
+   "arr": "17:30",
+   "fromStop": "aut.kolodvor",
+   "toStop": "Autobuska Stanica",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-split-sarajevo/r/srexw0-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Citylines",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Transprodukt Bus",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Sarajevo",
+   "toStop": "Belgrade",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Globtour",
+   "from": "Sarajevo",
+   "to": "Dubrovnik",
+   "dep": "10:00",
+   "arr": "15:50",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Autobusni kolodvor",
+   "duration": 350,
+   "url": "https://www.busbud.com/en/bus-sarajevo-dubrovnik/r/srv16z-srsfes",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "12:30",
+   "arr": "20:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Central Bus Station",
+   "duration": 450,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "12:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-26",
+   "operator": "Globtour",
+   "from": "Split",
+   "to": "Sarajevo",
+   "dep": "13:30",
+   "arr": "19:50",
+   "fromStop": "Autobusni kolodvor (Split Central Bus Station)",
+   "toStop": "Autobuska Stanica",
+   "duration": 380,
+   "url": "https://www.busbud.com/en/bus-split-sarajevo/r/srexw0-srv16z",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-27",
+   "operator": "Autoprevoz-bus",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "09:00",
+   "arr": "11:42",
+   "fromStop": "Sarajevo",
+   "toStop": "Mostar",
+   "duration": 162,
+   "url": "https://www.busbud.com/en-ca/bus-sarajevo-mostar/r/srv16z-srswt6",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-27",
+   "operator": "Globtour",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "10:00",
+   "arr": "12:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Mostar East Bus Station",
+   "duration": 150,
+   "url": "https://www.busbud.com/en-ca/bus-sarajevo-mostar/r/srv16z-srswt6",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-27",
+   "operator": "Autoprevoz-bus",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "12:30",
+   "arr": "15:08",
+   "fromStop": "Sarajevo",
+   "toStop": "Mostar",
+   "duration": 158,
+   "url": "https://www.busbud.com/en-ca/bus-sarajevo-mostar/r/srv16z-srswt6",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-27",
+   "operator": "Autoprevoz-bus",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "15:30",
+   "arr": "18:08",
+   "fromStop": "Sarajevo",
+   "toStop": "Mostar",
+   "duration": 158,
+   "url": "https://www.busbud.com/en-ca/bus-sarajevo-mostar/r/srv16z-srswt6",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-27",
+   "operator": "Autoprevoz-bus",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "18:00",
+   "arr": "20:42",
+   "fromStop": "Sarajevo",
+   "toStop": "Mostar",
+   "duration": 162,
+   "url": "https://www.busbud.com/en-ca/bus-sarajevo-mostar/r/srv16z-srswt6",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-27",
+   "operator": "Autoprevoz-bus",
+   "from": "Sarajevo",
+   "to": "Mostar",
+   "dep": "19:55",
+   "arr": "22:34",
+   "fromStop": "Sarajevo",
+   "toStop": "Mostar",
+   "duration": 159,
+   "url": "https://www.busbud.com/en-ca/bus-sarajevo-mostar/r/srv16z-srswt6",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-28",
+   "operator": "AROMA d.o.o.",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "06:30",
+   "arr": "15:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 510,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-28",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "08:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 720,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-28",
+   "operator": "Citylines",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-28",
+   "operator": "Transprodukt Bus",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Sarajevo",
+   "toStop": "Belgrade",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-28",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "10:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 600,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-28",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "12:30",
+   "arr": "20:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Central Bus Station",
+   "duration": 450,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-29",
+   "operator": "AROMA d.o.o.",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "06:30",
+   "arr": "15:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 510,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-29",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "08:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 720,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-29",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Dobrinja",
+   "toStop": "Central Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-29",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "10:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 600,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-29",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "11:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 540,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-29",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "12:30",
+   "arr": "20:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Central Bus Station",
+   "duration": 450,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-30",
+   "operator": "AROMA d.o.o.",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "06:30",
+   "arr": "15:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 510,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-30",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "08:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 720,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-30",
+   "operator": "Citylines",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-30",
+   "operator": "Transprodukt Bus",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Sarajevo",
+   "toStop": "Belgrade",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-30",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "10:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 600,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-30",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "12:30",
+   "arr": "20:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Central Bus Station",
+   "duration": 450,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "AROMA d.o.o.",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "06:30",
+   "arr": "15:00",
+   "fromStop": "Dobrinja",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 510,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "08:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 720,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "09:45",
+   "arr": "17:45",
+   "fromStop": "Dobrinja",
+   "toStop": "Central Bus Station",
+   "duration": 480,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "10:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 600,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "Nomago",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "11:30",
+   "arr": "20:30",
+   "fromStop": "Autobuska Stanica",
+   "toStop": "Belgrade New Bus Station",
+   "duration": 540,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  },
+  {
+   "date": "2026-12-31",
+   "operator": "Centrotrans",
+   "from": "Sarajevo",
+   "to": "Belgrade",
+   "dep": "12:30",
+   "arr": "20:00",
+   "fromStop": "Sarajevo",
+   "toStop": "Belgrade",
+   "duration": 450,
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "source": "Busbud"
+  }
+ ],
+ "catalog": [
+  [
+   "Mostar",
+   "https://centrotrans.com/en/booking/search/1/28"
+  ],
+  [
+   "Tuzla",
+   "https://sarajevo.autobuskastanica.com/booking/search/1/9"
+  ],
+  [
+   "Banja Luka",
+   "https://sarajevo.autobuskastanica.com/booking/search/1/48"
+  ],
+  [
+   "Zenica",
+   "https://centrotrans.com/autobus/bosna-i-hercegovina/zenica"
+  ],
+  [
+   "Bugojno",
+   "https://centrotrans.com/autobus/bosna-i-hercegovina/bugojno"
+  ],
+  [
+   "Jajce",
+   "https://centrotrans.com/booking/search/1/32"
+  ],
+  [
+   "Zagreb",
+   "https://sarajevo.autobuskastanica.com/autobus/sarajevo/zagreb"
+  ],
+  [
+   "Split",
+   "https://sarajevo.autobuskastanica.com/autobus/sarajevo/split"
+  ],
+  [
+   "Ljubljana",
+   "https://sarajevo.autobuskastanica.com/autobus/sarajevo/ljubljana"
+  ],
+  [
+   "Vienna",
+   "https://sarajevo.autobuskastanica.com/en/bus/sarajevo/wien"
+  ],
+  [
+   "Vienna – Erdberg",
+   "https://sarajevo.autobuskastanica.com/autobus/sarajevo/vienna"
+  ],
+  [
+   "Munich",
+   "https://sarajevo.autobuskastanica.com/autobus/sarajevo/munchen"
+  ],
+  [
+   "Munich ZOB",
+   "https://sarajevo.autobuskastanica.com/en/bus/sarajevo/munchen-zob-arnufstr-21"
+  ],
+  [
+   "Frankfurt",
+   "https://centrotrans.com/en/autobus/njemacka/frankfurt"
+  ],
+  [
+   "Podgorica",
+   "https://www.busbud.com/fr/bus-sarajevo-podgorica/r/srv16z-srt9qk"
+  ],
+  [
+   "Istočno Sarajevo – rezervační tabule",
+   "https://busticket4.me/en/bus-station/details/sarajevo_istocno?station_id=1309"
+  ],
+  [
+   "FlixBus – všechny nabízené destinace",
+   "https://www.flixbus.com/bus/sarajevo"
+  ],
+  [
+   "Centrotrans – všechny destinace",
+   "https://centrotrans.com/en/buy-and-travel"
+  ],
+  [
+   "Tuzla – Buskarta",
+   "https://buskarta.ba/EN/8-28-132-0-0/0-1/Sarajevo-Tuzla"
+  ],
+  [
+   "Munich – Buskarta",
+   "https://buskarta.ba/EN/8-107-132-0-0/0-1/Sarajevo-Munich"
+  ],
+  [
+   "Istočno Sarajevo – Podgorica",
+   "https://balkanviator.com/en/timetables/sarajevo-bih/podgorica-mne/"
+  ],
+  [
+   "Banja Luka – Ayde",
+   "https://ayde.com/autobusi/routes/sarajevo-to-banja-luka?date=2026-12-25"
+  ],
+  [
+   "Sarajevo → Zagreb",
+   "https://www.busbud.com/en/bus-sarajevo-zagreb/r/srv16z-u25kes"
+  ],
+  [
+   "Sarajevo → Belgrade",
+   "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs"
+  ],
+  [
+   "Sarajevo → Mostar",
+   "https://www.busbud.com/en-ca/bus-sarajevo-mostar/r/srv16z-srswt6"
+  ],
+  [
+   "Sarajevo → Ljubljana",
+   "https://www.busbud.com/en/bus-sarajevo-ljubljana/r/srv16z-u24q40"
+  ],
+  [
+   "Belgrade → Sarajevo",
+   "https://www.busbud.com/en/bus-belgrade-sarajevo/r/srywcs-srv16z"
+  ],
+  [
+   "Zagreb Bus Station → Sarajevo",
+   "https://www.busbud.com/en/bus-zagreb-bus_station-sarajevo/i/u25kefq5p-srv16z"
+  ],
+  [
+   "Sarajevo → Dubrovnik",
+   "https://www.busbud.com/en/bus-sarajevo-dubrovnik/r/srv16z-srsfes"
+  ],
+  [
+   "Split → Sarajevo",
+   "https://www.busbud.com/en/bus-split-sarajevo/r/srexw0-srv16z"
+  ],
+  [
+   "Sarajevo → Zagreb",
+   "https://www.busbud.com/en/bus-sarajevo-zagreb-bus_station/i/srv16z-u25kefq5p"
+  ]
+ ],
+ "importCatalog": [
+  {
+   "url": "https://www.busbud.com/en/bus-sarajevo-zagreb/r/srv16z-u25kes",
+   "from": "Sarajevo",
+   "to": "Zagreb"
+  },
+  {
+   "url": "https://www.busbud.com/en/bus-sarajevo-belgrade/r/srv16z-srywcs",
+   "from": "Sarajevo",
+   "to": "Belgrade"
+  },
+  {
+   "url": "https://www.busbud.com/en-ca/bus-sarajevo-mostar/r/srv16z-srswt6",
+   "from": "Sarajevo",
+   "to": "Mostar"
+  },
+  {
+   "url": "https://www.busbud.com/en/bus-sarajevo-ljubljana/r/srv16z-u24q40",
+   "from": "Sarajevo",
+   "to": "Ljubljana"
+  },
+  {
+   "url": "https://www.busbud.com/en/bus-belgrade-sarajevo/r/srywcs-srv16z",
+   "from": "Belgrade",
+   "to": "Sarajevo"
+  },
+  {
+   "url": "https://www.busbud.com/en/bus-zagreb-bus_station-sarajevo/i/u25kefq5p-srv16z",
+   "from": "Zagreb Bus Station",
+   "to": "Sarajevo"
+  },
+  {
+   "url": "https://www.busbud.com/en/bus-sarajevo-dubrovnik/r/srv16z-srsfes",
+   "from": "Sarajevo",
+   "to": "Dubrovnik"
+  },
+  {
+   "url": "https://www.busbud.com/en/bus-split-sarajevo/r/srexw0-srv16z",
+   "from": "Split",
+   "to": "Sarajevo"
+  },
+  {
+   "url": "https://www.busbud.com/en/bus-sarajevo-zagreb-bus_station/i/srv16z-u25kefq5p",
+   "from": "Sarajevo",
+   "to": "Zagreb"
+  }
+ ],
+ "sources": [
+  "https://github.com/public-transport/transitous/blob/main/feeds/ba.json",
+  "https://javniprevozks.ba/account/timetable-public",
+  "https://www.zfbh.ba/en/time-table/"
+ ]
+}

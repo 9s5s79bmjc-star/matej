@@ -1,0 +1,849 @@
+[
+ {
+  "id": 9,
+  "code": "1",
+  "name": "Baščaršija - Željeznička stanica",
+  "kind": "tram",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/9"
+ },
+ {
+  "id": 223,
+  "code": "11",
+  "name": "Baščaršija - Hrasnica",
+  "kind": "tram",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/223"
+ },
+ {
+  "id": 211,
+  "code": "2",
+  "name": "Baščaršija - Čengić Vila",
+  "kind": "tram",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/211"
+ },
+ {
+  "id": 130,
+  "code": "3",
+  "name": "Baščaršija - Ilidža",
+  "kind": "tram",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/130"
+ },
+ {
+  "id": 213,
+  "code": "4",
+  "name": "Željeznička stanica - Ilidža",
+  "kind": "tram",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/213"
+ },
+ {
+  "id": 21,
+  "code": "5",
+  "name": "Baščaršija - Nedžarići",
+  "kind": "tram",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/21"
+ },
+ {
+  "id": 204,
+  "code": "6",
+  "name": "Skenderija - Ilidža",
+  "kind": "tram",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/204"
+ },
+ {
+  "id": 206,
+  "code": "7",
+  "name": "Skenderija - Nedžarići",
+  "kind": "tram",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/206"
+ },
+ {
+  "id": 26,
+  "code": "101",
+  "name": "Otoka - Trg Austrije",
+  "kind": "trolley",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/26"
+ },
+ {
+  "id": 29,
+  "code": "102",
+  "name": "Otoka - Jezero",
+  "kind": "trolley",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/29"
+ },
+ {
+  "id": 27,
+  "code": "103",
+  "name": "Dobrinja - Trg Austrije",
+  "kind": "trolley",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/27"
+ },
+ {
+  "id": 28,
+  "code": "104",
+  "name": "Alipašino Polje - Trg Austrije",
+  "kind": "trolley",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/28"
+ },
+ {
+  "id": 218,
+  "code": "105",
+  "name": "Trg Austrije - Vogošća",
+  "kind": "trolley",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/218"
+ },
+ {
+  "id": 225,
+  "code": "106",
+  "name": "Otoka - Vogošća",
+  "kind": "trolley",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/225"
+ },
+ {
+  "id": 31,
+  "code": "107",
+  "name": "Dobrinja - Jezero",
+  "kind": "trolley",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/31"
+ },
+ {
+  "id": 30,
+  "code": "108",
+  "name": "Otoka - Dobrinja",
+  "kind": "trolley",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/30"
+ },
+ {
+  "id": 37,
+  "code": "14",
+  "name": "Dom Armije - Podhrastovi",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/37"
+ },
+ {
+  "id": 46,
+  "code": "15",
+  "name": "Željeznička stanica - Buća Potok",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/46"
+ },
+ {
+  "id": 85,
+  "code": "15b",
+  "name": "Otoka - Buća Potok",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/85"
+ },
+ {
+  "id": 38,
+  "code": "16",
+  "name": "Dom Armije - Bare",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/38"
+ },
+ {
+  "id": 39,
+  "code": "16b",
+  "name": "Dom Armije - Koševsko brdo",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/39"
+ },
+ {
+  "id": 40,
+  "code": "17",
+  "name": "Dom Armije - Breka",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/40"
+ },
+ {
+  "id": 41,
+  "code": "17b",
+  "name": "Dom Armije - Breka II",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/41"
+ },
+ {
+  "id": 93,
+  "code": "18",
+  "name": "Drvenija - Pofalići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/93"
+ },
+ {
+  "id": 51,
+  "code": "20",
+  "name": "Park - Jagomir",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/51"
+ },
+ {
+  "id": 205,
+  "code": "201",
+  "name": "Autobuska stanica - Ilijaš",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/205"
+ },
+ {
+  "id": 144,
+  "code": "202",
+  "name": "Sarajevo - Kamenica (Crna Rijeka)",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/144"
+ },
+ {
+  "id": 148,
+  "code": "203",
+  "name": "Sarajevo - Tarčin - Raštelica",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/148"
+ },
+ {
+  "id": 52,
+  "code": "20b",
+  "name": "Park - Šip - Bušća",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/52"
+ },
+ {
+  "id": 42,
+  "code": "21",
+  "name": "Sutjeska - Vogošća",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/42"
+ },
+ {
+  "id": 43,
+  "code": "21b",
+  "name": "Sutjeska - Donja Vogošća",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/43"
+ },
+ {
+  "id": 44,
+  "code": "22",
+  "name": "Sutjeska - Ilijaš - Lješevo",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/44"
+ },
+ {
+  "id": 210,
+  "code": "220",
+  "name": "Ilijaš - Bioča",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/210"
+ },
+ {
+  "id": 209,
+  "code": "221",
+  "name": "Ilijaš - Misoča",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/209"
+ },
+ {
+  "id": 208,
+  "code": "222",
+  "name": "Ilijaš - Srednje",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/208"
+ },
+ {
+  "id": 202,
+  "code": "223",
+  "name": "Ilijaš - Kamenica (Crna Rijeka)",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/202"
+ },
+ {
+  "id": 203,
+  "code": "224",
+  "name": "Srednje - Kamenica (Crna Rijeka)",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/203"
+ },
+ {
+  "id": 207,
+  "code": "225",
+  "name": "Srednje - Sokolina",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/207"
+ },
+ {
+  "id": 212,
+  "code": "226",
+  "name": "Ilijaš - Popovići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/212"
+ },
+ {
+  "id": 146,
+  "code": "227",
+  "name": "Sarajevo - Srednje - Dragoradi",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/146"
+ },
+ {
+  "id": 54,
+  "code": "22a",
+  "name": "Stup - Vogošća",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/54"
+ },
+ {
+  "id": 47,
+  "code": "23",
+  "name": "Željeznička stanica - Rajlovac",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/47"
+ },
+ {
+  "id": 48,
+  "code": "23a",
+  "name": "Željeznička stanica - Dobroševići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/48"
+ },
+ {
+  "id": 58,
+  "code": "23c",
+  "name": "Otoka - Boljakov Potok",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/58"
+ },
+ {
+  "id": 55,
+  "code": "24",
+  "name": "Stup - Smiljevići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/55"
+ },
+ {
+  "id": 56,
+  "code": "26",
+  "name": "Stup - Ahatovići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/56"
+ },
+ {
+  "id": 57,
+  "code": "26a",
+  "name": "Stup - Dobroševići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/57"
+ },
+ {
+  "id": 32,
+  "code": "27",
+  "name": "Ilidža - Hrasnica",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/32"
+ },
+ {
+  "id": 33,
+  "code": "27a",
+  "name": "Ilidža - Sokolovići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/33"
+ },
+ {
+  "id": 34,
+  "code": "27b",
+  "name": "Ilidža - Kovači (Hrasnica)",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/34"
+ },
+ {
+  "id": 129,
+  "code": "27e",
+  "name": "Drvenija - Hrasnica - Famos",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/129"
+ },
+ {
+  "id": 200,
+  "code": "27E-1",
+  "name": "Baščaršija - Hrasnica (privremena linija)",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/200"
+ },
+ {
+  "id": 78,
+  "code": "28",
+  "name": "Ilidža - Rakovica - Kobiljača",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/78"
+ },
+ {
+  "id": 35,
+  "code": "28e",
+  "name": "Ilidža - Vrelo Bosne",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/35"
+ },
+ {
+  "id": 45,
+  "code": "29",
+  "name": "Sutjeska - Kamenica",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/45"
+ },
+ {
+  "id": 79,
+  "code": "30",
+  "name": "Ilidža - Hadžići - Drozgometva",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/79"
+ },
+ {
+  "id": 49,
+  "code": "31",
+  "name": "Nedžarići - Dobrinja",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/49"
+ },
+ {
+  "id": 60,
+  "code": "31e",
+  "name": "Vijećnica - Dobrinja",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/60"
+ },
+ {
+  "id": 80,
+  "code": "32",
+  "name": "Ilidža - Butmir - Donji Kotorac",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/80"
+ },
+ {
+  "id": 81,
+  "code": "33",
+  "name": "Ilidža - Tarčin - Vukovići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/81"
+ },
+ {
+  "id": 96,
+  "code": "36",
+  "name": "Nedžarići - Naselje - Aerodrom",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/96"
+ },
+ {
+  "id": 95,
+  "code": "38",
+  "name": "Dobrinja - Ilidža",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/95"
+ },
+ {
+  "id": 50,
+  "code": "39",
+  "name": "Nedžarići - Dobrinja IV",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/50"
+ },
+ {
+  "id": 53,
+  "code": "41",
+  "name": "Drvenija - Gornji Velešići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/53"
+ },
+ {
+  "id": 84,
+  "code": "41a",
+  "name": "Drvenija - Donji Velešići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/84"
+ },
+ {
+  "id": 36,
+  "code": "43",
+  "name": "Ilidža - Osjek",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/36"
+ },
+ {
+  "id": 97,
+  "code": "44",
+  "name": "Franje Račkog - Ilidža - Bjelašnica",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/97"
+ },
+ {
+  "id": 98,
+  "code": "45",
+  "name": "Ilidža - Garež - Dejčići",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/98"
+ },
+ {
+  "id": 82,
+  "code": "46",
+  "name": "Ilidža - Vlakovo",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/82"
+ },
+ {
+  "id": 94,
+  "code": "47",
+  "name": "Ilidža - Trnovo - Turovi",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/94"
+ },
+ {
+  "id": 83,
+  "code": "49",
+  "name": "Ilidža - Otes - Bare - Doglodi",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/83"
+ },
+ {
+  "id": 137,
+  "code": "4 (bus)",
+  "name": "Čengić Vila (Zamjena tramvaja) - Željeznička stanica",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/137"
+ },
+ {
+  "id": 134,
+  "code": "75 (A)",
+  "name": "Ilidža - Mokrine (A)",
+  "kind": "bus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/134"
+ },
+ {
+  "id": 141,
+  "code": "149",
+  "name": "Otoka - Briješće",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/141"
+ },
+ {
+  "id": 145,
+  "code": "155",
+  "name": "Sutjeska - Orahov brijeg",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/145"
+ },
+ {
+  "id": 143,
+  "code": "180",
+  "name": "Otoka - Sokolje",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/143"
+ },
+ {
+  "id": 127,
+  "code": "45a",
+  "name": "Garež - Dejčići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/127"
+ },
+ {
+  "id": 128,
+  "code": "48",
+  "name": "Garež - Delijaši - Hamzići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/128"
+ },
+ {
+  "id": 63,
+  "code": "51",
+  "name": "Baščaršija - Vratnik",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/63"
+ },
+ {
+  "id": 64,
+  "code": "52",
+  "name": "Baščaršija - Faletići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/64"
+ },
+ {
+  "id": 101,
+  "code": "53",
+  "name": "Otoka - Mojmilo Brdo",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/101"
+ },
+ {
+  "id": 68,
+  "code": "54",
+  "name": "Latinska Ćuprija - Hošin Brijeg",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/68"
+ },
+ {
+  "id": 65,
+  "code": "55",
+  "name": "Baščaršija - Sedrenik",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/65"
+ },
+ {
+  "id": 69,
+  "code": "56",
+  "name": "Latinska Ćuprija - Jarčedoli",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/69"
+ },
+ {
+  "id": 102,
+  "code": "57",
+  "name": "Pazarić - Osenik",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/102"
+ },
+ {
+  "id": 66,
+  "code": "58",
+  "name": "Baščaršija - Mihrivode",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/66"
+ },
+ {
+  "id": 103,
+  "code": "59",
+  "name": "Latinska ćuprija - Širokača - Komatin",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/103"
+ },
+ {
+  "id": 104,
+  "code": "60",
+  "name": "Vogošća - Tihovići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/104"
+ },
+ {
+  "id": 105,
+  "code": "61",
+  "name": "Stup - Sokolje (Deponija)",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/105"
+ },
+ {
+  "id": 72,
+  "code": "62",
+  "name": "Drvenija - Gornji Velešići (Hum)",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/72"
+ },
+ {
+  "id": 71,
+  "code": "63",
+  "name": "Latinska Ćuprija - Mahmutovac",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/71"
+ },
+ {
+  "id": 73,
+  "code": "64",
+  "name": "Park - Barice",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/73"
+ },
+ {
+  "id": 106,
+  "code": "65",
+  "name": "Ekonomska škola - Obad",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/106"
+ },
+ {
+  "id": 222,
+  "code": "66",
+  "name": "Ekonomska škola - Hum",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/222"
+ },
+ {
+  "id": 108,
+  "code": "67",
+  "name": "Ekonomska škola - Bakarevac",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/108"
+ },
+ {
+  "id": 109,
+  "code": "67a",
+  "name": "Ekonomska škola - Bakarevac (Rezervoar)",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/109"
+ },
+ {
+  "id": 77,
+  "code": "68",
+  "name": "Sutjeska - Poljine",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/77"
+ },
+ {
+  "id": 110,
+  "code": "69",
+  "name": "Sutjeska - Nahorevo",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/110"
+ },
+ {
+  "id": 111,
+  "code": "70",
+  "name": "Grbavica - Hrasno Brdo",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/111"
+ },
+ {
+  "id": 112,
+  "code": "71",
+  "name": "Stup - Rjećica",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/112"
+ },
+ {
+  "id": 147,
+  "code": "71a",
+  "name": "Stup - Dobroševići - Rječica",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/147"
+ },
+ {
+  "id": 74,
+  "code": "72",
+  "name": "Park - Hrastovi II",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/74"
+ },
+ {
+  "id": 67,
+  "code": "73",
+  "name": "Vijećnica - Hladivode",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/67"
+ },
+ {
+  "id": 75,
+  "code": "74",
+  "name": "Park - Sedrenik",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/75"
+ },
+ {
+  "id": 100,
+  "code": "75",
+  "name": "Ilidža - Mokrine",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/100"
+ },
+ {
+  "id": 114,
+  "code": "76",
+  "name": "Hadžići - Mokrine",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/114"
+ },
+ {
+  "id": 115,
+  "code": "77",
+  "name": "Hadžići - Lokve - Pazarić",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/115"
+ },
+ {
+  "id": 113,
+  "code": "78",
+  "name": "Tarčin - Budmolići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/113"
+ },
+ {
+  "id": 133,
+  "code": "79",
+  "name": "Hadžići - Ljubovčići - Pazarić",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/133"
+ },
+ {
+  "id": 117,
+  "code": "80",
+  "name": "Tarčin - Korča",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/117"
+ },
+ {
+  "id": 118,
+  "code": "81",
+  "name": "Tarčin - Luke",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/118"
+ },
+ {
+  "id": 119,
+  "code": "82",
+  "name": "Hadžići - Kasatići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/119"
+ },
+ {
+  "id": 120,
+  "code": "83",
+  "name": "Hadžići - Ušivak",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/120"
+ },
+ {
+  "id": 121,
+  "code": "84",
+  "name": "Ilidža - Miševići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/121"
+ },
+ {
+  "id": 122,
+  "code": "85",
+  "name": "Ilidža - Šabići - Sinanovići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/122"
+ },
+ {
+  "id": 214,
+  "code": "85a",
+  "name": "Sinanovići - Trnovo",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/214"
+ },
+ {
+  "id": 76,
+  "code": "89",
+  "name": "Park - Mrkovići",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/76"
+ },
+ {
+  "id": 123,
+  "code": "90",
+  "name": "Tarčin - Trzanj",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/123"
+ },
+ {
+  "id": 124,
+  "code": "94",
+  "name": "Vogošća - Ahmeda Rizve - Gora - Ljubina",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/124"
+ },
+ {
+  "id": 125,
+  "code": "95",
+  "name": "Vijećnica - Brusulje",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/125"
+ },
+ {
+  "id": 126,
+  "code": "98",
+  "name": "Latinska ćuprija - Trebević",
+  "kind": "minibus",
+  "url": "https://javniprevozks.ba/account/timetable-public/lines/126"
+ }
+]
