@@ -1,0 +1,100 @@
+"""Read explicitly dated public departure tables. Never book, authenticate or evade access restrictions."""
+import datetime as dt, json, pathlib, re, time, urllib.request, urllib.parse, urllib.robotparser, urllib.error
+from bs4 import BeautifulSoup
+ROOT=pathlib.Path(__file__).resolve().parents[1]/'booking-data'
+TODAY=dt.date.today()
+UA='PublicTransportRadar/1.0 (+https://github.com/9s5s79bmjc-star/matej/issues)'
+HOST='www.busbud.com'
+MONTHS={m.lower():i for i,m in enumerate(['January','February','March','April','May','June','July','August','September','October','November','December'],1)}
+DATE=re.compile(r'Next departures (?:for|from) .+? on (?:(?P<m1>[A-Za-z]+) (?P<d1>\d{1,2})|(?P<d2>\d{1,2}) (?P<m2>[A-Za-z]+))\b',re.I)
+def date_label(s):
+    m=DATE.search(s or '')
+    if not m:return None
+    month=MONTHS.get((m['m1'] or m['m2']).lower())
+    if not month:return None
+    for year in (TODAY.year,TODAY.year+1,TODAY.year-1):
+        try:d=dt.date(year,month,int(m['d1'] or m['d2']))
+        except ValueError:continue
+        if TODAY-dt.timedelta(days=1)<=d<=TODAY+dt.timedelta(days=10):return d.isoformat()
+def clock(s):
+    m=re.fullmatch(r'(\d{1,2}):(\d{2})\s*(am|pm)?',s.strip().lower())
+    if not m:return None
+    h,n=int(m[1]),int(m[2])
+    if m[3]:
+        if not 1<=h<=12:return None
+        h=h%12+(12 if m[3]=='pm' else 0)
+    if 0<=h<24 and 0<=n<60:return f'{h:02d}:{n:02d}'
+def duration(s):
+    m=re.fullmatch(r'\s*(?:(\d+)\s*h(?:rs?)?)?\s*(?:(\d+)\s*m(?:in)?)?\s*',s,re.I)
+    if not m:return None
+    t=int(m[1] or 0)*60+int(m[2] or 0)
+    return t if 5<=t<=1800 else None
+def parse(body,item):
+    soup=BeautifulSoup(body,'html.parser');out=[]
+    for table in soup.select('table'):
+        heads=[x.get_text(' ',strip=True) for x in table.select('caption,thead')]
+        if table.find_previous(string=DATE):heads.append(str(table.find_previous(string=DATE)))
+        day=next((v for v in map(date_label,heads) if v),None)
+        if not day:continue
+        header=' '.join(x.get_text(' ',strip=True).lower() for x in table.select('th'))
+        if 'departure time' not in header or 'arrival time' not in header or 'trip duration' not in header:continue
+        for tr in table.select('tr'):
+            cells=tr.find_all('td',recursive=False)
+            if len(cells)<7:continue
+            val=[c.get_text(' ',strip=True) for c in cells]
+            op=val[0] or ' '.join(x.get('alt','') for x in cells[0].select('img[alt]'))
+            if not op or '+' in op or len(op)>100:continue
+            mode=val[1].lower()
+            if any(x in mode for x in ('carpool','flight','plane','transfer')):continue
+            # A Busbud bus route may leave the icon-only vehicle cell blank. Never infer mode on mixed train routes.
+            kind='bus' if 'bus' in mode or ('/bus-' in item['url'] and 'train' not in mode and 'ferry' not in mode) else 'train' if 'train' in mode else 'ferry' if 'ferry' in mode else None
+            if not kind or 'train' in mode and 'bus' in mode:continue
+            a,b=clock(val[2]),clock(val[5]);length=duration(val[4])
+            if not a or not b or not length or not val[3] or not val[6]:continue
+            out.append(dict(item,date=day,operator=op,dep=a,arr=b,from_=val[3][:200],to=val[6][:200],duration=length,kind=kind,seen=TODAY.isoformat()))
+    for r in out:r['from']=r.pop('from_')
+    return out
+def fetch(url,max_bytes=3_500_000):
+    p=urllib.parse.urlsplit(url)
+    if p.scheme!='https' or p.hostname!=HOST:raise ValueError('unapproved host')
+    req=urllib.request.Request(url,headers={'User-Agent':UA,'Accept-Language':'en-GB,en;q=0.9','Accept':'text/html'})
+    with urllib.request.urlopen(req,timeout=22) as r:
+        if urllib.parse.urlsplit(r.geturl()).hostname!=HOST:raise ValueError('unexpected redirect')
+        b=r.read(max_bytes+1)
+        if len(b)>max_bytes:raise ValueError('response too large')
+        return b.decode(r.headers.get_content_charset() or 'utf-8','replace')
+def main():
+    catalog=json.loads((ROOT/'catalog.json').read_text())
+    output=ROOT/'rows.json'
+    old=json.loads(output.read_text()) if output.exists() else {'rows':[]}
+    rp=urllib.robotparser.RobotFileParser('https://'+HOST+'/robots.txt')
+    try:rp.parse(fetch(rp.url,500000).splitlines())
+    except urllib.error.HTTPError as e:
+        if e.code==404:rp.allow_all=True
+        else:print('robots unavailable:',e);return
+    except Exception as e:print('robots unavailable:',e);return
+    # Rotate Italy's large catalogue. Core routes are checked each run. Respect crawl delay and stop on denial.
+    core=[x for x in catalog if x['area']!='it'];italy=[x for x in catalog if x['area']=='it']
+    slot=(dt.datetime.now(dt.timezone.utc).hour//6+TODAY.toordinal()*4)%max(1,(len(italy)+23)//24)
+    chosen=core+italy[slot*24:(slot+1)*24]
+    fresh=[];good=set();wait=max(2,rp.crawl_delay(UA) or rp.crawl_delay('*') or 0)
+    if wait>60:print('crawl delay too high for batch');return
+    for item in chosen:
+        url=item['url']
+        if not rp.can_fetch(UA,url):print('robots disallows',url);continue
+        try:
+            found=parse(fetch(url),item)
+            if found:good.add(url);fresh.extend(found)
+            print(url,len(found),'dated departures',flush=True)
+        except urllib.error.HTTPError as e:
+            print(url,e,flush=True)
+            if e.code in (401,403,429):break
+        except Exception as e:print(url,str(e)[:160],flush=True)
+        time.sleep(wait)
+    lo=TODAY.isoformat();hi=(TODAY+dt.timedelta(days=8)).isoformat()
+    key=lambda r:tuple(r.get(k,'') for k in ('a','b','date','operator','dep','arr','from','to'))
+    merged=list({key(r):r for r in old.get('rows',[])+fresh if lo<=r.get('date','')<=hi}.values())
+    if fresh or len(merged)!=len(old.get('rows',[])):
+        tmp=output.with_suffix('.tmp');tmp.write_text(json.dumps({'updated':dt.datetime.now(dt.timezone.utc).isoformat(),'rows':merged},ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(output)
+    print('Fresh:',len(fresh),'Retained:',len(merged))
+if __name__=='__main__':main()
