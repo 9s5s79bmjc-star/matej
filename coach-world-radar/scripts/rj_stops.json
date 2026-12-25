@@ -1,0 +1,165 @@
+{
+ "_comment": "Coordinates and time zones for RegioJet stops that CIS JR publishes without a position. 'flix' = the same station in FlixBus's published GTFS (exact stop_name, coordinates and time zone taken from that feed at build time, may differ by a few hundred metres). 'osm' = a bus stop / platform object in OpenStreetMap. 'tz' alone = time zone only. Stops not listed stay without a position.",
+ "Amsterdam,Sloterdijk": {
+  "flix": "Amsterdam Sloterdijk"
+ },
+ "Berlin,Bahnhof Südkreuz": {
+  "flix": "Berlin Südkreuz train station"
+ },
+ "Berlin,ZOB am Funkturm": {
+  "flix": "Berlin central bus station"
+ },
+ "Bern,Car-Terminal Neufeld": {
+  "flix": "Bern (Neufeld car terminal)"
+ },
+ "Bologna,Autostaz.Piazza XX Settembre": {
+  "flix": "Bologna (central bus station)"
+ },
+ "Bratislava,AS": {
+  "flix": "Bratislava (bus station Mlynské Nivy)"
+ },
+ "Brussel,Gare du Midi": {
+  "flix": "Brussels South (Avenue Fonsny/Eurolines)"
+ },
+ "Budapest,Kelenföld aut.áll.": {
+  "flix": "Budapest Kelenföld bus station"
+ },
+ "Budapest,Népliget aut.áll.": {
+  "flix": "Budapest Népliget bus station"
+ },
+ "Como,Piazzale San Gottardo": {
+  "flix": "Como"
+ },
+ "Den Haag,Central Station (Schedeldoekshaven)": {
+  "flix": "The Hague (Central Station)"
+ },
+ "Dresden,Bahnhof-Bayerische Strasse": {
+  "flix": "Dresden central station (Bayrische Straße)"
+ },
+ "Düsseldorf,Hbf Worringerstr.": {
+  "flix": "Düsseldorf central bus station"
+ },
+ "Eindhoven,JF Kennedylaan/Limbopad": {
+  "flix": "Eindhoven Station (John F. Kennedylaan)"
+ },
+ "Frankfurt am Main,Fernbusbahnhof Stuttgarter Str.": {
+  "flix": "Frankfurt central train station"
+ },
+ "Frankfurt am Main,Flughafen Charterbusspur P32": {
+  "flix": "Frankfurt Airport (P36, Terminal 1)"
+ },
+ "Geneve,gare rout.-pl.Dorciere": {
+  "flix": "Geneva (central bus station)"
+ },
+ "Katowice,Airport": {
+  "flix": "Pyrzowice, Katowice Airport"
+ },
+ "Kraków,Airport": {
+  "flix": "Krakow, Krakow-Balice Airport"
+ },
+ "Kraków,MDA Bosacka": {
+  "flix": "Krakow, MDA Bus Station"
+ },
+ "Köln,Köln/Bonn Airport Fernbusbahnhof": {
+  "flix": "Cologne Airport CGN (Terminal 2)"
+ },
+ "Lausanne,park.Velodrome": {
+  "flix": "Lausanne (P+R Vélodrome)"
+ },
+ "London,Victoria Green Line Station": {
+  "flix": "London Victoria Coach Station"
+ },
+ "Lugano,Pazzallo,P+R Fornaci": {
+  "flix": "Lugano (Pazzallo, P+R Fornaci)"
+ },
+ "Lugano,Via Ciani": {
+  "flix": "Lugano (Via Ciani)"
+ },
+ "Luxembourg,P+R Bouillon": {
+  "flix": "Luxembourg, P+R Bouillon"
+ },
+ "Luzern,Landenberg": {
+  "flix": "Luzern (Landenberg)"
+ },
+ "Lyon,Gerland International Bus Station": {
+  "flix": "Lyon (Gerland Bus Station)"
+ },
+ "Milano,Autostazione Lampugnano via NATTA": {
+  "flix": "Milan (Lampugnano bus station)"
+ },
+ "München,Flughafen FJS": {
+  "flix": "Munich International Airport"
+ },
+ "München,ZOB Hackerbrücke": {
+  "flix": "Munich central bus station"
+ },
+ "Nürnberg,Zentraler Omnibusbahnhof (ZOB)": {
+  "flix": "Nuremberg central bus station (Willy-Brandt-Platz)"
+ },
+ "Padova,Autostaz.VIALLE DELLA PACE": {
+  "flix": "Padua"
+ },
+ "Paris,Bercy Seine": {
+  "flix": "Paris (Bercy Seine)"
+ },
+ "Roma,Largo Mazzoni (Autostaz.Tiburtina)": {
+  "flix": "Rome Tiburtina Bus station"
+ },
+ "Rotterdam,Centr.St.Conradstraat": {
+  "flix": "Rotterdam Central Station"
+ },
+ "Scandicci,Villa Costanza Park & Ride": {
+  "flix": "Florence (Villa Costanza)"
+ },
+ "St.Gallen,Lagerstrasse": {
+  "flix": "St. Gallen train station"
+ },
+ "Strasbourg,Place de l'Étoile": {
+  "flix": "Strasbourg"
+ },
+ "Udine,Autostaz.Viale Europa Unita": {
+  "flix": "Udine (autostazione)"
+ },
+ "Venezia,MESTRE Via CaMarcello": {
+  "flix": "Venice Mestre (Stazione FS)"
+ },
+ "Wien,Flughafen Wien": {
+  "flix": "Vienna International Airport"
+ },
+ "Wien,Hbf Wiedner Gürtel": {
+  "flix": "Vienna Central Station"
+ },
+ "Znojmo,nádraží": {
+  "flix": "Znojmo (bus station)"
+ },
+ "Zürich,Carparkplatz am Sihlquai": {
+  "flix": "Bus Station Zürich (Carparkplatz Sihlquai)"
+ },
+ "Olomouc,hl.nádr.": {
+  "osm": "relation/18850515",
+  "lat": 49.59207,
+  "lon": 17.27762,
+  "tz": "Europe/Prague"
+ },
+ "Olomouc,Fakultní nem.": {
+  "osm": "node/2611627297",
+  "lat": 49.58075,
+  "lon": 17.23972,
+  "tz": "Europe/Prague"
+ },
+ "Flattach,Bundesstraße": {
+  "osm": "way/896759487",
+  "lat": 46.9338,
+  "lon": 13.12967,
+  "tz": "Europe/Vienna"
+ },
+ "Katschberg,Passhöhe": {
+  "osm": "node/7079889456",
+  "lat": 47.0601,
+  "lon": 13.61479,
+  "tz": "Europe/Vienna"
+ },
+ "Folkestone,ZOLL": {
+  "tz": "Europe/London"
+ }
+}
