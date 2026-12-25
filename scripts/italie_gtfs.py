@@ -187,7 +187,7 @@ def convert_zip(f,z):
             sid=p[3];p[3]=-1
             if sid not in shape_lines:continue
             line,scale=shape_lines[sid];projection=[];coords=[]
-            mode=routes[p[0]][2];limit=400 if mode in ('rail','ferry') else 150
+            route_mode=routes[p[0]][2];limit=400 if route_mode in ('rail','ferry') else 150
             for st,_,_ in p[2]:
                 s=stops[st];point=Point(s[2]*scale,s[1]*110540)
                 if line.distance(point)>limit:break
@@ -232,6 +232,7 @@ index=[];total=0
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
 keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists() and (not x['id'].startswith('it-') or x.get('geometry_version')==1)}
+old_by_id={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok'}
 for f in feeds:
     if f['id'] in keep:
         index.append(keep[f['id']]);total+=keep[f['id']]['bytes']
@@ -240,6 +241,10 @@ print('Preserving',len(keep),'feeds; retrying',len(retry),flush=True)
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
     for f,result,error in pool.map(task,retry):
         if error:
+            previous=old_by_id.get(f['id'])
+            previous_dates=previous.get('cache_dates',old.get('dates',[])) if previous else []
+            if previous and now.date().isoformat() in previous_dates and (root/(f['id']+'.json')).exists() and total+previous['bytes']<=220000000:
+                index.append(dict(previous,cache_dates=previous_dates,refresh_error=error));total+=previous['bytes'];print(f['id'],'retaining still-valid timetable:',error,flush=True);continue
             index.append(dict(f,status='unavailable',reason=error));print(f['id'],error,flush=True);continue
         blob,item=result
         if total+len(blob)>220000000:
