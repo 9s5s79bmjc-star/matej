@@ -1,25 +1,25 @@
 {
-  "checked": "2026-12-24T04:26:16.126464+00:00",
+  "checked": "2026-12-25T04:40:09.996561+00:00",
   "dates": [
-    "20261223",
     "20261224",
     "20261225",
-    "20261226"
+    "20261226",
+    "20261227"
   ],
   "sources": [
     {
       "asset": 131116,
       "provider": "AMSC",
-      "status": "ok",
-      "trips": 128,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 131873,
       "provider": "GELMI",
-      "status": "ok",
-      "trips": 10,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 131910,
@@ -32,7 +32,7 @@
       "asset": 131947,
       "provider": "GIANOLINI",
       "status": "ok",
-      "trips": 89,
+      "trips": 71,
       "error": null
     },
     {
@@ -60,7 +60,7 @@
       "asset": 132275,
       "provider": "CTB",
       "status": "ok",
-      "trips": 139,
+      "trips": 281,
       "error": null
     },
     {
@@ -74,7 +74,7 @@
       "asset": 131679,
       "provider": "CAL",
       "status": "ok",
-      "trips": 1302,
+      "trips": 966,
       "error": null
     },
     {
@@ -87,15 +87,15 @@
     {
       "asset": 131753,
       "provider": "FORTI",
-      "status": "ok",
-      "trips": 24,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 131790,
       "provider": "BGTRASP-EST",
       "status": "ok",
-      "trips": 997,
+      "trips": 993,
       "error": null
     },
     {
@@ -109,7 +109,7 @@
       "asset": 132158,
       "provider": "SABBA",
       "status": "ok",
-      "trips": 37,
+      "trips": 39,
       "error": null
     },
     {
@@ -122,9 +122,9 @@
     {
       "asset": 132232,
       "provider": "APAM",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "no date-valid local trips"
+      "status": "ok",
+      "trips": 1542,
+      "error": null
     },
     {
       "asset": 131161,
@@ -164,30 +164,30 @@
     {
       "asset": 131420,
       "provider": "SAV",
-      "status": "ok",
-      "trips": 24,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 131457,
       "provider": "LAVALLE",
-      "status": "ok",
-      "trips": 21,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 131494,
       "provider": "TRENORD",
       "status": "ok",
-      "trips": 3232,
+      "trips": 2543,
       "error": null
     },
     {
       "asset": 131531,
       "provider": "BGTRASP-SUD",
-      "status": "ok",
-      "trips": 258,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 131568,
@@ -200,7 +200,7 @@
       "asset": 131605,
       "provider": "TRASPBS-NORD",
       "status": "ok",
-      "trips": 985,
+      "trips": 983,
       "error": null
     },
     {
@@ -214,7 +214,7 @@
       "asset": 310527,
       "provider": "TRENITALIA",
       "status": "ok",
-      "trips": 389,
+      "trips": 383,
       "error": null
     },
     {
@@ -227,9 +227,9 @@
     {
       "asset": 502800,
       "provider": "FOGLIANI",
-      "status": "ok",
-      "trips": 16,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 663958,
@@ -242,15 +242,15 @@
       "asset": 1251813,
       "provider": "VARESINE",
       "status": "ok",
-      "trips": 1623,
+      "trips": 1615,
       "error": null
     },
     {
       "asset": 1999843,
       "provider": "CALDANA",
-      "status": "ok",
-      "trips": 5,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 1999880,
@@ -262,9 +262,9 @@
     {
       "asset": 2000073,
       "provider": "CASARGO",
-      "status": "ok",
-      "trips": 5,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 2000110,
@@ -284,22 +284,15 @@
       "asset": 2000209,
       "provider": "SACO",
       "status": "ok",
-      "trips": 85,
+      "trips": 79,
       "error": null
     },
     {
       "asset": 2000246,
       "provider": "SKIVALCH",
-      "status": "ok",
-      "trips": 18,
-      "error": null
-    },
-    {
-      "asset": 2000308,
-      "provider": "GORGONZOLA",
-      "status": "ok",
-      "trips": 7,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 1999687,
@@ -311,15 +304,22 @@
     {
       "asset": 1999724,
       "provider": "STAV",
-      "status": "ok",
-      "trips": 7,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 1999910,
       "provider": "MONTEISOLA",
       "status": "ok",
       "trips": 123,
+      "error": null
+    },
+    {
+      "asset": 2000308,
+      "provider": "GORGONZOLA",
+      "status": "ok",
+      "trips": 7,
       "error": null
     },
     {
@@ -334,13 +334,13 @@
       "provider": "STAR-MOB",
       "status": "unavailable",
       "trips": 0,
-      "error": "XML too large"
+      "error": "[Errno 104] Connection reset by peer"
     },
     {
       "asset": 131309,
       "provider": "ATB",
       "status": "ok",
-      "trips": 4584,
+      "trips": 2893,
       "error": null
     },
     {
