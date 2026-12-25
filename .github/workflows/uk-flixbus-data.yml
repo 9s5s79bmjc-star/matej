@@ -12,7 +12,7 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/filter_uk_flixbus.py
@@ -22,5 +22,9 @@ jobs:
           git add uk-flixbus-data.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update UK FlixBus timetable"
-          git pull --rebase
-          git push
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
+            sleep $((attempt * 10))
+          done
+          exit 1
