@@ -22,9 +22,11 @@
 <body><main id="map" aria-label="Celosvětová mapa FlixBus a National Express"></main><aside id="combined-status" role="status"><strong><span class="legend-dot flix-dot"></span>FlixBus &nbsp; <span class="legend-dot nx-dot"></span>National Express</strong><span class="combined-line">Plná tečka: GPS · dutá: JŘ · šedá: poloha neznámá</span><span class="combined-line" id="flixNotice">FlixBus: načítám…</span><span class="combined-line" id="nxNotice">National Express: načítám…</span></aside>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 const sharedMap=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,touchZoom:true,zoomSnap:.25,zoomDelta:.5,minZoom:2,maxZoom:18,inertia:true}).setView([51.4,3.8],5);
+// Both operators must share one interactive canvas, otherwise the upper canvas intercepts taps on the lower one.
+const sharedVehicleRenderer=L.canvas({padding:.45,tolerance:7});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://bustimes.org">bustimes.org</a> · GTFS'}).addTo(sharedMap);
 (function(map){'use strict';
-const renderer=L.canvas({padding:.45,tolerance:6}),marks=new Map(),routeCache=new WeakMap(),details=new Map();
+const renderer=sharedVehicleRenderer,marks=new Map(),routeCache=new WeakMap(),details=new Map();
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]),fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 const routeKey=s=>String(s??'').trim().toUpperCase().replace(/^0+(?=\d)/,''),stopKey=s=>String(s??'').trim().toUpperCase();
 const clock=t=>{let p=Object.fromEntries(fmt.formatToParts(new Date(t)).map(x=>[x.type,x.value]));return {base:Date.UTC(+p.year,+p.month-1,+p.day),sec:+p.hour*3600+ +p.minute*60+ +p.second}};
@@ -306,7 +308,7 @@ const dayAtStart=clock(Date.now()).base;if(dayAtStart>=Date.UTC(2026,11,24)&&day
 loadSchedule();loadGps();setInterval(draw,10000);setInterval(loadGps,60000);setInterval(loadSchedule,1800000);document.addEventListener('visibilitychange',()=>{if(!document.hidden){draw();loadGps()}});window.addEventListener('online',()=>{loadGps();loadSchedule()});
 })(sharedMap);
 (function(map){const zones={eu:'Evropa',gb:'Británie',us:'Severní Amerika',tr:'Turecko',br:'Brazílie',cl:'Chile',in:'Indie',mx:'Mexiko',au:'Austrálie',pe:'Peru',ca:'Kanada'};
-const renderer=L.canvas({padding:.45,tolerance:4});
+const renderer=sharedVehicleRenderer;
 const markers=new Map(), formatters=new Map(), stats=document.getElementById('flixNotice');
 let active=[], loaded=[], realtime=new Map(), rtFresh=0, rtStatus='živá data se načítají';
 // BusOne: public measured vehicle positions in Italy, refreshed only on visible pages.
