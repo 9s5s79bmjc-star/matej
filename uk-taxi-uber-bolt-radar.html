@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#ffffff"><title>Velká Británie – Taxi, Uber a Bolt (simulace)</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{display:flex;flex-direction:column;height:100dvh;font:15px system-ui,-apple-system,sans-serif;color:#142532;background:#f7f9fa}header{flex:0 0 auto;padding:8px 12px;box-shadow:0 1px 5px #25344722;z-index:1001;background:#fff}h1{font-size:17px;line-height:1.2;margin:0 0 5px;font-weight:750}.head{display:flex;align-items:center;justify-content:space-between;gap:8px}.sim{border:1px solid #d5ab45;padding:3px 6px;background:#fff2ce;color:#674707;border-radius:4px;font-size:12px;font-weight:750;white-space:nowrap}.legend{display:flex;align-items:center;flex-wrap:wrap;gap:5px 13px;font-size:13px;font-weight:600}.swatch{display:inline-block;width:11px;height:11px;border:1.5px solid white;box-shadow:0 0 0 1px #0005;border-radius:50%;vertical-align:0px;margin-right:4px}.uber{background:#171c25}.bolt{background:#13a363}.taxi{background:#e2a020}.rank{border:2px solid #7254b4;background:#fff;border-radius:3px}.status{font-size:12px;color:#526373;margin-top:5px;line-height:1.3}.links{margin-top:4px;display:flex;gap:13px;flex-wrap:wrap;font-size:12px}a{color:#1760a8}.links a{text-decoration:none}#map{flex:1;min-height:0;background:#dfe8e9;position:relative;}#map .leaflet-tile-pane{filter:saturate(.6) brightness(1.04)}.leaflet-popup-content{font-size:14px;min-width:220px;line-height:1.5}.leaflet-popup-content h2{font-size:17px;margin:0 0 5px}.leaflet-popup-content p{margin:5px 0}.notice{font-size:12px;color:#775514;background:#fff4d8;padding:8px;border-radius:6px;line-height:1.35}.book{display:inline-block;padding:8px 12px;margin:6px 6px 0 0;border-radius:6px;color:#fff!important;background:#16212a;text-decoration:none;font-weight:650}.book.b{background:#07814b}.leaflet-container a.leaflet-popup-close-button{font-size:24px;width:32px;height:32px;line-height:32px}#fallback{display:none;padding:20px}#fallback a{display:block;margin:10px 0}footer{background:white;padding:3px 8px max(3px,env(safe-area-inset-bottom));font-size:11px;color:#586776;line-height:1.3}footer a{color:inherit}@media(max-width:500px){header{padding:7px 9px}h1{font-size:15px}.sim{font-size:11px}.legend{font-size:12px}.status{font-size:11px}.links{font-size:12px}}
+</style></head>
+<body><header><div class="head"><h1>🇬🇧 Taxi radar · Velká Británie</h1><span class="sim">SIMULACE · 5 s</span></div>
+<div class="legend"><span><i class="swatch uber"></i>Uber</span><span><i class="swatch bolt"></i>Bolt</span><span><i class="swatch taxi"></i>Taxi</span><span><i class="swatch rank"></i>Stanoviště OSM</span></div>
+<div id="status" class="status" role="status">Načítám modelovou mapu…</div>
+<div class="links"><a href="https://m.uber.com/" target="_blank" rel="noopener">Objednat Uber</a><a href="https://m.bolt.eu/" target="_blank" rel="noopener">Objednat Bolt</a><a href="./index.html">Portál</a></div></header>
+<main id="map" aria-label="Interaktivní mapa simulovaných taxíků"></main><div id="fallback">Mapovou knihovnu se nepodařilo načíst. <a href="https://www.openstreetmap.org/#map=6/54.4/-3.4">Otevřít mapu Velké Británie</a><a href="https://m.uber.com/">Uber</a><a href="https://m.bolt.eu/">Bolt</a></div>
+<footer>Modelová auta, nikoli živá GPS ani dostupnost. Podklad a stanoviště: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. <a href="https://bolt.eu/en-gb/support/articles/360015360819/">Oblasti Bolt</a> · <a href="https://www.uber.com/global/en/r/united-kingdom/cities/">Města Uber</a>.</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(()=>{'use strict';
+const status=document.getElementById('status');
+if(!window.L){document.getElementById('map').style.display='none';document.getElementById('fallback').style.display='block';status.textContent='Mapa je nedostupná.';return}
+const map=L.map('map',{minZoom:5,maxZoom:19,preferCanvas:false,zoomControl:true,worldCopyJump:true,maxBounds:[[48,-12],[61.5,4]],maxBoundsViscosity:.75,tapTolerance:22});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,noWrap:true,attribution:'© OpenStreetMap contributors'}).addTo(map);
+const kinds=[{name:'Uber',color:'#171c25',id:'U',url:'https://m.uber.com/'},{name:'Bolt',color:'#13a363',id:'B',url:'https://m.bolt.eu/'},{name:'Taxi',color:'#e2a020',id:'T',url:null}];
+// City centres are approximate demo anchors, not coverage boundaries or actual car locations.
+const cities=[
+['London',51.5074,-.1278,100,1],['Heathrow',51.47,-.4543,25,1],['Gatwick',51.1537,-.1821,20,1],['Luton',51.8787,-.4200,18,1],['Stansted',51.885,0.235,15,1],
+['Birmingham',52.4862,-1.8904,60,1],['Manchester',53.4808,-2.2426,60,1],['Liverpool',53.4084,-2.9916,42,1],['Leeds',53.8008,-1.5491,38,0],['Edinburgh',55.9533,-3.1883,38,1],['Glasgow',55.8642,-4.2518,38,0],['Bristol',51.4545,-2.5879,36,1],['Cardiff',51.4816,-3.1791,28,1],['Newcastle',54.9783,-1.6178,32,1],
+['Sheffield',53.3811,-1.4701,32,1],['Nottingham',52.9548,-1.1581,30,1],['Derby',52.9225,-1.4746,22,1],['Leicester',52.6369,-1.1398,29,1],['Coventry',52.4068,-1.5197,23,0],['Cambridge',52.2053,.1218,24,1],['Oxford',51.7520,-1.2577,22,0],['Portsmouth',50.8198,-1.0880,24,1],['Southampton',50.9097,-1.4044,24,1],['Peterborough',52.5695,-.2405,20,1],['Milton Keynes',52.0406,-.7594,24,1],
+['Bath',51.3811,-2.3590,16,1],['Newport',51.5842,-2.9977,14,1],['Wolverhampton',52.5862,-2.1288,22,1],['Windsor',51.4817,-.6136,15,1],['Havant',50.8522,-.9797,13,1],['Aberdeen',57.1497,-2.0943,18,0],['Dundee',56.4620,-2.9707,15,0],['Inverness',57.4778,-4.2247,12,0],['York',53.9590,-1.0815,18,0],['Norwich',52.6309,1.2974,20,0],['Reading',51.4543,-.9781,20,0],['Brighton',50.8225,-.1372,24,0],['Bournemouth',50.7192,-1.8808,18,0],['Plymouth',50.3755,-4.1427,17,0],['Exeter',50.7184,-3.5339,16,0],['Swansea',51.6214,-3.9436,16,0],['Blackpool',53.8175,-3.0357,16,0],['Hull',53.7457,-.3367,19,0],['Carlisle',54.8925,-2.9329,12,0],['Stirling',56.1165,-3.9369,12,0],['Bangor',53.2280,-4.1280,10,0],['Wrexham',53.046,-2.992,10,0],['Fort William',56.8198,-5.1052,8,0],['Truro',50.2632,-5.051,9,0]
+];
+const country=L.layerGroup().addTo(map),local=L.layerGroup().addTo(map),ranks=L.layerGroup().addTo(map);
+let overview=[],streetCars=[],usingRoads=false,request=0,localKey='',rankState='',queryTimer,selected=null;
+let seed=20261225;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)|0;return(seed>>>0)/4294967296}
+const clock=()=>new Date().toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour12:false});
+function makeCar(i,kind,city,path,approx){
+  let speed=12+Math.floor(rnd()*30),phase=rnd(),marker=null;
+  return {id:'DEMO-'+kind.id+'-'+String(i+1).padStart(4,'0'),kind,city,path,approx,speed,phase,marker};
+}
+function distance(a,b){return map.distance(a,b)}
+function geometry(points){const dist=[0];for(let i=1;i<points.length;i++)dist.push(dist[i-1]+distance(points[i-1],points[i]));return{points,dist,len:dist[dist.length-1]}}
+function position(c,now){let g=c.path,Lg=g.len;if(!Lg)return g.points[0];let t=((c.phase*Lg*2+(now/1000)*(c.speed/3.6))%(2*Lg));if(t>Lg)t=2*Lg-t;let i=1;while(i<g.dist.length-1&&g.dist[i]<t)i++;const f=(t-g.dist[i-1])/(g.dist[i]-g.dist[i-1]||1),a=g.points[i-1],b=g.points[i];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function pointIcon(c){return {radius:map.getZoom()<9?4.7:7.5,color:'#fff',weight:1.6,fillColor:c.kind.color,fillOpacity:1,interactive:true,bubblingMouseEvents:false}}
+function textNode(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function link(text,url,cls){const a=textNode('a',text);a.href=url;a.target='_blank';a.rel='noopener';if(cls)a.className=cls;return a}
+function carPopup(c){const e=document.createElement('div');e.append(textNode('h2',c.kind.name+' · '+c.city),textNode('p','Modelové vozidlo '+c.id),textNode('p','Modelová rychlost: '+c.speed+' km/h'),textNode('p','Aktualizace: '+clock()+' UK'));const w=textNode('p',c.approx?'SIMULACE – přibližná umělá dráha. Nejde o skutečné vozidlo, řidiče ani jeho dostupnost.':'SIMULACE – modelový pohyb po mapové geometrii silnice. Nejde o skutečné vozidlo ani jeho dostupnost.');w.className='notice';e.append(w);if(c.kind.url)e.append(link('Ověřit skutečnou nabídku '+c.kind.name,c.kind.url,'book '+(c.kind.id==='B'?'b':'')));else{e.append(link('Uber','https://m.uber.com/','book'),link('Bolt','https://m.bolt.eu/','book b'))}return e}
+function addMarker(c,group){c.marker=L.circleMarker(position(c,Date.now()),pointIcon(c)).addTo(group);c.marker.bindPopup(()=>carPopup(c),{maxWidth:290,autoPanPadding:[28,28]});c.marker.on('popupopen',()=>selected=c);c.marker.on('popupclose',()=>{if(selected===c)selected=null});}
+function seedOverview(){let n=0;for(const [city,lat,lon,num,bolt] of cities){for(let j=0;j<num;j++){const spread=city==='London'?.066:.030;const x=lat+(rnd()-.5)*spread,y=lon+(rnd()-.5)*spread*1.6;const a=rnd()*Math.PI*2,len=.002+rnd()*.006;
+const p=[[x,y],[x+Math.cos(a)*len*.6,y+Math.sin(a)*len],[x+Math.cos(a+.38)*len,y+Math.sin(a+.38)*len*1.4],[x+Math.cos(a+.8)*len*.9,y+Math.sin(a+.8)*len*1.1]];
+const kind=kinds[bolt?j%3:j%2===0?0:2];const c=makeCar(n++,kind,city,geometry(p),true);overview.push(c);addMarker(c,country);}}}
+seedOverview();
+const inGB=p=>p.lat>49.8&&p.lat<59.2&&p.lng>-8.8&&p.lng<2.1;
+function nearestCity(p){let best=cities[0],d=Infinity;for(const c of cities){const x=distance([p.lat,p.lng],[c[1],c[2]]);if(x<d){best=c;d=x}}return best}
+function rankPopup(t,lat,lon){const e=document.createElement('div');e.append(textNode('h2',t.name||'Stanoviště taxi'),textNode('p','Skutečné mapové stanoviště podle OpenStreetMap. Obsazenost není známá.'));if(t.operator)e.append(textNode('p','Provozovatel: '+t.operator));if(t.capacity)e.append(textNode('p','Kapacita podle OSM: '+t.capacity));e.append(link('Poloha na OpenStreetMap','https://www.openstreetmap.org/?mlat='+lat+'&mlon='+lon+'#map=18/'+lat+'/'+lon));return e}
+async function overpass(query){
+  const urls=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  let last;for(const url of urls){try{const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),13000);try{const res=await fetch(url+'?data='+encodeURIComponent(query),{signal:controller.signal,credentials:'omit'});if(!res.ok)throw Error('HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.elements))throw Error('Data');return data.elements}finally{clearTimeout(timeout)}}catch(e){last=e}}throw last;
+}
+function loadLocal(){clearTimeout(queryTimer);queryTimer=setTimeout(fetchLocal,650)}
+async function fetchLocal(){
+  const center=map.getCenter(),zoom=map.getZoom();if(zoom<12||!inGB(center)){request++;localKey='';usingRoads=false;local.clearLayers();ranks.clearLayers();streetCars=[];if(!map.hasLayer(country))country.addTo(map);rankState='Přibliž pro stanoviště a model na silnicích.';paint();return}
+  const key=Math.round(center.lat*100)+','+Math.round(center.lng*100)+','+(zoom>=15?'close':'far');if(key===localKey)return;localKey=key;const thisRequest=++request;
+  usingRoads=false;local.clearLayers();ranks.clearLayers();streetCars=[];if(!map.hasLayer(country))country.addTo(map);rankState='Načítám silnice a stanoviště…';paint();
+  const r=zoom>=15?.018:.034,s=Math.max(50,center.lat-r),n=Math.min(59.3,center.lat+r),w=center.lng-r*1.7,e=center.lng+r*1.7,box=[s,w,n,e].map(x=>x.toFixed(5)).join(',');
+  const q='[out:json][timeout:12];(way["highway"~"^(primary|secondary|tertiary|residential|unclassified|living_street)$"]["access"!~"^(private|no)$"]('+box+');nwr["amenity"="taxi"]('+box+'););out geom;';
+  try{const els=await overpass(q);if(thisRequest!==request)return;const roads=[];
+  for(const x of els){const tags=x.tags||{};if(tags.amenity==='taxi'){let lat=x.lat,lon=x.lon;if((!Number.isFinite(lat)||!Number.isFinite(lon))&&x.geometry?.length){lat=x.geometry.reduce((a,b)=>a+b.lat,0)/x.geometry.length;lon=x.geometry.reduce((a,b)=>a+b.lon,0)/x.geometry.length}if(Number.isFinite(lat)&&Number.isFinite(lon)){L.circleMarker([lat,lon],{radius:6,color:'#7254b4',weight:2,fillColor:'white',fillOpacity:1,bubblingMouseEvents:false}).bindPopup(()=>rankPopup(tags,lat,lon)).addTo(ranks)}}else if(tags.highway&&Array.isArray(x.geometry)&&x.geometry.length>1){let g=geometry(x.geometry.map(p=>[p.lat,p.lon]));if(g.len>=80&&g.len<=8000)roads.push(g)}}
+  const city=nearestCity(center);if(roads.length){usingRoads=true;country.removeFrom(map);const num=Math.min(110,Math.max(20,Math.floor(roads.length*.4)));for(let i=0;i<num;i++){const kind=kinds[city[4]?i%3:i%2===0?0:2],g=roads[Math.floor(rnd()*roads.length)];const c=makeCar(2000+i,kind,city[0],g,false);streetCars.push(c);addMarker(c,local)}}rankState=usingRoads?'Model po silnicích OSM · fialové body jsou stanoviště.':'Stanoviště OSM načtena; silnice nenalezeny, auta orientační.';paint();
+  }catch(e){if(thisRequest!==request)return;localKey='';rankState='OSM nyní nedostupné · auta zůstávají orientační simulací.';paint()}
+}
+function paint(){const now=Date.now(),g=usingRoads?streetCars:overview,zoom=map.getZoom();for(const c of g){c.marker.setLatLng(position(c,now));c.marker.setRadius(zoom<9?4.7:7.5)}if(selected&&selected.marker.isPopupOpen()){selected.marker.setPopupContent(carPopup(selected))}status.textContent='Modelové polohy · '+clock()+' UK · aktualizace 5 s. '+rankState;}
+map.on('moveend',loadLocal);map.on('zoomend',paint);
+map.fitBounds([[50.0,-6.8],[58.8,1.7]],{padding:[8,8]});rankState='Přibliž pro stanoviště a model na silnicích.';paint();
+setInterval(()=>{if(!document.hidden)paint()},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
+})();
+</script></body></html>
