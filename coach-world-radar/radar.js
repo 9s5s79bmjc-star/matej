@@ -2,7 +2,7 @@
 import {active,position,stopTz,time,isOvernight,book} from "./engine.js";
 const night=new URLSearchParams(location.search).get("night")==="1";
 const names={flix:"FlixBus",nx:"National Express",rj:"RegioJet"},colors={flix:"#22a32a",nx:"#4054d6",rj:"#f2bb17"};
-if(night){document.title="Noční radar – autobusy";document.getElementById("legend").insertAdjacentText("beforebegin","Noční autobusy v Evropě · ")}
+if(night){document.title="Noční radar – Evropa";document.getElementById("legend").insertAdjacentText("beforebegin","Noční spoje v Evropě · ")}
 const map=L.map("map",{zoomControl:false,attributionControl:true,worldCopyJump:true,minZoom:2,zoomSnap:.25}).setView([50,13],5);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
 const cv=document.getElementById("dots"),ctx=cv.getContext("2d"),status=document.getElementById("source"),sheet=document.getElementById("sheet");
@@ -20,4 +20,5 @@ map.on("click",e=>{const p=e.containerPoint,near=dots.map(d=>({...d,dist:Math.hy
 async function json(url){const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error(r.status+" "+url);return r.json()}
 function updateStatus(){const today=new Date().toISOString().slice(0,10),expired=feeds.filter(x=>x.meta.validTo<today),stale=feeds.filter(x=>(Date.now()-Date.parse(x.meta.builtAt))/86400000>14);status.textContent=feeds.length?(night?"Noční autobusy · ":"")+"JŘ: "+(meta?.generatedAt?.slice(0,10)||"neznámé")+(loadErrors.length?" · nedostupné zdroje: "+loadErrors.length:"")+(expired.length?" · zdroj po platnosti":"")+(stale.length?" · starší data":""):"Zdroje se nepodařilo načíst";status.className=(expired.length||loadErrors.length||stale.length)?"warn":""}
 async function load(){try{const next=await json("./data/meta.json");const stamp=next.generatedAt;if(stamp!==meta?.generatedAt||!feeds.length){const got=await Promise.allSettled(next.feeds.map(async m=>{const data=await json("./data/"+m.id+".json");let geo;try{geo=await json("./data/"+m.id+"-geo.json")}catch{geo={}}return {data,geo,meta:m}}));feeds=got.filter(x=>x.status==="fulfilled").map(x=>x.value);loadErrors=got.filter(x=>x.status==="rejected");meta=next;}updateStatus();refresh();lastLoad=Date.now()}catch(e){if(!feeds.length){status.textContent="Jízdní řády nedostupné – žádné vymyšlené spoje";status.className="warn"}else{status.textContent="Obnova nedostupná – používám poslední platná data";status.className="warn"}}}
+if(night)import("./night-rail.js").then(m=>m.addNightRail(map)).catch(()=>{});
 load();setInterval(refresh,30000);setInterval(draw,1000);setInterval(load,30*60*1000);
