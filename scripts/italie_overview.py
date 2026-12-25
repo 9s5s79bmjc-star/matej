@@ -1,5 +1,5 @@
 """Build small hourly, nationwide timetable-position samples from cached public GTFS.
-No telemetry is fabricated: motion is explicitly interpolation of published stop times.
+No telemetry is fabricated: nationwide overview holds the last scheduled stop; detailed map uses validated published shapes.
 Reservation data remains in its separate dated cache.
 """
 import datetime as dt, json, gzip, pathlib, tempfile, shutil, math, sys
@@ -27,8 +27,8 @@ def sample(d,p,start,begin,end):
     def at(t):
         for a,b in zip(knots,knots[1:]):
             if a[0]<=t<=b[0]:
-                f=(t-a[0])/(b[0]-a[0])
-                return [int(t-begin),round(a[1]+f*(b[1]-a[1])),round(a[2]+f*(b[2]-a[2]))]
+                p=b if t==b[0] else a
+                return [int(t-begin),p[1],p[2]]
         return None
     a,b=at(lo),at(hi)
     if a is None or b is None:return None
@@ -77,7 +77,7 @@ def main():
     finally:
         for h in handles:h.close()
     if not sources:raise RuntimeError('No valid feeds')
-    manifest={'dataUpdated':ix.get('updated'),'generated':dt.datetime.now(UTC).isoformat(),'sources':sources,'failed':failed,'modes':MODES,'hours':{str(start+i*3600):{'file':str(start+i*3600)+'.jsonl.gz','rows':rows_count[i]} for i in range(count)}}
+    manifest={'positionMode':'last_stop','dataUpdated':ix.get('updated'),'generated':dt.datetime.now(UTC).isoformat(),'sources':sources,'failed':failed,'modes':MODES,'hours':{str(start+i*3600):{'file':str(start+i*3600)+'.jsonl.gz','rows':rows_count[i]} for i in range(count)}}
     (temp/'index.json').write_text(json.dumps(manifest,ensure_ascii=False,separators=(',',':')),encoding='utf8')
     dest=ROOT/'overview';dest.mkdir(exist_ok=True)
     for p in temp.iterdir():shutil.move(p,dest/p.name)

@@ -95,13 +95,15 @@ function position(d,p,start,sec){
  const seq=p?.[2];if(!Array.isArray(seq)||seq.length<2)return null;
  const first=seq[0],last=seq.at(-1),elapsed=sec-start;
  if(!Number.isFinite(elapsed)||elapsed<first[2]||elapsed>=last[1]||last[1]<=first[2])return null;
+ const geo=d.shapes?.[p[3]],projections=p[4];
+ function pointAt(target){if(!Array.isArray(geo)||geo.length<3)return null;let lo=0,hi=geo.length-1;target=Math.max(0,Math.min(geo[hi][2],target));while(hi-lo>1){let m=(lo+hi)>>1;if(geo[m][2]<=target)lo=m;else hi=m}const a=geo[lo],b=geo[hi],f=b[2]>a[2]?(target-a[2])/(b[2]-a[2]):0;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
  for(let i=0;i<seq.length-1;i++){
-  const a=seq[i],z=seq[i+1],s=d.stops[a[0]],e=d.stops[z[0]];
-  if(!valid(s)||!valid(e))continue;
-  if(elapsed>=a[1]&&elapsed<=a[2])return {lat:s[1],lon:s[2],quality:'Plánovaný pobyt v zastávce podle jízdního řádu; bez GPS.'};
+  const a=seq[i],z=seq[i+1],st=d.stops[a[0]],e=d.stops[z[0]];
+  if(!valid(st)||!valid(e))continue;
+  if(elapsed>=a[1]&&elapsed<=a[2])return {lat:st[1],lon:st[2],quality:'Plánovaný pobyt v zastávce podle jízdního řádu; bez GPS.'};
   if(elapsed>=a[2]&&elapsed<z[1]&&z[1]>a[2]){
-   const k=(elapsed-a[2])/(z[1]-a[2]);
-   return {lat:s[1]+(e[1]-s[1])*k,lon:s[2]+(e[2]-s[2])*k,quality:'Časový odhad mezi zveřejněnými zastávkami po přímce. Skutečná trasa ani GPS nejsou známy.'};
+   if(Array.isArray(projections)&&projections.length===seq.length&&projections[i+1]>=projections[i]){const k=(elapsed-a[2])/(z[1]-a[2]),pt=pointAt(projections[i]+(projections[i+1]-projections[i])*k);if(pt)return {lat:pt[0],lon:pt[1],quality:'Odhad podle JŘ a ověřené publikované geometrie GTFS; nikoli GPS.'}}
+   return {lat:st[1],lon:st[2],quality:'Poslední plánovaná zastávka; skutečná poloha ani trasa mezi zastávkami nejsou dostupné.'};
   }
  }
  return null;
@@ -140,7 +142,7 @@ function paintEstimates(b,zoom){
     const key=[f.id,di,date].join('|');keep.add(key);let m=markers.get(key);
     const col=cfg.colors[mode]||cfg.colors.unknown;
     if(!m){m=L.circleMarker([q.lat,q.lon],{renderer,pane:'scheduled',interactive:false,bubblingMouseEvents:false,radius:zoom>=11?6.5:5.5,color:col,dashArray:'2 2',weight:1.6,fillColor:col,fillOpacity:.48}).addTo(layer);cfg.registerTap(m,'estimate',at=>showTrip(m.record,at,m.reservation,m.quality));markers.set(key,m)}
-    m.record={d,p,r,start,date,op,f};m.reservation=reservation;m.quality=q.quality+(reservation?' U přímého rezervačního spoje jde o odhad mezi výchozím a cílovým bodem.':'');m.setLatLng([q.lat,q.lon]);m.setRadius(zoom>=11?6.5:5.5);
+    m.record={d,p,r,start,date,op,f};m.reservation=reservation;m.quality=q.quality+(reservation?' Rezervační spoj: skutečná poloha neověřená.':'');m.setLatLng([q.lat,q.lon]);m.setRadius(zoom>=11?6.5:5.5);
    }
   }
  }
@@ -151,14 +153,14 @@ function paintEstimates(b,zoom){
 
 let overview=null,overviewLoading=false,overviewTry=0,overviewCanvas=null,overviewPoints=[],overviewFrame=null;
 const epochHour=()=>Math.floor(Date.now()/3600000)*3600;
-const overviewValid=()=>overview?.key===epochHour()&&overview.manifest?.dataUpdated===index?.updated&&cfg.map.getZoom()<13;
+const overviewValid=()=>overview?.key===epochHour()&&overview.manifest?.dataUpdated===index?.updated&&overview.manifest?.positionMode==='last_stop'&&cfg.map.getZoom()<10;
 async function overviewFetch(path){
  let err;for(const base of [new URL('italie-data/overview/',location.href).href,'https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/italie-data/overview/']){
   try{const r=await fetch(base+path,{cache:'no-cache',signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('HTTP '+r.status);return r}catch(e){err=e}
  }throw err
 }
 async function loadOverview(){
- if(!cfg||!index||cfg.map.getZoom()>=13||overviewLoading||overviewValid()||Date.now()-overviewTry<90000||typeof DecompressionStream==='undefined')return;
+ if(!cfg||!index||cfg.map.getZoom()>=10||overviewLoading||overviewValid()||Date.now()-overviewTry<90000||typeof DecompressionStream==='undefined')return;
  overviewLoading=true;overviewTry=Date.now();
  try{
   const m=await (await overviewFetch('index.json')).json(),key=epochHour(),hour=m.hours?.[key];
@@ -173,8 +175,7 @@ async function loadOverview(){
 function overviewPosition(pts,sec){
  if(!Array.isArray(pts)||pts.length<6||sec<pts[0]||sec>=pts[pts.length-3])return null;
  let lo=0,hi=pts.length/3-1;while(hi-lo>1){let mid=(lo+hi)>>1;if(pts[mid*3]<=sec)lo=mid;else hi=mid}
- const a=lo*3,b=hi*3,dt=pts[b]-pts[a];if(dt<=0)return null;const f=(sec-pts[a])/dt;
- return [(pts[a+1]+(pts[b+1]-pts[a+1])*f)/10000,(pts[a+2]+(pts[b+2]-pts[a+2])*f)/10000]
+ const a=lo*3;return [pts[a+1]/10000,pts[a+2]/10000]
 }
 function setupOverview(){
  overviewCanvas=L.DomUtil.create('canvas','italy-overview-dots',cfg.map.getPane('scheduled'));overviewCanvas.style.position='absolute';overviewCanvas.style.pointerEvents='none';overviewCanvas.setAttribute('aria-hidden','true');
@@ -217,7 +218,7 @@ async function openOverviewTrip(p){
   const dep=d.departures?.[di],date=f.dates[day];
   if(!dep||dep[0]!==pi||dep[1]!==start||d.dates[day]!==date||!(dep[2]&(1<<day)))throw Error('Data se aktualizovala');
   const pat=d.patterns[pi],r=d.routes[pat[0]];
-  showTrip({d,p:pat,r,start,date,op:r[3]||f.provider,f},at,false,'Časový odhad mezi zastávkami po přímce podle jízdního řádu; bez GPS.');
+  showTrip({d,p:pat,r,start,date,op:r[3]||f.provider,f},at,false,'Poslední plánovaná zastávka podle jízdního řádu; bez GPS.');
  }catch{if(cfg.map._popup===popup)popup.setContent('<h2>'+esc(f.name)+'</h2><p>Odhad podle JŘ · podrobné časy se nepodařilo načíst. Zkus spoj znovu za chvíli.</p>')}
 }
 
@@ -231,7 +232,7 @@ function render(){
  const reservationCount=paintReservations(b,zoom),estimateCount=cfg.showEstimated?paintEstimates(b,zoom):0;paintOverview();loadOverview();
  for(const [key,v] of stopRefs){let m=stations.get(key);if(!m){m=L.circleMarker([v.s[1],v.s[2]],{renderer:stationRenderer,pane:'stations',interactive:false,bubblingMouseEvents:false,radius:3.5,color:'#45576a',weight:1,fillColor:'#fff',fillOpacity:1}).addTo(stopLayer);m.bindTooltip(esc(v.s[0]));cfg.registerTap(m,'station',at=>board(m.refs,at));stations.set(key,m)}m.refs=v.refs}
  for(const [k,m] of stations)if(!stopRefs.has(k)){stopLayer.removeLayer(m);stations.delete(k)}
- cfg.status(pending.size?'JŘ: načítám další oblasti'+(estimateCount?' · odhady polohy':''):!loaded?'JŘ: mimo dostupný katalog':!availableToday?'JŘ: čeká na aktuální datum':(estimateCount||overviewValid())?'Pohyblivé odhady podle JŘ a rezervací':reservationCount?'Rezervační odjezdy · pevné body':'JŘ a rezervace u zastávek');
+ cfg.status(pending.size?'JŘ: načítám další oblasti'+(estimateCount?' · odhady polohy':''):!loaded?'JŘ: mimo dostupný katalog':!availableToday?'JŘ: čeká na aktuální datum':(estimateCount||overviewValid())?'JŘ: odhad po ověřené trase nebo poslední plánovaná zastávka':reservationCount?'Rezervační odjezdy · pevné body':'JŘ a rezervace u zastávek');
 }
 window.ItalySchedule={init(c){cfg=c;c.map.createPane('stations');c.map.getPane('stations').style.zIndex=410;renderer=L.canvas({pane:'scheduled',padding:.12,tolerance:4});stationRenderer=L.canvas({pane:'stations',padding:.1,tolerance:3});layer=L.layerGroup().addTo(c.map);stopLayer=L.layerGroup().addTo(c.map);setupOverview();
  c.map.on('moveend',()=>{clearTimeout(moveTimer);moveTimer=setTimeout(load,180)});load();setInterval(()=>{if(!document.hidden){render();if(!index||Date.now()-lastIndex>900000)load(true);else pump()}},10000)},render,load,stopName,hitOverview};

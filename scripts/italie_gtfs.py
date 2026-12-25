@@ -1,4 +1,4 @@
-import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, shutil, os
+import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, shutil, os, math
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 root=pathlib.Path('italie-data');root.mkdir(exist_ok=True)
@@ -123,7 +123,7 @@ def convert_zip(f,z):
     trips={}
     for t in rows('trips.txt'):
         mask=masks[t['service_id'].strip()]
-        if mask and t['route_id'] in rr:trips[t['trip_id']]=[rr[t['route_id']],mask,t.get('trip_headsign',''),[]]
+        if mask and t['route_id'] in rr:trips[t['trip_id']]=[rr[t['route_id']],mask,t.get('trip_headsign',''),[],t.get('shape_id','') if f['id'] in ('it-atm','it-amt','it-roma','it-trenitalia','it-italo','it-flixbus','it-trenord','it-arst','it-palermo','it-messina','it-sard-mare') else '']
     for s in rows('stop_times.txt'):
         t=trips.get(s['trip_id'])
         if not t or s['stop_id'] not in ss:continue
@@ -140,13 +140,13 @@ def convert_zip(f,z):
         except:continue
         if a is not None and b is not None and 0<step<=86400 and b>a:freq[r.get('trip_id')].append((a,b,step))
     patterns=[];pidx={};departures=[];dedup=set()
-    for tripid,(r,mask,head,seq) in trips.items():
+    for tripid,(r,mask,head,seq,sid) in trips.items():
         if len(seq)<2 or (international and not any(s[1] in local_stops for s in seq)):continue
         seq.sort();start=seq[0][2]
         rel=tuple((s[1],s[2]-start,s[3]-start) for s in seq)
         if any(s[1]>s[2] for s in rel) or any(rel[i][1]<rel[i-1][2] for i in range(1,len(rel))):continue
-        key=(r,head,rel)
-        if key not in pidx:pidx[key]=len(patterns);patterns.append([r,head,rel])
+        key=(r,head,rel,sid)
+        if key not in pidx:pidx[key]=len(patterns);patterns.append([r,head,rel,sid])
         starts=[x for a,b,step in freq.get(tripid,[]) for x in range(a,b,step)] if tripid in freq else [start]
         for start2 in starts:
             dep=(pidx[key],start2,mask)
@@ -156,12 +156,65 @@ def convert_zip(f,z):
         used=sorted({s[0] for p in patterns for s in p[2]})
         remap={s:i for i,s in enumerate(used)}
         stops=[stops[s] for s in used]
-        patterns=[[r,head,[(remap[s],a,b) for s,a,b in seq]] for r,head,seq in patterns]
-    data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
+        patterns=[[r,head,[(remap[s],a,b) for s,a,b in seq],sid] for r,head,seq,sid in patterns]
+    # Only published shapes; validate in order against actual stop locations. Never invent road/rail connections.
+    shape_list=[]; shape_ids={}; shape_lines={}
+    try:
+        from shapely.geometry import LineString, Point
+        wanted={p[3] for p in patterns if p[3]}
+        raw=collections.defaultdict(list)
+        if wanted and 'shapes.txt' in names and z.getinfo(names['shapes.txt']).file_size<300_000_000:
+            for r in rows('shapes.txt'):
+                sid=r.get('shape_id','')
+                if sid not in wanted:continue
+                try:
+                    lat=float(r['shape_pt_lat']);lon=float(r['shape_pt_lon'])
+                    if -90<=lat<=90 and -180<=lon<=180:raw[sid].append((int(r['shape_pt_sequence']),lat,lon))
+                except (ValueError,TypeError,KeyError):continue
+        for sid,pp in raw.items():
+            try:
+                pts=[(lat,lon) for _,lat,lon in sorted(pp)]
+                if len(pts)<3:continue
+                scale=111320*math.cos(math.radians(sum(p[0] for p in pts)/len(pts)))
+                if scale<=0:continue
+                coords=[(lon*scale,lat*110540) for lat,lon in pts]
+                if any(math.hypot(b[0]-a[0],b[1]-a[1])>15000 for a,b in zip(coords,coords[1:])):continue
+                line=LineString(coords).simplify(20,preserve_topology=False)
+                if line.length<=0 or len(line.coords)<3:continue
+                shape_lines[sid]=(line,scale)
+            except Exception:continue
+        for p in patterns:
+            sid=p[3];p[3]=-1
+            if sid not in shape_lines:continue
+            line,scale=shape_lines[sid];projection=[];coords=[]
+            mode=routes[p[0]][2];limit=400 if mode in ('rail','ferry') else 150
+            for st,_,_ in p[2]:
+                s=stops[st];point=Point(s[2]*scale,s[1]*110540)
+                if line.distance(point)>limit:break
+                projection.append(line.project(point));coords.append(point)
+            if len(projection)!=len(p[2]) or any(b<a-5 for a,b in zip(projection,projection[1:])):continue
+            if any(b-a>max(1500,x.distance(y)*8) for a,b,x,y in zip(projection,projection[1:],coords,coords[1:])):continue
+            if sid not in shape_ids:
+                shape_ids[sid]=len(shape_list)
+                cum=0;out=[];prev=None
+                for x,y in line.coords:
+                    if prev is not None:cum+=math.hypot(x-prev[0],y-prev[1])
+                    out.append([round(y/110540,5),round(x/scale,5),round(cum,1)]);prev=(x,y)
+                shape_list.append(out)
+            p[3]=shape_ids[sid];p.append([round(x,1) for x in projection])
+    except Exception as e:
+        print('Shape import skipped',f['id'],str(e),flush=True)
+        for p in patterns:p[3:]=[-1]
+        shape_list=[]
+    data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures,'shapes':shape_list}
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
+    if len(blob)>35000000 and shape_list:
+        data['shapes']=[]
+        for p in patterns:p[3:]=[-1]
+        blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     if len(blob)>35000000:raise ValueError('feed output exceeds 35 MB')
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
-    return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),status='ok')
+    return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),status='ok',geometry_version=1)
 def task(f):
     try:
         if re.search(r'flight|airline|skyalps', f['provider'],re.I):raise ValueError('air flights excluded')
@@ -178,7 +231,7 @@ index=[];total=0
 # Reuse successful feeds during retries on the same calendar days.
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
-keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
+keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists() and (not x['id'].startswith('it-') or x.get('geometry_version')==1)}
 for f in feeds:
     if f['id'] in keep:
         index.append(keep[f['id']]);total+=keep[f['id']]['bytes']

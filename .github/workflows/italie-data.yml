@@ -16,7 +16,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,6 +25,7 @@ jobs:
             scripts/italie_overview.py
             italie-data
           sparse-checkout-cone-mode: false
+      - run: python3 -m pip install shapely
       - name: Import priority national and major urban timetables
         run: ITALY_CORE=1 python3 scripts/italie_gtfs.py
         continue-on-error: true
