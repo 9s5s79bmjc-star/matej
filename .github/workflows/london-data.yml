@@ -15,7 +15,7 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/london_timetable.py
@@ -26,5 +26,9 @@ jobs:
           git add london-data
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update London timetable"
-          git pull --rebase
-          git push
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
+            sleep $((attempt * 10))
+          done
+          exit 1
