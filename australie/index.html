@@ -80,13 +80,21 @@ async function loadManual(){
 }
 function compileRegional(data){
  const ts=data.start*1000,s=data.source;
- return data.trips.map(t=>({id:t[0],mode:t[1],operator:t[2],line:t[3],head:t[4],tripId:t[5],routeId:t[6],region:s.id,source:s.website,stops:t[7].map(([i,a,d])=>{const p=data.stops[i];return {name:p[0],lat:p[1],lon:p[2],platform:p[3],tz:p[4]||s.timezone,arr:ts+a*1000,dep:ts+d*1000}})}));
+ return data.trips.map(t=>{
+  const [id,mode,operator,line,head,tripId,routeId,stopTimes]=t;
+  const nsw=/nsw|trainlink/i.test(s.id+' '+operator+' '+s.name);
+  const xpt=mode==='rail'&&nsw&&/^(?:XPT\s*)?(?:ST|NT)?\s*(31|34|621|622)$/i.test(String(line).trim());
+  const a={id,mode:xpt?'sleeper':mode,operator:xpt?'NSW TrainLink':operator,line,head,tripId,routeId,region:s.id,source:s.website,
+   stops:stopTimes.map(([i,a,d])=>{const p=data.stops[i];return {name:p[0],lat:p[1],lon:p[2],platform:p[3],tz:p[4]||s.timezone,arr:ts+a*1000,dep:ts+d*1000}})};
+  if(xpt){a.accommodation='XPT: lůžkové kupé s palandami nebo sedadlo. Při náhradní dopravě nemusí být lůžko dostupné; ověřte rezervaci.';a.booking='https://transportnsw.info/regional-travel/travelling-onboard/sleeper-cabins'}
+  return a;
+ });
 }
 async function loadSchedules(w){
- if(pending)return;pending=true;
+ if(pending)return;pending=true;if(w.key!==lastSlot)samples=[];
  try{
   manifest=await fetchJson(RAW+'data/manifest.json');const feeds=manifest.sources.filter(s=>s.ok),result=[],errors=[];
-  let i=0;async function worker(){while(i<feeds.length){let s=feeds[i++];try{const d=await fetchJson(RAW+'data/'+encodeURIComponent(s.id)+'/'+w.key+'.json');if(d.start*1000!==w.base)throw Error('Wrong window');result.push(...compileRegional(d))}catch(e){errors.push(s.name)}}}
+  let i=0;async function worker(){while(i<feeds.length){let s=feeds[i++];try{const d=await fetchJson(RAW+'data/'+encodeURIComponent(s.id)+'/'+w.key+'.json');if(d.start*1000!==w.base)throw Error('Wrong window');for(const t of compileRegional(d))result.push(t);samples=result}catch(e){errors.push(s.name)}}}
   await Promise.all(Array.from({length:Math.min(5,feeds.length)},()=>worker()));
   samples=result;lastSlot=w.key;retry=Date.now()+300000;manifest.loadErrors=errors;
  }catch(e){lastSlot=w.key;retry=Date.now()+120000;samples=[];if(manifest)manifest.loadErrors=['Snímky se nepodařilo načíst']}
@@ -112,7 +120,7 @@ async function refreshLive(){
 }
 function family(region){return region?.startsWith('qld')?'qld':region?.startsWith('sa-')?'sa':region}
 function tripKey(t){return family(t.region)+'|'+String(t.tripId||'')}
-function points(t){return (t.stops||[]).filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&(s.arr!=null||s.dep!=null))}
+function points(t){return t._points||(t._points=(t.stops||[]).filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&(s.arr!=null||s.dep!=null)))}
 function pos(t,ms){
  if(t.gps)return t.timestamp>ms-8*60000?t.position:null;
  const a=points(t);if(a.length<2)return null;const start=a[0].dep??a[0].arr,end=a.at(-1).arr??a.at(-1).dep;
@@ -142,7 +150,7 @@ function popup(t){
  return h;
 }
 function merged(){
- const now=Date.now();const list=[...samples,...manualRuns];let sched=new Map();for(const t of samples)if(t.tripId)sched.set(tripKey(t),t);
+ const now=Date.now();const codes=new Set(samples.filter(t=>/^nsw/.test(t.region)&&t.mode==='sleeper').map(t=>String(t.line).match(/(?:31|34|621|622)$/)?.[0]).filter(Boolean));const list=[...samples,...manualRuns.filter(t=>!(t.operator==='NSW TrainLink'&&codes.has(t.line.replace('XPT ','').trim())))];let sched=new Map();for(const t of samples)if(t.tripId)sched.set(tripKey(t),t);
  const gpsKeys=new Set(),g=live.filter(t=>t.timestamp>now-8*60000).map(t=>{const match=sched.get(tripKey(t));if(match&&t.tripId){gpsKeys.add(tripKey(t));return {...match,...t,stops:match.stops,line:match.line,head:match.head,mode:t.mode==='other'?match.mode:t.mode}}return t});
  return [...list.filter(t=>!t.tripId||!gpsKeys.has(tripKey(t))),...g];
 }
@@ -171,7 +179,7 @@ function stationsOnMap(){
  for(const {st,ds} of stops.values()){ds.sort((a,b)=>a.st.dep-b.st.dep);let m=L.circleMarker([st.lat,st.lon],{renderer,radius:3,color:'#657a8f',weight:1.2,fillColor:'white',fillOpacity:1}).addTo(stationLayer);m.bindPopup(()=>'<strong>'+esc(st.name)+'</strong>'+(st.platform?'<div>Nástupiště '+esc(st.platform)+'</div>':'')+'<div class="details">Plánované odjezdy – příští 2 hodiny</div><table class="table"><tr><th>Čas</th><th>Spoj</th><th>Směr</th></tr>'+ds.slice(0,40).map(x=>'<tr><td>'+timeText(x.st.dep,x.st.tz)+'</td><td>'+esc(x.t.line)+'</td><td>'+esc(x.t.head)+'</td></tr>').join('')+'</table>',{maxWidth:320})}
 }
 function refreshSources(){
- document.getElementById('feed-status').innerHTML='<h3>Regionální GTFS</h3>'+(manifest?'<ul>'+manifest.sources.map(s=>'<li>'+link(s.website,s.name)+' – '+(s.ok?(manifest.loadErrors?.includes(s.name)?'snímek nedostupný':'importováno'):'zdroj nedostupný')+'</li>').join('')+'</ul>':'<p>Regionální import zatím není dostupný.</p>')+'<h3>Živá GPS</h3><ul>'+liveSources.map(s=>'<li>'+esc(s.name)+' – '+(s.ok?'čerstvá odpověď':'neaktuální / nedostupné')+'</li>').join('')+'</ul>';
+ document.getElementById('feed-status').innerHTML='<h3>Regionální GTFS • včetně veřejných dat Transitous</h3>'+(manifest?'<ul>'+manifest.sources.map(s=>'<li>'+link(s.website,s.name)+' – '+(s.ok?(manifest.loadErrors?.includes(s.name)?'snímek nedostupný':'importováno'):'zdroj nedostupný')+'</li>').join('')+'</ul>':'<p>Regionální import zatím není dostupný.</p>')+'<h3>Živá GPS</h3><ul>'+liveSources.map(s=>'<li>'+esc(s.name)+' – '+(s.ok?'čerstvá odpověď':'neaktuální / nedostupné')+'</li>').join('')+'</ul>';
  const ops=[...new Set(manual.map(s=>s.operator))];
  document.getElementById('manual-status').innerHTML=manualLoaded?'<ul>'+ops.map(op=>'<li>'+link(operatorUrls[op],op)+'</li>').join('')+'</ul>':'<p>Načítám dálkové jízdní řády…</p>';
 }
