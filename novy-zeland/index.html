@@ -16,7 +16,7 @@
 <footer class="floating">
 <span><i class="dot" style="border-color:#2467d0"></i> Vlak</span><span><i class="dot" style="border-color:#15955a"></i> Bus</span><span><i class="dot" style="border-color:#d54483"></i> Tramvaj</span><span><i class="dot" style="border-color:#e99a19"></i> Metro</span><span><i class="dot" style="border-color:#7950c3"></i> Trajekt</span><span><i class="dot" style="border-color:#44586d"></i> Ostatní</span><span class="caption">○ Odhad podle časů</span><span id="open-sources" class="legend-link" tabindex="0" role="button">Zdroje a rezervace</span>
 </footer>
-<section id="sources"><button class="close" id="close-sources">Zavřít</button><h2>Zdroje a rezervace</h2><p>Všechna zobrazená vozidla jsou odhadována z plánovaných časů, nikoli sledována přes GPS. Časy jsou místní pro Nový Zéland. Přímá interpolace mezi zastávkami není přesná trasa. Zpoždění a skutečná rychlost nejsou dostupné.</p><div id="feed-status"></div><h3>Dálkové spoje</h3><ul><li><a href="https://www.greatjourneysnz.com/scenic-trains/train-timetables/" target="_blank" rel="noopener">Great Journeys – Northern Explorer, TranzAlpine, Coastal Pacific</a></li><li><a href="https://www.greatjourneysnz.com/capital-connection/" target="_blank" rel="noopener">Capital Connection – jízdní řád, návrat 11. 1. 2027</a></li><li><a href="https://www.tehuiatrain.co.nz/" target="_blank" rel="noopener">Te Huia – v datech BUSIT, návrat 11. 1. 2027</a></li><li><a href="https://www.intercity.co.nz/travel-info/network-status" target="_blank" rel="noopener">InterCity – dálkové i noční autobusy, IC6503 a IC6504</a> (přesné časy nejsou v importu)</li><li><a href="https://www.intercity.co.nz/" target="_blank" rel="noopener">InterCity – rezervace</a></li><li><a href="https://www.interislander.co.nz/plan/ferry-timetable/" target="_blank" rel="noopener">Interislander – jízdní řád a rezervace</a></li><li><a href="https://www.bluebridge.co.nz/timetable/" target="_blank" rel="noopener">Bluebridge – denní a noční trajekty i kajuty</a></li><li><a href="https://www.metroinfo.co.nz/" target="_blank" rel="noopener">Christchurch Metro – dosud bez importu (vyžaduje API klíč)</a></li></ul></section>
+<section id="sources"><button class="close" id="close-sources">Zavřít</button><h2>Zdroje a rezervace</h2><p>Všechna zobrazená vozidla jsou odhadována z plánovaných časů, nikoli sledována přes GPS. Časy jsou místní pro Nový Zéland. Přímá interpolace mezi zastávkami není přesná trasa. Zpoždění a skutečná rychlost nejsou dostupné.</p><div id="feed-status"></div><h3>Dálkové spoje</h3><ul><li><a href="https://www.greatjourneysnz.com/scenic-trains/train-timetables/" target="_blank" rel="noopener">Great Journeys – Northern Explorer, TranzAlpine, Coastal Pacific</a></li><li><a href="https://www.greatjourneysnz.com/capital-connection/" target="_blank" rel="noopener">Capital Connection – jízdní řád, návrat 11. 1. 2027</a></li><li><a href="https://www.tehuiatrain.co.nz/" target="_blank" rel="noopener">Te Huia – v datech BUSIT, návrat 11. 1. 2027</a></li><li><a href="https://www.intercity.co.nz/travel-info/network-status" target="_blank" rel="noopener">InterCity – dálkové i noční autobusy, IC6503 a IC6504</a> (noční spoje mezi Aucklandem a Wellingtonem jsou v mapě; úplná síť zatím ne)</li><li><a href="https://www.intercity.co.nz/" target="_blank" rel="noopener">InterCity – rezervace</a></li><li><a href="https://www.interislander.co.nz/plan/ferry-timetable/" target="_blank" rel="noopener">Interislander – jízdní řád a rezervace</a></li><li><a href="https://www.bluebridge.co.nz/timetable/" target="_blank" rel="noopener">Bluebridge – denní a noční trajekty i kajuty</a></li><li><a href="https://www.metroinfo.co.nz/" target="_blank" rel="noopener">Christchurch Metro – dosud bez importu (vyžaduje API klíč)</a></li></ul></section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 'use strict';
@@ -40,13 +40,16 @@ const manualSources=[
 {name:'Great Journeys New Zealand',website:'https://www.greatjourneysnz.com/scenic-trains/train-timetables/',ok:true},
 {name:'Interislander',website:'https://www.interislander.co.nz/plan/ferry-timetable/',ok:true},
 {name:'Bluebridge',website:'https://www.bluebridge.co.nz/timetable/',ok:true},
-{name:'Capital Connection',website:'https://www.greatjourneysnz.com/capital-connection/',ok:true}
+{name:'Capital Connection',website:'https://www.greatjourneysnz.com/capital-connection/',ok:true},
+{name:'InterCity',website:'https://www.intercity.co.nz/north-island-buses/bus-auckland-to-wellington',ok:true},
+{name:'InterCity',website:'https://www.intercity.co.nz/north-island-buses/bus-wellington-to-auckland',ok:true}
 ];
 const stations={
 chc:['Christchurch railway station',-43.53992,172.60785,''],rol:['Rolleston',-43.58877,172.38369,''],dar:['Darfield',-43.48823,172.10872,''],spf:['Springfield',-43.3366,171.92782,''],apa:["Arthur’s Pass",-42.94095,171.56284,''],moa:['Moana',-42.57495,171.47768,''],gmn:['Greymouth',-42.44809,171.21518,''],
 akl:['Auckland Strand',-36.84853,174.77934,''],pap:['Papakura',-37.06429,174.9461,''],ham:['Hamilton',-37.79092,175.26523,''],oto:['Ōtorohanga',-38.18604,175.21121,''],tmr:['Taumarunui',-38.88295,175.26246,''],npk:['Waimarino National Park',-39.17561,175.39457,''],ohk:['Ohakune',-39.41695,175.39961,''],pmr:['Palmerston North',-40.34417,175.59429,''],ppm:['Paraparaumu',-40.91665,175.00717,''],wlg:['Wellington railway station',-41.27939,174.77998,''],
 rng:['Rangiora',-43.30317,172.59615,''],kkr:['Kaikōura',-42.4006,173.68114,''],bhe:['Blenheim',-41.51187,173.95459,''],pct:['Picton station',-41.29092,174.00691,''],
 sha:['Shannon',-40.5465,175.4111,''],lev:['Levin',-40.631236,175.277804,''],ota:['Ōtaki',-40.7629,175.1564,''],wai:['Waikanae',-40.87667,175.06611,''],
+abc:['Auckland SkyCity coach terminal',-36.8499,174.7602,''],wbc:['Wellington railway station – coach terminal',-41.27939,174.77998,'10'],man:['Manukau',-36.992,174.879,''],hbc:['Hamilton coach stop area',-37.787,175.282,''],cam:['Cambridge',-37.893,175.471,''],rot:['Rotorua',-38.137,176.249,''],tau:['Taupō',-38.687,176.070,''],bul:['Bulls',-40.174,175.384,''],pbc:['Palmerston North coach stop area',-40.356,175.611,''],lbc:['Levin coach stop area',-40.623,175.286,''],por:['Porirua',-41.134,174.84,''],joh:['Johnsonville',-41.223,174.806,''],
 wf:['Wellington ferry terminal',-41.2628,174.7868,''],pf:['Picton ferry terminal',-41.2863,174.0026,'']
 };
 function manualData(day,base){
@@ -82,6 +85,12 @@ function manualData(day,base){
  add('cc-n','rail','KiwiRail','Capital Connection',3,[['wlg','17:15'],['ppm','18:03'],['wai',null],['ota',null],['lev',null],['sha',null],['pmr','19:20']],shift);
  }
  }
+ // Official daily overnight services; southbound endpoint times also confirmed by public timetable.
+ // Intermediate stop times are intentionally not supplied; position is a coarse distance-based estimate.
+ if(d>='2026-12-27'&&d<='2027-01-29'){
+ add('ic6503','bus','InterCity','IC6503 · Overnight GOLD',4,[['abc','19:00'],['man',null],['hbc',null],['cam',null],['rot',null],['tau',null],['bul',null],['pbc',null],['lbc',null],['por',null],['joh',null],['wbc','30:30']],shift);
+ add('ic6504','bus','InterCity','IC6504 · Overnight GOLD',5,[['wbc','19:00'],['lbc',null],['tau',null],['rot',null],['hbc',null],['abc','30:30']],shift);
+ }
  // Cook Strait: scheduled sailings; scheduled time does not establish that a ferry actually departed.
  if(!christmas&&d<='2027-04-30'){
  for(const [i,t,end,ship] of [[1,'08:30','12:00','Kaitaki'],[2,'15:30','19:00','Kaiārahi'],[3,'20:30','24:00','Kaitaki']])add('il-w'+i,'ferry','Interislander',ship,1,[['wf',t],['pf',end]],shift);
@@ -100,7 +109,23 @@ function manualData(day,base){
  }
  return base
 }
-function timed(t){return t[6].filter(s=>s[1]!=null&&s[2]!=null&&state.stops[s[0]])}
+const timingCache=new WeakMap();
+function timed(t){
+ if(timingCache.has(t))return timingCache.get(t);
+ const valid=t[6].filter(s=>state.stops[s[0]]),arr=valid.map(s=>s.slice());
+ let last=-1;
+ const dist=(a,b)=>{const p=state.stops[a[0]],q=state.stops[b[0]];return Math.hypot((p[1]-q[1]),(p[2]-q[2])*Math.cos((p[1]+q[1])*Math.PI/360))};
+ for(let i=0;i<arr.length;i++){
+  if(arr[i][1]==null||arr[i][2]==null)continue;
+  if(last>=0&&i>last+1){
+   const lengths=[0];for(let j=last+1;j<=i;j++)lengths.push(lengths[lengths.length-1]+dist(arr[j-1],arr[j]));
+   const total=lengths[lengths.length-1]||1;
+   for(let j=last+1;j<i;j++){const v=arr[last][2]+(arr[i][1]-arr[last][2])*lengths[j-last]/total;arr[j][1]=arr[j][2]=v}
+  }last=i;
+ }
+ const result=arr.filter(s=>s[1]!=null&&s[2]!=null);
+ timingCache.set(t,result);return result;
+}
 function position(t,n){
  const s=timed(t);if(s.length<2||n<s[0][2]||n>s[s.length-1][1])return null;
  for(let i=0;i<s.length-1;i++){
@@ -114,7 +139,7 @@ function vehiclePopup(t){
  const [id,mode,operator,line,head,source,stops]=t,n=clock().seconds;
  let next=stops.findIndex(s=>s[1]!=null&&s[1]>=n);
  const src=state.sources[source];
- return '<strong>'+esc(modes[mode]||mode)+' · '+esc(line)+'</strong><div>'+esc(operator)+' → '+esc(head)+'</div><div class="details">○ Odhad podle jízdního řádu<br>GPS, skutečná rychlost a zpoždění: nedostupné</div><table class="table"><thead><tr><th>Stop</th><th>Příj.</th><th>Odj.</th></tr></thead><tbody>'+stops.map((s,i)=>{const a=state.stops[s[0]];return '<tr class="'+(next===i?'next':'')+'"><td>'+esc(a[0])+(a[3]?'<br><small>Nást. '+esc(a[3])+'</small>':'')+'</td><td>'+fmt(s[1])+'</td><td>'+fmt(s[2])+'</td></tr>'}).join('')+'</tbody></table>'+link(src?.website,operator==='Great Journeys NZ'||mode==='ferry'?'Jízdní řád a rezervace':'Jízdní řád / dopravce')
+ return '<strong>'+esc(modes[mode]||mode)+' · '+esc(line)+'</strong><div>'+esc(operator)+' → '+esc(head)+'</div><div class="details">○ Odhad podle jízdního řádu<br>GPS, skutečná rychlost a zpoždění: nedostupné'+(stops.some(s=>s[1]==null)?'<br>Mezizastávky bez potvrzených časů; poloha přibližná.':'')+'</div><table class="table"><thead><tr><th>Stop</th><th>Příj.</th><th>Odj.</th></tr></thead><tbody>'+stops.map((s,i)=>{const a=state.stops[s[0]];return '<tr class="'+(next===i?'next':'')+'"><td>'+esc(a[0])+(a[3]?'<br><small>Nást. '+esc(a[3])+'</small>':'')+'</td><td>'+fmt(s[1])+'</td><td>'+fmt(s[2])+'</td></tr>'}).join('')+'</tbody></table>'+link(src?.website,operator==='Great Journeys NZ'||operator==='InterCity'||mode==='ferry'?'Jízdní řád a rezervace':'Jízdní řád / dopravce')
 }
 function tick(){
  if(document.hidden)return;
