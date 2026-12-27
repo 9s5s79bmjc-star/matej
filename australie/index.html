@@ -8,7 +8,7 @@
 <body><main id="map" aria-label="Dopravní mapa Austrálie"></main>
 <header class="floating"><strong>🇦🇺 Austrálie</strong><span id="status">Načítám spoje…</span></header>
 <div id="notice" class="floating">Načítám jízdní řády a živá vozidla.</div>
-<footer class="floating"><span><i class="dot" style="border-color:#2467d0"></i> Vlak</span><span><i class="dot" style="border-color:#15955a"></i> Bus</span><span><i class="dot" style="border-color:#9841b5"></i> Lůžko / RailBed</span><span><i class="dot" style="border-color:#d54483"></i> Tramvaj</span><span><i class="dot" style="border-color:#e99a19"></i> Metro</span><span><i class="dot" style="border-color:#148f91"></i> Trajekt</span><span class="caption">● GPS · ○ Odhad</span><span id="open-sources" class="legend-link" tabindex="0" role="button">Zdroje a rezervace</span></footer>
+<footer class="floating"><span><i class="dot" style="border-color:#2467d0"></i> Vlaky <b id="count-rail">—</b></span><span><i class="dot" style="border-color:#15955a"></i> Busy <b id="count-bus">—</b></span><span><i class="dot" style="border-color:#9841b5"></i> Z toho lůžka <b id="count-sleeper">—</b></span><span><i class="dot" style="border-color:#d54483"></i> Tramvaje <b id="count-tram">—</b></span><span><i class="dot" style="border-color:#e99a19"></i> Metro <b id="count-metro">—</b></span><span><i class="dot" style="border-color:#148f91"></i> Trajekty <b id="count-ferry">—</b></span><span id="count-other-line" hidden>Ostatní <b id="count-other">—</b></span><span class="caption" id="count-total">Celá Austrálie · načítám</span><span class="caption" id="count-position">● GPS · ○ Odhad</span><span id="open-sources" class="legend-link" tabindex="0" role="button">Zdroje a rezervace</span></footer>
 <section id="sources"><button class="close" id="close-sources">Zavřít</button><h2>Zdroje a rezervace</h2><p>Plné tečky = čerstvá poloha z veřejného GTFS-Realtime. Prázdné tečky = vypočtený odhad z časů. Časy jsou místní pro danou zastávku, včetně nočních přejezdů do dalšího dne a změn časového pásma. Odhad není přesná trasa ani potvrzené zpoždění.</p><div id="feed-status"></div><h3>Dálkové spoje</h3><div id="manual-status"></div><p><a href="https://transportnsw.info/regional-travel" target="_blank" rel="noopener">NSW TrainLink – XPT a Xplorer, rezervace a výluky</a> (úplný GTFS vyžaduje API klíč, pokrytí NSW je omezené). Rezervace místa se ověřuje u dopravce.</p><p>Data PTA jsou dostupná bezplatně na <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access" target="_blank" rel="noopener">transperth.wa.gov.au</a>. Data GTFS jsou zpracována do časových úseků; další zdroje a jejich licence jsou u příslušného vydavatele. Živý přenos Queenslandu: CC BY 4.0, Department of Transport and Main Roads.</p></section>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
@@ -160,11 +160,17 @@ function tick(){
  if(!pending&&(w.key!==lastSlot||(manifest?.loadErrors?.length&&now>retry)||(!manifest&&now>retry)))loadSchedules(w);
  if(!manualLoaded&&!manualPending&&now-manualAttempt>120000)loadManual();
  if(manualLoaded&&now-lastManualBuild>90000)manualServices();
- const bounds=map.getBounds().pad(.1),seen=new Set();let hasGps=false,hasEstimate=false;
- for(const t of merged()){const p=pos(t,now);if(!p)continue;if(t.gps)hasGps=true;else hasEstimate=true;if(!bounds.contains(p))continue;seen.add(t.id);let marker=active.get(t.id);const c=colors[t.mode]||colors.other;
+ const bounds=map.getBounds().pad(.1),seen=new Set(),counts={rail:0,bus:0,sleeper:0,tram:0,metro:0,ferry:0,other:0};let hasGps=false,hasEstimate=false,gpsCount=0,estimateCount=0;
+ for(const t of merged()){const p=pos(t,now);if(!p)continue;const mode=Object.hasOwn(counts,t.mode)?t.mode:'other';counts[mode]++;if(t.gps){hasGps=true;gpsCount++}else{hasEstimate=true;estimateCount++}if(!bounds.contains(p))continue;seen.add(t.id);let marker=active.get(t.id);const c=colors[t.mode]||colors.other;
   if(!marker){marker=L.circleMarker(p,{renderer,radius:t.gps?6.5:t.mode==='bus'?5:7,color:c,weight:t.gps?1.5:2.7,fillColor:t.gps?c:'#fff',fillOpacity:.94,opacity:1}).addTo(vehicleLayer);marker.__trip=t;marker.bindPopup(()=>popup(marker.__trip),{maxWidth:320,autoPanPaddingTopLeft:[10,90],autoPanPaddingBottomRight:[10,85]});active.set(t.id,marker)}else{marker.__trip=t;marker.setLatLng(p);marker.setStyle({color:c,fillColor:t.gps?c:'#fff'})}
  }
  for(const [id,m] of active)if(!seen.has(id)){vehicleLayer.removeLayer(m);active.delete(id)}
+ const countsReady=manualLoaded||liveReady||samples.length>0;
+ const display=v=>countsReady?String(v):'—';
+ for(const key of Object.keys(counts)){let el=document.getElementById('count-'+key);if(el)el.textContent=display(key==='rail'?counts.rail+counts.sleeper:counts[key])}
+ document.getElementById('count-other-line').hidden=!counts.other;
+ document.getElementById('count-total').textContent=countsReady?'Celá Austrálie: '+(gpsCount+estimateCount)+' aktivních spojů'+(pending?' · načítám další':''):'Celá Austrálie · načítám';
+ document.getElementById('count-position').textContent=countsReady?'● GPS '+gpsCount+' · ○ odhad '+estimateCount:'● GPS · ○ Odhad';
  status.textContent=hasGps?'● GPS + odhad':hasEstimate?'○ Jízdní řád':'Čekám na aktivní spoj';
  notice.textContent=pending?'Načítám regionální jízdní řády…':hasGps?'GPS z Queenslandu a Adelaide; ostatní tečky jsou odhady.':hasEstimate?'Plánované polohy; aktuální GPS data nejsou dostupná.':'V dostupných zdrojích nyní není aktivní spoj.';
 }
