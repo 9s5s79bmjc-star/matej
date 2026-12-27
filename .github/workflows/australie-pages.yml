@@ -14,9 +14,22 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - name: Request build using repository's existing Pages configuration
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+        run: |
+          echo "Existing Pages source:"
+          gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{status,build_type,source,html_url}'
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
+          for i in $(seq 1 24); do
+            result=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest")
+            echo "$result" | jq '{status,commit,error,updated_at}'
+            status=$(echo "$result" | jq -r .status)
+            if [ "$status" = "built" ]; then exit 0; fi
+            if [ "$status" = "errored" ]; then exit 1; fi
+            sleep 15
+          done
+          echo "Build request accepted; public page not confirmed."
+          exit 1
