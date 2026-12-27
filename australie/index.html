@@ -52,7 +52,7 @@ function stopTime(ms,tz,approx=false){
 function fetchJson(url,opts={}){return fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(22000),...opts}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})}
 let loadedFeeds=new Set(),samples=[],manifest=null,manual=[],manualRuns=[],live=[],liveSources=[],active=new Map(),lastSlot='',pending=false,retry=0,manualLoaded=false,liveReady=false,manualPending=false,lastManualBuild=0,manualAttempt=0;
 function windowInfo(ms){const d=new Date(ms),day=d.toISOString().slice(0,10),slot=Math.floor(d.getUTCHours()/4);return {day,slot,key:day+'-'+slot,base:Date.parse(day+'T00:00:00Z')+slot*14400000}}
-const operatorUrls={'Journey Beyond':'https://www.journeybeyondrail.com.au/','Queensland Rail Travel':'https://www.queenslandrailtravel.com.au/','Transwa':'https://www.transwa.wa.gov.au/','Greyhound Australia':'https://www.greyhound.com.au/','Premier Motor Service':'https://premierms.com.au/','Murrays Coaches':'https://www.murrays.com.au/','Firefly Express':'https://www.fireflyexpress.com.au/','Trans North Bus & Coach':'https://www.transnorthbus.com.au/','Stateliner':'https://stateliner.com.au/','Spirit of Tasmania':'https://www.spiritoftasmania.com.au/','NSW TrainLink':'https://transportnsw.info/regional-travel','Integrity Coachlines':'https://www.integritycoachlines.com.au/','SeaLink Kangaroo Island':'https://www.sealink.com.au/kangaroo-island/'};
+const operatorUrls={'FlixBus Australia':'https://www.flixbus.com.au/','Journey Beyond':'https://www.journeybeyondrail.com.au/','Queensland Rail Travel':'https://www.queenslandrailtravel.com.au/','Transwa':'https://www.transwa.wa.gov.au/','Greyhound Australia':'https://www.greyhound.com.au/','Premier Motor Service':'https://premierms.com.au/','Murrays Coaches':'https://www.murrays.com.au/','Firefly Express':'https://www.fireflyexpress.com.au/','Trans North Bus & Coach':'https://www.transnorthbus.com.au/','Stateliner':'https://stateliner.com.au/','Spirit of Tasmania':'https://www.spiritoftasmania.com.au/','NSW TrainLink':'https://transportnsw.info/regional-travel','Integrity Coachlines':'https://www.integritycoachlines.com.au/','SeaLink Kangaroo Island':'https://www.sealink.com.au/kangaroo-island/'};
 function manualServices(){
  const now=Date.now();if(now-lastManualBuild<90000&&manualRuns.length)return;lastManualBuild=now;manualRuns=[];
  for(const sv of manual){
@@ -74,7 +74,7 @@ function manualServices(){
    }
    let m=sv.kind==='bus'?'bus':sv.kind==='ferry'?'ferry':'rail';
    if(m==='rail'&&sv.sleeper)m='sleeper';else if(m==='rail'&&sv.accommodation?.type==='railbed')m='railbed';else if(m==='rail'&&overnight(coords))m='nighttrain';else if(m==='bus'&&overnight(coords))m='nightbus';
-   manualRuns.push({id:'manual:'+sv.id+':'+date,mode:m,line:sv.name,operator:sv.operator,head:coords.at(-1).name,stops:coords,source:/^(Indian Pacific|The Overland)$/.test(sv.name)&&sv.source?sv.source.replace(/2027-timetable/,date.slice(0,4)+'-timetable'):sv.source,booking:sv.booking||operatorUrls[sv.operator],tracker:sv.tracker,serviceDate:date,indicative:!!sv.indicative||!!(sv.verifiedDate&&date!==sv.verifiedDate),note:sv.note,accommodation:sv.accommodation?.description||(sv.sleeper?'Lůžkové kupé podle obvyklé nabídky dopravce. Dostupnost ověřte v rezervaci.':m==='nightbus'?'Noční spoj; skutečná lůžka nejsou ověřena.':m==='nighttrain'?'Noční nebo večerní vlak; lůžkové kupé není potvrzeno.':null),verifiedDate:sv.verifiedDate,manual:true});
+   manualRuns.push({id:'manual:'+sv.id+':'+date,mode:m,line:sv.name,operator:sv.operator,head:coords.at(-1).name,stops:coords,source:/^(Indian Pacific|The Overland)$/.test(sv.name)&&sv.source?sv.source.replace(/2027-timetable/,date.slice(0,4)+'-timetable'):sv.source,booking:sv.booking||operatorUrls[sv.operator],tracker:sv.tracker,serviceDate:date,indicative:!!sv.indicative||!!(sv.verifiedDate&&date!==sv.verifiedDate),note:sv.note,accommodation:sv.accommodation?.description||(sv.sleeper?'Lůžkové kupé podle obvyklé nabídky dopravce. Dostupnost ověřte v rezervaci.':m==='nightbus'?'Noční spoj; skutečná lůžka nejsou ověřena.':m==='nighttrain'?'Noční nebo večerní vlak; lůžkové kupé není potvrzeno.':null),verifiedDate:sv.verifiedDate,routeAnchors:!!sv.routeAnchors,manual:true});
   }
  }
 }
@@ -126,7 +126,25 @@ async function refreshLive(){
 }
 function family(region){return region?.startsWith('qld')?'qld':region?.startsWith('sa-')?'sa':region?.startsWith('nsw-')?'nsw':region}
 function tripKey(t){return family(t.region)+'|'+String(t.tripId||'')}
-function points(t){return t._points||(t._points=(t.stops||[]).filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&(s.arr!=null||s.dep!=null)))}
+function points(t){
+ if(t._points)return t._points;
+ const p=(t.stops||[]).filter(s=>Number.isFinite(s.lat)&&Number.isFinite(s.lon)&&(s.arr!=null||s.dep!=null||(t.routeAnchors&&!s.experience))).map(s=>({...s}));
+ if(t.routeAnchors){
+  let anchor=-1;
+  for(let i=0;i<p.length;i++){
+   if(p[i].arr==null&&p[i].dep==null)continue;
+   if(anchor>=0&&i>anchor+1){
+    const start=p[anchor].dep??p[anchor].arr,end=p[i].arr??p[i].dep;
+    if(end>start){let total=0;const dist=[];
+     for(let j=anchor+1;j<=i;j++){const a=p[j-1],b=p[j];total+=Math.hypot(b.lat-a.lat,(b.lon-a.lon)*Math.cos((a.lat+b.lat)*Math.PI/360));dist.push(total)}
+     for(let j=anchor+1;j<i;j++){const f=total?dist[j-anchor-1]/total:(j-anchor)/(i-anchor);p[j].arr=p[j].dep=start+(end-start)*f}
+    }
+   }
+   anchor=i
+  }
+ }
+ return t._points=p.filter(s=>s.arr!=null||s.dep!=null)
+}
 function pos(t,ms){
  if(t.gps)return t.timestamp>ms-8*60000?t.position:null;
  const a=points(t);if(a.length<2)return null;const start=a[0].dep??a[0].arr,end=a.at(-1).arr??a.at(-1).dep;
