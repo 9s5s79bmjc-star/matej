@@ -32,7 +32,7 @@ function activeService(trip,date){let key=dkey(date);if(trip.service){const s=tr
 function interp(t,n){const p=t.points;for(let i=0;i<p.length;i++){if(n>=p[i][3]&&n<=p[i][4])return {lat:p[i][1],lon:p[i][2],i,stopped:true};if(i<p.length-1&&n>=p[i][4]&&n<p[i+1][3]){const k=(n-p[i][4])/(p[i+1][3]-p[i][4]||1);return {lat:p[i][1]+k*(p[i+1][1]-p[i][1]),lon:p[i][2]+k*(p[i+1][2]-p[i][2]),i:i+1,stopped:false}}}return null}
 const $=id=>document.getElementById(id);
 const map=L.map('map',{zoomControl:false,preferCanvas:true,touchZoom:true,maxZoom:18,minZoom:5}).setView([34.05,9.78],7);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:19}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19}).addTo(map);
 const vehicleLayer=L.layerGroup().addTo(map);const markers=new Map();const feeds=new Map();const state=new Map(feedDefs.map(f=>[f[0],'Připojuji…']));let privateTrips=[];
 const reserve={SNCFT:'https://www.sncft.com.tn/voyageurs/reservation/',SNTRI:'https://www.sntri.com.tn/',SONOTRAK:'https://sonotrak.tn/'};
 function node(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
