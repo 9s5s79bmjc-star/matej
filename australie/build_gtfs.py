@@ -20,7 +20,7 @@ FEEDS=[
 ("act-tram","Canberra light rail","https://www.transport.act.gov.au/googletransit/google_transit_lr.zip","https://www.transport.act.gov.au/","Australia/Sydney"),
 ("nt-darwin","Darwin","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-darwin.zip?v=0.39.1","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
 ("nt-alice","Alice Springs","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-alice.zip?v=0.14.1","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
-("vic","Transport Victoria","https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/fb152201-859f-4882-9206-b768060b50ad/download/gtfs.zip","https://opendata.transport.vic.gov.au/dataset/gtfs-schedule","Australia/Melbourne"),
+("vic","Transport Victoria","https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip","https://opendata.transport.vic.gov.au/dataset/gtfs-schedule","Australia/Melbourne"),
 ]
 UA="Matej-Australia-Radar/1.0 (public timetable map; github.com/9s5s79bmjc-star/matej)"
 def request(url,timeout=120):
@@ -60,7 +60,10 @@ def parse(z,feed,sub,output):
     def rows(n):
         if n not in files:return
         if files[n].file_size>1_500_000_000:raise ValueError(n+" too large")
-        with io.TextIOWrapper(z.open(files[n]),encoding="utf-8-sig",newline="") as fp:yield from csv.DictReader(fp)
+        with io.TextIOWrapper(z.open(files[n]),encoding="utf-8-sig",newline="") as fp:
+            reader=csv.DictReader(fp,skipinitialspace=True)
+            if reader.fieldnames:reader.fieldnames=[k.strip().lower().lstrip("\ufeff") for k in reader.fieldnames]
+            for row in reader:yield {k:(v.strip() if isinstance(v,str) else v) for k,v in row.items() if k is not None}
     service=collections.defaultdict(set)
     for c in rows("calendar.txt"):
         for d in DATES:
@@ -83,7 +86,7 @@ def parse(z,feed,sub,output):
     stops={}
     for s in rows("stops.txt"):
         try:
-            lat,lon=float(s["stop_lat"]),float(s["stop_lon"])
+            lat,lon=float(s.get("stop_lat") or s.get("latitude") or s.get("lat") or ""),float(s.get("stop_lon") or s.get("longitude") or s.get("lon") or "")
             if not (-48<lat<-8 and 110<lon<160):continue
             stops[s["stop_id"]]=[s.get("stop_name",""),round(lat,6),round(lon,6),s.get("platform_code",""),s.get("stop_timezone","")]
         except (ValueError,TypeError):continue
