@@ -38,7 +38,8 @@ window.addEventListener("DOMContentLoaded",()=>{
  map.createPane("vehiclePane");map.getPane("vehiclePane").style.zIndex=450;
  const vehicleRenderer=L.canvas({pane:"vehiclePane",padding:.4}),stopRenderer=L.canvas({pane:"stopsPane",padding:.3});
  const markers=new Map(), railStops=L.layerGroup().addTo(map), localStops=L.layerGroup().addTo(map);
- let stationRows=[],lastSource=[],fetching=false,latest=null,stationReq=0,localTimer=0,openStation=null;
+ let stationRows=[],lastSource=[],fetching=false,latest=null,stationReq=0,localTimer=0,openStation=null,retryTimer=0,failures=0;
+ const cacheKey="radar-nl:last-verified:v3";
  const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const now=()=>Date.now()/1000;
  const clk=x=>Number.isFinite(x)?new Intl.DateTimeFormat("cs-CZ",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:"Europe/Amsterdam"}).format(new Date(x*1000)):"—";
@@ -47,8 +48,9 @@ window.addEventListener("DOMContentLoaded",()=>{
  const delayClass=x=>x>=60?"bad":x!==null&&x!==undefined?"good":"";
  const valid=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&a>=50.6&&a<=54&&b>=3&&b<=7.8;
  async function rpc(name,args={}){
- const r=await fetch(API+name,{method:"POST",headers:{apikey:KEY,"content-type":"application/json","Accept":"application/json"},body:JSON.stringify(args),signal:AbortSignal.timeout(20000),cache:"no-store"});
- if(!r.ok)throw Error("Server "+r.status);return await r.json();
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),18000);
+ try{const r=await fetch(API+name,{method:"POST",headers:{apikey:KEY,"content-type":"application/json","Accept":"application/json"},body:JSON.stringify(args),signal:controller.signal,cache:"no-store"});
+ if(!r.ok)throw Error("Server "+r.status);return await r.json();}finally{clearTimeout(timer);}
  }
  function position(v,t=now()){if(v.kind==="estimated"&&v.segment){const s=v.segment,k=s.arrival>s.departure?Math.min(1,Math.max(0,(t-s.departure)/(s.arrival-s.departure))):0;return [s.from[0]+(s.to[0]-s.from[0])*k,s.from[1]+(s.to[1]-s.from[1])*k];}return [v.lat,v.lon];}
  function style(v){const c=colors[v.mode]||colors.other,estimated=v.kind==="estimated",z=map.getZoom(),radius=z>=11?7:z>=9?5.8:4.7;return {renderer:vehicleRenderer,pane:"vehiclePane",radius,weight:estimated?2.3:1.2,color:estimated?c:"#fff",fillColor:estimated?"#ffffff":c,fillOpacity:estimated?.92:.95,opacity:1,bubblingMouseEvents:false};}
@@ -108,7 +110,7 @@ window.addEventListener("DOMContentLoaded",()=>{
  }
  for(const [id,m] of markers)if(!seen.has(id)){m.remove();markers.delete(id);}
  }
- function animate(){for(const m of markers.values()){if(m.v.kind==="estimated"){const t=position(m.v);m.setLatLng(t);}else if(m.animation){const a=m.animation,k=Math.min(1,(performance.now()-a.start)/1500);m.setLatLng([a.from[0]+(a.to[0]-a.from[0])*k,a.from[1]+(a.to[1]-a.from[1])*k]);if(k===1)m.animation=null;}}}
+ function animate(){for(const m of markers.values()){if(m.v.kind==="estimated"){const t=position(m.v),p=m.getLatLng();if(Math.abs(p.lat-t[0])+Math.abs(p.lng-t[1])>.00001)m.setLatLng(t);}else if(m.animation){const a=m.animation,k=Math.min(1,(performance.now()-a.start)/1500);m.setLatLng([a.from[0]+(a.to[0]-a.from[0])*k,a.from[1]+(a.to[1]-a.from[1])*k]);if(k===1)m.animation=null;}}}
  function stationHTML(st,board,source){const deps=board?.departures||[];const rows=deps.map(d=>'<tr><td>'+esc(d.line||"")+' '+esc(d.headsign||"")+'<span class="platform">'+esc(d.operator||"")+(d.number?" · "+esc(d.number):"")+'</span></td><td>'+clk(d.arrival)+'</td><td>'+clk(d.departure)+(d.delay!==null&&d.delay!==undefined?'<span class="delay '+delayClass(d.delay)+'">'+esc(delay(d.delay))+'</span>':"")+'</td><td>'+esc(d.platform||"—")+'</td></tr>').join("");
  return '<div class="popup-title">'+esc(st.name||"Zastávka")+'</div><div class="sub">'+(source==="rail"||source==="flix"?"Odjezdy a příjezdy · následujících 90 minut":"Odjezdy a příjezdy · dostupné aktivní spoje")+'</div>'+(board?deps.length?'<div class="scroll"><table class="times"><thead><tr><th>Spojení / směr</th><th>Příj.</th><th>Odj.</th><th>Nást.</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty">Aktuálně nejsou dostupné další časy.</div>':'<div class="empty">Načítám odjezdy…</div>')+'<a class="ticket" href="'+(source==="flix"?"https://www.flixbus.cz/":source==="rail"?"https://www.ns.nl/en":"https://9292.nl/en/")+'" target="_blank" rel="noopener">Vyhledat spoj a jízdenku</a><div class="source">Časy z dostupných dat '+(source==="flix"?"FlixBus GTFS / GTFS-RT.":"OVapi.")+'</div>';}
  function addStation(st,group,source){if(!valid(st.lat,st.lon))return;const marker=L.circleMarker([st.lat,st.lon],{renderer:stopRenderer,pane:"stopsPane",radius:source==="surface"?3.5:4.5,color:source==="flix"?"#507d19":source==="rail"?"#53657a":"#75869a",weight:1.6,fillColor:"#fff",fillOpacity:1,bubblingMouseEvents:false}).addTo(group);marker.bindPopup(stationHTML(st,null,source),{maxWidth:350,minWidth:232,autoPanPaddingTopLeft:[10,65],autoPanPaddingBottomRight:[10,70]});marker.on("popupclose",()=>{if(openStation===marker)openStation=null;});marker.on("popupopen",async()=>{openStation=marker;try{const b=await rpc("radar_nl_station",{p_source:source,p_id:st.id});if(marker.getPopup()?.isOpen())marker.setPopupContent(stationHTML(st,b||{departures:[]},source));}catch{if(marker.getPopup()?.isOpen())marker.setPopupContent(stationHTML(st,{departures:[]},source));}});}
@@ -124,7 +126,12 @@ window.addEventListener("DOMContentLoaded",()=>{
  latest=healthy.map(s=>s.feed_timestamp).sort().at(-1);light.className="status-light "+(healthy.length===3?"ready":"");text.textContent="Data "+stamp(latest);
  const missing=["surface","rail","flix"].filter(k=>!healthy.some(s=>s.source_id===k));const retry=healthy.filter(s=>s.error);notice(missing.length?"Dočasně nedostupná data: "+missing.map(k=>k==="rail"?"vlaky":k==="flix"?"FlixBus":"MHD a trajekty").join(", "):retry.length?"Zdroj dočasně neodpověděl. Zobrazená jsou poslední aktuální data.":"");
  }
- async function refresh(){if(fetching)return;fetching=true;try{const rows=await rpc("radar_nl_snapshot");if(!Array.isArray(rows))throw Error("Neplatná odpověď");render(rows);}catch(e){if(lastSource.some(sourceFresh)){notice("Spojení se serverem dočasně vypadlo. Poslední data jsou ještě zobrazená.");}else{updateMarkers([]);notice("Data se nyní nepodařilo načíst. Automaticky zkouším znovu.");document.getElementById("status").textContent="Připojování…";document.getElementById("light").className="status-light error";}}finally{fetching=false;}}
+ async function refresh(){if(fetching||document.hidden)return;clearTimeout(retryTimer);fetching=true;
+ try{const rows=await rpc("radar_nl_snapshot");if(!Array.isArray(rows)||!rows.some(sourceFresh))throw Error("Aktuální data nejsou dostupná");render(rows);failures=0;try{sessionStorage.setItem(cacheKey,JSON.stringify(rows));}catch{}}
+ catch(e){failures++;if(lastSource.some(sourceFresh)){render(lastSource);notice("Připojení vypadlo. Zobrazuji poslední ještě aktuální data a zkouším znovu.");}else{updateMarkers([]);notice("Spojení dočasně vypadlo. Automaticky se obnoví.");document.getElementById("status").textContent="Připojování…";document.getElementById("light").className="status-light error";}
+ retryTimer=setTimeout(()=>refresh(),Math.min(30000,3000*2**Math.min(failures-1,4)));}finally{fetching=false;}}
+ function restoreSnapshot(){try{const rows=JSON.parse(sessionStorage.getItem(cacheKey)||"null");if(Array.isArray(rows)&&rows.some(sourceFresh)){render(rows);notice("Zobrazuji poslední aktuální data. Ověřuji spojení…");}}catch{}}
+ restoreSnapshot();
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
  setInterval(()=>{if(!document.hidden)animate();},500);setInterval(()=>{if(!document.hidden)refresh();},60000);refresh();
 });
