@@ -21,11 +21,11 @@ table{width:100%;border-collapse:collapse;min-width:720px;text-align:left}th{pos
 <header><div class="brand"><div class="airport" aria-label="Kód letiště PRG">PRG</div><div><h1>✈ Odlety · Praha</h1><p class="subtitle">Letiště Václava Havla</p></div></div><div class="clock"><span id="clock">--:--</span><small>Místní čas · Praha</small></div></header>
 <main class="wrap">
 <p class="tap-hint">Klepni na libovolný let – detail se otevře přímo v tabuli, včetně gate, pokud je zveřejněný.</p>
-<div class="toolbar"><span class="date-label" id="date"></span><button id="refresh" type="button" aria-label="Aktualizovat lety">↻ Obnovit</button><input id="query" type="search" placeholder="Let, destinace, aerolinka" aria-label="Hledat odlet"></div>
+<div class="toolbar"><span class="date-label" id="date"></span></div>
 <div class="status" role="status" aria-live="polite"><span id="dot" class="dot"></span><span id="status">Načítám aktuální lety…</span><span class="summary" id="count"></span></div>
 <div class="scroll"><table aria-label="Odletová tabule"><thead><tr><th>Plán</th><th>Očekávaný odlet</th><th>Destinace</th><th>Let / společnost</th><th>Terminál</th><th>Gate</th><th>Stav</th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty">Načítám aktuální odlety…</div></div>
-<p class="footnote">Bezplatný zdroj Flightera zobrazuje nejbližších až 20 odletů, nikoli celý den. Všechny časy jsou místní. Údaje a brány se mohou změnit; řiď se letištními informačními tabulemi. Obnova každé dvě minuty.</p>
-<details class="source-details" id="source-details"><summary>Podkladová tabule Flightera</summary><iframe id="source-frame" title="Původní tabule odletů PRG" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy"></iframe></details>
+<p class="footnote">Flightera: nejbližší odlety všech dopravců a doplňující samostatné rozpisy Ryanairu, Smartwings, easyJetu a Wizz Air. Počet letů závisí na dostupnosti zdrojů; nejde o zaručený celodenní rozpis. Všechny časy jsou místní. Údaje a brány se mohou změnit; řiď se letištními informačními tabulemi. Obnova každé dvě minuty.</p>
+<details class="source-details" id="source-details"><summary>Podkladová tabule Flightera</summary><iframe id="source-frame" title="Původní tabule odletů PRG" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" loading="lazy"></iframe><div id="extra-sources"></div></details>
 <footer><a href="./">← Zpět do GRH</a><a href="https://www.prg.aero/prehled-letu" target="_blank" rel="noopener">Oficiální tabule letiště</a><a href="https://www.flightera.net/en/airport/Prague/LKPR" target="_blank" rel="noopener">Powered by Flightera</a></footer>
 </main>
 <dialog id="detail" class="dialog"><div class="dlghead"><h2 id="detail-title">Let</h2><button id="close" type="button">Zavřít</button></div><div class="gate-card" role="status" aria-live="polite"><div class="gate-label">ODLETOVÁ BRÁNA · GATE</div><div id="gate-value">—</div><div id="gate-status"></div></div><dl class="info" id="detail-info"></dl></dialog>
@@ -87,15 +87,23 @@ function parse(html){
  return [...new Map(rows.map(f=>[f.id,f])).values()];
 }
 let flights=[],last=0,busy=false,stale=false;
+const extraCarriers=['FR','QS','U2','W6','W4'];
+const extraNames={FR:'Ryanair',QS:'Smartwings',U2:'easyJet',W6:'Wizz Air',W4:'Wizz Air Malta'};
+const snapshots=new Map();
+const extraSourceNodes=new Map();
+const sourceParams=code=>params.replace('airlineIata=', 'airlineIata='+code);
+const sourceKey=code=>cacheKey+(code?'-'+code:'');
 function status(text,kind){$('status').textContent=text;$('dot').className='dot '+kind}
-function setSource(html){
- const frame=$('source-frame');frame.removeAttribute('src');
+function setSource(html,carrier=''){
+ let frame=$('source-frame');
+ if(carrier){if(!extraSourceNodes.has(carrier)){const title=el('h3',extraNames[carrier]||carrier);frame=el('iframe');frame.title='Podkladová tabule '+(extraNames[carrier]||carrier);frame.setAttribute('sandbox','allow-popups allow-popups-to-escape-sandbox');frame.setAttribute('referrerpolicy','no-referrer');frame.loading='lazy';$('extra-sources').append(title,frame);extraSourceNodes.set(carrier,frame)}else frame=extraSourceNodes.get(carrier)}
+ frame.removeAttribute('src');
  frame.srcdoc='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="https://www.flightera.net/" target="_blank"><style>body{margin:0;padding:5px;font:13px system-ui;background:white;color:#111;overflow:auto}</style></head><body>'+html+'</body></html>';
 }
 function showDetail(f){
  $('detail-title').textContent=f.code+' · '+f.destination;
  $('gate-value').textContent=f.gate||'—';
- $('gate-status').textContent=f.gate?(f.gate.length===1&&/^[A-Z]$/.test(f.gate)?'Zdroj uvádí pouze zónu '+f.gate+'; číslo brány není dostupné. ':'Zveřejněná brána. ')+(stale?'Uložené údaje':'Zdroj: Flightera')+' · '+localStamp(last)+'. Brána se může změnit.':'Brána zatím nebyla ve zdroji zveřejněna.';
+ $('gate-status').textContent=f.gate?(f.gate.length===1&&/^[A-Z]$/.test(f.gate)?'Zdroj uvádí pouze zónu '+f.gate+'; číslo brány není dostupné. ':'Zveřejněná brána. ')+(f.stale?'Uložené údaje':'Zdroj: Flightera')+' · '+localStamp(f.stamp||last)+'. Brána se může změnit.':'Brána zatím nebyla ve zdroji zveřejněna.';
  const fields=[['Destinace',f.destination],['Letiště (ICAO)',f.icao],['Země',f.country],['Aerolinka',f.airline],['Datum',humanDate(f.date)],['Plánovaný odlet',f.scheduled],['Očekávaný / skutečný odlet',f.expected],['Zpoždění',f.minutes==null?'—':(f.minutes>0?'+':'')+f.minutes+' min'],['Stav',f.state[0]],['Terminál',f.terminal],['Check-in','Zdroj neuvádí']];
  $('detail-info').replaceChildren(...fields.map(([k,v])=>{const d=el('div');d.append(el('dt',k),el('dd',v||'—'));return d}));
  $('detail').showModal()
@@ -103,8 +111,7 @@ function showDetail(f){
 $('close').onclick=()=>$('detail').close();
 $('detail').addEventListener('click',e=>{if(e.target===$('detail'))$('detail').close()});
 function render(){
- const q=norm($('query').value).toLowerCase();
- const found=flights.filter(f=>!q||[f.code,f.code.replace(/^(\w{2})/,'$1 '),f.destination,f.original,f.icao,f.airline,f.gate].some(s=>s.toLowerCase().includes(q)));
+ const found=flights;
  const frag=document.createDocumentFragment();
  for(const f of found){
   const tr=el('tr');tr.tabIndex=0;tr.setAttribute('aria-label','Zobrazit let '+f.code+' do '+f.destination);tr.onclick=()=>showDetail(f);tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showDetail(f)}};
@@ -117,29 +124,59 @@ function render(){
   td=el('td');td.append(el('span',f.state[0],'state '+f.state[1]));tr.append(td);
   frag.append(tr)
  }
- $('rows').replaceChildren(frag);$('count').textContent=(q?found.length+' / ':'')+flights.length+' odletů';
+ $('rows').replaceChildren(frag);$('count').textContent=flights.length+' odletů';
  $('empty').hidden=found.length>0;
- $('empty').textContent=q?'Žádný let neodpovídá hledání.':'Zdroj nyní neposkytuje žádné odlety.';
+ $('empty').textContent='Zdroj nyní neposkytuje žádné odlety.';
 }
-$('query').oninput=render;
-async function refresh(){
- if(busy)return;busy=true;$('refresh').disabled=true;status('Aktualizuji údaje…','');
+function rebuild(){
+ const byId=new Map(),now=Date.now();
+ for(const snap of snapshots.values()){
+  if(now-snap.stamp>600000)continue;
+  for(const f of snap.flights){
+   const next={...f,stamp:snap.stamp,stale:!!snap.stale};
+   const prev=byId.get(f.id);if(!prev||next.stamp>=prev.stamp){byId.set(f.id,next)}
+  }
+ }
+ flights=[...byId.values()].sort((a,b)=>(a.date+' '+a.scheduled).localeCompare(b.date+' '+b.scheduled)||a.code.localeCompare(b.code));
+ render();
+}
+function loadCache(){
+ for(const carrier of ['',...extraCarriers]){
+  try{const c=JSON.parse(localStorage.getItem(sourceKey(carrier))||'null');if(c&&typeof c.html==='string'&&Number.isFinite(c.last)&&Date.now()-c.last<600000){const rows=parse(c.html);if(rows.length){snapshots.set(carrier,{flights:rows,stamp:c.last,stale:true});setSource(c.html,carrier)}}}catch(_){}
+ }
+ last=snapshots.get('')?.stamp||0;rebuild();
+}
+async function fetchSnapshot(carrier){
+ const prev=snapshots.get(carrier);
+ if(prev&&Date.now()-prev.stamp<120000&&!prev.stale)return {ok:true,cached:true};
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),3000);
  try{
-  const response=await fetch(sourceUrl,{signal:controller.signal,credentials:'omit'});
-  if(!response.ok)throw Error('HTTP '+response.status);
+  const response=await fetch(path+'fragment/airport'+sourceParams(carrier),{signal:controller.signal,credentials:'omit'});
+  if(!response.ok){const err=Error('HTTP '+response.status);err.status=response.status;throw err}
   const html=await response.text(),next=parse(html);
-  if(next.length===0)throw Error('Zdroj nevrátil odlety');
-  flights=next;last=Date.now();stale=false;setSource(html);render();
-  status('Načteno '+localStamp(last)+' · Flightera','live');
-  try{localStorage.setItem(cacheKey,JSON.stringify({html,last}))}catch(_){}
- }catch(e){
-  stale=true;
-  if(flights.length&&Date.now()-last<600000){render();status('Zdroj nedostupný · poslední údaje z '+localStamp(last),'error')}
-  else{flights=[];render();status('Nepodařilo se načíst aktuální odlety','error');$('empty').textContent='Zkus obnovit tabuli nebo rozklikni podkladový zdroj.';$('source-frame').removeAttribute('srcdoc');$('source-frame').src=path+'airport'+params;$('source-details').open=true}
- }finally{clearTimeout(timer);busy=false;$('refresh').disabled=false}
+  if(!next.length)throw Error('Zdroj nevrátil odlety');
+  const stamp=Date.now();snapshots.set(carrier,{flights:next,stamp,stale:false});setSource(html,carrier);
+  try{localStorage.setItem(sourceKey(carrier),JSON.stringify({html,last:stamp}))}catch(_){}
+  if(!carrier)last=stamp;
+  rebuild();return {ok:true};
+ }catch(e){if(prev&&Date.now()-prev.stamp<600000){snapshots.set(carrier,{...prev,stale:true})}else{snapshots.delete(carrier)}
+  rebuild();return {ok:false,rateLimited:e.status===429}
+ }finally{clearTimeout(timer)}
 }
-try{const c=JSON.parse(localStorage.getItem(cacheKey)||'null');if(c&&typeof c.html==='string'&&Number.isFinite(c.last)&&Date.now()-c.last<600000){const rows=parse(c.html);if(rows.length){flights=rows;last=c.last;stale=true;setSource(c.html);render();status('Uložené údaje z '+localStamp(last),'')}}}catch(_){}
-$('refresh').onclick=refresh;refresh();setInterval(()=>{if(!document.hidden)refresh()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>120000)refresh()});
+async function refresh(){
+ if(busy)return;busy=true;status('Aktualizuji nejbližší odlety…','');
+ let ok=0,failed=0;
+ try{
+  for(const carrier of ['',...extraCarriers]){
+   if(carrier){status('Doplňuji rozpis '+extraNames[carrier]+'…','');await new Promise(r=>setTimeout(r,350))}
+   const result=await fetchSnapshot(carrier);
+   if(result.ok)ok++;else{failed++;if(result.rateLimited)break}
+  }
+  rebuild();
+  if(flights.length){const stamps=[...snapshots.values()].filter(s=>!s.stale).map(s=>s.stamp);const newest=stamps.length?Math.max(...stamps):0;status(newest?'Načteno '+localStamp(newest)+' · Flightera'+(failed?' · některé zdroje nedostupné':''):'Uložené údaje · čekám na dostupný zdroj',failed||!newest?'error':'live')}
+  else{status('Nepodařilo se načíst aktuální odlety','error');$('empty').textContent='Zdroj je momentálně nedostupný. Automaticky zkusím znovu za dvě minuty.';$('source-frame').removeAttribute('srcdoc');$('source-frame').src=path+'airport'+params}
+ }finally{busy=false}
+}
+loadCache();refresh();setInterval(()=>{if(!document.hidden)refresh()},120000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-last>120000)refresh()});
 </script>
 </body></html>
