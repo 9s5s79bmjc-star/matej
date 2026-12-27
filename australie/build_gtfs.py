@@ -3,6 +3,9 @@ import csv, io, json, zipfile, urllib.request, collections, datetime as dt, temp
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit, unquote
+import hashlib, re
 DAY=86400
 STEP=4*3600
 UTC=dt.timezone.utc
@@ -16,8 +19,7 @@ FEEDS=[
 ("sa-adelaide","Adelaide Metro","https://gtfs.adelaidemetro.com.au/static/latest/google_transit.zip","https://gtfs.adelaidemetro.com.au/","Australia/Adelaide"),
 ("wa-pta","PTA Western Australia","https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip","https://www.transperth.wa.gov.au/About/Spatial-Data-Access","Australia/Perth"),
 ("tas","Transport Tasmania","https://www.transport.tas.gov.au/__data/assets/file/0011/557615/tas_gtfs.zip","https://www.transport.tas.gov.au/public_transport/gtfs-data","Australia/Hobart"),
-("act-bus","Transport Canberra","https://www.transport.act.gov.au/googletransit/google_transit.zip","https://www.transport.act.gov.au/","Australia/Sydney"),
-("act-tram","Canberra light rail","https://www.transport.act.gov.au/googletransit/google_transit_lr.zip","https://www.transport.act.gov.au/","Australia/Sydney"),
+("act-bus","Transport Canberra – bus and light rail","https://transport.api.act.gov.au/gtfs/data/gtfs/v2/gtfs.zip","https://www.transport.act.gov.au/","Australia/Sydney"),
 ("nt-darwin","Darwin","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-darwin.zip?v=0.39.1","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
 ("nt-alice","Alice Springs","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-alice.zip?v=0.14.1","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
 ("vic","Transport Victoria","https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip","https://opendata.transport.vic.gov.au/dataset/gtfs-schedule","Australia/Melbourne"),
@@ -42,6 +44,48 @@ def qld_regions():
         return out
     except Exception as e:
         print("Queensland regional catalog:",str(e)[:150]);return []
+class TransitousCatalog(HTMLParser):
+    def __init__(self):
+        super().__init__();self.urls=[]
+    def handle_starttag(self,tag,attrs):
+        if tag!="a":return
+        href=dict(attrs).get("href","")
+        u=urljoin("https://transitous.org/sources/",href)
+        p=urlsplit(u)
+        if p.scheme=="https" and p.netloc=="api.transitous.org" and re.fullmatch(r"/gtfs/au-(?:nsw|act|vic|wa|sa|tas)_[^/]+\.gtfs\.zip",p.path):
+            self.urls.append(u)
+def transitous_feeds(status):
+    """Public processed files offered for reuse by the Transitous catalogue.
+    Use only missing regions plus NSW and the separately published Bruny ferry.
+    """
+    ok={s["id"] for s in status if s["ok"]}
+    wanted={"nsw"}
+    for reg,c in (("act","act-bus"),("vic","vic"),("wa","wa-pta"),("sa","sa-adelaide")):
+        if c not in ok:wanted.add(reg)
+    tzs={"nsw":"Australia/Sydney","act":"Australia/Sydney","vic":"Australia/Melbourne","wa":"Australia/Perth","sa":"Australia/Adelaide","tas":"Australia/Hobart"}
+    out=[]
+    try:
+        with request("https://transitous.org/sources/",60) as f:
+            p=TransitousCatalog();p.feed(f.read(25_000_000).decode("utf-8","replace"))
+        for u in dict.fromkeys(p.urls):
+            part=unquote(urlsplit(u).path.rsplit("/",1)[1])
+            reg=part[3:part.index("_")];provider=part.split("_",1)[1].removesuffix(".gtfs.zip")
+            if reg not in wanted and not(reg=="tas" and "Bruny" in provider):continue
+            key=f"{reg}-tr-"+hashlib.sha1(u.encode()).hexdigest()[:10]
+            out.append((key,provider.replace("-"," ")+" (Transitous)",u,"https://transitous.org/sources/#australia",tzs[reg]))
+        print("Public processed Australian feeds selected:",len(out),flush=True)
+    except Exception as e:
+        print("Transitous public catalogue unavailable:",str(e)[:160],flush=True)
+    # Stable publicly documented endpoints as a small fallback if the catalogue cannot be loaded.
+    confirmed=[("act","Transport-Canberra"),("sa","Adelaide-Metro"),("nsw","Transport-for-New-South-Wales-OSMBSC008"),("tas","Bruny-Island-Ferry"),("vic","Transport-Victoria-interstate")]
+    seen={x[2] for x in out}
+    for reg,provider in confirmed:
+        if reg not in wanted and reg!="tas":continue
+        u=f"https://api.transitous.org/gtfs/au-{reg}_{provider}.gtfs.zip"
+        if u not in seen:
+            key=f"{reg}-tr-"+hashlib.sha1(u.encode()).hexdigest()[:10]
+            out.append((key,provider.replace("-"," ")+" (Transitous)",u,"https://transitous.org/sources/#australia",tzs[reg]))
+    return out
 def seconds(s):
     if not s:return None
     h,m,z=map(int,s.split(":"));return h*3600+m*60+z
@@ -191,6 +235,13 @@ def main():
             except Exception as e:
                 print(f[1],type(e).__name__,str(e)[:180],flush=True)
                 status.append({"id":f[0],"name":f[1],"url":f[2],"website":f[3],"ok":False,"timezone":f[4]})
+    extra=transitous_feeds(status)
+    with ThreadPoolExecutor(max_workers=2) as ex:
+        for feed,job in zip(extra,[ex.submit(load,f,dst) for f in extra]):
+            try:status.append(job.result())
+            except Exception as e:
+                print(feed[1],type(e).__name__,str(e)[:180],flush=True)
+                status.append({"id":feed[0],"name":feed[1],"url":feed[2],"website":feed[3],"ok":False,"timezone":feed[4]})
     if not any(x["ok"] for x in status):raise SystemExit("No usable source; retaining previous snapshots")
     manifest={"generated":NOW.isoformat(),"sources":status,"days":[d.isoformat() for d in DATES[1:4]],"windowHours":4}
     (dst/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
