@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-26T04:29:00.206149+00:00",
+  "checked": "2026-12-27T04:26:45.502400+00:00",
   "dates": [
-    "20261225",
     "20261226",
     "20261227",
-    "20261228"
+    "20261228",
+    "20261229"
   ],
   "sources": [
     {
@@ -18,14 +18,14 @@
       "asset": 131873,
       "provider": "GELMI",
       "status": "ok",
-      "trips": 10,
+      "trips": 12,
       "error": null
     },
     {
       "asset": 131910,
       "provider": "BONOMI",
       "status": "ok",
-      "trips": 85,
+      "trips": 88,
       "error": null
     },
     {
@@ -39,7 +39,7 @@
       "asset": 131984,
       "provider": "STECAV",
       "status": "ok",
-      "trips": 1545,
+      "trips": 1549,
       "error": null
     },
     {
@@ -74,14 +74,7 @@
       "asset": 131679,
       "provider": "CAL",
       "status": "ok",
-      "trips": 966,
-      "error": null
-    },
-    {
-      "asset": 131716,
-      "provider": "LECCOTRASP",
-      "status": "ok",
-      "trips": 852,
+      "trips": 1302,
       "error": null
     },
     {
@@ -123,7 +116,7 @@
       "asset": 132232,
       "provider": "APAM",
       "status": "ok",
-      "trips": 1542,
+      "trips": 1356,
       "error": null
     },
     {
@@ -151,7 +144,7 @@
       "asset": 131346,
       "provider": "COMO-FUNBUS",
       "status": "ok",
-      "trips": 1095,
+      "trips": 1041,
       "error": null
     },
     {
@@ -179,7 +172,7 @@
       "asset": 131494,
       "provider": "TRENORD",
       "status": "ok",
-      "trips": 2539,
+      "trips": 2522,
       "error": null
     },
     {
@@ -214,7 +207,7 @@
       "asset": 310527,
       "provider": "TRENITALIA",
       "status": "ok",
-      "trips": 385,
+      "trips": 387,
       "error": null
     },
     {
@@ -242,7 +235,7 @@
       "asset": 1251813,
       "provider": "VARESINE",
       "status": "ok",
-      "trips": 1615,
+      "trips": 1653,
       "error": null
     },
     {
@@ -255,9 +248,9 @@
     {
       "asset": 1999880,
       "provider": "COMINARDISRL",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "no date-valid service calendars"
+      "status": "ok",
+      "trips": 3,
+      "error": null
     },
     {
       "asset": 2000073,
@@ -270,7 +263,7 @@
       "asset": 2000110,
       "provider": "VERTICAB",
       "status": "ok",
-      "trips": 516,
+      "trips": 594,
       "error": null
     },
     {
@@ -323,10 +316,17 @@
       "error": null
     },
     {
+      "asset": 131716,
+      "provider": "LECCOTRASP",
+      "status": "ok",
+      "trips": 856,
+      "error": null
+    },
+    {
       "asset": 132312,
       "provider": "BRESCIATRASP",
       "status": "ok",
-      "trips": 3271,
+      "trips": 3112,
       "error": null
     },
     {
@@ -334,13 +334,13 @@
       "provider": "STAR-MOB",
       "status": "unavailable",
       "trips": 0,
-      "error": "IncompleteRead(10336247 bytes read)"
+      "error": "XML too large"
     },
     {
       "asset": 131309,
       "provider": "ATB",
       "status": "ok",
-      "trips": 2937,
+      "trips": 4628,
       "error": null
     },
     {
@@ -348,7 +348,7 @@
       "provider": "ATM",
       "status": "unavailable",
       "trips": 0,
-      "error": "IncompleteRead(12865109 bytes read)"
+      "error": "XML too large"
     },
     {
       "asset": 686247,
