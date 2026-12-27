@@ -1,0 +1,22 @@
+name: Publish Australia radar on existing Pages site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'australie/index.html'
+      - '.github/workflows/australie-pages.yml'
+permissions:
+  pages: write
+  contents: read
+concurrency:
+  group: australie-pages-request
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request build using repository's existing Pages configuration
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
