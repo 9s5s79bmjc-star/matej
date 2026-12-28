@@ -6363,6 +6363,726 @@
       ],
       "dates": [],
       "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-0",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          30
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          570,
+          "09:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-1",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          180
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          720,
+          "12:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-2",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          300
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          840,
+          "14:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-3",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          360
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          900,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-4",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          600
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          1140,
+          "19:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-5",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          900
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          1440,
+          "00:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-6",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1140
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          1680,
+          "04:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-7",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1260
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          1800,
+          "06:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-8",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1320
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-9",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1380
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          1920,
+          "08:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-10",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Sogamoso → Bogotá",
+      "stops": [
+        [
+          "Sogamoso",
+          5.72113037109375,
+          -72.9327392578125,
+          600
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          840,
+          "14:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-11",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Sogamoso → Bogotá",
+      "stops": [
+        [
+          "Sogamoso",
+          5.72113037109375,
+          -72.9327392578125,
+          710
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          950,
+          "15:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-12",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Sogamoso → Bogotá",
+      "stops": [
+        [
+          "Sogamoso",
+          5.72113037109375,
+          -72.9327392578125,
+          965
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1205,
+          "20:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-13",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Sogamoso → Bogotá",
+      "stops": [
+        [
+          "Sogamoso",
+          5.72113037109375,
+          -72.9327392578125,
+          1060
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1300,
+          "21:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-14",
+      "operator": "Flota Sugamuxi",
+      "mode": "bus",
+      "name": "Santa Marta → Bogotá",
+      "stops": [
+        [
+          "Santa Marta",
+          11.24176025390625,
+          -74.2071533203125,
+          975
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1995,
+          "09:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/flota-sugamuxi",
+      "booking": "https://flotasugamuxisa.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-15",
+      "operator": "Cootransbol",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          270
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          690,
+          "11:30 (odhad)"
+        ]
+      ],
+      "source": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "booking": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-16",
+      "operator": "Cootransbol",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          420
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          840,
+          "14:00 (odhad)"
+        ]
+      ],
+      "source": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "booking": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-17",
+      "operator": "Cootransbol",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          570
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          990,
+          "16:30 (odhad)"
+        ]
+      ],
+      "source": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "booking": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-18",
+      "operator": "Cootransbol",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          750
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          1170,
+          "19:30 (odhad)"
+        ]
+      ],
+      "source": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "booking": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kolumbie-newop-20261228b-19",
+      "operator": "Cootransbol",
+      "mode": "bus",
+      "name": "Bogotá → Yopal",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1260
+        ],
+        [
+          "Yopal",
+          5.34759521484375,
+          -72.4053955078125,
+          1680,
+          "04:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "booking": "https://buscobus.com.co/horarios-y-pasajes/bogota-yopal-en-bus/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný orientační rozpis dopravce a délka jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
     }
   ]
 }

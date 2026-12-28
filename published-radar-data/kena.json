@@ -5019,6 +5019,402 @@
       ],
       "dates": [],
       "note": "Denní odjezdy Tawakal do Lamu, 20:00 přes Garissu. Příjezd k pobřeží je přibližný, použit odhad 13 h podle doby cesty na tomto koridoru zveřejněné jiným dopravcem (Tahmeed); ověřit konkrétní spoj. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-newop-20261228b-0",
+      "operator": "Salum Rashid Classic Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kampala",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          960
+        ],
+        [
+          "Kampala",
+          0.347,
+          32.582,
+          1680
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/nairobi/kampala",
+      "booking": "https://12go.asia/en/bus/nairobi/kampala",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový veřejný rezervační přehled. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "kena-newop-20261228b-1",
+      "operator": "Palmers Coaches",
+      "mode": "bus",
+      "name": "Nairobi → Kampala",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Kampala",
+          0.347,
+          32.582,
+          1920
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/nairobi/kampala",
+      "booking": "https://12go.asia/en/bus/nairobi/kampala",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový veřejný rezervační přehled. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "kena-newop-20261228b-2",
+      "operator": "Salum Rashid Classic Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kampala",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Kampala",
+          0.347,
+          32.582,
+          1920
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/nairobi/kampala",
+      "booking": "https://12go.asia/en/bus/nairobi/kampala",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový veřejný rezervační přehled. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "kena-newop-20261228b-3",
+      "operator": "Buscar",
+      "mode": "bus",
+      "name": "Nairobi → Kampala",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          960
+        ],
+        [
+          "Kampala",
+          0.347,
+          32.582,
+          1680
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/nairobi/kampala",
+      "booking": "https://12go.asia/en/bus/nairobi/kampala",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový veřejný rezervační přehled. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "kena-newop-20261228b-4",
+      "operator": "Buscar",
+      "mode": "bus",
+      "name": "Nairobi → Kampala",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1020
+        ],
+        [
+          "Kampala",
+          0.347,
+          32.582,
+          1740
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/nairobi/kampala",
+      "booking": "https://12go.asia/en/bus/nairobi/kampala",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový veřejný rezervační přehled. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "kena-newop-20261228b-5",
+      "operator": "Palmers Coaches",
+      "mode": "bus",
+      "name": "Nairobi → Kampala",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1080
+        ],
+        [
+          "Kampala",
+          0.347,
+          32.582,
+          1800
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/nairobi/kampala",
+      "booking": "https://12go.asia/en/bus/nairobi/kampala",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový veřejný rezervační přehled. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "kena-newop-20261228b-6",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          840,
+          "14:00 (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-eldoret",
+      "booking": "https://buupass.com/nairobi-to-eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Datovaný odjezd BuuPass; příjezd dopočten z publikované typické doby jízdy 6 h. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kena-newop-20261228b-7",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1140
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          1500,
+          "01:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-eldoret",
+      "booking": "https://buupass.com/nairobi-to-eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Datovaný odjezd BuuPass; příjezd dopočten z publikované typické doby jízdy 6 h. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kena-newop-20261228b-8",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          1560,
+          "02:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-eldoret",
+      "booking": "https://buupass.com/nairobi-to-eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Datovaný odjezd BuuPass; příjezd dopočten z publikované typické doby jízdy 6 h. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kena-newop-20261228b-9",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1260
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          1620,
+          "03:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-eldoret",
+      "booking": "https://buupass.com/nairobi-to-eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Datovaný odjezd BuuPass; příjezd dopočten z publikované typické doby jízdy 6 h. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kena-newop-20261228b-10",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1290
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          1650,
+          "03:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-eldoret",
+      "booking": "https://buupass.com/nairobi-to-eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Datovaný odjezd BuuPass; příjezd dopočten z publikované typické doby jízdy 6 h. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "kena-newop-20261228b-11",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1290
+        ],
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1830,
+          "06:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-mombasa",
+      "booking": "https://buupass.com/nairobi-to-mombasa",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Datovaný odjezd BuuPass; příjezd odhad dle délky cesty 9 h na koridoru Nairobi–Mombasa. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
     }
   ]
 }

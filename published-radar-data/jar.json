@@ -7,7 +7,7 @@
     5
   ],
   "slug": "jihoafricka-republika-radar",
-  "summary": "Dálkové autobusy podle konkrétních zveřejněných nabídek. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026, také letní příměstské vlaky PRASA 14.12.–10.1.. Nejde o potvrzená živá vozidla.",
+  "summary": "Dálkové autobusy podle konkrétních zveřejněných nabídek. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026, také letní příměstské vlaky PRASA 14.12.–10.1.. Nejde o potvrzená živá vozidla. Doplněny více-denní lůžkové vlaky Rovos Rail a Blue Train s daty v roce 2027, Gautrain a Southern Shuttle.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -18130,6 +18130,2031 @@
       ],
       "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny.",
       "international": true
+    },
+    {
+      "id": "jar-newop-20261228b-0",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          327
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          341
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-1",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          357
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          371
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-2",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          387
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          401
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-3",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          417
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          431
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-4",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          447
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          461
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-5",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          477
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          491
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-6",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          507
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          521
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-7",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          540
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          554
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-8",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          560
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          574
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-9",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          580
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          594
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-10",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          600
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          614
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-11",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          620
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          634
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-12",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          640
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          654
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-13",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          660
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          674
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-14",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          680
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          694
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-15",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          700
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          714
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-16",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          720
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          734
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-17",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          740
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          754
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-18",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          760
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          774
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-19",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          780
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          794
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-20",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          800
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          814
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-21",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          820
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          834
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-22",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          840
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          854
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-23",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          860
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          874
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-24",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          880
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          894
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-25",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          900
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          914
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-26",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          920
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          934
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-27",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          940
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          954
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-28",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          960
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          974
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-29",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          987
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1001
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-30",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1017
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1031
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-31",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1047
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1061
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-32",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1077
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1091
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-33",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1107
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1121
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-34",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1137
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1151
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-35",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1167
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1181
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-36",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1197
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1211
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-37",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1230
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1244
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-38",
+      "operator": "Gautrain",
+      "mode": "rail",
+      "name": "Sandton → OR Tambo Airport",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          1250
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1264
+        ]
+      ],
+      "source": "https://gautrain-live.co.za/hatfield-line",
+      "booking": "https://www.gautrain.co.za/",
+      "from": "2027-01-01",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-02",
+        "2027-01-03"
+      ],
+      "note": "Publikovaný víkendový/sváteční rozpis; sváteční režim zůstává stejný. Zkontrolujte konkrétní vlak v oficiální aplikaci Gautrain. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-39",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "Margate → King Shaka Airport",
+      "stops": [
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          265
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          420
+        ],
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          450
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Denní rozpis dopravce s vyznačenými dny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-40",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "Margate → King Shaka Airport",
+      "stops": [
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          510
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          660
+        ],
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          690
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Denní rozpis dopravce s vyznačenými dny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-41",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "Margate → King Shaka Airport",
+      "stops": [
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          630
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          780
+        ],
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          810
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "dates": [],
+      "note": "Denní rozpis dopravce s vyznačenými dny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-42",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "Margate → King Shaka Airport",
+      "stops": [
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          660
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          810
+        ],
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          840
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        6
+      ],
+      "dates": [],
+      "note": "Denní rozpis dopravce s vyznačenými dny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-43",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "Margate → King Shaka Airport",
+      "stops": [
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          750
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          900
+        ],
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          930
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        5
+      ],
+      "dates": [],
+      "note": "Denní rozpis dopravce s vyznačenými dny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-44",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "King Shaka Airport → Margate",
+      "stops": [
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          600
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          630
+        ],
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          750
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Jízdní řád dopravce; odjezd 18:00 pouze prosinec/leden. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-45",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "King Shaka Airport → Margate",
+      "stops": [
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          810
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          840
+        ],
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          960
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Jízdní řád dopravce; odjezd 18:00 pouze prosinec/leden. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-46",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "King Shaka Airport → Margate",
+      "stops": [
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          930
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          960
+        ],
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          1080
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Jízdní řád dopravce; odjezd 18:00 pouze prosinec/leden. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-47",
+      "operator": "Southern Shuttle",
+      "mode": "bus",
+      "name": "King Shaka Airport → Margate",
+      "stops": [
+        [
+          "King Shaka Airport",
+          -29.6127,
+          31.11624,
+          1080
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1110
+        ],
+        [
+          "Margate",
+          -30.8642,
+          30.3686,
+          1230
+        ]
+      ],
+      "source": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "booking": "https://southernshuttle.co.za/margate-sasol-shuttle-service/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Jízdní řád dopravce; odjezd 18:00 pouze prosinec/leden. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-48",
+      "operator": "Rovos Rail",
+      "mode": "sleeper",
+      "name": "Pretoria → Cape Town",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          600
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          5220
+        ]
+      ],
+      "source": "https://www.africantravel.com/images/uploads/RVR_Rates___Dates_2026-27_%28Updated_4_May_26%29.pdf#page=1",
+      "booking": "https://rovos.com/",
+      "from": "2026-12-25",
+      "to": "2027-09-10",
+      "days": [],
+      "dates": [
+        "2026-12-25",
+        "2027-01-08",
+        "2027-01-22",
+        "2027-01-29",
+        "2027-03-05",
+        "2027-03-12",
+        "2027-04-16",
+        "2027-04-30",
+        "2027-05-14",
+        "2027-05-28",
+        "2027-06-11",
+        "2027-06-25",
+        "2027-07-09",
+        "2027-07-23",
+        "2027-08-06",
+        "2027-08-17",
+        "2027-08-20",
+        "2027-09-10"
+      ],
+      "note": "Vícedenní lůžkový turistický vlak, zveřejněné konkrétní termíny a čas odjezdu/příjezdu podle sazebníku 2026–27. Zvlášť označené termíny vynechány. Na trase jsou exkurze a zastávky, průběžnou polohu nelze určit přesně. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-49",
+      "operator": "Rovos Rail",
+      "mode": "sleeper",
+      "name": "Cape Town → Pretoria",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          660
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          5280
+        ]
+      ],
+      "source": "https://www.africantravel.com/images/uploads/RVR_Rates___Dates_2026-27_%28Updated_4_May_26%29.pdf#page=1",
+      "booking": "https://rovos.com/",
+      "from": "2026-12-29",
+      "to": "2027-09-14",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2027-01-12",
+        "2027-01-26",
+        "2027-02-02",
+        "2027-02-16",
+        "2027-03-09",
+        "2027-04-20",
+        "2027-05-04",
+        "2027-05-18",
+        "2027-06-01",
+        "2027-06-15",
+        "2027-06-29",
+        "2027-07-13",
+        "2027-07-27",
+        "2027-08-10",
+        "2027-08-24",
+        "2027-09-07",
+        "2027-09-14"
+      ],
+      "note": "Vícedenní lůžkový turistický vlak, zveřejněné konkrétní termíny a čas odjezdu/příjezdu podle sazebníku 2026–27. Zvlášť označené termíny vynechány. Na trase jsou exkurze a zastávky, průběžnou polohu nelze určit přesně. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-50",
+      "operator": "Rovos Rail",
+      "mode": "sleeper",
+      "name": "Pretoria → Victoria Falls",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          600
+        ],
+        [
+          "Victoria Falls",
+          -17.93158,
+          25.83017,
+          4920
+        ]
+      ],
+      "source": "https://www.africantravel.com/images/uploads/RVR_Rates___Dates_2026-27_%28Updated_4_May_26%29.pdf#page=1",
+      "booking": "https://rovos.com/",
+      "from": "2027-01-28",
+      "to": "2027-09-23",
+      "days": [],
+      "dates": [
+        "2027-01-28",
+        "2027-02-11",
+        "2027-02-25",
+        "2027-03-04",
+        "2027-03-18",
+        "2027-04-01",
+        "2027-09-09",
+        "2027-09-23"
+      ],
+      "note": "Vícedenní lůžkový turistický vlak, zveřejněné konkrétní termíny a čas odjezdu/příjezdu podle sazebníku 2026–27. Zvlášť označené termíny vynechány. Na trase jsou exkurze a zastávky, průběžnou polohu nelze určit přesně. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "jar-newop-20261228b-51",
+      "operator": "Rovos Rail",
+      "mode": "sleeper",
+      "name": "Victoria Falls → Pretoria",
+      "stops": [
+        [
+          "Victoria Falls",
+          -17.93158,
+          25.83017,
+          1020
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          4920
+        ]
+      ],
+      "source": "https://www.africantravel.com/images/uploads/RVR_Rates___Dates_2026-27_%28Updated_4_May_26%29.pdf#page=1",
+      "booking": "https://rovos.com/",
+      "from": "2027-01-17",
+      "to": "2027-09-19",
+      "days": [],
+      "dates": [
+        "2027-01-17",
+        "2027-01-19",
+        "2027-01-24",
+        "2027-01-26",
+        "2027-01-31",
+        "2027-02-07",
+        "2027-02-14",
+        "2027-02-21",
+        "2027-02-28",
+        "2027-03-02",
+        "2027-03-07",
+        "2027-03-14",
+        "2027-03-21",
+        "2027-03-28",
+        "2027-04-04",
+        "2027-04-11",
+        "2027-04-18",
+        "2027-05-23",
+        "2027-06-27",
+        "2027-08-22",
+        "2027-08-29",
+        "2027-09-05",
+        "2027-09-12",
+        "2027-09-19"
+      ],
+      "note": "Vícedenní lůžkový turistický vlak, zveřejněné konkrétní termíny a čas odjezdu/příjezdu podle sazebníku 2026–27. Zvlášť označené termíny vynechány. Na trase jsou exkurze a zastávky, průběžnou polohu nelze určit přesně. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "jar-newop-20261228b-52",
+      "operator": "Rovos Rail",
+      "mode": "sleeper",
+      "name": "Pretoria → Victoria Falls",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          1080
+        ],
+        [
+          "Victoria Falls",
+          -17.93158,
+          25.83017,
+          6360
+        ]
+      ],
+      "source": "https://www.africantravel.com/images/uploads/RVR_Rates___Dates_2026-27_%28Updated_4_May_26%29.pdf#page=1",
+      "booking": "https://rovos.com/",
+      "from": "2026-12-23",
+      "to": "2027-09-29",
+      "days": [],
+      "dates": [
+        "2026-12-23",
+        "2027-01-06",
+        "2027-01-13",
+        "2027-01-15",
+        "2027-01-20",
+        "2027-02-03",
+        "2027-02-17",
+        "2027-02-26",
+        "2027-03-02",
+        "2027-03-10",
+        "2027-03-24",
+        "2027-04-07",
+        "2027-04-14",
+        "2027-04-28",
+        "2027-05-05",
+        "2027-05-12",
+        "2027-05-19",
+        "2027-06-09",
+        "2027-06-23",
+        "2027-07-14",
+        "2027-07-21",
+        "2027-07-28",
+        "2027-08-11",
+        "2027-08-18",
+        "2027-08-25",
+        "2027-09-01",
+        "2027-09-15",
+        "2027-09-29"
+      ],
+      "note": "Vícedenní lůžkový turistický vlak, zveřejněné konkrétní termíny a čas odjezdu/příjezdu podle sazebníku 2026–27. Zvlášť označené termíny vynechány. Na trase jsou exkurze a zastávky, průběžnou polohu nelze určit přesně. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "jar-newop-20261228b-53",
+      "operator": "Rovos Rail",
+      "mode": "sleeper",
+      "name": "Victoria Falls → Pretoria",
+      "stops": [
+        [
+          "Victoria Falls",
+          -17.93158,
+          25.83017,
+          1020
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          6360
+        ]
+      ],
+      "source": "https://www.africantravel.com/images/uploads/RVR_Rates___Dates_2026-27_%28Updated_4_May_26%29.pdf#page=1",
+      "booking": "https://rovos.com/",
+      "from": "2026-12-27",
+      "to": "2027-09-26",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2027-01-10",
+        "2027-03-06",
+        "2027-05-02",
+        "2027-05-09",
+        "2027-05-16",
+        "2027-05-30",
+        "2027-06-13",
+        "2027-07-18",
+        "2027-07-25",
+        "2027-08-01",
+        "2027-08-15",
+        "2027-09-26"
+      ],
+      "note": "Vícedenní lůžkový turistický vlak, zveřejněné konkrétní termíny a čas odjezdu/příjezdu podle sazebníku 2026–27. Zvlášť označené termíny vynechány. Na trase jsou exkurze a zastávky, průběžnou polohu nelze určit přesně. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny.",
+      "international": true
+    },
+    {
+      "id": "jar-newop-20261228b-54",
+      "operator": "Rovos Rail",
+      "mode": "sleeper",
+      "name": "Pretoria → Durban",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          600
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          3840
+        ]
+      ],
+      "source": "https://www.africantravel.com/images/uploads/RVR_Rates___Dates_2026-27_%28Updated_4_May_26%29.pdf#page=1",
+      "booking": "https://rovos.com/",
+      "from": "2027-01-22",
+      "to": "2027-09-03",
+      "days": [],
+      "dates": [
+        "2027-01-22",
+        "2027-02-19",
+        "2027-03-12",
+        "2027-09-03"
+      ],
+      "note": "Vícedenní lůžkový turistický vlak, zveřejněné konkrétní termíny a čas odjezdu/příjezdu podle sazebníku 2026–27. Zvlášť označené termíny vynechány. Na trase jsou exkurze a zastávky, průběžnou polohu nelze určit přesně. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-55",
+      "operator": "Rovos Rail",
+      "mode": "sleeper",
+      "name": "Durban → Pretoria",
+      "stops": [
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          600
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          3840
+        ]
+      ],
+      "source": "https://www.africantravel.com/images/uploads/RVR_Rates___Dates_2026-27_%28Updated_4_May_26%29.pdf#page=1",
+      "booking": "https://rovos.com/",
+      "from": "2027-01-25",
+      "to": "2027-09-06",
+      "days": [],
+      "dates": [
+        "2027-01-25",
+        "2027-02-22",
+        "2027-03-15",
+        "2027-09-06"
+      ],
+      "note": "Vícedenní lůžkový turistický vlak, zveřejněné konkrétní termíny a čas odjezdu/příjezdu podle sazebníku 2026–27. Zvlášť označené termíny vynechány. Na trase jsou exkurze a zastávky, průběžnou polohu nelze určit přesně. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-56",
+      "operator": "The Blue Train",
+      "mode": "sleeper",
+      "name": "Irene → Cape Town",
+      "stops": [
+        [
+          "Irene",
+          -25.867,
+          28.217,
+          780
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          3960,
+          "18:00 (+2 d.) (odhad)"
+        ]
+      ],
+      "source": "https://sa-rail.co.za/the-blue-train/",
+      "booking": "https://sa-rail.co.za/the-blue-train/",
+      "from": "2027-01-11",
+      "to": "2027-12-13",
+      "days": [],
+      "dates": [
+        "2027-01-11",
+        "2027-01-18",
+        "2027-01-25",
+        "2027-02-15",
+        "2027-02-22",
+        "2027-03-08",
+        "2027-03-15",
+        "2027-03-22",
+        "2027-04-08",
+        "2027-04-19",
+        "2027-04-26",
+        "2027-05-03",
+        "2027-07-12",
+        "2027-07-19",
+        "2027-07-26",
+        "2027-08-09",
+        "2027-08-16",
+        "2027-08-23",
+        "2027-09-13",
+        "2027-09-20",
+        "2027-10-04",
+        "2027-10-11",
+        "2027-11-01",
+        "2027-11-08",
+        "2027-11-15",
+        "2027-11-22",
+        "2027-12-06",
+        "2027-12-13"
+      ],
+      "note": "Konkrétní data 2027 ze zveřejněných termínů. Příjezd v třetí den mezi 15:00 a 18:00; pro dobu zobrazení použit konec okna 18:00. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "jar-newop-20261228b-57",
+      "operator": "The Blue Train",
+      "mode": "sleeper",
+      "name": "Cape Town → Pretoria",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          780
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          3960,
+          "18:00 (+2 d.) (odhad)"
+        ]
+      ],
+      "source": "https://sa-rail.co.za/the-blue-train/",
+      "booking": "https://sa-rail.co.za/the-blue-train/",
+      "from": "2027-01-14",
+      "to": "2027-12-16",
+      "days": [],
+      "dates": [
+        "2027-01-14",
+        "2027-01-21",
+        "2027-01-28",
+        "2027-02-11",
+        "2027-02-18",
+        "2027-02-25",
+        "2027-03-11",
+        "2027-03-18",
+        "2027-03-25",
+        "2027-04-12",
+        "2027-04-22",
+        "2027-04-29",
+        "2027-05-06",
+        "2027-07-15",
+        "2027-07-22",
+        "2027-07-29",
+        "2027-08-12",
+        "2027-08-19",
+        "2027-08-26",
+        "2027-09-16",
+        "2027-09-23",
+        "2027-10-07",
+        "2027-10-14",
+        "2027-11-04",
+        "2027-11-11",
+        "2027-11-18",
+        "2027-11-25",
+        "2027-12-09",
+        "2027-12-16"
+      ],
+      "note": "Konkrétní data 2027 ze zveřejněných termínů. Příjezd v třetí den mezi 15:00 a 18:00; pro dobu zobrazení použit konec okna 18:00. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
     }
   ]
 }

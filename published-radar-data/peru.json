@@ -12373,6 +12373,2908 @@
         "2026-12-27"
       ],
       "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-0",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Cusco",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          600
+        ],
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          1920,
+          "08:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-1",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Cusco",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1120
+        ],
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          2440,
+          "16:40 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-2",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Abancay",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          600
+        ],
+        [
+          "Abancay",
+          -13.63426,
+          -72.8838,
+          1620,
+          "03:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-3",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Abancay",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1120
+        ],
+        [
+          "Abancay",
+          -13.63426,
+          -72.8838,
+          2140,
+          "11:40 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-4",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Cusco → Ica",
+      "stops": [
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          660
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1680,
+          "04:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-5",
+      "operator": "Tour Peru Vip",
+      "mode": "bus",
+      "name": "Ayacucho → Lima",
+      "stops": [
+        [
+          "Ayacucho",
+          -13.15887,
+          -74.21814,
+          1320
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1890,
+          "07:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/tour-peru-vip",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/tour-peru-vip",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-6",
+      "operator": "Siberiano Express",
+      "mode": "bus",
+      "name": "Tingo Maria → Lima",
+      "stops": [
+        [
+          "Tingo Maria",
+          -9.29718,
+          -75.99792,
+          90
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          750,
+          "12:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-7",
+      "operator": "Siberiano Express",
+      "mode": "bus",
+      "name": "Tingo Maria → Lima",
+      "stops": [
+        [
+          "Tingo Maria",
+          -9.29718,
+          -75.99792,
+          180
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          840,
+          "14:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-8",
+      "operator": "Siberiano Express",
+      "mode": "bus",
+      "name": "Lima → Pucallpa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          855
+        ],
+        [
+          "Pucallpa",
+          -8.39081,
+          -74.58069,
+          2160,
+          "12:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-9",
+      "operator": "Siberiano Express",
+      "mode": "bus",
+      "name": "Pucallpa → Lima",
+      "stops": [
+        [
+          "Pucallpa",
+          -8.39081,
+          -74.58069,
+          845
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2280,
+          "14:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-10",
+      "operator": "Siberiano Express",
+      "mode": "bus",
+      "name": "Pucallpa → Lima",
+      "stops": [
+        [
+          "Pucallpa",
+          -8.39081,
+          -74.58069,
+          1066
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2501,
+          "17:41 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-11",
+      "operator": "Siberiano Express",
+      "mode": "bus",
+      "name": "Huanuco → Lima",
+      "stops": [
+        [
+          "Huanuco",
+          -9.92889,
+          -76.23962,
+          120
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          780,
+          "13:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-12",
+      "operator": "Siberiano Express",
+      "mode": "bus",
+      "name": "Huanuco → Lima",
+      "stops": [
+        [
+          "Huanuco",
+          -9.92889,
+          -76.23962,
+          240
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          900,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-13",
+      "operator": "Siberiano Express",
+      "mode": "bus",
+      "name": "Nazca → Arequipa",
+      "stops": [
+        [
+          "Nazca",
+          -14.83429,
+          -74.95422,
+          151
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          720,
+          "12:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/siberiano-express",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-14",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Lima → Chepen",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1050
+        ],
+        [
+          "Chepen",
+          -7.22436,
+          -79.42476,
+          1695,
+          "04:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-15",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Lima → Chepen",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1320
+        ],
+        [
+          "Chepen",
+          -7.22436,
+          -79.42476,
+          1965,
+          "08:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-16",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          990
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1710,
+          "04:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-17",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1350
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          2070,
+          "10:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-18",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Chiclayo → Lima",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          960
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1680,
+          "04:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-19",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Chiclayo → Lima",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1200
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1920,
+          "08:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-20",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Chepen → Lima",
+      "stops": [
+        [
+          "Chepen",
+          -7.22436,
+          -79.42476,
+          1125
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1740,
+          "05:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-21",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Chepen → Lima",
+      "stops": [
+        [
+          "Chepen",
+          -7.22436,
+          -79.42476,
+          1215
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1830,
+          "06:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-22",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1170
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1605,
+          "02:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-23",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1320
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1755,
+          "05:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-24",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1290
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1740,
+          "05:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-25",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Chiclayo → Chepen",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1020
+        ],
+        [
+          "Chepen",
+          -7.22436,
+          -79.42476,
+          1110,
+          "18:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-26",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Chiclayo → Chepen",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1110
+        ],
+        [
+          "Chepen",
+          -7.22436,
+          -79.42476,
+          1200,
+          "20:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-27",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Tacna → Lima",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          510
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1830,
+          "06:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-28",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Tacna → Lima",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          1185
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2505,
+          "17:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-29",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          540
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1620,
+          "03:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2027-01-01",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-30",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1260
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          2340,
+          "15:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-31",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Arequipa → Lima",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          630
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1710,
+          "04:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-32",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Arequipa → Lima",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1145
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2225,
+          "13:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-33",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          480
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1500,
+          "01:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-34",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          870
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1890,
+          "07:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-35",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Tumbes",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          480
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          1800,
+          "06:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-36",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Tumbes",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1155
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          2475,
+          "17:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-37",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Arequipa → Ica",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          630
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1350,
+          "22:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-38",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Arequipa → Ica",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1145
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1865,
+          "07:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-39",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          480
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1260,
+          "21:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-40",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          870
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1650,
+          "03:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd z délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-41",
+      "operator": "Wari Palomino",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          765
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1845
+        ]
+      ],
+      "source": "https://12go.asia/es/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/es/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejná tabulka jízdních časů (prosinec); třída Biplaza con aire acondicionado. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-42",
+      "operator": "Internacional Pardo",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          990
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1980
+        ]
+      ],
+      "source": "https://12go.asia/es/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/es/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejná tabulka jízdních časů (prosinec); třída AC Semi Sleeper. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-43",
+      "operator": "Flores Hnos",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1095
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          2115
+        ]
+      ],
+      "source": "https://12go.asia/es/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/es/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejná tabulka jízdních časů (prosinec); třída AC Semi Sleeper. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-44",
+      "operator": "Flores Hnos",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          510
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1290
+        ]
+      ],
+      "source": "https://12go.asia/es/travel/lima-peru/chiclayo?operator_id=39550",
+      "booking": "https://12go.asia/es/travel/lima-peru/chiclayo?operator_id=39550",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejná tabulka jízdních časů (prosinec); třída AC Semi Sleeper. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-45",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          555
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1505
+        ]
+      ],
+      "source": "https://12go.asia/es/travel/lima-peru/chiclayo?operator_id=39550",
+      "booking": "https://12go.asia/es/travel/lima-peru/chiclayo?operator_id=39550",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejná tabulka jízdních časů (prosinec); třída Coche cama. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-46",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          510
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1470
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída AC Seater. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-47",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          540
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1620
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída Coche cama. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-48",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          600
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1620
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída Coche cama. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-49",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          660
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1740
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída Coche cama. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-50",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          690
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1710
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída AC Seater. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-51",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          810
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1890
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída Coche cama. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-52",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          900
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          2040
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída Coche cama. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-53",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          960
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          2040
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída Coche cama. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-54",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Arequipa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1020
+        ],
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          2100
+        ]
+      ],
+      "source": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "booking": "https://12go.asia/en/bus/lima-peru/arequipa",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Prosincový rezervační přehled, třída Coche cama. Zveřejněné orientační časy, provozní dny nejsou potvrzeny. Pro odhad v krátkém období použita denní platnost; zkontrolujte termín u dopravce. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-55",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Curahuasi",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          600
+        ],
+        [
+          "Curahuasi",
+          -13.54226,
+          -72.6959,
+          1740,
+          "05:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-56",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Curahuasi",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1120
+        ],
+        [
+          "Curahuasi",
+          -13.54226,
+          -72.6959,
+          2260,
+          "13:40 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-57",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Izcuchaca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          600
+        ],
+        [
+          "Izcuchaca",
+          -13.46514,
+          -72.14347,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-58",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Izcuchaca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1120
+        ],
+        [
+          "Izcuchaca",
+          -13.46514,
+          -72.14347,
+          2380,
+          "15:40 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-59",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Chalhuanca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          600
+        ],
+        [
+          "Chalhuanca",
+          -14.30056,
+          -73.23083,
+          1500,
+          "01:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-60",
+      "operator": "Imperial Cusco",
+      "mode": "bus",
+      "name": "Lima → Chalhuanca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1120
+        ],
+        [
+          "Chalhuanca",
+          -14.30056,
+          -73.23083,
+          2020,
+          "09:40 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/imperial-cusco",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-61",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Chiclayo → Monsefu",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1050
+        ],
+        [
+          "Monsefu",
+          -6.875,
+          -79.86917,
+          1110,
+          "18:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-62",
+      "operator": "Turismo Cautivo",
+      "mode": "bus",
+      "name": "Chiclayo → Monsefu",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1170
+        ],
+        [
+          "Monsefu",
+          -6.875,
+          -79.86917,
+          1230,
+          "20:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/buses-turismo-cautivo",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-63",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Mollendo → Lima",
+      "stops": [
+        [
+          "Mollendo",
+          -17.02925,
+          -72.01555,
+          845
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1745,
+          "05:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-64",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Mollendo → Lima",
+      "stops": [
+        [
+          "Mollendo",
+          -17.02925,
+          -72.01555,
+          1425
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2325,
+          "14:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-65",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Moquegua → Lima",
+      "stops": [
+        [
+          "Moquegua",
+          -17.1938,
+          -70.9346,
+          690
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1770,
+          "05:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-66",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Moquegua → Lima",
+      "stops": [
+        [
+          "Moquegua",
+          -17.1938,
+          -70.9346,
+          1350
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2430,
+          "16:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-67",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Moquegua",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          750
+        ],
+        [
+          "Moquegua",
+          -17.1938,
+          -70.9346,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-68",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Moquegua",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1080
+        ],
+        [
+          "Moquegua",
+          -17.1938,
+          -70.9346,
+          2190,
+          "12:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-69",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Mollendo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          510
+        ],
+        [
+          "Mollendo",
+          -17.02925,
+          -72.01555,
+          1470,
+          "00:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-70",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Mollendo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1200
+        ],
+        [
+          "Mollendo",
+          -17.02925,
+          -72.01555,
+          2160,
+          "12:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-71",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Ilo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          510
+        ],
+        [
+          "Ilo",
+          -17.6458583,
+          -71.3453139,
+          1590,
+          "02:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-72",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Ilo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1200
+        ],
+        [
+          "Ilo",
+          -17.6458583,
+          -71.3453139,
+          2280,
+          "14:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-73",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Ilo → Lima",
+      "stops": [
+        [
+          "Ilo",
+          -17.6458583,
+          -71.3453139,
+          755
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2075,
+          "10:35 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-74",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Ilo → Lima",
+      "stops": [
+        [
+          "Ilo",
+          -17.6458583,
+          -71.3453139,
+          990
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2310,
+          "14:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-75",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Chala",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          510
+        ],
+        [
+          "Chala",
+          -15.86595,
+          -74.24684,
+          1110,
+          "18:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-76",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Chala",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1200
+        ],
+        [
+          "Chala",
+          -15.86595,
+          -74.24684,
+          1800,
+          "06:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-77",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Sullana",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          480
+        ],
+        [
+          "Sullana",
+          -4.90389,
+          -80.68528,
+          1560,
+          "02:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-78",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Sullana",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          870
+        ],
+        [
+          "Sullana",
+          -4.90389,
+          -80.68528,
+          1950,
+          "08:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-79",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Camana",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          510
+        ],
+        [
+          "Camana",
+          -16.62333,
+          -72.70917,
+          1350,
+          "22:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
+    },
+    {
+      "id": "peru-newop-20261228b-80",
+      "operator": "Turismo Tacna Internacional",
+      "mode": "bus",
+      "name": "Lima → Camana",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1260
+        ],
+        [
+          "Camana",
+          -16.62333,
+          -72.70917,
+          2100,
+          "11:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "booking": "https://www.kupos.pe/en/bus/tickets/turismo-tacna",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední zveřejněný odjezd, příjezd dle délky jízdy; konkrétní provozní dny nejsou potvrzeny. Poloha vypočtená mezi orientačními body, nikoli GPS. Skutečné zpoždění a dostupnost míst neověřeny."
     }
   ]
 }
