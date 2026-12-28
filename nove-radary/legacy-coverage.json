@@ -191,7 +191,8 @@
       "format": "json",
       "snapshot": true,
       "note": "Konkrétní časy ve výřezu; opačný směr https://www.rome2rio.com/Bus/Abu-Dhabi-Central-Bus-Station/Muscat. Stejná linka je zobrazena v obou zemích.",
-      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS.",
+      "replaces": "mwasalat"
     },
     {
       "id": "mwasalat-salalah-100",
@@ -209,7 +210,8 @@
       "format": "json",
       "snapshot": true,
       "note": "Doložený výřez; přibližná poloha terminálu, nikoli nástupiště. Mezi zastávkami přímkový odhad.",
-      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS.",
+      "replaces": "mwasalat"
     },
     {
       "id": "mwasalat-buraimi-dec",
@@ -227,7 +229,45 @@
       "format": "json",
       "snapshot": true,
       "note": "Datované odjezdy a pravidelný denní poslední spoj podle zveřejněného rozpisu. Další zdroje https://www.rome2rio.com/Bus/Muscat/Al-Buraimi a https://www.rome2rio.com/Bus/Al-Buraimi/Muscat a https://www.rome2rio.com/Bus/Buraimi-Station-Oman/Muscat. Konkrétní číslo linky na jednotlivých odjezdech není doloženo.",
-      "detailNote": "Konkrétní časy odjezdu a příjezdu; mezilehlé časy nejsou zahrnuty. Poloha je přímkový odhad, nikoli GPS."
+      "detailNote": "Konkrétní časy odjezdu a příjezdu; mezilehlé časy nejsou zahrnuty. Poloha je přímkový odhad, nikoli GPS.",
+      "replaces": "mwasalat"
+    },
+    {
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "march31": 0,
+      "format": "json",
+      "snapshot": true,
+      "id": "mwasalat-sharjah-salalah-dec",
+      "name": "Mwasalat 203 a 100 – Sharjah a Salalah",
+      "info": "https://www.rome2rio.com/Bus/Muscat/Sharjah",
+      "license": "Veřejně uvedené jednotlivé časy spojů.",
+      "trips": 3,
+      "today": 3,
+      "file": "mwasalat-sharjah-salalah-dec.json",
+      "replaces": "mwasalat",
+      "note": "Směry Muscat–Sharjah, Sharjah–Muscat a Salalah–Muscat, datované odjezdy a příjezdy. Zdroje: https://www.rome2rio.com/Bus/Sharjah-Al-Jubail-Bus-Station-2/Muscat a https://www.rome2rio.com/Bus/Salalah/Muscat.",
+      "detailNote": "Plánované odjezdy a příjezdy z datovaného výřezu. Poloha mezi terminály je přímkový odhad, nikoli GPS."
+    },
+    {
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "march31": 0,
+      "format": "json",
+      "snapshot": true,
+      "id": "alkhanjry-dec",
+      "name": "Al Khanjry – Muscat–Dubai",
+      "info": "https://api.alkhanjrygroups.com/bus-availability/2/0",
+      "license": "Publikované jednotlivé odjezdy; příjezdy odhadnuty.",
+      "trips": 6,
+      "today": 6,
+      "file": "alkhanjry-dec.json",
+      "note": "Oficiální rozpis obou směrů (https://api.alkhanjrygroups.com/bus-availability/1/0), do 3.1.2027. Odhad trvání 7 h 30 min vychází z uváděných 7–8 h; nejde o potvrzené příjezdy, terminály přibližné. https://therestlessbeans.com/dubai-muscat-bus/",
+      "detailNote": "Skutečně zveřejněný odjezd. Příjezd je odhad (7 h 30 min); poloha je odhad, nikoli GPS. Čekání na hranici neověřeno."
     }
   ],
   "ae": [
