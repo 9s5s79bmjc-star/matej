@@ -1,6 +1,6 @@
 """Import public US GTFS schedules, with intercity priority and incremental regional coverage.
 Data source: MobilityData public catalog and publisher-provided GTFS. No synthetic trips."""
-import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, gzip, time
+import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, gzip, time, os
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 root=pathlib.Path('usa-data');root.mkdir(exist_ok=True)
@@ -50,8 +50,8 @@ def refs(r):
     raw=get(r,'static_reference','static_references');ids=re.findall(r'(?:mdb|tld|tdg)-\d+',raw)
     if not ids:ids=['mdb-'+x for x in re.findall(r'\b\d+\b',raw)]
     return ids
-priority_words=re.compile(r'amtrak|greyhound|flixbus|brightline|intercity|trailways|jefferson lines|peter pan|megabus|alaska|hawaii|honolulu|anchorage|new york|mta |long island|metro.north|nj transit|mbta|boston|chicago|cta|metra|philadelphia|septa|washington metropolitan|wmata|los angeles|bart|san francisco|caltrain|seattle|king county|sound transit|portland|trimet|denver|dallas|houston|miami|atlanta|marta|minneapolis|phoenix|san diego|salt lake|utah transit|las vegas|ferry|railroad',re.I)
-national_words=re.compile(r'amtrak|greyhound|flixbus|brightline|intercity|trailways|jefferson lines|peter pan|megabus|alaska railroad',re.I)
+priority_words=re.compile(r'amtrak|greyhound|flixbus|brightline|intercity|trailways|jefferson lines|peter pan|megabus|coach usa|concord coach|barons bus|ourbus|redcoach|bustang|virginia breeze|oregon point|indian trails|martz|salt lake express|alaska|hawaii|honolulu|anchorage|new york|mta |long island|metro.north|nj transit|mbta|boston|chicago|cta|metra|philadelphia|septa|washington metropolitan|wmata|los angeles|bart|san francisco|caltrain|seattle|king county|sound transit|portland|trimet|denver|dallas|houston|miami|atlanta|marta|minneapolis|phoenix|san diego|salt lake|utah transit|las vegas|ferry|railroad',re.I)
+national_words=re.compile(r'amtrak|greyhound|flixbus|brightline|intercity|trailways|jefferson lines|peter pan|megabus|coach usa|concord coach|barons bus|ourbus|redcoach|bustang|virginia breeze|oregon point|indian trails|martz|salt lake express|alaska railroad|marine highway|inter-island ferry|peter pan|northwestern stage|fullington|burlington|dattco|plymouth.*brockton|lamers|peoria charter|michigan flyer|pacific crest|tornado bus|vonlane|express arrow|bayrunner|concord coach|yankee trails',re.I)
 catalog=list(csv.DictReader(io.StringIO(fetch('https://files.mobilitydatabase.org/feeds_v2.csv',40000000).decode('utf-8-sig'))))
 feeds=[];seen=set();rtgroups={}
 for r in catalog:
@@ -89,9 +89,14 @@ for r in catalog:
 extras=[
  ('mdb-11','Amtrak','https://content.amtrak.com/content/gtfs/GTFS.zip','https://www.amtrak.com/',True),
  ('us-flix-greyhound','FlixBus / Greyhound','https://gtfs.gis.flix.tech/gtfs_generic_us.zip','https://www.transit.land/data/feeds/f-9-flixbus',True),
+ ('mdb-1126','Brightline Trains','https://feed.gobrightline.com/bl_gtfs.zip','https://www.transit.land/data/feeds/f-brightline~trails',True),
+ ('mdb-2321','Coach USA / Megabus','https://api.prod.coachusa.com/gtfs','https://www.transit.land/data/feeds/f-megabus~us',True),
+ ('us-alaska-rail','Alaska Railroad','https://alaskarailroad.com/sites/default/files/GTFS/GTFS-20260410.zip','https://www.transit.land/feeds/f-alaska~railroad~corporation',True),
+ ('us-bustang','Bustang (Colorado)','https://www.rtd-denver.com/files/gtfs/bustang-co-us.zip','https://www.rtd-denver.com/business-center/open-spatial-data/gtfs-license-agreement',True),
+ ('us-virginia-breeze','Virginia Breeze','https://maps.tds.ai/download-feed/virginia-breeze-gtfs','https://www.transit.land/data/feeds/f-virginia~breeze',True),
 ]
 for fid,name,url,license,national in extras:
-    existing=next((x for x in feeds if x['id']==fid),None)
+    existing=next((x for x in feeds if x['id']==fid or url in [x['url']]+x['alternates']),None)
     if existing:
         existing['alternates']=list(dict.fromkeys([existing['url']]+existing['alternates']));existing['url']=url;existing['national']=True;existing['overview']=True
     else:feeds.append(dict(id=fid,name=name,provider=name,region='United States',city='',bounds=[15,-180,75,-50],url=url,alternates=[],license=license,overview=True,national=national))
@@ -148,13 +153,14 @@ def convert_zip(f,z):
                 elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
     if not any(masks.values()):raise ValueError('no valid calendar for '+days[0].isoformat()+' to '+days[-1].isoformat())
     an={a.get('agency_id',''):a.get('agency_name','') for a in agencies}
+    az={a.get('agency_id',''):a.get('agency_timezone') or tz for a in agencies}
+    au={a.get('agency_id',''):useful_url(a.get('agency_url','')) for a in agencies}
     rr={};routes=[]
     for r in rows('routes.txt'):
         m=mode(r.get('route_type'))
         if not m:continue
-        rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider']),r['route_id']])
-    # Retain foreign stops of Spain-touching international journeys. For the
-    # pan-European feed first identify trips with at least one Iberian stop.
+        rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider']),r['route_id'],az.get(r.get('agency_id',''),tz),au.get(r.get('agency_id',''),'')])
+    # Retain North American cross-border stops, including Canada and Mexico.
     international=False
     ss={};stops=[];local_stops=set()
     for s in rows('stops.txt'):
@@ -202,12 +208,12 @@ def convert_zip(f,z):
         remap={s:i for i,s in enumerate(used)}
         stops=[stops[s] for s in used]
         patterns=[[r,head,[(remap[s],a,b) for s,a,b in seq]] for r,head,seq in patterns]
-    data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
+    data={'schema':2,'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
-    if len(blob)>55000000:raise ValueError('feed output exceeds 55 MB')
+    if len(blob)>75000000:raise ValueError('feed output exceeds 55 MB')
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
     packed=gzip.compress(blob,compresslevel=5,mtime=0)
-    return packed,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
+    return packed,dict(f,schema=2,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
 
 def task(f):
     errors=[]
@@ -227,7 +233,8 @@ for f in feeds:
     else:data[f['id']]=dict(f,status='pending',lastAttempt=p.get('lastAttempt',''))
 # Start with the nationwide operators, then cycle through states, prioritizing missing
 # feeds so a time-limited run continues with the remaining regions on its next run.
-retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
+retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('schema')!=2 or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
+if os.environ.get('USA_ONLY_NATIONAL')=='1':retry=[f for f in retry if f['national']]
 def order(f):
     old=previous.get(f['id'],{})
     return (0 if f['national'] else 1,old.get('lastAttempt',''),0 if f['overview'] else 1,f['region'],f['id'])
@@ -246,7 +253,7 @@ if retry:
             queue.extend(q.popleft() for q in rows);rows=[q for q in rows if q]
 else:queue=[]
 total=sum(x.get('bytes',0) for x in data.values() if x.get('status')=='ok')
-deadline=time.monotonic()+870
+deadline=time.monotonic()+int(os.environ.get('USA_IMPORT_SECONDS','870'))
 def checkpoint():
     write(root/'index.json',dict(updated=now.isoformat(),feeds=list(data.values()),source='Mobility Database and public GTFS publishers',catalogTotal=len(feeds)))
 def apply(f,result,error):

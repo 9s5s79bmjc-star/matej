@@ -9,6 +9,19 @@ function clock(tz){try{if(!clocks.has(tz))clocks.set(tz,new Intl.DateTimeFormat(
 function day(d,n){let t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
 async function get(name){let err;for(let u of [new URL('usa-data/'+name,location.href).href,'https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/usa-data/'+name])try{let r=await fetch(u,{cache:'no-cache',signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error('HTTP '+r.status);if(name.endsWith('.gz')){let buf=await r.arrayBuffer();if(new Uint8Array(buf)[0]===31&&new Uint8Array(buf)[1]===139){const z=new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(z).text())}return JSON.parse(new TextDecoder().decode(buf))}return await r.json()}catch(e){err=e}throw err}
 const overlap=(b,v)=>Array.isArray(b)&&b[0]<=v.getNorth()&&b[2]>=v.getSouth()&&b[1]<=v.getEast()&&b[3]>=v.getWest();
+function routeTZ(d,r){return r?.[5]||d.tz}
+function rclock(d,r,cache){const tz=routeTZ(d,r);if(!cache.has(tz))cache.set(tz,clock(tz));return cache.get(tz)}
+function nightTrip(d,p,start,sec,r){
+ if(/night|overnight|sleeper|nightbus/i.test(r.join(' ')+' '+p[1]))return true;
+ const seq=p[2];
+ // Use each stop's advertised local timezone, not UTC or the departure timezone.
+ for(let i=0;i<seq.length;i++){
+  const x=seq[i],st=d.stops[x[0]],tm=stopTime(d,st,start+x[2],sec,r),hh=parseInt(tm,10);
+  if(hh>=22||hh<5)return true;
+  const nxt=seq[i+1];if(nxt&&Number.isFinite(hh)){const mm=Number(tm.split(':')[1])||0,until22=(22-hh)*3600-mm*60;if(until22>=0&&nxt[1]-x[2]>until22)return true;}
+ }
+ return false
+}
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const nameOf=(f,r)=>r[3]||f.provider||f.name;
 function requestPaint(){clearTimeout(paintTimer);paintTimer=setTimeout(render,250)}
@@ -71,25 +84,25 @@ function liveShift(u,d,p,start,sec){
  let prev=[...p[2]].reverse().find(x=>start+x[2]<sec&&stopDelay(u,d,x,start,sec).delay!=null);
  return u.delay??(prev?stopDelay(u,d,prev,start,sec).delay:null);
 }
-function stopTime(d,s,t,sec){const tz=s?.[5]||d.tz;try{return new Date((Date.now()/1000+t-sec)*1000).toLocaleTimeString('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false})}catch{return h(t)}}
-function stopRows(d,p,start,offset,u,sec){
+function stopTime(d,s,t,sec,r){const tz=s?.[5]||routeTZ(d,r);try{return new Date((Date.now()/1000+t-sec)*1000).toLocaleTimeString('en-US',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false})}catch{return h(t)}}
+function stopRows(d,p,start,offset,u,sec,r){
  return p[2].map(x=>{const s=d.stops[x[0]],v=stopDelay(u,d,x,start,sec);
  const rt=v.skip?'Neobsloužena':v.delay!=null?cfg.delayText(v.delay):'—';
- return '<tr><td>'+esc(s?.[0])+(s?.[3]?'<br><small>Nástupiště '+esc(s[3])+'</small>':'')+'</td><td>'+stopTime(d,s,start+x[1],sec)+(v.arrival!=null?'<br><small>→ '+stopTime(d,s,start+x[1]+v.arrival,sec)+'</small>':'')+'</td><td>'+stopTime(d,s,start+x[2],sec)+(v.departure!=null?'<br><small>→ '+stopTime(d,s,start+x[2]+v.departure,sec)+'</small>':'')+'</td><td>'+esc(rt)+'</td></tr>'}).join('')
+ return '<tr><td>'+esc(s?.[0])+(s?.[3]?'<br><small>Nástupiště '+esc(s[3])+'</small>':'')+'</td><td>'+stopTime(d,s,start+x[1],sec,r)+(v.arrival!=null?'<br><small>→ '+stopTime(d,s,start+x[1]+v.arrival,sec,r)+'</small>':'')+'</td><td>'+stopTime(d,s,start+x[2],sec,r)+(v.departure!=null?'<br><small>→ '+stopTime(d,s,start+x[2]+v.departure,sec,r)+'</small>':'')+'</td><td>'+esc(rt)+'</td></tr>'}).join('')
 }
 function detail(f,d,p,start,trip,at,offset,from,to,u,shift,sec,approx,num){
  let r=d.routes[p[0]],op=nameOf(f,r);
- let first=start+p[2][0][1],last=start+p[2].at(-1)[2],night=first<5*3600||last>=24*3600||(/night|nocturn|noche|nitbus|trenhotel|sleep|lůžk/i.test(r.join(' ')+' '+p[1]));
- let category=(cfg.sleeper?.(r[1]+' '+r[0]+' '+p[1])?'<p>Amtrak · noční dálková linka, lůžka dle nabídky dopravce.</p>':night?'<p>Noční / časně ranní spoj podle jízdního řádu</p>':'')+(approx?'<p>Frekvenční spoj: orientační čas, dopravce nepublikuje přesnou minutu odjezdu.</p>':'');
+ let night=nightTrip(d,p,start,sec,r),sleeps=r[2]==='rail'&&cfg.sleeper?.(r[1]+' '+r[0]+' '+p[1]);
+ let category=(sleeps?'<p><b>🌙 Noční dálkový vlak · lůžkové vozy</b><br>Roomette / Bedroom podle nabídky Amtraku; dostupnost ověřit v rezervaci.</p>':night?'<p><b>🌙 Noční / časně ranní '+(r[2]==='bus'?'autobus':'spoj')+'</b>'+(r[2]==='bus'?' · lůžko není doloženo':'')+'</p>':'')+(approx?'<p>Frekvenční spoj: orientační čas, dopravce nepublikuje přesnou minutu odjezdu.</p>':'');
  let line=shift!=null?'Živé zpoždění: '+cfg.delayText(shift)+' · GPS není zveřejněna':'Zpoždění: neznámé · skutečná rychlost: neznámá';
- cfg.panel('<h2>'+esc((num?num+' · ':'')+r[0]+' · '+(p[1]||r[1]||d.stops[p[2].at(-1)[0]]?.[0]||''))+'</h2><p>'+esc(op)+' · poloha vypočtená z JŘ'+(shift!=null?' a živého zpoždění':'')+', nikoli GPS</p><p>'+esc(from?.[0])+(to&&to!==from?' → '+esc(to[0]):'')+'</p><p>'+esc(line)+'</p>'+category+(trip?'<p>Spoj: '+esc(trip)+'</p>':'')+'<table><thead><tr><th>Zastávka</th><th>Příj.</th><th>Odj.</th><th>Živě</th></tr></thead><tbody>'+stopRows(d,p,start,offset,u,sec)+'</tbody></table>'+cfg.booking(op,r[0],p[1])+'<p class="muted">Dle časů dopravce · místní čas zastávky, pokud je známý · pohyb mezi zastávkami je přibližný, není průběhem skutečné trasy.</p>',at)
+ cfg.panel('<h2>'+esc((num?num+' · ':'')+r[0]+' · '+(p[1]||r[1]||d.stops[p[2].at(-1)[0]]?.[0]||''))+'</h2><p>'+esc(op)+' · poloha vypočtená z JŘ'+(shift!=null?' a živého zpoždění':'')+', nikoli GPS</p><p>'+esc(from?.[0])+(to&&to!==from?' → '+esc(to[0]):'')+'</p><p>'+esc(line)+'</p>'+category+(trip?'<p>Spoj: '+esc(trip)+'</p>':'')+'<table><thead><tr><th>Zastávka</th><th>Příj.</th><th>Odj.</th><th>Živě</th></tr></thead><tbody>'+stopRows(d,p,start,offset,u,sec,r)+'</tbody></table>'+cfg.booking(op,r[0],p[1],r[6])+'<p class="muted">Dle časů dopravce · místní čas zastávky, pokud je známý · pohyb mezi zastávkami je přibližný, není průběhem skutečné trasy.</p>',at)
 }
 function board(refs,at){
  let title=refs[0]?.d.stops[refs[0].i]?.[0]||'Zastávka',out=[],seen=new Set();
- for(const {f,d,i} of refs){let c=clock(d.tz),pats=new Map();
+ for(const {f,d,i} of refs){let clocksHere=new Map(),pats=new Map();
  for(let p=0;p<d.patterns.length;p++){const seq=d.patterns[p][2],rows=seq.filter(s=>s[0]===i);if(rows.length)pats.set(p,rows)}
  for(const dep of d.departures){const [pid,start,mask,trip]=dep,rows=pats.get(pid);if(!rows)continue;const p=d.patterns[pid],r=d.routes[p[0]],op=nameOf(f,r);
- for(const [di,sec,offset] of occurrences(d,c)){if(!(mask&(1<<di)))continue;for(const s of rows){let u=trip?cfg.realtime(f,op,trip,d.dates[di]):null,v=stopDelay(u,d,s,start,sec),delay=v.delay??u?.delay??null;let t=start+s[2]+(delay??0)-sec;if(t< -30||t>12*3600)continue;let tm=stopTime(d,d.stops[i],start+s[2],sec),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,delay,actual:delay!=null?stopTime(d,d.stops[i],start+s[2]+delay,sec):null,cancelled:u?.cancelled||v.skip})}}}
+ for(const [di,sec,offset] of occurrences(d,rclock(d,r,clocksHere))){if(!(mask&(1<<di)))continue;for(const s of rows){let u=trip?cfg.realtime(f,op,trip,d.dates[di]):null,v=stopDelay(u,d,s,start,sec),delay=v.delay??u?.delay??null;let t=start+s[2]+(delay??0)-sec;if(t< -30||t>12*3600)continue;let tm=stopTime(d,d.stops[i],start+s[2],sec,r),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,delay,actual:delay!=null?stopTime(d,d.stops[i],start+s[2]+delay,sec,r):null,cancelled:u?.cancelled||v.skip})}}}
  }
  out.sort((a,b)=>a.t-b.t);
  cfg.panel('<h2>'+esc(title)+'</h2><p>Nejbližší odjezdy · místní čas · živé údaje, kde jsou dostupné</p><table><thead><tr><th>Odj.</th><th>Linka / směr</th><th>Nást.</th><th>Živě</th></tr></thead><tbody>'+out.slice(0,50).map(x=>'<tr><td>'+x.tm+'</td><td>'+esc(x.r[0]+' · '+(x.p[1]||x.r[1]||x.op))+'<br><small>'+esc(x.op)+'</small></td><td>'+esc(x.platform||'—')+'</td><td>'+esc(x.cancelled?'Zrušen / vynechán':x.actual?x.actual+' ('+cfg.delayText(x.delay)+')':'—')+'</td></tr>').join('')+'</tbody></table>'+(out.length?'':'<p>Žádný další odjezd v dostupných datech.</p>'),at)
@@ -99,10 +112,10 @@ function render(){
  const b=cfg.map.getBounds().pad(.03),zoom=cfg.map.getZoom(),showStops=zoom>=13,keep=new Set(),stopRefs=new Map(),dedup=new Set();
  
  let loaded=0,availableToday=false,activeHere=0;
- for(const f of wanted){if(f.id==='flix-existing'&&cache.has('us-flix-greyhound'))continue;const d=cache.get(f.id);if(!d)continue;loaded++;let c=clock(d.tz),days=occurrences(d,c);if(d.dates.includes(c.d))availableToday=true;
+ for(const f of wanted){if(f.id==='flix-existing'&&cache.has('us-flix-greyhound'))continue;const d=cache.get(f.id);if(!d)continue;loaded++;let clocksHere=new Map(),dayCache=new Map();if(d.dates.includes(clock(d.tz).d))availableToday=true;
  if(showStops)for(let i=0;i<d.stops.length;i++){let s=d.stops[i];if(!b.contains([s[1],s[2]]))continue;let key=norm(s[0])+'|'+s[1].toFixed(4)+'|'+s[2].toFixed(4),v=stopRefs.get(key);if(!v){v={s,refs:[]};stopRefs.set(key,v)}v.refs.push({f,d,i})}
  for(const dep of d.departures){
-  const [pid,start,mask,trip,num,approx]=dep,p=d.patterns[pid];if(!p)continue;const r=d.routes[p[0]],seq=p[2];if(!r||!seq?.length)continue;let op=nameOf(f,r);
+  const [pid,start,mask,trip,num,approx]=dep,p=d.patterns[pid];if(!p)continue;const r=d.routes[p[0]],seq=p[2];if(!r||!seq?.length)continue;let op=nameOf(f,r),tz=routeTZ(d,r);if(!dayCache.has(tz))dayCache.set(tz,occurrences(d,rclock(d,r,clocksHere)));let days=dayCache.get(tz);
   for(let [di,sec,offset] of days){if(!(mask&(1<<di)))continue;let t=sec-start;const pad=trip?21600:0;if(t<seq[0][1]-pad||t>seq.at(-1)[2]+pad)continue;
    const u=trip?cfg.realtime(f,op,trip,d.dates[di]):null;if(u?.cancelled||cfg.hasLive(f,op,trip,d.dates[di],num))continue;const shift=liveShift(u,d,p,start,sec);t-=shift??0;if(t<seq[0][1]||t>seq.at(-1)[2])continue;
    let lo=0,hi=seq.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(seq[mid][1]<=t)lo=mid;else hi=mid-1}
@@ -113,9 +126,10 @@ function render(){
    if(!b.contains([lat,lon]))continue;
    let key=[r[2],norm(r[0]),norm(p[1]||r[1]),start+offset*86400,lat.toFixed(3),lon.toFixed(3)].join('|');
    if(dedup.has(key))continue;dedup.add(key);activeHere++;
+   const night=nightTrip(d,p,start,sec,r),sleeps=r[2]==='rail'&&cfg.sleeper?.(r[0]+' '+r[1]+' '+p[1]);
    let id=f.id+'|'+pid+'|'+start+'|'+offset+'|'+(trip||''),mark=markers.get(id);keep.add(id);
    if(!mark){mark=L.circleMarker([lat,lon],{renderer,pane:'scheduled',interactive:false,bubblingMouseEvents:false,radius:zoom>=11?7:4.5,color:cfg.colors[r[2]]||'#64748b',weight:2,fillColor:cfg.colors[r[2]]||'#64748b',fillOpacity:.27,dashArray:'2 2'}).addTo(layer);mark.bindTooltip('',{direction:'right',offset:[7,0],className:'live-delay'});cfg.registerTap(mark,'planned',at=>{let z=mark.record;detail(z.f,z.d,z.p,z.start,z.trip,at,z.offset,z.s,z.n,z.u,z.shift,z.sec,z.approx,z.num)});markers.set(id,mark)}
-   mark.record={f,d,p,start,trip,offset,s,n,u,shift,sec,approx,num};mark.setLatLng([lat,lon]);mark.setRadius(zoom>=11?7:4.5);mark.setStyle({color:shift!=null?cfg.delayColor(shift):cfg.colors[r[2]]||'#64748b',weight:shift!=null?3:2,fillOpacity:shift!=null?.52:.27});mark.setTooltipContent(esc(shift!=null?cfg.delayText(shift)+' · odhad':op+' '+r[0]+' · odhad JŘ'));if(zoom>=11&&shift!=null)mark.openTooltip();else mark.closeTooltip();
+   mark.record={f,d,p,start,trip,offset,s,n,u,shift,sec,approx,num};mark.setLatLng([lat,lon]);mark.setRadius((zoom>=11?7:4.5)+(sleeps?2.5:night?1.5:0));mark.setStyle({color:shift!=null?cfg.delayColor(shift):cfg.colors[r[2]]||'#64748b',weight:shift!=null?3:2,fillOpacity:shift!=null?.52:.27});mark.setTooltipContent(esc(shift!=null?cfg.delayText(shift)+' · odhad':(night?'🌙 ':'')+op+' '+r[0]+' · odhad JŘ'));if(zoom>=11&&(shift!=null||night&&f.national))mark.openTooltip();else mark.closeTooltip();
   }
  }
  }

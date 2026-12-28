@@ -9,13 +9,14 @@ on:
     - cron: '15 5,17 * * *'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: usa-public-timetables
   cancel-in-progress: false
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with:
@@ -23,7 +24,31 @@ jobs:
             usa-data
             scripts/usa_gtfs.py
           sparse-checkout-cone-mode: false
-      - run: python3 scripts/usa_gtfs.py
+      - name: First import overnight and intercity operators
+        env:
+          USA_ONLY_NATIONAL: '1'
+          USA_IMPORT_SECONDS: '150'
+        run: python3 scripts/usa_gtfs.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add usa-data
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh USA public transit catalog and compact schedules"
+          for attempt in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            sleep 7
+          done
+          exit 1
+      - name: Request Pages update for intercity data
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+      - name: Continue all regional feeds
+        env:
+          USA_IMPORT_SECONDS: '870'
+        run: python3 scripts/usa_gtfs.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
