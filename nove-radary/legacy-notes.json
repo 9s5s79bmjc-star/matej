@@ -1,10 +1,10 @@
 {
   "il": "Zachráněný národní snímek MOT 28. 12.–27. 1. 2027; dostupný výřez, nikoli GPS. Novější zdroj má přednost.",
-  "kz": "Zachráněny datované spoje KTZ. Ostatní původní záznamy bez ověřené aktuální platnosti nejsou vykresleny.",
+  "kz": "Zachráněny datované spoje KTZ. Ostatní původní záznamy bez ověřené aktuální platnosti nejsou vykresleny. Nově datované vlaky Almaty–Astana 1 a Almaty–Nurly Zhol do 31.12.2026; včetně nočních.",
   "ru": "Zachráněny vybrané železniční spoje s datovaným kalendářem do 31. 12.; plné pokrytí země zatím chybí.",
-  "jo": "Připojeny dálkové autobusy JETT Amman–Petra v obou směrech (datovaný výřez do 3. 1. 2027). MHD Amman zatím bez ověřeného kalendáře.",
-  "qa": "Přidán kontrolní den Karwa R705 (13 spojů) podle zveřejněného denního rozpisu. Konec platnosti nenalezen; polohy jsou přibližné středy obcí. Stanice metra zůstávají referenční.",
+  "jo": "Připojeny dálkové autobusy JETT Amman–Petra v obou směrech (datovaný výřez do 3. 1. 2027). MHD Amman zatím bez ověřeného kalendáře. Nově Amman–Aqaba v obou směrech, výřez na 29.12.2026.",
+  "qa": "Přidán kontrolní den Karwa R705 (13 spojů) podle zveřejněného denního rozpisu. Konec platnosti nenalezen; polohy jsou přibližné středy obcí. Stanice metra zůstávají referenční. Nově R702 v obou směrech, 74 odjezdů pro kontrolní den 28.12.2026.",
   "ae": "Doplněny konkrétní spoje E101 Dubaj–Abu Dhabi a mezinárodní Mwasalat 202 do Ománu do 3. 1. 2027. Starý GTFS Dubaj s kalendářem 2025 není používán.",
   "ar": "Připojeny oficiální sezónní odjezdy Trenes Argentinos Buenos Aires–Mar del Plata a Junín do 4. 4. 2027. Příjezdy jsou odhady podle zveřejněné doby jízdy; mezilehlé zastávky nejsou zahrnuty. Staré kalendáře 2014–2020 se nezobrazují.",
-  "om": "Doplněny dálkové autobusy Mwasalat 100 a mezinárodní 202 do SAE (část do 3. 1. 2027); národní GTFS dosud nedostupný. Tečky jsou odhady."
+  "om": "Doplněny dálkové autobusy Mwasalat 100 a mezinárodní 202 do SAE (část do 3. 1. 2027); národní GTFS dosud nedostupný. Tečky jsou odhady. Nově Muscat–Al Buraimi v obou směrech (datovaný výřez do 3.1.2027)."
 }

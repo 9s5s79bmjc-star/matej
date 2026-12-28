@@ -42,6 +42,24 @@
       "file": "legacy-schedule.json",
       "format": "json",
       "note": "Pouze záznamy s konkrétním konečným dnem či výčtem dnů; ostatní záchranný archiv mimo radar."
+    },
+    {
+      "id": "ktz-almaty-astana-dec",
+      "name": "KTZ – Almaty–Astana (datované dálkové a noční vlaky)",
+      "info": "https://www.rome2rio.com/Train/Almaty/Astana-Station",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-27",
+      "to": "2026-12-31",
+      "trips": 8,
+      "today": 4,
+      "march31": 0,
+      "file": "ktz-almaty-astana-dec.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Další zdroje: https://www.rome2rio.com/Train/Astana-Station/Almaty a https://www.rome2rio.com/Train/Almaty/Astana-Nurly-Zhol-Station. Jen zveřejněné dny; čísla jednotlivých vlaků nebyla jednoznačně přiřazena.",
+      "detailNote": "Konkrétní časy odjezdu a příjezdu; mezilehlé časy nejsou zahrnuty. Poloha je přímkový odhad, nikoli GPS."
     }
   ],
   "ru": [
@@ -136,6 +154,24 @@
       "snapshot": true,
       "note": "Datované odjezdy a příjezdy Rome2Rio; zpáteční spoj https://www.rome2rio.com/Bus/Petra/Amman-7th-circle. Jen zobrazený výřez do 3. 1.",
       "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+    },
+    {
+      "id": "jett-aqaba-dec",
+      "name": "JETT – Amman–Aqaba (oba směry)",
+      "info": "https://www.busbud.com/en/bus-amman-aqaba/r/sv9tc1-sv2bh2",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "trips": 10,
+      "today": 0,
+      "march31": 0,
+      "file": "jett-aqaba-dec.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Rezervační výřez 29.12.2026, návrat https://www.busbud.com/en/bus-aqaba-amman/r/sv2bh2-sv9tc1. Zahrnuty pouze doložené jednotlivé časy; bez prodloužení.",
+      "detailNote": "Konkrétní časy odjezdu a příjezdu; mezilehlé časy nejsou zahrnuty. Poloha je přímkový odhad, nikoli GPS."
     }
   ],
   "om": [
@@ -174,6 +210,24 @@
       "snapshot": true,
       "note": "Doložený výřez; přibližná poloha terminálu, nikoli nástupiště. Mezi zastávkami přímkový odhad.",
       "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+    },
+    {
+      "id": "mwasalat-buraimi-dec",
+      "name": "Mwasalat – Muscat–Al Buraimi",
+      "info": "https://www.rome2rio.com/Bus/Muscat/Buraimi-Station-Oman",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "trips": 10,
+      "today": 10,
+      "march31": 0,
+      "file": "mwasalat-buraimi-dec.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Datované odjezdy a pravidelný denní poslední spoj podle zveřejněného rozpisu. Další zdroje https://www.rome2rio.com/Bus/Muscat/Al-Buraimi a https://www.rome2rio.com/Bus/Al-Buraimi/Muscat a https://www.rome2rio.com/Bus/Buraimi-Station-Oman/Muscat. Konkrétní číslo linky na jednotlivých odjezdech není doloženo.",
+      "detailNote": "Konkrétní časy odjezdu a příjezdu; mezilehlé časy nejsou zahrnuty. Poloha je přímkový odhad, nikoli GPS."
     }
   ],
   "ae": [
@@ -232,6 +286,24 @@
       "snapshot": true,
       "note": "Pravidelný rozpis zveřejněný 27.12.; pouze kontrolní den 28.12. Konec jízdního řádu nedoložen. Souřadnice jsou středy obcí, ne stanice.",
       "detailNote": "Časy dle zveřejněného denního rozpisu. Obě polohy zastávek jsou přibližné; přesná trasa ani GPS nejsou dostupné."
+    },
+    {
+      "id": "karwa-r702-dec",
+      "name": "Karwa R702 – Lusail–Al Khor Aquatic Center",
+      "info": "https://moovitapp.com/index/en/public_transit-time-r702-Doha-5877-1497526-94695722-6440914-0",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "trips": 74,
+      "today": 74,
+      "march31": 0,
+      "file": "karwa-r702-dec.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "74 jednotlivých plánovaných odjezdů z pravidelného denního rozpisu, oba směry. Zpět https://moovitapp.com/index/en/public_transit-time-r702-Doha-5877-1497526-94695722-6440915-0. Pouze kontrolní den 28.12., konec kalendáře neznámý. Souřadnice jen přibližné lokality.",
+      "detailNote": "Konkrétní časy odjezdu a příjezdu; mezilehlé časy nejsou zahrnuty. Poloha je přímkový odhad, nikoli GPS. Oba konce jsou přibližné polohy lokalit, nikoli zaměřená nástupiště."
     }
   ]
 }
