@@ -7,7 +7,7 @@
     6
   ],
   "slug": "kena-radar",
-  "summary": "Madaraka Express včetně nočních vlaků, přípojné a vybrané dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné.",
+  "summary": "Madaraka Express včetně nočních vlaků, přípojné a vybrané dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026. Nejde o potvrzená živá vozidla.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -3576,6 +3576,1123 @@
         "2027-01-04"
       ],
       "note": "Aktualizovaný sváteční rozpis odjezdů z 27. prosince. Příjezd pouze odhad na základě veřejného obvyklého jízdního času Kenya Railways; stavba mění nástupní stanici na Kibera. Jízdenky u Kenya Railways, bez GPS."
+    },
+    {
+      "id": "kena-dated-20261228-0",
+      "operator": "Kampala Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi - Accra Road Bus Stop",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Kisumu Bypass Highway, Bypass Highway, Kisumu",
+          -0.091,
+          34.768,
+          985,
+          "16:25"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "booking": "https://www.busbud.com/en/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "from": "2026-12-27",
+      "to": "2027-01-01",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-01"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-1",
+      "operator": "Royal Liner Express",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi Coast Bus Bus Stop",
+          -1.286,
+          36.817,
+          1365
+        ],
+        [
+          "Kisumu Bus Station",
+          -0.091,
+          34.768,
+          1750,
+          "05:10 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "booking": "https://www.busbud.com/en/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-2",
+      "operator": "Matunda Bus",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi Wabera St, Wabera Street, Nairobi",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Kisumu Bypass Highway",
+          -0.091,
+          34.768,
+          1165,
+          "19:25"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "booking": "https://www.busbud.com/en/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-3",
+      "operator": "Imani Coach",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Chania Genesis",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Mombasa Majengo Coaches",
+          -4.043,
+          39.668,
+          1740,
+          "05:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "booking": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-4",
+      "operator": "Royal Liner Express",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi Coast Bus Bus Stop",
+          -1.286,
+          36.817,
+          1375
+        ],
+        [
+          "Mombasa Royal Liner office",
+          -4.043,
+          39.668,
+          1900,
+          "07:40 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "booking": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-5",
+      "operator": "ENA Coach",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi South C Parcel Office",
+          -1.286,
+          36.817,
+          1230
+        ],
+        [
+          "Mombasa Mwembe Tayari",
+          -4.043,
+          39.668,
+          1800,
+          "06:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "booking": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-6",
+      "operator": "Coast Bus",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi Coast Bus Bus Stop",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Mombasa Mwembe Tayari",
+          -4.043,
+          39.668,
+          1800,
+          "06:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "booking": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-7",
+      "operator": "Mombasa Raha",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi River road, River Road Street, CBD, Nairobi",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Mombasa Mwembe Tayari",
+          -4.043,
+          39.668,
+          1740,
+          "05:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "booking": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-8",
+      "operator": "Tahmeed Express",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi Zahra Building",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Mombasa Tahmeed Bus Stop",
+          -4.043,
+          39.668,
+          1800,
+          "06:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "booking": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "from": "2026-12-28",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-9",
+      "operator": "ENA Coach",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi KPCU Building",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Mombasa Mwembe Tayari",
+          -4.043,
+          39.668,
+          1800,
+          "06:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "booking": "https://www.busbud.com/en-ie/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "from": "2026-12-28",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-10",
+      "operator": "North Rift Shuttle",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi CBD Tom Mboya st",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Kisumu Bypass Highway",
+          -0.091,
+          34.768,
+          1165,
+          "19:25"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "booking": "https://www.busbud.com/en-gb/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-11",
+      "operator": "Team Swat",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi Bus Station",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Kisumu Bypass Highway",
+          -0.091,
+          34.768,
+          870,
+          "14:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "booking": "https://www.busbud.com/en-gb/bus-nairobi-kisumu/r/kzf0ty-kzbxrj",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-12",
+      "operator": "Imani Coach",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa Majengo Coaches",
+          -4.043,
+          39.668,
+          1200
+        ],
+        [
+          "Nairobi Bellevue, Bellevue stage, Nairobi",
+          -1.286,
+          36.817,
+          1695,
+          "04:15 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-13",
+      "operator": "Imani Coach",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa Majengo Coaches",
+          -4.043,
+          39.668,
+          1200
+        ],
+        [
+          "Nairobi Cabanas",
+          -1.286,
+          36.817,
+          1650,
+          "03:30 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-14",
+      "operator": "ENA Coach",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa Mwembe Tayari",
+          -4.043,
+          39.668,
+          1080
+        ],
+        [
+          "Nairobi KPCU Building",
+          -1.286,
+          36.817,
+          1740,
+          "05:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-15",
+      "operator": "Royal Liner Express",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa Royal Liner office",
+          -4.043,
+          39.668,
+          840
+        ],
+        [
+          "Nairobi Coast Bus Bus Stop",
+          -1.286,
+          36.817,
+          1365,
+          "22:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-16",
+      "operator": "Coast Bus",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa Mwembe Tayari",
+          -4.043,
+          39.668,
+          1080
+        ],
+        [
+          "Nairobi Coast Bus Bus Stop",
+          -1.286,
+          36.817,
+          1740,
+          "05:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-17",
+      "operator": "Tahmeed Express",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa Tahmeed Bus Stop",
+          -4.043,
+          39.668,
+          1080
+        ],
+        [
+          "Nairobi Zahra Building",
+          -1.286,
+          36.817,
+          1740,
+          "05:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-18",
+      "operator": "Imani Coach",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa Majengo Coaches",
+          -4.043,
+          39.668,
+          1200
+        ],
+        [
+          "Chania Genesis",
+          -1.286,
+          36.817,
+          1740,
+          "05:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-19",
+      "operator": "Mombasa Raha",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa Mwembe Tayari",
+          -4.043,
+          39.668,
+          1200
+        ],
+        [
+          "Nairobi Bellevue, Bellevue stage, Nairobi",
+          -1.286,
+          36.817,
+          1695,
+          "04:15 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-mombasa-nairobi/r/kzk0yt-kzf0ty",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-20",
+      "operator": "Kampala Coach",
+      "mode": "bus",
+      "name": "Kisumu → Nairobi",
+      "stops": [
+        [
+          "Kisumu Bypass Highway, Bypass Highway, Kisumu",
+          -0.091,
+          34.768,
+          905
+        ],
+        [
+          "Nairobi - Accra Road Bus Stop",
+          -1.286,
+          36.817,
+          1410,
+          "23:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-21",
+      "operator": "Royal Liner Express",
+      "mode": "bus",
+      "name": "Kisumu → Nairobi",
+      "stops": [
+        [
+          "Kisumu Bus Station",
+          -0.091,
+          34.768,
+          990
+        ],
+        [
+          "Nairobi Coast Bus Bus Stop",
+          -1.286,
+          36.817,
+          1375,
+          "22:55"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-22",
+      "operator": "Matunda Bus",
+      "mode": "bus",
+      "name": "Kisumu → Nairobi",
+      "stops": [
+        [
+          "Kisumu Bypass Highway",
+          -0.091,
+          34.768,
+          480
+        ],
+        [
+          "Nairobi Wabera St, Wabera Street, Nairobi",
+          -1.286,
+          36.817,
+          1165,
+          "19:25"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-23",
+      "operator": "North Rift Shuttle",
+      "mode": "bus",
+      "name": "Kisumu → Nairobi",
+      "stops": [
+        [
+          "Kisumu Bypass Highway",
+          -0.091,
+          34.768,
+          480
+        ],
+        [
+          "Nairobi CBD Tom Mboya st",
+          -1.286,
+          36.817,
+          1165,
+          "19:25"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-dated-20261228-24",
+      "operator": "Team Swat",
+      "mode": "bus",
+      "name": "Kisumu → Nairobi",
+      "stops": [
+        [
+          "Kisumu Bypass Highway",
+          -0.091,
+          34.768,
+          480
+        ],
+        [
+          "Nairobi Bus Station",
+          -1.286,
+          36.817,
+          1010,
+          "16:50"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "booking": "https://www.busbud.com/en/bus-kisumu-nairobi/r/kzbxrj-kzf0ty",
+      "from": "2026-12-27",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-cross21-0",
+      "operator": "Nairobi Arusha Shuttle",
+      "mode": "bus",
+      "name": "Nairobi → Arusha",
+      "stops": [
+        [
+          "JKIA T1E",
+          -1.319,
+          36.928,
+          510
+        ],
+        [
+          "Arusha Mezaluna Hotel",
+          -3.386,
+          36.683,
+          840
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "booking": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-1",
+      "operator": "Nairobi Arusha Shuttle",
+      "mode": "bus",
+      "name": "Nairobi → Arusha",
+      "stops": [
+        [
+          "Portal Place",
+          -1.286,
+          36.817,
+          840
+        ],
+        [
+          "Arusha Mezaluna Hotel",
+          -3.386,
+          36.683,
+          1200
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "booking": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-2",
+      "operator": "Nairobi Arusha Shuttle",
+      "mode": "bus",
+      "name": "Nairobi → Arusha",
+      "stops": [
+        [
+          "JKIA T1E",
+          -1.319,
+          36.928,
+          870
+        ],
+        [
+          "Arusha Mezaluna Hotel",
+          -3.386,
+          36.683,
+          1200
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "booking": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-3",
+      "operator": "Impala Shuttle",
+      "mode": "bus",
+      "name": "Nairobi → Arusha",
+      "stops": [
+        [
+          "Parkside Hotel",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Arusha",
+          -3.386,
+          36.683,
+          870
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "booking": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-4",
+      "operator": "Impala Shuttle",
+      "mode": "bus",
+      "name": "Nairobi → Arusha",
+      "stops": [
+        [
+          "JKIA",
+          -1.319,
+          36.928,
+          510
+        ],
+        [
+          "Arusha",
+          -3.386,
+          36.683,
+          870
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "booking": "https://www.busbud.com/en/bus-nairobi-arusha/r/kzf0ty-kz6hfe",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-5",
+      "operator": "Kampala Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kampala",
+      "stops": [
+        [
+          "Accra Road Bus Stop",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Kampala Coach Office",
+          0.347,
+          32.582,
+          1410
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-nairobi-kampala/r/kzf0ty-s8p1v3",
+      "booking": "https://www.busbud.com/en/bus-nairobi-kampala/r/kzf0ty-s8p1v3",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-6",
+      "operator": "BM Coach",
+      "mode": "bus",
+      "name": "Nairobi → Dar es Salaam",
+      "stops": [
+        [
+          "Accra Road",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Lumumba St",
+          -6.81611,
+          39.28028,
+          1490
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-nairobi-dar-es-salaam/r/kzf0ty-kygcjt",
+      "booking": "https://www.busbud.com/en-gb/bus-nairobi-dar-es-salaam/r/kzf0ty-kygcjt",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-7",
+      "operator": "Kidia One Express",
+      "mode": "bus",
+      "name": "Nairobi → Dar es Salaam",
+      "stops": [
+        [
+          "Kidia One Express",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Kidia One Express",
+          -6.81611,
+          39.28028,
+          1490
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-nairobi-dar-es-salaam/r/kzf0ty-kygcjt",
+      "booking": "https://www.busbud.com/en-gb/bus-nairobi-dar-es-salaam/r/kzf0ty-kygcjt",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-8",
+      "operator": "Tahmeed Coach",
+      "mode": "bus",
+      "name": "Nairobi → Dar es Salaam",
+      "stops": [
+        [
+          "ICEA Bus Stop",
+          -1.286,
+          36.817,
+          960
+        ],
+        [
+          "Ubungo Bus Terminal Bridge",
+          -6.81611,
+          39.28028,
+          1860
+        ]
+      ],
+      "source": "https://www.checkmybus.com/nairobi/dar-es-salaam",
+      "booking": "https://www.checkmybus.com/nairobi/dar-es-salaam",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "international": true,
+      "note": "Veřejná nabídka rezervací pro uvedené datum (včetně dříve zobrazených nabídek); volná místa a skutečné zpoždění neověřeny. Poloha mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-9",
+      "operator": "Mozaico",
+      "mode": "bus",
+      "name": "Mombasa → Dar es Salaam",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          420
+        ],
+        [
+          "Dar es Salaam",
+          -6.81611,
+          39.28028,
+          1140,
+          "19:00 (odhad)"
+        ]
+      ],
+      "source": "https://mozaicoluxurycoach.com/routes/mombasa-to-dar-es-salaam/",
+      "booking": "https://mozaicoluxurycoach.com/routes/mombasa-to-dar-es-salaam/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "international": true,
+      "note": "Zveřejněný denní odjezd a přibližná doba jízdy; příjezd je odhad. Poloha vypočtená mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-cross21-10",
+      "operator": "Mozaico",
+      "mode": "bus",
+      "name": "Mombasa → Dar es Salaam",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          840
+        ],
+        [
+          "Dar es Salaam",
+          -6.81611,
+          39.28028,
+          1560,
+          "02:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://mozaicoluxurycoach.com/routes/mombasa-to-dar-es-salaam/",
+      "booking": "https://mozaicoluxurycoach.com/routes/mombasa-to-dar-es-salaam/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "international": true,
+      "note": "Zveřejněný denní odjezd a přibližná doba jízdy; příjezd je odhad. Poloha vypočtená mezi orientačními body měst, nikoli GPS."
     }
   ]
 }

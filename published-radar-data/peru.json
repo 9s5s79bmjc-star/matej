@@ -7,7 +7,7 @@
     5
   ],
   "slug": "peru-radar",
-  "summary": "Vlaky PeruRail a Inca Rail, vybrané dálkové autobusy včetně nočních. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné.",
+  "summary": "Vlaky PeruRail a Inca Rail, vybrané dálkové autobusy včetně nočních. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026. Nejde o potvrzená živá vozidla.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -6890,6 +6890,441 @@
         "2027-01-03"
       ],
       "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-dated-20261228-0",
+      "operator": "Moquegua Turismo",
+      "mode": "bus",
+      "name": "Arequipa → Tacna",
+      "stops": [
+        [
+          "Terminal terrestre de Arequipa",
+          -16.39984,
+          -71.53748,
+          330
+        ],
+        [
+          "Terminal Flores Tacna",
+          -18.00385,
+          -70.25208,
+          750,
+          "12:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "booking": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-1",
+      "operator": "Moquegua Turismo",
+      "mode": "bus",
+      "name": "Arequipa → Tacna",
+      "stops": [
+        [
+          "Terminal terrestre de Arequipa",
+          -16.39984,
+          -71.53748,
+          450
+        ],
+        [
+          "Terminal Flores Tacna",
+          -18.00385,
+          -70.25208,
+          870,
+          "14:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "booking": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-2",
+      "operator": "Moquegua Turismo",
+      "mode": "bus",
+      "name": "Arequipa → Tacna",
+      "stops": [
+        [
+          "Terminal terrestre de Arequipa",
+          -16.39984,
+          -71.53748,
+          585
+        ],
+        [
+          "Terminal Flores Tacna",
+          -18.00385,
+          -70.25208,
+          1005,
+          "16:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "booking": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-3",
+      "operator": "Moquegua Turismo",
+      "mode": "bus",
+      "name": "Arequipa → Tacna",
+      "stops": [
+        [
+          "Terminal terrestre de Arequipa",
+          -16.39984,
+          -71.53748,
+          900
+        ],
+        [
+          "Terminal Flores Tacna",
+          -18.00385,
+          -70.25208,
+          1320,
+          "22:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "booking": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-4",
+      "operator": "Turismo Mer",
+      "mode": "bus",
+      "name": "Cusco → Puno",
+      "stops": [
+        [
+          "Terminal Terrestre",
+          -13.51593,
+          -71.97693,
+          390
+        ],
+        [
+          "Terminal Terrestre Puno",
+          -15.83405,
+          -70.03235,
+          1020,
+          "17:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cusco-puno/r/6msg45-6mnjym",
+      "booking": "https://www.busbud.com/en/bus-cusco-puno/r/6msg45-6mnjym",
+      "from": "2026-12-27",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-5",
+      "operator": "Turismo Mer",
+      "mode": "bus",
+      "name": "Cusco → Puno",
+      "stops": [
+        [
+          "Terminal Terrestre",
+          -13.51593,
+          -71.97693,
+          1320
+        ],
+        [
+          "Terminal Terrestre Puno",
+          -15.83405,
+          -70.03235,
+          1740,
+          "05:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cusco-puno/r/6msg45-6mnjym",
+      "booking": "https://www.busbud.com/en/bus-cusco-puno/r/6msg45-6mnjym",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-6",
+      "operator": "Inka Express",
+      "mode": "bus",
+      "name": "Cusco → Puno",
+      "stops": [
+        [
+          "c-2 Avenida Antonio Lorena",
+          -13.51593,
+          -71.97693,
+          370
+        ],
+        [
+          "Terminal Terrestre Puno",
+          -15.83405,
+          -70.03235,
+          1050,
+          "17:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cusco-puno/r/6msg45-6mnjym",
+      "booking": "https://www.busbud.com/en/bus-cusco-puno/r/6msg45-6mnjym",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-7",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Tarapoto",
+      "stops": [
+        [
+          "Plaza Norte",
+          -12.04376,
+          -77.03064,
+          760
+        ],
+        [
+          "Terminal Terrestre Municipal Tarapoto",
+          -6.50116,
+          -76.36047,
+          1960,
+          "08:40 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/es/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "booking": "https://www.busbud.com/es/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "from": "2026-12-28",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-8",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Tarapoto",
+      "stops": [
+        [
+          "Paseo de la República",
+          -12.04376,
+          -77.03064,
+          720
+        ],
+        [
+          "Terminal Terrestre Municipal Tarapoto",
+          -6.50116,
+          -76.36047,
+          1960,
+          "08:40 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/es/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "booking": "https://www.busbud.com/es/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-9",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Tarapoto",
+      "stops": [
+        [
+          "Av Nicolás Arriola 740",
+          -12.04376,
+          -77.03064,
+          780
+        ],
+        [
+          "470 Jr. Victoria Vasquez",
+          -6.50116,
+          -76.36047,
+          2520,
+          "18:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/es/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "booking": "https://www.busbud.com/es/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-dated-20261228-10",
+      "operator": "Trans Salvador",
+      "mode": "bus",
+      "name": "Puno → La Paz",
+      "stops": [
+        [
+          "821 Jr. 1ro de Mayo",
+          -15.83405,
+          -70.03235,
+          345
+        ],
+        [
+          "Terminal De Buses La Paz",
+          -16.49872,
+          -68.1427,
+          840,
+          "15:00 (místní čas)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-puno-la-paz/r/6mnjym-6mpd1k",
+      "booking": "https://www.busbud.com/en-gb/bus-puno-la-paz/r/6mnjym-6mpd1k",
+      "from": "2026-12-28",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-30",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny.",
+      "international": true
+    },
+    {
+      "id": "peru-dated-20261228-11",
+      "operator": "Bolivia Hop",
+      "mode": "bus",
+      "name": "Puno → La Paz",
+      "stops": [
+        [
+          "Lucky Your House",
+          -15.83405,
+          -70.03235,
+          480
+        ],
+        [
+          "1439 Obispo Cardenas",
+          -16.49872,
+          -68.1427,
+          1320,
+          "23:00 (místní čas)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-puno-la-paz/r/6mnjym-6mpd1k",
+      "booking": "https://www.busbud.com/en-gb/bus-puno-la-paz/r/6mnjym-6mpd1k",
+      "from": "2026-12-28",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-30",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny.",
+      "international": true
+    },
+    {
+      "id": "peru-dated-20261228-12",
+      "operator": "Transzela",
+      "mode": "bus",
+      "name": "Puno → La Paz",
+      "stops": [
+        [
+          "Terminal Terrestre Puno",
+          -15.83405,
+          -70.03235,
+          360
+        ],
+        [
+          "Terminal De Buses La Paz",
+          -16.49872,
+          -68.1427,
+          840,
+          "15:00 (místní čas)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-puno-la-paz/r/6mnjym-6mpd1k",
+      "booking": "https://www.busbud.com/en-gb/bus-puno-la-paz/r/6mnjym-6mpd1k",
+      "from": "2026-12-30",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-30",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny.",
+      "international": true
+    },
+    {
+      "id": "peru-dated-20261228-13",
+      "operator": "Trans Titicaca",
+      "mode": "bus",
+      "name": "Puno → La Paz",
+      "stops": [
+        [
+          "Terminal Terrestre Puno",
+          -15.83405,
+          -70.03235,
+          390
+        ],
+        [
+          "Terminal De Buses La Paz",
+          -16.49872,
+          -68.1427,
+          990,
+          "17:30 (místní čas)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-puno-la-paz/r/6mnjym-6mpd1k",
+      "booking": "https://www.busbud.com/en-gb/bus-puno-la-paz/r/6mnjym-6mpd1k",
+      "from": "2026-12-30",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-01",
+        "2027-01-02"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny.",
       "international": true
     }
   ]

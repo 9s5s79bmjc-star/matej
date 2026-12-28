@@ -7,7 +7,7 @@
     6
   ],
   "slug": "egypt-radar",
-  "summary": "Lůžkové vlaky Abela, ověřené dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné.",
+  "summary": "Lůžkové vlaky Abela, ověřené dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026. Nejde o potvrzená živá vozidla.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -10647,6 +10647,2747 @@
       ],
       "dates": [],
       "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-dated-20261228-0",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          165
+        ],
+        [
+          "Peace Rd, Dahab",
+          28.50677,
+          34.51355,
+          720,
+          "12:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-29",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-1",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Mehawar ElMoshier - Giza\\Cairo",
+          30.045,
+          31.248,
+          150
+        ],
+        [
+          "Peace Rd, Dahab",
+          28.50677,
+          34.51355,
+          690,
+          "11:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-29",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-2",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Cairo Gesr El Suez",
+          30.045,
+          31.248,
+          30
+        ],
+        [
+          "Dahab Bus Station, Saint Catherine, South Sinai Governorate 46617, Egypt, Dahab",
+          28.50677,
+          34.51355,
+          630,
+          "10:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-3",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          120
+        ],
+        [
+          "Peace Rd, Dahab",
+          28.50677,
+          34.51355,
+          690,
+          "11:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-29",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-4",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Cairo Abdel Moniem Ryiad",
+          30.045,
+          31.248,
+          35
+        ],
+        [
+          "Dahab Bus Station, Saint Catherine, South Sinai Governorate 46617, Egypt, Dahab",
+          28.50677,
+          34.51355,
+          635,
+          "10:35"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-29",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-5",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          65
+        ],
+        [
+          "Dahab Bus Station, Saint Catherine, South Sinai Governorate 46617, Egypt, Dahab",
+          28.50677,
+          34.51355,
+          665,
+          "11:05"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-29",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-6",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          870
+        ],
+        [
+          "Sharm El Sheikh El Roysat",
+          27.9629515,
+          34.359741,
+          945,
+          "15:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-7",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          65
+        ],
+        [
+          "Sharm El-Sheikh Go bus station",
+          27.9629515,
+          34.359741,
+          485,
+          "08:05"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-8",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          80
+        ],
+        [
+          "Sharm El-Sheikh Go bus station",
+          27.9629515,
+          34.359741,
+          500,
+          "08:20"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-9",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          480
+        ],
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          750,
+          "12:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-27",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-10",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo Abd Al Moneim Riad",
+          30.045,
+          31.248,
+          555
+        ],
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          690,
+          "11:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-27",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-11",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          345
+        ],
+        [
+          "Alexandria - Sidi Gaber",
+          31.2,
+          29.9,
+          660,
+          "11:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-27",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-12",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo Abdel Moniem Ryiad",
+          30.045,
+          31.248,
+          270
+        ],
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          480,
+          "08:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-13",
+      "operator": "NOWras Bus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo Al Qolali 6th of October Bridge",
+          30.045,
+          31.248,
+          420
+        ],
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          600,
+          "10:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-27",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-14",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo Torgoman Bus Station",
+          30.045,
+          31.248,
+          420
+        ],
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          585,
+          "09:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-28",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-15",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          345
+        ],
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          600,
+          "10:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-27",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-16",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          330
+        ],
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          540,
+          "09:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-17",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          5
+        ],
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          215,
+          "03:35"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-18",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo",
+          30.045,
+          31.248,
+          330
+        ],
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          495,
+          "08:15"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-19",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo Abdel Moniem Ryiad",
+          30.045,
+          31.248,
+          50
+        ],
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          260,
+          "04:20"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-20",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo El-Tagamou El-Khames",
+          30.045,
+          31.248,
+          660
+        ],
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          870,
+          "14:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-21",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo El-Tagamou El-Khames",
+          30.045,
+          31.248,
+          870
+        ],
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          1080,
+          "18:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en-gb/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-22",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          1005
+        ],
+        [
+          "Watanya-HRG",
+          27.21588,
+          33.82141,
+          1380,
+          "23:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-23",
+      "operator": "Horus Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Cairo El-Nasr Road",
+          30.045,
+          31.248,
+          1050
+        ],
+        [
+          "Hurghada El Hana Market",
+          27.21588,
+          33.82141,
+          1320,
+          "22:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-27",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-24",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Mehawar ElMoshier - Giza\\Cairo",
+          30.045,
+          31.248,
+          1035
+        ],
+        [
+          "Watanya-HRG",
+          27.21588,
+          33.82141,
+          1380,
+          "23:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-25",
+      "operator": "Pullman Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Cairo Al Qolali 6th of October Bridge",
+          30.045,
+          31.248,
+          990
+        ],
+        [
+          "Hurghada El-Nasr Bus Stop, El-Nasr, Hurghada",
+          27.21588,
+          33.82141,
+          1380,
+          "23:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-27",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-26",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          1005
+        ],
+        [
+          "Hurghada Hurghada, El-Nasr, الدهار، Hurghada 1, Red Sea Governorate, Egypt, Hurghada",
+          27.21588,
+          33.82141,
+          1425,
+          "23:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-27",
+      "operator": "Pullman Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Cairo Al Qolali 6th of October Bridge",
+          30.045,
+          31.248,
+          1410
+        ],
+        [
+          "Hurghada El-Nasr Bus Stop",
+          27.21588,
+          33.82141,
+          1801,
+          "06:01 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-28",
+      "operator": "Horus Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Cairo Emtedad Ahmed Helmi",
+          30.045,
+          31.248,
+          1005
+        ],
+        [
+          "Hurghada El Hana Market",
+          27.21588,
+          33.82141,
+          1320,
+          "22:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-29",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          1005
+        ],
+        [
+          "Al Ahyaa - Hurghada",
+          27.21588,
+          33.82141,
+          1365,
+          "22:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-30",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          195
+        ],
+        [
+          "El Nasr Street",
+          27.21588,
+          33.82141,
+          570,
+          "09:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-31",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          330
+        ],
+        [
+          "El Nasr Street",
+          27.21588,
+          33.82141,
+          735,
+          "12:15"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-32",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Cairo Qolali, El Kolaly in front of El Asbakaya area, Cairo",
+          30.045,
+          31.248,
+          30
+        ],
+        [
+          "Hurghada Hurghada, El-Nasr, الدهار، Hurghada 1, Red Sea Governorate, Egypt, Hurghada",
+          27.21588,
+          33.82141,
+          450,
+          "07:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-29",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-33",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          40
+        ],
+        [
+          "Hurghada El-Nasr, El-Nasr",
+          27.21588,
+          33.82141,
+          385,
+          "06:25"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-29",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-34",
+      "operator": "Horus Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          60
+        ],
+        [
+          "Hurghada El Hana Market",
+          27.21588,
+          33.82141,
+          420,
+          "07:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-29",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-35",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          195
+        ],
+        [
+          "Al Ahyaa - Hurghada",
+          27.21588,
+          33.82141,
+          525,
+          "08:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-36",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          750
+        ],
+        [
+          "El Nasr Street",
+          27.21588,
+          33.82141,
+          1140,
+          "19:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-37",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          195
+        ],
+        [
+          "Hurghada Al Ahyaa Bus Station",
+          27.21588,
+          33.82141,
+          615,
+          "10:15"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en-ca/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-38",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          495
+        ],
+        [
+          "Hurghada El-Nasr, El-Nasr",
+          27.21588,
+          33.82141,
+          840,
+          "14:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en-ca/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-39",
+      "operator": "Horus Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          960
+        ],
+        [
+          "Hurghada El Hana Market",
+          27.21588,
+          33.82141,
+          1320,
+          "22:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en-ca/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-40",
+      "operator": "Pullman Bus",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Cairo Al Qolali 6th of October Bridge",
+          30.045,
+          31.248,
+          1410
+        ],
+        [
+          "Hurghada El-Nasr Bus Stop, El-Nasr, Hurghada",
+          27.21588,
+          33.82141,
+          1801,
+          "06:01 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "booking": "https://www.busbud.com/en-ca/bus-cairo-hurghada/r/stq4yv-sub4cd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-41",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          570
+        ],
+        [
+          "Luxor Ramsis",
+          25.68878,
+          32.63489,
+          1110,
+          "18:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-42",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo",
+          30.045,
+          31.248,
+          645
+        ],
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          1190,
+          "19:50"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-43",
+      "operator": "MR Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo Ramses",
+          30.045,
+          31.248,
+          1293
+        ],
+        [
+          "Luxor Al Asabta Bus Stop",
+          25.68878,
+          32.63489,
+          1950,
+          "08:30 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-44",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          105
+        ],
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          630,
+          "10:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-45",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          1200
+        ],
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          1860,
+          "07:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-46",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          15
+        ],
+        [
+          "Luxor Ramsis",
+          25.68878,
+          32.63489,
+          555,
+          "09:15"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-30"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-47",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo",
+          30.045,
+          31.248,
+          330
+        ],
+        [
+          "Miami - Alexandria",
+          31.2,
+          29.9,
+          520,
+          "08:40"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "booking": "https://www.busbud.com/en/bus-cairo-alexandria/r/stq4yv-stt32z",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-48",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo",
+          30.045,
+          31.248,
+          30
+        ],
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          575,
+          "09:35"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-49",
+      "operator": "Al Sayyad",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo Al Gayarah Ramses",
+          30.045,
+          31.248,
+          781
+        ],
+        [
+          "Luxor Al Asabta Bus Stop",
+          25.68878,
+          32.63489,
+          1350,
+          "22:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-50",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          555
+        ],
+        [
+          "Ramses Square",
+          30.045,
+          31.248,
+          1135,
+          "18:55"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-51",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          1395
+        ],
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          1665,
+          "03:45 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-52",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          1260
+        ],
+        [
+          "New Ramses - Giza\\Cairo",
+          30.045,
+          31.248,
+          1860,
+          "07:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-53",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Ramsis",
+          25.68878,
+          32.63489,
+          0
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          540,
+          "09:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-54",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          555
+        ],
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          1105,
+          "18:25"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-55",
+      "operator": "NOWras Bus",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Television St",
+          25.68878,
+          32.63489,
+          1230
+        ],
+        [
+          "Cairo Al Qolali 6th of October Bridge",
+          30.045,
+          31.248,
+          1770,
+          "05:30 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-56",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          1260
+        ],
+        [
+          "Sekka Club, Bluebus station, Qesm Than Madinet Nasr",
+          30.045,
+          31.248,
+          1830,
+          "06:30 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-57",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada Hurghada, El-Nasr, الدهار، Hurghada 1, Red Sea Governorate, Egypt, Hurghada",
+          27.21588,
+          33.82141,
+          90
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          510,
+          "08:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-58",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada El-Nasr, El-Nasr",
+          27.21588,
+          33.82141,
+          720
+        ],
+        [
+          "Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo",
+          30.045,
+          31.248,
+          1065,
+          "17:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-59",
+      "operator": "Horus Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada El-Nasr",
+          27.21588,
+          33.82141,
+          795
+        ],
+        [
+          "Cairo El-Nasr Road",
+          30.045,
+          31.248,
+          1155,
+          "19:15"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-60",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "El Nasr Street",
+          27.21588,
+          33.82141,
+          840
+        ],
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          1245,
+          "20:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-61",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "El Nasr Street",
+          27.21588,
+          33.82141,
+          690
+        ],
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          1110,
+          "18:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-62",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Al Ahyaa - Hurghada",
+          27.21588,
+          33.82141,
+          1020
+        ],
+        [
+          "Mehawar ElMoshier - Giza\\Cairo",
+          30.045,
+          31.248,
+          1320,
+          "22:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-63",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "El Nasr Street",
+          27.21588,
+          33.82141,
+          90
+        ],
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          510,
+          "08:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-64",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada El Gouna",
+          27.21588,
+          33.82141,
+          28
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          448,
+          "07:28"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-65",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada El Nasr Street",
+          27.21588,
+          33.82141,
+          90
+        ],
+        [
+          "New Ramses - Giza\\Cairo",
+          30.045,
+          31.248,
+          540,
+          "09:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-66",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          930
+        ],
+        [
+          "New Ramses - Giza\\Cairo",
+          30.045,
+          31.248,
+          1140,
+          "19:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-67",
+      "operator": "NOWras Bus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          1167
+        ],
+        [
+          "Cairo Al Qolali 6th of October Bridge",
+          30.045,
+          31.248,
+          1245,
+          "20:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-68",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          930
+        ],
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          1170,
+          "19:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-69",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          630
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          840,
+          "14:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-70",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          630
+        ],
+        [
+          "Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo",
+          30.045,
+          31.248,
+          825,
+          "13:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-71",
+      "operator": "NOWras Bus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          1166
+        ],
+        [
+          "Cairo Al Qolali 6th of October Bridge",
+          30.045,
+          31.248,
+          1275,
+          "21:15"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-72",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          1439
+        ],
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          1605,
+          "02:45 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-73",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          570
+        ],
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          750,
+          "12:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-74",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          30
+        ],
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          195,
+          "03:15"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-75",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          60
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          270,
+          "04:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-76",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          270
+        ],
+        [
+          "Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo",
+          30.045,
+          31.248,
+          465,
+          "07:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-77",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria - Sidi Gaber",
+          31.2,
+          29.9,
+          1380
+        ],
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          1605,
+          "02:45 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-78",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Ramsis",
+          25.68878,
+          32.63489,
+          660
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          1200,
+          "20:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/es/autobus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/es/autobus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-79",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          540
+        ],
+        [
+          "Maadi Emarat Misr - Giza\\Cairo",
+          30.045,
+          31.248,
+          750,
+          "12:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en-gb/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-80",
+      "operator": "NOWras Bus",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria EG Moharam Beik Station",
+          31.2,
+          29.9,
+          1140
+        ],
+        [
+          "Cairo Al Qolali 6th of October Bridge",
+          30.045,
+          31.248,
+          1245,
+          "20:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en-gb/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-81",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Alexandria → Cairo",
+      "stops": [
+        [
+          "Moharam Beik Station, Blue Bus station",
+          31.2,
+          29.9,
+          270
+        ],
+        [
+          "Cairo Abd Al Moneim Riad",
+          30.045,
+          31.248,
+          465,
+          "07:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "booking": "https://www.busbud.com/en-gb/bus-alexandria-cairo/r/stt32z-stq4yv",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-82",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          855
+        ],
+        [
+          "Ramses Square",
+          30.045,
+          31.248,
+          1435,
+          "23:55"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en-gb/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-83",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada El-Nasr, El-Nasr",
+          27.21588,
+          33.82141,
+          870
+        ],
+        [
+          "Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo",
+          30.045,
+          31.248,
+          1245,
+          "20:45"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-84",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "El Nasr Street",
+          27.21588,
+          33.82141,
+          960
+        ],
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.045,
+          31.248,
+          1350,
+          "22:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-85",
+      "operator": "Horus Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada El-Nasr",
+          27.21588,
+          33.82141,
+          30
+        ],
+        [
+          "Cairo El-Nasr Road",
+          30.045,
+          31.248,
+          390,
+          "06:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-27",
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-86",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Ramsis",
+          25.68878,
+          32.63489,
+          780
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          1320,
+          "22:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-87",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Luxor → Cairo",
+      "stops": [
+        [
+          "Luxor Railway station, رمسيس، مدينة الأقصر،",
+          25.68878,
+          32.63489,
+          855
+        ],
+        [
+          "Giza Mourad",
+          30.045,
+          31.248,
+          1405,
+          "23:25"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-luxor-cairo/r/ssx4ns-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-dated-20261228-88",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada El Gouna, El Gouna in the services area, Hurghada",
+          27.21588,
+          33.82141,
+          28
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.045,
+          31.248,
+          448,
+          "07:28"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-gb/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
     }
   ]
 }
