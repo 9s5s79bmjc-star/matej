@@ -1,0 +1,115 @@
+{
+  "updated": "pending",
+  "feeds": [
+    {
+      "id": "city-cam",
+      "name": "Compagnie des Autobus de Monaco (CAM)",
+      "provider": "Compagnie des Autobus de Monaco (CAM)",
+      "url": "https://transport.data.gouv.fr/resources/83756/download",
+      "info": "https://transport.data.gouv.fr/datasets/gtfs-3",
+      "license": "Licence Ouverte 2.0",
+      "city": "monaco",
+      "status": "pending"
+    },
+    {
+      "id": "city-zou-local",
+      "name": "ZOU! Proximité",
+      "provider": "ZOU! Proximité",
+      "url": "https://transport.data.gouv.fr/resources/82137/download",
+      "info": "https://transport.data.gouv.fr/datasets/lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-proximite-3-3",
+      "license": "Licence Ouverte 2.0",
+      "city": "monaco",
+      "status": "pending"
+    },
+    {
+      "id": "city-zou-express",
+      "name": "ZOU! Express",
+      "provider": "ZOU! Express",
+      "url": "https://transport.data.gouv.fr/resources/82285/download",
+      "info": "https://transport.data.gouv.fr/datasets/lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-express-3-3",
+      "license": "Licence Ouverte 2.0",
+      "city": "monaco",
+      "status": "pending"
+    },
+    {
+      "id": "city-zest",
+      "name": "Zest – Menton, Beausoleil",
+      "provider": "Zest – Menton, Beausoleil",
+      "url": "https://transport.data.gouv.fr/resources/79559/download",
+      "info": "https://transport.data.gouv.fr/datasets/horaires-reseau-zest",
+      "license": "Licence Ouverte 2.0",
+      "city": "monaco",
+      "status": "pending"
+    },
+    {
+      "id": "city-nice",
+      "name": "Lignes d’Azur – Nice",
+      "provider": "Lignes d’Azur – Nice",
+      "url": "https://transport.data.gouv.fr/resources/83178/download",
+      "info": "https://transport.data.gouv.fr/datasets/donnees-statiques-et-dynamiques-du-reseau-de-transport-lignes-dazur",
+      "license": "Licence Ouverte 2.0",
+      "city": "monaco",
+      "status": "pending"
+    },
+    {
+      "id": "city-sncf",
+      "name": "SNCF Voyageurs – TER, TGV, Intercités",
+      "provider": "SNCF Voyageurs – TER, TGV, Intercités",
+      "url": "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+      "info": "https://transport.data.gouv.fr/datasets/horaires-sncf",
+      "license": "ODbL 1.0",
+      "city": "monaco",
+      "status": "pending"
+    },
+    {
+      "id": "city-tper",
+      "name": "TPER – Bologna autobusy a trolejbusy",
+      "provider": "TPER – Bologna autobusy a trolejbusy",
+      "url": "https://solweb.tper.it/web/tools/open-data/open-data-download.aspx?source=solweb.tper.it&filename=gommagtfsbo&version=20261201&format=zip",
+      "info": "https://solweb.tper.it/web/tools/open-data/open-data-detail.aspx?filename=gommagtfsbo&source=",
+      "license": "CC BY 3.0 IT",
+      "city": "bologna",
+      "status": "pending"
+    },
+    {
+      "id": "city-mex",
+      "name": "Marconi Express",
+      "provider": "Marconi Express",
+      "url": "https://files.mobilitydatabase.org/mdb-3041/latest.zip",
+      "info": "https://mobilitydatabase.org/feeds/gtfs/mdb-3041",
+      "license": "TPER Open Data",
+      "city": "bologna",
+      "status": "pending"
+    },
+    {
+      "id": "city-pisa-urban",
+      "name": "Autolinee Toscane – Pisa Urbano",
+      "provider": "Autolinee Toscane – Pisa Urbano",
+      "url": "https://dati.toscana.it/dataset/8bb8f8fe-fe7d-41d0-90dc-49f2456180d1/resource/e12be15e-5cd2-48d7-84c7-dcfa2976103c/download/44-urbanopisa.gtfs",
+      "info": "https://www.dati.toscana.it/it/dataset/rt-oraritb/resource/e12be15e-5cd2-48d7-84c7-dcfa2976103c",
+      "license": "Regione Toscana OpenData",
+      "city": "pisa",
+      "status": "pending"
+    },
+    {
+      "id": "city-pisa-extra",
+      "name": "Autolinee Toscane – Pisa Extraurbano",
+      "provider": "Autolinee Toscane – Pisa Extraurbano",
+      "url": "https://dati.toscana.it/dataset/8bb8f8fe-fe7d-41d0-90dc-49f2456180d1/resource/e2166dd2-5424-4dfe-82f8-486becd15bf2/download/22-extraurbanopisa.gtfs",
+      "info": "https://www.dati.toscana.it/dataset/rt-oraritb/resource/e2166dd2-5424-4dfe-82f8-486becd15bf2",
+      "license": "Regione Toscana OpenData",
+      "city": "pisa",
+      "status": "pending"
+    },
+    {
+      "id": "city-oebb",
+      "name": "Mobilitätsverbünde Österreich OG – ÖBB/EC/NJ (data.mobilitaetsverbuende.at)",
+      "provider": "Mobilitätsverbünde Österreich OG – ÖBB/EC/NJ (data.mobilitaetsverbuende.at)",
+      "url": "https://gtfs-source-feeds.transit.land/at-mvo-66.zip",
+      "info": "https://www.transit.land/data/feeds/f-oebb~at",
+      "license": "https://mobilitaetsverbuende.atlassian.net/wiki/spaces/DBP/pages/185237505/Terms+of+Use",
+      "city": "bologna",
+      "status": "pending"
+    }
+  ]
+}

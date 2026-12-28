@@ -1,0 +1,5 @@
+# Monaco · Pisa · Bologna
+
+The three separate maps share the existing Italian GTFS/GTFS-RT and public reservation timetable cache. Supplemental sources are listed in index.json; the daily workflow retains a valid preceding cache if a refresh fails. Only dates published in source calendars are imported. Frequency-only templates without exact departure times are not rendered by the supplemental importer. The Monaco SNCF fallback uses the France radar's existing SNCF file. The limited Nightjet control sample is derived from the standard timetable under CC BY 4.0, adapted by TrainVenture on 27 Dec 2026: https://trainventure.eu/en/train-lines/nightjet-vienna-rome and https://trainventure.eu/en/train-lines/nightjet-munich-rome. Coordinates approximate; only selected stops, 27 Dec–3 Jan.
+
+Estimate dots are not GPS; straight-line interpolation is only an approximation without published shape. Actual delays and speed are shown only when supplied in genuine timely telemetry. Availability and completeness vary. No ticket purchases are automated.
