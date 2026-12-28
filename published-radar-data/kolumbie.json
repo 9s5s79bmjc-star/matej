@@ -1,12 +1,12 @@
 {
-  "title": "Kolumbie · mezinárodní autobusy",
+  "title": "Kolumbie · regionální a mezinárodní autobusy",
   "tz": "America/Bogota",
   "center": [
     4.7,
     -74.1
   ],
   "slug": "kolumbie",
-  "summary": "Mezinárodní dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace.",
+  "summary": "Vnitrostátní a mezinárodní dálkové autobusy, regionální jízdní řády a rezervace; polohy vypočtené.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -115,6 +115,6254 @@
       "dates": [],
       "note": "Publikovaný odjezd a přibližná doba jízdy; příjezd je odhad. Rozpis a volná místa ověřte u dopravce. Poloha není GPS.",
       "international": true
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-0",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          190
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          445,
+          "07:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-1",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          230
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          485,
+          "08:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-2",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          265
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          520,
+          "08:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-3",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          280
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          535,
+          "08:55 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-4",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          315
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          570,
+          "09:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-5",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          330
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          585,
+          "09:45 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-6",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          385
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          640,
+          "10:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-7",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          430
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          685,
+          "11:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-8",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          455
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          710,
+          "11:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-9",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          480
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          735,
+          "12:15 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-10",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          510
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          765,
+          "12:45 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-11",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          550
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          805,
+          "13:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-12",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          575
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          830,
+          "13:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-13",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          620
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          875,
+          "14:35 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-14",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          640
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          895,
+          "14:55 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-15",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          670
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          925,
+          "15:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-16",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          690
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          945,
+          "15:45 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-17",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          750
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1005,
+          "16:45 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-18",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          800
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1055,
+          "17:35 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-19",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          855
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1110,
+          "18:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-20",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          880
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1135,
+          "18:55 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-21",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          910
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1165,
+          "19:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-22",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          935
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1190,
+          "19:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-23",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          960
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1215,
+          "20:15 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-24",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          990
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1245,
+          "20:45 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-25",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1035
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1290,
+          "21:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-26",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1070
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1325,
+          "22:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-27",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1095
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1350,
+          "22:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-28",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1120
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1375,
+          "22:55 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-29",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1150
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1405,
+          "23:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-30",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1190
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1445,
+          "00:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-31",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1220
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1475,
+          "00:35 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-32",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1290
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1545,
+          "01:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-33",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Bogotá → Villavicencio",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1335
+        ],
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1590,
+          "02:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-34",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          190
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          445,
+          "07:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-35",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          255
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          510,
+          "08:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-36",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          290
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          545,
+          "09:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-37",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          315
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          570,
+          "09:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-38",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          350
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          605,
+          "10:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-39",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          385
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          640,
+          "10:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-40",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          415
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          670,
+          "11:10 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-41",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          455
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          710,
+          "11:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-42",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          510
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          765,
+          "12:45 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-43",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          525
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          780,
+          "13:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-44",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          575
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          830,
+          "13:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-45",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          600
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          855,
+          "14:15 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-46",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          640
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          895,
+          "14:55 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-47",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          665
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          920,
+          "15:20 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-48",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          695
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          950,
+          "15:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-49",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          755
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1010,
+          "16:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-50",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          770
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1025,
+          "17:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-51",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          800
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1055,
+          "17:35 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-52",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          840
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1095,
+          "18:15 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-53",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          875
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1130,
+          "18:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-54",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          890
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1145,
+          "19:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-55",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          910
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1165,
+          "19:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-56",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          935
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1190,
+          "19:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-57",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          960
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1215,
+          "20:15 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-58",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          980
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1235,
+          "20:35 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-59",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1015
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1270,
+          "21:10 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-60",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1040
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1295,
+          "21:35 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-61",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1070
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1325,
+          "22:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-62",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1120
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1375,
+          "22:55 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-63",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1130
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1385,
+          "23:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-64",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1150
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1405,
+          "23:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-65",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1175
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1430,
+          "23:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-66",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1190
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1445,
+          "00:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-67",
+      "operator": "Transportes Autollanos",
+      "mode": "bus",
+      "name": "Villavicencio → Bogotá",
+      "stops": [
+        [
+          "Villavicencio",
+          4.15008544921875,
+          -73.6358642578125,
+          1335
+        ],
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          1590,
+          "02:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.autollanos.com/transporte-pasajeros/",
+      "booking": "https://www.autollanos.com/transporte-pasajeros/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Odjezd z oficiálního rozpisu Autollanos; odhad příjezdu 4 h 15 min podle dostupné nabídky na stejném koridoru (Busbud). Provozní dny nejsou potvrzené. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-68",
+      "operator": "Flota Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          310
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          390
+        ]
+      ],
+      "source": "https://www.rome2rio.com/es/Autob%C3%BAs/Medell%C3%ADn/Rionegro",
+      "booking": "https://flotarionegro.com/",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Datované veřejné jízdní řády; příjezd dle publikované jízdní doby. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-69",
+      "operator": "Flota Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          340
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          420
+        ]
+      ],
+      "source": "https://www.rome2rio.com/es/Autob%C3%BAs/Medell%C3%ADn/Rionegro",
+      "booking": "https://flotarionegro.com/",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Datované veřejné jízdní řády; příjezd dle publikované jízdní doby. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-70",
+      "operator": "Flota Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          370
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          450
+        ]
+      ],
+      "source": "https://www.rome2rio.com/es/Autob%C3%BAs/Medell%C3%ADn/Rionegro",
+      "booking": "https://flotarionegro.com/",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Datované veřejné jízdní řády; příjezd dle publikované jízdní doby. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-71",
+      "operator": "Flota Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          400
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          480
+        ]
+      ],
+      "source": "https://www.rome2rio.com/es/Autob%C3%BAs/Medell%C3%ADn/Rionegro",
+      "booking": "https://flotarionegro.com/",
+      "from": "2026-12-28",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Datované veřejné jízdní řády; příjezd dle publikované jízdní doby. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-72",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          270
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          350,
+          "05:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-73",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          285
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          365,
+          "06:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-74",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          300
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          380,
+          "06:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-75",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          315
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          395,
+          "06:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-76",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          330
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          410,
+          "06:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-77",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          345
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          425,
+          "07:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-78",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          360
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          440,
+          "07:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-79",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          375
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          455,
+          "07:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-80",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          390
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          470,
+          "07:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-81",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          405
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          485,
+          "08:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-82",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          420
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          500,
+          "08:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-83",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          435
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          515,
+          "08:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-84",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          450
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          530,
+          "08:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-85",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          465
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          545,
+          "09:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-86",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          480
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          560,
+          "09:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-87",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          495
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          575,
+          "09:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-88",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          510
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          590,
+          "09:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-89",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          525
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          605,
+          "10:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-90",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          540
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          620,
+          "10:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-91",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          555
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          635,
+          "10:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-92",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          570
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          650,
+          "10:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-93",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          585
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          665,
+          "11:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-94",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          600
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          680,
+          "11:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-95",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          615
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          695,
+          "11:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-96",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          630
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          710,
+          "11:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-97",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          645
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          725,
+          "12:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-98",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          660
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          740,
+          "12:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-99",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          675
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          755,
+          "12:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-100",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          690
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          770,
+          "12:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-101",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          705
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          785,
+          "13:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-102",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          720
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          800,
+          "13:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-103",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          735
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          815,
+          "13:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-104",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          750
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          830,
+          "13:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-105",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          765
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          845,
+          "14:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-106",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          780
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          860,
+          "14:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-107",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          795
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          875,
+          "14:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-108",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          810
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          890,
+          "14:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-109",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          825
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          905,
+          "15:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-110",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          840
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          920,
+          "15:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-111",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          855
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          935,
+          "15:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-112",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          870
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          950,
+          "15:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-113",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          885
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          965,
+          "16:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-114",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          900
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          980,
+          "16:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-115",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          915
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          995,
+          "16:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-116",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          930
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1010,
+          "16:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-117",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          945
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1025,
+          "17:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-118",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          960
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1040,
+          "17:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-119",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          975
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1055,
+          "17:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-120",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          990
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1070,
+          "17:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-121",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1005
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1085,
+          "18:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-122",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1020
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1100,
+          "18:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-123",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1035
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1115,
+          "18:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-124",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1050
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1130,
+          "18:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-125",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1065
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1145,
+          "19:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-126",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1080
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1160,
+          "19:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-127",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1095
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1175,
+          "19:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-128",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1110
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1190,
+          "19:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-129",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1125
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1205,
+          "20:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-130",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1140
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1220,
+          "20:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-131",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1155
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1235,
+          "20:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-132",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1170
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1250,
+          "20:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-133",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1185
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1265,
+          "21:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-134",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1200
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1280,
+          "21:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-135",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1215
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1295,
+          "21:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-136",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1230
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1310,
+          "21:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-137",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1245
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1325,
+          "22:05 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-138",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1260
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1340,
+          "22:20 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-139",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1275
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1355,
+          "22:35 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-140",
+      "operator": "Rápido Medellín Rionegro",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1290
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1370,
+          "22:50 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://www.rapidomedellinrionegro.com",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-141",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          320
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          400,
+          "06:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-142",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          350
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          430,
+          "07:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-143",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          380
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          460,
+          "07:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-144",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          410
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          490,
+          "08:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-145",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          440
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          520,
+          "08:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-146",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          470
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          550,
+          "09:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-147",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          500
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          580,
+          "09:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-148",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          530
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          610,
+          "10:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-149",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          560
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          640,
+          "10:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-150",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          590
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          670,
+          "11:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-151",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          620
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          700,
+          "11:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-152",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          650
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          730,
+          "12:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-153",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          680
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          760,
+          "12:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-154",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          710
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          790,
+          "13:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-155",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          740
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          820,
+          "13:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-156",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          770
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          850,
+          "14:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-157",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          800
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          880,
+          "14:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-158",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          830
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          910,
+          "15:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-159",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          860
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          940,
+          "15:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-160",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          890
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          970,
+          "16:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-161",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          920
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1000,
+          "16:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-162",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          950
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1030,
+          "17:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-163",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          980
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1060,
+          "17:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-164",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1010
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1090,
+          "18:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-165",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1040
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1120,
+          "18:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-166",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1070
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1150,
+          "19:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-167",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1100
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1180,
+          "19:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-168",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1130
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1210,
+          "20:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-169",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1160
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1240,
+          "20:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-170",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1190
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1270,
+          "21:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-171",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1220
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1300,
+          "21:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-172",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1250
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1330,
+          "22:10 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kolumbie-newoperator-20261228-173",
+      "operator": "Flota El Carmen",
+      "mode": "bus",
+      "name": "Medellín → Rionegro",
+      "stops": [
+        [
+          "Medellín",
+          6.23748779296875,
+          -75.5914306640625,
+          1280
+        ],
+        [
+          "Rionegro",
+          6.15515,
+          -75.37371,
+          1360,
+          "22:40 (odhad)"
+        ]
+      ],
+      "source": "https://terminalesmedellin.com/destinos/rionegro/",
+      "booking": "https://terminalesmedellin.com/destinos/rionegro/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozmezí a interval dle Terminales Medellín; časy jednotlivých odjezdů jsou dopočtené, příjezd orientačně 80 minut podle Rome2Rio na stejném koridoru. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
     }
   ]
 }

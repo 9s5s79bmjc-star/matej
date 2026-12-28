@@ -17579,6 +17579,557 @@
         "2027-01-08"
       ],
       "note": "Letní jízdní řád PRASA platný 14.12.–10.1., publikovaný v PRASA ai. Zobrazeny pouze dohledané časové body (nejde nutně o všechny zastávky); odhad přímými úseky, nikoli GPS. Svátky a neděle nezahrnuty."
+    },
+    {
+      "id": "jar-newoperator-20261228-0",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → OR Tambo Airport",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          360
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          570
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-1",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → OR Tambo Airport",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          540
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          750
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-2",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → OR Tambo Airport",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          660
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          870
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-3",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → OR Tambo Airport",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          780
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1050
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-4",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → OR Tambo Airport",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          1080
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          1350
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-5",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → Bloemfontein",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          360
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          990
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-6",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → Bloemfontein",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          540
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1080
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-7",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → Pretoria",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          360
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          570
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-8",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → Pretoria",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          600
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          810
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-9",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → Pretoria",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          780
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          990
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-10",
+      "operator": "Citybug",
+      "mode": "bus",
+      "name": "Nelspruit → Pretoria",
+      "stops": [
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          1080
+        ],
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          1290
+        ]
+      ],
+      "source": "https://citybug.co.za/routes-schedule-prices/",
+      "booking": "https://citybug.co.za/routes-schedule-prices/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-11",
+      "operator": "BazBus",
+      "mode": "bus",
+      "name": "Cape Town → Port Elizabeth",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          420
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          1280
+        ]
+      ],
+      "source": "https://bazbus.com/guides/the-bazbus-timetable-explained-which-days-buses-run-and-how-to-plan-around-it/",
+      "booking": "https://bazbus.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2027-01-02",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07"
+      ],
+      "note": "Sezónní denní jízdní řád s výslovnými výlukami na přelomu roku. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-12",
+      "operator": "BazBus",
+      "mode": "bus",
+      "name": "Port Elizabeth → Cape Town",
+      "stops": [
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          390
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1200
+        ]
+      ],
+      "source": "https://bazbus.com/guides/the-bazbus-timetable-explained-which-days-buses-run-and-how-to-plan-around-it/",
+      "booking": "https://bazbus.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29",
+        "2026-12-30",
+        "2026-12-31",
+        "2027-01-03",
+        "2027-01-04",
+        "2027-01-05",
+        "2027-01-06",
+        "2027-01-07"
+      ],
+      "note": "Sezónní denní jízdní řád s výslovnými výlukami na přelomu roku. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "jar-newoperator-20261228-13",
+      "operator": "Mzansi Express",
+      "mode": "bus",
+      "name": "Johannesburg → Bulawayo",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          420
+        ],
+        [
+          "Bulawayo",
+          -20.15,
+          28.58,
+          1740
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-bulawayo/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-bulawayo/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny.",
+      "international": true
+    },
+    {
+      "id": "jar-newoperator-20261228-14",
+      "operator": "Mzansi Express",
+      "mode": "bus",
+      "name": "Johannesburg → Bulawayo",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          420
+        ],
+        [
+          "Bulawayo",
+          -20.15,
+          28.58,
+          1740
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-johannesburg-bulawayo/r/ke7fyn-kskm67",
+      "booking": "https://www.busbud.com/en-za/bus-johannesburg-bulawayo/r/ke7fyn-kskm67",
+      "from": "2026-12-30",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny.",
+      "international": true
+    },
+    {
+      "id": "jar-newoperator-20261228-15",
+      "operator": "Genesis",
+      "mode": "bus",
+      "name": "Johannesburg → Bulawayo",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          360
+        ],
+        [
+          "Bulawayo",
+          -20.15,
+          28.58,
+          1320
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-johannesburg-bulawayo/r/ke7fyn-kskm67",
+      "booking": "https://www.busbud.com/en-za/bus-johannesburg-bulawayo/r/ke7fyn-kskm67",
+      "from": "2026-12-30",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny.",
+      "international": true
     }
   ]
 }

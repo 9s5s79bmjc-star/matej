@@ -7326,6 +7326,5053 @@
       ],
       "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny.",
       "international": true
+    },
+    {
+      "id": "peru-newoperator-20261228-0",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Piura → Chiclayo",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          330
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          570,
+          "09:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-1",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Piura → Chiclayo",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1230
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1470,
+          "00:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-2",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1110
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1890,
+          "07:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-3",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1185
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1965,
+          "08:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-4",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          480
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1020,
+          "17:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-5",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1395
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1935,
+          "08:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-6",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          480
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1020,
+          "17:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-7",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1395
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1935,
+          "08:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-8",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Chiclayo",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          300
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          540,
+          "09:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-9",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Chiclayo",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1390
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1630,
+          "03:10 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-10",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chiclayo → Trujillo",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          300
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          540,
+          "09:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-11",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chiclayo → Trujillo",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1350
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1590,
+          "02:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-12",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chiclayo → Piura",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          330
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          570,
+          "09:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-13",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chiclayo → Piura",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1230
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1470,
+          "00:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-14",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Piura",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          540
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1020,
+          "17:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-15",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Piura",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1430
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1910,
+          "07:50 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-16",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Piura → Trujillo",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          540
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1020,
+          "17:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-17",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Piura → Trujillo",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1430
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1910,
+          "07:50 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-18",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Chimbote",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          480
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          900,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-19",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Chimbote",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1410
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1830,
+          "06:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-20",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chimbote → Lima",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          675
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1095,
+          "18:15 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-21",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chimbote → Lima",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1420
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1840,
+          "06:40 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-22",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Tumbes",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          840
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          2160,
+          "12:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-23",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Tumbes",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          945
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          2265,
+          "13:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-24",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Tumbes → Lima",
+      "stops": [
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          840
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2160,
+          "12:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-25",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Tumbes → Lima",
+      "stops": [
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          900
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2220,
+          "13:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-26",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1020
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          2040,
+          "10:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-27",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1095
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          2115,
+          "11:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-28",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Piura → Lima",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1020
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1980,
+          "09:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-29",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Piura → Lima",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1080
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2040,
+          "10:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-30",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chiclayo → Lima",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1125
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1905,
+          "07:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-31",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chiclayo → Lima",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1170
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1950,
+          "08:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-32",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chimbote → Piura",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1200
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1740,
+          "05:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-33",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chimbote → Piura",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1230
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1770,
+          "05:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-34",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Piura → Chimbote",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1275
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1815,
+          "06:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-35",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Piura → Chimbote",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1320
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-36",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Tumbes",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1140
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-37",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Tumbes",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1170
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          1890,
+          "07:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-38",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Tumbes → Trujillo",
+      "stops": [
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          1140
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-39",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Tumbes → Trujillo",
+      "stops": [
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          1170
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1890,
+          "07:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-40",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chiclayo → Tumbes",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1395
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          1935,
+          "08:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-41",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Tumbes → Chiclayo",
+      "stops": [
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          1140
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1680,
+          "04:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-42",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Chimbote → Tumbes",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1395
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          2235,
+          "13:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-43",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Tumbes → Chimbote",
+      "stops": [
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          900
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1740,
+          "05:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/ittsa-bus",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-44",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Cajamarca → Chiclayo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          600
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1050,
+          "17:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-45",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Cajamarca → Chiclayo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1370
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1820,
+          "06:20 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-46",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1095
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1685,
+          "04:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-47",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1200
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1790,
+          "05:50 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-48",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          540
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1025,
+          "17:05 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-49",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1370
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1855,
+          "06:55 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-50",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          540
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1140,
+          "19:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-51",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1380
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1980,
+          "09:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-52",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Chiclayo → Cajamarca",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          600
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          990,
+          "16:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-53",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Chiclayo → Cajamarca",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1370
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1760,
+          "05:20 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-54",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Chimbote",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          540
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          920,
+          "15:20 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-55",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Chimbote",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1370
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1750,
+          "05:10 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-56",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Chimbote → Lima",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          570
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1095,
+          "18:15 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-57",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Chimbote → Lima",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1430
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1955,
+          "08:35 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-58",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Cajamarca",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          630
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1050,
+          "17:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-59",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Cajamarca",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1375
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1795,
+          "05:55 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-60",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          630
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1050,
+          "17:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-61",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1375
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1795,
+          "05:55 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-62",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Chiclayo → Lima",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1095
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1715,
+          "04:35 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-63",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Chiclayo → Lima",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1140
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1760,
+          "05:20 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-64",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Huaraz",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          570
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1110,
+          "18:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-65",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Huaraz",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1320
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-66",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Huaraz → Trujillo",
+      "stops": [
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          570
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1110,
+          "18:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-67",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Huaraz → Trujillo",
+      "stops": [
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1335
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1875,
+          "07:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-68",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1305
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1725,
+          "04:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-69",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1365
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1785,
+          "05:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-70",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Huaraz → Lima",
+      "stops": [
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1290
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1670,
+          "03:50 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-71",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Piura → Trujillo",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          719
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1169,
+          "19:29 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-72",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Piura → Trujillo",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1365
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1815,
+          "06:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-73",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Piura",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          719
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1169,
+          "19:29 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-74",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Piura",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1365
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1815,
+          "06:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-75",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Huaraz → Chimbote",
+      "stops": [
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          570
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          870,
+          "14:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-76",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Huaraz → Chimbote",
+      "stops": [
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1335
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1635,
+          "03:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-77",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Chimbote → Huaraz",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          790
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          970,
+          "16:10 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-78",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Chimbote → Huaraz",
+      "stops": [
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1420
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1600,
+          "02:40 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/transportes-linea",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-79",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          570
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1590,
+          "02:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-80",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1140
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          2160,
+          "12:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-81",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1080
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1680,
+          "04:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-82",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1322
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1922,
+          "08:02 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-83",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Huaraz → Lima",
+      "stops": [
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1291
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1859,
+          "06:59 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-84",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Huaraz → Lima",
+      "stops": [
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1352
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1920,
+          "08:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-85",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Piura → Lima",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1105
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2010,
+          "09:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-86",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Chiclayo → Lima",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          840
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1620,
+          "03:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-87",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Chiclayo → Lima",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1050
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1830,
+          "06:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-88",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1020
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1800,
+          "06:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-89",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1230
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          2010,
+          "09:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-90",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1215
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1695,
+          "04:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-cavassa",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-91",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          960
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1925,
+          "08:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-92",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1190
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          2155,
+          "11:55 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-93",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Lima",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          960
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1925,
+          "08:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-94",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Lima",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1140
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2105,
+          "11:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-95",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Chiclayo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          750
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1130,
+          "18:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-96",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Chiclayo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1380
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1760,
+          "05:20 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-97",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Chiclayo → Cajamarca",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          900
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1280,
+          "21:20 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-98",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Chiclayo → Cajamarca",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1350
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1730,
+          "04:50 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-99",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Piura → Cajamarca",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1205
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1770,
+          "05:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-100",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Piura → Cajamarca",
+      "stops": [
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1230
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1795,
+          "05:55 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-101",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Piura",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1230
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1855,
+          "06:55 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-102",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Piura",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1290
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1915,
+          "07:55 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-103",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Trujillo → Cajamarca",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1320
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1695,
+          "04:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-104",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Trujillo → Cajamarca",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1350
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1725,
+          "04:45 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-105",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1320
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1735,
+          "04:55 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-106",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1350
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1765,
+          "05:25 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-107",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1260
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1810,
+          "06:10 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-108",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1310
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-109",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1170
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1980,
+          "09:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-110",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1220
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          2030,
+          "09:50 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-111",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Chiclayo → Trujillo",
+      "stops": [
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          185
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          445,
+          "07:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "booking": "https://www.kupos.pe/es/pasajes/bus/turismo-dias",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "První/poslední odjezd z veřejného přehledu dopravce; příjezd je odhad z publikované délky jízdy. Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-112",
+      "operator": "Transportes Via",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1260
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1920
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-113",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1365
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1965
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-114",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1125
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1725
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-115",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1155
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1755
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-116",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1190
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1790
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-117",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1200
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1800
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-118",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1220
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1820
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-119",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1245
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1845
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-120",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1250
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1850
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-121",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1260
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1860
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-122",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1275
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1815
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-123",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1290
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1830
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-124",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1305
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1905
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-125",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1310
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1910
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-126",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1320
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1920
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-127",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1330
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1930
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-128",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1350
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          2010
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-129",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1350
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1950
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-130",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1370
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1910
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-131",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1380
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1980
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-132",
+      "operator": "Ittsabus",
+      "mode": "bus",
+      "name": "Trujillo → Lima",
+      "stops": [
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1395
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1995
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "booking": "https://www.kupos.pe/es/buses/trujillo/lima",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-133",
+      "operator": "Anita Tours",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1290
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1650
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "booking": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-134",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1320
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1735
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "booking": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-135",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1335
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1755
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "booking": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-136",
+      "operator": "Turismo Dias",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1350
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1765
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "booking": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-137",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Cajamarca → Trujillo",
+      "stops": [
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1375
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1795
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "booking": "https://www.kupos.pe/es/buses/cajamarca/trujillo",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-138",
+      "operator": "Rapido Tours",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1230
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1690
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-139",
+      "operator": "Transportes Línea",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1305
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1845
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-140",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1322
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1922
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-141",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1080
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1680
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-142",
+      "operator": "Rapido Tours",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1110
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1570
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-143",
+      "operator": "Turismo Cavassa",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1260
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1860
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-144",
+      "operator": "Sunmy Tours",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1260
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1785
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-145",
+      "operator": "Rosario VIP",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1320
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1770
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "peru-newoperator-20261228-146",
+      "operator": "Sunmy Tours",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1325
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1785
+        ]
+      ],
+      "source": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "booking": "https://www.kupos.pe/es/buses/lima/huaraz",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
     }
   ]
 }

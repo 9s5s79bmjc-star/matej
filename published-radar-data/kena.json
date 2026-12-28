@@ -4693,6 +4693,332 @@
       "dates": [],
       "international": true,
       "note": "Zveřejněný denní odjezd a přibližná doba jízdy; příjezd je odhad. Poloha vypočtená mezi orientačními body měst, nikoli GPS."
+    },
+    {
+      "id": "kena-newoperator-20261228-0",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          900,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Rezervační odjezd z BuuPass; příjezd dopočten z přibližné délky trasy 7 hodin uvedené na téže stránce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-newoperator-20261228-1",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1140
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1560,
+          "02:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Rezervační odjezd z BuuPass; příjezd dopočten z přibližné délky trasy 7 hodin uvedené na téže stránce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-newoperator-20261228-2",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1260
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1680,
+          "04:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Rezervační odjezd z BuuPass; příjezd dopočten z přibližné délky trasy 7 hodin uvedené na téže stránce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-newoperator-20261228-3",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1290
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1710,
+          "04:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Rezervační odjezd z BuuPass; příjezd dopočten z přibližné délky trasy 7 hodin uvedené na téže stránce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-newoperator-20261228-4",
+      "operator": "Greenline",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1320
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1740,
+          "05:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Rezervační odjezd z BuuPass; příjezd dopočten z přibližné délky trasy 7 hodin uvedené na téže stránce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-newoperator-20261228-5",
+      "operator": "Tawakal Coach",
+      "mode": "bus",
+      "name": "Nairobi → Dar es Salaam",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          330
+        ],
+        [
+          "Dar es Salaam",
+          -6.81611,
+          39.28028,
+          1170,
+          "19:30 (odhad)"
+        ]
+      ],
+      "source": "https://tawakalcoach.com/routes/nairobi-to-dar-es-salaam",
+      "booking": "https://tawakalcoach.com/routes/nairobi-to-dar-es-salaam",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Denní časy uvedené na stránce dopravce, ale rezervační výsledky pro jiné datum ukazují odlišný odjezd. Z dřívějšího výsledku 14 h je dopočten orientační příjezd; konkrétní termín musí potvrdit dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny.",
+      "international": true
+    },
+    {
+      "id": "kena-newoperator-20261228-6",
+      "operator": "Tawakal Coach",
+      "mode": "bus",
+      "name": "Nairobi → Dar es Salaam",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1020
+        ],
+        [
+          "Dar es Salaam",
+          -6.81611,
+          39.28028,
+          1860,
+          "07:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://tawakalcoach.com/routes/nairobi-to-dar-es-salaam",
+      "booking": "https://tawakalcoach.com/routes/nairobi-to-dar-es-salaam",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Denní časy uvedené na stránce dopravce, ale rezervační výsledky pro jiné datum ukazují odlišný odjezd. Z dřívějšího výsledku 14 h je dopočten orientační příjezd; konkrétní termín musí potvrdit dopravce. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny.",
+      "international": true
+    },
+    {
+      "id": "kena-newoperator-20261228-7",
+      "operator": "Dreamline Express",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1395
+        ],
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1875,
+          "07:15 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://dreamlineexpressbus.site/fares",
+      "booking": "https://dreamlineexpressbus.com/routes/nairobi-to-mombasa",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Datovaný odjezd z cenového přehledu 27.12.; přibližná doba jízdy 8 hodin dle https://moveka.africa/content/article/dreamline-express-nairobi-mombasa-route-contacts. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-newoperator-20261228-8",
+      "operator": "Tawakal Coach",
+      "mode": "bus",
+      "name": "Nairobi → Mokowe",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1140
+        ],
+        [
+          "Lamu (pozemní terminál Mokowe, orientační)",
+          -2.245,
+          40.856,
+          1920,
+          "08:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://tawakalcoach.com/routes/nairobi-to-lamu",
+      "booking": "https://tawakalcoach.com/routes/nairobi-to-lamu",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Denní odjezdy Tawakal do Lamu, 20:00 přes Garissu. Příjezd k pobřeží je přibližný, použit odhad 13 h podle doby cesty na tomto koridoru zveřejněné jiným dopravcem (Tahmeed); ověřit konkrétní spoj. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "kena-newoperator-20261228-9",
+      "operator": "Tawakal Coach",
+      "mode": "bus",
+      "name": "Nairobi → Mokowe",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1200
+        ],
+        [
+          "Lamu (pozemní terminál Mokowe, orientační)",
+          -2.245,
+          40.856,
+          1980,
+          "09:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://tawakalcoach.com/routes/nairobi-to-lamu",
+      "booking": "https://tawakalcoach.com/routes/nairobi-to-lamu",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Denní odjezdy Tawakal do Lamu, 20:00 přes Garissu. Příjezd k pobřeží je přibližný, použit odhad 13 h podle doby cesty na tomto koridoru zveřejněné jiným dopravcem (Tahmeed); ověřit konkrétní spoj. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
     }
   ]
 }

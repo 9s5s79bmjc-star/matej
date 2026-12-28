@@ -13388,6 +13388,461 @@
         "2026-12-27"
       ],
       "note": "Veřejná nabídka rezervací pro uvedené datum. Poloha je pouze výpočet mezi orientačními body měst (nikoli přesná poloha terminálu / GPS); volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-0",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          0
+        ],
+        [
+          "Hurghada Bus Station",
+          27.21588,
+          33.82141,
+          360
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-1",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          90
+        ],
+        [
+          "Hurghada Bus Station",
+          27.21588,
+          33.82141,
+          450
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-2",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          660
+        ],
+        [
+          "Hurghada Bus Station",
+          27.21588,
+          33.82141,
+          1020
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-3",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          900
+        ],
+        [
+          "Hurghada Bus Station",
+          27.21588,
+          33.82141,
+          1260
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-4",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          1260
+        ],
+        [
+          "Hurghada Bus Station",
+          27.21588,
+          33.82141,
+          1620
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-5",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          96
+        ],
+        [
+          "Otobeesy Zahran Hurghada",
+          27.21588,
+          33.82141,
+          451
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-6",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          516
+        ],
+        [
+          "Otobeesy Zahran Hurghada",
+          27.21588,
+          33.82141,
+          871
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-7",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          696
+        ],
+        [
+          "Otobeesy Zahran Hurghada",
+          27.21588,
+          33.82141,
+          1051
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-8",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          876
+        ],
+        [
+          "Otobeesy Zahran Hurghada",
+          27.21588,
+          33.82141,
+          1231
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-9",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          1056
+        ],
+        [
+          "Otobeesy Zahran Hurghada",
+          27.21588,
+          33.82141,
+          1411
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-10",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          1236
+        ],
+        [
+          "Otobeesy Zahran Hurghada",
+          27.21588,
+          33.82141,
+          1591
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-11",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          1416
+        ],
+        [
+          "Otobeesy Zahran Hurghada",
+          27.21588,
+          33.82141,
+          1771
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-newoperator-20261228-12",
+      "operator": "Golden Horse",
+      "mode": "bus",
+      "name": "Cairo → Hurghada",
+      "stops": [
+        [
+          "Ahmed Helmy Station, Cairo",
+          30.045,
+          31.248,
+          60
+        ],
+        [
+          "Senzo Mall",
+          27.21588,
+          33.82141,
+          420
+        ]
+      ],
+      "source": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "booking": "https://ticketroutes.com/en/travel/cairo-to-hurghada",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněné orientační časy, provozní dny nejsou potvrzeny: pro odhad je použita denní platnost v krátkém období. Ověřit konkrétní odjezd v rezervaci. Poloha vypočtená mezi orientačními body měst, nikoli GPS; volná místa a skutečné zpoždění neověřeny."
     }
   ]
 }
