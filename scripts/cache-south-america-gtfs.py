@@ -3,8 +3,28 @@ import io, re, pathlib, urllib.request, urllib.parse, zipfile, shutil
 P=pathlib.Path("public-extra-gtfs")
 P.mkdir(exist_ok=True)
 feeds={
-"chile-santiago.zip":["https://www.dtpm.cl/descargas/gtfs/GTFS_20261226.zip"],
-"uruguay-metropolitan.zip":["https://catalogodatos.gub.uy/dataset/1d50ccf7-121d-48a7-951e-28a02858d24e/resource/9f44b654-751a-42a4-a481-af91b7c9a2e4/download/gtfs_20260921.zip"]}
+  "chile-santiago.zip": [
+    "https://www.dtpm.cl/descargas/gtfs/GTFS_20261226.zip"
+  ],
+  "chile-flixbus.zip": [
+    "https://gtfs.gis.flix.tech/gtfs_generic_chile.zip"
+  ],
+  "brazil-flixbus.zip": [
+    "https://gtfs.gis.flix.tech/gtfs_generic_brazil.zip"
+  ],
+  "brazil-ceara.zip": [
+    "https://www.arce.ce.gov.br/wp-content/uploads/sites/53/2018/11/gtfs_ARCE_20260925_0.zip"
+  ],
+  "brazil-metrofor.zip": [
+    "https://info.metrofor.ce.gov.br/gtfs_file"
+  ],
+  "brazil-artesp.zip": [
+    "https://dadosabertos.artesp.sp.gov.br/dataset/92e8bb31-df66-4700-ad9a-42a48f04fb7f/resource/4c0f3a81-b587-4ead-ab10-4584c02614e0/download/artesp_gtfs.zip"
+  ],
+  "uruguay-metropolitan.zip": [
+    "https://catalogodatos.gub.uy/dataset/1d50ccf7-121d-48a7-951e-28a02858d24e/resource/9f44b654-751a-42a4-a481-af91b7c9a2e4/download/gtfs_20260921.zip"
+  ]
+}
 def fetch(url,cap):
     req=urllib.request.Request(url,headers={"User-Agent":"PublicTransitRadar/1.0 (public dataset reader)"})
     with urllib.request.urlopen(req,timeout=60) as r:
