@@ -1,0 +1,37 @@
+name: USA nationwide public transit catalog
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/usa-data.yml'
+      - 'scripts/usa_gtfs.py'
+  schedule:
+    - cron: '15 5,17 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: usa-public-timetables
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            usa-data
+            scripts/usa_gtfs.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/usa_gtfs.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add usa-data
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh USA public transit catalog and compact schedules"
+          for attempt in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            sleep 7
+          done
+          exit 1

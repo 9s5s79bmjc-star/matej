@@ -1,0 +1,283 @@
+"""Import public US GTFS schedules, with intercity priority and incremental regional coverage.
+Data source: MobilityData public catalog and publisher-provided GTFS. No synthetic trips."""
+import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, gzip, time
+from urllib.parse import urlparse
+from zoneinfo import ZoneInfo
+root=pathlib.Path('usa-data');root.mkdir(exist_ok=True)
+now=datetime.datetime.now(datetime.timezone.utc)
+days=[(now.astimezone(ZoneInfo('America/New_York')).date()+datetime.timedelta(days=i)) for i in range(-3,12)]
+def get(r,*keys):
+    for k in keys:
+        for alt in (k,k.replace('.','_')):
+            if r.get(alt):return r[alt].strip()
+    return ''
+def fetch(u,limit):
+    with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'USA public transport radar/1.0'}),timeout=45) as r:
+        b=r.read(limit+1)
+        if len(b)>limit:raise ValueError('download size limit')
+        return b
+def write(p,x):
+    tmp=p.with_suffix(p.suffix+'.tmp')
+    tmp.write_text(json.dumps(x,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
+    tmp.replace(p)
+def secs(t):
+    try:
+        h,m,s=map(int,t.split(':'));return h*3600+m*60+s
+    except:return None
+def mode(t):
+    try:n=int(t)
+    except:return None
+    if n==0 or 900<=n<1000:return 'tram'
+    if n==1 or 400<=n<500:return 'metro'
+    if n in (5,6,7) or 1300<=n<1500:return 'cable'
+    if n==2 or 100<=n<200 or 300<=n<400:return 'rail'
+    if n==4 or 1000<=n<1100 or 1200<=n<1300:return 'ferry'
+    if n==11 or n==800:return 'trolley'
+    if n==3 or 200<=n<300 or 700<=n<800:return 'bus'
+    return None
+
+def useful_url(u):
+    return u if urlparse(u).scheme=='https' and urlparse(u).hostname else ''
+def bounds(r):
+    try:
+        bb=[float(get(r,'location.bounding_box.'+x)) for x in ('minimum_latitude','minimum_longitude','maximum_latitude','maximum_longitude')]
+        return bb if -90<=bb[0]<=bb[2]<=90 and -180<=bb[1]<=bb[3]<=180 else None
+    except (ValueError,TypeError):return None
+def public_rt(r):
+    a=get(r,'urls.authentication_type','authentication_type').lower()
+    return a in ('','0','none','no','no_authentication','no authentication','not_required','public','no authentication required')
+def refs(r):
+    raw=get(r,'static_reference','static_references');ids=re.findall(r'(?:mdb|tld|tdg)-\d+',raw)
+    if not ids:ids=['mdb-'+x for x in re.findall(r'\b\d+\b',raw)]
+    return ids
+priority_words=re.compile(r'amtrak|greyhound|flixbus|brightline|intercity|trailways|jefferson lines|peter pan|megabus|alaska|hawaii|honolulu|anchorage|new york|mta |long island|metro.north|nj transit|mbta|boston|chicago|cta|metra|philadelphia|septa|washington metropolitan|wmata|los angeles|bart|san francisco|caltrain|seattle|king county|sound transit|portland|trimet|denver|dallas|houston|miami|atlanta|marta|minneapolis|phoenix|san diego|salt lake|utah transit|las vegas|ferry|railroad',re.I)
+national_words=re.compile(r'amtrak|greyhound|flixbus|brightline|intercity|trailways|jefferson lines|peter pan|megabus|alaska railroad',re.I)
+catalog=list(csv.DictReader(io.StringIO(fetch('https://files.mobilitydatabase.org/feeds_v2.csv',40000000).decode('utf-8-sig'))))
+feeds=[];seen=set();rtgroups={}
+for r in catalog:
+    country=get(r,'location.country_code','country_code')
+    if not re.search(r'\b(?:US|USA)\b',country.upper()) or get(r,'status').lower() in ('deprecated','inactive','development','future'):continue
+    fid=get(r,'id','mdb_source_id');provider=get(r,'provider');name=get(r,'name') or provider
+    if not re.fullmatch(r'[A-Za-z0-9_-]+',fid):continue
+    provider=provider or name
+    region=get(r,'location.subdivision_name','subdivision_name');city=get(r,'location.municipality','municipality')
+    bb=bounds(r);prod=useful_url(get(r,'urls.direct_download','direct_download'))
+    auth=public_rt(r)
+    if get(r,'data_type')=='gtfs':
+        if fid in seen:continue
+        seen.add(fid)
+        archive=useful_url(get(r,'urls.latest','latest','latest_dataset_url','latest.url'))
+        if not archive and fid.startswith('mdb-'):archive='https://files.mobilitydatabase.org/'+fid+'/latest.zip'
+        urls=list(dict.fromkeys([u for u in (archive,prod if auth else '') if u]))
+        if not urls:continue
+        title=provider+' '+name
+        feeds.append(dict(id=fid,name=name,provider=provider,region=region,city=city,bounds=bb,url=urls[0],alternates=urls[1:],license=get(r,'urls.license','license_url'),overview=bool(priority_words.search(title)),national=bool(national_words.search(title))))
+    elif get(r,'data_type') in ('gtfs-rt','gtfs_rt') and auth and prod:
+        # Only public, keyless HTTPS endpoints; separate position and prediction feeds.
+        entity=get(r,'entity_type').lower()
+        kind='url' if re.search(r'vehicle.?position',entity) else 'updates' if re.search(r'trip.?update',entity) else None
+        if not kind:continue
+        ids=refs(r);key=provider+'|'+region+'|'+','.join(sorted(ids))
+        groups=rtgroups.setdefault(key,[])
+        entry=next((x for x in groups if kind not in x),None)
+        if entry is None:
+            entry=dict(id='rt-'+fid,name=provider,region=region,city=city,bounds=bb,scheduleIds=ids,overview=bool(priority_words.search(provider+' '+name)))
+            groups.append(entry)
+        entry[kind]=prod
+        if re.search(r'vehicle.?position',entity) and re.search(r'trip.?update',entity):entry['url']=prod;entry['updates']=prod
+# Publisher endpoints for nationwide feeds, including Greyhound in the combined Flix feed.
+extras=[
+ ('mdb-11','Amtrak','https://content.amtrak.com/content/gtfs/GTFS.zip','https://www.amtrak.com/',True),
+ ('us-flix-greyhound','FlixBus / Greyhound','https://gtfs.gis.flix.tech/gtfs_generic_us.zip','https://www.transit.land/data/feeds/f-9-flixbus',True),
+]
+for fid,name,url,license,national in extras:
+    existing=next((x for x in feeds if x['id']==fid),None)
+    if existing:
+        existing['alternates']=list(dict.fromkeys([existing['url']]+existing['alternates']));existing['url']=url;existing['national']=True;existing['overview']=True
+    else:feeds.append(dict(id=fid,name=name,provider=name,region='United States',city='',bounds=[15,-180,75,-50],url=url,alternates=[],license=license,overview=True,national=national))
+for f in feeds:
+    if f['id']=='mdb-516':
+        f['alternates']=list(dict.fromkeys([f['url']]+f['alternates']));f['url']='https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip';f['overview']=True
+byid={f['id']:f for f in feeds}
+rt=[]
+for groups in rtgroups.values():
+    for x in groups:
+        bb=[byid[i]['bounds'] for i in x['scheduleIds'] if i in byid and byid[i]['bounds']]
+        if not x['bounds'] and bb:x['bounds']=[min(b[0] for b in bb),min(b[1] for b in bb),max(b[2] for b in bb),max(b[3] for b in bb)]
+        rt.append(x)
+write(root/'catalog.json',dict(updated=now.isoformat(),static=feeds,realtime=rt,source='Mobility Database and original publishers'))
+def convert(f):
+    # Spool large archives to disk instead of keeping the compressed archive in RAM.
+    with tempfile.TemporaryFile() as tmp:
+        req=urllib.request.Request(f['url'],headers={'User-Agent':'USA public transport timetable importer/1.0'})
+        with urllib.request.urlopen(req,timeout=45) as r:
+            total=0
+            while True:
+                chunk=r.read(1024*1024)
+                if not chunk:break
+                total+=len(chunk)
+                if total>120000000:raise ValueError('download exceeds 120 MB')
+                tmp.write(chunk)
+        tmp.seek(0)
+        with zipfile.ZipFile(tmp) as z:return convert_zip(f,z)
+def convert_zip(f,z):
+    if sum(x.file_size for x in z.infolist() if x.filename.rsplit('/',1)[-1] in ('agency.txt','routes.txt','stops.txt','trips.txt','stop_times.txt','calendar.txt','calendar_dates.txt'))>1800000000:raise ValueError('required tables exceed 1.8 GB')
+    names={x.rsplit('/',1)[-1]:x for x in z.namelist() if not x.endswith('/')}
+    def rows(n):
+        if n not in names:return iter(())
+        f=io.TextIOWrapper(z.open(names[n]),encoding='utf-8-sig',errors='replace',newline='')
+        first=f.readline()
+        if not first:return iter(())
+        delim=';' if first.count(';')>first.count(',') else ','
+        headers=[x.strip().strip('\ufeff').lower() for x in next(csv.reader([first],delimiter=delim))]
+        
+        return ({k:(v.strip() if isinstance(v,str) else v) for k,v in row.items()} for row in csv.DictReader(f,fieldnames=headers,delimiter=delim))
+    agencies=list(rows('agency.txt'));tz=next((x.get('agency_timezone') for x in agencies if x.get('agency_timezone')), 'America/New_York')
+    try:ZoneInfo(tz)
+    except Exception:raise ValueError('unknown agency timezone: '+tz)
+    masks=collections.defaultdict(int)
+    for r in rows('calendar.txt'):
+        for i,d in enumerate(days):
+            key=d.strftime('%Y%m%d')
+            a=(r.get('start_date') or '').strip().replace('-','');b=(r.get('end_date') or '').strip().replace('-','')
+            if re.fullmatch(r'\d{8}',a) and re.fullmatch(r'\d{8}',b) and a<=key<=b and (r.get(d.strftime('%A').lower()) or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+    for r in rows('calendar_dates.txt'):
+        for i,d in enumerate(days):
+            if (r.get('date') or '').strip().replace('-','')==d.strftime('%Y%m%d'):
+                if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+                elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
+    if not any(masks.values()):raise ValueError('no valid calendar for '+days[0].isoformat()+' to '+days[-1].isoformat())
+    an={a.get('agency_id',''):a.get('agency_name','') for a in agencies}
+    rr={};routes=[]
+    for r in rows('routes.txt'):
+        m=mode(r.get('route_type'))
+        if not m:continue
+        rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider']),r['route_id']])
+    # Retain foreign stops of Spain-touching international journeys. For the
+    # pan-European feed first identify trips with at least one Iberian stop.
+    international=False
+    ss={};stops=[];local_stops=set()
+    for s in rows('stops.txt'):
+        try:lat,lon=float(s['stop_lat']),float(s['stop_lon'])
+        except:continue
+        local=14<=lat<=85 and (-180<=lon<=-45 or 165<=lon<=180)
+        if not local:continue
+        ss[s['stop_id']]=len(stops)
+        if local:local_stops.add(len(stops))
+        stops.append([s.get('stop_name',''),round(lat,5),round(lon,5),s.get('platform_code',''),s['stop_id'],s.get('stop_timezone','')])
+    trips={}
+    for t in rows('trips.txt'):
+        mask=masks[t['service_id'].strip()]
+        if mask and t['route_id'] in rr:trips[t['trip_id']]=[rr[t['route_id']],mask,t.get('trip_headsign',''),[],t.get('trip_short_name','')]
+    for s in rows('stop_times.txt'):
+        t=trips.get(s['trip_id'])
+        if not t or s['stop_id'] not in ss:continue
+        a,b=secs(s.get('arrival_time','')),secs(s.get('departure_time',''))
+        if a is None:a=b
+        if b is None:b=a
+        if a is None or b is None:continue
+        t[3].append([int(s['stop_sequence']),ss[s['stop_id']],a,b])
+    # Deduplicate identical stop and relative time patterns; retain dated departures.
+    patterns=[];pidx={};departures=[];dedup=set()
+    freq=collections.defaultdict(list)
+    for row in rows('frequencies.txt'):
+        try:
+            a,b=secs(row['start_time']),secs(row['end_time']);step=int(row['headway_secs'])
+            if a is not None and b is not None and 30<=step<=86400 and 0<b-a<=172800:freq[row['trip_id']].append((a,b,step,row.get('exact_times','0')))
+        except (ValueError,TypeError,KeyError):continue
+    for tripid,(r,mask,head,seq,num) in trips.items():
+        if len(seq)<2 or (international and not any(s[1] in local_stops for s in seq)):continue
+        seq.sort();start=seq[0][2]
+        rel=tuple((s[1],s[2]-start,s[3]-start) for s in seq)
+        if any(s[1]>s[2] for s in rel) or any(rel[i][1]<rel[i-1][2] for i in range(1,len(rel))):continue
+        key=(r,head,rel)
+        if key not in pidx:pidx[key]=len(patterns);patterns.append([r,head,rel])
+        starts=[(start,False)] if tripid not in freq else [(x,exact!='1') for a,b,step,exact in freq[tripid] for x in range(a,b,step)]
+        for dt,approx in starts:
+            dep=(pidx[key],dt,mask,tripid,num,approx)
+            if dep not in dedup:dedup.add(dep);departures.append(dep)
+    if not departures or not stops:raise ValueError('no current scheduled services; stops='+str(len(stops))+' routes='+str(len(routes))+' trips='+str(len(trips))+' with times='+str(sum(bool(t[3]) for t in trips.values())))
+    if international:
+        used=sorted({s[0] for p in patterns for s in p[2]})
+        remap={s:i for i,s in enumerate(used)}
+        stops=[stops[s] for s in used]
+        patterns=[[r,head,[(remap[s],a,b) for s,a,b in seq]] for r,head,seq in patterns]
+    data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
+    blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
+    if len(blob)>55000000:raise ValueError('feed output exceeds 55 MB')
+    bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
+    packed=gzip.compress(blob,compresslevel=5,mtime=0)
+    return packed,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
+
+def task(f):
+    errors=[]
+    for url in list(dict.fromkeys([f['url']]+f['alternates'])):
+        try:return f,convert(dict(f,url=url)),None
+        except Exception as e:errors.append(str(e));print(f['id'],str(e)[:120],flush=True)
+    return f,None,' / '.join(errors)[:180]
+try:old=json.loads((root/'index.json').read_text())
+except Exception:old={}
+previous={x['id']:x for x in old.get('feeds',[])}
+today=now.astimezone(ZoneInfo('America/New_York')).date()
+data={}
+for f in feeds:
+    p=previous.get(f['id'],{})
+    if p.get('status')=='ok' and (root/(f['id']+'.json.gz')).exists() and p.get('through','')>=today.isoformat():
+        data[f['id']]=p
+    else:data[f['id']]=dict(f,status='pending',lastAttempt=p.get('lastAttempt',''))
+# Start with the nationwide operators, then cycle through states, prioritizing missing
+# feeds so a time-limited run continues with the remaining regions on its next run.
+retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
+def order(f):
+    old=previous.get(f['id'],{})
+    return (0 if f['national'] else 1,old.get('lastAttempt',''),0 if f['overview'] else 1,f['region'],f['id'])
+retry.sort(key=order)
+if retry:
+    groups=collections.defaultdict(collections.deque)
+    nationwide=[x for x in retry if x['national']]
+    for f in retry:
+        if not f['national']:groups[(previous.get(f['id'],{}).get('lastAttempt',''),f['region'])].append(f)
+    # oldest-attempt groups first, round-robin among states within each wave
+    dates=sorted({k[0] for k in groups})
+    queue=list(nationwide)
+    for date in dates:
+        rows=[groups[k] for k in sorted(groups) if k[0]==date]
+        while rows:
+            queue.extend(q.popleft() for q in rows);rows=[q for q in rows if q]
+else:queue=[]
+total=sum(x.get('bytes',0) for x in data.values() if x.get('status')=='ok')
+deadline=time.monotonic()+870
+def checkpoint():
+    write(root/'index.json',dict(updated=now.isoformat(),feeds=list(data.values()),source='Mobility Database and public GTFS publishers',catalogTotal=len(feeds)))
+def apply(f,result,error):
+    global total
+    if result:
+        blob,meta=result
+        oldsize=data[f['id']].get('bytes',0)
+        if total-oldsize+len(blob)<=250000000:
+            (root/(f['id']+'.json.gz')).write_bytes(blob)
+            total+=len(blob)-oldsize
+            data[f['id']]=dict(meta,lastAttempt=now.isoformat())
+            print('IMPORTED',f['id'],meta['trips'],len(blob),flush=True)
+        elif data[f['id']].get('status')!='ok':data[f['id']]=dict(f,status='pending',reason='current storage budget',lastAttempt=now.isoformat())
+    elif data[f['id']].get('status')!='ok':data[f['id']]=dict(f,status='unavailable',reason=error,lastAttempt=now.isoformat())
+    else:data[f['id']]['lastAttempt']=now.isoformat()
+checkpoint()
+with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+    todo=iter(queue);jobs={}
+    while len(jobs)<5:
+        f=next(todo,None)
+        if f is None:break
+        jobs[pool.submit(task,f)]=f
+    while jobs:
+        done,_=concurrent.futures.wait(jobs,return_when=concurrent.futures.FIRST_COMPLETED)
+        for job in done:
+            f=jobs.pop(job)
+            try:apply(*job.result())
+            except Exception as e:apply(f,None,str(e))
+            if time.monotonic()<deadline:
+                n=next(todo,None)
+                if n is not None:jobs[pool.submit(task,n)]=n
+        if len(jobs)%5==0:checkpoint()
+checkpoint()
+print('USA catalog',len(feeds),'GTFS schedules;',len(rt),'keyless realtime groups;',sum(x['status']=='ok' for x in data.values()),'usable cached feeds',flush=True)
