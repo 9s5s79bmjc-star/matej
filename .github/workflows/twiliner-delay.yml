@@ -26,11 +26,25 @@ jobs:
           sparse-checkout-cone-mode: false
       - run: python3 scripts/twiliner_delay.py --test
       - run: python3 scripts/twiliner_delay.py
-      - run: |
+      - name: Checkout independent live-data branch
+        uses: actions/checkout@v4
+        with:
+          ref: radar-live-data
+          path: _radar_live
+          fetch-depth: 1
+      - name: Publish live snapshot without rebuilding Pages
+        run: |
+          mkdir -p "_radar_live/."
+          cp "twiliner-delay.json" "_radar_live/twiliner-delay.json"
+          cd _radar_live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add twiliner-delay.json
+          git add "twiliner-delay.json"
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Update Twiliner GPS stop delay estimates"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          git commit -m "Refresh twiliner-delay.json on live-data branch"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin radar-live-data && git push origin HEAD:radar-live-data; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
+            sleep 3
+          done
+          exit 1

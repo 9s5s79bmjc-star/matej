@@ -24,11 +24,25 @@ jobs:
             scripts/toledo_arrivals.py
           sparse-checkout-cone-mode: false
       - run: python3 scripts/toledo_arrivals.py
-      - run: |
+      - name: Checkout independent live-data branch
+        uses: actions/checkout@v4
+        with:
+          ref: radar-live-data
+          path: _radar_live
+          fetch-depth: 1
+      - name: Publish live snapshot without rebuilding Pages
+        run: |
+          mkdir -p "_radar_live/toledo-data"
+          cp "toledo-data/realtime.json" "_radar_live/toledo-data/realtime.json"
+          cd _radar_live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add toledo-data/realtime.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Update public Toledo arrival snapshot"
-          git pull --rebase
-          git push
+          git add "toledo-data/realtime.json"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh toledo-data/realtime.json on live-data branch"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin radar-live-data && git push origin HEAD:radar-live-data; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
+            sleep 3
+          done
+          exit 1

@@ -225,7 +225,7 @@ function timetableTime(sec,start,blank=false){
 function plannedClock(sec,start){return clock(sec)+(dayFmt.format(new Date(sec*1000))!==dayFmt.format(new Date(start*1000))?' · '+dateFmt.format(new Date(sec*1000)):'');}
 // Public operator board snapshots are generated server-side; cross-origin
 // requests from GitHub Pages to the operator are rejected by the operator.
-const DELAY_URL='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/regiojet-bus/delays.json';
+const DELAY_URL='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/radar-live-data/regiojet-bus/delays.json';
 const DELAY_MAX_AGE=35*60;
 let delayIndex=new Map(),delaySnapshot=null;
 function freshObservation(stamp,now){return Number.isFinite(stamp)&&stamp>=now-DELAY_MAX_AGE&&stamp<=now+120;}
@@ -262,7 +262,7 @@ let delayBusy=false;
 async function refreshDelays(){
  if(delayBusy||document.hidden)return;delayBusy=true;
  try{
-  for(const url of [DELAY_URL,'./regiojet-bus/delays.json']){
+  for(const url of [DELAY_URL+'?t='+Math.floor(Date.now()/60000),'https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/regiojet-bus/delays.json','./regiojet-bus/delays.json']){
    try{
     const r=await fetch(url+'?t='+Math.floor(Date.now()/60000),{cache:'no-store',signal:AbortSignal.timeout(12000)});
     if(!r.ok)continue;

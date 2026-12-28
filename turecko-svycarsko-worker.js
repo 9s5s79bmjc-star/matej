@@ -83,7 +83,7 @@ async function twRead(){
   if(twGpsBusy||Date.now()-twGpsLast<120000)return;
   twGpsBusy=true;twGpsLast=Date.now();
   try{
-    let data=null;for(const url of ['https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/twiliner-delay.json','./twiliner-delay.json']){
+    let data=null;for(const url of ['https://raw.githubusercontent.com/9s5s79bmjc-star/matej/radar-live-data/twiliner-delay.json?t='+Math.floor(Date.now()/60000),'https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/twiliner-delay.json','./twiliner-delay.json']){
       try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!r.ok)continue;const j=await r.json();if(Array.isArray(j.estimates)){data=j.estimates;break}}catch(e){}
     }
     const next=new Map(),now=Date.now()/1000;
