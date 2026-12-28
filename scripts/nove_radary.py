@@ -23,19 +23,43 @@ def import_one(code,cfg,source):
     cutoff=today-dt.timedelta(days=2)
     first,latest=None,None
     try:
-        req=urllib.request.Request(url,headers={"User-Agent":"Matej public timetable radar (https://github.com/9s5s79bmjc-star/matej)"})
-        data=tempfile.SpooledTemporaryFile(max_size=10_000_000)
-        digest=hashlib.sha256();size=0;limit=cfg.get("maxZip",110_000_000)
-        with urllib.request.urlopen(req,timeout=90) as r:
-            modified=r.headers.get("Last-Modified")
-            while True:
-                block=r.read(1024*1024)
-                if not block:break
-                size+=len(block)
-                if size>limit:raise ValueError("ZIP přesahuje bezpečný limit")
-                data.write(block);digest.update(block)
-        data.seek(0)
-        sha=digest.hexdigest()
+        limit=cfg.get("maxZip",110_000_000)
+        # Oman: retry the previous official Mwasalat distribution endpoint only
+        # when the primary endpoint cannot provide a valid ZIP. Do not revive
+        # an archive of unknown age; the GTFS calendar below must also be valid.
+        candidates=[url]
+        if code=="om" and sid=="mwasalat":
+            candidates.append("https://app.mwasalat.om/tmsp/data/gtfs/gtfs.zip")
+        errors=[]
+        for candidate in candidates:
+            data=tempfile.SpooledTemporaryFile(max_size=10_000_000)
+            try:
+                req=urllib.request.Request(candidate,headers={"User-Agent":"Matej public timetable radar (https://github.com/9s5s79bmjc-star/matej)"})
+                digest=hashlib.sha256();size=0
+                with urllib.request.urlopen(req,timeout=45 if len(candidates)>1 else 90) as response:
+                    modified=response.headers.get("Last-Modified")
+                    if candidate!=url:
+                        from email.utils import parsedate_to_datetime
+                        stamp=parsedate_to_datetime(modified) if modified else None
+                        if stamp is None or stamp.tzinfo is None or not dt.timedelta(0)<=dt.datetime.now(dt.timezone.utc)-stamp<=dt.timedelta(days=45):
+                            raise ValueError("Záložní GTFS nemá potvrzenou nedávnou aktualizaci")
+                    while True:
+                        block=response.read(1024*1024)
+                        if not block:break
+                        size+=len(block)
+                        if size>limit:raise ValueError("ZIP přesahuje bezpečný limit")
+                        data.write(block);digest.update(block)
+                data.seek(0)
+                if not zipfile.is_zipfile(data):raise ValueError("Zdroj nevrátil platný ZIP")
+                data.seek(0)
+                sha=digest.hexdigest()
+                url=candidate
+                break
+            except Exception as e:
+                data.close()
+                errors.append(str(e))
+        else:
+            raise ValueError("; ".join(errors))
         if meta.exists() and file.exists():
             old=json.loads(meta.read_text())
             if old.get("sha256")==sha and old.get("status")=="ok":return old
