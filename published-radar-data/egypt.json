@@ -1,1 +1,5055 @@
-{"title":"🇪🇬 Radar Egypta","tz":"Africa/Cairo","center":[26.7,30,6],"slug":"egypt-radar","summary":"Lůžkové vlaky Abela, ověřené dálkové autobusy.","verified":"2026-12-28","services":[{"id":"egypt-2","operator":"Abela Trains Services Egypt","mode":"sleeper","name":"Night sleeper 86 · Bashteel → Aswan","stops":[["Bashteel",30.078,31.183,1185],["Giza",30.013,31.208,1215],["Asyut",27.18,31.185,1505],["Sohag",26.557,31.694,1600],["Nag Hammadi",26.05,32.24,1680],["Qena",26.16,32.72,1735],["Qus",25.914,32.763,1770],["Luxor",25.69,32.64,1810],["Esna",25.293,32.556,1854],["Edfu",24.98,32.88,1903],["Kalabsha",null,null,1942],["Kom Ombo",24.476,32.951,1960],["Daraw",24.41,32.92,1975],["Aswan",24.09,32.9,2005]],"source":"https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf","booking":"https://sleep.abelatrains.com/","from":"2026-12-28","to":"2027-01-31","days":[0,1,2,3,4,5,6],"dates":[],"note":"Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."},{"id":"egypt-3","operator":"Abela Trains Services Egypt","mode":"sleeper","name":"Night sleeper 82 · Bashteel → Aswan","stops":[["Bashteel",30.078,31.183,1270],["Giza",30.013,31.208,1300],["Asyut",27.18,31.185,1585],["Sohag",26.557,31.694,1685],["Girga",26.34,31.891,1715],["Nag Hammadi",26.05,32.24,1780],["Qena",26.16,32.72,1840],["Luxor",25.69,32.64,1910],["Esna",25.293,32.556,1956],["Edfu",24.98,32.88,2011],["Kalabsha",null,null,2050],["Kom Ombo",24.476,32.951,2070],["Aswan",24.09,32.9,2110]],"source":"https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf","booking":"https://sleep.abelatrains.com/","from":"2026-12-28","to":"2027-01-31","days":[0,1,2,3,4,5,6],"dates":[],"note":"Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."},{"id":"egypt-4","operator":"Abela Trains Services Egypt","mode":"sleeper","name":"Night sleeper 1086 · Bashteel → Aswan","stops":[["Bashteel",30.078,31.183,1160],["Giza",30.013,31.208,1200],["Asyut",27.18,31.185,1495],["Sohag",26.557,31.694,1580],["Girga",26.34,31.891,1610],["Nag Hammadi",26.05,32.24,1665],["Qena",26.16,32.72,1715],["Luxor",25.69,32.64,1775],["Esna",25.293,32.556,1815],["Edfu",24.98,32.88,1865],["Kalabsha",null,null,1900],["Kom Ombo",24.476,32.951,1920],["Aswan",24.09,32.9,1955]],"source":"https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf","booking":"https://sleep.abelatrains.com/","from":"2026-12-28","to":"2027-01-31","days":[0,1,2,3,4,5,6],"dates":[],"note":"Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."},{"id":"egypt-5","operator":"Abela Trains Services Egypt","mode":"sleeper","name":"Night sleeper 1088 · Alexandria → Aswan","stops":[["Alexandria",31.2,29.9,1160],["Sidi Gaber",31.218,29.942,1173],["Cairo",30.044,31.236,1340],["Bashteel",30.078,31.183,1356],["Giza",30.013,31.208,1370],["Asyut",27.18,31.185,1685],["Sohag",26.557,31.694,1790],["Qena",26.16,32.72,1915],["Luxor",25.69,32.64,1980],["Edfu",24.98,32.88,2070],["Kom Ombo",24.476,32.951,2119],["Aswan",24.09,32.9,2160]],"source":"https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf","booking":"https://sleep.abelatrains.com/","from":"2026-12-28","to":"2027-01-31","days":[0,4],"dates":[],"note":"Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."},{"id":"egypt-6","operator":"Abela Trains Services Egypt","mode":"sleeper","name":"Night sleeper 87 · Aswan → Bashteel","stops":[["Aswan",24.09,32.9,1035],["Daraw",24.41,32.92,1069],["Kom Ombo",24.476,32.951,1081],["Kalabsha",null,null,1098],["Edfu",24.98,32.88,1135],["Esna",25.293,32.556,1181],["Luxor",25.69,32.64,1235],["Qus",25.914,32.763,1264],["Qena",26.16,32.72,1295],["Nag Hammadi",26.05,32.24,1349],["Sohag",26.557,31.694,1430],["Asyut",27.18,31.185,1515],["Giza",30.013,31.208,1805],["Bashteel",30.078,31.183,1825]],"source":"https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf","booking":"https://sleep.abelatrains.com/","from":"2026-12-28","to":"2027-01-31","days":[0,1,2,3,4,5,6],"dates":[],"note":"Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."},{"id":"egypt-7","operator":"Abela Trains Services Egypt","mode":"sleeper","name":"Night sleeper 83 · Aswan → Bashteel","stops":[["Aswan",24.09,32.9,980],["Kom Ombo",24.476,32.951,1025],["Kalabsha",null,null,1043],["Edfu",24.98,32.88,1083],["Esna",25.293,32.556,1133],["Luxor",25.69,32.64,1185],["Qena",26.16,32.72,1240],["Nag Hammadi",26.05,32.24,1295],["Girga",26.34,31.891,1343],["Sohag",26.557,31.694,1375],["Asyut",27.18,31.185,1460],["Giza",30.013,31.208,1750],["Bashteel",30.078,31.183,1770]],"source":"https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf","booking":"https://sleep.abelatrains.com/","from":"2026-12-28","to":"2027-01-31","days":[0,1,2,3,4,5,6],"dates":[],"note":"Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."},{"id":"egypt-8","operator":"Abela Trains Services Egypt","mode":"sleeper","name":"Night sleeper 1087 · Aswan → Bashteel","stops":[["Aswan",24.09,32.9,1215],["Kom Ombo",24.476,32.951,1252],["Kalabsha",null,null,1269],["Edfu",24.98,32.88,1304],["Esna",25.293,32.556,1383],["Luxor",25.69,32.64,1395],["Qena",26.16,32.72,1460],["Nag Hammadi",26.05,32.24,1511],["Girga",26.34,31.891,1561],["Sohag",26.557,31.694,1590],["Asyut",27.18,31.185,1675],["Giza",30.013,31.208,1990],["Bashteel",30.078,31.183,2020]],"source":"https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf","booking":"https://sleep.abelatrains.com/","from":"2026-12-28","to":"2027-01-31","days":[0,1,2,3,4,5,6],"dates":[],"note":"Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."},{"id":"egypt-bus-7","operator":"GO Bus","mode":"bus","name":"Cairo → Sharm El-Sheikh","stops":[["Cairo NasrCity Station",30.044,31.236,556],["Sharm El-Sheikh Go bus station",27.915,34.33,976]],"source":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","booking":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-8","operator":"GO Bus","mode":"bus","name":"Cairo → Sharm El-Sheikh","stops":[["Cairo Abdel Moniem Ryiad",30.044,31.236,570],["Sharm El-Sheikh Go bus station",27.915,34.33,990]],"source":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","booking":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-9","operator":"GO Bus","mode":"bus","name":"Cairo → Sharm El-Sheikh","stops":[["Cairo NasrCity Station",30.044,31.236,615],["Sharm El-Sheikh Go bus station",27.915,34.33,1035]],"source":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","booking":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-10","operator":"GO Bus","mode":"bus","name":"Cairo → Sharm El-Sheikh","stops":[["Giza Mourad",30.044,31.236,630],["Sharm El-Sheikh Go bus station",27.915,34.33,1050]],"source":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","booking":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-11","operator":"GO Bus","mode":"bus","name":"Cairo → Sharm El-Sheikh","stops":[["Cairo Abdel Moniem Ryiad",30.044,31.236,660],["Sharm El-Sheikh Go bus station",27.915,34.33,1080]],"source":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","booking":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-12","operator":"Super Jet","mode":"bus","name":"Cairo → Sharm El-Sheikh","stops":[["Giza Mourad",30.044,31.236,60],["Sharm El Sheikh El Roysat",27.915,34.33,435]],"source":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","booking":"https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","from":"2026-12-28","to":"2026-12-28","days":[],"dates":["2026-12-28"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-13","operator":"GO Bus","mode":"bus","name":"Cairo → Sharm El-Sheikh","stops":[["Cairo NasrCity Station",30.044,31.236,270],["Sharm El-Sheikh Go bus station",27.915,34.33,690]],"source":"https://www.busbud.com/en-ca/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","booking":"https://www.busbud.com/en-ca/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf","from":"2026-12-28","to":"2026-12-28","days":[],"dates":["2026-12-28"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-14","operator":"Bluebus","mode":"bus","name":"Hurghada → Cairo","stops":[["El Nasr Street",27.257,33.812,690],["Sekka Club - Giza\\Cairo",30.044,31.236,1110]],"source":"https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv","booking":"https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-15","operator":"Bluebus","mode":"bus","name":"Hurghada → Cairo","stops":[["Watanya-HRG",27.257,33.812,990],["Mehawar ElMoshier - Giza\\Cairo",30.044,31.236,1320]],"source":"https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv","booking":"https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-16","operator":"GO Bus","mode":"bus","name":"Hurghada → Cairo","stops":[["Hurghada Hurghada, El-Nasr, الدهار، Hurghada 1, Red Sea Governorate, Egypt, Hurghada",27.257,33.812,570],["Cairo NasrCity Station",30.044,31.236,990]],"source":"https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv","booking":"https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."},{"id":"egypt-bus-17","operator":"Blue Bus","mode":"bus","name":"Hurghada → Cairo","stops":[["Hurghada El Nasr Street",27.257,33.812,690],["New Ramses - Giza\\Cairo",30.044,31.236,1140]],"source":"https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv","booking":"https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv","from":"2026-12-27","to":"2026-12-27","days":[],"dates":["2026-12-27"],"note":"Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."}]}
+{
+  "title": "🇪🇬 Radar Egypta",
+  "tz": "Africa/Cairo",
+  "center": [
+    26.7,
+    30,
+    6
+  ],
+  "slug": "egypt-radar",
+  "summary": "Lůžkové vlaky Abela, ověřené dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace.",
+  "verified": "2026-12-28",
+  "services": [
+    {
+      "id": "egypt-2",
+      "operator": "Abela Trains Services Egypt",
+      "mode": "sleeper",
+      "name": "Night sleeper 86 · Bashteel → Aswan",
+      "stops": [
+        [
+          "Bashteel",
+          30.078,
+          31.183,
+          1185
+        ],
+        [
+          "Giza",
+          30.013,
+          31.208,
+          1215
+        ],
+        [
+          "Asyut",
+          27.18,
+          31.185,
+          1505
+        ],
+        [
+          "Sohag",
+          26.557,
+          31.694,
+          1600
+        ],
+        [
+          "Nag Hammadi",
+          26.05,
+          32.24,
+          1680
+        ],
+        [
+          "Qena",
+          26.16,
+          32.72,
+          1735
+        ],
+        [
+          "Qus",
+          25.914,
+          32.763,
+          1770
+        ],
+        [
+          "Luxor",
+          25.69,
+          32.64,
+          1810
+        ],
+        [
+          "Esna",
+          25.293,
+          32.556,
+          1854
+        ],
+        [
+          "Edfu",
+          24.98,
+          32.88,
+          1903
+        ],
+        [
+          "Kalabsha",
+          null,
+          null,
+          1942
+        ],
+        [
+          "Kom Ombo",
+          24.476,
+          32.951,
+          1960
+        ],
+        [
+          "Daraw",
+          24.41,
+          32.92,
+          1975
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2005
+        ]
+      ],
+      "source": "https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."
+    },
+    {
+      "id": "egypt-3",
+      "operator": "Abela Trains Services Egypt",
+      "mode": "sleeper",
+      "name": "Night sleeper 82 · Bashteel → Aswan",
+      "stops": [
+        [
+          "Bashteel",
+          30.078,
+          31.183,
+          1270
+        ],
+        [
+          "Giza",
+          30.013,
+          31.208,
+          1300
+        ],
+        [
+          "Asyut",
+          27.18,
+          31.185,
+          1585
+        ],
+        [
+          "Sohag",
+          26.557,
+          31.694,
+          1685
+        ],
+        [
+          "Girga",
+          26.34,
+          31.891,
+          1715
+        ],
+        [
+          "Nag Hammadi",
+          26.05,
+          32.24,
+          1780
+        ],
+        [
+          "Qena",
+          26.16,
+          32.72,
+          1840
+        ],
+        [
+          "Luxor",
+          25.69,
+          32.64,
+          1910
+        ],
+        [
+          "Esna",
+          25.293,
+          32.556,
+          1956
+        ],
+        [
+          "Edfu",
+          24.98,
+          32.88,
+          2011
+        ],
+        [
+          "Kalabsha",
+          null,
+          null,
+          2050
+        ],
+        [
+          "Kom Ombo",
+          24.476,
+          32.951,
+          2070
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2110
+        ]
+      ],
+      "source": "https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."
+    },
+    {
+      "id": "egypt-4",
+      "operator": "Abela Trains Services Egypt",
+      "mode": "sleeper",
+      "name": "Night sleeper 1086 · Bashteel → Aswan",
+      "stops": [
+        [
+          "Bashteel",
+          30.078,
+          31.183,
+          1160
+        ],
+        [
+          "Giza",
+          30.013,
+          31.208,
+          1200
+        ],
+        [
+          "Asyut",
+          27.18,
+          31.185,
+          1495
+        ],
+        [
+          "Sohag",
+          26.557,
+          31.694,
+          1580
+        ],
+        [
+          "Girga",
+          26.34,
+          31.891,
+          1610
+        ],
+        [
+          "Nag Hammadi",
+          26.05,
+          32.24,
+          1665
+        ],
+        [
+          "Qena",
+          26.16,
+          32.72,
+          1715
+        ],
+        [
+          "Luxor",
+          25.69,
+          32.64,
+          1775
+        ],
+        [
+          "Esna",
+          25.293,
+          32.556,
+          1815
+        ],
+        [
+          "Edfu",
+          24.98,
+          32.88,
+          1865
+        ],
+        [
+          "Kalabsha",
+          null,
+          null,
+          1900
+        ],
+        [
+          "Kom Ombo",
+          24.476,
+          32.951,
+          1920
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1955
+        ]
+      ],
+      "source": "https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."
+    },
+    {
+      "id": "egypt-5",
+      "operator": "Abela Trains Services Egypt",
+      "mode": "sleeper",
+      "name": "Night sleeper 1088 · Alexandria → Aswan",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1160
+        ],
+        [
+          "Sidi Gaber",
+          31.218,
+          29.942,
+          1173
+        ],
+        [
+          "Cairo",
+          30.044,
+          31.236,
+          1340
+        ],
+        [
+          "Bashteel",
+          30.078,
+          31.183,
+          1356
+        ],
+        [
+          "Giza",
+          30.013,
+          31.208,
+          1370
+        ],
+        [
+          "Asyut",
+          27.18,
+          31.185,
+          1685
+        ],
+        [
+          "Sohag",
+          26.557,
+          31.694,
+          1790
+        ],
+        [
+          "Qena",
+          26.16,
+          32.72,
+          1915
+        ],
+        [
+          "Luxor",
+          25.69,
+          32.64,
+          1980
+        ],
+        [
+          "Edfu",
+          24.98,
+          32.88,
+          2070
+        ],
+        [
+          "Kom Ombo",
+          24.476,
+          32.951,
+          2119
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2160
+        ]
+      ],
+      "source": "https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        4
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."
+    },
+    {
+      "id": "egypt-6",
+      "operator": "Abela Trains Services Egypt",
+      "mode": "sleeper",
+      "name": "Night sleeper 87 · Aswan → Bashteel",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1035
+        ],
+        [
+          "Daraw",
+          24.41,
+          32.92,
+          1069
+        ],
+        [
+          "Kom Ombo",
+          24.476,
+          32.951,
+          1081
+        ],
+        [
+          "Kalabsha",
+          null,
+          null,
+          1098
+        ],
+        [
+          "Edfu",
+          24.98,
+          32.88,
+          1135
+        ],
+        [
+          "Esna",
+          25.293,
+          32.556,
+          1181
+        ],
+        [
+          "Luxor",
+          25.69,
+          32.64,
+          1235
+        ],
+        [
+          "Qus",
+          25.914,
+          32.763,
+          1264
+        ],
+        [
+          "Qena",
+          26.16,
+          32.72,
+          1295
+        ],
+        [
+          "Nag Hammadi",
+          26.05,
+          32.24,
+          1349
+        ],
+        [
+          "Sohag",
+          26.557,
+          31.694,
+          1430
+        ],
+        [
+          "Asyut",
+          27.18,
+          31.185,
+          1515
+        ],
+        [
+          "Giza",
+          30.013,
+          31.208,
+          1805
+        ],
+        [
+          "Bashteel",
+          30.078,
+          31.183,
+          1825
+        ]
+      ],
+      "source": "https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."
+    },
+    {
+      "id": "egypt-7",
+      "operator": "Abela Trains Services Egypt",
+      "mode": "sleeper",
+      "name": "Night sleeper 83 · Aswan → Bashteel",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          980
+        ],
+        [
+          "Kom Ombo",
+          24.476,
+          32.951,
+          1025
+        ],
+        [
+          "Kalabsha",
+          null,
+          null,
+          1043
+        ],
+        [
+          "Edfu",
+          24.98,
+          32.88,
+          1083
+        ],
+        [
+          "Esna",
+          25.293,
+          32.556,
+          1133
+        ],
+        [
+          "Luxor",
+          25.69,
+          32.64,
+          1185
+        ],
+        [
+          "Qena",
+          26.16,
+          32.72,
+          1240
+        ],
+        [
+          "Nag Hammadi",
+          26.05,
+          32.24,
+          1295
+        ],
+        [
+          "Girga",
+          26.34,
+          31.891,
+          1343
+        ],
+        [
+          "Sohag",
+          26.557,
+          31.694,
+          1375
+        ],
+        [
+          "Asyut",
+          27.18,
+          31.185,
+          1460
+        ],
+        [
+          "Giza",
+          30.013,
+          31.208,
+          1750
+        ],
+        [
+          "Bashteel",
+          30.078,
+          31.183,
+          1770
+        ]
+      ],
+      "source": "https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."
+    },
+    {
+      "id": "egypt-8",
+      "operator": "Abela Trains Services Egypt",
+      "mode": "sleeper",
+      "name": "Night sleeper 1087 · Aswan → Bashteel",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1215
+        ],
+        [
+          "Kom Ombo",
+          24.476,
+          32.951,
+          1252
+        ],
+        [
+          "Kalabsha",
+          null,
+          null,
+          1269
+        ],
+        [
+          "Edfu",
+          24.98,
+          32.88,
+          1304
+        ],
+        [
+          "Esna",
+          25.293,
+          32.556,
+          1383
+        ],
+        [
+          "Luxor",
+          25.69,
+          32.64,
+          1395
+        ],
+        [
+          "Qena",
+          26.16,
+          32.72,
+          1460
+        ],
+        [
+          "Nag Hammadi",
+          26.05,
+          32.24,
+          1511
+        ],
+        [
+          "Girga",
+          26.34,
+          31.891,
+          1561
+        ],
+        [
+          "Sohag",
+          26.557,
+          31.694,
+          1590
+        ],
+        [
+          "Asyut",
+          27.18,
+          31.185,
+          1675
+        ],
+        [
+          "Giza",
+          30.013,
+          31.208,
+          1990
+        ],
+        [
+          "Bashteel",
+          30.078,
+          31.183,
+          2020
+        ]
+      ],
+      "source": "https://sleep.abelatrains.com/files/train_price_list_and_statins_new2.pdf",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád. Orientační body měst a zastávek; bez GPS, živého zpoždění a ověření volných míst."
+    },
+    {
+      "id": "egypt-bus-7",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.044,
+          31.236,
+          556
+        ],
+        [
+          "Sharm El-Sheikh Go bus station",
+          27.915,
+          34.33,
+          976
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-8",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Cairo Abdel Moniem Ryiad",
+          30.044,
+          31.236,
+          570
+        ],
+        [
+          "Sharm El-Sheikh Go bus station",
+          27.915,
+          34.33,
+          990
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-9",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.044,
+          31.236,
+          615
+        ],
+        [
+          "Sharm El-Sheikh Go bus station",
+          27.915,
+          34.33,
+          1035
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-10",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.044,
+          31.236,
+          630
+        ],
+        [
+          "Sharm El-Sheikh Go bus station",
+          27.915,
+          34.33,
+          1050
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-11",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Cairo Abdel Moniem Ryiad",
+          30.044,
+          31.236,
+          660
+        ],
+        [
+          "Sharm El-Sheikh Go bus station",
+          27.915,
+          34.33,
+          1080
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-12",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Giza Mourad",
+          30.044,
+          31.236,
+          60
+        ],
+        [
+          "Sharm El Sheikh El Roysat",
+          27.915,
+          34.33,
+          435
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-13",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Sharm El-Sheikh",
+      "stops": [
+        [
+          "Cairo NasrCity Station",
+          30.044,
+          31.236,
+          270
+        ],
+        [
+          "Sharm El-Sheikh Go bus station",
+          27.915,
+          34.33,
+          690
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "booking": "https://www.busbud.com/en-ca/bus-cairo-sharm-el-sheikh/r/stq4yv-subrjf",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-14",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "El Nasr Street",
+          27.257,
+          33.812,
+          690
+        ],
+        [
+          "Sekka Club - Giza\\Cairo",
+          30.044,
+          31.236,
+          1110
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-15",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Watanya-HRG",
+          27.257,
+          33.812,
+          990
+        ],
+        [
+          "Mehawar ElMoshier - Giza\\Cairo",
+          30.044,
+          31.236,
+          1320
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-16",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada Hurghada, El-Nasr, الدهار، Hurghada 1, Red Sea Governorate, Egypt, Hurghada",
+          27.257,
+          33.812,
+          570
+        ],
+        [
+          "Cairo NasrCity Station",
+          30.044,
+          31.236,
+          990
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-bus-17",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada El Nasr Street",
+          27.257,
+          33.812,
+          690
+        ],
+        [
+          "New Ramses - Giza\\Cairo",
+          30.044,
+          31.236,
+          1140
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ie/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní veřejně zveřejněná nabídka na uvedený den. Poloha orientační, mezi městy, nikoli GPS. Kapacita a zpoždění neověřeny."
+    },
+    {
+      "id": "egypt-x-18",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          140
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          390
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-19",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1108 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          185
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          415
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-20",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1 · Russian · Shobra Khemah → Alexandria",
+      "stops": [
+        [
+          "Shobra Khemah",
+          30.13,
+          31.245,
+          195
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          405
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-21",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 129 · Russian · Tanta → Alexandria",
+      "stops": [
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          240
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          365
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-22",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 119 · Russian · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          300
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          585
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-23",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1904 · VIP · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          300
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          500
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-24",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3 · Russian · Tanta → Alexandria",
+      "stops": [
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          300
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          430
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-25",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 8 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          310
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          555
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-26",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 902 · Spanish AC · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          360
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          565
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-27",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 903 · Spanish AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          360
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          570
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-28",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 4 · Russian · Tanta → Shobra Khemah",
+      "stops": [
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          380
+        ],
+        [
+          "Shobra Khemah",
+          30.13,
+          31.245,
+          460
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-29",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 7 · Russian · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          380
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          615
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-30",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1131 · Russian AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          420
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          595
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-31",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2022 · Talgo · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          420
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          575
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-32",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 906 · VIP · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          435
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          585
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-33",
+      "operator": "Egyptian National Railways",
+      "mode": "sleeper",
+      "name": "Train 1083 · Sleeper + Abu El Hol · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          440
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          605
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-34",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 14 · Russian AC · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          480
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          660
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-35",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2025 · Talgo · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          480
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          630
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-36",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 901 · VIP · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          490
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          675
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-37",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 900 · French AC · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          495
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          680
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-38",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 905 · VIP + Premium · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          540
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          690
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-39",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3024 · Russian AC · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          555
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          730
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-40",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1212 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          565
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          815
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-41",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 910 · Abu El Hol · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          600
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          760
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-42",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 911 · VIP · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          600
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          785
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-43",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1211 · Russian · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          610
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          865
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-44",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 132 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          620
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          860
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-45",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 912 · Spanish AC · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          660
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          835
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-46",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 913 · Spanish AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          720
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          890
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-47",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 15 · Russian · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          735
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          960
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-48",
+      "operator": "Egyptian National Railways",
+      "mode": "sleeper",
+      "name": "Train 1082 · Sleeper + Abu El Hol · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          750
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          925
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-49",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 914 · VIP · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          780
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          980
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-50",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 18 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          790
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1035
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-51",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1203 · Russian · Shobra Khemah → Alexandria",
+      "stops": [
+        [
+          "Shobra Khemah",
+          30.13,
+          31.245,
+          815
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1030
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-52",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2023 · Talgo · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          840
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          990
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-53",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2024 · Talgo · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          840
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          990
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-54",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 919 · Spanish AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          865
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1085
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-55",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 24 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          870
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1120
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-56",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 916 · VIP + Premium · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          900
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1050
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-57",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 917 · VIP · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          900
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1050
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-58",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 915 · French AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          910
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1095
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-59",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 21 · Russian · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          925
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1155
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-60",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 922 · VIP · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          930
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1130
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-61",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 923 · Spanish AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          960
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1165
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-62",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 23 · Russian · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          990
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1250
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-63",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3023 · Russian AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1020
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1195
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-64",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 118 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1030
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1340
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-65",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 921 · Spanish AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1080
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1235
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-66",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 32 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1100
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1345
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-67",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2026 · Talgo · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1130
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1280
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-68",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2027 · Talgo · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1140
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1290
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-69",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 928 · Spanish AC · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1140
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1310
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-70",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3009 · Russian AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1150
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1315
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-71",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1130 · Russian AC · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1170
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1335
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-72",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 931 · VIP · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1215
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1415
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-73",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 28 · Russian · Alexandria → Cairo",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1220
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1455
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-74",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 31 · Russian · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1230
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1455
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-75",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 128 · Russian · Alexandria → Tanta",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1245
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1370
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-76",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 17 · Russian AC · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1280
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1465
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-77",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 29 · Russian · Cairo → Alexandria",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1290
+        ],
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1535
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-78",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 36 · Russian · Alexandria → Tanta",
+      "stops": [
+        [
+          "Alexandria",
+          31.2,
+          29.9,
+          1355
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1495
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-79",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 925 · VIP · Cairo → Tanta",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1360
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1435
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-80",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 35 · Russian · Cairo → Tanta",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1390
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1500
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/alexandria?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-81",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1010 · Russian AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          5
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          860
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-82",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1902 · Spanish AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          20
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          800
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-83",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3006 · Russian AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          50
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          810
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-84",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 980 · VIP · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          480
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1345
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-85",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3008 · Russian AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          520
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1355
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-86",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 80 · Russian · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          540
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1565
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-87",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1004 · Russian AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          570
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1390
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-88",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2010 · VIP + Premium · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          600
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1375
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-89",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 982 · VIP · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          720
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1585
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-90",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 164 · Russian · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          930
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1900
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-91",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2006 · Abu El Hol · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1035
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1800
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-92",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2012 · Russian AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1050
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1820
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-93",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 188 · Russian · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1080
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2085
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-94",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1014 · Russian · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1115
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1955
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-95",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2030 · Talgo · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1140
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1840
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-96",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 988 · Russian AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1150
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1910
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-97",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1012 · Russian AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1220
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2115
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-98",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2014 · Abu El Hol · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1260
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2020
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-99",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 88 · Spanish AC · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1285
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2130
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-100",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 90 · Russian · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1330
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2315
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-101",
+      "operator": "Egyptian National Railways",
+      "mode": "sleeper",
+      "name": "Train 1092 · Sleeper + Premium · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1360
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2095
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        1,
+        3,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-102",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2008 · VIP · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1380
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2145
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-103",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1008 · Russian · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1395
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2190
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-104",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 996 · VIP + Premium · Cairo → Aswan",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1405
+        ],
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          2250
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/aswan?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-105",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 833 · Russian · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          10
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1030
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-106",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3025 · Russian AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          250
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1005
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-107",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 81 · Russian AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          270
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1280
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-108",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2011 · VIP + Premium · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          315
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1085
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-109",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 981 · VIP · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          330
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1180
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-110",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 983 · VIP · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          450
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1305
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-111",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3007 · Russian AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          600
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1355
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-112",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 163 · Russian · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          750
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1665
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-113",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1013 · Russian · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          810
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1680
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-114",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2013 · Russian AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          845
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1630
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-115",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2007 · Abu El Hol · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          915
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1690
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-116",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2015 · Abu El Hol · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          960
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1705
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-117",
+      "operator": "Egyptian National Railways",
+      "mode": "sleeper",
+      "name": "Train 1091 · Sleeper + Premium · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1010
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1730
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        2,
+        4
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-118",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1903 · Russian AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1020
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1795
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-119",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1015 · Russian · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1050
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1920
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-120",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2009 · VIP · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1090
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1840
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-121",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 2031 · Talgo · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1140
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1865
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-122",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1009 · Russian AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1160
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1930
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-123",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 187 · Russian · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1171
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          2130
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-124",
+      "operator": "Egyptian National Railways",
+      "mode": "sleeper",
+      "name": "Train 1089 · Sleeper + Abu El Hol · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1180
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1955
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://sleep.abelatrains.com/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        1,
+        5
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-125",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 997 · VIP + Premium · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1245
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          2035
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-126",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 89 · Spanish AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1265
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          2105
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-127",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 989 · Spanish AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1380
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          2140
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-128",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1011 · Russian AC · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1400
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          2240
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-129",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 91 · Russian · Aswan → Cairo",
+      "stops": [
+        [
+          "Aswan",
+          24.09,
+          32.9,
+          1410
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          2335
+        ]
+      ],
+      "source": "https://egypttrains.com/aswan/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+    },
+    {
+      "id": "egypt-x-130",
+      "operator": "Arab Bridge Maritime",
+      "mode": "ferry",
+      "name": "Nuweiba Port → Aqaba Port",
+      "stops": [
+        [
+          "Nuweiba Port",
+          28.974,
+          34.659,
+          780
+        ],
+        [
+          "Aqaba Port",
+          29.482,
+          34.97,
+          960,
+          "17:00 (odhad)"
+        ]
+      ],
+      "source": "https://cms.abmaritime.com.jo/node/34",
+      "booking": "https://www.abmaritime.com.jo/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozpis plaveb; přibližná doba plavby 2,5–3,5 h. Čas příjezdu odhadnut na 3 h v místním čase. Ověřit 24 h před plavbou, bez AIS. Rezervační portály mohou nabízet jiné časy než tento rozpis.",
+      "tz": "Africa/Cairo",
+      "international": true
+    },
+    {
+      "id": "egypt-x-131",
+      "operator": "Arab Bridge Maritime",
+      "mode": "ferry",
+      "name": "Nuweiba Port → Aqaba Port",
+      "stops": [
+        [
+          "Nuweiba Port",
+          28.974,
+          34.659,
+          540
+        ],
+        [
+          "Aqaba Port",
+          29.482,
+          34.97,
+          720,
+          "13:00 (odhad)"
+        ]
+      ],
+      "source": "https://cms.abmaritime.com.jo/node/34",
+      "booking": "https://www.abmaritime.com.jo/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        4
+      ],
+      "dates": [],
+      "note": "Oficiální rozpis plaveb; přibližná doba plavby 2,5–3,5 h. Čas příjezdu odhadnut na 3 h v místním čase. Ověřit 24 h před plavbou, bez AIS. Rezervační portály mohou nabízet jiné časy než tento rozpis.",
+      "tz": "Africa/Cairo",
+      "international": true
+    },
+    {
+      "id": "egypt-x-132",
+      "operator": "Arab Bridge Maritime",
+      "mode": "ferry",
+      "name": "Aqaba Port → Nuweiba Port",
+      "stops": [
+        [
+          "Aqaba Port",
+          29.482,
+          34.97,
+          1410
+        ],
+        [
+          "Nuweiba Port",
+          28.974,
+          34.659,
+          1590,
+          "01:30 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://cms.abmaritime.com.jo/node/34",
+      "booking": "https://www.abmaritime.com.jo/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Oficiální rozpis plaveb; přibližná doba plavby 2,5–3,5 h. Čas příjezdu odhadnut na 3 h v místním čase. Ověřit 24 h před plavbou, bez AIS. Rezervační portály mohou nabízet jiné časy než tento rozpis.",
+      "tz": "Asia/Amman",
+      "international": true
+    }
+  ]
+}

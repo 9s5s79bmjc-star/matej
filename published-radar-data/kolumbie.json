@@ -1,0 +1,120 @@
+{
+  "title": "Kolumbie · mezinárodní autobusy",
+  "tz": "America/Bogota",
+  "center": [
+    4.7,
+    -74.1
+  ],
+  "slug": "kolumbie",
+  "summary": "Mezinárodní dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace.",
+  "verified": "2026-12-28",
+  "services": [
+    {
+      "id": "kolumbie-x-0",
+      "operator": "Líneas de los Andes",
+      "mode": "bus",
+      "name": "Bogotá → Quito",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          900
+        ],
+        [
+          "Quito",
+          -0.18,
+          -78.467,
+          2220,
+          "13:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/ecuador/bogota-a-quito",
+      "booking": "https://www.lineasdelosandes.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný odjezd a přibližná doba jízdy; příjezd je odhad. Rozpis a volná místa ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "kolumbie-x-1",
+      "operator": "Líneas de los Andes",
+      "mode": "bus",
+      "name": "Cali → Quito",
+      "stops": [
+        [
+          "Cali",
+          3.451,
+          -76.532,
+          1200
+        ],
+        [
+          "Quito",
+          -0.18,
+          -78.467,
+          2160,
+          "12:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/ecuador/cali-a-quito",
+      "booking": "https://www.lineasdelosandes.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        2,
+        4,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný odjezd a přibližná doba jízdy; příjezd je odhad. Rozpis a volná místa ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "kolumbie-x-2",
+      "operator": "Líneas de los Andes",
+      "mode": "bus",
+      "name": "Bogotá → Caracas",
+      "stops": [
+        [
+          "Bogotá",
+          4.711,
+          -74.072,
+          900
+        ],
+        [
+          "Caracas",
+          10.48,
+          -66.9,
+          2340,
+          "16:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.horariodebuses.com.co/venezuela/bogota-a-caracas",
+      "booking": "https://www.lineasdelosandes.com.co/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný odjezd a přibližná doba jízdy; příjezd je odhad. Rozpis a volná místa ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    }
+  ]
+}
