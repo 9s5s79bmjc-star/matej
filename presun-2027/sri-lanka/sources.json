@@ -1,0 +1,48 @@
+{
+  "snapshot": "2026-12-28",
+  "feeds": [
+    {
+      "id": "slr",
+      "path": "./slr.json",
+      "name": "Sri Lanka Railways – jízdní řád (GTFS)",
+      "from": "20260706",
+      "to": "20261231",
+      "url": "https://api.transit.seyone.dev",
+      "license": "CC BY 4.0 · Transit Seyone, OpenStreetMap ODbL (geometrie)",
+      "trips": 494,
+      "bytes": 0
+    },
+    {
+      "id": "lmt",
+      "path": "./lmt.json",
+      "name": "Lanka Metro Transit – městské autobusy Colombo (GTFS)",
+      "from": "20261111",
+      "to": "20261125",
+      "url": "https://lankametro.lk",
+      "license": "CC BY 4.0 · Lanka Metro Transit",
+      "trips": 6031,
+      "bytes": 0
+    }
+  ],
+  "notes": "Železnice do 31. 12. 2026; autobusový výřez Colombo skončil 25. 11. 2026. Žádné automatické prodlužování kalendáře. Polohy jsou odhady dle jízdních řádů; pokud chybí geometrie, jde o přímkový odhad.",
+  "tests": [
+    {
+      "id": "slr",
+      "data": [
+        33,
+        0,
+        0
+      ],
+      "board": 10
+    },
+    {
+      "id": "lmt",
+      "data": [
+        0,
+        0,
+        0
+      ],
+      "board": 0
+    }
+  ]
+}

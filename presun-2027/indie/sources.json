@@ -1,0 +1,2566 @@
+{
+  "snapshot": "2026-12-28",
+  "catalogGenerated": "2026-12-26T18:45:34Z",
+  "feeds": [
+    {
+      "id": "patna-india-metro",
+      "path": "./feedy/patna-india-metro.json",
+      "bbox": [
+        25.57632,
+        85.15712,
+        25.59351,
+        85.18975
+      ],
+      "name": "Patna Metro (PMRCL)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 0,
+      "freq": 6,
+      "bytes": 1011
+    },
+    {
+      "id": "delhi-india-metro",
+      "path": "./feedy/delhi-india-metro.json",
+      "bbox": [
+        28.34,
+        76.9192,
+        29.07233,
+        77.70888
+      ],
+      "name": "Delhi NCR metro (DMRC, Noida Metro, Rapid Metro Gurugram, Namo Bharat)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 2482,
+      "freq": 290,
+      "bytes": 68496
+    },
+    {
+      "id": "ahmedabad-india-metro",
+      "path": "./feedy/ahmedabad-india-metro.json",
+      "bbox": [
+        22.99721,
+        72.50701,
+        23.23851,
+        72.68555
+      ],
+      "name": "Ahmedabad and Gandhinagar Metro (GMRC)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 1316,
+      "freq": 0,
+      "bytes": 16755
+    },
+    {
+      "id": "rajkot",
+      "path": "./feedy/rajkot.json",
+      "bbox": [
+        22.11954,
+        70.6529,
+        22.44107,
+        70.96351
+      ],
+      "name": "Rajkot (RRL BRTS + city)",
+      "from": "20261016",
+      "to": "20270414",
+      "url": "https://github.com/croyla/rrl-gtfs",
+      "license": "MIT-0 · croyla/rrl-gtfs",
+      "trips": 3168,
+      "freq": 0,
+      "bytes": 231655
+    },
+    {
+      "id": "bengaluru-india-metro",
+      "path": "./feedy/bengaluru-india-metro.json",
+      "bbox": [
+        12.81939,
+        77.46129,
+        13.05742,
+        77.75795
+      ],
+      "name": "Bengaluru Namma Metro (BMRCL)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 1960,
+      "freq": 6,
+      "bytes": 25764
+    },
+    {
+      "id": "hubballi",
+      "path": "./feedy/hubballi.json",
+      "bbox": [
+        15.22301,
+        74.88167,
+        15.58512,
+        75.28064
+      ],
+      "name": "Hubballi-Dharwad (HDBRTS + city)",
+      "from": "20260824",
+      "to": "20270220",
+      "url": "https://github.com/croyla/hdbrts-gtfs",
+      "license": "MIT-0 · croyla/hdbrts-gtfs",
+      "trips": 8669,
+      "freq": 0,
+      "bytes": 491174
+    },
+    {
+      "id": "kochi-india-metro",
+      "path": "./feedy/kochi-india-metro.json",
+      "bbox": [
+        9.95057,
+        76.28244,
+        10.1101,
+        76.35172
+      ],
+      "name": "Kochi Metro (KMRL)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 728,
+      "freq": 0,
+      "bytes": 9112
+    },
+    {
+      "id": "bhopal-india-metro",
+      "path": "./feedy/bhopal-india-metro.json",
+      "bbox": [
+        23.20984,
+        77.43,
+        23.2478,
+        77.45605
+      ],
+      "name": "Bhopal Metro (MPMRCL)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 124,
+      "freq": 0,
+      "bytes": 2190
+    },
+    {
+      "id": "indore-india-metro",
+      "path": "./feedy/indore-india-metro.json",
+      "bbox": [
+        22.73898,
+        75.79751,
+        22.78988,
+        75.9032
+      ],
+      "name": "Indore Metro (MPMRCL)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 292,
+      "freq": 0,
+      "bytes": 4394
+    },
+    {
+      "id": "mumbai",
+      "path": "./feedy/mumbai.json",
+      "bbox": [
+        18.90007,
+        72.759,
+        19.48903,
+        73.18408
+      ],
+      "name": "Mumbai region bus (BEST, TMT, KDMT, VVMT)",
+      "from": "20260819",
+      "to": "20270215",
+      "url": "https://github.com/croyla/mumbai-gtfs",
+      "license": "MIT-0 · croyla/mumbai-gtfs (BLRTransit)",
+      "trips": 99080,
+      "freq": 0,
+      "bytes": 4641892
+    },
+    {
+      "id": "mumbai-india-metro",
+      "path": "./feedy/mumbai-india-metro.json",
+      "bbox": [
+        18.91357,
+        72.81772,
+        19.27767,
+        73.09784
+      ],
+      "name": "Mumbai Metro (Lines 1, 2A, 2B, 3, 7) and Navi Mumbai Metro",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 1265,
+      "freq": 102,
+      "bytes": 24728
+    },
+    {
+      "id": "mumbai-suburban",
+      "path": "./feedy/mumbai-suburban.json",
+      "bbox": [
+        18.78847,
+        72.74341,
+        19.99152,
+        73.47359
+      ],
+      "name": "Mumbai suburban rail (Western, Central, Harbour, Trans-Harbour, Port)",
+      "from": "20261128",
+      "to": "20270531",
+      "url": "https://github.com/TracksideTransport/Mumbai-Suburban-Rail-GTFS",
+      "license": "ODbL 1.0 · TracksideTransport's community feed, from the railways' public time tables (WR Sep 2026, Harbour May 2026, Central main line Oct 2024, Trans-Harbour Jan 2024, Port line Dec 2025) and OpenStreetMap; Sunday running corrected by tools/mumbai_suburban.py",
+      "trips": 3255,
+      "freq": 0,
+      "bytes": 396503
+    },
+    {
+      "id": "nagpur-india-metro",
+      "path": "./feedy/nagpur-india-metro.json",
+      "bbox": [
+        21.04935,
+        79.00175,
+        21.18579,
+        79.14882
+      ],
+      "name": "Nagpur Metro (Maha Metro)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 1044,
+      "freq": 0,
+      "bytes": 12294
+    },
+    {
+      "id": "pune",
+      "path": "./feedy/pune.json",
+      "bbox": [
+        18.10296,
+        73.407,
+        18.89207,
+        74.45855
+      ],
+      "name": "Pune (PMPML)",
+      "from": "20261114",
+      "to": "20270513",
+      "url": "https://github.com/croyla/pmpml-gtfs",
+      "license": "MIT-0 · croyla/pmpml-gtfs",
+      "trips": 9738,
+      "freq": 0,
+      "bytes": 967058
+    },
+    {
+      "id": "pune-india-metro",
+      "path": "./feedy/pune-india-metro.json",
+      "bbox": [
+        18.49975,
+        73.6882,
+        18.62932,
+        73.90856
+      ],
+      "name": "Pune Metro (Maha Metro, PMRDA Line 3)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 1572,
+      "freq": 30,
+      "bytes": 18851
+    },
+    {
+      "id": "jaipur-india-metro",
+      "path": "./feedy/jaipur-india-metro.json",
+      "bbox": [
+        26.87944,
+        75.75024,
+        26.9266,
+        75.82682
+      ],
+      "name": "Jaipur Metro (JMRC)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 600,
+      "freq": 0,
+      "bytes": 6438
+    },
+    {
+      "id": "chennai-metro",
+      "path": "./feedy/chennai-metro.json",
+      "bbox": [
+        12.98066,
+        80.1639,
+        13.1843,
+        80.30911
+      ],
+      "name": "Chennai Metro (CMRL)",
+      "from": "20260101",
+      "to": "20271231",
+      "url": "https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds",
+      "license": "ODbL · reclaimchennai/ChennaiGTFS, Chennai One CMRL feed",
+      "trips": 749,
+      "freq": 0,
+      "bytes": 36699
+    },
+    {
+      "id": "chennai-suburban",
+      "path": "./feedy/chennai-suburban.json",
+      "bbox": [
+        12.69358,
+        79.66411,
+        13.53317,
+        80.32175
+      ],
+      "name": "Chennai suburban rail and MRTS (Southern Railway)",
+      "from": "20260101",
+      "to": "20271231",
+      "url": "https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds",
+      "license": "ODbL · reclaimchennai/ChennaiGTFS, Chennai One suburban feed (stations from CUMTA, Government Open Data Licence - India)",
+      "trips": 756,
+      "freq": 0,
+      "bytes": 253169
+    },
+    {
+      "id": "hyderabad",
+      "path": "./feedy/hyderabad.json",
+      "bbox": [
+        16.09897,
+        77.43672,
+        18.59765,
+        79.9535
+      ],
+      "name": "Telangána – Hajdarábád a okolí (TGSRTC, úřední otevřená data)",
+      "from": "20260201",
+      "to": "20310201",
+      "url": "https://www.tgsrtc.telangana.gov.in/open-data",
+      "license": "podmínky TGSRTC Open Data (užití a šíření s uvedením zdroje) – Contains data provided by TGSRTC · Open Data Telangana – úřední GTFS TGSRTC z 8. 2. 2026, kopie z Mobility Database (mdb-3361). Časy průjezdu zastávkami jsou přepočtené: úřední soubor je má u všech spojů chybně načítané (každý řádek přičítá celou dobu od výjezdu, městská linka by tak jela desítky hodin). Odjezd z výchozí zastávky, pořadí zastávek a doby od výjezdu jsou z feedu beze změny",
+      "trips": 44489,
+      "freq": 0,
+      "bytes": 3419835
+    },
+    {
+      "id": "hyderabad-india-metro",
+      "path": "./feedy/hyderabad-india-metro.json",
+      "bbox": [
+        17.34983,
+        78.37303,
+        17.49866,
+        78.56018
+      ],
+      "name": "Hyderabad Metro (L&T Metro Rail)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 2736,
+      "freq": 22,
+      "bytes": 29662
+    },
+    {
+      "id": "agra-india-metro",
+      "path": "./feedy/agra-india-metro.json",
+      "bbox": [
+        27.15784,
+        78.0171,
+        27.17829,
+        78.05791
+      ],
+      "name": "Agra Metro (UPMRC)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 0,
+      "freq": 22,
+      "bytes": 1581
+    },
+    {
+      "id": "kanpur-india-metro",
+      "path": "./feedy/kanpur-india-metro.json",
+      "bbox": [
+        26.45388,
+        80.24831,
+        26.50921,
+        80.3595
+      ],
+      "name": "Kanpur Metro (UPMRC)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 4,
+      "freq": 22,
+      "bytes": 2245
+    },
+    {
+      "id": "lucknow-india-metro",
+      "path": "./feedy/lucknow-india-metro.json",
+      "bbox": [
+        26.76628,
+        80.8787,
+        26.88797,
+        80.99599
+      ],
+      "name": "Lucknow Metro (UPMRC)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 0,
+      "freq": 22,
+      "bytes": 2789
+    },
+    {
+      "id": "meerut-india-metro",
+      "path": "./feedy/meerut-india-metro.json",
+      "bbox": [
+        28.90473,
+        77.63284,
+        29.07233,
+        77.70888
+      ],
+      "name": "Meerut Metro (NCRTC)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 0,
+      "freq": 30,
+      "bytes": 2364
+    },
+    {
+      "id": "kolkata-india-metro",
+      "path": "./feedy/kolkata-india-metro.json",
+      "bbox": [
+        22.45235,
+        88.30182,
+        22.65403,
+        88.4373
+      ],
+      "name": "Kolkata Metro (Metro Railway, KMRCL)",
+      "from": "20261207",
+      "to": "20271207",
+      "url": "https://metro.reclaim.city/",
+      "license": "ODbL (stations and track from OpenStreetMap) · India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "trips": 1669,
+      "freq": 0,
+      "bytes": 20476
+    },
+    {
+      "id": "ir-dolozene",
+      "path": "./feedy/ir-dolozene.json",
+      "bbox": [
+        12.99966,
+        72.8369,
+        30.31404,
+        82.98647
+      ],
+      "name": "Indian Railways – vlaky doložené tiskovými zprávami ministerstva železnic (PIB)",
+      "from": "20260805",
+      "to": "20270326",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2345903&lang=1&reg=48",
+      "license": "PIB Copyright Policy – reprodukce bez předchozího souhlasu, přesně a s uvedením zdroje: Press Information Bureau, Government of India · Press Information Bureau – tiskové zprávy Ministry of Railways",
+      "trips": 8,
+      "freq": 0,
+      "bytes": 4445
+    }
+  ],
+  "missing": [
+    {
+      "id": "bengaluru",
+      "name": "Bengaluru (BMTC)",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261109",
+      "do": "20271109",
+      "licence": "ODbL",
+      "src": "Vonter/bmtc-gtfs, plus the routes only BMTC's own app has (reclaim.city)",
+      "url": "https://github.com/Vonter/bmtc-gtfs",
+      "rt": true,
+      "trips": 76675,
+      "freq": 0,
+      "routes": 5359,
+      "stops": 10165,
+      "patterns": 9356,
+      "bbox": [
+        12.54824,
+        77.02941,
+        13.48434,
+        77.95858
+      ],
+      "types": [
+        3
+      ],
+      "agencies": [
+        "BMTC"
+      ],
+      "dropped": 0,
+      "sleeper": 0,
+      "straight": 0,
+      "kind": "komunitní",
+      "origin": "Vonter/bmtc-gtfs, plus the routes only BMTC's own app has (reclaim.city)",
+      "bytes": 9579428,
+      "rtNet": "bengaluru",
+      "sha": "dbd654f2307d"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "apsrtc",
+      "name": "APSRTC (Andhra Pradesh, statewide)",
+      "city": "Andhra Pradesh",
+      "state": "Andhra Pradesh",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261101",
+      "do": "20271031",
+      "licence": "neuvedena",
+      "src": "reclaimchennai/apsrtc",
+      "url": "https://github.com/reclaimchennai/apsrtc",
+      "rt": true,
+      "trips": 54812,
+      "why": "podmínky zdroje: data sebrána z aplikace APSRTC Live Track; oprávnění dopravce k šíření nedoloženo"
+    },
+    {
+      "id": "vijayawada",
+      "name": "Vijayawada",
+      "city": "Vijayawada",
+      "state": "Andhra Pradesh",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261103",
+      "do": "20271103",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 3171,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "apsts",
+      "name": "APSTS (Arunachal Pradesh State Transport Services)",
+      "city": "Apsts",
+      "state": "Arunachal Pradesh",
+      "region": "severovychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "APSTS online timetable (apsts.arunachal.gov.in, NIC StarBus), built into GTFS by reclaim.city (ne_states_bus)",
+      "url": "https://apsts.arunachal.gov.in/timetable.aspx",
+      "rt": false,
+      "trips": 178,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "astc",
+      "name": "ASTC (Assam State Transport Corporation)",
+      "city": "Astc",
+      "state": "Assam",
+      "region": "severovychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261120",
+      "do": "20270519",
+      "licence": "neuvedena",
+      "src": "ASTC division timetables (astcbus.in/schedules, one PDF per division), built into GTFS by reclaim.city (astc_bus)",
+      "url": "https://astcbus.in/schedules",
+      "rt": false,
+      "trips": 304,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "guwahati",
+      "name": "Guwahati",
+      "city": "Guwahati",
+      "state": "Assam",
+      "region": "severovychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 4272,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "bsrtc",
+      "name": "BSRTC (Bihar State Road Transport Corporation)",
+      "city": "Bsrtc",
+      "state": "Bihar",
+      "region": "vychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261128",
+      "do": "20270527",
+      "licence": "neuvedena",
+      "src": "BSRTC's e-ticketing site (bsrtc.bihar.gov.in, its open bus search and masters) and depot timetables (bsrtc.co.in/schedules, one PDF per depot), merged into GTFS by reclaim.city (bsrtc_bus)",
+      "url": "https://bsrtc.bihar.gov.in/",
+      "rt": false,
+      "trips": 524,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "patna",
+      "name": "Patna",
+      "city": "Patna",
+      "state": "Bihar",
+      "region": "vychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 577,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "tricity",
+      "name": "Chandigarh tricity (CTU: Chandigarh, Mohali, Panchkula)",
+      "city": "Tricity",
+      "state": "Chandigarh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261117",
+      "do": "20271117",
+      "licence": "neuvedena",
+      "src": "CTU's published timetables and its trycityBUS tracker, built into GTFS by reclaim.city",
+      "url": "https://ctucitybus.com/",
+      "rt": true,
+      "trips": 3938,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "delhi",
+      "name": "Delhi (DTC and cluster buses)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20250101",
+      "do": "20400101",
+      "licence": "OTD Delhi terms",
+      "src": "Delhi Transport Department / DTC, Delhi bus static GTFS v1 (Open Transit Data Delhi)",
+      "url": "https://otd.delhi.gov.in/",
+      "rt": true,
+      "trips": 65322,
+      "why": "podmínky zdroje neověřeny (OTD Delhi terms)"
+    },
+    {
+      "id": "delhi-metro",
+      "name": "Delhi Metro (DMRC, incl. Airport Express and Rapid Metro Gurugram)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "region": "sever",
+      "modes": [
+        "metro"
+      ],
+      "od": "20190101",
+      "do": "20251231",
+      "licence": "OTD Delhi terms",
+      "src": "DMRC static GTFS v1 (Open Transit Data Delhi)",
+      "url": "https://otd.delhi.gov.in/",
+      "rt": false,
+      "trips": 5438,
+      "why": "podmínky zdroje neověřeny (OTD Delhi terms)"
+    },
+    {
+      "id": "delhi-rrts",
+      "name": "Namo Bharat RRTS (NCRTC, Delhi-Meerut)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "region": "sever",
+      "modes": [
+        "rail"
+      ],
+      "od": "20240101",
+      "do": "20290101",
+      "licence": "OTD Delhi terms",
+      "src": "NCRTC static GTFS v1 (Open Transit Data Delhi)",
+      "url": "https://otd.delhi.gov.in/",
+      "rt": false,
+      "trips": 130,
+      "why": "podmínky zdroje neověřeny (OTD Delhi terms)"
+    },
+    {
+      "id": "delhi-suburban",
+      "name": "Delhi NCR suburban rail (Northern Railway EMU/MEMU)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "region": "sever",
+      "modes": [
+        "rail"
+      ],
+      "od": "20261204",
+      "do": "20271204",
+      "licence": "neuvedena",
+      "src": "National Indian Railways GTFS (github.com/Neo2308), cut to the Delhi suburban lines by India Metro's suburban map; built by tools/suburban_gtfs.py",
+      "url": "https://github.com/Neo2308",
+      "rt": false,
+      "trips": 400,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "goa",
+      "name": "Goa (Kadamba Transport Corporation)",
+      "city": "Goa",
+      "state": "Goa",
+      "region": "zapad",
+      "modes": [
+        "bus"
+      ],
+      "od": "20230901",
+      "do": "20250801",
+      "licence": "neuvedena",
+      "src": "Goa Transport Department: KTCL GTFS",
+      "url": "https://goatransport.gov.in/GTFS",
+      "rt": false,
+      "trips": 3130,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "ahmedabad",
+      "name": "Ahmedabad (AMTS, Janmarg BRTS, Gandhinagar GTSL)",
+      "city": "Ahmedabad",
+      "state": "Gujarat",
+      "region": "zapad",
+      "modes": [
+        "bus"
+      ],
+      "od": "20260930",
+      "do": "20271123",
+      "licence": "neuvedena",
+      "src": "AMTS and Janmarg's own timetables and tracker (Amdavad ONE, amcitms.in), built into GTFS by reclaim.city; Gandhinagar GTSL from croyla/amd-gtfs",
+      "url": "https://amdavadone.in/amts/bus-tracking",
+      "rt": true,
+      "trips": 14459,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "gsrtc",
+      "name": "GSRTC intercity (Gujarat State Road Transport Corporation)",
+      "city": "Gsrtc",
+      "state": "Gujarat",
+      "region": "zapad",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261120",
+      "do": "20270519",
+      "licence": "neuvedena",
+      "src": "GSRTC public booking timetables (gsrtc.in OPRS), built into GTFS by reclaim.city (gsrtc_bus)",
+      "url": "https://gsrtc.in/",
+      "rt": false,
+      "trips": 5788,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "vapi",
+      "name": "Vapi (VCBS)",
+      "city": "Vapi",
+      "state": "Gujarat",
+      "region": "zapad",
+      "modes": [
+        "bus"
+      ],
+      "od": "20260101",
+      "do": "20271231",
+      "licence": "neuvedena",
+      "src": "shubhamvelani/VapiGTFS",
+      "url": "https://github.com/shubhamvelani/VapiGTFS",
+      "rt": false,
+      "trips": 461,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "gurugram",
+      "name": "Gurugram (GMCBL)",
+      "city": "Gurugram",
+      "state": "Haryana",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261101",
+      "do": "20271101",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com, the backend of GMCBL's Gurugaman app): every route's details (stops in order, its line, every trip on a Monday and a Sunday, frequency windows expanded), Nov 2026, built into GTFS by reclaim.city (ncr_bus pipeline/routedetails_gtfs.py; times between the ends spread by distance, timepoint=0)",
+      "url": "https://chalo.com/",
+      "rt": true,
+      "trips": 3124,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "hr",
+      "name": "Haryana Roadways (Haryana, statewide)",
+      "city": "Haryana",
+      "state": "Haryana",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261117",
+      "do": "20271117",
+      "licence": "neuvedena",
+      "src": "Haryana Roadways' depot timetables (hartrans.gov.in) and its live tracking, built into GTFS by reclaim.city",
+      "url": "https://hartrans.gov.in/bus-time-table-depot-wise/",
+      "rt": true,
+      "trips": 10447,
+      "why": "podmínky zdroje: data sebrána z webu a sledování Haryana Roadways; oprávnění dopravce k šíření nedoloženo"
+    },
+    {
+      "id": "hrtc",
+      "name": "HRTC (Himachal Road Transport Corporation)",
+      "city": "Hrtc",
+      "state": "Himachal Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "HRTC's public booking site (online.hrtchp.com, OPRS guest search and Service Route Details), built into GTFS by reclaim.city (hrtc_bus)",
+      "url": "https://online.hrtchp.com/oprs-web/guest/home.do",
+      "rt": false,
+      "trips": 614,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "indian-railways",
+      "name": "Indian Railways (all-India trains, incl. EMU/MEMU)",
+      "city": "India",
+      "state": "India",
+      "region": "cela",
+      "modes": [
+        "rail"
+      ],
+      "od": "20250101",
+      "do": "20991231",
+      "licence": "neuvedena",
+      "src": "Community GTFS of Indian Railways by P. Radha Krishna (github.com/Neo2308)",
+      "url": "https://github.com/Neo2308",
+      "rt": false,
+      "trips": 10389,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "jammu",
+      "name": "Jammu",
+      "city": "Jammu",
+      "state": "Jammu and Kashmir",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 1880,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "jksrtc",
+      "name": "JKRTC (Jammu & Kashmir Road Transport Corporation)",
+      "city": "Jksrtc",
+      "state": "Jammu and Kashmir",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "JKRTC division timetables (jksrtc.co.in, the Jammu and Kashmir division PDFs, Dec 2021), built into GTFS by reclaim.city (ne_states_bus)",
+      "url": "https://jksrtc.co.in/timetable.php",
+      "rt": false,
+      "trips": 442,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "srinagar",
+      "name": "Srinagar",
+      "city": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 2404,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "belgaum",
+      "name": "Belagavi",
+      "city": "Belagavi",
+      "state": "Karnataka",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 331,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "davangere",
+      "name": "Davangere (KSRTC city)",
+      "city": "Davangere",
+      "state": "Karnataka",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20260602",
+      "do": "20261129",
+      "licence": "MIT-0",
+      "src": "croyla/dvg-gtfs",
+      "url": "https://github.com/croyla/dvg-gtfs",
+      "rt": false,
+      "trips": 586,
+      "why": "platnost jízdního řádu skončila 20261129"
+    },
+    {
+      "id": "ksrtc",
+      "name": "KSRTC + NWKRTC + KKRTC intercity (Karnataka state transport)",
+      "city": "Ksrtc",
+      "state": "Karnataka",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "KSRTC public booking site timetables (www.ksrtc.in), built into GTFS by reclaim.city (ksrtc_ka_bus)",
+      "url": "https://www.ksrtc.in/",
+      "rt": false,
+      "trips": 1850,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "mangaluru",
+      "name": "Mangaluru",
+      "city": "Mangaluru",
+      "state": "Karnataka",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 2079,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "udupi",
+      "name": "Udupi",
+      "city": "Udupi",
+      "state": "Karnataka",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 2561,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kannur",
+      "name": "Kannur",
+      "city": "Kannur",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261103",
+      "do": "20271103",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 2995,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kasaragod",
+      "name": "Kasaragod",
+      "city": "Kasaragod",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 1760,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kochi",
+      "name": "Kochi",
+      "city": "Kochi",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261103",
+      "do": "20271103",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 3528,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kottayam",
+      "name": "Kottayam",
+      "city": "Kottayam",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261103",
+      "do": "20271103",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 9512,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kozhikode",
+      "name": "Kozhikode",
+      "city": "Kozhikode",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 7331,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kerala-ksrtc",
+      "name": "Kerala KSRTC (intercity and mofussil)",
+      "city": "Ksrtc",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20271231",
+      "licence": "neuvedena",
+      "src": "busz, the Kerala state journey planner (klotp2.busz.in OTP GTFS, kl.busz.in), KSRTC services only, built into GTFS by reclaim.city (kerala_bus)",
+      "url": "https://www.keralartc.com/",
+      "rt": false,
+      "trips": 20533,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "thiruvananthapuram",
+      "name": "Thiruvananthapuram",
+      "city": "Thiruvananthapuram",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261103",
+      "do": "20271103",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 26519,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "thrissur",
+      "name": "Thrissur",
+      "city": "Thrissur",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 11209,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "wayanad",
+      "name": "Wayanad",
+      "city": "Wayanad",
+      "state": "Kerala",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 6895,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "bhopal",
+      "name": "Bhopal",
+      "city": "Bhopal",
+      "state": "Madhya Pradesh",
+      "region": "stred",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 598,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "indore",
+      "name": "Indore",
+      "city": "Indore",
+      "state": "Madhya Pradesh",
+      "region": "stred",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 796,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "jabalpur",
+      "name": "Jabalpur",
+      "city": "Jabalpur",
+      "state": "Madhya Pradesh",
+      "region": "stred",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 880,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "ujjain",
+      "name": "Ujjain",
+      "city": "Ujjain",
+      "state": "Madhya Pradesh",
+      "region": "stred",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 45,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "msrtc",
+      "name": "MSRTC (Maharashtra State Road Transport Corporation)",
+      "city": "Msrtc",
+      "state": "Maharashtra",
+      "region": "zapad",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "MSRTC bus-stand timetable boards (msrtc.maharashtra.gov.in Timetable PDFs), read by OCR and built into GTFS by reclaim.city (msrtc_bus)",
+      "url": "https://msrtc.maharashtra.gov.in/GeneralPages/Timetabel.aspx",
+      "rt": false,
+      "trips": 13497,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "nagpur",
+      "name": "Nagpur",
+      "city": "Nagpur",
+      "state": "Maharashtra",
+      "region": "zapad",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261103",
+      "do": "20271103",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 8619,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "solapur",
+      "name": "Solapur (SMT)",
+      "city": "Solapur",
+      "state": "Maharashtra",
+      "region": "zapad",
+      "modes": [
+        "bus"
+      ],
+      "od": "20260101",
+      "do": "20270331",
+      "licence": "CC BY 4.0 as stated by the contributor, not confirmed with SMT",
+      "src": "Contributed by ShubhamMane45 (pull request #4), from Solapur Municipal Transport's timetable",
+      "url": "https://github.com/reclaimchennai/India_GTFS/pull/4",
+      "rt": false,
+      "trips": 354,
+      "why": "podmínky zdroje neověřeny (CC BY 4.0 as stated by the contributor, not confirmed with SMT)"
+    },
+    {
+      "id": "manipur-mst",
+      "name": "Manipur State Transport (MST)",
+      "city": "Mst",
+      "state": "Manipur",
+      "region": "severovychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "Manipur State Transport online timetable (manipurstatetransport.mn.gov.in, NIC StarBus), built into GTFS by reclaim.city (ne_states_bus)",
+      "url": "https://manipurstatetransport.mn.gov.in/timetable.aspx",
+      "rt": false,
+      "trips": 6,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "mizoram-mst",
+      "name": "Mizoram State Transport (MST)",
+      "city": "Mst",
+      "state": "Mizoram",
+      "region": "severovychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261222",
+      "do": "20270620",
+      "licence": "neuvedena",
+      "src": "Mizoram Transport Department: MST office orders and daily detailment sheets (transport.mizoram.gov.in), built into GTFS by reclaim.city (ne_states_bus)",
+      "url": "https://transport.mizoram.gov.in/page/mst-bus-services",
+      "rt": false,
+      "trips": 16,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "rourkela",
+      "name": "Rourkela",
+      "city": "Rourkela",
+      "state": "Odisha",
+      "region": "vychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 1042,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "osrtc",
+      "name": "OSRTC (Odisha, statewide)",
+      "city": "Odisha",
+      "state": "Odisha",
+      "region": "vychod",
+      "modes": [
+        "bus"
+      ],
+      "od": null,
+      "do": null,
+      "licence": "neuvedena",
+      "src": "OSRTC Track a Bus, as seen by the reclaim.city live poller",
+      "url": "https://osrtc.org/",
+      "rt": true,
+      "trips": null,
+      "why": "podmínky zdroje: data sebrána ze služby OSRTC Track a Bus; oprávnění dopravce k šíření nedoloženo"
+    },
+    {
+      "id": "pepsu",
+      "name": "PRTC (PEPSU Road Transport Corporation)",
+      "city": "Pepsu",
+      "state": "Punjab",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "PRTC online booking timetable (pepsuonline.com), built into GTFS by reclaim.city (pepsu_bus)",
+      "url": "https://www.pepsuonline.com/",
+      "rt": false,
+      "trips": 26,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "punbus",
+      "name": "PUNBUS / Punjab Roadways",
+      "city": "Punbus",
+      "state": "Punjab",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "PUNBUS online booking timetable (punbusonline.com), built into GTFS by reclaim.city (pepsu_bus)",
+      "url": "https://www.punbusonline.com/",
+      "rt": false,
+      "trips": 63,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "amritsar",
+      "name": "Amritsar",
+      "city": "Punjab",
+      "state": "Punjab",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": null,
+      "do": null,
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": null,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "jaipur",
+      "name": "Jaipur",
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 1421,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "rjrtc",
+      "name": "RSRTC (Rajasthan State Road Transport Corporation, intercity)",
+      "city": "Rsrtc",
+      "state": "Rajasthan",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20271231",
+      "licence": "neuvedena",
+      "src": "RSRTC's Intalia VTS tracker (vts.intaliatech.com): its route catalogue and the schedule tuples its buses carry, built into GTFS by reclaim.city (rajasthan_bus)",
+      "url": "https://rsrtc.rajasthan.gov.in/",
+      "rt": false,
+      "trips": 96,
+      "why": "podmínky zdroje: data sebrána ze sledovací služby RSRTC; oprávnění dopravce k šíření nedoloženo"
+    },
+    {
+      "id": "udaipur",
+      "name": "Udaipur",
+      "city": "Udaipur",
+      "state": "Rajasthan",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 303,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "bhilwara",
+      "name": "Bhilwara (city e-buses, PM e-Bus Sewa)",
+      "city": "Rajasthan",
+      "state": "Rajasthan",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": null,
+      "do": null,
+      "licence": "neuvedena",
+      "src": "Katch city bus tracking (katchapp.in/bus_tracking): the cities' published route maps (KML) and live GPS, built into GTFS by reclaim.city",
+      "url": "https://katchapp.in/bus_tracking",
+      "rt": false,
+      "trips": null,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "bikaner",
+      "name": "Bikaner (BCTSL city e-buses, PM e-Bus Sewa)",
+      "city": "Rajasthan",
+      "state": "Rajasthan",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": null,
+      "do": null,
+      "licence": "neuvedena",
+      "src": "Katch city bus tracking (katchapp.in/bus_tracking): the cities' published route maps (KML) and live GPS, built into GTFS by reclaim.city",
+      "url": "https://katchapp.in/bus_tracking",
+      "rt": false,
+      "trips": null,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "jodhpur",
+      "name": "Jodhpur (JBSL city e-buses, PM e-Bus Sewa)",
+      "city": "Rajasthan",
+      "state": "Rajasthan",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": null,
+      "do": null,
+      "licence": "neuvedena",
+      "src": "Katch city bus tracking (katchapp.in/bus_tracking): the cities' published route maps (KML) and live GPS, built into GTFS by reclaim.city",
+      "url": "https://katchapp.in/bus_tracking",
+      "rt": false,
+      "trips": null,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kota",
+      "name": "Kota (KBSL city e-buses, PM e-Bus Sewa)",
+      "city": "Rajasthan",
+      "state": "Rajasthan",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": null,
+      "do": null,
+      "licence": "neuvedena",
+      "src": "Katch city bus tracking (katchapp.in/bus_tracking): the cities' published route maps (KML) and live GPS, built into GTFS by reclaim.city",
+      "url": "https://katchapp.in/bus_tracking",
+      "rt": false,
+      "trips": null,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "snt",
+      "name": "SNT (Sikkim Nationalised Transport)",
+      "city": "Snt",
+      "state": "Sikkim",
+      "region": "severovychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261120",
+      "do": "20270519",
+      "licence": "neuvedena",
+      "src": "Sikkim Transport Department's published bus schedule and SNT's fare notification (Sikkim Government Gazette No. 325, 24 Jun 2024), built into GTFS by reclaim.city (sikkim_bus)",
+      "url": "https://transportdepartment.sikkim.gov.in/visitors/busschedules",
+      "rt": false,
+      "trips": 23,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "chennai-india-metro",
+      "name": "Chennai Metro (CMRL), with the MRTS",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "region": "jih",
+      "modes": [
+        "metro",
+        "rail"
+      ],
+      "od": "20261207",
+      "do": "20271207",
+      "licence": "ODbL (stations and track from OpenStreetMap)",
+      "src": "India Metro's network data (metro.reclaim.city): the operators' timetables, headways and fare tables, OpenStreetMap stations and track; built by metro2.0 scripts/gtfs_export.ts",
+      "url": "https://metro.reclaim.city/",
+      "rt": false,
+      "trips": 1267,
+      "why": "deduplikace: Duplicitní s feedy chennai-metro (CMRL) a chennai-suburban (příměstské + MRTS) z Chennai One / CUMTA."
+    },
+    {
+      "id": "mtc",
+      "name": "Chennai MTC",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20260101",
+      "do": "20271231",
+      "licence": "neuvedena",
+      "src": "reclaimchennai/ChennaiGTFS, Chennai One MTC feed",
+      "url": "https://github.com/reclaimchennai/ChennaiGTFS/tree/chennai-one-feeds",
+      "rt": true,
+      "trips": 52605,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "tnstc",
+      "name": "TNSTC + SETC intercity (Tamil Nadu state transport)",
+      "city": "Tnstc",
+      "state": "Tamil Nadu",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "TNSTC / SETC public booking timetables (tnstc.in OTRSOnline), built into GTFS by reclaim.city (tnstc_bus)",
+      "url": "https://www.tnstc.in/",
+      "rt": false,
+      "trips": 3424,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "tgsrtc",
+      "name": "TGSRTC (Telangana, statewide)",
+      "city": "Telangana",
+      "state": "Telangana",
+      "region": "jih",
+      "modes": [
+        "bus"
+      ],
+      "od": "20260901",
+      "do": "20310901",
+      "licence": "neuvedena",
+      "src": "reclaimchennai/tgsrtc",
+      "url": "https://github.com/reclaimchennai/tgsrtc",
+      "rt": true,
+      "trips": 56977,
+      "why": "podmínky zdroje: úřední feed Open Data Telangana (podmínky neověřeny) spojený s daty ze sledování TGSRTC; oprávnění dopravce k šíření nedoloženo"
+    },
+    {
+      "id": "agra",
+      "name": "Agra",
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 451,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "ayodhya",
+      "name": "Ayodhya",
+      "city": "Ayodhya",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 150,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "bareilly",
+      "name": "Bareilly",
+      "city": "Bareilly",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 70,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "ghaziabad",
+      "name": "Ghaziabad",
+      "city": "Ghaziabad",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261001",
+      "do": "20271001",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 471,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "gorakhpur",
+      "name": "Gorakhpur",
+      "city": "Gorakhpur",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 60,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "jhansi",
+      "name": "Jhansi",
+      "city": "Jhansi",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 260,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kanpur",
+      "name": "Kanpur",
+      "city": "Kanpur",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 328,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "lucknow",
+      "name": "Lucknow",
+      "city": "Lucknow",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 444,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "mathura",
+      "name": "Mathura",
+      "city": "Mathura",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 302,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "meerut",
+      "name": "Meerut",
+      "city": "Meerut",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261001",
+      "do": "20271001",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 293,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "noida",
+      "name": "Noida",
+      "city": "Noida",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261001",
+      "do": "20271001",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 330,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "prayagraj",
+      "name": "Prayagraj",
+      "city": "Prayagraj",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 115,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "upsrtc",
+      "name": "UPSRTC (Uttar Pradesh State Road Transport Corporation, intercity)",
+      "city": "Upsrtc",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20271231",
+      "licence": "neuvedena",
+      "src": "UPSRTC's Margdarshi tracking backend (margdarshi.upsrtcvlt.com): its line list and route timetables, built into GTFS by reclaim.city (up_bus)",
+      "url": "https://www.upsrtc.com/",
+      "rt": false,
+      "trips": 50789,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "varanasi",
+      "name": "Varanasi",
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261102",
+      "do": "20271102",
+      "licence": "neuvedena",
+      "src": "Chalo's public scheduler (production.zophop.com), every route and stop, trips from 48 half-hourly sweeps of one Monday (Nov 2026), built into GTFS by reclaim.city",
+      "url": "https://chalo.com/",
+      "rt": false,
+      "trips": 688,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "utc",
+      "name": "UTC (Uttarakhand Transport Corporation)",
+      "city": "Utc",
+      "state": "Uttarakhand",
+      "region": "sever",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261127",
+      "do": "20270526",
+      "licence": "neuvedena",
+      "src": "UTC's public online timetable (utconline.uk.gov.in/timetable.aspx), built into GTFS by reclaim.city (utc_bus)",
+      "url": "https://utconline.uk.gov.in/timetable.aspx",
+      "rt": false,
+      "trips": 730,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kolkata",
+      "name": "Kolkata (bus, metro, suburban rail, ferry)",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "region": "vychod",
+      "modes": [
+        "bus",
+        "ferry",
+        "metro",
+        "rail"
+      ],
+      "od": "20261101",
+      "do": "20271031",
+      "licence": "neuvedena",
+      "src": "",
+      "url": "",
+      "rt": false,
+      "trips": 6646,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kolkata-ferry",
+      "name": "Kolkata Hooghly ferries",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "region": "vychod",
+      "modes": [
+        "ferry"
+      ],
+      "od": "20261101",
+      "do": "20271031",
+      "licence": "neuvedena",
+      "src": "",
+      "url": "",
+      "rt": false,
+      "trips": 40,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kolkata-metro",
+      "name": "Kolkata Metro",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "region": "vychod",
+      "modes": [
+        "metro"
+      ],
+      "od": "20261101",
+      "do": "20271031",
+      "licence": "neuvedena",
+      "src": "",
+      "url": "",
+      "rt": false,
+      "trips": 1704,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "kolkata-suburban",
+      "name": "Kolkata suburban rail (Eastern and South Eastern Railway)",
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "region": "vychod",
+      "modes": [
+        "rail"
+      ],
+      "od": "20261101",
+      "do": "20271031",
+      "licence": "neuvedena",
+      "src": "",
+      "url": "",
+      "rt": false,
+      "trips": 2460,
+      "why": "bez deklarované licence"
+    },
+    {
+      "id": "wbtc",
+      "name": "WBTC (West Bengal Transport Corporation)",
+      "city": "Wbtc",
+      "state": "West Bengal",
+      "region": "vychod",
+      "modes": [
+        "bus"
+      ],
+      "od": "20261121",
+      "do": "20270520",
+      "licence": "neuvedena",
+      "src": "WBTC online booking site (wbtconline.in: route list and the departures sold from each boarding point), built into GTFS by reclaim.city (wbtc_bus)",
+      "url": "https://wbtconline.in/",
+      "rt": false,
+      "trips": 242,
+      "why": "bez deklarované licence"
+    }
+  ],
+  "notes": "Uloženo 26 z 27 datových zdrojů; Bengaluru – městské autobusy (76 675 rozpisů) se nepodařilo vyčíst. Metro Bengaluru je zahrnuto. Velké městské zdroje se načítají při přiblížení. Doložené intervalové modely mají odlišnou barvu; GPS a historický model z roku 2016 nejsou přeneseny.",
+  "tests": [
+    {
+      "id": "delhi-india-metro",
+      "data": [
+        {
+          "n": 374,
+          "valid": true,
+          "model": 349
+        },
+        {
+          "n": 374,
+          "valid": true,
+          "model": 349
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 829
+    },
+    {
+      "id": "patna-india-metro",
+      "data": [
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 0
+    },
+    {
+      "id": "ahmedabad-india-metro",
+      "data": [
+        {
+          "n": 18,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 18,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 476
+    },
+    {
+      "id": "rajkot",
+      "data": [
+        {
+          "n": 117,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 117,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 3168
+    },
+    {
+      "id": "bhopal-india-metro",
+      "data": [
+        {
+          "n": 1,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 1,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 28
+    },
+    {
+      "id": "indore-india-metro",
+      "data": [
+        {
+          "n": 6,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 6,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 114
+    },
+    {
+      "id": "hubballi",
+      "data": [
+        {
+          "n": 378,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 0
+    },
+    {
+      "id": "bengaluru-india-metro",
+      "data": [
+        {
+          "n": 48,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 48,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 699
+    },
+    {
+      "id": "kochi-india-metro",
+      "data": [
+        {
+          "n": 14,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 14,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 260
+    },
+    {
+      "id": "mumbai-india-metro",
+      "data": [
+        {
+          "n": 6,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 6,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 421
+    },
+    {
+      "id": "nagpur-india-metro",
+      "data": [
+        {
+          "n": 18,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 18,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 348
+    },
+    {
+      "id": "mumbai-suburban",
+      "data": [
+        {
+          "n": 183,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 183,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 3202
+    },
+    {
+      "id": "pune",
+      "data": [
+        {
+          "n": 1110,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 1110,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 9738
+    },
+    {
+      "id": "mumbai",
+      "data": [
+        {
+          "n": 1657,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 0
+    },
+    {
+      "id": "pune-india-metro",
+      "data": [
+        {
+          "n": 16,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 16,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 524
+    },
+    {
+      "id": "chennai-metro",
+      "data": [
+        {
+          "n": 27,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 27,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 749
+    },
+    {
+      "id": "jaipur-india-metro",
+      "data": [
+        {
+          "n": 4,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 4,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 200
+    },
+    {
+      "id": "chennai-suburban",
+      "data": [
+        {
+          "n": 34,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 34,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 576
+    },
+    {
+      "id": "hyderabad",
+      "data": [
+        {
+          "n": 2432,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 2432,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 44489
+    },
+    {
+      "id": "lucknow-india-metro",
+      "data": [
+        {
+          "n": 10,
+          "valid": true,
+          "model": 10
+        },
+        {
+          "n": 10,
+          "valid": true,
+          "model": 10
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 0
+    },
+    {
+      "id": "hyderabad-india-metro",
+      "data": [
+        {
+          "n": 46,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 46,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 912
+    },
+    {
+      "id": "meerut-india-metro",
+      "data": [
+        {
+          "n": 9,
+          "valid": true,
+          "model": 9
+        },
+        {
+          "n": 9,
+          "valid": true,
+          "model": 9
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 0
+    },
+    {
+      "id": "kanpur-india-metro",
+      "data": [
+        {
+          "n": 6,
+          "valid": true,
+          "model": 6
+        },
+        {
+          "n": 6,
+          "valid": true,
+          "model": 6
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 2
+    },
+    {
+      "id": "agra-india-metro",
+      "data": [
+        {
+          "n": 2,
+          "valid": true,
+          "model": 2
+        },
+        {
+          "n": 2,
+          "valid": true,
+          "model": 2
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 0
+    },
+    {
+      "id": "kolkata-india-metro",
+      "data": [
+        {
+          "n": 30,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 30,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 753
+    },
+    {
+      "id": "ir-dolozene",
+      "data": [
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        },
+        {
+          "n": 0,
+          "valid": true,
+          "model": 0
+        }
+      ],
+      "march31": 0
+    }
+  ]
+}

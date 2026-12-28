@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-28",
+  "projects": [
+    {
+      "name": "Belgium Transit Radar",
+      "dataFilesIdentified": 190,
+      "notes": "Datové asset manifesty pro denní binární archivy; nutný export a ověření dat."
+    },
+    {
+      "name": "Dopravni Radar Tchajwan",
+      "dataFilesIdentified": 1,
+      "notes": "THSR snapshot s omezenou platností; TRA a autobusy vyžadují přenos serverových zdrojů."
+    },
+    {
+      "name": "Bolivijský Dopravní Radar",
+      "dataFilesIdentified": 1,
+      "notes": "Identifikovány lokální datové soubory; převod a licence zatím neověřeny."
+    },
+    {
+      "name": "Georgia Transit Radar",
+      "dataFilesIdentified": 2,
+      "notes": "Identifikovány lokální datové soubory; převod a licence zatím neověřeny."
+    },
+    {
+      "name": "Taiwan Railway Arrival Board",
+      "dataFilesIdentified": 1,
+      "notes": "THSR snapshot a serverové tabule; nutné obnovit zdroj."
+    },
+    {
+      "name": "Rusko Transitní Radar",
+      "dataFilesIdentified": 0,
+      "notes": "Serverový zdroj nebo jízdní řády v kódu; vyžaduje samostatný převod."
+    },
+    {
+      "name": "Izraelský Dopravní Radar",
+      "dataFilesIdentified": 36,
+      "notes": "Lokální síť, kalendáře a segmentované tvary; nadále ověřit licence a GPS."
+    },
+    {
+      "name": "Armenia Transit Radar",
+      "dataFilesIdentified": 3,
+      "notes": "Identifikovány lokální datové soubory; převod a licence zatím neověřeny."
+    },
+    {
+      "name": "Radar Dopravy Dánsko",
+      "dataFilesIdentified": 0,
+      "notes": "Serverové GTFS, databáze a živá data; nelze jen zkopírovat statické HTML."
+    },
+    {
+      "name": "Kazakhstan Transit Radar",
+      "dataFilesIdentified": 1,
+      "notes": "Identifikovány lokální datové soubory; převod a licence zatím neověřeny."
+    },
+    {
+      "name": "Ománský Transit Radar",
+      "dataFilesIdentified": 0,
+      "notes": "Serverový zdroj nebo jízdní řády v kódu; vyžaduje samostatný převod."
+    },
+    {
+      "name": "Azerbaijan Transit Radar",
+      "dataFilesIdentified": 2,
+      "notes": "Identifikovány lokální datové soubory; převod a licence zatím neověřeny."
+    },
+    {
+      "name": "Jordan Transit Radar",
+      "dataFilesIdentified": 1,
+      "notes": "Identifikovány lokální datové soubory; převod a licence zatím neověřeny."
+    },
+    {
+      "name": "Mexico Transit Radar",
+      "dataFilesIdentified": 0,
+      "notes": "Serverový zdroj nebo jízdní řády v kódu; vyžaduje samostatný převod."
+    },
+    {
+      "name": "China Transit Radar",
+      "dataFilesIdentified": 1,
+      "notes": "Identifikovány lokální datové soubory; převod a licence zatím neověřeny."
+    },
+    {
+      "name": "Dopravní Radar Francie",
+      "dataFilesIdentified": 1,
+      "notes": "Serverové GPS a dynamické API, doplněk Aerobus; samostatný převod zdrojů."
+    },
+    {
+      "name": "Albania Transit Radar",
+      "dataFilesIdentified": 0,
+      "notes": "Serverový zdroj nebo jízdní řády v kódu; vyžaduje samostatný převod."
+    },
+    {
+      "name": "Hungary Transit Radar",
+      "dataFilesIdentified": 0,
+      "notes": "Serverový zdroj nebo jízdní řády v kódu; vyžaduje samostatný převod."
+    },
+    {
+      "name": "Qatar Transit Radar",
+      "dataFilesIdentified": 0,
+      "notes": "Serverový zdroj nebo jízdní řády v kódu; vyžaduje samostatný převod."
+    },
+    {
+      "name": "Kosovo Transit Radar",
+      "dataFilesIdentified": 0,
+      "notes": "Serverový zdroj nebo jízdní řády v kódu; vyžaduje samostatný převod."
+    },
+    {
+      "name": "North Macedonia Transit Radar",
+      "dataFilesIdentified": 0,
+      "notes": "Serverový zdroj nebo jízdní řády v kódu; vyžaduje samostatný převod."
+    },
+    {
+      "name": "Korea Transit Radar",
+      "dataFilesIdentified": 51,
+      "notes": "Datové soubory Korail a 3 varianty metra; nutné ověřit kalendáře i licence."
+    },
+    {
+      "name": "Transit Atlas",
+      "dataFilesIdentified": 42,
+      "notes": "Více datových zdrojů; nutno vyloučit historické odhady a ověřit licence."
+    },
+    {
+      "name": "UAE Transit Radar",
+      "dataFilesIdentified": 2,
+      "notes": "Rozsáhlý GTFS Dubaj vypršel 31. 12. 2025; potřebujeme novější zdroj."
+    },
+    {
+      "name": "Argentina Transit Radar",
+      "dataFilesIdentified": 3,
+      "notes": "Dostupné staré archivy (2014–2020); aktuální jízdní řády chybí."
+    }
+  ]
+}
