@@ -1615,7 +1615,7 @@
     {
       "id": 56,
       "name": "Ománský Transit Radar",
-      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "classification": "Částečná náhrada – vybrané aktuální spoje",
       "records": [
         {
           "url": "./nove-radary/om/",
@@ -1630,7 +1630,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Původní projekt má stejný dočasně nedostupný server Mwasalat; žádná uložená data JŘ nebyla nalezena."
+      "coverage": "Doplněny dálkové autobusy Mwasalat 100 a mezinárodní 202 do SAE (část do 3. 1. 2027); národní GTFS dosud nedostupný. Tečky jsou odhady. Původní Lovable a úplná shoda neověřeny."
     },
     {
       "id": 57,
@@ -1680,7 +1680,7 @@
     {
       "id": 59,
       "name": "Jordan Transit Radar",
-      "classification": "Dílčí mapa zastávek; jízdní řád zatím nedoložen",
+      "classification": "Částečná náhrada – vybrané aktuální spoje",
       "records": [
         {
           "url": "./nove-radary/jo/",
@@ -1695,7 +1695,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Zachráněno 39 referenčních terminálů; původní import GTFS byl uložen lokálně v prohlížeči, proto přenos spojů neověřen."
+      "coverage": "Připojeny dálkové autobusy JETT Amman–Petra v obou směrech (datovaný výřez do 3. 1. 2027). MHD Amman zatím bez ověřeného kalendáře. Původní Lovable a úplná shoda neověřeny."
     },
     {
       "id": 60,
@@ -1981,7 +1981,7 @@
     {
       "id": 71,
       "name": "Qatar Transit Radar",
-      "classification": "Dílčí mapa zastávek; jízdní řád zatím nedoložen",
+      "classification": "Částečná náhrada – vybrané aktuální spoje",
       "records": [
         {
           "url": "./nove-radary/qa/",
@@ -1996,7 +1996,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Zachráněna síť a 80 stanic metra a tramvají; původní intervalové modely nejsou doložené jednotlivé odjezdy."
+      "coverage": "Přidán kontrolní den Karwa R705 (13 spojů) podle zveřejněného denního rozpisu. Konec platnosti nenalezen; polohy jsou přibližné středy obcí. Stanice metra zůstávají referenční. Původní Lovable a úplná shoda neověřeny."
     },
     {
       "id": 72,
@@ -2674,7 +2674,7 @@
     {
       "id": 94,
       "name": "UAE Transit Radar",
-      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "classification": "Částečná náhrada – vybrané aktuální spoje",
       "records": [
         {
           "url": "./nove-radary/ae/",
@@ -2689,12 +2689,12 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Původní dubajský GTFS končí 31.12.2025; nepotvrzený doplňkový železniční soubor uložen, ale není zobrazován."
+      "coverage": "Doplněny konkrétní spoje E101 Dubaj–Abu Dhabi a mezinárodní Mwasalat 202 do Ománu do 3. 1. 2027. Starý GTFS Dubaj s kalendářem 2025 není používán. Původní Lovable a úplná shoda neověřeny."
     },
     {
       "id": 95,
       "name": "Argentina Transit Radar",
-      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "classification": "Částečná náhrada – vybrané aktuální spoje",
       "records": [
         {
           "url": "./nove-radary/ar/",
@@ -2709,7 +2709,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Původní zdroje 2014–2020; aktuální jízdní řády neověřeny."
+      "coverage": "Připojeny oficiální sezónní odjezdy Trenes Argentinos Buenos Aires–Mar del Plata a Junín do 4. 4. 2027. Příjezdy jsou odhady podle zveřejněné doby jízdy; mezilehlé zastávky nejsou zahrnuty. Staré kalendáře 2014–2020 se nezobrazují. Původní Lovable a úplná shoda neověřeny."
     },
     {
       "id": 96,

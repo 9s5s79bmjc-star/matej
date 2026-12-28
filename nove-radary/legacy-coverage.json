@@ -96,5 +96,142 @@
       "format": "json",
       "note": "Pouze vybrané linky s doloženým koncem 2026."
     }
+  ],
+  "ar": [
+    {
+      "id": "long-distance-dec2026",
+      "name": "Trenes Argentinos – Mar del Plata a Junín",
+      "info": "https://www.argentina.gob.ar/noticias/trenes-argentinos-lanzo-la-venta-de-pasajes-mar-del-plata-y-junin-con-pago-en-cuotas-desde",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-11-19",
+      "from": "2026-12-28",
+      "to": "2027-04-04",
+      "trips": 21,
+      "today": 8,
+      "march31": 8,
+      "file": "long-distance-dec2026.json",
+      "format": "json",
+      "snapshot": false,
+      "note": "Oficiální odjezdy do 4. 4. 2027, odhady příjezdu dle zveřejněné jízdní doby. Pátek/neděle posilové přímé vlaky nejsou zahrnuty bez potvrzené doby jízdy.",
+      "detailNote": "Odjezd dle dopravce; příjezd je odhad (6 h 29 min / 6 h / 6 h 5 min), jen koncové stanice. Sváteční režim dle známých státních svátků; změny možné.",
+      "source_to": "2027-04-04"
+    }
+  ],
+  "jo": [
+    {
+      "id": "jett-dec2026",
+      "name": "JETT – Amman–Petra",
+      "info": "https://www.rome2rio.com/Bus/Amman/Petra-Station",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "trips": 2,
+      "today": 2,
+      "march31": 0,
+      "file": "jett-dec2026.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Datované odjezdy a příjezdy Rome2Rio; zpáteční spoj https://www.rome2rio.com/Bus/Petra/Amman-7th-circle. Jen zobrazený výřez do 3. 1.",
+      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+    }
+  ],
+  "om": [
+    {
+      "id": "mwasalat-crossborder-202",
+      "name": "Mwasalat 202 – mezinárodní autobusy Omán–SAE",
+      "info": "https://www.rome2rio.com/Bus/Muscat/Abu-Dhabi",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "trips": 2,
+      "today": 2,
+      "march31": 0,
+      "file": "mwasalat-crossborder-202.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Konkrétní časy ve výřezu; opačný směr https://www.rome2rio.com/Bus/Abu-Dhabi-Central-Bus-Station/Muscat. Stejná linka je zobrazena v obou zemích.",
+      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+    },
+    {
+      "id": "mwasalat-salalah-100",
+      "name": "Mwasalat 100 – Muscat–Salalah",
+      "info": "https://www.rome2rio.com/Bus/Muscat-International-Airport/Salalah",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-02",
+      "trips": 1,
+      "today": 1,
+      "march31": 0,
+      "file": "mwasalat-salalah-100.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Doložený výřez; přibližná poloha terminálu, nikoli nástupiště. Mezi zastávkami přímkový odhad.",
+      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+    }
+  ],
+  "ae": [
+    {
+      "id": "mwasalat-crossborder-202",
+      "name": "Mwasalat 202 – mezinárodní autobusy Omán–SAE",
+      "info": "https://www.rome2rio.com/Bus/Muscat/Abu-Dhabi",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "trips": 2,
+      "today": 2,
+      "march31": 0,
+      "file": "mwasalat-crossborder-202.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Konkrétní časy ve výřezu; opačný směr https://www.rome2rio.com/Bus/Abu-Dhabi-Central-Bus-Station/Muscat. Stejná linka je zobrazena v obou zemích.",
+      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+    },
+    {
+      "id": "rta-e101-dec2026",
+      "name": "Dubai RTA – E101 Dubaj–Abu Dhabi (výběr spojů)",
+      "info": "https://www.rome2rio.com/Bus/Dubai-Ibn-Battuta-Mall/Abu-Dhabi-Bus-Station",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "trips": 15,
+      "today": 8,
+      "march31": 0,
+      "file": "rta-e101-dec2026.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Pouze konkrétní zveřejněné odjezdy, nikoli celodenní jízdní řád nebo garantovaná dostupnost.",
+      "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+    }
+  ],
+  "qa": [
+    {
+      "id": "karwa-r705-snapshot",
+      "name": "Karwa R705 – Al Ruwais–Al Khor (kontrolní den)",
+      "info": "https://moovitapp.com/index/en/public_transit-time-r705-Doha-5877-1497526-94695707-6440891-0",
+      "license": "Jednotlivé publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-27",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "trips": 13,
+      "today": 13,
+      "march31": 0,
+      "file": "karwa-r705-snapshot.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Pravidelný rozpis zveřejněný 27.12.; pouze kontrolní den 28.12. Konec jízdního řádu nedoložen. Souřadnice jsou středy obcí, ne stanice.",
+      "detailNote": "Časy dle zveřejněného denního rozpisu. Obě polohy zastávek jsou přibližné; přesná trasa ani GPS nejsou dostupné."
+    }
   ]
 }
