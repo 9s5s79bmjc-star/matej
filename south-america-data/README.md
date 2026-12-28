@@ -11,3 +11,10 @@ Public day- and date-specific timetable records. Geographic endpoints are approx
 - Uruguay AFE: https://www.afe.com.uy/servicio-de-pasajeros.php
 - Paraguay official Asunción bus terminal: https://eba.asuncion.gov.py/itinerarios/ (original snapshot preserved; moving dots only for departures with approximate trip durations)
 - Chile–Peru Tacna–Arica train not drawn: government October 2026 report states suspended since December 2024. No unverified service simulated.
+
+## Dated supplement, 28 December 2026
+- Chile: 37 extra date-specific coach departures (Santiago–Osorno in both directions, Santiago–Valdivia and Santiago–Mendoza). Enbus and Terminal Directo public timetable listings; FlixBus is already covered by its GTFS layer.
+- Brazil: 61 extra date-specific bus records (Curitiba, Florianópolis, São Paulo, Porto Alegre and Montevideo).
+- Uruguay: 14 extra dated cross-border bus records (Brazil and Argentina).
+- Paraguay: 19 extra dated bus records (Ciudad del Este / Encarnación to Asunción).
+- Reservations are dated timetable evidence only; no booking controls, no GPS claims, and no fabricated delays. Some services may overlap independent datasets. The source refresh log reports ANTT refused connection and Metrofor HTTP 403; not claimed as imported.
