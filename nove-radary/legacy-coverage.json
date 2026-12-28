@@ -1,0 +1,100 @@
+{
+  "il": [
+    {
+      "id": "mot-legacy",
+      "replaces": "mot",
+      "name": "Israel Ministry of Transport – zachráněný GTFS snímek 28. 12.",
+      "info": "https://www.gov.il/he/pages/gtfs_general_transit_feed_specifications",
+      "license": "Podmínky použití Ministerstva dopravy Izraele",
+      "status": "ok",
+      "published": "2026-12-27",
+      "downloaded": "2026-12-28T12:00Z",
+      "from": "2026-12-28",
+      "to": "2027-01-27",
+      "source_to": "2027-01-27",
+      "trips": 192114,
+      "today": 123576,
+      "march31": 0,
+      "file": "legacy-base.json",
+      "format": "il-snapshot",
+      "parts": [
+        "legacy-trips.json",
+        "legacy-patterns-a.json",
+        "legacy-patterns-b.json"
+      ],
+      "note": "Převedená původní data; shodné časové záznamy sloučené, GPS není."
+    }
+  ],
+  "kz": [
+    {
+      "id": "ktz-legacy",
+      "name": "KTZ – původní uložené spoje s výslovnými termíny",
+      "info": "https://bilet.railways.kz/sale/default/station/schedule?_locale=ru",
+      "license": "Jednotlivé časy z původního projektu; platnost jen doložené dny",
+      "status": "ok",
+      "published": "2026-12-12",
+      "from": "2026-12-25",
+      "to": "2027-01-11",
+      "source_to": "2027-01-11",
+      "trips": 21,
+      "today": 11,
+      "march31": 0,
+      "file": "legacy-schedule.json",
+      "format": "json",
+      "note": "Pouze záznamy s konkrétním konečným dnem či výčtem dnů; ostatní záchranný archiv mimo radar."
+    }
+  ],
+  "ru": [
+    {
+      "id": "ru-yakutsk",
+      "name": "Původní železniční rozpis – yakutsk",
+      "info": "https://rw-y.ru/passengers/schedule/traffic/",
+      "license": "Jednotlivé zveřejněné časy z původního projektu",
+      "status": "ok",
+      "published": "2026-12-11",
+      "from": "2026-12-24",
+      "to": "2026-12-31",
+      "source_to": "2026-12-31",
+      "trips": 4,
+      "today": 2,
+      "march31": 0,
+      "file": "legacy-yakutsk.json",
+      "format": "json",
+      "note": "Pouze vybrané linky s doloženým koncem 2026."
+    },
+    {
+      "id": "ru-moscow",
+      "name": "Původní železniční rozpis – moscow",
+      "info": "https://vvppk.ru/passazhiram/skachat-raspisanie/",
+      "license": "Jednotlivé zveřejněné časy z původního projektu",
+      "status": "ok",
+      "published": "2026-12-11",
+      "from": "2026-12-24",
+      "to": "2026-12-31",
+      "source_to": "2026-12-31",
+      "trips": 1,
+      "today": 1,
+      "march31": 0,
+      "file": "legacy-moscow.json",
+      "format": "json",
+      "note": "Pouze vybrané linky s doloženým koncem 2026."
+    },
+    {
+      "id": "ru-krasnoyarsk",
+      "name": "Původní železniční rozpis – krasnoyarsk",
+      "info": "https://kraspg.ru/passenger/new_raspisanie",
+      "license": "Jednotlivé zveřejněné časy z původního projektu",
+      "status": "ok",
+      "published": "2026-12-11",
+      "from": "2026-12-24",
+      "to": "2026-12-31",
+      "source_to": "2026-12-31",
+      "trips": 2,
+      "today": 2,
+      "march31": 0,
+      "file": "legacy-krasnoyarsk.json",
+      "format": "json",
+      "note": "Pouze vybrané linky s doloženým koncem 2026."
+    }
+  ]
+}

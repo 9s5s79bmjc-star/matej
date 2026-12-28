@@ -451,7 +451,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Zachráněn národní GTFS z 28.12.2026; 192 114 časových záznamů do 27.1.2027, nikoli GPS. Úplná shoda původní mapy nedoložena."
     },
     {
       "id": 18,
@@ -692,7 +692,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Zachráněny datované vybrané železniční spoje do 31.12.2026; originální zdrojový rozpis archivován; další linky nejsou aktualizované."
     },
     {
       "id": 24,
@@ -1630,7 +1630,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Původní projekt má stejný dočasně nedostupný server Mwasalat; žádná uložená data JŘ nebyla nalezena."
     },
     {
       "id": 57,
@@ -1675,7 +1675,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Zachráněno 21 záznamů s konkrétními daty, poslední doložený 11.1.2027. Originální datový soubor 941 záznamů zachován, bez neověřeného prodlužování."
     },
     {
       "id": 59,
@@ -1695,7 +1695,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Zachráněno 39 referenčních terminálů; původní import GTFS byl uložen lokálně v prohlížeči, proto přenos spojů neověřen."
     },
     {
       "id": 60,
@@ -1996,7 +1996,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Zachráněna síť a 80 stanic metra a tramvají; původní intervalové modely nejsou doložené jednotlivé odjezdy."
     },
     {
       "id": 72,
@@ -2689,7 +2689,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Původní dubajský GTFS končí 31.12.2025; nepotvrzený doplňkový železniční soubor uložen, ale není zobrazován."
     },
     {
       "id": 95,
@@ -2709,7 +2709,7 @@
         }
       ],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Původní zdroje 2014–2020; aktuální jízdní řády neověřeny."
     },
     {
       "id": 96,

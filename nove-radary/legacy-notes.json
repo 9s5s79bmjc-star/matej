@@ -1,0 +1,10 @@
+{
+  "il": "Zachráněný národní snímek MOT 28. 12.–27. 1. 2027; dostupný výřez, nikoli GPS. Novější zdroj má přednost.",
+  "kz": "Zachráněny datované spoje KTZ. Ostatní původní záznamy bez ověřené aktuální platnosti nejsou vykresleny.",
+  "ru": "Zachráněny vybrané železniční spoje s datovaným kalendářem do 31. 12.; plné pokrytí země zatím chybí.",
+  "jo": "Zachráněny referenční terminály z původního projektu; žádné jízdní řády nebyly přiloženy (původní import byl lokální).",
+  "qa": "Zachráněny stanice metra a tramvají; původní intervalový model nevydáváme za konkrétní skutečné spoje.",
+  "ae": "Původní data Dubaje skončila 31.12.2025; nepotvrzený doplňkový železniční rozpis nezobrazujeme jako jistý.",
+  "ar": "Původní soubory mají kalendáře 2014–2020. Historické odjezdy nejsou aktuální.",
+  "om": "Původní radar používal stejný dočasně nedostupný server Mwasalat; neměl lokální kopii JŘ."
+}
