@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-27T04:26:45.502400+00:00",
+  "checked": "2026-12-28T04:38:00.586235+00:00",
   "dates": [
-    "20261226",
     "20261227",
     "20261228",
-    "20261229"
+    "20261229",
+    "20261230"
   ],
   "sources": [
     {
@@ -32,14 +32,14 @@
       "asset": 131947,
       "provider": "GIANOLINI",
       "status": "ok",
-      "trips": 71,
+      "trips": 89,
       "error": null
     },
     {
       "asset": 131984,
       "provider": "STECAV",
       "status": "ok",
-      "trips": 1549,
+      "trips": 1554,
       "error": null
     },
     {
@@ -60,7 +60,7 @@
       "asset": 132275,
       "provider": "CTB",
       "status": "ok",
-      "trips": 281,
+      "trips": 206,
       "error": null
     },
     {
@@ -74,7 +74,14 @@
       "asset": 131679,
       "provider": "CAL",
       "status": "ok",
-      "trips": 1302,
+      "trips": 1638,
+      "error": null
+    },
+    {
+      "asset": 131716,
+      "provider": "LECCOTRASP",
+      "status": "ok",
+      "trips": 856,
       "error": null
     },
     {
@@ -88,7 +95,7 @@
       "asset": 131790,
       "provider": "BGTRASP-EST",
       "status": "ok",
-      "trips": 989,
+      "trips": 991,
       "error": null
     },
     {
@@ -172,7 +179,7 @@
       "asset": 131494,
       "provider": "TRENORD",
       "status": "ok",
-      "trips": 2522,
+      "trips": 2520,
       "error": null
     },
     {
@@ -193,7 +200,7 @@
       "asset": 131605,
       "provider": "TRASPBS-NORD",
       "status": "ok",
-      "trips": 983,
+      "trips": 985,
       "error": null
     },
     {
@@ -207,7 +214,7 @@
       "asset": 310527,
       "provider": "TRENITALIA",
       "status": "ok",
-      "trips": 387,
+      "trips": 436,
       "error": null
     },
     {
@@ -235,7 +242,7 @@
       "asset": 1251813,
       "provider": "VARESINE",
       "status": "ok",
-      "trips": 1653,
+      "trips": 1671,
       "error": null
     },
     {
@@ -277,7 +284,7 @@
       "asset": 2000209,
       "provider": "SACO",
       "status": "ok",
-      "trips": 72,
+      "trips": 74,
       "error": null
     },
     {
@@ -312,14 +319,7 @@
       "asset": 1999910,
       "provider": "MONTEISOLA",
       "status": "ok",
-      "trips": 123,
-      "error": null
-    },
-    {
-      "asset": 131716,
-      "provider": "LECCOTRASP",
-      "status": "ok",
-      "trips": 856,
+      "trips": 122,
       "error": null
     },
     {
@@ -340,7 +340,7 @@
       "asset": 131309,
       "provider": "ATB",
       "status": "ok",
-      "trips": 4628,
+      "trips": 6319,
       "error": null
     },
     {
