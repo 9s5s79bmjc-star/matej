@@ -90,6 +90,7 @@ function render(){
    const k=opkey(r.operator);
    if(['amtrak','flixbus','greyhound','brightline','megabus'].includes(k)||window.USASchedule?.operatorCovered(r.operator))continue;
    const route=rmap.get(r.route),a=catalog.places[route.a],b=catalog.places[route.b];if(!a||!b)continue;
+   if(window.USAOfficialExtra?.matchesBooking(r,a,b))continue;
    const t=(now-r.departureEpoch)/(r.arrivalEpoch-r.departureEpoch),lat=a[1]+(b[1]-a[1])*t,lon=a[2]+(b[2]-a[2])*t;
    if(!bounds.contains([lat,lon]))continue;
    const id=[route.id,r.date,k,r.dep,r.arr].join('|');if(dedup.has(id))continue;dedup.add(id);keep.add(id);

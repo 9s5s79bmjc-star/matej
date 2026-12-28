@@ -21343,6 +21343,4181 @@
       "booking": "https://www.busbud.com/es/autobus-tijuana-los-angeles/r/9muc14-9q5ctr",
       "note": "Výhradně nabídka na 28. 12. 2026; další dny nejsou potvrzeny. Poloha vypočtená, zpoždění a místa neověřeny.",
       "verified": "2026-12-28"
+    },
+    {
+      "id": "extra-martz-week-n387",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Mount Pocono Martz Express → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          180,
+          "03:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          210,
+          "03:30"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          290,
+          "04:50"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n341",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Marshalls Creek State Route 209 → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "Marshalls Creek State Route 209",
+          41.043,
+          -75.126,
+          220,
+          "03:40"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          230,
+          "03:50"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          240,
+          "04:00"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          320,
+          "05:20"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n333",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Delaware Water Gap → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          255,
+          "04:15"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          335,
+          "05:35"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n365",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Mount Pocono Martz Express → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          240,
+          "04:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          270,
+          "04:30"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          355,
+          "05:55"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n153",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Marshalls Creek State Route 209 → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "Marshalls Creek State Route 209",
+          41.043,
+          -75.126,
+          265,
+          "04:25"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          275,
+          "04:35"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          285,
+          "04:45"
+        ],
+        [
+          "Panther Valley, NJ",
+          40.902,
+          -74.841,
+          305,
+          "05:05"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          375,
+          "06:15"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n339",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Mount Pocono Martz Express → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          270,
+          "04:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          295,
+          "04:55"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          380,
+          "06:20"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n165",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Delaware Water Gap → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          305,
+          "05:05"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          395,
+          "06:35"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n151",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Delaware Water Gap → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          320,
+          "05:20"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          410,
+          "06:50"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n103",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Mount Pocono Martz Express → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          310,
+          "05:10"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          335,
+          "05:35"
+        ],
+        [
+          "Panther Valley, NJ",
+          40.902,
+          -74.841,
+          365,
+          "06:05"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          450,
+          "07:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n101",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Mount Pocono Martz Express → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          340,
+          "05:40"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          365,
+          "06:05"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          470,
+          "07:50"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n323",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          275,
+          "04:35"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          285,
+          "04:45"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          310,
+          "05:10"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          375,
+          "06:15"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          490,
+          "08:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n193",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Mount Pocono Martz Express → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          360,
+          "06:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          390,
+          "06:30"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          495,
+          "08:15"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n113",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          380,
+          "06:20"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          395,
+          "06:35"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          455,
+          "07:35"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          580,
+          "09:40"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n115",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          405,
+          "06:45"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          420,
+          "07:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          445,
+          "07:25"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          490,
+          "08:10"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          515,
+          "08:35"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          610,
+          "10:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n329",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Aquatopia Indoor Waterpark → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Aquatopia Indoor Waterpark",
+          41.052,
+          -75.356,
+          670,
+          "11:10"
+        ],
+        [
+          "Kalahari Resort",
+          41.104,
+          -75.391,
+          700,
+          "11:40"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          720,
+          "12:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          750,
+          "12:30"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          840,
+          "14:00"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n121",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          750,
+          "12:30"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          785,
+          "13:05"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          825,
+          "13:45"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          860,
+          "14:20"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          945,
+          "15:45"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-n131",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1085,
+          "18:05"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1120,
+          "18:40"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1160,
+          "19:20"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1185,
+          "19:45"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1265,
+          "21:05"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s102",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          510,
+          "08:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          600,
+          "10:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          605,
+          "10:05"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          630,
+          "10:30"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          670,
+          "11:10"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          695,
+          "11:35"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          705,
+          "11:45"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s104",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          720,
+          "12:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          810,
+          "13:30"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          815,
+          "13:35"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          840,
+          "14:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          880,
+          "14:40"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          900,
+          "15:00"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          910,
+          "15:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s106",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Mount Pocono Martz Express",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          780,
+          "13:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          870,
+          "14:30"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          875,
+          "14:35"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          900,
+          "15:00"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s110",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          825,
+          "13:45"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          910,
+          "15:10"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          915,
+          "15:15"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          940,
+          "15:40"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          980,
+          "16:20"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1005,
+          "16:45"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1015,
+          "16:55"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s304",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Mount Pocono Martz Express",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          870,
+          "14:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          960,
+          "16:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          965,
+          "16:05"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          990,
+          "16:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s188",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          900,
+          "15:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          990,
+          "16:30"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          995,
+          "16:35"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1020,
+          "17:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1055,
+          "17:35"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1085,
+          "18:05"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1095,
+          "18:15"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s166",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Mount Pocono Martz Express",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          925,
+          "15:25"
+        ],
+        [
+          "Panther Valley, NJ",
+          40.902,
+          -74.841,
+          985,
+          "16:25"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1020,
+          "17:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1025,
+          "17:05"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1050,
+          "17:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s184",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Mount Pocono Martz Express",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          960,
+          "16:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1050,
+          "17:30"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1055,
+          "17:35"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1080,
+          "18:00"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s148",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Marshalls Creek State Route 209",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          980,
+          "16:20"
+        ],
+        [
+          "Panther Valley, NJ",
+          40.902,
+          -74.841,
+          1040,
+          "17:20"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1070,
+          "17:50"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1075,
+          "17:55"
+        ],
+        [
+          "Marshalls Creek State Route 209",
+          41.043,
+          -75.126,
+          1090,
+          "18:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s118",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Mount Pocono Martz Express",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          990,
+          "16:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1080,
+          "18:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1085,
+          "18:05"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1110,
+          "18:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s314",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Mount Pocono Martz Express",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1005,
+          "16:45"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1095,
+          "18:15"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1100,
+          "18:20"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1125,
+          "18:45"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s382",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Marshalls Creek State Route 209",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1050,
+          "17:30"
+        ],
+        [
+          "Panther Valley, NJ",
+          40.902,
+          -74.841,
+          1130,
+          "18:50"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1150,
+          "19:10"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1155,
+          "19:15"
+        ],
+        [
+          "Marshalls Creek State Route 209",
+          41.043,
+          -75.126,
+          1170,
+          "19:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s124",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1065,
+          "17:45"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1155,
+          "19:15"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1160,
+          "19:20"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1180,
+          "19:40"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1205,
+          "20:05"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1240,
+          "20:40"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1260,
+          "21:00"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s138",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Mount Pocono Martz Express",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01",
+        "2026-12-31"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1110,
+          "18:30"
+        ],
+        [
+          "Panther Valley, NJ",
+          40.902,
+          -74.841,
+          1170,
+          "19:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1200,
+          "20:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1205,
+          "20:05"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1230,
+          "20:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s128",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1140,
+          "19:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1230,
+          "20:30"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1235,
+          "20:35"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1260,
+          "21:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1300,
+          "21:40"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1335,
+          "22:15"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1350,
+          "22:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s182",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1230,
+          "20:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1320,
+          "22:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1330,
+          "22:10"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1345,
+          "22:25"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1385,
+          "23:05"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1405,
+          "23:25"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1410,
+          "23:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-week-s132",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1410,
+          "23:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1495,
+          "00:55 (+1 den)"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          1500,
+          "01:00 (+1 den)"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1515,
+          "01:15 (+1 den)"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1555,
+          "01:55 (+1 den)"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1575,
+          "02:15 (+1 den)"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1590,
+          "02:30 (+1 den)"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-n345",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Mount Pocono Martz Express → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          240,
+          "04:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          265,
+          "04:25"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          345,
+          "05:45"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-n103",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          250,
+          "04:10"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          285,
+          "04:45"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          325,
+          "05:25"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          345,
+          "05:45"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          430,
+          "07:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-n115",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          405,
+          "06:45"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          420,
+          "07:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          445,
+          "07:25"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          490,
+          "08:10"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          515,
+          "08:35"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          610,
+          "10:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-n117",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          595,
+          "09:55"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          605,
+          "10:05"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          630,
+          "10:30"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          670,
+          "11:10"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          695,
+          "11:35"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          790,
+          "13:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-n359",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Aquatopia Indoor Waterpark → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Aquatopia Indoor Waterpark",
+          41.052,
+          -75.356,
+          700,
+          "11:40"
+        ],
+        [
+          "Kalahari Resort",
+          41.104,
+          -75.391,
+          730,
+          "12:10"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          750,
+          "12:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          775,
+          "12:55"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          865,
+          "14:25"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-n131",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1085,
+          "18:05"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1120,
+          "18:40"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1160,
+          "19:20"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1185,
+          "19:45"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1265,
+          "21:05"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-s102",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          510,
+          "08:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          600,
+          "10:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          605,
+          "10:05"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          630,
+          "10:30"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          670,
+          "11:10"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          695,
+          "11:35"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          705,
+          "11:45"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-s104",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          720,
+          "12:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          810,
+          "13:30"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          815,
+          "13:35"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          840,
+          "14:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          880,
+          "14:40"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          900,
+          "15:00"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          910,
+          "15:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-s124A",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          990,
+          "16:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1080,
+          "18:00"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1110,
+          "18:30"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1145,
+          "19:05"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1170,
+          "19:30"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1175,
+          "19:35"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-s126",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1040,
+          "17:20"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1125,
+          "18:45"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1160,
+          "19:20"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1200,
+          "20:00"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1220,
+          "20:20"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1230,
+          "20:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-s128",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1140,
+          "19:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1230,
+          "20:30"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1260,
+          "21:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1300,
+          "21:40"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1335,
+          "22:15"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1350,
+          "22:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sat-s328",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1320,
+          "22:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1400,
+          "23:20"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1425,
+          "23:45"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1470,
+          "00:30 (+1 den)"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1500,
+          "01:00 (+1 den)"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1515,
+          "01:15 (+1 den)"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-n103",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          250,
+          "04:10"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          285,
+          "04:45"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          325,
+          "05:25"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          345,
+          "05:45"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          430,
+          "07:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-n115",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          405,
+          "06:45"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          420,
+          "07:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          445,
+          "07:25"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          490,
+          "08:10"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          515,
+          "08:35"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          610,
+          "10:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-n117",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          595,
+          "09:55"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          605,
+          "10:05"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          630,
+          "10:30"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          670,
+          "11:10"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          695,
+          "11:35"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          790,
+          "13:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-n359",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Aquatopia Indoor Waterpark → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Aquatopia Indoor Waterpark",
+          41.052,
+          -75.356,
+          700,
+          "11:40"
+        ],
+        [
+          "Kalahari Resort",
+          41.104,
+          -75.391,
+          730,
+          "12:10"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          750,
+          "12:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          775,
+          "12:55"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          865,
+          "14:25"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-n131",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1085,
+          "18:05"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1120,
+          "18:40"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1160,
+          "19:20"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1185,
+          "19:45"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1265,
+          "21:05"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-n127",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Wilkes-Barre Intermodal → New York Port Authority",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          890,
+          "14:50"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          925,
+          "15:25"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          965,
+          "16:05"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          990,
+          "16:30"
+        ],
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1110,
+          "18:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-s102",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          510,
+          "08:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          600,
+          "10:00"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          605,
+          "10:05"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          630,
+          "10:30"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          670,
+          "11:10"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          695,
+          "11:35"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          705,
+          "11:45"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-s104",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          720,
+          "12:00"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          810,
+          "13:30"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          815,
+          "13:35"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          840,
+          "14:00"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          880,
+          "14:40"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          900,
+          "15:00"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          910,
+          "15:10"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-s126",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1040,
+          "17:20"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1125,
+          "18:45"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1160,
+          "19:20"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1200,
+          "20:00"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1220,
+          "20:20"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1230,
+          "20:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-s112",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          915,
+          "15:15"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1000,
+          "16:40"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1025,
+          "17:05"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1060,
+          "17:40"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1085,
+          "18:05"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1095,
+          "18:15"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-s326",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1230,
+          "20:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1305,
+          "21:45"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1335,
+          "22:15"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1365,
+          "22:45"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1395,
+          "23:15"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1410,
+          "23:30"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-sun-s132",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Wilkes-Barre Intermodal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1410,
+          "23:30"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1495,
+          "00:55 (+1 den)"
+        ],
+        [
+          "Mount Pocono Martz Express",
+          41.121,
+          -75.363,
+          1515,
+          "01:15 (+1 den)"
+        ],
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          1555,
+          "01:55 (+1 den)"
+        ],
+        [
+          "Wyoming Valley Mall",
+          41.246,
+          -75.846,
+          1575,
+          "02:15 (+1 den)"
+        ],
+        [
+          "Wilkes-Barre Intermodal",
+          41.243,
+          -75.888,
+          1590,
+          "02:30 (+1 den)"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-nye-341",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Delaware Water Gap → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-31",
+      "through": "2026-12-31",
+      "weekdays": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          240,
+          "04:00"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          320,
+          "05:20"
+        ]
+      ],
+      "source": "https://martzbus.com/christmas-new-years-schedule-2026/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Upravený spoj na Silvestra.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-nye-153",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Delaware Water Gap → New York Wall Street",
+      "tz": "America/New_York",
+      "start": "2026-12-31",
+      "through": "2026-12-31",
+      "weekdays": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          285,
+          "04:45"
+        ],
+        [
+          "Panther Valley, NJ",
+          40.902,
+          -74.841,
+          305,
+          "05:05"
+        ],
+        [
+          "New York Wall Street",
+          40.707,
+          -74.011,
+          375,
+          "06:15"
+        ]
+      ],
+      "source": "https://martzbus.com/christmas-new-years-schedule-2026/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Upravený spoj na Silvestra.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-martz-nye-382",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "New York Port Authority → Delaware Water Gap",
+      "tz": "America/New_York",
+      "start": "2026-12-31",
+      "through": "2026-12-31",
+      "weekdays": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York Port Authority",
+          40.756,
+          -73.991,
+          1050,
+          "17:30"
+        ],
+        [
+          "Panther Valley, NJ",
+          40.902,
+          -74.841,
+          1130,
+          "18:50"
+        ],
+        [
+          "Delaware Water Gap",
+          40.981,
+          -75.143,
+          1150,
+          "19:10"
+        ]
+      ],
+      "source": "https://martzbus.com/christmas-new-years-schedule-2026/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Upravený spoj na Silvestra.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-redcoach-9016",
+      "operator": "RedCoach",
+      "mode": "bus",
+      "name": "Miami RedCoach airport terminal → Orlando RedCoach Station",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Miami RedCoach airport terminal",
+          25.796,
+          -80.274,
+          435,
+          "07:15"
+        ],
+        [
+          "Fort Lauderdale Airport",
+          26.074,
+          -80.15,
+          465,
+          "07:45"
+        ],
+        [
+          "West Palm Beach",
+          26.715,
+          -80.053,
+          525,
+          "08:45"
+        ],
+        [
+          "Fort Pierce",
+          27.446,
+          -80.326,
+          585,
+          "09:45"
+        ],
+        [
+          "Kissimmee RedCoach",
+          28.342,
+          -81.369,
+          680,
+          "11:20"
+        ],
+        [
+          "Orlando RedCoach Station",
+          28.452,
+          -81.353,
+          700,
+          "11:40"
+        ]
+      ],
+      "source": "https://www.redcoachusa.com/route-express/miami-to-orlando/",
+      "booking": "https://www.redcoachusa.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Nástupní časy a příjezdové časy mezilehlých zastávek; odjezdy ze zastávek se mohou lišit. Jízdní řád je zveřejněn dopravcem, datum ověřte v rezervaci.",
+      "verified": "2026-12-28",
+      "tracker": "https://www.redcoachusa.com/bustracker/between/mia/orl"
+    },
+    {
+      "id": "extra-redcoach-7060",
+      "operator": "RedCoach",
+      "mode": "bus",
+      "name": "Miami RedCoach airport terminal → Orlando RedCoach Station",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Miami RedCoach airport terminal",
+          25.796,
+          -80.274,
+          1439,
+          "23:59"
+        ],
+        [
+          "Fort Lauderdale Airport",
+          26.074,
+          -80.15,
+          1470,
+          "00:30 (+1 den)"
+        ],
+        [
+          "West Palm Beach",
+          26.715,
+          -80.053,
+          1530,
+          "01:30 (+1 den)"
+        ],
+        [
+          "Fort Pierce",
+          27.446,
+          -80.326,
+          1590,
+          "02:30 (+1 den)"
+        ],
+        [
+          "Orlando RedCoach Station",
+          28.452,
+          -81.353,
+          1695,
+          "04:15 (+1 den)"
+        ]
+      ],
+      "source": "https://www.redcoachusa.com/route-express/miami-to-orlando/",
+      "booking": "https://www.redcoachusa.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Nástupní časy a příjezdové časy mezilehlých zastávek; odjezdy ze zastávek se mohou lišit. Jízdní řád je zveřejněn dopravcem, datum ověřte v rezervaci.",
+      "verified": "2026-12-28",
+      "tracker": "https://www.redcoachusa.com/bustracker/between/mia/orl"
+    },
+    {
+      "id": "extra-rc-south1",
+      "operator": "RedCoach",
+      "mode": "bus",
+      "name": "Orlando RedCoach Station → Miami RedCoach airport terminal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2026-12-29",
+      "weekdays": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Orlando RedCoach Station",
+          28.452,
+          -81.353,
+          570,
+          "09:30"
+        ],
+        [
+          "Fort Lauderdale Airport",
+          26.074,
+          -80.15,
+          755,
+          "12:35"
+        ],
+        [
+          "Miami RedCoach airport terminal",
+          25.796,
+          -80.274,
+          790,
+          "13:10"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-orlando-miami/r/djn4k5-dhwfxh",
+      "booking": "https://www.redcoachusa.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Pouze veřejně doložené datum; není to potvrzení dostupnosti místa.",
+      "verified": "2026-12-28",
+      "tracker": "https://www.redcoachusa.com/bustracker/between/mia/orl"
+    },
+    {
+      "id": "extra-rc-south2",
+      "operator": "RedCoach",
+      "mode": "bus",
+      "name": "Kissimmee RedCoach → Miami RedCoach airport terminal",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2026-12-28",
+      "weekdays": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Kissimmee RedCoach",
+          28.342,
+          -81.369,
+          805,
+          "13:25"
+        ],
+        [
+          "Miami RedCoach airport terminal",
+          25.796,
+          -80.274,
+          1035,
+          "17:15"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-orlando-miami/r/djn4k5-dhwfxh",
+      "booking": "https://www.redcoachusa.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Pouze veřejně doložené datum; není to potvrzení dostupnosti místa.",
+      "verified": "2026-12-28",
+      "tracker": "https://www.redcoachusa.com/bustracker/between/mia/orl"
+    },
+    {
+      "id": "extra-rc-south-night",
+      "operator": "RedCoach",
+      "mode": "bus",
+      "name": "Orlando RedCoach Station → Miami RedCoach airport terminal",
+      "tz": "America/New_York",
+      "start": "2026-12-27",
+      "through": "2026-12-27",
+      "weekdays": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Orlando RedCoach Station",
+          28.452,
+          -81.353,
+          1439,
+          "23:59"
+        ],
+        [
+          "Fort Lauderdale Airport",
+          26.074,
+          -80.15,
+          1640,
+          "03:20 (+1 den)"
+        ],
+        [
+          "Miami RedCoach airport terminal",
+          25.796,
+          -80.274,
+          1675,
+          "03:55 (+1 den)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-orlando-fort-lauderdale-fll-airport/i/djn4k5-dhxh246",
+      "booking": "https://www.redcoachusa.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Pouze veřejně doložené datum; není to potvrzení dostupnosti místa. Čas v Miami 03:55 je potvrzen pro 27.12.; 28.12. doložena jen jízda do Fort Lauderdale.",
+      "verified": "2026-12-28",
+      "tracker": "https://www.redcoachusa.com/bustracker/between/mia/orl",
+      "from": "2026-12-27"
+    },
+    {
+      "id": "extra-rc-tx",
+      "operator": "RedCoach",
+      "mode": "bus",
+      "name": "Dallas RedCoach → Houston Downtown",
+      "tz": "America/Chicago",
+      "start": "2026-12-30",
+      "through": "2026-12-31",
+      "weekdays": [],
+      "dates": [
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Dallas RedCoach",
+          32.779,
+          -96.8,
+          585,
+          "09:45"
+        ],
+        [
+          "Houston Downtown",
+          29.756,
+          -95.37,
+          840,
+          "14:00"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-dallas-houston/r/9vg4mp-9vk1mf",
+      "booking": "https://www.redcoachusa.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Pouze veřejně doložené datum; není to potvrzení dostupnosti místa.",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "extra-expreso-tx",
+      "operator": "Expreso",
+      "mode": "bus",
+      "name": "Dallas East R L Thornton Freeway → Houston Lockwood",
+      "tz": "America/Chicago",
+      "start": "2026-12-30",
+      "through": "2026-12-31",
+      "weekdays": [],
+      "dates": [
+        "2026-12-30",
+        "2026-12-31"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Dallas East R L Thornton Freeway",
+          32.793,
+          -96.719,
+          825,
+          "13:45"
+        ],
+        [
+          "Houston Lockwood",
+          29.763,
+          -95.311,
+          1110,
+          "18:30"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-dallas-houston/r/9vg4mp-9vk1mf",
+      "booking": "https://www.busbud.com/en/bus-dallas-houston/r/9vg4mp-9vk1mf",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Pouze veřejně doložené datum; není to potvrzení dostupnosti místa.",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "extra-jetset-south",
+      "operator": "Jet Set Express",
+      "mode": "bus",
+      "name": "Orlando Jet Set Express Terminal → Miami Airport Terminal J",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2026-12-29",
+      "weekdays": [],
+      "dates": [
+        "2026-12-28",
+        "2026-12-29"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Orlando Jet Set Express Terminal",
+          28.474,
+          -81.385,
+          1140,
+          "19:00"
+        ],
+        [
+          "Miami Airport Regency",
+          25.783,
+          -80.268,
+          1440,
+          "00:00 (+1 den)"
+        ],
+        [
+          "Miami Airport Terminal J",
+          25.795,
+          -80.284,
+          1450,
+          "00:10 (+1 den)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-orlando-miami/r/djn4k5-dhwfxh",
+      "booking": "https://www.busbud.com/en-ca/bus-orlando-miami/r/djn4k5-dhwfxh",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Pouze veřejně doložené datum; není to potvrzení dostupnosti místa.",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "extra-bestbus-ny-dc",
+      "operator": "BestBus",
+      "mode": "bus",
+      "name": "New York West 34th St & Dyer Ave → Washington Union Station",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2026-12-28",
+      "weekdays": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York West 34th St & Dyer Ave",
+          40.754,
+          -73.998,
+          450,
+          "07:30"
+        ],
+        [
+          "Washington Union Station",
+          38.897,
+          -77.006,
+          690,
+          "11:30"
+        ]
+      ],
+      "source": "https://www.checkmybus.com/washington-dc",
+      "booking": "https://www.bestbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Pouze veřejně doložené datum; není to potvrzení dostupnosti místa.",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "extra-vamoose-ny-va",
+      "operator": "Vamoose Bus",
+      "mode": "bus",
+      "name": "New York 7th Ave & W 30th St → Arlington Rosslyn",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2026-12-28",
+      "weekdays": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "New York 7th Ave & W 30th St",
+          40.749,
+          -73.992,
+          510,
+          "08:30"
+        ],
+        [
+          "Arlington Rosslyn",
+          38.895,
+          -77.071,
+          790,
+          "13:10"
+        ]
+      ],
+      "source": "https://www.checkmybus.com/new-york-ny/arlington-va",
+      "booking": "https://www.vamoosebus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Pouze veřejně doložené datum; není to potvrzení dostupnosti místa.",
+      "verified": "2026-12-28"
+    },
+    {
+      "id": "extra-martz-week-n119",
+      "operator": "Martz Trailways",
+      "mode": "bus",
+      "name": "Scranton → Martz Park and Ride (doložený úsek)",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2027-02-28",
+      "weekdays": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "dates": [],
+      "exceptDates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        [
+          "Scranton Lackawanna Transit Center",
+          41.409,
+          -75.666,
+          390,
+          "06:30"
+        ],
+        [
+          "Martz Park and Ride, North Smithfield",
+          41.039,
+          -75.194,
+          455,
+          "07:35"
+        ]
+      ],
+      "source": "https://martzbus.com/pa-to-ny-bus/",
+      "booking": "https://ride.martzbus.com/",
+      "note": "Časy z veřejného jízdního řádu nebo nabídky. Poloha orientační; kapacita a zpoždění neověřeny. Podle jízdního řádu se změnou v září 2026. Zohledněn novoroční režim 31.12. a 1.1.; prověřte případné další sváteční změny. Zdroj neuvádí čas v cíli New York; pouze doložená část spoje.",
+      "verified": "2026-12-28",
+      "tracker": "https://martzbus.com/track-your-bus/"
+    },
+    {
+      "id": "extra-rc-south-night-dec28",
+      "operator": "RedCoach",
+      "mode": "bus",
+      "name": "Orlando → Fort Lauderdale",
+      "tz": "America/New_York",
+      "start": "2026-12-28",
+      "through": "2026-12-28",
+      "weekdays": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "exceptDates": [],
+      "stops": [
+        [
+          "Orlando RedCoach Station",
+          28.452,
+          -81.353,
+          1439,
+          "23:59"
+        ],
+        [
+          "Fort Lauderdale Airport",
+          26.074,
+          -80.15,
+          1640,
+          "03:20 (+1 den)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-orlando-fort-lauderdale-fll-airport/i/djn4k5-dhxh246",
+      "booking": "https://www.redcoachusa.com/",
+      "note": "Zveřejněná nabídka na 28.12.; pokračování do Miami časově nedoloženo.",
+      "verified": "2026-12-28",
+      "tracker": "https://www.redcoachusa.com/bustracker/between/mia/orl",
+      "from": "2026-12-27"
     }
   ],
   "coordinateSource": "GeoNames (CC BY 4.0): https://www.geonames.org/; approximate town centers, not exact stops."
