@@ -1,0 +1,141 @@
+{
+  "snapshot": "2026-12-28",
+  "sources": [
+    {
+      "id": "bdz",
+      "name": "Železnice BG – BDZ",
+      "from": "20261227",
+      "to": "20270126",
+      "url": "https://gtfs.livetransport.eu/gtfs/bdz.zip",
+      "licence": "CC BY 4.0 (komunitní převod livetransport.eu, licence dle seznamu zdrojů Transitous)",
+      "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Kalendář podle původního zdroje, bez umělého prodlužování."
+    },
+    {
+      "id": "plovdiv",
+      "name": "Plovdiv – MHD",
+      "from": "20261227",
+      "to": "20261231",
+      "url": "https://gtfs.livetransport.eu/gtfs/plovdiv.zip",
+      "licence": "CC BY 4.0 (komunitní převod livetransport.eu, licence dle seznamu zdrojů Transitous)",
+      "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Kalendář podle původního zdroje, bez umělého prodlužování."
+    },
+    {
+      "id": "varna",
+      "name": "Varna – MHD (TASRUD)",
+      "from": "20261226",
+      "to": "20261231",
+      "url": "https://gtfs.livetransport.eu/gtfs/varna.zip",
+      "licence": "CC BY 4.0 (komunitní převod livetransport.eu, licence dle seznamu zdrojů Transitous)",
+      "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Kalendář podle původního zdroje, bez umělého prodlužování."
+    },
+    {
+      "id": "flix",
+      "name": "FlixBus – dálkové a mezinárodní autobusy",
+      "from": "20261227",
+      "to": "20270627",
+      "url": "https://gtfs.gis.flix.tech/gtfs_generic_eu.zip",
+      "licence": "ODbL 1.0 (FlixBus, zveřejněno na transport.data.gouv.fr); časy feedu jsou v UTC",
+      "licUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "note": "Sdílený datový soubor pro Bulharsko, Rumunsko a Portugalsko; časy UTC, nelze sčítat třikrát."
+    },
+    {
+      "id": "cfr",
+      "name": "Železnice RO – CFR + 6 soukromých",
+      "from": "20261213",
+      "to": "20271211",
+      "url": "https://mariuscomper.uk/gtfs-feroviar/en/index.html",
+      "licence": "CC BY 4.0 (Marius Comper, z dat data.gov.ro)",
+      "licUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "Marius Comper, data.gov.ro; jízdní řády bez geometrie, tabule zastávek od přiblížení."
+    },
+    {
+      "id": "stcp",
+      "name": "Porto – STCP",
+      "from": "20261209",
+      "to": "20270101",
+      "url": "https://opendata.porto.digital/dataset?q=gtfs",
+      "licence": "CC0 (portál otevřených dat města Porto)",
+      "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Kalendář podle původního zdroje, bez umělého prodlužování."
+    },
+    {
+      "id": "mdp",
+      "name": "Metro do Porto",
+      "from": "20260901",
+      "to": "20261231",
+      "url": "https://www.metrodoporto.pt/pages/337",
+      "licence": "veřejný feed provozovatele; CC0 dle seznamu zdrojů Transitous",
+      "licUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "note": "Kalendář podle původního zdroje, bez umělého prodlužování."
+    }
+  ],
+  "stats": {
+    "bdz": {
+      "total": 1230,
+      "bad": 0,
+      "geometry": 563,
+      "march": 0,
+      "march31": 0,
+      "night": 31,
+      "bytes": 2957800
+    },
+    "plovdiv": {
+      "total": 1898,
+      "bad": 0,
+      "geometry": 1898,
+      "march": 0,
+      "march31": 0,
+      "night": 11,
+      "bytes": 858817
+    },
+    "varna": {
+      "total": 9202,
+      "bad": 0,
+      "geometry": 9198,
+      "march": 0,
+      "march31": 0,
+      "night": 218,
+      "bytes": 4271106
+    },
+    "cfr": {
+      "total": 2033,
+      "bad": 0,
+      "geometry": 0,
+      "march": 1925,
+      "march31": 1884,
+      "night": 164,
+      "bytes": 577743
+    },
+    "stcp": {
+      "total": 18243,
+      "bad": 0,
+      "geometry": 18243,
+      "march": 0,
+      "march31": 0,
+      "night": 1420,
+      "bytes": 5466869
+    },
+    "mdp": {
+      "total": 2941,
+      "bad": 0,
+      "geometry": 2941,
+      "march": 0,
+      "march31": 0,
+      "night": 326,
+      "bytes": 401456
+    },
+    "flix": {
+      "total": 5597,
+      "bad": 0,
+      "geometry": 2028,
+      "march": 1251,
+      "march31": 499,
+      "night": 893,
+      "bytes": 1759076
+    }
+  },
+  "notes": "Pouze zdroje s uvedenou otevřenou licencí. Formát kompaktních dat převzat z projektu Radar BG RO PT; data nejsou živé GPS. FlixBus sdílený mezi třemi mapami. Kde není doložená geometrie, nejsou vykreslovány polohy."
+}
