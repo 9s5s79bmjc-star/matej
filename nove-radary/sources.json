@@ -1,0 +1,235 @@
+{
+  "fr": {
+    "title": "Francie – dopravní radar",
+    "center": [
+      46.6,
+      2.4
+    ],
+    "zoom": 5,
+    "zone": "Europe/Paris",
+    "sources": [
+      [
+        "sncf",
+        "SNCF Voyageurs – TGV, Intercités, TER",
+        "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip",
+        "https://transport.data.gouv.fr/datasets/horaires-sncf",
+        "ODbL-1.0"
+      ],
+      [
+        "lyon",
+        "TCL Lyon",
+        "https://gtfs.bus-tracker.fr/tcl.zip",
+        "https://gtfs.bus-tracker.fr/",
+        "ODbL-1.0"
+      ],
+      [
+        "metz",
+        "LE MET Metz",
+        "https://www.data.gouv.fr/api/1/datasets/r/92af6161-1b1a-4e0b-8f60-d97f213d993a",
+        "https://transport.data.gouv.fr/datasets/fichiers-gtfs-eurometropole-de-metz",
+        "Etalab-2.0"
+      ],
+      [
+        "caen",
+        "Twisto Caen",
+        "https://data.twisto.fr/api/explore/v2.1/catalog/datasets/fichier-gtfs-du-reseau-twisto/alternative_exports/gtfs_twisto_zip/",
+        "https://data.twisto.fr/explore/dataset/fichier-gtfs-du-reseau-twisto/information/",
+        "ODbL-1.0"
+      ]
+    ]
+  },
+  "dk": {
+    "title": "Dánsko – dopravní radar",
+    "center": [
+      56.1,
+      10.3
+    ],
+    "zoom": 6,
+    "zone": "Europe/Copenhagen",
+    "sources": [
+      [
+        "rejseplanen",
+        "Rejseplanen Labs – vlaky a autobusy",
+        "https://www.rejseplanen.info/labs/GTFS.zip",
+        "https://labs.rejseplan.dk/hc/da/articles/21955284037405-GTFS-og-stoppestedsdata",
+        "CC-BY-4.0"
+      ]
+    ]
+  },
+  "hu": {
+    "title": "Maďarsko – dopravní radar",
+    "center": [
+      47.15,
+      19.5
+    ],
+    "zoom": 7,
+    "zone": "Europe/Budapest",
+    "sources": [
+      [
+        "bkk",
+        "BKK Budapest, MÁV-HÉV",
+        "https://go.bkk.hu/api/static/v1/public-gtfs/budapest_gtfs.zip",
+        "https://opendata.bkk.hu/data-sources",
+        "CC-BY-4.0"
+      ]
+    ]
+  },
+  "kr": {
+    "title": "Jižní Korea – železniční radar",
+    "center": [
+      36.3,
+      127.8
+    ],
+    "zoom": 7,
+    "zone": "Asia/Seoul",
+    "sources": [
+      [
+        "korail",
+        "Korail – GTFS, mkuran",
+        "https://mkuran.pl/gtfs/korail.zip",
+        "https://mkuran.pl/gtfs/",
+        "CC-BY-4.0"
+      ]
+    ]
+  },
+  "cn": {
+    "title": "Čína – železniční radar",
+    "center": [
+      35.5,
+      104
+    ],
+    "zoom": 4,
+    "zone": "Asia/Shanghai",
+    "sources": [
+      [
+        "rail",
+        "China Railway Timetable GTFS (wensimehrp)",
+        "https://github.com/wensimehrp/chinese-railway-gtfs/releases/latest/download/output_gtfs.zip",
+        "https://github.com/wensimehrp/chinese-railway-gtfs",
+        "CC-BY-4.0"
+      ]
+    ]
+  },
+  "al": {
+    "title": "Albánie – dopravní radar",
+    "center": [
+      41.15,
+      20
+    ],
+    "zoom": 7,
+    "zone": "Europe/Tirane",
+    "sources": [
+      [
+        "tirana",
+        "Municipality of Tirana",
+        "https://pt.tirana.al/gtfs/gtfs.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-2345",
+        "CC-BY-SA-4.0"
+      ]
+    ]
+  },
+  "xk": {
+    "title": "Kosovo – železniční radar",
+    "center": [
+      42.6,
+      20.9
+    ],
+    "zoom": 8,
+    "zone": "Europe/Belgrade",
+    "sources": [
+      [
+        "trainkos",
+        "Trainkos (Petr Novák)",
+        "https://hoermalmeister.github.io/gtfs-rehost/trainkos/trainkos.zip",
+        "https://hoermalmeister.github.io/gtfs-rehost/trainkos/LICENSE.txt",
+        "CC-BY-NC-SA-4.0"
+      ]
+    ]
+  },
+  "am": {
+    "title": "Arménie – železniční radar",
+    "center": [
+      40.25,
+      44.9
+    ],
+    "zoom": 7,
+    "zone": "Asia/Yerevan",
+    "sources": [
+      [
+        "rail",
+        "Armenian Railway – GTFS, jbb",
+        "https://jbb.ghsq.de/gtfs/am-railway.gtfs.zip",
+        "https://github.com/public-transport/transitous/blob/main/feeds/am.json",
+        "ODbL-1.0"
+      ]
+    ]
+  },
+  "bo": {
+    "title": "Bolívie – dopravní radar",
+    "center": [
+      -16.7,
+      -65.8
+    ],
+    "zoom": 6,
+    "zone": "America/La_Paz",
+    "sources": [
+      [
+        "teleferico",
+        "Mi Teleférico – Datos Bolivia",
+        "https://datosbolivia.github.io/gtfs/mi-teleferico.zip",
+        "https://datosbolivia.github.io/gtfs/",
+        "CC-BY-4.0"
+      ],
+      [
+        "cochabamba",
+        "Trufi Cochabamba, OpenStreetMap",
+        "https://raw.githubusercontent.com/trufi-association/trufi-gtfs-builder/refs/heads/main/examples/Bolivia-Cochabamba/out/cochabamba.gtfs.zip",
+        "https://www.openstreetmap.org/copyright",
+        "ODbL-1.0"
+      ]
+    ]
+  },
+  "mx": {
+    "title": "Mexiko – dopravní radar",
+    "center": [
+      23.7,
+      -102
+    ],
+    "zoom": 5,
+    "zone": "America/Mexico_City",
+    "sources": [
+      [
+        "zamora",
+        "Codeando México – Zamora",
+        "https://hdtp.codeandomexico.org/gtfs/mex-mich-zamora.zip",
+        "https://hdtp.codeandomexico.org/",
+        "CC-BY-SA-4.0"
+      ],
+      [
+        "salinacruz",
+        "Codeando México – Salina Cruz",
+        "https://hdtp.codeandomexico.org/gtfs/mex-oax-salinacruz.zip",
+        "https://hdtp.codeandomexico.org/",
+        "ODC-By-1.0"
+      ]
+    ]
+  },
+  "be": {
+    "title": "Belgie – železniční radar",
+    "center": [
+      50.85,
+      4.35
+    ],
+    "zoom": 8,
+    "zone": "Europe/Brussels",
+    "sources": [
+      [
+        "sncb",
+        "NMBS-SNCB – Open Data (iRail mirror)",
+        "https://gtfs.irail.be/nmbs/gtfs/latest.zip",
+        "https://data.belgianmobility.io/en/terms.html",
+        "CC-BY-4.0"
+      ]
+    ]
+  }
+}
