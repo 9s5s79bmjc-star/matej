@@ -7,7 +7,7 @@
     6
   ],
   "slug": "egypt-radar",
-  "summary": "Lůžkové vlaky Abela, ověřené dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace.",
+  "summary": "Lůžkové vlaky Abela, ověřené dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -3255,6 +3255,12 @@
           5
         ],
         [
+          "Beni Suef",
+          29.07,
+          31.1,
+          103
+        ],
+        [
           "Aswan",
           24.09,
           32.9,
@@ -3275,7 +3281,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-82",
@@ -3325,6 +3331,12 @@
           50
         ],
         [
+          "Beni Suef",
+          29.07,
+          31.1,
+          148
+        ],
+        [
           "Aswan",
           24.09,
           32.9,
@@ -3345,7 +3357,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-84",
@@ -3358,6 +3370,12 @@
           30.045,
           31.248,
           480
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          583
         ],
         [
           "Aswan",
@@ -3380,7 +3398,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-85",
@@ -3393,6 +3411,12 @@
           30.045,
           31.248,
           520
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          625
         ],
         [
           "Aswan",
@@ -3415,7 +3439,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-86",
@@ -3428,6 +3452,12 @@
           30.045,
           31.248,
           540
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          667
         ],
         [
           "Aswan",
@@ -3450,7 +3480,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-87",
@@ -3463,6 +3493,12 @@
           30.045,
           31.248,
           570
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          673
         ],
         [
           "Aswan",
@@ -3485,7 +3521,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-88",
@@ -3535,6 +3571,12 @@
           720
         ],
         [
+          "Beni Suef",
+          29.07,
+          31.1,
+          830
+        ],
+        [
           "Aswan",
           24.09,
           32.9,
@@ -3555,7 +3597,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-90",
@@ -3568,6 +3610,12 @@
           30.045,
           31.248,
           930
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1048
         ],
         [
           "Aswan",
@@ -3590,7 +3638,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-91",
@@ -3640,6 +3688,12 @@
           1050
         ],
         [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1148
+        ],
+        [
           "Aswan",
           24.09,
           32.9,
@@ -3660,7 +3714,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-93",
@@ -3673,6 +3727,12 @@
           30.045,
           31.248,
           1080
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1221
         ],
         [
           "Aswan",
@@ -3695,7 +3755,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-94",
@@ -3708,6 +3768,12 @@
           30.045,
           31.248,
           1115
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1230
         ],
         [
           "Aswan",
@@ -3730,7 +3796,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-95",
@@ -3780,6 +3846,12 @@
           1150
         ],
         [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1248
+        ],
+        [
           "Aswan",
           24.09,
           32.9,
@@ -3800,7 +3872,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-97",
@@ -3813,6 +3885,12 @@
           30.045,
           31.248,
           1220
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1326
         ],
         [
           "Aswan",
@@ -3835,7 +3913,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-98",
@@ -3885,6 +3963,12 @@
           1285
         ],
         [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1394
+        ],
+        [
           "Aswan",
           24.09,
           32.9,
@@ -3905,7 +3989,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-100",
@@ -3918,6 +4002,12 @@
           30.045,
           31.248,
           1330
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1461
         ],
         [
           "Aswan",
@@ -3940,7 +4030,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-101",
@@ -4021,6 +4111,12 @@
           1395
         ],
         [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1493
+        ],
+        [
           "Aswan",
           24.09,
           32.9,
@@ -4041,7 +4137,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-104",
@@ -4054,6 +4150,12 @@
           30.045,
           31.248,
           1405
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1507
         ],
         [
           "Aswan",
@@ -4076,7 +4178,7 @@
         6
       ],
       "dates": [],
-      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky."
+      "note": "Zveřejněný jízdní řád; poloha orientační, nikoli GPS. Dopravce může změnit časy, dostupnost míst není ověřena. Zobrazeny koncové body uvedené v tabulce, nikoli všechny mezilehlé zastávky. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/beni-suef?lang=en."
     },
     {
       "id": "egypt-x-105",
@@ -5050,6 +5152,5501 @@
       "note": "Oficiální rozpis plaveb; přibližná doba plavby 2,5–3,5 h. Čas příjezdu odhadnut na 3 h v místním čase. Ověřit 24 h před plavbou, bez AIS. Rezervační portály mohou nabízet jiné časy než tento rozpis.",
       "tz": "Asia/Amman",
       "international": true
+    },
+    {
+      "id": "egypt-n18-133",
+      "operator": "MR Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1293
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Ramses; výstup: Luxor Al Asabta Bus Stop."
+    },
+    {
+      "id": "egypt-n18-134",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          105
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          630
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Sekka Club - Giza\\Cairo; výstup: Luxor Railway station, رمسيس، مدينة الأقصر،."
+    },
+    {
+      "id": "egypt-n18-135",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1200
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-za/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Sekka Club - Giza\\Cairo; výstup: Luxor Railway station, رمسيس، مدينة الأقصر،."
+    },
+    {
+      "id": "egypt-n18-136",
+      "operator": "MR Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1293
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Ramses; výstup: Luxor Al Asabta Bus Stop."
+    },
+    {
+      "id": "egypt-n18-137",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1200
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Sekka Club - Giza\\Cairo; výstup: Luxor Railway station, رمسيس، مدينة الأقصر،."
+    },
+    {
+      "id": "egypt-n18-138",
+      "operator": "Al Sayyad",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1125
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1650
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Ghamra Station; výstup: Luxor Al Asabta Bus Stop."
+    },
+    {
+      "id": "egypt-n18-139",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1170
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: New Ramses - Giza\\Cairo; výstup: Luxor Armant, Waburat Armant, Luxor."
+    },
+    {
+      "id": "egypt-n18-140",
+      "operator": "NOWras Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1290
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Al Qolali 6th of October Bridge; výstup: Luxor Television St."
+    },
+    {
+      "id": "egypt-n18-141",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          15
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          555
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo NasrCity Station; výstup: Luxor Ramsis."
+    },
+    {
+      "id": "egypt-n18-142",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          30
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          575
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo; výstup: Luxor Railway station, رمسيس، مدينة الأقصر،."
+    },
+    {
+      "id": "egypt-n18-143",
+      "operator": "Al Sayyad",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          781
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1350
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Al Gayarah Ramses; výstup: Luxor Al Asabta Bus Stop."
+    },
+    {
+      "id": "egypt-n18-144",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1170
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: New Ramses - Giza\\Cairo; výstup: Luxor Armant, Waburat Armant, Luxor."
+    },
+    {
+      "id": "egypt-n18-145",
+      "operator": "NOWras Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1290
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Al Qolali 6th of October Bridge; výstup: Luxor Television St."
+    },
+    {
+      "id": "egypt-n18-146",
+      "operator": "MR Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1293
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Ramses; výstup: Luxor Al Asabta Bus Stop."
+    },
+    {
+      "id": "egypt-n18-147",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          105
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          630
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Sekka Club - Giza\\Cairo; výstup: Luxor Railway station, رمسيس، مدينة الأقصر،."
+    },
+    {
+      "id": "egypt-n18-148",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1200
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Sekka Club - Giza\\Cairo; výstup: Luxor Railway station, رمسيس، مدينة الأقصر،."
+    },
+    {
+      "id": "egypt-n18-149",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          15
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          555
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo NasrCity Station; výstup: Luxor Ramsis."
+    },
+    {
+      "id": "egypt-n18-150",
+      "operator": "Super Jet",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          30
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          575
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Abd Al Moneim Riad, El-Galaa St, Ismailia, Bulaq, Cairo; výstup: Luxor Railway station, رمسيس، مدينة الأقصر،."
+    },
+    {
+      "id": "egypt-n18-151",
+      "operator": "Al Sayyad",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          781
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1350
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Al Gayarah Ramses; výstup: Luxor Al Asabta Bus Stop."
+    },
+    {
+      "id": "egypt-n18-152",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1170
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: New Ramses - Giza\\Cairo; výstup: Luxor Armant, Waburat Armant, Luxor."
+    },
+    {
+      "id": "egypt-n18-153",
+      "operator": "NOWras Bus",
+      "mode": "bus",
+      "name": "Cairo → Luxor",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1290
+        ],
+        [
+          "Luxor",
+          25.68878,
+          32.63489,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "booking": "https://www.busbud.com/en-ie/bus-cairo-luxor/r/stq4yv-ssx4ns",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Al Qolali 6th of October Bridge; výstup: Luxor Television St."
+    },
+    {
+      "id": "egypt-n18-154",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Marsa Alam",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1439
+        ],
+        [
+          "Marsa Alam",
+          25.06805,
+          34.8761,
+          2099
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-marsa-alam/r/stq4yv-su2y9e",
+      "booking": "https://www.busbud.com/en/bus-cairo-marsa-alam/r/stq4yv-su2y9e",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo El-Galaa Street; výstup: Marsa Allam Bus Station."
+    },
+    {
+      "id": "egypt-n18-155",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada",
+          27.21588,
+          33.82141,
+          690
+        ],
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1110
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: El Nasr Street; výstup: Sekka Club - Giza\\Cairo."
+    },
+    {
+      "id": "egypt-n18-156",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada",
+          27.21588,
+          33.82141,
+          780
+        ],
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1095
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Al Ahyaa - Hurghada; výstup: Maadi Ring Rd Watanya, Wattaneya Gas Station, Cairo."
+    },
+    {
+      "id": "egypt-n18-157",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada",
+          27.21588,
+          33.82141,
+          90
+        ],
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          510
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: El Nasr Street; výstup: Sekka Club - Giza\\Cairo."
+    },
+    {
+      "id": "egypt-n18-158",
+      "operator": "Blue Bus",
+      "mode": "bus",
+      "name": "Hurghada → Cairo",
+      "stops": [
+        [
+          "Hurghada",
+          27.21588,
+          33.82141,
+          90
+        ],
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          540
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "booking": "https://www.busbud.com/en-ca/bus-hurghada-cairo/r/sub4cd-stq4yv",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Hurghada El Nasr Street; výstup: New Ramses - Giza\\Cairo."
+    },
+    {
+      "id": "egypt-n18-159",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          165
+        ],
+        [
+          "Dahab",
+          28.50677,
+          34.51355,
+          720
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Maadi Emarat Misr - Giza\\Cairo; výstup: Peace Rd, Dahab."
+    },
+    {
+      "id": "egypt-n18-160",
+      "operator": "Bluebus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          150
+        ],
+        [
+          "Dahab",
+          28.50677,
+          34.51355,
+          690
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Mehawar ElMoshier - Giza\\Cairo; výstup: Peace Rd, Dahab."
+    },
+    {
+      "id": "egypt-n18-161",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Cairo → Dahab",
+      "stops": [
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          35
+        ],
+        [
+          "Dahab",
+          28.50677,
+          34.51355,
+          635
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "booking": "https://www.busbud.com/en-ca/bus-cairo-dahab/r/stq4yv-sv0d1m",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Cairo Abdel Moniem Ryiad; výstup: Dahab Bus Station, Saint Catherine, South Sinai Governorate 46617, Egypt, Dahab."
+    },
+    {
+      "id": "egypt-n18-162",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Giza → Dahab",
+      "stops": [
+        [
+          "Giza",
+          30.0119,
+          31.20667,
+          960
+        ],
+        [
+          "Dahab",
+          28.50677,
+          34.51355,
+          1560
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-giza-dahab/r/stq4wp-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-giza-dahab/r/stq4wp-sv0d1m",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Giza, Mourad; výstup: Dahab Saint Catherine Bus Stop."
+    },
+    {
+      "id": "egypt-n18-163",
+      "operator": "GO Bus",
+      "mode": "bus",
+      "name": "Giza → Dahab",
+      "stops": [
+        [
+          "Giza",
+          30.0119,
+          31.20667,
+          1430
+        ],
+        [
+          "Dahab",
+          28.50677,
+          34.51355,
+          2030
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-giza-dahab/r/stq4wp-sv0d1m",
+      "booking": "https://www.busbud.com/en/bus-giza-dahab/r/stq4wp-sv0d1m",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Giza Sixth of october Bus Station; výstup: Dahab Saint Catherine Bus Stop."
+    },
+    {
+      "id": "egypt-n18-164",
+      "operator": "Siwa Bus",
+      "mode": "bus",
+      "name": "Siwa Oasis → Cairo",
+      "stops": [
+        [
+          "Siwa Oasis",
+          29.20441,
+          25.51575,
+          1201
+        ],
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1740
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-siwa-oasis-cairo/r/st4nhs-stq4yv",
+      "booking": "https://www.busbud.com/en-gb/bus-siwa-oasis-cairo/r/st4nhs-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Siwa Oasis Bus Stop; výstup: Cairo Abd El-Moneim Riad."
+    },
+    {
+      "id": "egypt-n18-165",
+      "operator": "Siwa Bus",
+      "mode": "bus",
+      "name": "Siwa Oasis → Cairo",
+      "stops": [
+        [
+          "Siwa Oasis",
+          29.20441,
+          25.51575,
+          1230
+        ],
+        [
+          "Cairo",
+          30.04486,
+          31.23962,
+          1769
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-siwa-oasis-cairo/r/st4nhs-stq4yv",
+      "booking": "https://www.busbud.com/en-gb/bus-siwa-oasis-cairo/r/st4nhs-stq4yv",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Siwa Oasis Bus Stop; výstup: Cairo Abd El-Moneim Riad."
+    },
+    {
+      "id": "egypt-n18-166",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 594 · Russian · Suez → Cairo",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          900
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1110
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1215
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-167",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 4603 · Ordinary · Adly Mansour → Suez",
+      "stops": [
+        [
+          "Adly Mansour",
+          30.15,
+          31.42,
+          300
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          615
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/suez-cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-168",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 4605 · Ordinary · Adly Mansour → Suez",
+      "stops": [
+        [
+          "Adly Mansour",
+          30.15,
+          31.42,
+          900
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          1215
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/suez-cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-169",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 593 · Russian · Cairo → Suez",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          300
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          395
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          490
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          600
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/ismailia?lang=en. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-170",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 941 · Russian AC + Russian · Cairo → Damietta",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          315
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          417
+        ],
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          615
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/damietta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-171",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 4602 · Ordinary · Suez → Adly Mansour",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          420
+        ],
+        [
+          "Adly Mansour",
+          30.15,
+          31.42,
+          715
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/suez-cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-172",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 4604 · Ordinary · Suez → Adly Mansour",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          1020
+        ],
+        [
+          "Adly Mansour",
+          30.15,
+          31.42,
+          1315
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/suez-cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-173",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 966 · Russian AC + Russian · Damietta → Cairo",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          795
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          975
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1090
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/damietta/tanta?lang=en."
+    },
+    {
+      "id": "egypt-n18-174",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 969 · Russian AC · Cairo → Damietta",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1160
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1275
+        ],
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          1440
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/damietta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/tanta/damietta?lang=en."
+    },
+    {
+      "id": "egypt-n18-175",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 951 · Russian · Cairo → Port Said",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          690
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          790
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          880
+        ],
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          965
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/ismailia?lang=en. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-176",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 968 · Russian · Damietta → Cairo",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          1155
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1315
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1430
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/damietta/tanta?lang=en."
+    },
+    {
+      "id": "egypt-n18-177",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 952 · Russian AC · Port Said → Cairo",
+      "stops": [
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          330
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          505
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          600
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-178",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 956 · Russian · Port Said → Cairo",
+      "stops": [
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          800
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          980
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1070
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-179",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 960 · Russian · Port Said → Cairo",
+      "stops": [
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          1115
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1300
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1385
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-180",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 955 · Russian AC · Cairo → Port Said",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          880
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          973
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1059
+        ],
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          1145
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/ismailia?lang=en. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-181",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 967 · Russian · Cairo → Damietta",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          570
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          670
+        ],
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          830
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/damietta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/tanta/damietta?lang=en."
+    },
+    {
+      "id": "egypt-n18-182",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 965 · Spanish AC + Ordinary · Cairo → Damietta",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          435
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          530
+        ],
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          690
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/damietta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny. Doplněné časy mezilehlých zastávek z https://egypttrains.com/tanta/damietta?lang=en."
+    },
+    {
+      "id": "egypt-n18-183",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 964 · Russian AC · Damietta → Cairo",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          360
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          520
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          615
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/damietta/tanta?lang=en."
+    },
+    {
+      "id": "egypt-n18-184",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 994 · Spanish AC + Ordinary · Damietta → Cairo",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          970
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1130
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1225
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny. Doplněné časy mezilehlých zastávek z https://egypttrains.com/damietta/tanta?lang=en."
+    },
+    {
+      "id": "egypt-n18-185",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3015 · Russian AC · Cairo → Port Said",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          290
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          373
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          450
+        ],
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          540
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/ismailia?lang=en. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-186",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 945 · Russian · Cairo → Port Said",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          370
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          451
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          543
+        ],
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          620
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/ismailia?lang=en. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-187",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3016 · Russian AC · Port Said → Cairo",
+      "stops": [
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          915
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1080
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1160
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-188",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 47 · Improved · Tanta → Damietta",
+      "stops": [
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          285
+        ],
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          530
+        ]
+      ],
+      "source": "https://egypttrains.com/tanta/damietta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-189",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 61 · Improved · Tanta → Damietta",
+      "stops": [
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          865
+        ],
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          1110
+        ]
+      ],
+      "source": "https://egypttrains.com/tanta/damietta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-190",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 50 · Improved · Damietta → Tanta",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          480
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          720
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/tanta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-191",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 54-56 · Improved · Damietta → Tanta",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          710
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          950
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/tanta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-192",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 185 · Russian AC · Cairo → Port Said",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          550
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          628
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          714
+        ],
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          785
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/port-said?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/ismailia?lang=en. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-193",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 42 · Improved · Damietta → Tanta",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          270
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          505
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/tanta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-194",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 64 · Improved · Damietta → Tanta",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          1025
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1260
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/tanta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-195",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 72 · Improved · Damietta → Tanta",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          1250
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1485
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/tanta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-196",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1112 · Russian · Ismailia → Cairo",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          390
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          495
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          620
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-197",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 60 · Improved · Damietta → Tanta",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          855
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1085
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/tanta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-198",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 53 · Improved · Tanta → Damietta",
+      "stops": [
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          570
+        ],
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          795
+        ]
+      ],
+      "source": "https://egypttrains.com/tanta/damietta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-199",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1113 · Russian AC · Cairo → Ismailia",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          445
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          560
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          660
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-200",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 142 · Russian · Cairo → Faiyum",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          525
+        ],
+        [
+          "Faiyum",
+          29.31,
+          30.84,
+          730
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/faiyum?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-201",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 141 · Russian · Faiyum → Cairo",
+      "stops": [
+        [
+          "Faiyum",
+          29.31,
+          30.84,
+          270
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          470
+        ]
+      ],
+      "source": "https://egypttrains.com/faiyum/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-202",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 954 · Russian AC · Ismailia → Cairo",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          760
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          850
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          950
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-203",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 962 · Russian AC · Ismailia → Cairo",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1295
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1390
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1480
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-204",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 963 · Russian · Cairo → Ismailia",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1305
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1400
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1490
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-205",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 946 · Russian AC · Ismailia → Cairo",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          300
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          387
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          480
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/zagazig/cairo?lang=en."
+    },
+    {
+      "id": "egypt-n18-206",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 959 · Russian AC · Cairo → Ismailia",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1190
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1285
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1370
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-207",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 961 · Russian AC · Cairo → Ismailia",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1060
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1143
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1235
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Doplněné časy mezilehlých zastávek z https://egypttrains.com/cairo/zagazig?lang=en."
+    },
+    {
+      "id": "egypt-n18-208",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 388 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1115
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1290
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-209",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 270 · Ordinary · Ismailia → Banha",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          310
+        ],
+        [
+          "Banha",
+          30.46,
+          31.18,
+          480
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-210",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 255 · Ordinary · Banha → Ismailia",
+      "stops": [
+        [
+          "Banha",
+          30.46,
+          31.18,
+          610
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          780
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-211",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 260 · Ordinary · Ismailia → Banha",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          895
+        ],
+        [
+          "Banha",
+          30.46,
+          31.18,
+          1065
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-212",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 566-567 · AC Russian · Damietta → Tanta",
+      "stops": [
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          435
+        ],
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          605
+        ]
+      ],
+      "source": "https://egypttrains.com/damietta/tanta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-213",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 391 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          995
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1160
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-214",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 568-569 · AC Russian · Tanta → Damietta",
+      "stops": [
+        [
+          "Tanta",
+          30.79,
+          31.001,
+          1210
+        ],
+        [
+          "Damietta",
+          31.42,
+          31.81,
+          1375
+        ]
+      ],
+      "source": "https://egypttrains.com/tanta/damietta?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-215",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 377 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          300
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          460
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-216",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 379 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          375
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          535
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-217",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 382 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          785
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          945
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-218",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1109 · AC Russian · Faiyum → Cairo",
+      "stops": [
+        [
+          "Faiyum",
+          29.31,
+          30.84,
+          350
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          510
+        ]
+      ],
+      "source": "https://egypttrains.com/faiyum/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-219",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 395 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1170
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1325
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-220",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1418 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          845
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1000
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-221",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 386 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          980
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1135
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-222",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 974 · Russian · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          320
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          474
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-223",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 113 · Ordinary · Ismailia → Suez",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1020
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          1170
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-224",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 383 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          620
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          770
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-225",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 385 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          755
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          905
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-226",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 389 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          865
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1015
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-227",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 392 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1215
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1365
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-228",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 384 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          906
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1055
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-229",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 162 · Russian · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          855
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1003
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-230",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 381 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          510
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          655
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-231",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 393 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1060
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1205
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-232",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 196 · AC Russian · Cairo → Faiyum",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1175
+        ],
+        [
+          "Faiyum",
+          29.31,
+          30.84,
+          1320
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/faiyum?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-233",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 374 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          240
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          385
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-234",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 376 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          300
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          445
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-235",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 380 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          675
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          820
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-236",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1111 · Russian · Faiyum → Cairo",
+      "stops": [
+        [
+          "Faiyum",
+          29.31,
+          30.84,
+          770
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          915
+        ]
+      ],
+      "source": "https://egypttrains.com/faiyum/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-237",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 186 · Russian AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          810
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          954
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-238",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 378 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          427
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          570
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-239",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 100 · Ordinary · Suez → Ismailia",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          260
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          400
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-240",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 101 · Ordinary · Ismailia → Suez",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          320
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          460
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-241",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 102 · Ordinary · Suez → Ismailia",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          360
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          500
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-242",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 103 · Ordinary · Ismailia → Suez",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          420
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          560
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-243",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 104 · Ordinary · Suez → Ismailia",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          510
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          650
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-244",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 105 · Ordinary · Ismailia → Suez",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          630
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          770
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-245",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 106 · Ordinary · Suez → Ismailia",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          660
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          800
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-246",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 107 · Ordinary · Ismailia → Suez",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          780
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          920
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-247",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 108 · Ordinary · Suez → Ismailia",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          810
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          950
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-248",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 109 · Ordinary · Ismailia → Suez",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          905
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          1045
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-249",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 110 · Ordinary · Suez → Ismailia",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          990
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1130
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-250",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 112 · Ordinary · Suez → Ismailia",
+      "stops": [
+        [
+          "Suez",
+          29.97,
+          32.54,
+          1170
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1310
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-251",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 115 · Ordinary · Ismailia → Suez",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1280
+        ],
+        [
+          "Suez",
+          29.97,
+          32.54,
+          1420
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-252",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 397 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1330
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1470
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-253",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1110 · Russian · Cairo → Faiyum",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          945
+        ],
+        [
+          "Faiyum",
+          29.31,
+          30.84,
+          1085
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/faiyum?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-254",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 332 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          330
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          470
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-255",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 972 · Russian · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          980
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1110
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-256",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 936 · VIP · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          435
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          560
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-257",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 158 · Russian · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          635
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          756
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-258",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 334 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          540
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          660
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-259",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 990 · French AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          960
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1079
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-260",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 271 · Ordinary · Zagazig → Ismailia",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          320
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          435
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-261",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 272 · Ordinary · Ismailia → Zagazig",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          610
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          725
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-262",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 274 · Ordinary · Ismailia → Zagazig",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          790
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          905
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-263",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 277 · Ordinary · Zagazig → Ismailia",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          850
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          965
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-264",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 279 · Ordinary · Zagazig → Ismailia",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          925
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1040
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-265",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 281 · Ordinary · Zagazig → Ismailia",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1085
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1200
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-266",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 278 · Ordinary · Ismailia → Zagazig",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1100
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1215
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/zagazig-ismailia?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-267",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 160 · Russian AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          735
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          850
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-268",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 336 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1065
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1180
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-269",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 3502 · Russian AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          90
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          202
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-270",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 998 · French AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          780
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          891
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-271",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 286 · Ordinary · Port Said → Ismailia",
+      "stops": [
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          640
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          750
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-272",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 341 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          850
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          960
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-273",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 343 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          940
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1050
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-274",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 340 · Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1300
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1410
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-275",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 978 · Russian AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          405
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          514
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-276",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 872 · Russian AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1065
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1174
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-277",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 333 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          720
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          825
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-278",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 957 · Russian AC + Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          940
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1045
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-279",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 1006 · Russian · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          360
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          465
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-280",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 934 · Spanish AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          70
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          173
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-281",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 930 · Abu El Hol · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          390
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          493
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-282",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 986 · Spanish AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          840
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          943
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-283",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 976 · VIP · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1200
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1303
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-284",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 287 · Ordinary · Ismailia → Port Said",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          465
+        ],
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          565
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-285",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 288 · Ordinary · Port Said → Ismailia",
+      "stops": [
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          995
+        ],
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          1095
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-286",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 339 · Ordinary · Cairo → Zagazig",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1240
+        ],
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          1340
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/zagazig?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-287",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 890 · Russian AC · Cairo → Beni Suef",
+      "stops": [
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          1320
+        ],
+        [
+          "Beni Suef",
+          29.07,
+          31.1,
+          1418
+        ]
+      ],
+      "source": "https://egypttrains.com/cairo/beni-suef?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu."
+    },
+    {
+      "id": "egypt-n18-288",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 285 · Ordinary · Ismailia → Port Said",
+      "stops": [
+        [
+          "Ismailia",
+          30.6,
+          32.27,
+          335
+        ],
+        [
+          "Port Said",
+          31.26,
+          32.3,
+          430
+        ]
+      ],
+      "source": "https://egypttrains.com/routes/canal?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
+    },
+    {
+      "id": "egypt-n18-289",
+      "operator": "Egyptian National Railways",
+      "mode": "rail",
+      "name": "Train 944 · Russian AC + Ordinary · Zagazig → Cairo",
+      "stops": [
+        [
+          "Zagazig",
+          30.587,
+          31.502,
+          355
+        ],
+        [
+          "Cairo",
+          30.045,
+          31.248,
+          450
+        ]
+      ],
+      "source": "https://egypttrains.com/zagazig/cairo?lang=en",
+      "booking": "https://obs.enr.gov.eg/",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně publikované jízdní časy; bez ověření skutečného odjezdu a živé dostupnosti míst. Poloha orientační podle jízdního řádu. Běžný regionální vlak; prodej jízdenek u pokladny."
     }
   ]
 }

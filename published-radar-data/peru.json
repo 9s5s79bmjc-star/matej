@@ -7,7 +7,7 @@
     5
   ],
   "slug": "peru-radar",
-  "summary": "Vlaky PeruRail a Inca Rail, vybrané dálkové autobusy včetně nočních. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace.",
+  "summary": "Vlaky PeruRail a Inca Rail, vybrané dálkové autobusy včetně nočních. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -2737,6 +2737,4159 @@
         "2026-12-27"
       ],
       "note": "Konkrétní zveřejněná nabídka na uvedený den. Poloha orientační mezi doloženými body, nikoli GPS. Dostupnost míst a zpoždění nejsou ověřeny. Nástup: Terrapuerto del Norte. Výstup: Of. San Cristóbal Carcelén. Časy v místním čase; na hranici může být zdržení.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-83",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1161
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          2026
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Bolognesi 480."
+    },
+    {
+      "id": "peru-n18-84",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1185
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1785
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Plaza Los Olivos, Lima; výstup: Chiclayo Los Incas, Lambayeque."
+    },
+    {
+      "id": "peru-n18-85",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          750
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1590
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Bolognesi 480."
+    },
+    {
+      "id": "peru-n18-87",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Tumbes",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          605
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          2001
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-tumbes/r/6mc5rp-6pqg9q",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-tumbes/r/6mc5rp-6pqg9q",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-88",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Tumbes",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          900
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          2102
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-tumbes/r/6mc5rp-6pqg9q",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-tumbes/r/6mc5rp-6pqg9q",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-89",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Tumbes",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1330
+        ],
+        [
+          "Tumbes",
+          -3.56781,
+          -80.44739,
+          3016
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-tumbes/r/6mc5rp-6pqg9q",
+      "booking": "https://www.busbud.com/en/bus-lima-tumbes/r/6mc5rp-6pqg9q",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Plaza Norte; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-90",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1290
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          2142
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "booking": "https://www.busbud.com/en/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Bolognesi 480."
+    },
+    {
+      "id": "peru-n18-91",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1185
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1785
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "booking": "https://www.busbud.com/en/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Plaza Los Olivos, Lima; výstup: Chiclayo Los Incas, Lambayeque."
+    },
+    {
+      "id": "peru-n18-92",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Chiclayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          750
+        ],
+        [
+          "Chiclayo",
+          -6.77582,
+          -79.84314,
+          1590
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "booking": "https://www.busbud.com/en/bus-lima-chiclayo/r/6mc5rp-6nz1rn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Bolognesi 480."
+    },
+    {
+      "id": "peru-n18-93",
+      "operator": "FlixBus – Operado por Polo Mineria y Proyectos SAC",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1380
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1980
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Plaza Los Olivos, Lima; výstup: Trujillo (Terminal Terrestre)."
+    },
+    {
+      "id": "peru-n18-94",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1355
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1810
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Oficina Zapallal, Lima; výstup: Terrapuerto Trujillo."
+    },
+    {
+      "id": "peru-n18-95",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1161
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1791
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Av Ejercito 245."
+    },
+    {
+      "id": "peru-n18-96",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1280
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1930
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Av Ejercito 245."
+    },
+    {
+      "id": "peru-n18-97",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1170
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1830
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal de Cruz del Sur en Trujillo."
+    },
+    {
+      "id": "peru-n18-98",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1185
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1770
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Nicolás Arriola, Lima; výstup: Terrapuerto Trujillo."
+    },
+    {
+      "id": "peru-n18-99",
+      "operator": "FlixBus – Operado por Polo Mineria y Proyectos SAC",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1380
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1980
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Plaza Los Olivos, Lima; výstup: Trujillo (Terminal Terrestre)."
+    },
+    {
+      "id": "peru-n18-100",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1355
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1810
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Oficina Zapallal, Lima; výstup: Terrapuerto Trujillo."
+    },
+    {
+      "id": "peru-n18-101",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1161
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1791
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Av Ejercito 245."
+    },
+    {
+      "id": "peru-n18-102",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1280
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1930
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Av Ejercito 245."
+    },
+    {
+      "id": "peru-n18-103",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1200
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Av Nicolás Arriola 740; výstup: Trujillo Terminal."
+    },
+    {
+      "id": "peru-n18-104",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          480
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1170
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal de Cruz del Sur en Trujillo."
+    },
+    {
+      "id": "peru-n18-105",
+      "operator": "Oltursa",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          600
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1290
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima; výstup: Trujillo Terminal."
+    },
+    {
+      "id": "peru-n18-106",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1185
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1770
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Nicolás Arriola, Lima; výstup: Terrapuerto Trujillo."
+    },
+    {
+      "id": "peru-n18-107",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Trujillo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1345
+        ],
+        [
+          "Trujillo",
+          -8.11615,
+          -79.03015,
+          1875
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-trujillo/r/6mc5rp-6nxccd",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-trujillo/r/6mc5rp-6nxccd",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Oficina Zapallal, Lima; výstup: Trujillo-Ormeño."
+    },
+    {
+      "id": "peru-n18-108",
+      "operator": "Turismo Jaksa",
+      "mode": "bus",
+      "name": "Lima → Ica",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          435
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          800
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-ica/r/6mc5rp-6m6pux",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-ica/r/6mc5rp-6m6pux",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Atocongo (Lima); výstup: Terminal Ica."
+    },
+    {
+      "id": "peru-n18-109",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Ica",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          120
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          360
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-ica/r/6mc5rp-6m6pux",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-ica/r/6mc5rp-6m6pux",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre de Ica."
+    },
+    {
+      "id": "peru-n18-110",
+      "operator": "PerúBus",
+      "mode": "bus",
+      "name": "Lima → Ica",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          420
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          750
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-ica/r/6mc5rp-6m6pux",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-ica/r/6mc5rp-6m6pux",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: La Victoria; výstup: Terminal Ica."
+    },
+    {
+      "id": "peru-n18-111",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Ica",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          435
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          735
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-ica/r/6mc5rp-6m6pux",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-ica/r/6mc5rp-6m6pux",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre de Ica."
+    },
+    {
+      "id": "peru-n18-112",
+      "operator": "Turismo Jaksa",
+      "mode": "bus",
+      "name": "Lima → Paracas",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          255
+        ],
+        [
+          "Paracas",
+          -13.84003,
+          -76.25061,
+          455
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-paracas/r/6mc5rp-6m9c2b",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-paracas/r/6mc5rp-6m9c2b",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Atocongo (Lima); výstup: Panamericana Sur (Cruce Pisco)."
+    },
+    {
+      "id": "peru-n18-113",
+      "operator": "PerúBus",
+      "mode": "bus",
+      "name": "Lima → Paracas",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          240
+        ],
+        [
+          "Paracas",
+          -13.84003,
+          -76.25061,
+          490
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-paracas/r/6mc5rp-6m9c2b",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-paracas/r/6mc5rp-6m9c2b",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: La Victoria; výstup: Av. Paracas (Frente al Hotel El Amigo)."
+    },
+    {
+      "id": "peru-n18-114",
+      "operator": "Wayki Bus",
+      "mode": "bus",
+      "name": "Lima → Paracas",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          300
+        ],
+        [
+          "Paracas",
+          -13.84003,
+          -76.25061,
+          540
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-paracas/r/6mc5rp-6m9c2b",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-paracas/r/6mc5rp-6m9c2b",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima; výstup: SG Hospedaje Paracas."
+    },
+    {
+      "id": "peru-n18-115",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Ica",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1335
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1635
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-ica/r/6mc5rp-6m6pux",
+      "booking": "https://www.busbud.com/en/bus-lima-ica/r/6mc5rp-6m6pux",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre de Ica."
+    },
+    {
+      "id": "peru-n18-116",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Ica",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1275
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1575
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-ica/r/6mc5rp-6m6pux",
+      "booking": "https://www.busbud.com/en/bus-lima-ica/r/6mc5rp-6m6pux",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre de Ica."
+    },
+    {
+      "id": "peru-n18-117",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Paracas",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          315
+        ],
+        [
+          "Paracas",
+          -13.84003,
+          -76.25061,
+          510
+        ]
+      ],
+      "source": "https://www.busbud.com/es/autobus-lima-paracas/r/6mc5rp-6m9c2b",
+      "booking": "https://www.busbud.com/es/autobus-lima-paracas/r/6mc5rp-6m9c2b",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Cruz Del Sur Bus Station."
+    },
+    {
+      "id": "peru-n18-118",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Paracas",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          465
+        ],
+        [
+          "Paracas",
+          -13.84003,
+          -76.25061,
+          680
+        ]
+      ],
+      "source": "https://www.busbud.com/es/autobus-lima-paracas/r/6mc5rp-6m9c2b",
+      "booking": "https://www.busbud.com/es/autobus-lima-paracas/r/6mc5rp-6m9c2b",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Cruz Del Sur Bus Station."
+    },
+    {
+      "id": "peru-n18-119",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Nazca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1079
+        ],
+        [
+          "Nazca",
+          -14.83429,
+          -74.95422,
+          1478
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-nazca/r/6mc5rp-6m6ew7",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-nazca/r/6mc5rp-6m6ew7",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Atocongo; výstup: Nazca."
+    },
+    {
+      "id": "peru-n18-120",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1320
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1740
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Huancayo (Andes)."
+    },
+    {
+      "id": "peru-n18-121",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1320
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre Los Andes."
+    },
+    {
+      "id": "peru-n18-122",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1350
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1830
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre Los Andes."
+    },
+    {
+      "id": "peru-n18-123",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1380
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre Los Andes."
+    },
+    {
+      "id": "peru-n18-124",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1320
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1740
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Huancayo (Andes)."
+    },
+    {
+      "id": "peru-n18-125",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          780
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1170
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Av Nicolás Arriola 740; výstup: Huancayo."
+    },
+    {
+      "id": "peru-n18-126",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1320
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre Los Andes."
+    },
+    {
+      "id": "peru-n18-127",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1380
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Av Nicolás Arriola 740; výstup: Huancayo."
+    },
+    {
+      "id": "peru-n18-128",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1350
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1830
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre Los Andes."
+    },
+    {
+      "id": "peru-n18-129",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huancayo",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1380
+        ],
+        [
+          "Huancayo",
+          -12.07123,
+          -75.20691,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "booking": "https://www.busbud.com/en/bus-lima-huancayo/r/6mc5rp-6mfe2d",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Terminal Terrestre Los Andes."
+    },
+    {
+      "id": "peru-n18-130",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1365
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1715
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Plaza Los Olivos, Lima; výstup: Terrapuerto Huaraz, Áncash."
+    },
+    {
+      "id": "peru-n18-131",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1260
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1798
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Huaraz."
+    },
+    {
+      "id": "peru-n18-132",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1290
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Teresa Gonzales De Fanning."
+    },
+    {
+      "id": "peru-n18-133",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1290
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1725
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República, Lima; výstup: Terrapuerto Huaraz, Áncash."
+    },
+    {
+      "id": "peru-n18-135",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1305
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1815
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Teresa Gonzales De Fanning."
+    },
+    {
+      "id": "peru-n18-136",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          720
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1245
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Olivos; výstup: Terrapuerto Huaraz, Áncash."
+    },
+    {
+      "id": "peru-n18-137",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1365
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1715
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Plaza Los Olivos, Lima; výstup: Terrapuerto Huaraz, Áncash."
+    },
+    {
+      "id": "peru-n18-138",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1260
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1798
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Huaraz."
+    },
+    {
+      "id": "peru-n18-139",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          720
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1320
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Av Nicolás Arriola 740; výstup: Movil Tours."
+    },
+    {
+      "id": "peru-n18-140",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1290
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Teresa Gonzales De Fanning."
+    },
+    {
+      "id": "peru-n18-141",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1290
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1770
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Olivos; výstup: Terrapuerto Huaraz, Áncash."
+    },
+    {
+      "id": "peru-n18-142",
+      "operator": "Excluciva (Relax)",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1260
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1798
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en-ie/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Huaraz."
+    },
+    {
+      "id": "peru-n18-143",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1335
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1845
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Olivos; výstup: Terrapuerto Huaraz, Áncash."
+    },
+    {
+      "id": "peru-n18-144",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Huaraz",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1270
+        ],
+        [
+          "Huaraz",
+          -9.52789,
+          -77.52502,
+          1810
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "booking": "https://www.busbud.com/en/bus-lima-huaraz/r/6mc5rp-6q2cgc",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Av Nicolás Arriola 740; výstup: Movil Tours."
+    },
+    {
+      "id": "peru-n18-145",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Ayacucho",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1250
+        ],
+        [
+          "Ayacucho",
+          -13.15887,
+          -74.21814,
+          1920
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-ayacucho/r/6mc5rp-6mejph",
+      "booking": "https://www.busbud.com/en/bus-lima-ayacucho/r/6mc5rp-6mejph",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Ayacucho Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-147",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Ayacucho",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1250
+        ],
+        [
+          "Ayacucho",
+          -13.15887,
+          -74.21814,
+          1970
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-ayacucho/r/6mc5rp-6mejph",
+      "booking": "https://www.busbud.com/en/bus-lima-ayacucho/r/6mc5rp-6mejph",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Ayacucho."
+    },
+    {
+      "id": "peru-n18-149",
+      "operator": "Moquegua Turismo",
+      "mode": "bus",
+      "name": "Arequipa → Tacna",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          330
+        ],
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          750
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "booking": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal terrestre de Arequipa; výstup: Terminal Flores Tacna."
+    },
+    {
+      "id": "peru-n18-150",
+      "operator": "Moquegua Turismo",
+      "mode": "bus",
+      "name": "Arequipa → Tacna",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          450
+        ],
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          870
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "booking": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal terrestre de Arequipa; výstup: Terminal Flores Tacna."
+    },
+    {
+      "id": "peru-n18-151",
+      "operator": "Moquegua Turismo",
+      "mode": "bus",
+      "name": "Arequipa → Tacna",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          585
+        ],
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          1005
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "booking": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal terrestre de Arequipa; výstup: Terminal Flores Tacna."
+    },
+    {
+      "id": "peru-n18-152",
+      "operator": "Moquegua Turismo",
+      "mode": "bus",
+      "name": "Arequipa → Tacna",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          900
+        ],
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          1320
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "booking": "https://www.busbud.com/en/bus-arequipa-tacna/r/6mj4sn-6ky196",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal terrestre de Arequipa; výstup: Terminal Flores Tacna."
+    },
+    {
+      "id": "peru-n18-153",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Arequipa → Puno",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1320
+        ],
+        [
+          "Puno",
+          -15.83405,
+          -70.03235,
+          1740
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-arequipa-puno/r/6mj4sn-6mnjym",
+      "booking": "https://www.busbud.com/en-ca/bus-arequipa-puno/r/6mj4sn-6mnjym",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal terrestre de Arequipa; výstup: Terminal Terrestre Puno."
+    },
+    {
+      "id": "peru-n18-154",
+      "operator": "Turismo Mer",
+      "mode": "bus",
+      "name": "Arequipa → Puno",
+      "stops": [
+        [
+          "Arequipa",
+          -16.39984,
+          -71.53748,
+          1350
+        ],
+        [
+          "Puno",
+          -15.83405,
+          -70.03235,
+          1740
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-arequipa-puno/r/6mj4sn-6mnjym",
+      "booking": "https://www.busbud.com/en-ca/bus-arequipa-puno/r/6mj4sn-6mnjym",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Terrestre Arequipa; výstup: Terminal Terrestre Puno."
+    },
+    {
+      "id": "peru-n18-155",
+      "operator": "Trans Salvador",
+      "mode": "bus",
+      "name": "Cusco → La Paz",
+      "stops": [
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          1320
+        ],
+        [
+          "La Paz",
+          -16.49872,
+          -68.1427,
+          2220,
+          "14:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-cusco-la-paz/r/6msg45-6mpd1k",
+      "booking": "https://www.busbud.com/en-ca/bus-cusco-la-paz/r/6msg45-6mpd1k",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Bus terminal of Cusco; výstup: Terminal De Buses La Paz.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-156",
+      "operator": "Transzela",
+      "mode": "bus",
+      "name": "Cusco → La Paz",
+      "stops": [
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          1320
+        ],
+        [
+          "La Paz",
+          -16.49872,
+          -68.1427,
+          2280,
+          "15:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-cusco-la-paz/r/6msg45-6mpd1k",
+      "booking": "https://www.busbud.com/en-ca/bus-cusco-la-paz/r/6msg45-6mpd1k",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Bus terminal of Cusco; výstup: Terminal De Buses La Paz.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-158",
+      "operator": "Trans Salvador",
+      "mode": "bus",
+      "name": "Cusco → La Paz",
+      "stops": [
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          1320
+        ],
+        [
+          "La Paz",
+          -16.49872,
+          -68.1427,
+          2220,
+          "14:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cusco-la-paz/r/6msg45-6mpd1k",
+      "booking": "https://www.busbud.com/en/bus-cusco-la-paz/r/6msg45-6mpd1k",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Bus terminal of Cusco; výstup: Terminal De Buses La Paz.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-159",
+      "operator": "Transzela",
+      "mode": "bus",
+      "name": "Cusco → La Paz",
+      "stops": [
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          1320
+        ],
+        [
+          "La Paz",
+          -16.49872,
+          -68.1427,
+          2280,
+          "15:00 (+1 d.)"
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-cusco-la-paz/r/6msg45-6mpd1k",
+      "booking": "https://www.busbud.com/en/bus-cusco-la-paz/r/6msg45-6mpd1k",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Bus terminal of Cusco; výstup: Terminal De Buses La Paz.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-161",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Tarapoto",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          720
+        ],
+        [
+          "Tarapoto",
+          -6.50116,
+          -76.36047,
+          1960
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Terminal Terrestre Municipal Tarapoto."
+    },
+    {
+      "id": "peru-n18-163",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Tarapoto",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          780
+        ],
+        [
+          "Tarapoto",
+          -6.50116,
+          -76.36047,
+          2520
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Av Nicolás Arriola 740; výstup: 470 Jr. Victoria Vasquez."
+    },
+    {
+      "id": "peru-n18-164",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Tarapoto",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          720
+        ],
+        [
+          "Tarapoto",
+          -6.50116,
+          -76.36047,
+          1960
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Terminal Terrestre Municipal Tarapoto."
+    },
+    {
+      "id": "peru-n18-166",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Tarapoto",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          780
+        ],
+        [
+          "Tarapoto",
+          -6.50116,
+          -76.36047,
+          2520
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-tarapoto/r/6mc5rp-6qcen2",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Av Nicolás Arriola 740; výstup: 470 Jr. Victoria Vasquez."
+    },
+    {
+      "id": "peru-n18-167",
+      "operator": "FlixBus – Operado por Transporte AC Verde SAC",
+      "mode": "bus",
+      "name": "Lima → Chimbote",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          840
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1260
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-chimbote/r/6mc5rp-6q2h7f",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-chimbote/r/6mc5rp-6q2h7f",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Plaza Los Olivos, Lima; výstup: Chimbote (Terminal Terrestre)."
+    },
+    {
+      "id": "peru-n18-168",
+      "operator": "Allinbus",
+      "mode": "bus",
+      "name": "Lima → Chimbote",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1355
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1675
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-chimbote/r/6mc5rp-6q2h7f",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-chimbote/r/6mc5rp-6q2h7f",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Oficina Zapallal, Lima; výstup: Terminal Terrestre Chimbote."
+    },
+    {
+      "id": "peru-n18-169",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Chimbote",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          605
+        ],
+        [
+          "Chimbote",
+          -9.08295,
+          -78.57971,
+          1140
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-lima-chimbote/r/6mc5rp-6q2h7f",
+      "booking": "https://www.busbud.com/en-gb/bus-lima-chimbote/r/6mc5rp-6q2h7f",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Terminal Terrestre Chimbote."
+    },
+    {
+      "id": "peru-n18-170",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Pucallpa",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          870
+        ],
+        [
+          "Pucallpa",
+          -8.39081,
+          -74.58069,
+          2250
+        ]
+      ],
+      "source": "https://www.busbud.com/es/autobus-lima-pucallpa/r/6mc5rp-6qdbqb",
+      "booking": "https://www.busbud.com/es/autobus-lima-pucallpa/r/6mc5rp-6qdbqb",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Av Nicolás Arriola 740; výstup: FAP Captain David Abensur Rengifo International Airport."
+    },
+    {
+      "id": "peru-n18-171",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Lima → Huánuco",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1105
+        ],
+        [
+          "Huánuco",
+          -9.92889,
+          -76.23962,
+          1705
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-huanuco/r/6mc5rp-6q1z90",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-huanuco/r/6mc5rp-6q1z90",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Lima - Movil Bus; výstup: Huánuco."
+    },
+    {
+      "id": "peru-n18-172",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Cusco",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          845
+        ],
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          2179
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-lima-cusco/r/6mc5rp-6msg45",
+      "booking": "https://www.busbud.com/en-ca/bus-lima-cusco/r/6mc5rp-6msg45",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Atocongo; výstup: Terminal Terrestre."
+    },
+    {
+      "id": "peru-n18-173",
+      "operator": "Oltursa",
+      "mode": "bus",
+      "name": "Lima → Cusco",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          795
+        ],
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          2145
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-cuzco/r/6mc5rp-6msg45",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-cuzco/r/6mc5rp-6msg45",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima; výstup: Huancaro Cusco."
+    },
+    {
+      "id": "peru-n18-174",
+      "operator": "Oltursa",
+      "mode": "bus",
+      "name": "Lima → Cusco",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          705
+        ],
+        [
+          "Cusco",
+          -13.51593,
+          -71.97693,
+          2145
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-cuzco/r/6mc5rp-6msg45",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-cuzco/r/6mc5rp-6msg45",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima; výstup: Huancaro Cusco."
+    },
+    {
+      "id": "peru-n18-176",
+      "operator": "Civa",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1065
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1997
+        ]
+      ],
+      "source": "https://www.busbud.com/es-us/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "booking": "https://www.busbud.com/es-us/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Plaza Norte; výstup: Cajamarca Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-178",
+      "operator": "Civa",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1138
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1997
+        ]
+      ],
+      "source": "https://www.busbud.com/es-us/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "booking": "https://www.busbud.com/es-us/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Plaza Norte; výstup: Cajamarca Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-180",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          965
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1997
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Cajamarca Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-181",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1165
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1997
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Hogar; výstup: Cajamarca Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-183",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1080
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1997
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Cajamarca Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-184",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1065
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1997
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "booking": "https://www.busbud.com/es-419/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Plaza Norte; výstup: Cajamarca Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-186",
+      "operator": "Civa",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1065
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1997
+        ]
+      ],
+      "source": "https://www.busbud.com/es-mx/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "booking": "https://www.busbud.com/es-mx/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Plaza Norte; výstup: Cajamarca Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-188",
+      "operator": "Civa",
+      "mode": "bus",
+      "name": "Lima → Cajamarca",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1138
+        ],
+        [
+          "Cajamarca",
+          -7.16583,
+          -78.50281,
+          1997
+        ]
+      ],
+      "source": "https://www.busbud.com/es-mx/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "booking": "https://www.busbud.com/es-mx/autobus-lima-cajamarca/r/6mc5rp-6q8pjx",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Plaza Norte; výstup: Cajamarca Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-190",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1020
+        ],
+        [
+          "Piura",
+          -5.20115,
+          -80.63126,
+          2120
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura-bus_station/i/6mc5rp-6pndmjnj5",
+      "booking": "https://www.busbud.com/en/bus-lima-piura-bus_station/i/6mc5rp-6pndmjnj5",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Piura Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-191",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          960
+        ],
+        [
+          "Piura",
+          -5.20115,
+          -80.63126,
+          1853
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura-bus_station/i/6mc5rp-6pndmjnj5",
+      "booking": "https://www.busbud.com/en/bus-lima-piura-bus_station/i/6mc5rp-6pndmjnj5",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Hogar; výstup: Piura Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-192",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          750
+        ],
+        [
+          "Piura",
+          -5.20115,
+          -80.63126,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura-bus_station/i/6mc5rp-6pndmjnj5",
+      "booking": "https://www.busbud.com/en/bus-lima-piura-bus_station/i/6mc5rp-6pndmjnj5",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Piura Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-193",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          980
+        ],
+        [
+          "Piura",
+          -5.20115,
+          -80.63126,
+          2041
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura-bus_station/i/6mc5rp-6pndmjnj5",
+      "booking": "https://www.busbud.com/en/bus-lima-piura-bus_station/i/6mc5rp-6pndmjnj5",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Piura Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-194",
+      "operator": "Oltursa",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1065
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1875
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "booking": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima; výstup: Piura Bus Station."
+    },
+    {
+      "id": "peru-n18-195",
+      "operator": "Oltursa",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          750
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "booking": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Piura Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-196",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1020
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          2120
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "booking": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Piura Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-197",
+      "operator": "Superciva",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          750
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "booking": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Paseo de la República; výstup: Piura Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-198",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          980
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          2041
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "booking": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Javier Prado; výstup: Piura Terminal - Civa."
+    },
+    {
+      "id": "peru-n18-199",
+      "operator": "Cruz del Sur",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          900
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          2010
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "booking": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima Javier Prado Terminal; výstup: Piura Terminal - Tepsa."
+    },
+    {
+      "id": "peru-n18-200",
+      "operator": "Oltursa",
+      "mode": "bus",
+      "name": "Lima → Piura",
+      "stops": [
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1050
+        ],
+        [
+          "Piura",
+          -5.19379,
+          -80.63416,
+          2130
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "booking": "https://www.busbud.com/en/bus-lima-piura/r/6mc5rp-6pndmn",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Lima; výstup: Piura Bus Station."
+    },
+    {
+      "id": "peru-n18-202",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Tingo María → Lima",
+      "stops": [
+        [
+          "Tingo María",
+          -9.29718,
+          -75.99792,
+          1080
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-tingo-maria-lima/r/6q3gne-6mc5rp",
+      "booking": "https://www.busbud.com/es-419/autobus-tingo-maria-lima/r/6q3gne-6mc5rp",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: 144 Avenida Enrique Pimentel; výstup: Av Nicolás Arriola 740."
+    },
+    {
+      "id": "peru-n18-203",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Tingo María → Lima",
+      "stops": [
+        [
+          "Tingo María",
+          -9.29718,
+          -75.99792,
+          1080
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-tingo-maria-lima/r/6q3gne-6mc5rp",
+      "booking": "https://www.busbud.com/es-419/autobus-tingo-maria-lima/r/6q3gne-6mc5rp",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: 144 Avenida Enrique Pimentel; výstup: Av Nicolás Arriola 740."
+    },
+    {
+      "id": "peru-n18-204",
+      "operator": "Movil Bus",
+      "mode": "bus",
+      "name": "Tingo María → Lima",
+      "stops": [
+        [
+          "Tingo María",
+          -9.29718,
+          -75.99792,
+          1080
+        ],
+        [
+          "Lima",
+          -12.04376,
+          -77.03064,
+          1860
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-tingo-maria-lima/r/6q3gne-6mc5rp",
+      "booking": "https://www.busbud.com/es-419/autobus-tingo-maria-lima/r/6q3gne-6mc5rp",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: 144 Avenida Enrique Pimentel; výstup: Av Nicolás Arriola 740."
+    },
+    {
+      "id": "peru-n18-205",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Tacna → Ica",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          840
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-tacna-ica/r/6ky196-6m6pux",
+      "booking": "https://www.busbud.com/en/bus-tacna-ica/r/6ky196-6m6pux",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Terrestre Manual A. Odria de Tacna; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-206",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Tacna → Ica",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          1020
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-tacna-ica/r/6ky196-6m6pux",
+      "booking": "https://www.busbud.com/en/bus-tacna-ica/r/6ky196-6m6pux",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Terrestre Manual A. Odria de Tacna; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-207",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Tacna → Ica",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          720
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1710
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-tacna-ica/r/6ky196-6m6pux",
+      "booking": "https://www.busbud.com/en/bus-tacna-ica/r/6ky196-6m6pux",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Terrestre Tacna; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-208",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Tacna → Ica",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          720
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1710
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-tacna-ica/r/6ky196-6m6pux",
+      "booking": "https://www.busbud.com/es-419/autobus-tacna-ica/r/6ky196-6m6pux",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Terrestre Tacna; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-209",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Tacna → Ica",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          1020
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-tacna-ica/r/6ky196-6m6pux",
+      "booking": "https://www.busbud.com/es-419/autobus-tacna-ica/r/6ky196-6m6pux",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Terrestre Manual A. Odria de Tacna; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-210",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Tacna → Ica",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          840
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1800
+        ]
+      ],
+      "source": "https://www.busbud.com/es-419/autobus-tacna-ica/r/6ky196-6m6pux",
+      "booking": "https://www.busbud.com/es-419/autobus-tacna-ica/r/6ky196-6m6pux",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Terrestre Manual A. Odria de Tacna; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-211",
+      "operator": "Excluciva",
+      "mode": "bus",
+      "name": "Tacna → Ica",
+      "stops": [
+        [
+          "Tacna",
+          -18.00385,
+          -70.25208,
+          1020
+        ],
+        [
+          "Ica",
+          -14.06525,
+          -75.73425,
+          1950
+        ]
+      ],
+      "source": "https://www.busbud.com/es/autobus-tacna-ica/r/6ky196-6m6pux",
+      "booking": "https://www.busbud.com/es/autobus-tacna-ica/r/6ky196-6m6pux",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Terminal Terrestre Manual A. Odria de Tacna; výstup: Terminal."
+    },
+    {
+      "id": "peru-n18-212",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          670
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          780,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-213",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          890
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1000,
+          "18:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-214",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          970
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1080,
+          "20:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-215",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          1060
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1170,
+          "21:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-216",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          450
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          560,
+          "11:20 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-217",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          670
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          780,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-218",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          695
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          805,
+          "15:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-219",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          970
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1080,
+          "20:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-220",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          450
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          560,
+          "11:20 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-221",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          670
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          780,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-222",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          890
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1000,
+          "18:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-223",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          970
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1080,
+          "20:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-224",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          670
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          780,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-225",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          695
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          805,
+          "15:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-226",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          970
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1080,
+          "20:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-227",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          1060
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1170,
+          "21:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "days": [],
+      "dates": [
+        "2026-12-31"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-228",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          670
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          780,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "days": [],
+      "dates": [
+        "2027-01-01"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-229",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          890
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1000,
+          "18:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "days": [],
+      "dates": [
+        "2027-01-01"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-230",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          970
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1080,
+          "20:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "days": [],
+      "dates": [
+        "2027-01-01"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-231",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          1060
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1170,
+          "21:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "days": [],
+      "dates": [
+        "2027-01-01"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-232",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          670
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          780,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2027-01-02"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-233",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          695
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          805,
+          "15:25 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2027-01-02"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-234",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          970
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1080,
+          "20:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2027-01-02"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-235",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          1060
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1170,
+          "21:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2027-01-02"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-236",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          670
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          780,
+          "15:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-237",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          890
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1000,
+          "18:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-238",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          970
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1080,
+          "20:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "peru-n18-239",
+      "operator": "Aeroexpreso",
+      "mode": "bus",
+      "name": "Tacna Airport → Arica",
+      "stops": [
+        [
+          "Tacna Airport",
+          -18.0533,
+          -70.2758,
+          1060
+        ],
+        [
+          "Arica",
+          -18.478,
+          -70.309,
+          1170,
+          "21:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "booking": "https://www.rome2rio.com/Bus/Tacna-Airport-TCQ/Arica",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Čas odjezdu a doba jízdy 1 h 50 min z veřejného jízdního přehledu. Příjezd přepočten do chilského místního času (+2 h v tomto období). Rezervaci a skutečný jízdní řád ověřte u dopravce. Poloha není GPS.",
       "international": true
     }
   ]

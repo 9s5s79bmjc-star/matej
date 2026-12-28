@@ -7,7 +7,7 @@
     6
   ],
   "slug": "kena-radar",
-  "summary": "Madaraka Express včetně nočních vlaků, přípojné a vybrané dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace.",
+  "summary": "Madaraka Express včetně nočních vlaků, přípojné a vybrané dálkové autobusy. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -865,15 +865,16 @@
           960
         ]
       ],
-      "source": "https://krc.co.ke/nanyuki-train/",
+      "source": "https://www.kenyans.co.ke/news/130472-kenya-railways-announces-daily-nanyuki-train-trips-christmas-reveals-fares",
       "booking": "https://krc.co.ke/nanyuki-train/",
-      "from": "2026-12-28",
-      "to": "2027-01-31",
+      "from": "2026-12-29",
+      "to": "2027-01-10",
       "days": [
+        2,
         5
       ],
       "dates": [],
-      "note": "Příjezd přibližně po sedmi hodinách podle délky jízdy zveřejněné dopravcem. Jízdenka na palubě. Orientační poloha."
+      "note": "Sváteční jízdní řád Kenya Railways. Odjezd 9:00, příjezd přibližně po sedmi hodinách. Jízdenky u dopravce. Poloha orientační."
     },
     {
       "id": "kena-bus-21",
@@ -1532,6 +1533,2049 @@
       "tz": "Africa/Kigali",
       "international": true,
       "note": "Veřejný jízdní rozpis s odhadovanou dobou cesty 24 h; jiné verze rozpisu se liší. Čas a provozní dny potvrdit u dopravce. Poloha není GPS."
+    },
+    {
+      "id": "kena-n18-38",
+      "operator": "Obama Luxury shuttle",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1290
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1800
+        ]
+      ],
+      "source": "https://buupass.com/buses/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/buses/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-39",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          780
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1230
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-40",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          555
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          990
+        ]
+      ],
+      "source": "https://buupass.com/buses/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/buses/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-41",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          570
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          990
+        ]
+      ],
+      "source": "https://buupass.com/buses/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/buses/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-42",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1050
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1920
+        ]
+      ],
+      "source": "https://buupass.com/buses/Nairobi-to-Kisumu",
+      "booking": "https://buupass.com/buses/Nairobi-to-Kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-43",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1320
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-kisumu",
+      "booking": "https://buupass.com/nairobi-to-kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-44",
+      "operator": "Janam Express",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1395
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1800
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-kisumu",
+      "booking": "https://buupass.com/nairobi-to-kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-45",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1410
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-kisumu",
+      "booking": "https://buupass.com/nairobi-to-kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-46",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1420
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/nairobi-to-kisumu",
+      "booking": "https://buupass.com/nairobi-to-kisumu",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-47",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Kitale",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          660
+        ],
+        [
+          "Kitale",
+          1.015,
+          35.006,
+          1110
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Kitale",
+      "booking": "https://buupass.com/Nairobi-to-Kitale",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-48",
+      "operator": "Obama Luxury shuttle",
+      "mode": "bus",
+      "name": "Nairobi → Kakamega",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1290
+        ],
+        [
+          "Kakamega",
+          0.284,
+          34.752,
+          1800
+        ]
+      ],
+      "source": "https://buupass.com/buses/Nairobi-to-Kakamega",
+      "booking": "https://buupass.com/buses/Nairobi-to-Kakamega",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-49",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          660
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          960
+        ]
+      ],
+      "source": "https://buupass.com/buses/Nairobi-to-Eldoret",
+      "booking": "https://buupass.com/buses/Nairobi-to-Eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-50",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1185
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/buses/Nairobi-to-Eldoret",
+      "booking": "https://buupass.com/buses/Nairobi-to-Eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-51",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1320
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/buses/Nairobi-to-Eldoret",
+      "booking": "https://buupass.com/buses/Nairobi-to-Eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-52",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          765
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-53",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          795
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-54",
+      "operator": "Janam Express",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          840
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1800
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-55",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          855
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-56",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          960
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-57",
+      "operator": "Abuya",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1230
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1800
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-58",
+      "operator": "Chania Executive Special",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1260
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1800
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-59",
+      "operator": "Abuya",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1290
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-60",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1335
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1830
+        ]
+      ],
+      "source": "https://buupass.com/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/Mombasa-to-Nairobi",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-61",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          795
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/buses/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/buses/Mombasa-to-Nairobi",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-62",
+      "operator": "Chania Executive Special",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1260
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1800
+        ]
+      ],
+      "source": "https://buupass.com/buses/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/buses/Mombasa-to-Nairobi",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-63",
+      "operator": "Abuya",
+      "mode": "bus",
+      "name": "Mombasa → Nairobi",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1290
+        ],
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/buses/Mombasa-to-Nairobi",
+      "booking": "https://buupass.com/buses/Mombasa-to-Nairobi",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-64",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Nakuru",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          420
+        ],
+        [
+          "Nakuru",
+          -0.303,
+          36.08,
+          600
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Nakuru",
+      "booking": "https://buupass.com/Nairobi-to-Nakuru",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-65",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Nakuru",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          450
+        ],
+        [
+          "Nakuru",
+          -0.303,
+          36.08,
+          630
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Nakuru",
+      "booking": "https://buupass.com/Nairobi-to-Nakuru",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-66",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Nakuru",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1320
+        ],
+        [
+          "Nakuru",
+          -0.303,
+          36.08,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Nakuru",
+      "booking": "https://buupass.com/Nairobi-to-Nakuru",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-67",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Nakuru",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1380
+        ],
+        [
+          "Nakuru",
+          -0.303,
+          36.08,
+          1590
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Nakuru",
+      "booking": "https://buupass.com/Nairobi-to-Nakuru",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-68",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Nakuru",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1410
+        ],
+        [
+          "Nakuru",
+          -0.303,
+          36.08,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Nakuru",
+      "booking": "https://buupass.com/Nairobi-to-Nakuru",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-69",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Nakuru",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1420
+        ],
+        [
+          "Nakuru",
+          -0.303,
+          36.08,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Nakuru",
+      "booking": "https://buupass.com/Nairobi-to-Nakuru",
+      "from": "2026-12-29",
+      "to": "2026-12-29",
+      "days": [],
+      "dates": [
+        "2026-12-29"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-70",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          570
+        ],
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1110
+        ]
+      ],
+      "source": "https://buupass.com/buses/nairobi-to-mombasa",
+      "booking": "https://buupass.com/buses/nairobi-to-mombasa",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-71",
+      "operator": "Chania Executive Special",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1260
+        ],
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1920
+        ]
+      ],
+      "source": "https://buupass.com/buses/nairobi-to-mombasa",
+      "booking": "https://buupass.com/buses/nairobi-to-mombasa",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-72",
+      "operator": "MashPoa",
+      "mode": "bus",
+      "name": "Nairobi → Bungoma",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1185
+        ],
+        [
+          "Bungoma",
+          0.57,
+          34.56,
+          1860
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Bungoma",
+      "booking": "https://buupass.com/Nairobi-to-Bungoma",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-73",
+      "operator": "EasyCoach",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          540
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          930
+        ]
+      ],
+      "source": "https://buupass.com/Nairobi-to-Eldoret",
+      "booking": "https://buupass.com/Nairobi-to-Eldoret",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Dostupnost míst a zpoždění se mohou změnit; poloha orientační."
+    },
+    {
+      "id": "kena-n18-74",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kisii",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          450
+        ],
+        [
+          "Kisii",
+          -0.681,
+          34.767,
+          750
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-75",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kisii",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          930
+        ],
+        [
+          "Kisii",
+          -0.681,
+          34.767,
+          1230
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-76",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kitale",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          480
+        ],
+        [
+          "Kitale",
+          1.015,
+          35.006,
+          840
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-77",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kitale",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          960
+        ],
+        [
+          "Kitale",
+          1.015,
+          35.006,
+          1320
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-78",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Bungoma",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          420
+        ],
+        [
+          "Bungoma",
+          0.57,
+          34.56,
+          810
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-79",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Bungoma",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          900
+        ],
+        [
+          "Bungoma",
+          0.57,
+          34.56,
+          1290
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-80",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Busia",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          540
+        ],
+        [
+          "Busia",
+          0.46,
+          34.11,
+          960
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-81",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Busia",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1020
+        ],
+        [
+          "Busia",
+          0.46,
+          34.11,
+          1440
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-82",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kericho",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          600
+        ],
+        [
+          "Kericho",
+          -0.368,
+          35.286,
+          870
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-83",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kericho",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          1080
+        ],
+        [
+          "Kericho",
+          -0.368,
+          35.286,
+          1350
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-84",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          360
+        ],
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          870
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-85",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Mombasa",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          840
+        ],
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1350
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-86",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          420
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          795
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-87",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kisumu",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          900
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1275
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-88",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          390
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          720
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-89",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Eldoret",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          870
+        ],
+        [
+          "Eldoret",
+          0.514,
+          35.269,
+          1200
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-90",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Homa Bay",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          420
+        ],
+        [
+          "Homa Bay",
+          -0.528,
+          34.457,
+          780
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-91",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Homa Bay",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          900
+        ],
+        [
+          "Homa Bay",
+          -0.528,
+          34.457,
+          1260
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-92",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kakamega",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          510
+        ],
+        [
+          "Kakamega",
+          0.284,
+          34.752,
+          870
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-93",
+      "operator": "Guardian Coach",
+      "mode": "bus",
+      "name": "Nairobi → Kakamega",
+      "stops": [
+        [
+          "Nairobi",
+          -1.286,
+          36.817,
+          990
+        ],
+        [
+          "Kakamega",
+          0.284,
+          34.752,
+          1350
+        ]
+      ],
+      "source": "https://guardiancoaches.com/schedule",
+      "booking": "https://guardiancoaches.com/booking",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Veřejně uvedený rozpis webu dopravce; provoz a dostupnost míst ověřit před cestou. Poloha orientační."
+    },
+    {
+      "id": "kena-n18-94",
+      "operator": "Kenya Railways",
+      "mode": "rail",
+      "name": "Nanyuki Safari train · Nanyuki → Nairobi",
+      "stops": [
+        [
+          "Nanyuki",
+          0.016,
+          37.072,
+          540
+        ],
+        [
+          "Nairobi Central",
+          -1.29,
+          36.827,
+          960,
+          "16:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.kenyans.co.ke/news/130472-kenya-railways-announces-daily-nanyuki-train-trips-christmas-reveals-fares",
+      "booking": "https://krc.co.ke/nanyuki-train/",
+      "from": "2026-12-29",
+      "to": "2027-01-10",
+      "days": [
+        3,
+        0
+      ],
+      "dates": [],
+      "note": "Sváteční jízdní řád: návrat ve středu a neděli v 9:00. Příjezd přibližně po sedmi hodinách."
+    },
+    {
+      "id": "kena-n18-95",
+      "operator": "Tahmeed",
+      "mode": "bus",
+      "name": "Mombasa → Lamu (Mokowe)",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          510
+        ],
+        [
+          "Mokowe",
+          -2.245,
+          40.856,
+          990,
+          "16:30 (odhad)"
+        ]
+      ],
+      "source": "https://www.tahmeedbus.co.ke/routes/mombasa-to-lamu/",
+      "booking": "https://www.tahmeedbus.co.ke/routes/mombasa-to-lamu/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Uvedené typické odjezdy a doba jízdy 7–9 hodin; příjezd odhadnut na 8 hodin. Potvrdit konkrétní den; autobus končí na pevnině, na ostrov navazuje loď."
+    },
+    {
+      "id": "kena-n18-96",
+      "operator": "Tahmeed",
+      "mode": "bus",
+      "name": "Mombasa → Lamu (Mokowe)",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          660
+        ],
+        [
+          "Mokowe",
+          -2.245,
+          40.856,
+          1140,
+          "19:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.tahmeedbus.co.ke/routes/mombasa-to-lamu/",
+      "booking": "https://www.tahmeedbus.co.ke/routes/mombasa-to-lamu/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Uvedené typické odjezdy a doba jízdy 7–9 hodin; příjezd odhadnut na 8 hodin. Potvrdit konkrétní den; autobus končí na pevnině, na ostrov navazuje loď."
+    },
+    {
+      "id": "kena-n18-97",
+      "operator": "Tahmeed",
+      "mode": "bus",
+      "name": "Mombasa → Lamu (Mokowe)",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          900
+        ],
+        [
+          "Mokowe",
+          -2.245,
+          40.856,
+          1380,
+          "23:00 (odhad)"
+        ]
+      ],
+      "source": "https://www.tahmeedbus.co.ke/routes/mombasa-to-lamu/",
+      "booking": "https://www.tahmeedbus.co.ke/routes/mombasa-to-lamu/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Uvedené typické odjezdy a doba jízdy 7–9 hodin; příjezd odhadnut na 8 hodin. Potvrdit konkrétní den; autobus končí na pevnině, na ostrov navazuje loď."
+    },
+    {
+      "id": "kena-n18-98",
+      "operator": "Tahmeed",
+      "mode": "bus",
+      "name": "Mombasa → Lamu (Mokowe)",
+      "stops": [
+        [
+          "Mombasa",
+          -4.043,
+          39.668,
+          1080
+        ],
+        [
+          "Mokowe",
+          -2.245,
+          40.856,
+          1560,
+          "02:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://www.tahmeedbus.co.ke/routes/mombasa-to-lamu/",
+      "booking": "https://www.tahmeedbus.co.ke/routes/mombasa-to-lamu/",
+      "from": "2026-12-28",
+      "to": "2027-01-07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Uvedené typické odjezdy a doba jízdy 7–9 hodin; příjezd odhadnut na 8 hodin. Potvrdit konkrétní den; autobus končí na pevnině, na ostrov navazuje loď."
+    },
+    {
+      "id": "kena-n18-99",
+      "operator": "Kenya Railways",
+      "mode": "rail",
+      "name": "Kisumu Safari Train · Kibera → Kisumu",
+      "stops": [
+        [
+          "Kibera",
+          -1.313,
+          36.785,
+          1120
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1840,
+          "06:40 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://the-star.co.ke/news/2026-12-27-kenya-railways-updates-kisumu-safari-train-schedule",
+      "booking": "https://krc.co.ke/the-kisumu-safari-train/",
+      "from": "2026-12-29",
+      "to": "2027-01-07",
+      "days": [],
+      "dates": [
+        "2026-12-29",
+        "2026-12-31",
+        "2027-01-07"
+      ],
+      "note": "Aktualizovaný sváteční rozpis odjezdů z 27. prosince. Příjezd pouze odhad na základě veřejného obvyklého jízdního času Kenya Railways; stavba mění nástupní stanici na Kibera. Jízdenky u Kenya Railways, bez GPS."
+    },
+    {
+      "id": "kena-n18-100",
+      "operator": "Kenya Railways",
+      "mode": "rail",
+      "name": "Kisumu Safari Train · Kibera → Kisumu",
+      "stops": [
+        [
+          "Kibera",
+          -1.313,
+          36.785,
+          1020
+        ],
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1740,
+          "05:00 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://the-star.co.ke/news/2026-12-27-kenya-railways-updates-kisumu-safari-train-schedule",
+      "booking": "https://krc.co.ke/the-kisumu-safari-train/",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Aktualizovaný sváteční rozpis odjezdů z 27. prosince. Příjezd pouze odhad na základě veřejného obvyklého jízdního času Kenya Railways; stavba mění nástupní stanici na Kibera. Jízdenky u Kenya Railways, bez GPS."
+    },
+    {
+      "id": "kena-n18-101",
+      "operator": "Kenya Railways",
+      "mode": "rail",
+      "name": "Kisumu Safari Train · Kisumu → Kibera",
+      "stops": [
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          1110
+        ],
+        [
+          "Kibera",
+          -1.313,
+          36.785,
+          1835,
+          "06:35 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://the-star.co.ke/news/2026-12-27-kenya-railways-updates-kisumu-safari-train-schedule",
+      "booking": "https://krc.co.ke/the-kisumu-safari-train/",
+      "from": "2026-12-30",
+      "to": "2027-01-11",
+      "days": [],
+      "dates": [
+        "2026-12-30",
+        "2027-01-02",
+        "2027-01-11"
+      ],
+      "note": "Aktualizovaný sváteční rozpis odjezdů z 27. prosince. Příjezd pouze odhad na základě veřejného obvyklého jízdního času Kenya Railways; stavba mění nástupní stanici na Kibera. Jízdenky u Kenya Railways, bez GPS."
+    },
+    {
+      "id": "kena-n18-102",
+      "operator": "Kenya Railways",
+      "mode": "rail",
+      "name": "Kisumu Safari Train · Kisumu → Kibera",
+      "stops": [
+        [
+          "Kisumu",
+          -0.091,
+          34.768,
+          840
+        ],
+        [
+          "Kibera",
+          -1.313,
+          36.785,
+          1565,
+          "02:05 (+1 d.) (odhad)"
+        ]
+      ],
+      "source": "https://the-star.co.ke/news/2026-12-27-kenya-railways-updates-kisumu-safari-train-schedule",
+      "booking": "https://krc.co.ke/the-kisumu-safari-train/",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Aktualizovaný sváteční rozpis odjezdů z 27. prosince. Příjezd pouze odhad na základě veřejného obvyklého jízdního času Kenya Railways; stavba mění nástupní stanici na Kibera. Jízdenky u Kenya Railways, bez GPS."
     }
   ]
 }

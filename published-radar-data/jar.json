@@ -7,7 +7,7 @@
     5
   ],
   "slug": "jihoafricka-republika-radar",
-  "summary": "Dálkové autobusy podle konkrétních zveřejněných nabídek. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace.",
+  "summary": "Dálkové autobusy podle konkrétních zveřejněných nabídek. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné.",
   "verified": "2026-12-28",
   "services": [
     {
@@ -81,6 +81,12 @@
           690
         ],
         [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1070
+        ],
+        [
           "Cape Town",
           -33.925,
           18.424,
@@ -110,6 +116,12 @@
           870
         ],
         [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1170
+        ],
+        [
           "Cape Town",
           -33.925,
           18.424,
@@ -137,6 +149,12 @@
           -26.204,
           28.047,
           780
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1160
         ],
         [
           "Cape Town",
@@ -195,6 +213,12 @@
           -26.204,
           28.047,
           690
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1070
         ],
         [
           "Cape Town",
@@ -891,6 +915,12 @@
           -26.204,
           28.047,
           540
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1150
         ],
         [
           "Durban",
@@ -7744,6 +7774,1734 @@
         "2027-01-03"
       ],
       "note": "Konkrétní zveřejněná nabídka na uvedený den. Poloha orientační mezi doloženými body, nikoli GPS. Dostupnost míst a zpoždění nejsou ověřeny.",
+      "international": true
+    },
+    {
+      "id": "jar-n18-264",
+      "operator": "APMWC",
+      "mode": "bus",
+      "name": "Pretoria → Kimberley",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          720
+        ],
+        [
+          "Kimberley",
+          -28.73199,
+          24.75769,
+          1180
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "booking": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Pretoria - Luxury Coach Terminal; výstup: Kimberley Cbd - Kimberely Tourism Centre, Bultfontein Road, Civic Centre."
+    },
+    {
+      "id": "jar-n18-265",
+      "operator": "APMWC",
+      "mode": "bus",
+      "name": "Pretoria → Kimberley",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          720
+        ],
+        [
+          "Kimberley",
+          -28.73199,
+          24.75769,
+          1150
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "booking": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Pretoria - Luxury Coach Terminal; výstup: Kimberley - Shell Ultra City, N12 Highway, Kimberley."
+    },
+    {
+      "id": "jar-n18-266",
+      "operator": "Big Sky",
+      "mode": "bus",
+      "name": "Pretoria → Kimberley",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          435
+        ],
+        [
+          "Kimberley",
+          -28.73199,
+          24.75769,
+          955
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "booking": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Paul Kruger and Scheiding Street (Pretoria Station); výstup: Kimberley - Tourist Centre, Bultfontein Road (Civic Centre)."
+    },
+    {
+      "id": "jar-n18-267",
+      "operator": "Intercape Sleepliner",
+      "mode": "bus",
+      "name": "Pretoria → Kimberley",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          630
+        ],
+        [
+          "Kimberley",
+          -28.73199,
+          24.75769,
+          1165
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "booking": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Paul Kruger and Scheiding Street (Pretoria Station); výstup: Kimberley - Tourist Centre, Bultfontein Road (Civic Centre)."
+    },
+    {
+      "id": "jar-n18-268",
+      "operator": "Greyhound",
+      "mode": "bus",
+      "name": "Pretoria → Kimberley",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          690
+        ],
+        [
+          "Kimberley",
+          -28.73199,
+          24.75769,
+          1250
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "booking": "https://www.busbud.com/en/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Motorcoach Terminal, Cnr of Paul Kruger and Scheiding Street; výstup: KIMBERLEY (TOURISM INFO CENTER) - Northside Tourism Information Centre."
+    },
+    {
+      "id": "jar-n18-269",
+      "operator": "Intercity Xpress",
+      "mode": "bus",
+      "name": "Pretoria → George",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          840
+        ],
+        [
+          "George",
+          -33.96149,
+          22.46155,
+          2030
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "booking": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Bosman Coach Station Terminus; výstup: GEORGE - RAILWAY STATION, STATION STREET, GEORGE, 6529."
+    },
+    {
+      "id": "jar-n18-270",
+      "operator": "Intercape Sleepliner",
+      "mode": "bus",
+      "name": "Pretoria → George",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          840
+        ],
+        [
+          "George",
+          -33.96149,
+          22.46155,
+          1960
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "booking": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Paul Kruger and Scheiding Street (Pretoria Station); výstup: Intercape Office, Station Street (George Station)."
+    },
+    {
+      "id": "jar-n18-271",
+      "operator": "Intercape Sleepliner",
+      "mode": "bus",
+      "name": "Pretoria → George",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          825
+        ],
+        [
+          "George",
+          -33.96149,
+          22.46155,
+          1995
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "booking": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Paul Kruger and Scheiding Street (Pretoria Station); výstup: George - Sasol Garage, opposite Eden Congregation (N2)."
+    },
+    {
+      "id": "jar-n18-272",
+      "operator": "Intercape Sleepliner",
+      "mode": "bus",
+      "name": "Pretoria → George",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          840
+        ],
+        [
+          "George",
+          -33.96149,
+          22.46155,
+          2020
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "booking": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Bosman Coach Station Terminus; výstup: GEORGE (ST MARKS SQUARE) - 59 Cathedral Street, George."
+    },
+    {
+      "id": "jar-n18-273",
+      "operator": "Intercity Xpress",
+      "mode": "bus",
+      "name": "Pretoria → George",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          840
+        ],
+        [
+          "George",
+          -33.96149,
+          22.46155,
+          2030
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "booking": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Bosman Coach Station Terminus; výstup: GEORGE - RAILWAY STATION, STATION STREET, GEORGE, 6529."
+    },
+    {
+      "id": "jar-n18-274",
+      "operator": "Intercape Sleepliner",
+      "mode": "bus",
+      "name": "Pretoria → George",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          840
+        ],
+        [
+          "George",
+          -33.96149,
+          22.46155,
+          1960
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "booking": "https://www.busbud.com/en-za/bus-pretoria-george/r/kekjd2-k3zyz1",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Paul Kruger and Scheiding Street (Pretoria Station); výstup: Intercape Office, Station Street (George Station)."
+    },
+    {
+      "id": "jar-n18-275",
+      "operator": "Megaliner",
+      "mode": "bus",
+      "name": "Pretoria → Upington",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          1050
+        ],
+        [
+          "Upington",
+          -28.44635,
+          21.25305,
+          1770
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-upington/r/kekjd2-k6zn5t",
+      "booking": "https://www.busbud.com/en/bus-pretoria-upington/r/kekjd2-k6zn5t",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Paul Kruger and Scheiding Street (Pretoria Station); výstup: Upington - Intercape Office, Lutz Street."
+    },
+    {
+      "id": "jar-n18-276",
+      "operator": "Intercity Xpress",
+      "mode": "bus",
+      "name": "Pretoria → Upington",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          1035
+        ],
+        [
+          "Upington",
+          -28.44635,
+          21.25305,
+          1775
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-upington/r/kekjd2-k6zn5t",
+      "booking": "https://www.busbud.com/en/bus-pretoria-upington/r/kekjd2-k6zn5t",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Bosman Coach Station Terminus; výstup: Upington Office (11b Schroder Street) - Upington Office 11b Schroder Street, Upington.."
+    },
+    {
+      "id": "jar-n18-277",
+      "operator": "Megaliner",
+      "mode": "bus",
+      "name": "Pretoria → Upington",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          1050
+        ],
+        [
+          "Upington",
+          -28.44635,
+          21.25305,
+          1770
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-upington/r/kekjd2-k6zn5t",
+      "booking": "https://www.busbud.com/en/bus-pretoria-upington/r/kekjd2-k6zn5t",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Paul Kruger and Scheiding Street (Pretoria Station); výstup: Upington - Intercape Office, Lutz Street."
+    },
+    {
+      "id": "jar-n18-278",
+      "operator": "Megaliner",
+      "mode": "bus",
+      "name": "Pretoria → Upington",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          330
+        ],
+        [
+          "Upington",
+          -28.44635,
+          21.25305,
+          1155
+        ]
+      ],
+      "source": "https://www.busbud.com/en/bus-pretoria-upington/r/kekjd2-k6zn5t",
+      "booking": "https://www.busbud.com/en/bus-pretoria-upington/r/kekjd2-k6zn5t",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Paul Kruger and Scheiding Street (Pretoria Station); výstup: Upington - Intercape Office, Lutz Street."
+    },
+    {
+      "id": "jar-n18-279",
+      "operator": "APMWC",
+      "mode": "bus",
+      "name": "Pretoria → Kimberley",
+      "stops": [
+        [
+          "Pretoria",
+          -25.74921,
+          28.22937,
+          960
+        ],
+        [
+          "Kimberley",
+          -28.73199,
+          24.75769,
+          1495
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ie/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "booking": "https://www.busbud.com/en-ie/bus-pretoria-kimberley/r/kekjd2-kdcse3",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Pretoria - Luxury Coach Terminal; výstup: Kimberley Cbd - Kimberely Tourism Centre, Bultfontein Road, Civic Centre."
+    },
+    {
+      "id": "jar-n18-280",
+      "operator": "Megaliner",
+      "mode": "bus",
+      "name": "Johannesburg → Upington",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.19965,
+          28.0426,
+          1140
+        ],
+        [
+          "Upington",
+          -28.44635,
+          21.25305,
+          1770
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-johannesburg-upington/r/ke7fyn-k6zn5t",
+      "booking": "https://www.busbud.com/en-za/bus-johannesburg-upington/r/ke7fyn-k6zn5t",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station); výstup: Upington - Intercape Office, Lutz Street."
+    },
+    {
+      "id": "jar-n18-281",
+      "operator": "Megaliner",
+      "mode": "bus",
+      "name": "Johannesburg → Upington",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.19965,
+          28.0426,
+          435
+        ],
+        [
+          "Upington",
+          -28.44635,
+          21.25305,
+          1155
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-johannesburg-upington/r/ke7fyn-k6zn5t",
+      "booking": "https://www.busbud.com/en-za/bus-johannesburg-upington/r/ke7fyn-k6zn5t",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station); výstup: Upington - Intercape Office, Lutz Street."
+    },
+    {
+      "id": "jar-n18-282",
+      "operator": "Intercity Xpress",
+      "mode": "bus",
+      "name": "Johannesburg → Upington",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.19965,
+          28.0426,
+          1125
+        ],
+        [
+          "Upington",
+          -28.44635,
+          21.25305,
+          1775
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-johannesburg-upington/r/ke7fyn-k6zn5t",
+      "booking": "https://www.busbud.com/en-za/bus-johannesburg-upington/r/ke7fyn-k6zn5t",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Johannesburg (Park Station); výstup: Upington Office (11b Schroder Street) - Upington Office 11b Schroder Street, Upington.."
+    },
+    {
+      "id": "jar-n18-283",
+      "operator": "Big Sky",
+      "mode": "bus",
+      "name": "Johannesburg → Mahikeng",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.19965,
+          28.0426,
+          480
+        ],
+        [
+          "Mahikeng",
+          -25.85358,
+          25.6366,
+          740
+        ]
+      ],
+      "source": "https://www.busbud.com/en-za/bus-johannesburg-mahikeng/r/ke7fyn-ke6hzm",
+      "booking": "https://www.busbud.com/en-za/bus-johannesburg-mahikeng/r/ke7fyn-ke6hzm",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station); výstup: Mahikeng Sasol."
+    },
+    {
+      "id": "jar-n18-284",
+      "operator": "Intercity Xpress",
+      "mode": "bus",
+      "name": "Johannesburg → Kimberley",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.19965,
+          28.0426,
+          1110
+        ],
+        [
+          "Kimberley",
+          -28.73199,
+          24.75769,
+          1450
+        ]
+      ],
+      "source": "https://www.busbud.com/en-gb/bus-johannesburg-kimberley/r/ke7fyn-kdcse3",
+      "booking": "https://www.busbud.com/en-gb/bus-johannesburg-kimberley/r/ke7fyn-kdcse3",
+      "from": "2026-12-27",
+      "to": "2026-12-27",
+      "days": [],
+      "dates": [
+        "2026-12-27"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: Johannesburg (Park Station); výstup: Kimberley (Shell Ultra City) - Shell Ultra City, N12, Kimberley, 8301."
+    },
+    {
+      "id": "jar-n18-286",
+      "operator": "Intercape Mainliner",
+      "mode": "bus",
+      "name": "Johannesburg → Rustenburg",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.19965,
+          28.0426,
+          660
+        ],
+        [
+          "Rustenburg",
+          -25.65582,
+          27.25159,
+          895
+        ]
+      ],
+      "source": "https://www.busbud.com/en-ca/bus-johannesburg-rustenburg/r/ke7fyn-ke7qh1",
+      "booking": "https://www.busbud.com/en-ca/bus-johannesburg-rustenburg/r/ke7fyn-ke7qh1",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici. Nástup: O.R. Tambo Airport (JNB) - Bus & Coach Terminal; výstup: BP Garage, Waterfall Mall."
+    },
+    {
+      "id": "jar-n18-287",
+      "operator": "INTERCAPE MEGALINER",
+      "mode": "bus",
+      "name": "Spoj 178333052173915 · Johannesburg → Port Elizabeth",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          735
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1180
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1680
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          1860
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-288",
+      "operator": "INTERCAPE BUDGETLINER",
+      "mode": "bus",
+      "name": "Spoj 177980397592047 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1050
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          2085
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-289",
+      "operator": "INTERCAPE MEGALINER",
+      "mode": "bus",
+      "name": "Spoj 178333090048997 · Johannesburg → Port Elizabeth",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1050
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          2075
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-290",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 177978846312957 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1080
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1900
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          2090
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-291",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 179722899669606 · Johannesburg → Port Elizabeth",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1050
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          2055
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-292",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 177980243749466 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1020
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1750
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1995
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-293",
+      "operator": "CITY TO CITY",
+      "mode": "bus",
+      "name": "Spoj 4300 · Johannesburg → Port Elizabeth",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1050
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1370
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          2010
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-294",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177997190523024 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1140
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          2085
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-295",
+      "operator": "BIG SKY EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 179749386593894 · Johannesburg → Port Elizabeth",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1110
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          2005
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-296",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 179749438760426 · Johannesburg → Port Elizabeth",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1020
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1400
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          1910
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-297",
+      "operator": "JACOBSCOACHES",
+      "mode": "bus",
+      "name": "Spoj 5613 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1150
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          2025
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-298",
+      "operator": "INTERCAPE MEGALINER",
+      "mode": "bus",
+      "name": "Spoj 178333100126053 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1110
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1980
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-299",
+      "operator": "INTERCAPE BUDGETLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177978519391601 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1170
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1995
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-300",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 177997200360869 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1110
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1910
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-301",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 179722875827000 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1080
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1875
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-east-london/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-302",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 177884883575171 · Cape Town → Port Elizabeth",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1080
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          1840
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/cape-town-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/cape-town-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-303",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 177884988517146 · Cape Town → Port Elizabeth",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1110
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          1840
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/cape-town-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/cape-town-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-304",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 178878603672926 · Cape Town → Port Elizabeth",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1140
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          1860
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/cape-town-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/cape-town-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-305",
+      "operator": "WILLIAMSCOACHES",
+      "mode": "bus",
+      "name": "Spoj 9103 · Cape Town → Port Elizabeth",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1140
+        ],
+        [
+          "Port Elizabeth",
+          -33.96,
+          25.6,
+          1840
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/cape-town-to-port-elizabeth/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/cape-town-to-port-elizabeth/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-306",
+      "operator": "CITY TO CITY",
+      "mode": "bus",
+      "name": "Spoj 450001 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1170
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1870
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-mthatha/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-307",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 178878518084347 · Johannesburg → Bloemfontein",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          720
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1140
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-bloemfontein/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-bloemfontein/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-308",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177928178097216 · Johannesburg → Bloemfontein",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          930
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1330
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-bloemfontein/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-bloemfontein/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-309",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 177936139964198 · Johannesburg → Bloemfontein",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          900
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1290
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-bloemfontein/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-bloemfontein/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-310",
+      "operator": "CITY TO CITY",
+      "mode": "bus",
+      "name": "Spoj 4200 · Johannesburg → Bloemfontein",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          975
+        ],
+        [
+          "Bloemfontein",
+          -29.117,
+          26.215,
+          1270
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-bloemfontein/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-bloemfontein/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-311",
+      "operator": "CITY TO CITY",
+      "mode": "bus",
+      "name": "Spoj 3454 · Johannesburg → Nelspruit",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          540
+        ],
+        [
+          "Nelspruit",
+          -25.475,
+          30.97,
+          805
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-nelspruit/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-nelspruit/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-312",
+      "operator": "MULAUDZI",
+      "mode": "bus",
+      "name": "Spoj 8202 · Johannesburg → Polokwane",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          410
+        ],
+        [
+          "Polokwane",
+          -23.9,
+          29.45,
+          655
+        ]
+      ],
+      "source": "https://www.travelticket.co.za/routes/johannesburg-to-polokwane/2026-12-28",
+      "booking": "https://www.travelticket.co.za/routes/johannesburg-to-polokwane/2026-12-28",
+      "from": "2026-12-28",
+      "to": "2026-12-28",
+      "days": [],
+      "dates": [
+        "2026-12-28"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici."
+    },
+    {
+      "id": "jar-n18-313",
+      "operator": "Shalom Bus Services",
+      "mode": "bus",
+      "name": "Johannesburg → Lusaka",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          240
+        ],
+        [
+          "Lusaka",
+          -15.42,
+          28.28,
+          2580
+        ]
+      ],
+      "source": "https://www.southafrica.to/transport/Busses/destinations/zambia/shalom/shalom-ticket-price.php?from=Johannesburg&to=Lusaka",
+      "booking": "https://travelticket.co.za/",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "days": [],
+      "dates": [
+        "2026-12-30"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici.",
+      "international": true
+    },
+    {
+      "id": "jar-n18-314",
+      "operator": "Shalom Bus Services",
+      "mode": "bus",
+      "name": "Johannesburg → Lusaka",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          240
+        ],
+        [
+          "Lusaka",
+          -15.42,
+          28.28,
+          2580
+        ]
+      ],
+      "source": "https://www.southafrica.to/transport/Busses/destinations/zambia/shalom/shalom-ticket-price.php?from=Johannesburg&to=Lusaka",
+      "booking": "https://travelticket.co.za/",
+      "from": "2027-01-02",
+      "to": "2027-01-02",
+      "days": [],
+      "dates": [
+        "2027-01-02"
+      ],
+      "note": "Konkrétní zveřejněná nabídka na uvedený den. Časy ověřte před cestou; polohy orientační, GPS ani živé zpoždění zde nejsou k dispozici.",
+      "international": true
+    },
+    {
+      "id": "jar-n18-315",
+      "operator": "SiyeSwatini TransMagnific",
+      "mode": "bus",
+      "name": "Sandton → Mbabane",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          465
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          510
+        ],
+        [
+          "Mbabane",
+          -26.305,
+          31.137,
+          790,
+          "13:10 (odhad)"
+        ]
+      ],
+      "source": "https://www.goswaziland.co.sz/schedule.php",
+      "booking": "https://www.goswaziland.co.sz/booking.php",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Aktuálně publikovaný odjezd, příjezd dle dopravce přibližně za 4 h 40 min od letiště. Ověřit volná místa. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "jar-n18-316",
+      "operator": "SiyeSwatini TransMagnific",
+      "mode": "bus",
+      "name": "Sandton → Mbabane",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          600
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          660
+        ],
+        [
+          "Mbabane",
+          -26.305,
+          31.137,
+          940,
+          "15:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.goswaziland.co.sz/schedule.php",
+      "booking": "https://www.goswaziland.co.sz/booking.php",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Aktuálně publikovaný odjezd, příjezd dle dopravce přibližně za 4 h 40 min od letiště. Ověřit volná místa. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "jar-n18-317",
+      "operator": "SiyeSwatini TransMagnific",
+      "mode": "bus",
+      "name": "Sandton → Mbabane",
+      "stops": [
+        [
+          "Sandton",
+          -26.107,
+          28.056,
+          795
+        ],
+        [
+          "OR Tambo Airport",
+          -26.134,
+          28.242,
+          840
+        ],
+        [
+          "Mbabane",
+          -26.305,
+          31.137,
+          1120,
+          "18:40 (odhad)"
+        ]
+      ],
+      "source": "https://www.goswaziland.co.sz/schedule.php",
+      "booking": "https://www.goswaziland.co.sz/booking.php",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Aktuálně publikovaný odjezd, příjezd dle dopravce přibližně za 4 h 40 min od letiště. Ověřit volná místa. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "jar-n18-318",
+      "operator": "SiyeSwatini TransMagnific",
+      "mode": "bus",
+      "name": "Witbank → Mbabane",
+      "stops": [
+        [
+          "Witbank",
+          -25.87,
+          29.24,
+          610
+        ],
+        [
+          "Mbabane",
+          -26.305,
+          31.137,
+          830,
+          "13:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.goswaziland.co.sz/schedule.php",
+      "booking": "https://www.goswaziland.co.sz/booking.php",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný odjezd a odhad doby jízdy 3 h 40 min; hraniční zdržení se může měnit. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "jar-n18-319",
+      "operator": "SiyeSwatini TransMagnific",
+      "mode": "bus",
+      "name": "Witbank → Mbabane",
+      "stops": [
+        [
+          "Witbank",
+          -25.87,
+          29.24,
+          730
+        ],
+        [
+          "Mbabane",
+          -26.305,
+          31.137,
+          950,
+          "15:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.goswaziland.co.sz/schedule.php",
+      "booking": "https://www.goswaziland.co.sz/booking.php",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný odjezd a odhad doby jízdy 3 h 40 min; hraniční zdržení se může měnit. Poloha není GPS.",
+      "international": true
+    },
+    {
+      "id": "jar-n18-320",
+      "operator": "SiyeSwatini TransMagnific",
+      "mode": "bus",
+      "name": "Witbank → Mbabane",
+      "stops": [
+        [
+          "Witbank",
+          -25.87,
+          29.24,
+          910
+        ],
+        [
+          "Mbabane",
+          -26.305,
+          31.137,
+          1130,
+          "18:50 (odhad)"
+        ]
+      ],
+      "source": "https://www.goswaziland.co.sz/schedule.php",
+      "booking": "https://www.goswaziland.co.sz/booking.php",
+      "from": "2026-12-28",
+      "to": "2027-01-31",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [],
+      "note": "Publikovaný odjezd a odhad doby jízdy 3 h 40 min; hraniční zdržení se může měnit. Poloha není GPS.",
       "international": true
     }
   ]
