@@ -1,9 +1,22 @@
 import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, shutil, os, math
 from urllib.parse import urlparse
+from bisect import bisect_left, bisect_right
 from zoneinfo import ZoneInfo
 root=pathlib.Path('italie-data');root.mkdir(exist_ok=True)
 now=datetime.datetime.now(datetime.timezone.utc)
-days=[(now.astimezone(ZoneInfo('Europe/Rome')).date()+datetime.timedelta(days=i)) for i in range(-1,9)]
+today=now.astimezone(ZoneInfo('Europe/Rome')).date()
+# Rolling 93-day horizon; never end before 31 March 2027. Source calendars still control every trip.
+horizon=max(today+datetime.timedelta(days=93),datetime.date(2027,3,31))
+days=[today+datetime.timedelta(days=i) for i in range(-1,(horizon-today).days+1)]
+date_keys=[d.strftime('%Y%m%d') for d in days]
+date_index={key:i for i,key in enumerate(date_keys)}
+week_names=['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
+weekday_masks=[sum(1<<i for i,d in enumerate(days) if d.weekday()==w) for w in range(7)]
+def mask_value(mask):
+    return int(mask,0) if isinstance(mask,str) else mask
+def wire_mask(mask):
+    # JSON numbers and JavaScript bitwise operations cannot preserve a >32-bit mask.
+    return mask if mask<(1<<31) else hex(mask)
 def fetch(u,limit):
     with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Italy public transport timetable importer/1.0'}),timeout=35) as r:
         b=r.read(limit+1)
@@ -92,15 +105,19 @@ def convert_zip(f,z):
     if tz not in ('Europe/Rome','Europe/Paris','Europe/Zurich','Europe/Vienna','Europe/Berlin','UTC'):tz='Europe/Rome'
     masks=collections.defaultdict(int)
     for r in rows('calendar.txt'):
-        for i,d in enumerate(days):
-            key=d.strftime('%Y%m%d')
-            a=(r.get('start_date') or '').strip().replace('-','');b=(r.get('end_date') or '').strip().replace('-','')
-            if re.fullmatch(r'\d{8}',a) and re.fullmatch(r'\d{8}',b) and a<=key<=b and (r.get(d.strftime('%A').lower()) or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+        a=(r.get('start_date') or '').strip().replace('-','');b=(r.get('end_date') or '').strip().replace('-','')
+        if not re.fullmatch(r'\d{8}',a) or not re.fullmatch(r'\d{8}',b) or a>b:continue
+        lo=bisect_left(date_keys,a);hi=bisect_right(date_keys,b)
+        if lo>=hi:continue
+        week=0
+        for w,name in enumerate(week_names):
+            if (r.get(name) or '').strip()=='1':week|=weekday_masks[w]
+        masks[r['service_id'].strip()]|=week&((1<<hi)-(1<<lo))
     for r in rows('calendar_dates.txt'):
-        for i,d in enumerate(days):
-            if (r.get('date') or '').strip().replace('-','')==d.strftime('%Y%m%d'):
-                if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
-                elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
+        i=date_index.get((r.get('date') or '').strip().replace('-',''))
+        if i is None:continue
+        if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+        elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
     if not any(masks.values()):raise ValueError('no valid calendar for '+days[0].isoformat()+' to '+days[-1].isoformat())
     an={a.get('agency_id',''):a.get('agency_name','') for a in agencies}
     rr={};routes=[]
@@ -206,6 +223,12 @@ def convert_zip(f,z):
         print('Shape import skipped',f['id'],str(e),flush=True)
         for p in patterns:p[3:]=[-1]
         shape_list=[]
+    # Coverage is based on actual imported departures, not the requested horizon.
+    active_mask=0
+    for dep in departures:active_mask|=dep[2]
+    active_dates=[d.isoformat() for i,d in enumerate(days) if active_mask&(1<<i)]
+    if not active_dates:raise ValueError('no active imported departures')
+    departures=[(dep[0],dep[1],wire_mask(dep[2]),*dep[3:]) for dep in departures]
     data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures,'shapes':shape_list}
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     if len(blob)>35000000 and shape_list:
@@ -214,7 +237,7 @@ def convert_zip(f,z):
         blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     if len(blob)>35000000:raise ValueError('feed output exceeds 35 MB')
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
-    return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),status='ok',geometry_version=1)
+    return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),active_from=active_dates[0],active_through=active_dates[-1],active_days=len(active_dates),active_dates=active_dates,bytes=len(blob),status='ok',geometry_version=1)
 def task(f):
     try:
         if re.search(r'flight|airline|skyalps', f['provider'],re.I):raise ValueError('air flights excluded')
@@ -259,7 +282,7 @@ if core_mode:
             index.append(dict(item,cache_dates=item.get('cache_dates',old.get('dates',[]))))
 ok=[x for x in index if x['status']=='ok']
 if not ok:raise RuntimeError('No verified feed imported')
-write(root/'index.json',{'updated':now.isoformat(),'feeds':index,'dates':[d.isoformat() for d in days],'source':'Mobility Database / original Italian publishers; Trenitalia and Italo GTFS by Clément Desouche CC BY 4.0'})
+write(root/'index.json',{'updated':now.isoformat(),'feeds':index,'dates':[d.isoformat() for d in days],'requested_through':horizon.isoformat(),'source':'Mobility Database / original Italian publishers; Trenitalia and Italo GTFS by Clément Desouche CC BY 4.0'})
 for p in root.glob('*.json'):
     if p.name not in ('index.json','reservations.json','reservation-sources.json') and p.stem not in {x['id'] for x in ok}:p.unlink()
 print('Imported',len(ok),'of',len(index),'feeds; bytes',total)

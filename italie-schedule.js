@@ -31,6 +31,14 @@ function pump(){
  while(pending.size<4){const f=wanted.find(f=>!cache.has(f.id)&&!pending.has(f.id)&&(!failed.has(f.id)||Date.now()-failed.get(f.id)>180000));if(!f)break;
  const version=index.updated;pending.add(f.id);get(f.id+'.json').then(d=>{if(index.updated===version&&wanted.some(x=>x.id===f.id)&&d.dates&&d.departures&&d.stops&&d.patterns&&d.routes)cache.set(f.id,d);failed.delete(f.id)}).catch(()=>failed.set(f.id,Date.now())).finally(()=>{pending.delete(f.id);requestPaint();pump()})}
 }
+// Backward compatible with old short numeric masks and long hexadecimal calendar masks.
+const calendarMasks=new Map();
+function hasDay(mask,i){
+ if(!Number.isInteger(i)||i<0)return false;
+ if(typeof mask==='number')return i<31&&Boolean(mask & (1 << i));
+ if(typeof mask!=='string')return false;
+ try{let value=calendarMasks.get(mask);if(value===undefined){value=BigInt(mask);if(calendarMasks.size>20000)calendarMasks.clear();calendarMasks.set(mask,value)}return Boolean(value&(1n<<BigInt(i)))}catch{return false}
+}
 function occurrences(d,c){let result=[];for(let o of [-1,0,1]){let i=d.dates.indexOf(day(c.d,o));if(i>=0)result.push([i,c.s-o*86400,o])}return result}
 function stopName(op,id){if(!id)return '';let found='';const group=norm(op);for(const f of wanted){if(!group.includes('trenitalia')&&!norm(f.provider).includes(group)&&!group.includes(norm(f.provider)))continue;let d=cache.get(f.id);if(!d)continue;if(group.includes('trenitalia')&&!/trenitalia/i.test(f.provider))continue;let s=d.stops.find(s=>s[4]===id);if(s){found=s[0];break}}return found}
 function stopRows(d,p,start,serviceOffset){return p[2].map(x=>{const s=d.stops[x[0]];return '<tr><td>'+esc(s?.[0])+(s?.[3]?'<br><small>Nástupiště '+esc(s[3])+'</small>':'')+'</td><td>'+h(start+x[1]+serviceOffset*86400)+'</td><td>'+h(start+x[2]+serviceOffset*86400)+'</td></tr>'}).join('')}
@@ -39,7 +47,7 @@ function board(refs,at){
  for(const {f,d,i} of refs){let c=clock(d.tz),pats=new Map();
  for(let p=0;p<d.patterns.length;p++){const seq=d.patterns[p][2],rows=seq.filter(s=>s[0]===i);if(rows.length)pats.set(p,rows)}
  for(const dep of d.departures){const [pid,start,mask,trip]=dep,rows=pats.get(pid);if(!rows)continue;const p=d.patterns[pid],r=d.routes[p[0]],op=nameOf(f,r);
- for(const [di,sec,offset] of occurrences(d,c)){if(!(mask&(1<<di)))continue;for(const s of rows){let t=start+s[2]-sec;if(t< -30||t>12*3600)continue;let tm=h(start+s[2]),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,d,start,date:d.dates[di]})}}}
+ for(const [di,sec,offset] of occurrences(d,c)){if(!(hasDay(mask,di)))continue;for(const s of rows){let t=start+s[2]-sec;if(t< -30||t>12*3600)continue;let tm=h(start+s[2]),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,d,start,date:d.dates[di]})}}}
  }
  out.sort((a,b)=>a.t-b.t);
  cfg.panel('<h2>'+esc(title)+'</h2><p>Nejbližší odjezdy podle JŘ · místní čas · zpoždění neznámé</p><table><thead><tr><th>Odj.</th><th>Linka / směr</th><th>Nást.</th></tr></thead><tbody>'+out.slice(0,50).map((x,i)=>'<tr data-trip="'+i+'" tabindex="0" role="button"><td>'+x.tm+'</td><td>'+esc(x.r[0]+' · '+(x.p[1]||x.r[1]||x.op))+'<br><small>'+esc(x.op)+'</small></td><td>'+esc(x.platform||'—')+'</td></tr>').join('')+'</tbody></table>'+(out.length?'':'<p>Žádný další odjezd v dostupných datech.</p>'),at);bindRows(out.slice(0,50),at,false)
@@ -53,7 +61,7 @@ function reservationGroups(d,b){
   if(!r||!origin||!dest||!Number.isFinite(origin[1])||!Number.isFinite(origin[2])||!b.contains([origin[1],origin[2]]))continue;
   let key=origin[1].toFixed(4)+'|'+origin[2].toFixed(4),v=groups.get(key);
   for(let di=0;di<d.dates.length;di++){
-   let day=d.dates[di];if(day<c.d||!(mask&(1<<di)))continue;
+   let day=d.dates[di];if(day<c.d||!(hasDay(mask,di)))continue;
    if(!v){v={lat:origin[1],lon:origin[2],rows:[],seen:new Set()};groups.set(key,v)}
    let t=start+first[2],a=start+last[1],id=[day,t,a,r[3],r[2],origin[0],dest[0]].join('|');
    if(v.seen.has(id))continue;v.seen.add(id);
@@ -134,7 +142,7 @@ function paintEstimates(b,zoom){
    if(zoom<10&&!reservation&&!['rail','coach','ferry'].includes(mode))continue;
    if(trip&&gps.has(canonical(op)+'|'+String(trip)))continue;
    for(const [dateIndex,sec] of active){
-    if(!(mask&(1<<dateIndex)))continue;
+    if(!(hasDay(mask,dateIndex)))continue;
     const q=position(d,p,start,sec);if(!q||!b.contains([q.lat,q.lon]))continue;
     const date=d.dates[dateIndex],a=d.stops[p[2][0][0]],z=d.stops[p[2].at(-1)[0]];
     const dedup=[canonical(op),mode,date,start+p[2][0][2],start+p[2].at(-1)[1],a?.[1]?.toFixed(3),a?.[2]?.toFixed(3),z?.[1]?.toFixed(3),z?.[2]?.toFixed(3)].join('|');
@@ -216,7 +224,7 @@ async function openOverviewTrip(p){
   const d=cache.get(f.id)||await get(f.id+'.json');
   if(cfg.map._popup!==popup)return;
   const dep=d.departures?.[di],date=f.dates[day];
-  if(!dep||dep[0]!==pi||dep[1]!==start||d.dates[day]!==date||!(dep[2]&(1<<day)))throw Error('Data se aktualizovala');
+  if(!dep||dep[0]!==pi||dep[1]!==start||d.dates[day]!==date||!(hasDay(dep[2],day)))throw Error('Data se aktualizovala');
   const pat=d.patterns[pi],r=d.routes[pat[0]];
   showTrip({d,p:pat,r,start,date,op:r[3]||f.provider,f},at,false,'Poslední plánovaná zastávka podle jízdního řádu; bez GPS.');
  }catch{if(cfg.map._popup===popup)popup.setContent('<h2>'+esc(f.name)+'</h2><p>Odhad podle JŘ · podrobné časy se nepodařilo načíst. Zkus spoj znovu za chvíli.</p>')}

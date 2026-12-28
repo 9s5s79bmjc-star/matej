@@ -1,9 +1,22 @@
 import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, shutil, os
 from urllib.parse import urlparse
+from bisect import bisect_left, bisect_right
 from zoneinfo import ZoneInfo
 root=pathlib.Path('spain-data');root.mkdir(exist_ok=True)
 now=datetime.datetime.now(datetime.timezone.utc)
-days=[(now.astimezone(ZoneInfo('Europe/Madrid')).date()+datetime.timedelta(days=i)) for i in range(-1,4)]
+today=now.astimezone(ZoneInfo('Europe/Madrid')).date()
+# Rolling 93-day horizon; never end before 31 March 2027. Source calendars still control every trip.
+horizon=max(today+datetime.timedelta(days=93),datetime.date(2027,3,31))
+days=[today+datetime.timedelta(days=i) for i in range(-1,(horizon-today).days+1)]
+date_keys=[d.strftime('%Y%m%d') for d in days]
+date_index={key:i for i,key in enumerate(date_keys)}
+week_names=['monday','tuesday','wednesday','thursday','friday','saturday','sunday']
+weekday_masks=[sum(1<<i for i,d in enumerate(days) if d.weekday()==w) for w in range(7)]
+def mask_value(mask):
+    return int(mask,0) if isinstance(mask,str) else mask
+def wire_mask(mask):
+    # JSON numbers and JavaScript bitwise operations cannot preserve a >32-bit mask.
+    return mask if mask<(1<<31) else hex(mask)
 def fetch(u,limit):
     with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Spain public transport timetable importer/1.0'}),timeout=35) as r:
         b=r.read(limit+1)
@@ -107,15 +120,19 @@ def convert_zip(f,z):
     if tz not in ('Europe/Madrid','Atlantic/Canary','Africa/Ceuta','Europe/Paris','Europe/Lisbon'):tz='Europe/Madrid'
     masks=collections.defaultdict(int)
     for r in rows('calendar.txt'):
-        for i,d in enumerate(days):
-            key=d.strftime('%Y%m%d')
-            a=(r.get('start_date') or '').strip().replace('-','');b=(r.get('end_date') or '').strip().replace('-','')
-            if re.fullmatch(r'\d{8}',a) and re.fullmatch(r'\d{8}',b) and a<=key<=b and (r.get(d.strftime('%A').lower()) or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+        a=(r.get('start_date') or '').strip().replace('-','');b=(r.get('end_date') or '').strip().replace('-','')
+        if not re.fullmatch(r'\d{8}',a) or not re.fullmatch(r'\d{8}',b) or a>b:continue
+        lo=bisect_left(date_keys,a);hi=bisect_right(date_keys,b)
+        if lo>=hi:continue
+        week=0
+        for w,name in enumerate(week_names):
+            if (r.get(name) or '').strip()=='1':week|=weekday_masks[w]
+        masks[r['service_id'].strip()]|=week&((1<<hi)-(1<<lo))
     for r in rows('calendar_dates.txt'):
-        for i,d in enumerate(days):
-            if (r.get('date') or '').strip().replace('-','')==d.strftime('%Y%m%d'):
-                if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
-                elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
+        i=date_index.get((r.get('date') or '').strip().replace('-',''))
+        if i is None:continue
+        if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+        elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
     if not any(masks.values()):raise ValueError('no valid calendar for '+days[0].isoformat()+' to '+days[-1].isoformat())
     an={a.get('agency_id',''):a.get('agency_name','') for a in agencies}
     rr={};routes=[]
@@ -164,11 +181,17 @@ def convert_zip(f,z):
         remap={s:i for i,s in enumerate(used)}
         stops=[stops[s] for s in used]
         patterns=[[r,head,[(remap[s],a,b) for s,a,b in seq]] for r,head,seq in patterns]
+    # Coverage is based on actual imported departures, not the requested horizon.
+    active_mask=0
+    for dep in departures:active_mask|=dep[2]
+    active_dates=[d.isoformat() for i,d in enumerate(days) if active_mask&(1<<i)]
+    if not active_dates:raise ValueError('no active imported departures')
+    departures=[(dep[0],dep[1],wire_mask(dep[2]),*dep[3:]) for dep in departures]
     data={'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     if len(blob)>35000000:raise ValueError('feed output exceeds 35 MB')
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
-    return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),hasTripIds=f['id'] in RT_TRIPS,status='ok')
+    return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),active_from=active_dates[0],active_through=active_dates[-1],active_days=len(active_dates),active_dates=active_dates,bytes=len(blob),hasTripIds=f['id'] in RT_TRIPS,status='ok')
 def task(f):
     try:
         if 'AECFA' in f['provider']:raise ValueError('air transport excluded from ground transport radar')
@@ -185,7 +208,8 @@ index=[];total=0
 # Reuse successful feeds during retries on the same calendar days.
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
-keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and (x['id'] not in RT_TRIPS or x.get('hasTripIds')) and old.get('dates')==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
+keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and (x['id'] not in RT_TRIPS or x.get('hasTripIds')) and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
+old_by_id={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok'}
 for f in feeds:
     if f['id'] in keep:
         index.append(keep[f['id']]);total+=keep[f['id']]['bytes']
@@ -194,11 +218,15 @@ print('Preserving',len(keep),'feeds; retrying',len(retry),flush=True)
 with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
     for f,result,error in pool.map(task,retry):
         if error:
+            previous=old_by_id.get(f['id'])
+            previous_dates=previous.get('cache_dates',old.get('dates',[])) if previous else []
+            if previous and today.isoformat() in previous_dates and (root/(f['id']+'.json')).exists() and total+previous['bytes']<=160000000:
+                index.append(dict(previous,cache_dates=previous_dates,refresh_error=error));total+=previous['bytes'];print(f['id'],'retaining still-valid timetable:',error,flush=True);continue
             index.append(dict(f,status='unavailable',reason=error));print(f['id'],error,flush=True);continue
         blob,item=result
         if total+len(blob)>160000000:
             index.append(dict(f,status='unavailable',reason='total storage limit'));continue
-        total+=len(blob);(root/(f['id']+'.json')).write_bytes(blob);index.append(item)
+        total+=len(blob);(root/(f['id']+'.json')).write_bytes(blob);item['cache_dates']=[d.isoformat() for d in days];index.append(item)
         print(f['id'],item['name'],item['trips'],flush=True)
 ok=[x for x in index if x['status']=='ok']
 if not ok:raise RuntimeError('No verified feed imported')
@@ -217,12 +245,12 @@ for f in index:
             if not routeids:continue
             pids={i for i,patt in enumerate(data['patterns']) if patt[0] in routeids}
             todaybit=1<<data['dates'].index(days[1].isoformat()) if days[1].isoformat() in data['dates'] else 0
-            active=[dep for dep in data['departures'] if dep[0] in pids and dep[2]&todaybit]
+            active=[dep for dep in data['departures'] if dep[0] in pids and mask_value(dep[2])&todaybit]
             if active:matches.append({'id':item['id'],'today':len(active),'operators':sorted({data['routes'][i][3] for i in routeids})})
         if matches:
             f['covered_by']=matches
             print('COVERED ELSEWHERE',f['id'],matches,flush=True)
-write(root/'index.json',{'updated':now.isoformat(),'feeds':index,'dates':[d.isoformat() for d in days],'source':'Mobility Database / original publishers; Spanish NAP Powered by MITRAMS'})
+write(root/'index.json',{'updated':now.isoformat(),'feeds':index,'dates':[d.isoformat() for d in days],'requested_through':horizon.isoformat(),'source':'Mobility Database / original publishers; Spanish NAP Powered by MITRAMS'})
 for p in root.glob('*.json'):
     if p.name!='index.json' and p.stem not in {x['id'] for x in ok}:p.unlink()
 print('Imported',len(ok),'of',len(index),'feeds; bytes',total)

@@ -3,6 +3,7 @@ No telemetry is fabricated: nationwide overview holds the last scheduled stop; d
 Reservation data remains in its separate dated cache.
 """
 import datetime as dt, json, gzip, pathlib, tempfile, shutil, math, sys
+from bisect import bisect_left, bisect_right
 from zoneinfo import ZoneInfo
 ROOT=pathlib.Path('italie-data')
 UTC=dt.timezone.utc
@@ -55,10 +56,12 @@ def main():
                 days=[stamp(date,tz) for date in d['dates']]
                 buckets=[[] for i in range(count)]
                 for di,dep in enumerate(d['departures']):
-                    pi,offset,mask=dep[:3];p=d['patterns'][pi];seq=p[2]
+                    pi,offset,mask=dep[:3];mask=int(mask,0) if isinstance(mask,str) else mask;p=d['patterns'][pi];seq=p[2]
                     if len(seq)<2 or seq[-1][1]<=seq[0][2]:continue
                     r=d['routes'][p[0]];mode=MODES.index(r[2]) if r[2] in MODES else 8
-                    for day,mid in enumerate(days):
+                    lo_day=bisect_right(days,start-offset-seq[-1][1]);hi_day=bisect_left(days,end-offset-seq[0][2])
+                    for day in range(lo_day,hi_day):
+                        mid=days[day]
                         if not mask&(1<<day):continue
                         base=mid+offset;first=base+seq[0][2];last=base+seq[-1][1]
                         if first>=end or last<=start:continue
