@@ -109,7 +109,10 @@ def main():
         if not m: raise ValueError('missing refresh block '+filename)
         old=json.loads(m[2]); data={key(r):r for r in old if r['date']>=(today-timedelta(days=3)).isoformat()}
         verified=0
-        for offset in (0,3,7):
+        # Keep normal near-term refresh, add one rotating future date and the March target.
+        target=(datetime(2027,3,31).date()-today).days
+        far=target if target>7 and today.toordinal()%2==0 else 8+today.toordinal()%85
+        for offset in sorted(set((0,3,7,far))):
             day=today+timedelta(days=offset)
             for a,b,mode in routes:
                 if stop: break
