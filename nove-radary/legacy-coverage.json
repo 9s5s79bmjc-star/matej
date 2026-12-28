@@ -401,6 +401,43 @@
       "snapshot": true,
       "note": "Pouze konkrétní zveřejněné odjezdy, nikoli celodenní jízdní řád nebo garantovaná dostupnost.",
       "detailNote": "Datovaný výřez jízdního řádu; mezilehlé časy nejsou zahrnuty. Poloha je odhadem, nikoli GPS."
+    },
+    {
+      "license": "Publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "march31": 0,
+      "format": "json",
+      "snapshot": true,
+      "id": "rta-intercity-dec2026",
+      "name": "Dubai RTA – E100, E101, E201, E303, E400, E700",
+      "info": "https://www.rta.ae/wps/portal/rta/ae/public-transport/timetable",
+      "file": "rta-intercity-dec2026.json",
+      "replaces": "dubai",
+      "trips": 1557,
+      "today": 531,
+      "note": "Pravidelné jízdní řády obou směrů, časové vzory Moovit/RTA, ověřeno 28.12.2026. Sváteční změny nejsou potvrzeny. E100 Abu Dhabi: https://moovitapp.com/index/en/public_transit-time-e100-Dubai_Abu_Dhabi-3824-3782452-300730472-9925750-0; E100 Dubai Al Ghubaiba: https://moovitapp.com/index/en/public_transit-time-e100-Dubai_Abu_Dhabi-3824-3782452-300730472-9925899-0; E201 Dubai Al Ghubaiba: https://moovitapp.com/index/en/public_transit-time-e201-Dubai_Abu_Dhabi-3824-3782452-300730475-9925773-0; E201 Al Ain: https://moovitapp.com/index/en/public_transit-time-e201-Dubai_Abu_Dhabi-3824-3782452-300730475-9925720-0; E101 Ibn Battuta Bus Station: https://moovitapp.com/index/en/public_transit-time-e101-Dubai_Abu_Dhabi-3824-3782452-300730473-9926037-0; E101 Abu Dhabi: https://moovitapp.com/index/en/public_transit-time-e101-Dubai_Abu_Dhabi-3824-3782452-300730473-9926036-0; E700 Al Fujairah: https://moovitapp.com/index/en/public_transit-time-e700-Dubai_Abu_Dhabi-3824-3782452-300730483-9925901-0; E400 Ajman: https://moovitapp.com/index/en/public_transit-time-e400-Dubai_Abu_Dhabi-3824-3782452-300730481-9925775-0; E303 Dubai Union Bus Station: https://moovitapp.com/index/en/public_transit-time-e303-Dubai_Abu_Dhabi-3824-3782452-300730476-9925721-0; E400 Dubai Union Bus Station: https://moovitapp.com/index/en/public_transit-time-e400-Dubai_Abu_Dhabi-3824-3782452-300730481-9925942-0; E303 Sharjah Al Jubail Bus Station: https://moovitapp.com/index/en/public_transit-time-e303-Dubai_Abu_Dhabi-3824-3782452-300730476-9925900-0; E700 Etisalat Bus Station: https://moovitapp.com/index/en/public_transit-time-e700-Dubai_Abu_Dhabi-3824-3782452-300730483-9925902-0",
+      "detailNote": "Poloha dle jízdního řádu mezi vybranými zastávkami; ne GPS. Al Qattara, Dhaid a Masafi mají přibližné souřadnice."
+    },
+    {
+      "license": "Publikované časy spojů; zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "march31": 0,
+      "format": "json",
+      "snapshot": true,
+      "id": "oman-uae-crossborder-dec2026",
+      "name": "Mwasalat 203 a Al Khanjry – Omán–SAE",
+      "info": "https://mwasalat.om/",
+      "file": "oman-uae-crossborder-dec2026.json",
+      "trips": 12,
+      "today": 12,
+      "note": "Převzaty již ověřené výřezy z radaru Ománu (Muscat/Sohar–Sharjah a Muscat–Dubai).",
+      "detailNote": "Datované časy koncových zastávek; mezilehlá poloha je odhadem, nikoli GPS."
     }
   ],
   "qa": [
