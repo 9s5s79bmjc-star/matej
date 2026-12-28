@@ -1,0 +1,38 @@
+name: Refresh South America public timetables
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '42 5 * * *'
+  push:
+    paths:
+      - '.github/workflows/refresh-south-america.yml'
+      - 'scripts/refresh-south-america.py'
+      - 'scripts/cache-south-america-gtfs.py'
+      - 'south-america-data/route-sources.json'
+permissions:
+  contents: write
+concurrency:
+  group: south-america-public-schedules
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and validate official GTFS
+        run: python3 scripts/cache-south-america-gtfs.py
+      - name: Read public dated reservation schedules if permitted
+        run: |
+          python3 -m pip install beautifulsoup4
+          python3 scripts/refresh-south-america.py
+      - name: Commit only changed valid schedules
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add published-radar-data/chile.json published-radar-data/brazilie.json published-radar-data/uruguay.json published-radar-data/paraguay.json public-extra-gtfs
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh public South America transport schedules"
+          git pull --rebase origin main
+          git push origin HEAD:main
