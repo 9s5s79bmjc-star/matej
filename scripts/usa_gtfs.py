@@ -102,6 +102,9 @@ for r in catalog:
         if is_vp and is_tu:entry['url']=prod;entry['updates']=prod
 # Publisher endpoints for nationwide feeds, including Greyhound in the combined Flix feed.
 extras=[
+ ('us-northwestern-stage','Northwestern Stage Lines','https://maps.tds.ai/download-feed/gtfs-northwestern','https://www.transit.land/data/feeds/f-northwestern~stagelines~or',True),
+ ('us-barons-bus','Barons Bus Lines','https://gtfs.transitportal.org/CurrentGTFS/Barons%20Bus%20Lines/BaronsBusLines.zip','https://www.transit.land/data/feeds/f-d-baronsbuslines',True),
+ ('us-cj-bus','C&J Bus Lines','https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/13306/gtfs.zip','https://www.transit.land/data/feeds/f-jalbertleasinginc~nh~us',True),
  ('mdb-11','Amtrak','https://content.amtrak.com/content/gtfs/GTFS.zip','https://www.amtrak.com/',True),
  ('us-flix-greyhound','FlixBus / Greyhound','https://gtfs.gis.flix.tech/gtfs_generic_us.zip','https://www.transit.land/data/feeds/f-9-flixbus',True),
  ('mdb-1126','Brightline Trains','https://feed.gobrightline.com/bl_gtfs.zip','https://www.transit.land/data/feeds/f-brightline~trails',True),
