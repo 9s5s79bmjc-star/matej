@@ -25,38 +25,49 @@ function list(found,label='Dříve zveřejněné rezervační nabídky'){
  let sorted=[...new Map(found.map(r=>[key(r),r])).values()].sort((a,b)=>a.departureEpoch-b.departureEpoch);
  return '<p><b>'+esc(label)+'</b></p>'+sorted.slice(0,16).map(item).join('')+(sorted.length>16?'<small>Další nabídky na stránce prodejce.</small>':'')+'<p class="muted">Jde o datované nabídky, nikoli živou kontrolu volných míst, třídy či ceny.</p>'
 }
-function searchOptions(op,d,p,r){
- if(!catalog||!d||!p||!['rail','bus'].includes(r[2]))return '';
+const https=u=>{try{let x=new URL(u);return x.protocol==='https:'?x.href:null}catch{return null}};
+function bookingSearch(op,from,to,date,mode){
+ const query=[op,from,to,date,mode==='rail'?'train tickets':mode==='ferry'?'ferry tickets':'bus tickets'].filter(Boolean).join(' ');
+ if(!query.trim())return '';
+ const u='https://www.google.com/search?q='+encodeURIComponent(query);
+ const official=connections?.operators?.find(o=>opkey(o.name)===opkey(op))?.urls?.map(https).find(Boolean);
+ return '<p><b>Jízdné / rezervace:</b> <a href="'+esc(u)+'" target="_blank" rel="noopener">Vyhledat '+esc(op||'spoj')+' · '+esc(date||'aktuální den')+'</a>'+(official?' · <a href="'+esc(official)+'" target="_blank" rel="noopener">Web dopravce</a>':'')+'<br><small>'+esc([from,to].filter(Boolean).join(' → '))+' · Vyhledávací odkaz, nikoli potvrzená rezervace. U MHD se místa zpravidla nerezervují.</small></p>';
+}
+function searchOptions(op,d,p,r,date){
+ if(!d||!p||!r||!p[2]?.length)return '';
  const st=d.stops[p[2][0][0]],en=d.stops[p[2].at(-1)[0]];if(!st||!en)return '';
- const distance=Math.hypot((st[1]-en[1])*111,(st[2]-en[2])*111*Math.cos((st[1]+en[1])*Math.PI/360));
- if(distance<(r[2]==='bus'?35:15))return '';
- let match=catalog.routes.filter(x=>x.kind===r[2]&&nearby(st,catalog.places[x.a])&&nearby(en,catalog.places[x.b])).sort((a,b)=>a.priority-b.priority);
- let html='',q=match.find(x=>x.priority===1&&x.urls.some(safe));
- if(q){let a=catalog.places[q.a],b=catalog.places[q.b],u=q.urls.find(safe);html='<p><b>Vyhledat spoj v prodeji:</b> <a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(a[0])+' → '+esc(b[0])+'</a><br><small>Odkaz na vyhledávání, dostupnost konkrétního spoje není ověřena.</small></p>'}
- if(!html&&connections){let k=opkey(op);
+ let html='',from=st[0],to=en[0];
+ if(catalog&&['rail','bus'].includes(r[2])){
+  let match=catalog.routes.filter(x=>x.kind===r[2]&&nearby(st,catalog.places[x.a])&&nearby(en,catalog.places[x.b])).sort((a,b)=>a.priority-b.priority);
+  let q=match.find(x=>x.priority===1&&x.urls.some(safe));
+  if(q){let a=catalog.places[q.a],b=catalog.places[q.b],u=q.urls.find(safe);html='<p><b>Vyhledat trasu u prodejce:</b> <a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(a[0])+' → '+esc(b[0])+'</a><br><small>Prodej a volná místa neověřeny.</small></p>'}
+ }
+ if(connections){let k=opkey(op);
   const candidates=connections.journeys.filter(j=>opkey(j[0])===k&&j[1]===r[2]);
-  for(let j of candidates){let a=j[2].find(i=>connections.places[i]&&nearby(st,connections.places[i])),b=[...j[2]].reverse().find(i=>connections.places[i]&&nearby(en,connections.places[i]));if(!a||!b||a===b||j[2].indexOf(a)>=j[2].lastIndexOf(b))continue;
-    let u;try{u=new URL(j[3]);if(u.protocol!=='https:')u=null}catch{u=null}
-    if(u)html='<p><b>Oficiální vyhledávání / jízdné:</b> <a href="'+esc(u.href)+'" target="_blank" rel="noopener">'+esc(op)+'</a><br><small>'+esc(connections.places[a][0])+' → '+esc(connections.places[b][0])+' · dle veřejného JŘ, prodej a volná místa neověřeny.</small></p>';
-    break;
+  for(let j of candidates){let a=j[2].find(i=>connections.places[i]&&nearby(st,connections.places[i])),b=[...j[2]].reverse().find(i=>connections.places[i]&&nearby(en,connections.places[i]));
+   if(!a||!b||a===b||j[2].indexOf(a)>=j[2].lastIndexOf(b))continue;
+   from=connections.places[a][0];to=connections.places[b][0];let u=https(j[3]);
+   if(u)html+='<p><a href="'+esc(u)+'" target="_blank" rel="noopener">Zdroj dopravce / jízdné</a></p>';break;
   }
  }
- return html
+ return html+bookingSearch(op,from,to,date,r[2]);
 }
 function matchSchedule(op,d,p,start,sec,r){
- if(!catalog||!p||!d)return '';
+ if(!p||!d)return '';
  let k=opkey(op),base=Date.now()/1000+start-sec;
  const ss=p[2].map(x=>({stop:d.stops[x[0]],a:base+x[1],b:base+x[2]}));
- return searchOptions(op,d,p,r)+list(rows.filter(x=>{if(opkey(x.operator)!==k)return false;let q=rmap.get(x.route),a=catalog.places[q.a],b=catalog.places[q.b];if(q.kind!==r[2])return false;
+ let date;try{date=new Intl.DateTimeFormat('sv-SE',{timeZone:d.stops[p[2][0][0]]?.[5]||d.tz||d.timezone||'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date((base+p[2][0][2])*1000))}catch{date=new Date(base*1000).toISOString().slice(0,10)}
+ return searchOptions(op,d,p,r,date)+list(rows.filter(x=>{if(opkey(x.operator)!==k)return false;let q=rmap.get(x.route),a=catalog.places[q.a],b=catalog.places[q.b];if(q.kind!==r[2])return false;
  let i=ss.findIndex(z=>z.stop&&nearby(z.stop,a)&&Math.abs(z.b-x.departureEpoch)<=600);
  return i>=0&&ss.slice(i+1).some(z=>z.stop&&nearby(z.stop,b)&&Math.abs(z.a-x.arrivalEpoch)<=600)}));
 }
 function matchLive(v){
- if(!catalog||!v.stations?.length)return '';
+ const stations=v.stations||[];const first=stations[0],last=stations.at(-1),raw=first?.schDep||first?.schArr||Date.now(),d=new Date(typeof raw==='number'&&raw<1e12?raw*1000:raw);const day=Number.isFinite(d.getTime())?d.toISOString().slice(0,10):'';const links=bookingSearch(v.operator,first?.name||v.head||v.route,last?.name,day,v.mode);
+ if(!catalog||!stations.length)return links;
  let k=opkey(v.operator);
  const date=x=>{let n=typeof x==='number'?x:Date.parse(x)/1000;return Number.isFinite(n)?(n>1e12?n/1000:n):null};
  let ss=v.stations.map(s=>({a:date(s.schArr||s.schDep),b:date(s.schDep||s.schArr),name:norm(s.name||s.code)}));
- return list(rows.filter(r=>{if(opkey(r.operator)!==k)return false;let q=rmap.get(r.route);if(q.kind!==v.mode)return false;
+ return links+list(rows.filter(r=>{if(opkey(r.operator)!==k)return false;let q=rmap.get(r.route);if(q.kind!==v.mode)return false;
  let a=catalog.places[q.a],b=catalog.places[q.b];let i=ss.findIndex(z=>Math.abs((z.b??0)-r.departureEpoch)<=600&&(z.name.includes(norm(a[5]))||z.name.includes(norm(r.from))||norm(r.from).includes(z.name)));
  return i>=0&&ss.slice(i+1).some(z=>Math.abs((z.a??0)-r.arrivalEpoch)<=600&&(z.name.includes(norm(b[5]))||z.name.includes(norm(r.to))||norm(r.to).includes(z.name)))}));
 }

@@ -1,6 +1,9 @@
 name: USA public reservation itineraries
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ['USA nationwide public transit catalog']
+    types: [completed]
   push:
     paths:
       - '.github/workflows/usa-bookings.yml'
@@ -17,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
