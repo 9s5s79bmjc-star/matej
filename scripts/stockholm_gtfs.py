@@ -8,7 +8,9 @@ from zoneinfo import ZoneInfo
 from collections import defaultdict
 
 TODAY = datetime.now(ZoneInfo("Europe/Stockholm")).date()
-DAYS = [(TODAY + timedelta(days=i)).strftime("%Y%m%d") for i in range(-1,4)]
+DAYS = [(TODAY + timedelta(days=i)).strftime("%Y%m%d") for i in range(-1,101)]
+DAYS_SET=set(DAYS)
+WEEKDAY={d:datetime.strptime(d,"%Y%m%d").strftime("%A").lower() for d in DAYS}
 ROOT = Path("stockholm-data")
 ROOT.mkdir(exist_ok=True)
 HEADERS = {"User-Agent": "StockholmRadar/1.0 (github.com/9s5s79bmjc-star/matej)"}
@@ -28,17 +30,20 @@ def gzip_json(path, obj):
     tmp=path.with_suffix(".tmp")
     with gzip.open(tmp,"wt",encoding="utf-8",compresslevel=6) as f:
         json.dump(obj,f,ensure_ascii=False,separators=(",",":"))
+    if tmp.stat().st_size>=95_000_000:
+        tmp.unlink()
+        return False
     tmp.replace(path)
+    return True
 def make(z, url, archive_date):
     services=defaultdict(set)
     for x in rows(z,"calendar.txt"):
         for day in DAYS:
-            d=datetime.strptime(day,"%Y%m%d")
-            if x["start_date"]<=day<=x["end_date"] and x.get(d.strftime("%A").lower())=="1":
+            if x["start_date"]<=day<=x["end_date"] and x.get(WEEKDAY[day])=="1":
                 services[x["service_id"]].add(day)
     for x in rows(z,"calendar_dates.txt"):
         day=x["date"]
-        if day not in DAYS: continue
+        if day not in DAYS_SET: continue
         if x["exception_type"]=="1": services[x["service_id"]].add(day)
         elif x["exception_type"]=="2": services[x["service_id"]].discard(day)
     agencies={x.get("agency_id",""): [x.get("agency_name",""),x.get("agency_url","")] for x in rows(z,"agency.txt")}
@@ -82,7 +87,7 @@ def make(z, url, archive_date):
         out.append([k,r,n,h,d,ss])
     if not out or not any(DAYS[1] in t[4] for t in out):
         raise ValueError("archive has no valid Stockholm service for today")
-    return {"source":url,"archive":archive_date,"dates":DAYS,"generated":datetime.now(ZoneInfo("UTC")).isoformat(),
+    return {"source":url,"archive":archive_date,"dates":sorted({d for t in out for d in t[4]}),"generated":datetime.now(ZoneInfo("UTC")).isoformat(),
             "stops":{s:stops[s] for s in used_stops},"routes":{r:routes[r] for r in used_routes},"trips":out}
 def get_sites():
     u="https://transport.integration.sl.se/v1/sites?expand=true"
@@ -103,7 +108,29 @@ for offset in range(1,9):
                 while chunk:=f.read(1024*1024): temp.write(chunk)
             temp.seek(0)
             with zipfile.ZipFile(temp) as z: data=make(z,url,d.isoformat())
-        gzip_json(ROOT/"timetable.json.gz",data)
+        def coverage(items):
+            counts=defaultdict(int)
+            march_rows=0
+            for t in items:
+                for day in t[4]: counts[day]+=1
+                march_rows+=any(day.startswith("202703") for day in t[4])
+            return {"active_dates":sorted(counts),"active_through":max(counts,default=None),
+                    "march_trip_records":march_rows,"march_departures":sum(n for day,n in counts.items() if day.startswith("202703")),
+                    "trip_records":len(items),"departures_by_day":dict(sorted(counts.items()))}
+        full=coverage(data["trips"])
+        cache=full
+        if not gzip_json(ROOT/"timetable.json.gz",data):
+            near=set(DAYS[:5])
+            data["trips"]=[[ *t[:4],[day for day in t[4] if day in near],t[5]] for t in data["trips"] if near.intersection(t[4])]
+            cache=coverage(data["trips"])
+            data["dates"]=cache["active_dates"]
+            if not data["trips"] or not gzip_json(ROOT/"timetable.json.gz",data):
+                raise ValueError("Cache too large; prior cache retained")
+        meta={"generated":data["generated"],"requested_through":DAYS[-1],"source":url,"source_calendar":full,"radar_cache":cache}
+        tmp=ROOT/"calendar-coverage.json.tmp"
+        tmp.write_text(json.dumps(meta,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+        tmp.replace(ROOT/"calendar-coverage.json")
+        print("GTFS calendar",full["active_through"],full["march_trip_records"],"March trip records; cache",cache["active_through"],cache["march_trip_records"])
         print(f"Saved {len(data['trips'])} actual GTFS trips, {len(data['stops'])} stops, {len(data['routes'])} routes from {url}")
         break
     except Exception as e: print(url,repr(e))

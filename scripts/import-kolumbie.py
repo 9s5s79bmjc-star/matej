@@ -5,6 +5,8 @@ from zoneinfo import ZoneInfo
 today=dt.datetime.now(ZoneInfo('America/Bogota')).date()
 days=[today+dt.timedelta(days=i) for i in range(-1,101)]
 keys=[d.strftime('%Y%m%d') for d in days]
+keyset=set(keys)
+weekdays=[d.strftime('%A').lower() for d in days]
 import re
 def request(url,timeout=90):
     return urllib.request.urlopen(urllib.request.Request(url,headers={'User-Agent':'Matej public transit radar (GTFS cache)'}),timeout=timeout)
@@ -48,10 +50,10 @@ def sec(t):
     h,m,s=map(int,t.split(':'));return h*3600+m*60+s
 services=defaultdict(set)
 for x in rows('calendar.txt'):
-    for day,key in zip(days,keys):
-        if x['start_date']<=key<=x['end_date'] and x.get(day.strftime('%A').lower())=='1': services[x['service_id']].add(key)
+    for weekday,key in zip(weekdays,keys):
+        if x['start_date']<=key<=x['end_date'] and x.get(weekday)=='1': services[x['service_id']].add(key)
 for x in rows('calendar_dates.txt'):
-    if x['date'] not in keys:continue
+    if x['date'] not in keyset:continue
     if x['exception_type']=='1':services[x['service_id']].add(x['date'])
     else:services[x['service_id']].discard(x['date'])
 agency={x.get('agency_id',''):[x.get('agency_name',''),''] for x in rows('agency.txt')}
@@ -100,8 +102,35 @@ for k,fs in freqs.items():
             trips[('freq:' if fr.get('exact_times')!='1' else 'fixed:')+k+':'+str(n)]=[*t[:4],st]
 rules={x['booking_rule_id']:x for x in rows('booking_rules.txt') if x.get('booking_rule_id')}
 assert trips and stops and routes, 'Empty data; retain previous cache'
-active_dates=sorted({d for t in trips.values() for d in t[3]})
+# Keep real service dates, including calendar exceptions. Never extend a source calendar artificially.
 os.makedirs('kolumbie-data',exist_ok=True)
-with gzip.open('kolumbie-data/timetable.json.gz','wt',encoding='utf-8',compresslevel=6) as f:json.dump({'dates':active_dates,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'stops':stops,'routes':routes,'trips':[[k,*v] for k,v in trips.items()],'booking':rules},f,ensure_ascii=False,separators=(',',':'))
-print('GTFS:',len(trips),'trips',len(stops),'stops',len(routes),'lines',len(rules),'booking rules; bytes:',os.path.getsize('kolumbie-data/timetable.json.gz'))
-assert os.path.getsize('kolumbie-data/timetable.json.gz')<95_000_000
+generated=dt.datetime.now(dt.timezone.utc).isoformat()
+def coverage(items):
+    counts=defaultdict(int)
+    march_rows=0
+    for v in items.values():
+        for d in v[3]: counts[d]+=1
+        march_rows+=any(d.startswith('202703') for d in v[3])
+    return {'active_dates':sorted(counts), 'active_through':max(counts,default=None),
+            'march_trip_records':march_rows,'march_departures':sum(n for d,n in counts.items() if d.startswith('202703')),
+            'trip_records':len(items),'departures_by_day':dict(sorted(counts.items()))}
+full=coverage(trips)
+path='kolumbie-data/timetable.json.gz'
+tmp=path+'.tmp'
+def write_cache(items,stats):
+    with gzip.open(tmp,'wt',encoding='utf-8',compresslevel=6) as f:
+        json.dump({'dates':stats['active_dates'],'generated':generated,'stops':stops,'routes':routes,'trips':[[k,*v] for k,v in items.items()],'booking':rules},f,ensure_ascii=False,separators=(',',':'))
+write_cache(trips,full)
+cache=full
+if os.path.getsize(tmp)>=95_000_000:
+    near=set(keys[:5])
+    short={k:[*v[:3],[d for d in v[3] if d in near],v[4]] for k,v in trips.items() if near.intersection(v[3])}
+    cache=coverage(short)
+    assert short, 'No usable near-term timetable'
+    write_cache(short,cache)
+assert os.path.getsize(tmp)<95_000_000, 'Cache too large; retain previous version'
+os.replace(tmp,path)
+meta={'generated':generated,'requested_through':keys[-1],'source':url,'source_calendar':full,'radar_cache':cache}
+with open('kolumbie-data/calendar-coverage.json.tmp','w',encoding='utf-8') as f:json.dump(meta,f,ensure_ascii=False,separators=(',',':'))
+os.replace('kolumbie-data/calendar-coverage.json.tmp','kolumbie-data/calendar-coverage.json')
+print('GTFS calendar:',full['active_through'],full['march_trip_records'],'March trip records; cache:',cache['active_through'],cache['march_trip_records'],'March trip records; bytes:',os.path.getsize(path))
