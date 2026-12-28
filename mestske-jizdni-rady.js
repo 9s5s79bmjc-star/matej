@@ -81,7 +81,7 @@ function board(refs,at){
  for(const {f,d,i} of refs){let c=clock(d.tz),pats=new Map();
  for(let p=0;p<d.patterns.length;p++){const seq=d.patterns[p][2],rows=seq.filter(s=>s[0]===i);if(rows.length)pats.set(p,rows)}
  for(const dep of d.departures){const [pid,start,mask,trip]=dep,rows=pats.get(pid);if(!rows)continue;const p=d.patterns[pid],r=d.routes[p[0]],op=nameOf(f,r);
- for(const [di,sec,offset] of occurrences(d,c)){if(!(hasDay(mask,di)))continue;for(const s of rows){let isFirst=p[2][0]===s,isLast=p[2].at(-1)===s;let arr=isFirst?null:start+s[1],dep=isLast?null:start+s[2];let t=Math.min(...[arr,dep].filter(v=>v!==null&&v>=sec-30).map(v=>v-sec));if(t< -30||t>12*3600)continue;let tm=(arr===null?'—':h(arr))+' / '+(dep===null?'—':h(dep)),key=[isRivieraRail(op,r)?'riviera-ter':norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,d,start,date:d.dates[di],f})}}}
+ for(const [di,sec,offset] of occurrences(d,c)){if(!(hasDay(mask,di)))continue;for(const s of rows){let isFirst=p[2][0]===s,isLast=p[2].at(-1)===s;let arr=isFirst?null:start+s[1],dep=isLast?null:start+s[2];let t=Math.min(...[arr,dep].filter(v=>v!==null&&v>=sec-30).map(v=>v-sec));if(t< -30||t>12*3600)continue;let tm=(arr===null?'—':h(arr))+' / '+(dep===null?'—':h(dep)),key=[isRivieraRail(op,r)?'riviera-ter':canonical(op)==='tper'?'tper':norm(op),canonical(op)==='tper'?String(r[0]).trim().toUpperCase():norm(r[0]),canonical(op)==='tper'?d.stops[p[2].at(-1)[0]].slice(1,3).map(v=>v.toFixed(3)).join(','):norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,d,start,date:d.dates[di],f})}}}
  }
  out.sort((a,b)=>a.t-b.t);
  cfg.panel('<h2>'+esc(title)+'</h2><p>Nejbližší příjezdy a odjezdy dle JŘ · místní čas · zpoždění neznámé</p><table><thead><tr><th>Příj. / odj.</th><th>Linka / směr</th><th>Nást.</th></tr></thead><tbody>'+out.slice(0,50).map((x,i)=>'<tr data-trip="'+i+'" tabindex="0" role="button"><td>'+x.tm+'</td><td>'+esc(x.r[0]+' · '+(x.p[1]||x.r[1]||x.op))+'<br><small>'+esc(x.op)+'</small></td><td>'+esc(x.platform||'—')+'</td></tr>').join('')+'</tbody></table>'+(out.length?'':'<p>Žádný další odjezd v dostupných datech.</p>'),at);bindRows(out.slice(0,50),at,false)
@@ -133,25 +133,47 @@ function paintReservations(b,zoom){
 }
 
 const valid=(s)=>Array.isArray(s)&&Number.isFinite(s[1])&&Number.isFinite(s[2])&&Math.abs(s[1])<=90&&Math.abs(s[2])<=180;
-function position(d,p,start,sec){
+// Reuse a published TPER path only when the exact line and full ordered stop coordinates match,
+// and the official feed has only one geometry for that stop sequence.
+let tperShapeFeed=null,tperShapeIndex=new Map(),tperShapeMatches=new WeakMap();
+function tperShapeKey(d,p){return String(d.routes[p[0]]?.[0]||'').trim().toUpperCase()+'|'+p[2].map(q=>{const s=d.stops[q[0]];return s&&valid(s)?s[1].toFixed(4)+','+s[2].toFixed(4):'?' }).join(';')}
+function borrowedTperShape(f,d,p){
+ if(window.CITY.key!=='bologna'||f.id!=='mdb-3785'||p[3]>=0)return null;
+ const primary=cache.get('city-tper');if(!primary)return null;
+ if(primary!==tperShapeFeed){
+  tperShapeFeed=primary;tperShapeIndex=new Map();tperShapeMatches=new WeakMap();
+  for(const a of primary.patterns){
+   if(a[3]<0||!primary.shapes?.[a[3]]||a[4]?.length!==a[2].length)continue;
+   const k=tperShapeKey(primary,a);if(k.includes('?'))continue;
+   if(!tperShapeIndex.has(k))tperShapeIndex.set(k,a);
+   else {const old=tperShapeIndex.get(k);if(old&&old[3]!==a[3])tperShapeIndex.set(k,null)}
+  }
+ }
+ if(tperShapeMatches.has(p))return tperShapeMatches.get(p);
+ const a=tperShapeIndex.get(tperShapeKey(d,p));const match=a?{geo:primary.shapes[a[3]],projections:a[4]}:null;
+ tperShapeMatches.set(p,match);return match;
+}
+function position(d,p,start,sec,borrowed=null){
  const seq=p?.[2];if(!Array.isArray(seq)||seq.length<2)return null;
  const first=seq[0],last=seq.at(-1),elapsed=sec-start;
  if(!Number.isFinite(elapsed)||elapsed<first[2]||elapsed>=last[1]||last[1]<=first[2])return null;
- const geo=d.shapes?.[p[3]],projections=p[4];
+ const geo=borrowed?.geo||d.shapes?.[p[3]],projections=borrowed?.projections||p[4];
  function pointAt(target){if(!Array.isArray(geo)||geo.length<3)return null;let lo=0,hi=geo.length-1;target=Math.max(0,Math.min(geo[hi][2],target));while(hi-lo>1){let m=(lo+hi)>>1;if(geo[m][2]<=target)lo=m;else hi=m}const a=geo[lo],b=geo[hi],f=b[2]>a[2]?(target-a[2])/(b[2]-a[2]):0;return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
  for(let i=0;i<seq.length-1;i++){
   const a=seq[i],z=seq[i+1],st=d.stops[a[0]],e=d.stops[z[0]];
   if(!valid(st)||!valid(e))continue;
   if(elapsed>=a[1]&&elapsed<=a[2])return {lat:st[1],lon:st[2],quality:'Plánovaný pobyt v zastávce podle jízdního řádu; bez GPS.'};
   if(elapsed>=a[2]&&elapsed<z[1]&&z[1]>a[2]){
-   if(Array.isArray(projections)&&projections.length===seq.length&&projections[i+1]>=projections[i]){const k=(elapsed-a[2])/(z[1]-a[2]),pt=pointAt(projections[i]+(projections[i+1]-projections[i])*k);if(pt)return {lat:pt[0],lon:pt[1],quality:'Odhad podle JŘ a ověřené publikované geometrie GTFS; nikoli GPS.'}}
+   if(Array.isArray(projections)&&projections.length===seq.length&&projections[i+1]>=projections[i]){const k=(elapsed-a[2])/(z[1]-a[2]),pt=pointAt(projections[i]+(projections[i+1]-projections[i])*k);if(pt)return {lat:pt[0],lon:pt[1],quality:borrowed?'Odhad podle JŘ a zveřejněné trasy se shodnou linkou a zastávkami TPER; nikoli GPS.':'Odhad podle JŘ a ověřené publikované geometrie GTFS; nikoli GPS.'}}
+   // Bologna: a straight chord can cross buildings. Use the last published stop if route geometry is unavailable.
+   if(window.CITY.key==='bologna')return {lat:st[1],lon:st[2],lastStop:true,quality:'Poslední plánovaná zastávka podle JŘ. Průběh trasy ani GPS nejsou dostupné; tečka neukazuje aktuální přesnou polohu.'};
    const f=(elapsed-a[2])/(z[1]-a[2]);return {lat:st[1]+(e[1]-st[1])*f,lon:st[2]+(e[2]-st[2])*f,quality:'Přímkový odhad mezi zastávkami podle JŘ; skutečná trasa ani GPS nejsou dostupné.'};
   }
  }
  return null;
 }
 function modeGroup(r){return cfg.colors[r[2]]?r[2]:'unknown'}
-function canonical(op){let n=norm(op);for(const x of ['trenitalia','trenord','italo','flixbus','blablacar','marinobus','itabus','actv','toremar'])if(n.includes(x))return x;return n}
+function canonical(op){let n=norm(op);if(window.CITY.key==='bologna'&&(/tper|trasportopasseggeriemiliaromagna/.test(n)))return 'tper';for(const x of ['trenitalia','trenord','italo','flixbus','blablacar','marinobus','itabus','actv','toremar'])if(n.includes(x))return x;return n}
 function showTrip(x,at,reservation=false,quality=''){
  const {d,p,r,start,date}=x;if(!d||!p||!r)return;
  const seq=p[2],origin=d.stops[seq[0][0]],dest=d.stops[seq.at(-1)[0]],op=x.op||x.operator||r[3]||'';
@@ -177,15 +199,18 @@ function paintEstimates(b,zoom){
    if(trip&&gps.has(canonical(op)+'|'+String(trip)))continue;
    for(const [dateIndex,sec] of active){
     if(!(hasDay(mask,dateIndex)))continue;
-    const q=position(d,p,start,sec);if(!q||!b.contains([q.lat,q.lon]))continue;
-    const date=d.dates[dateIndex],a=d.stops[p[2][0][0]],z=d.stops[p[2].at(-1)[0]];
-    const dedup=[isRivieraRail(op,r)?'riviera-ter|'+r[0]:canonical(op),mode,date,start+p[2][0][2],start+p[2].at(-1)[1],a?.[1]?.toFixed(3),a?.[2]?.toFixed(3),z?.[1]?.toFixed(3),z?.[2]?.toFixed(3)].join('|');
-    if(seen.has(dedup))continue;seen.add(dedup);
+    const q=position(d,p,start,sec,borrowedTperShape(f,d,p));if(!q)continue;
+    const date=d.dates[dateIndex],a=d.stops[p[2][0][0]],z=d.stops[p[2].at(-1)[0]],isTper=canonical(op)==='tper';
+    const dedup=[isRivieraRail(op,r)?'riviera-ter|'+r[0]:isTper?'tper|'+String(r[0]).trim().toUpperCase():canonical(op),mode,date,start+p[2][0][2],start+p[2].at(-1)[1],a?.[1]?.toFixed(3),a?.[2]?.toFixed(3),z?.[1]?.toFixed(3),z?.[2]?.toFixed(3)].join('|');
+    // Official city-tper is loaded before the mirror. Suppress matching mirror even if the primary estimate is outside the viewport.
+    if(isTper){if(seen.has(dedup))continue;seen.add(dedup)}
+    if(!b.contains([q.lat,q.lon]))continue;
+    if(!isTper){if(seen.has(dedup))continue;seen.add(dedup)}
     const key=[f.id,di,date].join('|');keep.add(key);let m=markers.get(key);
     const nightRail=mode==='rail'&&(/nightjet|euronight|intercity notte|intercit[eé]s? de nuit|\bNJ\b|\bEN\b/i.test([r[0],r[1],op].join(' '))||p[2].some(s=>/intercit[eé]s? de nuit/i.test(d.stops[s[0]]?.[4]||'')));
     const col=nightRail?'#5c2d91':nightBus(f,r)?'#273477':cfg.colors[mode]||cfg.colors.unknown;
     if(!m){m=L.circleMarker([q.lat,q.lon],{renderer,pane:'scheduled',interactive:false,bubblingMouseEvents:false,radius:zoom>=11?7.5:6,color:col,dashArray:'2 2',weight:1.6,fillColor:col,fillOpacity:.48}).addTo(layer);cfg.registerTap(m,'estimate',at=>showTrip(m.record,at,m.reservation,m.quality));markers.set(key,m)}
-    m.record={d,p,r,start,date,op,f};m.reservation=reservation;m.quality=q.quality+(reservation?' Rezervační spoj: skutečná poloha neověřená.':'');m.setLatLng([q.lat,q.lon]);m.setRadius(zoom>=11?7.5:6);
+    m.record={d,p,r,start,date,op,f};m.reservation=reservation;m.quality=q.quality+(reservation?' Rezervační spoj: skutečná poloha neověřená.':'');m.setLatLng([q.lat,q.lon]);m.setRadius(zoom>=11?7.5:6);if(window.CITY.key==='bologna')m.setStyle({dashArray:q.lastStop?'1 3':'2 2',fillOpacity:q.lastStop ? 0.18 : 0.48});
    }
   }
  }

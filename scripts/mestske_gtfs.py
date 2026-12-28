@@ -170,7 +170,7 @@ def convert_zip(f,z):
                 if scale<=0:continue
                 coords=[(lon*scale,lat*110540) for lat,lon in pts]
                 if any(math.hypot(b[0]-a[0],b[1]-a[1])>15000 for a,b in zip(coords,coords[1:])):continue
-                line=LineString(coords).simplify(20,preserve_topology=False)
+                line=LineString(coords).simplify(4 if f['id']=='city-tper' else 20,preserve_topology=False)
                 if line.length<=0 or len(line.coords)<3:continue
                 shape_lines[sid]=(line,scale)
             except Exception:continue
