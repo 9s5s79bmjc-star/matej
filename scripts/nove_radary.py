@@ -1,7 +1,7 @@
 """Import verified public GTFS schedules, not live locations.
 Each source retains its original license; JSON is an adapted subset.
 Never extend a source calendar. No credentials or paid services."""
-import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, gzip, concurrent.futures, collections, re, hashlib, sys
+import csv, io, json, zipfile, urllib.request, urllib.parse, datetime as dt, pathlib, gzip, concurrent.futures, collections, re, hashlib, sys, tempfile
 from zoneinfo import ZoneInfo
 ROOT=pathlib.Path("nove-radary")
 CFG=json.loads((ROOT/"sources.json").read_text())
@@ -24,17 +24,24 @@ def import_one(code,cfg,source):
     first,latest=None,None
     try:
         req=urllib.request.Request(url,headers={"User-Agent":"Matej public timetable radar (https://github.com/9s5s79bmjc-star/matej)"})
-        with urllib.request.urlopen(req,timeout=60) as r:
+        data=tempfile.SpooledTemporaryFile(max_size=10_000_000)
+        digest=hashlib.sha256();size=0;limit=cfg.get("maxZip",110_000_000)
+        with urllib.request.urlopen(req,timeout=90) as r:
             modified=r.headers.get("Last-Modified")
-            data=r.read(110_000_001)
-        if len(data)>110_000_000:raise ValueError("ZIP přesahuje 110 MB")
-        sha=hashlib.sha256(data).hexdigest()
+            while True:
+                block=r.read(1024*1024)
+                if not block:break
+                size+=len(block)
+                if size>limit:raise ValueError("ZIP přesahuje bezpečný limit")
+                data.write(block);digest.update(block)
+        data.seek(0)
+        sha=digest.hexdigest()
         if meta.exists() and file.exists():
             old=json.loads(meta.read_text())
             if old.get("sha256")==sha and old.get("status")=="ok":return old
-        with zipfile.ZipFile(io.BytesIO(data)) as z:
+        with zipfile.ZipFile(data) as z:
             names={n.rsplit("/",1)[-1]:n for n in z.namelist() if not n.endswith("/")}
-            if sum(i.file_size for i in z.infolist())>1_300_000_000:raise ValueError("Rozbalený GTFS přesahuje limit")
+            if sum(i.file_size for i in z.infolist() if i.filename.rsplit("/",1)[-1] in {"agency.txt","stops.txt","routes.txt","trips.txt","stop_times.txt","calendar.txt","calendar_dates.txt","frequencies.txt","translations.txt"})>cfg.get("maxExtract",1_300_000_000):raise ValueError("Rozbalené požadované GTFS tabulky přesahují limit")
             def rows(n):
                 if n+".txt" in names:
                     with z.open(names[n+".txt"]) as f:
@@ -72,19 +79,23 @@ def import_one(code,cfg,source):
                 if b<a:continue
                 first=min(first,a) if first else a;latest=max(latest,b) if latest else b
                 if b>=cutoff:live[k]=(s,a,b)
-            stopids={};stops=[]
+            stopids={};stops=[];translations={}
+            if code=="tw":
+                for r in rows("translations"):
+                    if r.get("table_name")=="stops" and r.get("field_name")=="stop_name" and r.get("language","").lower().startswith("en") and r.get("record_id"):translations[r["record_id"]]=r.get("translation","")
             for r in rows("stops"):
                 try:
                     lat=float(r["stop_lat"]);lon=float(r["stop_lon"])
                     if not -90<=lat<=90 or not -180<=lon<=180 or (lat==0 and lon==0):continue
                     stopids[r["stop_id"]]=len(stops)
-                    stops.append([r.get("stop_name",""),round(lat,5),round(lon,5),r.get("platform_code","")])
+                    stops.append([translations.get(r.get("stop_id")) or r.get("stop_name",""),round(lat,5),round(lon,5),r.get("platform_code","")])
                 except:continue
             routeids={};routes=[]
             for r in rows("routes"):
                 try:typ=int(r["route_type"])
                 except:continue
                 if typ==1100 or 1101<=typ<1200:continue # no aviation
+                if cfg.get("railOnly") and not (typ in (0,1,2) or 100<=typ<200 or 300<=typ<500 or 900<=typ<1000):continue
                 routeids[r["route_id"]]=len(routes)
                 routes.append([r.get("route_short_name") or r.get("route_long_name") or r["route_id"],r.get("route_long_name",""),typ,agency.get(r.get("agency_id",""),next(iter(agency.values()),{})).get("agency_name",name)])
             servids={x:i for i,x in enumerate(live)};trips={};total=0
@@ -158,15 +169,49 @@ def import_one(code,cfg,source):
             old=json.loads(meta.read_text());old["status"]="stale";old["error"]=str(e)[:200];dump(meta,old);return old
         record={"id":sid,"name":name,"url":url,"info":info,"license":license,"status":"error","error":str(e)[:200]}
         dump(meta,record);return record
+
+def import_stations(code,cfg):
+    """One-time, small, non-vehicle OSM stop layer; do not renew if already cached."""
+    if not cfg.get("stations"):return
+    file=ROOT/code/"stations.json"
+    if file.exists():return
+    parts=[]
+    for box in cfg["stations"]:
+        b=",".join(str(x) for x in box)
+        parts += [f'nwr["railway"~"^(station|halt|tram_stop)$"]({b});',f'nwr["amenity"="bus_station"]({b});',f'node["highway"="bus_stop"]["name"]({b});']
+    query="[out:json][timeout:35];("+''.join(parts)+");out center 1500;"
+    try:
+        req=urllib.request.Request("https://overpass-api.de/api/interpreter",data=urllib.parse.urlencode({"data":query}).encode(),headers={"User-Agent":"Matej public timetable radar (https://github.com/9s5s79bmjc-star/matej)"})
+        with urllib.request.urlopen(req,timeout=50) as r:
+            raw=r.read(8_000_001)
+        if len(raw)>8_000_000:raise ValueError("OSM limit")
+        rows=[]
+        for el in json.loads(raw).get("elements",[]):
+            tags=el.get("tags",{});p=el.get("center",el);lat=p.get("lat");lon=p.get("lon")
+            if lat is None or lon is None:continue
+            name=tags.get("name:en") or tags.get("name") or tags.get("ref")
+            if not name:continue
+            rows.append([name,lat,lon,tags.get("railway") or tags.get("amenity") or tags.get("highway")])
+        if rows:dump(file,{"source":"OpenStreetMap contributors","license":"ODbL-1.0","url":"https://www.openstreetmap.org/copyright","downloaded":dt.datetime.now(dt.timezone.utc).isoformat(),"stations":rows})
+        print(code,"OSM stops",len(rows),flush=True)
+    except Exception as e:print(code,"OSM stations unavailable",str(e)[:140],flush=True)
+
 def main():
     jobs=[(code,cfg,source) for code,cfg in CFG.items() for source in cfg["sources"]]
     result=collections.defaultdict(list)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         futures={pool.submit(import_one,*j):j[0] for j in jobs}
         for f in concurrent.futures.as_completed(futures):result[futures[f]].append(f.result())
     for code,cfg in CFG.items():
-        d=ROOT/code
+        d=ROOT/code;d.mkdir(exist_ok=True)
         ordered=sorted(result[code],key=lambda r:r["id"])
-        dump(d/"manifest.json",{"title":cfg["title"],"sources":ordered})
-    dump(ROOT/"coverage.json",{code:sorted(result[code],key=lambda r:r["id"]) for code in CFG})
+        if cfg.get("alias"):
+            for r in result[cfg["alias"]]:
+                v=dict(r);v["shared"]=True
+                if v.get("file"):v["file"]="../"+cfg["alias"]+"/"+v["file"]
+                ordered.append(v)
+        dump(d/"manifest.json",{"title":cfg["title"],"sources":ordered,"note":cfg.get("note",""),"refs":cfg.get("refs",[]),"stationLayer":bool(cfg.get("stations"))})
+    with concurrent.futures.ThreadPoolExecutor(max_workers=1) as osm:
+        list(osm.map(lambda k: import_stations(k,CFG[k]),CFG))
+    dump(ROOT/"coverage.json",{code:json.loads((ROOT/code/"manifest.json").read_text())["sources"] for code in CFG})
 if __name__=="__main__":main()

@@ -1,0 +1,2815 @@
+{
+  "date": "2026-12-28",
+  "baseCommit": "f0a94afeb3dad74613bb654d1a17fa1d87b38cba",
+  "previousDistinctPaths": 83,
+  "previousPathsRead": 83,
+  "projectCount": 99,
+  "fullParityConfirmed": 0,
+  "projects": [
+    {
+      "id": 1,
+      "name": "Dopravni Radar Tchajwan",
+      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "records": [
+        {
+          "url": "./nove-radary/tw/",
+          "path": "nove-radary/tw/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Tchaj-wan – vlaky a metro",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 2,
+      "name": "Světová doprava na mapě",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./brazilie-radar.html",
+          "path": "brazilie-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇧🇷 Radar Brazílie",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "28. 2. / odhad do 31. 3. 2027",
+          "validityNote": "2 denní rozpisy Vale EFVM do 31. 3. jako odhad pokračování; noční prázdninový vlak zůstává do 31. 1.",
+          "created": false
+        },
+        {
+          "url": "./kena-radar.html",
+          "path": "kena-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇰🇪 Radar Keni",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "31. 1. / odhad do 31. 3. 2027",
+          "validityNote": "40 rozpisů Kenya Railways a Guardian Coach doplněno do 31. 3. jako odhad pokračování pravidelného JŘ. Individuální termíny nejsou potvrzené.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 3,
+      "name": "Colombia Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./kolumbie-radar.html",
+          "path": "kolumbie-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Kolumbie · celostátní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "7. 1. / 31. 1. 2027",
+          "validityNote": "471 dálkových záznamů: 464 do 7. 1., 3 do 31. 1., 4 do 31. 12.; Bogotá a Ibagué mají vlastní GTFS.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 4,
+      "name": "Japonský Dopravní Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./japonsko-radar.html",
+          "path": "japonsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇯🇵 Radar Japonsko",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "27. 12. 2026 (hodinový výřez)",
+          "validityNote": "384 zdrojů v posledním snímku. Dlouhodobá platnost zatím neověřena; průběžný import.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 5,
+      "name": "Poland Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./polsko-ukrajina-radar.html",
+          "path": "polsko-ukrajina-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇵🇱🇺🇦 Radar Polsko a Ukrajina",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. 2026 (hodinový výřez)",
+          "validityNote": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 6,
+      "name": "Radar Dopravy Česko",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "path": "radar-cesko-praha-jedna-mapa.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Česko • vlaky a Praha MHD",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "17. 12. 2026 – stará záloha",
+          "validityNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 7,
+      "name": "Ghana Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./ghana-radar.html",
+          "path": "ghana-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇬🇭 Mapa dopravy Ghana",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "archiv 2019–2022",
+          "validityNote": "Accra a Kumasi: pouze historické zastávky, nikoli vozidla nebo platný březnový jízdní řád.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 8,
+      "name": "Baltic Transit Pulse",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./pobalti-radar.html",
+          "path": "pobalti-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Pobaltí",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "neověřeno",
+          "validityNote": "4 ze 6 GTFS zdrojů zpracovány, 2 nedostupné; kalendářový konec neověřen.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 9,
+      "name": "Morocco Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./maroko-radar.html",
+          "path": "maroko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇲🇦 Radar Maroka",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "435 záznamů, 62 konkrétních březnových plaveb Baleària (včetně noční Nador–Almería). Vlaky ONCF do 31. 1.; autobusové rezervace kratší.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 10,
+      "name": "Paraguay Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./paraguay-radar.html",
+          "path": "paraguay-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇵🇾 Radar Paraguay",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "15. 1. / odhad do 31. 3. 2027",
+          "validityNote": "867 pravidelných autobusových rozpisů terminálu Asunción do 31. 3. jako odhad pokračování; konkrétní datum není potvrzené. Ostatní končí dříve.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 11,
+      "name": "Radar Toledo",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./toledo-radar.html",
+          "path": "toledo-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Toledo – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 12,
+      "name": "RegioJet Bus Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./regiojet-autobusy-v2.html",
+          "path": "regiojet-autobusy-v2.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "RegioJet – kompletní autobusový radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "neověřeno",
+          "validityNote": "Přiložená komprimovaná záloha RegioJet, plus průběžný zdroj; konec zálohy neověřen.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 13,
+      "name": "Britský Dopravní Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./britanie-radar.html",
+          "path": "britanie-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Velká Británie · dopravní radar",
+          "htmlEvidence": {
+            "map": false,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 14,
+      "name": "Gdańsk Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radary-2027/gdansk/index.html",
+          "path": "radary-2027/gdansk/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Gdaňsk – samostatný radar 2027",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        },
+        {
+          "url": "./polsko-ukrajina-radar.html?city=gdansk",
+          "path": "polsko-ukrajina-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇵🇱🇺🇦 Radar Polsko a Ukrajina",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. 2026 (hodinový výřez)",
+          "validityNote": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 15,
+      "name": "Ireland Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./irsko-radar.html",
+          "path": "irsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Irsko – dopravní radar",
+          "htmlEvidence": {
+            "map": false,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "průběžně / neověřeno",
+          "validityNote": "Připojené externí mapy, datum konce JŘ zde není.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 16,
+      "name": "Lowlands &amp; Lines",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nizozemsko-radar.html",
+          "path": "nizozemsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Nizozemsko · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": "neověřeno / živě",
+          "validityNote": "Kompresní GTFS kalendář se nepodařilo rozbalit; průběžné zdroje podle dostupnosti. Platí také pro Amsterdam a Rotterdam.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 17,
+      "name": "Izraelský Dopravní Radar",
+      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "records": [
+        {
+          "url": "./nove-radary/il/",
+          "path": "nove-radary/il/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Izrael – dopravní radar",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 18,
+      "name": "Central Europe Rail Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "path": "radar-cesko-praha-jedna-mapa.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Česko • vlaky a Praha MHD",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "17. 12. 2026 – stará záloha",
+          "validityNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "created": false
+        },
+        {
+          "url": "./slovensko-radar.html",
+          "path": "slovensko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇸🇰 Radar Slovensko",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. 2026 (hodinový výřez)",
+          "validityNote": "21 zdrojů v posledním snímku; průběžná aktualizace, neověřený konec celého JŘ.",
+          "created": false
+        },
+        {
+          "url": "./nemecko-radar.html",
+          "path": "nemecko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Německo · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "5. 1. 2027 + průběžně",
+          "validityNote": "Datované doplňky do 5. 1.; živé GTFS a další dynamické zdroje podle dostupnosti.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 19,
+      "name": "Řecký Dopravní Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radary-2027/recko/index.html",
+          "path": "radary-2027/recko/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Řecko – samostatný radar 2027",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        },
+        {
+          "url": "./nemecko-recko-radar.html",
+          "path": "nemecko-recko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇩🇪🇬🇷 Radar Německo a Řecko",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 20,
+      "name": "Bosnia Transit Radar (67)",
+      "classification": "Částečný přenos, úplnost neověřena",
+      "records": [
+        {
+          "url": "./bosna-radar.html",
+          "path": "bosna-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Bosna a Hercegovina · Dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "konec neověřen",
+          "validityNote": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+          "created": false
+        },
+        {
+          "url": "./presun-2027/bosna-dalkove.html",
+          "path": "presun-2027/bosna-dalkove.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Bosna a Hercegovina – dálkové autobusy",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "11. 2. / 26. 6. 2027",
+          "validityNote": "78 rozpisů Li-Bus a FlixBus; 31. 3. čtyři datované jízdy. Samostatný doplněk původní mapy, nikoli celý radar.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 21,
+      "name": "Swiss Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./svycarsko-radar.html",
+          "path": "svycarsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Švýcarska",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. / část 31. 8. 2029",
+          "validityNote": "Hodinový výřez do 29. 12.; některé povolené mezinárodní linky BAV mají vlastní platnost až do 31. 8. 2029; národní zdroje průběžně.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 22,
+      "name": "Radar BG RO PT",
+      "classification": "Částečný přenos, úplnost neověřena",
+      "records": [
+        {
+          "url": "./presun-2027/bg-ro-pt/bulharsko.html",
+          "path": "presun-2027/bg-ro-pt/bulharsko.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Bulharsko – železnice a MHD",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "31. 12. 2026 / 26. 1. / 27. 6. 2027",
+          "validityNote": "12 330 místních rozpisů (BDZ, Plovdiv, Varna) a sdílený mezinárodní FlixBus. Místní MHD jen do konce prosince, železnice do 26. 1.; FlixBus má vlastní kalendář.",
+          "created": false
+        },
+        {
+          "url": "./presun-2027/bg-ro-pt/rumunsko.html",
+          "path": "presun-2027/bg-ro-pt/rumunsko.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Rumunsko – železnice a dálkové autobusy",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "11. 12. 2027 / 27. 6. 2027",
+          "validityNote": "2 033 železničních rozpisů, 1 884 naplánovaných jízd 31. 3. Doložené trasy CFR chybějí, proto jsou vlaky v tabulích zastávek bez odhadovaných teček; mezinárodní FlixBus má společný zdroj.",
+          "created": false
+        },
+        {
+          "url": "./presun-2027/bg-ro-pt/portugalsko.html",
+          "path": "presun-2027/bg-ro-pt/portugalsko.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Portugalsko – Porto a dálkové autobusy",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "31. 12. 2026 / 1. 1. / 27. 6. 2027",
+          "validityNote": "21 184 rozpisů MHD Porto (STCP, Metro do Porto). Místní výřezy do 31. 12. / 1. 1.; FlixBus má vlastní kalendář. Není kompletní celostátní železnice.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 23,
+      "name": "Rusko Transitní Radar",
+      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "records": [
+        {
+          "url": "./nove-radary/ru/",
+          "path": "nove-radary/ru/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Rusko – dopravní radar",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 24,
+      "name": "Belgium Transit Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/be/",
+          "path": "nove-radary/be/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Belgie – železniční radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "30. 09. 2027",
+          "validityNote": "49 952 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 25,
+      "name": "Canadian Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./kanada-radar/",
+          "path": "kanada-radar/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Dopravní radar Kanada",
+          "htmlEvidence": {
+            "map": false,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 26,
+      "name": "BusRadar Plzeňský kraj",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./cesko-regionalni-radar.html",
+          "path": "cesko-regionalni-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Český dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 27,
+      "name": "Riga Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radary-2027/riga/index.html",
+          "path": "radary-2027/riga/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Riga – samostatný radar 2027",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 28,
+      "name": "Europe Bus Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./regiojet-flixbus-autobusy.html",
+          "path": "regiojet-flixbus-autobusy.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "RegioJet + FlixBus – autobusový radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "průběžně / neověřeno",
+          "validityNote": "Živá poloha podle zdroje; u evropské komprimované zálohy konec neověřen. FlixBus GB/US snímky do 4. 1.",
+          "created": false
+        },
+        {
+          "url": "./coach-world-radar/",
+          "path": "coach-world-radar/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "FlixBus · National Express · RegioJet",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 29,
+      "name": "Balkan Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./bosna-radar.html",
+          "path": "bosna-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Bosna a Hercegovina · Dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "konec neověřen",
+          "validityNote": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+          "created": false
+        },
+        {
+          "url": "./chorvatsko-radar.html",
+          "path": "chorvatsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇭🇷 Radar Chorvatsko",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "neověřeno",
+          "validityNote": "Lokální GTFS soubory; rozsah jednotlivých kalendářů zatím neověřen.",
+          "created": false
+        },
+        {
+          "url": "./slovinsko-radar.html",
+          "path": "slovinsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇸🇮 Radar Slovinsko",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "neověřeno",
+          "validityNote": "IJPP, LPP, FlixBus a další zálohy; dlouhodobý rozsah neověřen.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 30,
+      "name": "Radar España",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./spanelsko-radar.html",
+          "path": "spanelsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Španělsko · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 31,
+      "name": "Bolivijský Dopravní Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/bo/",
+          "path": "nove-radary/bo/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Bolívie – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "31. 12. 2026",
+          "validityNote": "44 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 32,
+      "name": "Georgia Transit Radar",
+      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "records": [
+        {
+          "url": "./nove-radary/ge/",
+          "path": "nove-radary/ge/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Gruzie – železniční radar",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 33,
+      "name": "Bosnia Transit Radar",
+      "classification": "Částečný přenos, úplnost neověřena",
+      "records": [
+        {
+          "url": "./bosna-radar.html",
+          "path": "bosna-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Bosna a Hercegovina · Dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "konec neověřen",
+          "validityNote": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+          "created": false
+        },
+        {
+          "url": "./presun-2027/bosna-dalkove.html",
+          "path": "presun-2027/bosna-dalkove.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Bosna a Hercegovina – dálkové autobusy",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "11. 2. / 26. 6. 2027",
+          "validityNote": "78 rozpisů Li-Bus a FlixBus; 31. 3. čtyři datované jízdy. Samostatný doplněk původní mapy, nikoli celý radar.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 34,
+      "name": "Busboard Route Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./cerny-most-liberec-odjezdy.html",
+          "path": "cerny-most-liberec-odjezdy.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Odjezdové tabule",
+          "htmlEvidence": {
+            "map": false,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "1. 1. 2027",
+          "validityNote": "Uložené odjezdy do 1. 1.; živé doplňky samostatně.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 35,
+      "name": "Vlakový Radar Česko",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "path": "radar-cesko-praha-jedna-mapa.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Česko • vlaky a Praha MHD",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "17. 12. 2026 – stará záloha",
+          "validityNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 36,
+      "name": "Armenia Transit Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/am/",
+          "path": "nove-radary/am/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Arménie – železniční radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "13. 06. 2027",
+          "validityNote": "14 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 37,
+      "name": "Ukraine Transit Map",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./polsko-ukrajina-radar.html",
+          "path": "polsko-ukrajina-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇵🇱🇺🇦 Radar Polsko a Ukrajina",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. 2026 (hodinový výřez)",
+          "validityNote": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 38,
+      "name": "Italy Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./italie-radar.html",
+          "path": "italie-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Itálie · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": false,
+            "gps": true
+          },
+          "validity": "7. 1. / 31. 1. 2027",
+          "validityNote": "471 dálkových záznamů: 464 do 7. 1., 3 do 31. 1., 4 do 31. 12.; Bogotá a Ibagué mají vlastní GTFS. Import Bogotá rozšířen na 100 dní; skutečné datum závisí na zveřejněném kalendáři.Rozšířený import požádán do 31. 3. 2027; výsledek se doplní až po skutečném načtení.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 39,
+      "name": "Cyprus Transit Radar",
+      "classification": "Částečný přenos, úplnost neověřena",
+      "records": [
+        {
+          "url": "./presun-2027/kypr.html",
+          "path": "presun-2027/kypr.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Kypr – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "28. 3. 2027 / Pame 29. 1. 2027",
+          "validityNote": "7 zdrojů, 53 371 rozpisů; 15. 3. 5 587 skutečně kalendářovaných jízd, 31. 3. zatím žádné. Odhad poloh, nikoli GPS.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 40,
+      "name": "Liechtenstein Transit Radar",
+      "classification": "Částečný přenos, úplnost neověřena",
+      "records": [
+        {
+          "url": "./presun-2027/lichtenstejnsko.html",
+          "path": "presun-2027/lichtenstejnsko.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Lichtenštejnsko – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "11. 12. 2027",
+          "validityNote": "8 410 rozpisů z oficiálního švýcarského GTFS, 31. 3. 2 136 jízd. Uložený výřez 28. 12. 2026; pravidelná obnova zatím nepřipojená.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 41,
+      "name": "Plzen Prague Rail Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "path": "radar-cesko-praha-jedna-mapa.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Česko • vlaky a Praha MHD",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "17. 12. 2026 – stará záloha",
+          "validityNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 42,
+      "name": "Dopravní radar Německo",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nemecko-radar.html",
+          "path": "nemecko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Německo · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "5. 1. 2027 + průběžně",
+          "validityNote": "Datované doplňky do 5. 1.; živé GTFS a další dynamické zdroje podle dostupnosti.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 43,
+      "name": "Dopravní Radar Norsko",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./norsko-radar.html",
+          "path": "norsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Norsko · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": "17. 1. 2027 (Špicberky)",
+          "validityNote": "Doplňkový kalendář Špicberk do 17. 1.; národní komprimovaný GTFS konec neověřen. Živé zdroje samostatně.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 44,
+      "name": "FlixBus Radar Česko",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./flixbus-national-express-radar.html",
+          "path": "flixbus-national-express-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "FlixBus + National Express – radar autobusů",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "27. 6. 2027 (GB FlixBus)",
+          "validityNote": "GTFS feed_info GB FlixBus; živé vrstvy podle dostupnosti, úplný konec National Express neověřen.",
+          "created": false
+        },
+        {
+          "url": "./regiojet-flixbus-cz-radar.html",
+          "path": "regiojet-flixbus-cz-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "RegioJet a FlixBus · Evropa",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. 2026",
+          "validityNote": "Pohyblivý hodinový výřez 28.–29. 12.; delší platnost neověřena.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 45,
+      "name": "Taiwan Railway Arrival Board",
+      "classification": "Nová tabule – čeká na import TDX",
+      "records": [
+        {
+          "url": "./nove-radary/tw-board/",
+          "path": "nove-radary/tw-board/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Taiwan Railway Arrival & Departure Board",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 46,
+      "name": "Dopravni Radar Andorra",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./andorra-radar.html",
+          "path": "andorra-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Andorra a Pyreneje – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "neověřeno",
+          "validityNote": "4 784 autobusových, 406 železničních a 1 022 dálkových záznamů v indexu; konec jednotlivých kalendářů neověřen.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 47,
+      "name": "Chile Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./chile-radar.html",
+          "path": "chile-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇨🇱 Radar Chile",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "28. 12. / 31. 1. / 30. 4.",
+          "validityNote": "176 záznamů: 45 do 31. 1., 27 do 30. 4. 2027; 104 datovaných nejpozději 28. 12. 2026. Další GTFS vrstvy zvlášť.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 48,
+      "name": "Slovinsko Dopravní Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./slovinsko-radar.html",
+          "path": "slovinsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇸🇮 Radar Slovinsko",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "neověřeno",
+          "validityNote": "IJPP, LPP, FlixBus a další zálohy; dlouhodobý rozsah neověřen.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 49,
+      "name": "Dopravní radar Česko",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "path": "radar-cesko-praha-jedna-mapa.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Česko • vlaky a Praha MHD",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "17. 12. 2026 – stará záloha",
+          "validityNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 50,
+      "name": "China Transit Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/cn/",
+          "path": "nove-radary/cn/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Čína – železniční radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "17. 03. 2027",
+          "validityNote": "13 048 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 51,
+      "name": "Radar Dopravy Dánsko",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/dk/",
+          "path": "nove-radary/dk/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Dánsko – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "24. 03. 2027",
+          "validityNote": "124 877 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 52,
+      "name": "Vietnam Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./vietnam-radar.html",
+          "path": "vietnam-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇻🇳 Radar Vietnamu v15",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 53,
+      "name": "Sri Lanka Transit Radar",
+      "classification": "Částečný přenos, úplnost neověřena",
+      "records": [
+        {
+          "url": "./presun-2027/sri-lanka/index.html",
+          "path": "presun-2027/sri-lanka/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Srí Lanka – železnice a Colombo",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "31. 12. 2026",
+          "validityNote": "494 vlakových rozpisů do konce prosince; 6 031 autobusových záznamů Colombo má již skončenou platnost k 25. 11. 2026. Potřebná nová vydání, nikoli umělé prodloužení.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 54,
+      "name": "Southeast Asia Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./vietnam-radar.html",
+          "path": "vietnam-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇻🇳 Radar Vietnamu v15",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "created": false
+        },
+        {
+          "url": "./cambodia-radar.html",
+          "path": "cambodia-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇰🇭 Radar Kambodže v35",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "2 118 datovaných položek; 30 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "created": false
+        },
+        {
+          "url": "./thajsko-radar.html",
+          "path": "thajsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Thajska v5",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "31. 12. 2026 (rezervační vrstva)",
+          "validityNote": "Základní OTP/Namtang GTFS a 37 vybraných hlavních vlakových jízdních řádů; konec celého GTFS neověřen.",
+          "created": false
+        },
+        {
+          "url": "./laos-radar.html",
+          "path": "laos-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇱🇦 Radar Laosu v13",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "180 datovaných položek; 14 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 55,
+      "name": "RegioJet Vlakový Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./regiojet-radar.html",
+          "path": "regiojet-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar RegioJet – vlaky a autobusy",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 56,
+      "name": "Ománský Transit Radar",
+      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "records": [
+        {
+          "url": "./nove-radary/om/",
+          "path": "nove-radary/om/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Omán – dopravní radar",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 57,
+      "name": "Uruguay Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./uruguay-radar.html",
+          "path": "uruguay-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇺🇾 Radar Uruguay",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "28. 2. / část do 31. 5. 2027",
+          "validityNote": "1223 záznamů; doplněno 27 rozpisů přeshraničních trajektů Colonia Express (1056 datovaných odjezdů) do 31. 5.; národní autobusy do 28. 2.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 58,
+      "name": "Kazakhstan Transit Radar",
+      "classification": "Dílčí mapa zastávek; jízdní řád zatím nedoložen",
+      "records": [
+        {
+          "url": "./nove-radary/kz/",
+          "path": "nove-radary/kz/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Kazachstán – dopravní mapa",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 59,
+      "name": "Jordan Transit Radar",
+      "classification": "Dílčí mapa zastávek; jízdní řád zatím nedoložen",
+      "records": [
+        {
+          "url": "./nove-radary/jo/",
+          "path": "nove-radary/jo/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Jordánsko – dopravní mapa",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 60,
+      "name": "Egypt Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./egypt-radar.html",
+          "path": "egypt-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇪🇬 Radar Egypta",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "část / odhad do 31. 3. 2027",
+          "validityNote": "243 železničních rozpisů včetně lůžkových do 31. 3. podle pravidelného JŘ jako odhad pokračování; konkrétní datum není potvrzené. Vybraný Blue Bus již do 31. 3.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 61,
+      "name": "Mexico Transit Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/mx/",
+          "path": "nove-radary/mx/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Mexiko – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "01. 01. 2028",
+          "validityNote": "130 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 62,
+      "name": "Radar Pobaltí",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./pobalti-radar.html",
+          "path": "pobalti-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Pobaltí",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "neověřeno",
+          "validityNote": "4 ze 6 GTFS zdrojů zpracovány, 2 nedostupné; kalendářový konec neověřen.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 63,
+      "name": "Azerbaijan Transit Radar",
+      "classification": "Nová mapa – sdílený zdroj, čeká na kontrolu",
+      "records": [
+        {
+          "url": "./nove-radary/az/",
+          "path": "nove-radary/az/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Ázerbájdžán – dopravní mapa",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 64,
+      "name": "Vlakoměr Česko",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "path": "radar-cesko-praha-jedna-mapa.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Česko • vlaky a Praha MHD",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "17. 12. 2026 – stará záloha",
+          "validityNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 65,
+      "name": "South Africa Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./jihoafricka-republika-radar.html",
+          "path": "jihoafricka-republika-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇿🇦 Radar Jihoafrická republika",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "8.–9. 1. / 31. 1. 2027",
+          "validityNote": "636 záznamů, hlavní skupiny končí v prosinci a začátkem ledna; vybrané samostatné luxusní vlaky až 16. 12. 2027.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 66,
+      "name": "Britain And Dublin Transit Map",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./britanie-radar.html",
+          "path": "britanie-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Velká Británie · dopravní radar",
+          "htmlEvidence": {
+            "map": false,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        },
+        {
+          "url": "./dublin-radar.html",
+          "path": "dublin-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Dublin – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 67,
+      "name": "Etiopie v Pohybu",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./etiopie-radar.html",
+          "path": "etiopie-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇪🇹 Mapa dopravy Etiopie",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "konec neověřen",
+          "validityNote": "EDR: zveřejněný rozpis 6. 9. 2026 bez ověřeného konce; městské linky z AddisMap/OSM bez ověřených jízdních časů.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 68,
+      "name": "Rakouský Dopravní Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./viden-radar.html",
+          "path": "viden-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Vídeň a okolí – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "část do 31. 12. 2027",
+          "validityNote": "Doplňkový výpočet pravidelných spojů do 31. 12. 2027 (některé surové kalendáře delší); dynamické zdroje zvlášť.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 69,
+      "name": "Transit Atlas",
+      "classification": "Nový navigační atlas; úplnost zemí ještě neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/atlas/",
+          "path": "nove-radary/atlas/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Světový Transit Atlas",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 70,
+      "name": "Hungary Transit Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/hu/",
+          "path": "nove-radary/hu/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Maďarsko – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "Import se opravuje",
+          "validityNote": "0 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 71,
+      "name": "Qatar Transit Radar",
+      "classification": "Dílčí mapa zastávek; jízdní řád zatím nedoložen",
+      "records": [
+        {
+          "url": "./nove-radary/qa/",
+          "path": "nove-radary/qa/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Katar – dopravní mapa",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 72,
+      "name": "Albania Transit Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/al/",
+          "path": "nove-radary/al/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Albánie – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "31. 12. 2027",
+          "validityNote": "24 631 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 73,
+      "name": "Vánoční Noční Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nocni-radar.html",
+          "path": "nocni-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Noční dopravní radar Evropy",
+          "htmlEvidence": {
+            "map": false,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 74,
+      "name": "North Macedonia Transit Radar",
+      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "records": [
+        {
+          "url": "./nove-radary/mk/",
+          "path": "nove-radary/mk/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Severní Makedonie – železniční radar",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 75,
+      "name": "Kosovo Transit Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/xk/",
+          "path": "nove-radary/xk/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Kosovo – železniční radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "15. 04. 2027",
+          "validityNote": "6 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 76,
+      "name": "Korea Transit Radar",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/kr/",
+          "path": "nove-radary/kr/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Jižní Korea – železniční radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "01. 11. 2027",
+          "validityNote": "1 069 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 77,
+      "name": "Dopravní Radar Francie",
+      "classification": "Úspěšný import dílčích dat, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nove-radary/fr/",
+          "path": "nove-radary/fr/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Francie – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "31. 08. 2027",
+          "validityNote": "210 816 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 78,
+      "name": "Britain Transport Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./britanie-radar.html",
+          "path": "britanie-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Velká Británie · dopravní radar",
+          "htmlEvidence": {
+            "map": false,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        },
+        {
+          "url": "./london-radar.html",
+          "path": "london-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Londýn – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 79,
+      "name": "Ireland Transit Radar (08)",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./irsko-radar.html",
+          "path": "irsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Irsko – dopravní radar",
+          "htmlEvidence": {
+            "map": false,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "průběžně / neověřeno",
+          "validityNote": "Připojené externí mapy, datum konce JŘ zde není.",
+          "created": false
+        },
+        {
+          "url": "./dublin-radar.html",
+          "path": "dublin-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Dublin – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 80,
+      "name": "Nordic Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./norsko-radar.html",
+          "path": "norsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Norsko · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": "17. 1. 2027 (Špicberky)",
+          "validityNote": "Doplňkový kalendář Špicberk do 17. 1.; národní komprimovaný GTFS konec neověřen. Živé zdroje samostatně.",
+          "created": false
+        },
+        {
+          "url": "./finsko-radar.html",
+          "path": "finsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Radar Finsko",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "průběžně / neověřeno",
+          "validityNote": "Přímé dynamické zdroje, bez ověřeného konce všech kalendářů.",
+          "created": false
+        },
+        {
+          "url": "./stockholm-radar.html",
+          "path": "stockholm-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Stockholm a okolí – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 81,
+      "name": "Slovak Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./slovensko-radar.html",
+          "path": "slovensko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇸🇰 Radar Slovensko",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. 2026 (hodinový výřez)",
+          "validityNote": "21 zdrojů v posledním snímku; průběžná aktualizace, neověřený konec celého JŘ.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 82,
+      "name": "Southern Cross Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./australie/",
+          "path": "australie/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇦🇺 Austrálie – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. / část 2027",
+          "validityNote": "Místní výřezy 27.–29. 12.; samostatné dálkové a lůžkové vlaky mají vlastní termíny, vybrané až do 31. 12. 2027.",
+          "created": false
+        },
+        {
+          "url": "./novy-zeland/",
+          "path": "novy-zeland/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇳🇿 Nový Zéland – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 31. 12. 2027",
+          "validityNote": "Vybrané dálkové vlaky včetně TranzAlpine mají kalendář do 31. 12.; místní zdroje samostatně.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 83,
+      "name": "Dopravní Radar USA",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./usa-radar.html",
+          "path": "usa-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "USA · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": "část nejméně do 31. 3. 2027",
+          "validityNote": "19 z 140 metadatových skupin má rozsah přes 31. 3. (ne záruka konkrétního odjezdu). Ontario Northland, Maritime Bus a vybrané další meziměstské zdroje; TTC a Yellowknife mají kratší výřez.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 84,
+      "name": "Laos Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./laos-radar.html",
+          "path": "laos-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇱🇦 Radar Laosu v13",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "180 datovaných položek; 14 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 85,
+      "name": "Croatia Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./chorvatsko-radar.html",
+          "path": "chorvatsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇭🇷 Radar Chorvatsko",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "neověřeno",
+          "validityNote": "Lokální GTFS soubory; rozsah jednotlivých kalendářů zatím neověřen.",
+          "created": false
+        },
+        {
+          "url": "./chorvatsko-lodni-radar.html",
+          "path": "chorvatsko-lodni-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Chorvatsko • Lodní radar",
+          "htmlEvidence": {
+            "map": false,
+            "board": true,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "průběžně",
+          "validityNote": "AIS lodní mapa; nezávisí na jízdním řádu.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 86,
+      "name": "Radar Indie 2027",
+      "classification": "Částečný přenos, úplnost neověřena",
+      "records": [
+        {
+          "url": "./presun-2027/indie/index.html",
+          "path": "presun-2027/indie/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Indie – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "různé kalendáře, část do 1. 2. 2031",
+          "validityNote": "26 z 27 zdrojů, 185 704 rozpisů a 552 intervalů. Na 31. 3. 2027 má 67 488 záznamů aktivní kalendář (bez rozvinutí intervalů). Část zdrojů končí v únoru; chybí velký feed Bengaluru bus. GPS nepřenesena.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 87,
+      "name": "Czech Coach Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./regiojet-flixbus-cz-radar.html",
+          "path": "regiojet-flixbus-cz-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "RegioJet a FlixBus · Evropa",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. 2026",
+          "validityNote": "Pohyblivý hodinový výřez 28.–29. 12.; delší platnost neověřena.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 88,
+      "name": "Dopravní Radar Nizozemsko",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./nizozemsko-radar.html",
+          "path": "nizozemsko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Nizozemsko · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": "neověřeno / živě",
+          "validityNote": "Kompresní GTFS kalendář se nepodařilo rozbalit; průběžné zdroje podle dostupnosti. Platí také pro Amsterdam a Rotterdam.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 89,
+      "name": "Turecký Dopravní Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./turecko-radar.html",
+          "path": "turecko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Turecko · dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "29. 12. 2026",
+          "validityNote": "Pohyblivý hodinový výřez i rezervace zatím 28.–29. 12.; datum kompletního ročního JŘ neověřeno.",
+          "created": false
+        },
+        {
+          "url": "./radary-2027/turecko/index.html",
+          "path": "radary-2027/turecko/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Turecko – samostatný radar 2027",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 90,
+      "name": "Kuwait Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./radary-2027/kuvajt/index.html",
+          "path": "radary-2027/kuvajt/index.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Kuvajt – samostatný radar 2027",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 91,
+      "name": "Vietnam Cambodia Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./vietnam-radar.html",
+          "path": "vietnam-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇻🇳 Radar Vietnamu v15",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "created": false
+        },
+        {
+          "url": "./cambodia-radar.html",
+          "path": "cambodia-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇰🇭 Radar Kambodže v35",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "2 118 datovaných položek; 30 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 92,
+      "name": "Tunisia Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./tunisko-radar.html",
+          "path": "tunisko-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Tunisko – dopravní radar",
+          "htmlEvidence": {
+            "map": true,
+            "board": true,
+            "calendar": true,
+            "gps": true
+          },
+          "validity": "část do 30. 6. 2027",
+          "validityNote": "39 dálkových vlakových rozpisů doplněno do 30. 6. 2027 mimo ramadán; od 13. 3. je návrat standardního režimu předpoklad. Ostatní zdroje mají své vlastní termíny.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 93,
+      "name": "Peru Transit Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./peru-radar.html",
+          "path": "peru-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "🇵🇪 Radar Peru",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": true,
+            "gps": false
+          },
+          "validity": "část do 31. 3. 2027",
+          "validityNote": "29 pravidelných vlakových rozpisů PeruRail na trase Ollantaytambo–Machu Picchu na základě sezónního rozpisu 2026/27 do 31. 3.; 10 rozpisů Inca Rail podle nabídky cest do 20. 3. 2027; další vlaky a autobusy mají kratší termíny.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 94,
+      "name": "UAE Transit Radar",
+      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "records": [
+        {
+          "url": "./nove-radary/ae/",
+          "path": "nove-radary/ae/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "SAE – dopravní radar",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 95,
+      "name": "Argentina Transit Radar",
+      "classification": "Nová mapa – ověřit první import a pokrytí",
+      "records": [
+        {
+          "url": "./nove-radary/ar/",
+          "path": "nove-radary/ar/index.html",
+          "exists": true,
+          "read": false,
+          "htmlTitle": "Argentina – dopravní mapa",
+          "htmlEvidence": null,
+          "validity": null,
+          "validityNote": null,
+          "created": true
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 96,
+      "name": "Britský Taxi Radar",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./uk-taxi-uber-bolt-radar.html",
+          "path": "uk-taxi-uber-bolt-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Velká Británie – Taxi, Uber a Bolt (simulace)",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": true
+          },
+          "validity": "není jízdní řád",
+          "validityNote": "Modelová simulace, nikoli poloha skutečných taxi.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 97,
+      "name": "Taipei Flight Board",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./taiwan-flight-board.html",
+          "path": "taiwan-flight-board.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Taiwan Flight Board",
+          "htmlEvidence": {
+            "map": false,
+            "board": true,
+            "calendar": false,
+            "gps": true
+          },
+          "validity": null,
+          "validityNote": null,
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 98,
+      "name": "Letiště Tel Aviv Live",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./tel-aviv-odlety.html",
+          "path": "tel-aviv-odlety.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Tel Aviv (TLV) – Odlety | GRH",
+          "htmlEvidence": {
+            "map": false,
+            "board": true,
+            "calendar": false,
+            "gps": false
+          },
+          "validity": "průběžně",
+          "validityNote": "Živá odletová tabule; dostupnost gate závisí na zdroji.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    },
+    {
+      "id": 99,
+      "name": "Taxi Evropa",
+      "classification": "Související stránka, úplnost neověřena",
+      "records": [
+        {
+          "url": "./uk-taxi-uber-bolt-radar.html",
+          "path": "uk-taxi-uber-bolt-radar.html",
+          "exists": true,
+          "read": true,
+          "htmlTitle": "Velká Británie – Taxi, Uber a Bolt (simulace)",
+          "htmlEvidence": {
+            "map": true,
+            "board": false,
+            "calendar": false,
+            "gps": true
+          },
+          "validity": "není jízdní řád",
+          "validityNote": "Modelová simulace, nikoli poloha skutečných taxi.",
+          "created": false
+        }
+      ],
+      "deleteSafe": false,
+      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+    }
+  ]
+}

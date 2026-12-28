@@ -231,5 +231,353 @@
         "CC-BY-4.0"
       ]
     ]
+  },
+  "tw": {
+    "title": "Tchaj-wan – vlaky a metro",
+    "center": [
+      23.8,
+      120.9
+    ],
+    "zoom": 7,
+    "zone": "Asia/Taipei",
+    "railOnly": true,
+    "maxZip": 550000000,
+    "maxExtract": 3500000000,
+    "sources": [
+      [
+        "tdx",
+        "Ministry of Transportation and Communications Transportation Data Circulation Service Platform (TDX), Taiwan – rail/metro (jcanizalez mirror)",
+        "https://github.com/jcanizalez/tdx-gtfs-mirror/releases/download/latest/tw-gtfs.zip",
+        "https://github.com/jcanizalez/tdx-gtfs-mirror",
+        "Taiwan Open Government Data License 1.0"
+      ]
+    ],
+    "note": "První import vybírá železnici, metro a tramvaje; autobusy ještě nejsou připojeny."
+  },
+  "il": {
+    "title": "Izrael – dopravní radar",
+    "center": [
+      31.5,
+      35
+    ],
+    "zoom": 7,
+    "zone": "Asia/Jerusalem",
+    "maxZip": 220000000,
+    "maxExtract": 1900000000,
+    "sources": [
+      [
+        "mot",
+        "Israel Ministry of Transport – oficiální informace pro vývojáře",
+        "https://gtfs.mot.gov.il/gtfsfiles/israel-public-transportation.zip",
+        "https://www.gov.il/he/pages/gtfs_general_transit_feed_specifications",
+        "Podmínky použití Ministerstva dopravy Izraele"
+      ]
+    ],
+    "note": "Přímo publikované jízdní řády; GPS a zpoždění nejsou připojeny."
+  },
+  "ru": {
+    "title": "Rusko – dopravní radar",
+    "center": [
+      59.9,
+      30.3
+    ],
+    "zoom": 7,
+    "zone": "Europe/Moscow",
+    "sources": [
+      [
+        "spb",
+        "Petrohrad – veřejný rozpis města (deevroman mirror)",
+        "https://github.com/deevroman/ru-gtfs/releases/download/latest/ru-spb-feed.zip",
+        "https://github.com/osm-ToniE/gtfs-feeds/issues/56",
+        "Veřejná data města Petrohrad; zrcadlo, zdroj uveden"
+      ]
+    ],
+    "note": "Petrohrad; další města dosud bez potvrzených kalendářů. Bustime převod s odhadnutými časy nebyl použit.",
+    "refs": [
+      [
+        "Moskva – katalog rozpisů",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-3226"
+      ]
+    ]
+  },
+  "ge": {
+    "title": "Gruzie – železniční radar",
+    "center": [
+      41.9,
+      44.1
+    ],
+    "zoom": 7,
+    "zone": "Asia/Tbilisi",
+    "sources": [
+      [
+        "rail",
+        "Georgian Railway Map – zveřejněný GTFS včetně mezistátních železničních spojů",
+        "https://georailway.com/gtfs/georgian-railway.zip",
+        "https://georailway.com/whats-new/",
+        "Veřejně zveřejněný GTFS; atribuce Georgian Railway Map"
+      ]
+    ],
+    "note": "Komunitní železniční jízdní řád, mezinárodní vlaky v dostupném souboru; provoz dopravce je potřeba ověřit.",
+    "refs": [
+      [
+        "Tbilisi – katalog jízdních řádů",
+        "https://sites.gtfs.zone/countries/ge/"
+      ]
+    ]
+  },
+  "om": {
+    "title": "Omán – dopravní radar",
+    "center": [
+      23.5,
+      58.4
+    ],
+    "zoom": 7,
+    "zone": "Asia/Muscat",
+    "sources": [
+      [
+        "mwasalat",
+        "Oman National Transport Company (Mwasalat)",
+        "https://avl.mwasalat.om/data/gtfs/gtfs.zip",
+        "https://opendata.om/2021/odo-open-data-principles/",
+        "CC-BY-4.0"
+      ]
+    ],
+    "note": "Mwasalat – autobusy; zdroj byl v poslední době nestabilní, žádné neověřené polohy.",
+    "refs": [
+      [
+        "Mwasalat",
+        "https://mwasalat.om/"
+      ]
+    ],
+    "stations": [
+      [
+        23.45,
+        58.05,
+        23.71,
+        58.68
+      ]
+    ]
+  },
+  "kz": {
+    "title": "Kazachstán – dopravní mapa",
+    "center": [
+      48,
+      66.8
+    ],
+    "zoom": 5,
+    "zone": "Asia/Almaty",
+    "sources": [],
+    "note": "Aktuální strojově čitelný jízdní řád s ověřeným kalendářem zatím chybí. Zastávky a nádraží (šedé body) nejsou jedoucí vozidla.",
+    "refs": [
+      [
+        "Mezinárodní autobusové jízdní řády – státní katalog",
+        "https://data.egov.kz/datasets/view?index=oblystar_men_kalalar_boiynsha_1"
+      ],
+      [
+        "Kazachstán – železnice",
+        "https://bilet.railways.kz/"
+      ]
+    ],
+    "stations": [
+      [
+        51.02,
+        71.25,
+        51.25,
+        71.6
+      ],
+      [
+        43.14,
+        76.72,
+        43.4,
+        77.13
+      ]
+    ]
+  },
+  "jo": {
+    "title": "Jordánsko – dopravní mapa",
+    "center": [
+      31.95,
+      35.9
+    ],
+    "zoom": 8,
+    "zone": "Asia/Amman",
+    "sources": [],
+    "note": "Amman Bus má GTFS, ale není zatím doložený veřejný stahovatelný soubor. Šedé body jsou zastávky, nikoli vozidla.",
+    "refs": [
+      [
+        "Amman Bus",
+        "https://ammanbus.jo/"
+      ],
+      [
+        "JETT – dálkové autobusy",
+        "https://www.jett.com.jo/"
+      ]
+    ],
+    "stations": [
+      [
+        31.8,
+        35.77,
+        32.13,
+        36.09
+      ]
+    ]
+  },
+  "az": {
+    "title": "Ázerbájdžán – dopravní mapa",
+    "center": [
+      40.4,
+      49.8
+    ],
+    "zoom": 8,
+    "zone": "Asia/Baku",
+    "sources": [],
+    "alias": "ge",
+    "note": "Mezistátní vlakový rozpis z gruzínského zdroje, pokud je dostupný. Komunitní autobusový soubor Baku má modelované časy, proto jej nevydáváme za JŘ.",
+    "refs": [
+      [
+        "Ázerbájdžán – železniční jízdní řády",
+        "https://rail.day.az/en"
+      ],
+      [
+        "Oficiální ADY",
+        "https://ticket.ady.az/"
+      ]
+    ],
+    "stations": [
+      [
+        40.26,
+        49.67,
+        40.57,
+        50.09
+      ]
+    ]
+  },
+  "qa": {
+    "title": "Katar – dopravní mapa",
+    "center": [
+      25.3,
+      51.5
+    ],
+    "zoom": 9,
+    "zone": "Asia/Qatar",
+    "sources": [],
+    "note": "Qatar Rail a Mowasalat: veřejný stahovatelný GTFS s platnými jízdními řády zatím nedoložen. Šedé body představují stanice a zastávky, ne vozidla.",
+    "refs": [
+      [
+        "Qatar Rail – Doha Metro a Lusail Tram",
+        "https://www.qr.com.qa/"
+      ],
+      [
+        "Mowasalat / Karwa",
+        "https://www.mowasalat.com/"
+      ]
+    ],
+    "stations": [
+      [
+        25.15,
+        51.35,
+        25.55,
+        51.62
+      ]
+    ]
+  },
+  "mk": {
+    "title": "Severní Makedonie – železniční radar",
+    "center": [
+      41.65,
+      21.7
+    ],
+    "zoom": 7,
+    "zone": "Europe/Skopje",
+    "sources": [
+      [
+        "rail",
+        "North Macedonia Railways Transport – GTFS, Clément Desouche",
+        "https://github.com/deryclem/gtfs-north-macedonia/raw/main/gtfs-north-macedonia.zip",
+        "https://github.com/deryclem/gtfs-north-macedonia",
+        "CC0-1.0"
+      ]
+    ],
+    "note": "Železniční rozpis; MHD a dálkové autobusy zatím čekají na potvrzení využití.",
+    "refs": [
+      [
+        "JSP Skopje – GTFS katalog",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-3045"
+      ],
+      [
+        "AD Galeb – dálkové autobusy, mezinárodní linky",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-3653"
+      ]
+    ]
+  },
+  "ae": {
+    "title": "SAE – dopravní radar",
+    "center": [
+      25.15,
+      55.25
+    ],
+    "zoom": 9,
+    "zone": "Asia/Dubai",
+    "sources": [
+      [
+        "dubai",
+        "Dubai RTA – veřejná data Dubai Pulse (komunitní zrcadlo)",
+        "https://www.gitlab.com/Lach-anonym/dubai-gtfs/-/jobs/artifacts/main/raw/gtfs.zip?job=download-republish-gtfs",
+        "https://www.dubaipulse.gov.ae/data/rta-public-transports/rta_gtfs-open",
+        "Dubai Pulse Open Data Licence"
+      ]
+    ],
+    "note": "Dubaj, pokud se podaří získat aktuální kalendář. Historický archiv není živý radar.",
+    "refs": [
+      [
+        "Dubai RTA",
+        "https://www.rta.ae/"
+      ]
+    ],
+    "stations": [
+      [
+        24.95,
+        54.95,
+        25.36,
+        55.54
+      ]
+    ]
+  },
+  "ar": {
+    "title": "Argentina – dopravní mapa",
+    "center": [
+      -34.6,
+      -58.45
+    ],
+    "zoom": 7,
+    "zone": "America/Argentina/Buenos_Aires",
+    "sources": [
+      [
+        "ba-rail",
+        "Buenos Aires Data – železniční archiv",
+        "https://cdn.buenosaires.gob.ar/datosabiertos/datasets/transporte-y-obras-publicas/trenes-gtfs/trenes-gtfs.zip",
+        "https://data.buenosaires.gob.ar/dataset/trenes-gtfs",
+        "CC-BY-2.5-AR"
+      ]
+    ],
+    "note": "Oficiální portál oznámil revizi GTFS. Starý výřez se nepoužije jako současný jízdní řád.",
+    "refs": [
+      [
+        "Buenos Aires – otevřená data",
+        "https://data.buenosaires.gob.ar/dataset/trenes-gtfs"
+      ],
+      [
+        "Trenes Argentinos",
+        "https://www.argentina.gob.ar/transporte/trenes-argentinos"
+      ]
+    ],
+    "stations": [
+      [
+        -34.82,
+        -58.72,
+        -34.45,
+        -58.25
+      ]
+    ]
   }
 }
