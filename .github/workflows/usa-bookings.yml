@@ -5,9 +5,10 @@ on:
     paths:
       - '.github/workflows/usa-bookings.yml'
       - 'scripts/usa_booking.py'
+      - 'scripts/usa_booking_routes.py'
       - 'usa-bookings/catalog.json'
   schedule:
-    - cron: '43 */6 * * *'
+    - cron: '43 5 * * *'
 permissions:
   contents: write
   pages: write
@@ -21,17 +22,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
+          fetch-depth: 0
           sparse-checkout: |
             usa-bookings
             scripts/usa_booking.py
+            scripts/usa_booking_routes.py
+            usa-data
           sparse-checkout-cone-mode: false
       - run: python3 -m pip install beautifulsoup4
       - run: python3 scripts/usa_booking.py
+      - run: python3 scripts/usa_booking_routes.py
       - name: Save dated public offers only
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add usa-bookings/rows.json
+          git add usa-bookings/rows.json usa-bookings/connections.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh USA date-stamped reservation itineraries"
           for attempt in 1 2 3 4 5; do

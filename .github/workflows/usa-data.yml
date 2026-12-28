@@ -20,6 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
+          fetch-depth: 0
           sparse-checkout: |
             usa-data
             scripts/usa_gtfs.py
@@ -36,7 +38,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Refresh USA public transit catalog and compact schedules"
           for attempt in 1 2 3 4; do
-            git pull --rebase && git push && exit 0
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
             sleep 7
           done
           exit 1
@@ -56,7 +59,8 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "Refresh USA public transit catalog and compact schedules"
           for attempt in 1 2 3 4; do
-            git pull --rebase && git push && exit 0
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
             sleep 7
           done
           exit 1

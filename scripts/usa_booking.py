@@ -1,5 +1,5 @@
 """USA public, date-stamped booking itineraries. No account, purchase, or private API."""
-import datetime as dt, json, pathlib, re, time, urllib.request, urllib.parse, urllib.robotparser, urllib.error, unicodedata
+import datetime as dt, json, pathlib, re, time, urllib.request, urllib.parse, urllib.robotparser, urllib.error, unicodedata, os
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
 ROOT=pathlib.Path(__file__).resolve().parents[1]/'usa-bookings'
@@ -95,6 +95,19 @@ def main():
     output=ROOT/'rows.json'
     try:old=json.loads(output.read_text())
     except Exception:old={'rows':[]}
+    # This host returned 403 to the public importer. Do not retry automatically.
+    # Retain publicly observed dated rows; enable network only with provider authorization.
+    if os.environ.get('USA_BOOKING_AUTHORIZED')!='1':
+        now=dt.datetime.now(dt.timezone.utc).timestamp()
+        retained=[]
+        for row in old.get('rows',[]):
+            route=routes.get(row.get('route'))
+            r=dates(row,route,places) if route else None
+            if r and r['arrivalEpoch']>=now-86400 and r['departureEpoch']<=now+12*86400:retained.append(r)
+        if retained!=old.get('rows',[]):
+            tmp=output.with_suffix('.tmp');tmp.write_text(json.dumps({'updated':old.get('updated',TODAY.isoformat()),'rows':retained},ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(output)
+        print('Booking provider denied automated access; retained indexed/public snapshots:',len(retained))
+        return
     rp=urllib.robotparser.RobotFileParser('https://'+HOST+'/robots.txt')
     try:rp.parse(fetch(rp.url,500000).splitlines())
     except urllib.error.HTTPError as e:

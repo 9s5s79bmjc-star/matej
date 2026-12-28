@@ -20,6 +20,8 @@ def write(p,x):
     tmp=p.with_suffix(p.suffix+'.tmp')
     tmp.write_text(json.dumps(x,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     tmp.replace(p)
+TZ_ALIASES={'US/Eastern':'America/New_York','US/Central':'America/Chicago','US/Mountain':'America/Denver','US/Pacific':'America/Los_Angeles','US/Alaska':'America/Anchorage','US/Aleutian':'America/Adak','US/Arizona':'America/Phoenix','US/Hawaii':'Pacific/Honolulu','US/East-Indiana':'America/Indiana/Indianapolis','US/Indiana-Starke':'America/Indiana/Knox','US/Michigan':'America/Detroit','US/Samoa':'Pacific/Pago_Pago','Canada/Eastern':'America/Toronto','Canada/Central':'America/Winnipeg','Canada/Pacific':'America/Vancouver','Canada/Mountain':'America/Edmonton'}
+def canonical_tz(s):return TZ_ALIASES.get(s,s)
 def secs(t):
     try:
         h,m,s=map(int,t.split(':'));return h*3600+m*60+s
@@ -45,23 +47,35 @@ def bounds(r):
     except (ValueError,TypeError):return None
 def public_rt(r):
     a=get(r,'urls.authentication_type','authentication_type').lower()
-    return a in ('','0','none','no','no_authentication','no authentication','not_required','public','no authentication required')
+    return a in ('','0','0.0','none','no','no_authentication','no authentication','not_required','public','no authentication required')
 def refs(r):
-    raw=get(r,'static_reference','static_references');ids=re.findall(r'(?:mdb|tld|tdg)-\d+',raw)
+    raw=get(r,'static_reference','static_references');ids=re.findall(r'(?:mdb|tld|tdg|ntd|calitp)-\d+',raw)
     if not ids:ids=['mdb-'+x for x in re.findall(r'\b\d+\b',raw)]
     return ids
 priority_words=re.compile(r'amtrak|greyhound|flixbus|brightline|intercity|trailways|jefferson lines|peter pan|megabus|coach usa|concord coach|barons bus|ourbus|redcoach|bustang|virginia breeze|oregon point|indian trails|martz|salt lake express|alaska|hawaii|honolulu|anchorage|new york|mta |long island|metro.north|nj transit|mbta|boston|chicago|cta|metra|philadelphia|septa|washington metropolitan|wmata|los angeles|bart|san francisco|caltrain|seattle|king county|sound transit|portland|trimet|denver|dallas|houston|miami|atlanta|marta|minneapolis|phoenix|san diego|salt lake|utah transit|las vegas|ferry|railroad',re.I)
 national_words=re.compile(r'amtrak|greyhound|flixbus|brightline|intercity|trailways|jefferson lines|peter pan|megabus|coach usa|concord coach|barons bus|ourbus|redcoach|bustang|virginia breeze|oregon point|indian trails|martz|salt lake express|alaska railroad|marine highway|inter-island ferry|peter pan|northwestern stage|fullington|burlington|dattco|plymouth.*brockton|lamers|peoria charter|michigan flyer|pacific crest|tornado bus|vonlane|express arrow|bayrunner|concord coach|yankee trails',re.I)
 catalog=list(csv.DictReader(io.StringIO(fetch('https://files.mobilitydatabase.org/feeds_v2.csv',40000000).decode('utf-8-sig'))))
 feeds=[];seen=set();rtgroups={}
+def us_country(row):
+    return bool(re.search(r'\b(?:US|USA|PR|VI|GU|AS|MP)\b',get(row,'location.country_code','country_code').upper()))
+us_static={get(row,'id','mdb_source_id'):row for row in catalog if get(row,'data_type')=='gtfs' and us_country(row)}
+us_providers=collections.defaultdict(list)
+for fid,row in us_static.items():
+    label=re.sub(r'[^a-z0-9]','',get(row,'provider').lower())
+    if len(label)>5:us_providers[label].append(fid)
 for r in catalog:
-    country=get(r,'location.country_code','country_code')
-    if not re.search(r'\b(?:US|USA)\b',country.upper()) or get(r,'status').lower() in ('deprecated','inactive','development','future'):continue
+    typ=get(r,'data_type')
+    linked=[i for i in refs(r) if i in us_static] if typ in ('gtfs-rt','gtfs_rt') else []
+    if not linked and typ in ('gtfs-rt','gtfs_rt') and not get(r,'location.country_code','country_code'):
+        linked=us_providers.get(re.sub(r'[^a-z0-9]','',get(r,'provider').lower()),[])
+    if not (us_country(r) or linked) or get(r,'status').lower() in ('deprecated','inactive','development','future'):continue
     fid=get(r,'id','mdb_source_id');provider=get(r,'provider');name=get(r,'name') or provider
     if not re.fullmatch(r'[A-Za-z0-9_-]+',fid):continue
     provider=provider or name
     region=get(r,'location.subdivision_name','subdivision_name');city=get(r,'location.municipality','municipality')
-    bb=bounds(r);prod=useful_url(get(r,'urls.direct_download','direct_download'))
+    bb=bounds(r);prod=useful_url(get(r,'urls.direct_download','direct_download','urls.direct_download_url','direct_download_url'))
+    if linked and not region:region=get(us_static[linked[0]],'location.subdivision_name','subdivision_name')
+    if linked and not city:city=get(us_static[linked[0]],'location.municipality','municipality')
     auth=public_rt(r)
     if get(r,'data_type')=='gtfs':
         if fid in seen:continue
@@ -74,17 +88,18 @@ for r in catalog:
         feeds.append(dict(id=fid,name=name,provider=provider,region=region,city=city,bounds=bb,url=urls[0],alternates=urls[1:],license=get(r,'urls.license','license_url'),overview=bool(priority_words.search(title)),national=bool(national_words.search(title))))
     elif get(r,'data_type') in ('gtfs-rt','gtfs_rt') and auth and prod:
         # Only public, keyless HTTPS endpoints; separate position and prediction feeds.
-        entity=get(r,'entity_type').lower()
-        kind='url' if re.search(r'vehicle.?position',entity) else 'updates' if re.search(r'trip.?update',entity) else None
+        entity=get(r,'entity_type','entity_types').lower()
+        is_vp=bool(re.search(r'\bvp\b|vehicle.?position',entity));is_tu=bool(re.search(r'\btu\b|trip.?update',entity))
+        kind='url' if is_vp else 'updates' if is_tu else None
         if not kind:continue
-        ids=refs(r);key=provider+'|'+region+'|'+','.join(sorted(ids))
+        ids=linked or refs(r);key=provider+'|'+region+'|'+','.join(sorted(ids))
         groups=rtgroups.setdefault(key,[])
         entry=next((x for x in groups if kind not in x),None)
         if entry is None:
             entry=dict(id='rt-'+fid,name=provider,region=region,city=city,bounds=bb,scheduleIds=ids,overview=bool(priority_words.search(provider+' '+name)))
             groups.append(entry)
         entry[kind]=prod
-        if re.search(r'vehicle.?position',entity) and re.search(r'trip.?update',entity):entry['url']=prod;entry['updates']=prod
+        if is_vp and is_tu:entry['url']=prod;entry['updates']=prod
 # Publisher endpoints for nationwide feeds, including Greyhound in the combined Flix feed.
 extras=[
  ('mdb-11','Amtrak','https://content.amtrak.com/content/gtfs/GTFS.zip','https://www.amtrak.com/',True),
@@ -121,7 +136,8 @@ def convert(f):
                 chunk=r.read(1024*1024)
                 if not chunk:break
                 total+=len(chunk)
-                if total>120000000:raise ValueError('download exceeds 120 MB')
+                limit=370000000 if f['id']=='ntd-20177' else 120000000
+                if total>limit:raise ValueError('download exceeds '+str(limit//1000000)+' MB')
                 tmp.write(chunk)
         tmp.seek(0)
         with zipfile.ZipFile(tmp) as z:return convert_zip(f,z)
@@ -138,6 +154,7 @@ def convert_zip(f,z):
         
         return ({k:(v.strip() if isinstance(v,str) else v) for k,v in row.items()} for row in csv.DictReader(f,fieldnames=headers,delimiter=delim))
     agencies=list(rows('agency.txt'));tz=next((x.get('agency_timezone') for x in agencies if x.get('agency_timezone')), 'America/New_York')
+    tz=canonical_tz(tz)
     try:ZoneInfo(tz)
     except Exception:raise ValueError('unknown agency timezone: '+tz)
     masks=collections.defaultdict(int)
@@ -153,13 +170,14 @@ def convert_zip(f,z):
                 elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
     if not any(masks.values()):raise ValueError('no valid calendar for '+days[0].isoformat()+' to '+days[-1].isoformat())
     an={a.get('agency_id',''):a.get('agency_name','') for a in agencies}
-    az={a.get('agency_id',''):a.get('agency_timezone') or tz for a in agencies}
+    az={a.get('agency_id',''):canonical_tz(a.get('agency_timezone') or tz) for a in agencies}
     au={a.get('agency_id',''):useful_url(a.get('agency_url','')) for a in agencies}
+    af={a.get('agency_id',''):useful_url(a.get('agency_fare_url','')) for a in agencies}
     rr={};routes=[]
     for r in rows('routes.txt'):
         m=mode(r.get('route_type'))
         if not m:continue
-        rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider']),r['route_id'],az.get(r.get('agency_id',''),tz),au.get(r.get('agency_id',''),'')])
+        rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider']),r['route_id'],az.get(r.get('agency_id',''),tz),au.get(r.get('agency_id',''),''),af.get(r.get('agency_id',''),'')])
     # Retain North American cross-border stops, including Canada and Mexico.
     international=False
     ss={};stops=[];local_stops=set()
@@ -170,7 +188,7 @@ def convert_zip(f,z):
         if not local:continue
         ss[s['stop_id']]=len(stops)
         if local:local_stops.add(len(stops))
-        stops.append([s.get('stop_name',''),round(lat,5),round(lon,5),s.get('platform_code',''),s['stop_id'],s.get('stop_timezone','')])
+        stops.append([s.get('stop_name',''),round(lat,5),round(lon,5),s.get('platform_code',''),s['stop_id'],canonical_tz(s.get('stop_timezone',''))])
     trips={}
     for t in rows('trips.txt'):
         mask=masks[t['service_id'].strip()]
@@ -208,12 +226,12 @@ def convert_zip(f,z):
         remap={s:i for i,s in enumerate(used)}
         stops=[stops[s] for s in used]
         patterns=[[r,head,[(remap[s],a,b) for s,a,b in seq]] for r,head,seq in patterns]
-    data={'schema':2,'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
+    data={'schema':3,'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     if len(blob)>75000000:raise ValueError('feed output exceeds 55 MB')
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
     packed=gzip.compress(blob,compresslevel=5,mtime=0)
-    return packed,dict(f,schema=2,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
+    return packed,dict(f,schema=3,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
 
 def task(f):
     errors=[]
@@ -233,17 +251,17 @@ for f in feeds:
     else:data[f['id']]=dict(f,status='pending',lastAttempt=p.get('lastAttempt',''))
 # Start with the nationwide operators, then cycle through states, prioritizing missing
 # feeds so a time-limited run continues with the remaining regions on its next run.
-retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('schema')!=2 or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
+retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('schema')!=3 or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
 if os.environ.get('USA_ONLY_NATIONAL')=='1':retry=[f for f in retry if f['national']]
 def order(f):
     old=previous.get(f['id'],{})
-    return (0 if f['national'] else 1,old.get('lastAttempt',''),0 if f['overview'] else 1,f['region'],f['id'])
+    return (0 if f['national'] else 1,0 if data[f['id']]['status']!='ok' else 1,old.get('lastAttempt',''),0 if f['overview'] else 1,f['region'],f['id'])
 retry.sort(key=order)
 if retry:
     groups=collections.defaultdict(collections.deque)
     nationwide=[x for x in retry if x['national']]
     for f in retry:
-        if not f['national']:groups[(previous.get(f['id'],{}).get('lastAttempt',''),f['region'])].append(f)
+        if not f['national']:groups[(('0' if data[f['id']]['status']!='ok' else '1')+previous.get(f['id'],{}).get('lastAttempt',''),f['region'])].append(f)
     # oldest-attempt groups first, round-robin among states within each wave
     dates=sorted({k[0] for k in groups})
     queue=list(nationwide)

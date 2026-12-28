@@ -2,7 +2,7 @@
    offer is not evidence that a specific vehicle or a berth is available. */
 (function(){
 'use strict';
-let catalog=null,rows=[],rmap=new Map(),marks=new Map(),layer,renderer,lastFetch=0,busy=false;
+let catalog=null,connections=null,rows=[],rmap=new Map(),marks=new Map(),layer,renderer,lastFetch=0,busy=false;
 const norm=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function opkey(op){let x=norm(op);if(x.includes('greyhound'))return 'greyhound';if(x.includes('flixbus'))return 'flixbus';if(x.includes('amtrak'))return 'amtrak';if(x.includes('peterpan'))return 'peterpan';if(x.includes('brightline'))return 'brightline';if(x.includes('megabus'))return 'megabus';return x}
@@ -15,7 +15,7 @@ async function refresh(){if(busy)return;busy=true;try{
  const [c,d]=await Promise.all([get('catalog.json'),get('rows.json')]);if(!c.places||!Array.isArray(c.routes)||!Array.isArray(d.rows))throw Error('schema');
  catalog=c;rmap=new Map(c.routes.map(x=>[x.id,x]));
  rows=[...new Map(d.rows.filter(x=>rmap.has(x.route)&&safe(x.url)&&Number.isFinite(x.departureEpoch)&&Number.isFinite(x.arrivalEpoch)&&x.arrivalEpoch>x.departureEpoch&&x.arrivalEpoch>x.departureEpoch&&x.arrivalEpoch-x.departureEpoch<=432000).map(x=>[key(x),x])).values()];
- lastFetch=Date.now();render();
+ lastFetch=Date.now();render();get('connections.json').then(x=>{if(x.places&&Array.isArray(x.journeys))connections=x}).catch(()=>{});
  }catch(e){console.warn('Booking observations not refreshed',e.message)}finally{busy=false}
 }
 function endDate(r,place){try{return new Intl.DateTimeFormat('sv-SE',{timeZone:place[3],year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(r.arrivalEpoch*1000))}catch{return '—'}}
@@ -25,11 +25,29 @@ function list(found,label='Dříve zveřejněné rezervační nabídky'){
  let sorted=[...new Map(found.map(r=>[key(r),r])).values()].sort((a,b)=>a.departureEpoch-b.departureEpoch);
  return '<p><b>'+esc(label)+'</b></p>'+sorted.slice(0,16).map(item).join('')+(sorted.length>16?'<small>Další nabídky na stránce prodejce.</small>':'')+'<p class="muted">Jde o datované nabídky, nikoli živou kontrolu volných míst, třídy či ceny.</p>'
 }
+function searchOptions(op,d,p,r){
+ if(!catalog||!d||!p||!['rail','bus'].includes(r[2]))return '';
+ const st=d.stops[p[2][0][0]],en=d.stops[p[2].at(-1)[0]];if(!st||!en)return '';
+ const distance=Math.hypot((st[1]-en[1])*111,(st[2]-en[2])*111*Math.cos((st[1]+en[1])*Math.PI/360));
+ if(distance<(r[2]==='bus'?35:15))return '';
+ let match=catalog.routes.filter(x=>x.kind===r[2]&&nearby(st,catalog.places[x.a])&&nearby(en,catalog.places[x.b])).sort((a,b)=>a.priority-b.priority);
+ let html='',q=match.find(x=>x.priority===1&&x.urls.some(safe));
+ if(q){let a=catalog.places[q.a],b=catalog.places[q.b],u=q.urls.find(safe);html='<p><b>Vyhledat spoj v prodeji:</b> <a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(a[0])+' → '+esc(b[0])+'</a><br><small>Odkaz na vyhledávání, dostupnost konkrétního spoje není ověřena.</small></p>'}
+ if(!html&&connections){let k=opkey(op);
+  const candidates=connections.journeys.filter(j=>opkey(j[0])===k&&j[1]===r[2]);
+  for(let j of candidates){let a=j[2].find(i=>connections.places[i]&&nearby(st,connections.places[i])),b=[...j[2]].reverse().find(i=>connections.places[i]&&nearby(en,connections.places[i]));if(!a||!b||a===b||j[2].indexOf(a)>=j[2].lastIndexOf(b))continue;
+    let u;try{u=new URL(j[3]);if(u.protocol!=='https:')u=null}catch{u=null}
+    if(u)html='<p><b>Oficiální vyhledávání / jízdné:</b> <a href="'+esc(u.href)+'" target="_blank" rel="noopener">'+esc(op)+'</a><br><small>'+esc(connections.places[a][0])+' → '+esc(connections.places[b][0])+' · dle veřejného JŘ, prodej a volná místa neověřeny.</small></p>';
+    break;
+  }
+ }
+ return html
+}
 function matchSchedule(op,d,p,start,sec,r){
  if(!catalog||!p||!d)return '';
  let k=opkey(op),base=Date.now()/1000+start-sec;
  const ss=p[2].map(x=>({stop:d.stops[x[0]],a:base+x[1],b:base+x[2]}));
- return list(rows.filter(x=>{if(opkey(x.operator)!==k)return false;let q=rmap.get(x.route),a=catalog.places[q.a],b=catalog.places[q.b];if(q.kind!==r[2])return false;
+ return searchOptions(op,d,p,r)+list(rows.filter(x=>{if(opkey(x.operator)!==k)return false;let q=rmap.get(x.route),a=catalog.places[q.a],b=catalog.places[q.b];if(q.kind!==r[2])return false;
  let i=ss.findIndex(z=>z.stop&&nearby(z.stop,a)&&Math.abs(z.b-x.departureEpoch)<=600);
  return i>=0&&ss.slice(i+1).some(z=>z.stop&&nearby(z.stop,b)&&Math.abs(z.a-x.arrivalEpoch)<=600)}));
 }

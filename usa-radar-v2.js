@@ -92,7 +92,7 @@ function inferMode(s){return /subway|metro rail/i.test(s)?'metro':/ferry|water t
 async function catalog(){
  if(Date.now()-catalogAt<300000)return;catalogAt=Date.now();
  try{
- const c=await json(new URL('usa-data/catalog.json',location.href).href);
+ let c;try{c=await json(new URL('usa-data/catalog.json',location.href).href)}catch{c=await json('https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/usa-data/catalog.json')}
  for(const x of c.realtime||[]){if(!x.url&&!x.updates)continue;const same=feeds.find(f=>(x.url&&(x.url===f.url||x.url===f.updates))||(x.updates&&(x.updates===f.url||x.updates===f.updates)));
  if(same){same.scheduleIds=[...new Set([...(same.scheduleIds||[]),...(x.scheduleIds||[])])];if(!same.updates&&x.updates)same.updates=x.updates;if(!same.url&&x.url)same.url=x.url;continue}
  if(feeds.some(f=>f.id===x.id))continue;feeds.push({...x,mode:inferMode(x.name)});
