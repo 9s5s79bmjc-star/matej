@@ -1,0 +1,92 @@
+{
+  "cy-emel": {
+    "path": "./data/cy-emel.json",
+    "name": "EMEL – Limassol",
+    "from": "20261228",
+    "to": "20270328",
+    "records": 8088,
+    "license": "CC BY 4.0 · © Ministry of Transport, Communications and Works (Kyperská republika), Národní přístupový bod traffic4cyprus.org.cy",
+    "source": "https://motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C6_google_transit.zip&rel=True"
+  },
+  "cy-intercity": {
+    "path": "./data/cy-intercity.json",
+    "name": "Intercity Buses",
+    "from": "20261228",
+    "to": "20270328",
+    "records": 1006,
+    "license": "CC BY 4.0 · © Ministry of Transport, Communications and Works (Kyperská republika), Národní přístupový bod traffic4cyprus.org.cy",
+    "source": "https://motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C5_google_transit.zip&rel=True"
+  },
+  "cy-lpt": {
+    "path": "./data/cy-lpt.json",
+    "name": "Cyprus Public Transport – Larnaka (LPT)",
+    "from": "20261228",
+    "to": "20270328",
+    "records": 8497,
+    "license": "CC BY 4.0 · © Ministry of Transport, Communications and Works (Kyperská republika), Národní přístupový bod traffic4cyprus.org.cy",
+    "source": "https://motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C10_google_transit.zip&rel=True"
+  },
+  "cy-npt": {
+    "path": "./data/cy-npt.json",
+    "name": "Cyprus Public Transport – Nikósie (NPT)",
+    "from": "20261228",
+    "to": "20270328",
+    "records": 31267,
+    "license": "CC BY 4.0 · © Ministry of Transport, Communications and Works (Kyperská republika), Národní přístupový bod traffic4cyprus.org.cy",
+    "source": "https://motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C9_google_transit.zip&rel=True"
+  },
+  "cy-osea": {
+    "path": "./data/cy-osea.json",
+    "name": "OSEA – Famagusta (svobodná oblast)",
+    "from": "20261228",
+    "to": "20270328",
+    "records": 1196,
+    "license": "CC BY 4.0 · © Ministry of Transport, Communications and Works (Kyperská republika), Národní přístupový bod traffic4cyprus.org.cy",
+    "source": "https://motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C4_google_transit.zip&rel=True"
+  },
+  "cy-osypa": {
+    "path": "./data/cy-osypa.json",
+    "name": "OSYPA – Pafos",
+    "from": "20261228",
+    "to": "20270328",
+    "records": 3237,
+    "license": "CC BY 4.0 · © Ministry of Transport, Communications and Works (Kyperská republika), Národní přístupový bod traffic4cyprus.org.cy",
+    "source": "https://motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C2_google_transit.zip&rel=True"
+  },
+  "cy-pame": {
+    "path": "./data/cy-pame.json",
+    "name": "Pame Express",
+    "from": "20261228",
+    "to": "20270129",
+    "records": 80,
+    "license": "CC BY 4.0 · © Ministry of Transport, Communications and Works (Kyperská republika), Národní přístupový bod traffic4cyprus.org.cy",
+    "source": "https://motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C11_google_transit.zip&rel=True"
+  },
+  "ba-flixbus": {
+    "path": "./data/ba-flixbus.json",
+    "name": "FlixBus (mezistátní linky do BiH a přes BiH)",
+    "from": "20261227",
+    "to": "20270626",
+    "records": 36,
+    "license": "ODbL 1.0",
+    "source": "https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1"
+  },
+  "ba-livno": {
+    "path": "./data/ba-livno.json",
+    "name": "Livno-Bus (dálkové linky)",
+    "from": "20261228",
+    "to": "20270211",
+    "records": 42,
+    "license": "CC BY 4.0",
+    "source": "https://livnobus.com"
+  },
+  "li": {
+    "path": "./data/li.json",
+    "name": "Lichtenštejnsko – oficiální švýcarský GTFS",
+    "from": "20261213",
+    "to": "20271211",
+    "records": 8410,
+    "license": "Zdroj: opentransportdata.swiss · podmínky otevřených dat",
+    "source": "https://data.opentransportdata.swiss/dataset/timetable-2027-gtfs2020"
+  }
+}
