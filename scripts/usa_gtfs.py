@@ -2,10 +2,16 @@
 Data source: MobilityData public catalog and publisher-provided GTFS. No synthetic trips."""
 import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib, re, concurrent.futures, tempfile, gzip, time, os
 from urllib.parse import urlparse
+from bisect import bisect_left, bisect_right
 from zoneinfo import ZoneInfo
 root=pathlib.Path('usa-data');root.mkdir(exist_ok=True)
 now=datetime.datetime.now(datetime.timezone.utc)
-days=[(now.astimezone(ZoneInfo('America/New_York')).date()+datetime.timedelta(days=i)) for i in range(-3,12)]
+days=[(now.astimezone(ZoneInfo('America/New_York')).date()+datetime.timedelta(days=i)) for i in range(-3,101)]
+date_keys=[d.strftime('%Y%m%d') for d in days]
+key_index={d:i for i,d in enumerate(date_keys)}
+weekday_masks=collections.defaultdict(int)
+for i,d in enumerate(days):weekday_masks[d.strftime('%A').lower()]|=1<<i
+def wire_mask(mask):return mask if mask<(1<<31) else hex(mask)
 def get(r,*keys):
     for k in keys:
         for alt in (k,k.replace('.','_')):
@@ -162,15 +168,19 @@ def convert_zip(f,z):
     except Exception:raise ValueError('unknown agency timezone: '+tz)
     masks=collections.defaultdict(int)
     for r in rows('calendar.txt'):
-        for i,d in enumerate(days):
-            key=d.strftime('%Y%m%d')
-            a=(r.get('start_date') or '').strip().replace('-','');b=(r.get('end_date') or '').strip().replace('-','')
-            if re.fullmatch(r'\d{8}',a) and re.fullmatch(r'\d{8}',b) and a<=key<=b and (r.get(d.strftime('%A').lower()) or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+        a=(r.get('start_date') or '').strip().replace('-','');b=(r.get('end_date') or '').strip().replace('-','')
+        if not re.fullmatch(r'\d{8}',a) or not re.fullmatch(r'\d{8}',b):continue
+        lo,hi=bisect_left(date_keys,a),bisect_right(date_keys,b)
+        if lo>=hi:continue
+        week=0
+        for weekday,mask in weekday_masks.items():
+            if (r.get(weekday) or '').strip()=='1':week|=mask
+        masks[r['service_id'].strip()]|=week & (((1<<hi)-1)^((1<<lo)-1))
     for r in rows('calendar_dates.txt'):
-        for i,d in enumerate(days):
-            if (r.get('date') or '').strip().replace('-','')==d.strftime('%Y%m%d'):
-                if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
-                elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()] &= ~(1<<i)
+        i=key_index.get((r.get('date') or '').strip().replace('-',''))
+        if i is None:continue
+        if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
+        elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()]&=~(1<<i)
     if not any(masks.values()):raise ValueError('no valid calendar for '+days[0].isoformat()+' to '+days[-1].isoformat())
     an={a.get('agency_id',''):a.get('agency_name','') for a in agencies}
     az={a.get('agency_id',''):canonical_tz(a.get('agency_timezone') or tz) for a in agencies}
@@ -205,7 +215,7 @@ def convert_zip(f,z):
         if a is None or b is None:continue
         t[3].append([int(s['stop_sequence']),ss[s['stop_id']],a,b])
     # Deduplicate identical stop and relative time patterns; retain dated departures.
-    patterns=[];pidx={};departures=[];dedup=set()
+    patterns=[];pidx={};departures=[];dedup=set();active_mask=0
     freq=collections.defaultdict(list)
     for row in rows('frequencies.txt'):
         try:
@@ -221,7 +231,8 @@ def convert_zip(f,z):
         if key not in pidx:pidx[key]=len(patterns);patterns.append([r,head,rel])
         starts=[(start,False)] if tripid not in freq else [(x,exact!='1') for a,b,step,exact in freq[tripid] for x in range(a,b,step)]
         for dt,approx in starts:
-            dep=(pidx[key],dt,mask,tripid,num,approx)
+            dep=(pidx[key],dt,wire_mask(mask),tripid,num,approx)
+            active_mask|=mask
             if dep not in dedup:dedup.add(dep);departures.append(dep)
     if not departures or not stops:raise ValueError('no current scheduled services; stops='+str(len(stops))+' routes='+str(len(routes))+' trips='+str(len(trips))+' with times='+str(sum(bool(t[3]) for t in trips.values())))
     if international:
@@ -234,7 +245,8 @@ def convert_zip(f,z):
     if len(blob)>75000000:raise ValueError('feed output exceeds 55 MB')
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
     packed=gzip.compress(blob,compresslevel=5,mtime=0)
-    return packed,dict(f,schema=3,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
+    active_dates=[d.isoformat() for i,d in enumerate(days) if active_mask & (1<<i)]
+    return packed,dict(f,schema=3,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
 
 def task(f):
     errors=[]
@@ -254,7 +266,7 @@ for f in feeds:
     else:data[f['id']]=dict(f,status='pending',lastAttempt=p.get('lastAttempt',''))
 # Start with the nationwide operators, then cycle through states, prioritizing missing
 # feeds so a time-limited run continues with the remaining regions on its next run.
-retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('schema')!=3 or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
+retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('schema')!=3 or not data[f['id']].get('active_dates') or data[f['id']].get('requested_through','')<(today+datetime.timedelta(days=80)).isoformat() or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
 if os.environ.get('USA_ONLY_NATIONAL')=='1':retry=[f for f in retry if f['national']]
 def order(f):
     old=previous.get(f['id'],{})

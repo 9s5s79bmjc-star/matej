@@ -3,7 +3,7 @@ from collections import defaultdict
 from zoneinfo import ZoneInfo
 
 today=dt.datetime.now(ZoneInfo('America/Bogota')).date()
-days=[today+dt.timedelta(days=i) for i in range(-1,2)]
+days=[today+dt.timedelta(days=i) for i in range(-1,101)]
 keys=[d.strftime('%Y%m%d') for d in days]
 import re
 def request(url,timeout=90):
@@ -32,7 +32,7 @@ for url in dict.fromkeys(urls):
             if n not in nm: continue
             with candidate.open(nm[n]) as f:
                 for x in csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig')):
-                    if n=='calendar.txt' and x['start_date']<=keys[1]<=x['end_date'] or n=='calendar_dates.txt' and x['date'] in keys and x['exception_type']=='1':
+                    if n=='calendar.txt' and x['start_date']<=keys[1]<=x['end_date'] or n=='calendar_dates.txt' and x['date'] in keys[:3] and x['exception_type']=='1':
                         current=True;break
         if not current: candidate.close();print('GTFS outside current validity:',url);continue
         z=candidate; print('Using',url);break
@@ -100,7 +100,8 @@ for k,fs in freqs.items():
             trips[('freq:' if fr.get('exact_times')!='1' else 'fixed:')+k+':'+str(n)]=[*t[:4],st]
 rules={x['booking_rule_id']:x for x in rows('booking_rules.txt') if x.get('booking_rule_id')}
 assert trips and stops and routes, 'Empty data; retain previous cache'
+active_dates=sorted({d for t in trips.values() for d in t[3]})
 os.makedirs('kolumbie-data',exist_ok=True)
-with gzip.open('kolumbie-data/timetable.json.gz','wt',encoding='utf-8',compresslevel=6) as f:json.dump({'dates':keys,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'stops':stops,'routes':routes,'trips':[[k,*v] for k,v in trips.items()],'booking':rules},f,ensure_ascii=False,separators=(',',':'))
+with gzip.open('kolumbie-data/timetable.json.gz','wt',encoding='utf-8',compresslevel=6) as f:json.dump({'dates':active_dates,'generated':dt.datetime.now(dt.timezone.utc).isoformat(),'stops':stops,'routes':routes,'trips':[[k,*v] for k,v in trips.items()],'booking':rules},f,ensure_ascii=False,separators=(',',':'))
 print('GTFS:',len(trips),'trips',len(stops),'stops',len(routes),'lines',len(rules),'booking rules; bytes:',os.path.getsize('kolumbie-data/timetable.json.gz'))
 assert os.path.getsize('kolumbie-data/timetable.json.gz')<95_000_000

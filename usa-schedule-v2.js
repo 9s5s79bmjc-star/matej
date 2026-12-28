@@ -60,6 +60,7 @@ function pump(){
  while(pending.size<4){const f=wanted.find(f=>!cache.has(f.id)&&!pending.has(f.id)&&(!failed.has(f.id)||Date.now()-failed.get(f.id)>180000));if(!f)break;
  const version=index.updated;pending.add(f.id);get(f.id+'.json.gz').then(d=>{if(index.updated===version&&wanted.some(x=>x.id===f.id)&&d.dates&&d.departures&&d.stops&&d.patterns&&d.routes)cache.set(f.id,d);failed.delete(f.id)}).catch(()=>failed.set(f.id,Date.now())).finally(()=>{pending.delete(f.id);requestPaint();pump()})}
 }
+function hasDay(mask,i){return typeof mask==='string' ? (BigInt(mask)&(1n<<BigInt(i)))!==0n : i<31 && (mask&(1<<i))!==0}
 function occurrences(d,c){let result=[];for(let o of [-3,-2,-1,0,1]){let i=d.dates.indexOf(day(c.d,o));if(i>=0)result.push([i,c.s-o*86400,o])}return result}
 function stopName(op,id){if(!id)return '';let found='';const group=norm(op);for(const f of wanted){if(!norm(f.provider).includes(group)&&!group.includes(norm(f.provider)))continue;let d=cache.get(f.id);if(!d)continue;let s=d.stops.find(s=>s[4]===id);if(s){found=s[0];break}}return found}
 const getv=(o,...keys)=>{for(const k of keys)if(o?.[k]!=null)return o[k]};
@@ -102,7 +103,7 @@ function board(refs,at){
  for(const {f,d,i} of refs){let clocksHere=new Map(),pats=new Map();
  for(let p=0;p<d.patterns.length;p++){const seq=d.patterns[p][2],rows=seq.filter(s=>s[0]===i);if(rows.length)pats.set(p,rows)}
  for(const dep of d.departures){const [pid,start,mask,trip]=dep,rows=pats.get(pid);if(!rows)continue;const p=d.patterns[pid],r=d.routes[p[0]],op=nameOf(f,r);
- for(const [di,sec,offset] of occurrences(d,rclock(d,r,clocksHere))){if(!(mask&(1<<di)))continue;for(const s of rows){let u=trip?cfg.realtime(f,op,trip,d.dates[di]):null,v=stopDelay(u,d,s,start,sec),delay=v.delay??u?.delay??null;let t=start+s[2]+(delay??0)-sec;if(t< -30||t>12*3600)continue;let tm=stopTime(d,d.stops[i],start+s[2],sec,r),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,delay,actual:delay!=null?stopTime(d,d.stops[i],start+s[2]+delay,sec,r):null,cancelled:u?.cancelled||v.skip})}}}
+ for(const [di,sec,offset] of occurrences(d,rclock(d,r,clocksHere))){if(!hasDay(mask,di))continue;for(const s of rows){let u=trip?cfg.realtime(f,op,trip,d.dates[di]):null,v=stopDelay(u,d,s,start,sec),delay=v.delay??u?.delay??null;let t=start+s[2]+(delay??0)-sec;if(t< -30||t>12*3600)continue;let tm=stopTime(d,d.stops[i],start+s[2],sec,r),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,delay,actual:delay!=null?stopTime(d,d.stops[i],start+s[2]+delay,sec,r):null,cancelled:u?.cancelled||v.skip})}}}
  }
  out.sort((a,b)=>a.t-b.t);
  cfg.panel('<h2>'+esc(title)+'</h2><p>Nejbližší odjezdy · místní čas · živé údaje, kde jsou dostupné</p><table><thead><tr><th>Odj.</th><th>Linka / směr</th><th>Nást.</th><th>Živě</th></tr></thead><tbody>'+out.slice(0,50).map(x=>'<tr><td>'+x.tm+'</td><td>'+esc(x.r[0]+' · '+(x.p[1]||x.r[1]||x.op))+'<br><small>'+esc(x.op)+'</small></td><td>'+esc(x.platform||'—')+'</td><td>'+esc(x.cancelled?'Zrušen / vynechán':x.actual?x.actual+' ('+cfg.delayText(x.delay)+')':'—')+'</td></tr>').join('')+'</tbody></table>'+(out.length?'':'<p>Žádný další odjezd v dostupných datech.</p>')+(window.USAReservations?.nearStation(refs[0]?.d.stops[refs[0]?.i])||''),at)
@@ -116,7 +117,7 @@ function render(){
  if(showStops)for(let i=0;i<d.stops.length;i++){let s=d.stops[i];if(!b.contains([s[1],s[2]]))continue;let key=norm(s[0])+'|'+s[1].toFixed(4)+'|'+s[2].toFixed(4),v=stopRefs.get(key);if(!v){v={s,refs:[]};stopRefs.set(key,v)}v.refs.push({f,d,i})}
  for(const dep of d.departures){
   const [pid,start,mask,trip,num,approx]=dep,p=d.patterns[pid];if(!p)continue;const r=d.routes[p[0]],seq=p[2];if(!r||!seq?.length)continue;let op=nameOf(f,r),tz=routeTZ(d,r);if(!dayCache.has(tz))dayCache.set(tz,occurrences(d,rclock(d,r,clocksHere)));let days=dayCache.get(tz);
-  for(let [di,sec,offset] of days){if(!(mask&(1<<di)))continue;let t=sec-start;const pad=trip?21600:0;if(t<seq[0][1]-pad||t>seq.at(-1)[2]+pad)continue;
+  for(let [di,sec,offset] of days){if(!hasDay(mask,di))continue;let t=sec-start;const pad=trip?21600:0;if(t<seq[0][1]-pad||t>seq.at(-1)[2]+pad)continue;
    const u=trip?cfg.realtime(f,op,trip,d.dates[di]):null;if(u?.cancelled||cfg.hasLive(f,op,trip,d.dates[di],num))continue;const shift=liveShift(u,d,p,start,sec);t-=shift??0;if(t<seq[0][1]||t>seq.at(-1)[2])continue;
    let lo=0,hi=seq.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(seq[mid][1]<=t)lo=mid;else hi=mid-1}
    const x=seq[lo],y=seq[lo+1],s=d.stops[x[0]],n=y?d.stops[y[0]]:null;if(!s)continue;
