@@ -18,7 +18,7 @@ sources.append({'id':'cz-rail','name':'České železniční jízdní řády –
 sources.extend([
     {'id':'pl-gdansk','name':'ZTM Gdańsk','url':'https://ckan.multimediagdansk.pl/dataset/c24aa637-3619-4dc2-a171-a23eec8f2172/resource/30e783e4-2bec-4a7d-bb22-ee3e3b26ca96/download/gtfsgoogle.zip','license':'CC BY (ZTM Gdańsk)','zone':'Europe/Warsaw'},
     {'id':'pl-wejherowo','name':'MZK Wejherowo','url':'https://mkuran.pl/gtfs/wejherowo.zip','license':'CC0-1.0','zone':'Europe/Warsaw'},
-    {'id':'pl-gdansk-ferry','name':'POLSCA Baltic Ferries – Gdańsk','url':'https://mkuran.pl/gtfs/polsca_ferries.zip','license':'CC-BY-4.0','zone':'Europe/Warsaw'},
+    {'id':'pl-gdansk-ferry','name':'POLSCA Baltic Ferries – Gdańsk, Gdynia a okolí','url':'https://mkuran.pl/gtfs/polsca_ferries.zip','license':'CC-BY-4.0','zone':'Europe/Warsaw'},
 ])
 from shapely.geometry import shape, Point, LineString
 from shapely.ops import unary_union
@@ -148,7 +148,7 @@ def process(src):
     for k,(ri,head,short,mask,shapeid) in trips.items():
         seq=sorted(calls.get(k,[]))
         if len(seq)<2 or seq[-1][2]<seq[0][3]:continue
-        if src['id']=='pl-gdansk-ferry' and not any(54.25<=stops[s][1]<=54.5 and 18.5<=stops[s][2]<=18.9 for _,s,_,_ in seq):continue
+        if src['id']=='pl-gdansk-ferry' and not any(54.04<=stops[s][1]<=54.87 and 17.95<=stops[s][2]<=19.1 for _,s,_,_ in seq):continue
         countries={country(stops[s][1],stops[s][2]) for _,s,a,d in seq}
         if src['id']!='pl-gdansk-ferry' and not countries.intersection(('POL','UKR')):continue
         cross='cross' if {'POL','UKR'}.issubset(countries) else 'intl' if 'other' in countries else ''

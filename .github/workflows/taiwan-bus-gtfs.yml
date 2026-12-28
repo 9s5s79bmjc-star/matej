@@ -1,0 +1,45 @@
+name: Taiwan public bus GTFS
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '35 4 * * 2,5'
+  push:
+    paths:
+      - 'scripts/taiwan_bus_gtfs.py'
+      - '.github/workflows/taiwan-bus-gtfs.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: taiwan-bus-gtfs
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            nove-radary
+            scripts/nove_radary.py
+            scripts/taiwan_bus_gtfs.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m py_compile scripts/taiwan_bus_gtfs.py
+      - run: python3 scripts/taiwan_bus_gtfs.py
+      - name: Save and publish public bus data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- nove-radary/tw/tdx-bus-* nove-radary/tw/bus-manifest.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Taiwan public bus and non-rail timetables"
+          for i in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            sleep 3
+          done
+          exit 1
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
