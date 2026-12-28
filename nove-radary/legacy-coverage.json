@@ -307,6 +307,24 @@
       "file": "eternity-road-saudi.json",
       "note": "Čtyři směry, šest odjezdů za týden; kalendář 17.12.2026–15.2.2027. Jednotlivé rozpisy: https://busmaps.com/en/saudi-arabia/public_transit-line-Muscat-Riyadh-1006588338-3680273442 , https://busmaps.com/en/saudi-arabia/public_transit-line-Riyadh-Muscat-2955698759-3680273442 , https://busmaps.com/en/saudi-arabia/public_transit-line-Muscat-Makkah-2897520884-1415363750 , https://busmaps.com/en/saudi-arabia/public_transit-line-Makkah-Muscat-589136994-917387807 . Souřadnice zastávek přibližné; výjimky kalendáře nejsou ověřeny.",
       "detailNote": "Zveřejněné jízdní časy, všechny zobrazené v čase Ománu (v Saúdské Arábii −1 h). Souřadnice přibližné a poloha odhadovaná; GPS není k dispozici."
+    },
+    {
+      "id": "gtc-muscat-salalah-dec",
+      "name": "Gulf Transport Company (GTC) – Muscat–Salalah, také noční",
+      "info": "https://12go.asia/en/operator/gulf-transport-company-gtc",
+      "license": "Jednotlivé zveřejněné časy spojů.",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "trips": 8,
+      "today": 8,
+      "march31": 0,
+      "file": "gtc-muscat-salalah-dec.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Zveřejněné pravidelné odjezdy 07:00, 10:00, 19:00, 20:30 v obou směrech. Rozpis z 12.12. uvádí 12 h 30 min Salalah–Muscat; opačné příjezdy jsou odhadnuty stejně. Konkrétní provozní dny 28.12.–3.1. nejsou ověřeny, opakování rozpisu je pouze krátkodobý plánovací odhad. Terminály a přímkové polohy přibližné; lůžka nejsou potvrzena.",
+      "detailNote": "Zveřejněný čas odjezdu, konkrétní provozní den neověřen. Příjezd z Muscatu odhad (+12 h 30 min). Poloha orientační, nikoli GPS."
     }
   ],
   "ae": [
