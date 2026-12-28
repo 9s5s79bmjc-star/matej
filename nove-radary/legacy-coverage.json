@@ -438,6 +438,24 @@
       "today": 12,
       "note": "Převzaty již ověřené výřezy z radaru Ománu (Muscat/Sohar–Sharjah a Muscat–Dubai).",
       "detailNote": "Datované časy koncových zastávek; mezilehlá poloha je odhadem, nikoli GPS."
+    },
+    {
+      "id": "etihad-rail-dec2026",
+      "name": "Etihad Rail – osobní vlaky včetně Liwa Festival",
+      "info": "https://www.etihadrail.ae/live-schedule",
+      "license": "Publikované časy spojů a OSM souřadnice (ODbL).",
+      "status": "ok",
+      "published": "2026-12-28",
+      "from": "2026-12-28",
+      "to": "2027-01-03",
+      "trips": 24,
+      "today": 22,
+      "march31": 0,
+      "file": "etihad-rail-dec2026.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Časy z rezervací ověřených sekundárním zdrojem https://dubaimetrotrains.com/etihad-rail/ a https://uaetrain.ae/train-schedule-today/; Liwa Festival do 3.1.2027, pondělní odchylky zapracovány. Souřadnice Madinat Zayed a Liwa jsou přibližné (město), ostatní stanice OSM.",
+      "detailNote": "Plánované časy, nikoli GPS. Poloha odhadovaná mezi stanicemi, Madinat Zayed a Liwa přibližně."
     }
   ],
   "qa": [
