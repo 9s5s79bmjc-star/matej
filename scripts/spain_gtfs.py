@@ -59,12 +59,13 @@ extra=[
  ('es-renfe-ld','Renfe AVE / Alvia / Avant / Media y Larga Distancia','https://ssl.renfe.com/gtransit/Fichero_AV_LD/google_transit.zip','https://data.renfe.com/'),
  ('es-ouigo','OUIGO España','https://gtfs-source-feeds.transit.land/es-nap-1766.zip','https://nap.transportes.gob.es/licencia-datos'),
  ('es-flixbus','FlixBus Europe – services touching Spain','https://gtfs.gis.flix.tech/gtfs_generic_eu.zip','https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1'),
- ('es-metro-madrid','Metro de Madrid / CRTM','https://gtfs-source-feeds.transit.land/es-nap-1427.zip','https://nap.transportes.gob.es/licencia-datos'),
+ ('es-metro-madrid','Metro de Madrid / CRTM','https://gtfs-source-feeds.transit.land/es-nap-1134.zip','https://nap.transportes.gob.es/licencia-datos'),
 ]
 for fid,name,url,license in extra:
     if fid not in seen:feeds.append({'id':fid,'name':name,'provider':name,'url':url,'license':license,'region':'Spain','city':''})
 feeds.sort(key=priority)
 ALTERNATES={
+ 'es-metro-madrid':['https://crtm.maps.arcgis.com/sharing/rest/content/items/5c7f2951962540d69ffe8f640d94c246/data','https://gtfs-source-feeds.transit.land/es-nap-1134.zip'],
  'es-renfe-ld':['https://gtfs-source-feeds.transit.land/es-nap-1098.zip'],
  'es-flixbus':['https://transport.beta.gouv.fr/resources/11681/download'],
  'mdb-2825':['https://gtfs-source-feeds.transit.land/es-nap-1133.zip'],
@@ -75,6 +76,7 @@ ALTERNATES={
  'mdb-2807':['https://gtfs-source-feeds.transit.land/es-nap-2554.zip'],
  'mdb-2785':['https://gtfs-source-feeds.transit.land/es-nap-1766.zip'],
 }
+RT_TRIPS={'es-renfe-ld','mdb-2653','mdb-2720','es-ouigo','es-flixbus','tdg-82386','mdb-2212','mdb-2400','mdb-3508','mdb-3052','mdb-2681','mdb-2713','mdb-892','mdb-2682','mdb-797','mdb-2715','mdb-2732','mdb-2731','mdb-2736','mdb-2776'}
 def convert(f):
     # Spool large archives to disk instead of keeping the compressed archive in RAM.
     with tempfile.TemporaryFile() as tmp:
@@ -155,7 +157,7 @@ def convert_zip(f,z):
         key=(r,head,rel)
         if key not in pidx:pidx[key]=len(patterns);patterns.append([r,head,rel])
         dep=(pidx[key],start,mask)
-        if dep not in dedup:dedup.add(dep);departures.append((*dep,tripid) if f['id'] in ('es-renfe-ld','mdb-2653','es-ouigo','es-flixbus') else dep)
+        if dep not in dedup:dedup.add(dep);departures.append((*dep,tripid) if f['id'] in RT_TRIPS else dep)
     if not departures or not stops:raise ValueError('no current scheduled services; stops='+str(len(stops))+' routes='+str(len(routes))+' trips='+str(len(trips))+' with times='+str(sum(bool(t[3]) for t in trips.values())))
     if international:
         used=sorted({s[0] for p in patterns for s in p[2]})
@@ -166,7 +168,7 @@ def convert_zip(f,z):
     blob=json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()
     if len(blob)>35000000:raise ValueError('feed output exceeds 35 MB')
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
-    return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),status='ok')
+    return blob,dict(f,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),hasTripIds=f['id'] in RT_TRIPS,status='ok')
 def task(f):
     try:
         if 'AECFA' in f['provider']:raise ValueError('air transport excluded from ground transport radar')
@@ -183,7 +185,7 @@ index=[];total=0
 # Reuse successful feeds during retries on the same calendar days.
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
-keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and old.get('dates')==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
+keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and (x['id'] not in RT_TRIPS or x.get('hasTripIds')) and old.get('dates')==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
 for f in feeds:
     if f['id'] in keep:
         index.append(keep[f['id']]);total+=keep[f['id']]['bytes']
