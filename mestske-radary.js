@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const map=L.map('map',{preferCanvas:true,closePopupOnClick:false,zoomControl:false,touchZoom:true,scrollWheelZoom:true,worldCopyJump:true,minZoom:3,maxZoom:19,tapTolerance:20});
-map.setView(window.CITY.center,window.CITY.zoom);
+if(window.CITY.bounds)map.fitBounds(window.CITY.bounds,{padding:[14,14],maxZoom:13});else map.setView(window.CITY.center,window.CITY.zoom);
 const MAPTILER_KEY=''; // Optional public origin-restricted key, never a secret token.
 L.tileLayer(MAPTILER_KEY?'https://api.maptiler.com/maps/dataviz-v4-light/{z}/{x}/{y}.png?key='+encodeURIComponent(MAPTILER_KEY):'https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'+(MAPTILER_KEY?' © MapTiler':'')+' · GTFS: Clément Desouche (CC BY 4.0) · <a href="https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1">FlixBus ODbL</a> · <a href="https://busone.app">BusOne</a> a původní dopravci'}).addTo(map);
 map.createPane('scheduled');map.getPane('scheduled').style.zIndex=430;
@@ -38,7 +38,7 @@ map.on('click',e=>{
 
 
 const colors={rail:'#dc2626',coach:'#4f46e5',bus:'#2563eb',metro:'#9333ea',tram:'#ea580c',trolley:'#059669',ferry:'#0891b2',cable:'#059669',unknown:'#367789'};
-const feeds=[];
+const feeds=window.CITY.key==='monaco'?[{name:'Zest',mode:'bus',feedId:'city-zest',origin:'Zest / transport.data.gouv.fr',url:'https://proxy.transport.data.gouv.fr/resource/zest-menton-riviera-gtfs-rt-vehicle-position',updateUrl:'https://proxy.transport.data.gouv.fr/resource/zest-menton-riviera-gtfs-rt-trip-update'}]:[];
 let live=[],liveMarkers=new Map(),busy=false,liveStatus='GPS: ověřuji zdroje',planStatus='Načítám jízdní řády';
 function status(){ $('status').textContent=liveStatus+' · '+planStatus }
 function panel(content,at){L.popup({maxWidth:340,minWidth:220,autoPan:true}).setLatLng(at).setContent(content).openOn(map)}
@@ -66,6 +66,7 @@ let boCatalog=[],boCatalogAt=0,boState=new Map(),boPositions=new Map(),directPos
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 function validEndpoint(url){try{let u=new URL(url,BO);return u.protocol==='https:'&&u.hostname==='proxy.busone.app'&&/\/gtfs-rt\/(?:vehicle-positions|trip-updates)\.(?:pb|json)$/.test(u.pathname)?u.href:null}catch{return null}}
 function providerMode(name){
+ if(/zest|lignes d[’']azur|compagnie des autobus de monaco/i.test(name))return 'bus';
  if(/trenitalia|trenord|italo|trentino trasporti ferroviari|ferrovie|südtirolbahn/i.test(name)&&!/bus/i.test(name))return 'rail';
  if(/flixbus|marinobus|itabus|blablacar|miccolis|flibco|sita sud|autolinee|busitalia|start romagna|arriva|autobus|bus|sasa|stp|florentia/i.test(name))return /flixbus|marino|itabus|blablacar|miccolis|flibco/i.test(name)?'coach':'bus';
  if(/traghetti|liberty lines|caremar|aliscafo/i.test(name))return 'ferry';

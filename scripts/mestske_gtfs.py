@@ -94,6 +94,8 @@ def convert_zip(f,z):
     for r in rows('routes.txt'):
         m=mode(r.get('route_type'))
         if not m:continue
+        # CAM publishes its harbour shuttle with the bus route type; BB is a boat.
+        if f['id']=='city-cam' and r.get('route_short_name','').strip().upper()=='BB':m='ferry'
         rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider'])])
     # Retain foreign stops of Italy-touching international journeys. For the
     # pan-European feed first identify trips with at least one Italian stop.
@@ -213,6 +215,8 @@ def convert_zip(f,z):
 
 # Local views include the complete stop and time sequences for each touching trip.
 SOURCES = [
+  ["city-zou-rail","ZOU! TER – regionální vlaky a náhradní autobusy","https://transport.data.gouv.fr/resources/83990/download","https://transport.data.gouv.fr/datasets/trains-zou-en-provence-alpes-cote-dazur","Licence Ouverte 2.0","monaco"],
+  ["city-zou-school","ZOU! Scolaire – školní autobusy","https://transport.data.gouv.fr/resources/82136/download","https://transport.data.gouv.fr/datasets/lignes-des-reseaux-transport-zou-provence-alpes-cote-d-azur-scolaire-1-3","Licence Ouverte 2.0","monaco"],
   [
     "city-cam",
     "Compagnie des Autobus de Monaco (CAM)",

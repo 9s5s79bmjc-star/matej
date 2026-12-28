@@ -43,6 +43,8 @@ async function get(name){
 const overlap=(b,v)=>Array.isArray(b)&&b[0]<=v.getNorth()&&b[2]>=v.getSouth()&&b[1]<=v.getEast()&&b[3]>=v.getWest();
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const nameOf=(f,r)=>r[3]||f.provider||f.name;
+const isRivieraRail=(op,r)=>window.CITY.key==='monaco'&&r?.[2]==='rail'&&/^(C[0-9]+|K[0-9]+|L[0-9]+)$/i.test(r[0])&&/sncf|zou/i.test(op);
+const nightBus=(f,r)=>window.CITY.key==='monaco'&&r[2]==='bus'&&((f.id==='city-cam'&&/^N[12]$/.test(r[0]))||(f.id==='city-zou-local'&&r[0]==='601'));
 function requestPaint(){clearTimeout(paintTimer);paintTimer=setTimeout(render,250)}
 async function load(force=false){
  if(!cfg)return;
@@ -61,7 +63,7 @@ async function load(force=false){
 }
 function pump(){
  while(pending.size<4){const f=wanted.find(f=>!cache.has(f.id)&&!pending.has(f.id)&&(!failed.has(f.id)||Date.now()-failed.get(f.id)>180000));if(!f)break;
- const version=index.updated;pending.add(f.id);get(f.id+'.json').then(d=>{if(index.updated===version&&wanted.some(x=>x.id===f.id)&&d.dates&&d.departures&&d.stops&&d.patterns&&d.routes)cache.set(f.id,d);failed.delete(f.id)}).catch(()=>failed.set(f.id,Date.now())).finally(()=>{pending.delete(f.id);requestPaint();pump()})}
+ const version=index.updated;pending.add(f.id);get(f.id+'.json').then(d=>{if(index.updated===version&&wanted.some(x=>x.id===f.id)&&d.dates&&d.departures&&d.stops&&d.patterns&&d.routes){if(f.id==='city-cam')for(const r of d.routes)if(r[0]==='BB')r[2]='ferry';cache.set(f.id,d);}failed.delete(f.id)}).catch(()=>failed.set(f.id,Date.now())).finally(()=>{pending.delete(f.id);requestPaint();pump()})}
 }
 // Backward compatible with old short numeric masks and long hexadecimal calendar masks.
 const calendarMasks=new Map();
@@ -79,7 +81,7 @@ function board(refs,at){
  for(const {f,d,i} of refs){let c=clock(d.tz),pats=new Map();
  for(let p=0;p<d.patterns.length;p++){const seq=d.patterns[p][2],rows=seq.filter(s=>s[0]===i);if(rows.length)pats.set(p,rows)}
  for(const dep of d.departures){const [pid,start,mask,trip]=dep,rows=pats.get(pid);if(!rows)continue;const p=d.patterns[pid],r=d.routes[p[0]],op=nameOf(f,r);
- for(const [di,sec,offset] of occurrences(d,c)){if(!(hasDay(mask,di)))continue;for(const s of rows){let isFirst=p[2][0]===s,isLast=p[2].at(-1)===s;let arr=isFirst?null:start+s[1],dep=isLast?null:start+s[2];let t=Math.min(...[arr,dep].filter(v=>v!==null&&v>=sec-30).map(v=>v-sec));if(t< -30||t>12*3600)continue;let tm=(arr===null?'—':h(arr))+' / '+(dep===null?'—':h(dep)),key=[norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,d,start,date:d.dates[di],f})}}}
+ for(const [di,sec,offset] of occurrences(d,c)){if(!(hasDay(mask,di)))continue;for(const s of rows){let isFirst=p[2][0]===s,isLast=p[2].at(-1)===s;let arr=isFirst?null:start+s[1],dep=isLast?null:start+s[2];let t=Math.min(...[arr,dep].filter(v=>v!==null&&v>=sec-30).map(v=>v-sec));if(t< -30||t>12*3600)continue;let tm=(arr===null?'—':h(arr))+' / '+(dep===null?'—':h(dep)),key=[isRivieraRail(op,r)?'riviera-ter':norm(op),norm(r[0]),norm(p[1]||r[1]),tm].join('|');if(seen.has(key))continue;seen.add(key);out.push({t,tm,r,p,op,platform:d.stops[i][3],trip,d,start,date:d.dates[di],f})}}}
  }
  out.sort((a,b)=>a.t-b.t);
  cfg.panel('<h2>'+esc(title)+'</h2><p>Nejbližší příjezdy a odjezdy dle JŘ · místní čas · zpoždění neznámé</p><table><thead><tr><th>Příj. / odj.</th><th>Linka / směr</th><th>Nást.</th></tr></thead><tbody>'+out.slice(0,50).map((x,i)=>'<tr data-trip="'+i+'" tabindex="0" role="button"><td>'+x.tm+'</td><td>'+esc(x.r[0]+' · '+(x.p[1]||x.r[1]||x.op))+'<br><small>'+esc(x.op)+'</small></td><td>'+esc(x.platform||'—')+'</td></tr>').join('')+'</tbody></table>'+(out.length?'':'<p>Žádný další odjezd v dostupných datech.</p>'),at);bindRows(out.slice(0,50),at,false)
@@ -177,10 +179,11 @@ function paintEstimates(b,zoom){
     if(!(hasDay(mask,dateIndex)))continue;
     const q=position(d,p,start,sec);if(!q||!b.contains([q.lat,q.lon]))continue;
     const date=d.dates[dateIndex],a=d.stops[p[2][0][0]],z=d.stops[p[2].at(-1)[0]];
-    const dedup=[canonical(op),mode,date,start+p[2][0][2],start+p[2].at(-1)[1],a?.[1]?.toFixed(3),a?.[2]?.toFixed(3),z?.[1]?.toFixed(3),z?.[2]?.toFixed(3)].join('|');
+    const dedup=[isRivieraRail(op,r)?'riviera-ter|'+r[0]:canonical(op),mode,date,start+p[2][0][2],start+p[2].at(-1)[1],a?.[1]?.toFixed(3),a?.[2]?.toFixed(3),z?.[1]?.toFixed(3),z?.[2]?.toFixed(3)].join('|');
     if(seen.has(dedup))continue;seen.add(dedup);
     const key=[f.id,di,date].join('|');keep.add(key);let m=markers.get(key);
-    const col=mode==='rail'&&/nightjet|euronight|intercity notte|\bNJ\b|\bEN\b/i.test([r[0],r[1],op].join(' '))?'#5c2d91':cfg.colors[mode]||cfg.colors.unknown;
+    const nightRail=mode==='rail'&&(/nightjet|euronight|intercity notte|intercit[eé]s? de nuit|\bNJ\b|\bEN\b/i.test([r[0],r[1],op].join(' '))||p[2].some(s=>/intercit[eé]s? de nuit/i.test(d.stops[s[0]]?.[4]||'')));
+    const col=nightRail?'#5c2d91':nightBus(f,r)?'#273477':cfg.colors[mode]||cfg.colors.unknown;
     if(!m){m=L.circleMarker([q.lat,q.lon],{renderer,pane:'scheduled',interactive:false,bubblingMouseEvents:false,radius:zoom>=11?7.5:6,color:col,dashArray:'2 2',weight:1.6,fillColor:col,fillOpacity:.48}).addTo(layer);cfg.registerTap(m,'estimate',at=>showTrip(m.record,at,m.reservation,m.quality));markers.set(key,m)}
     m.record={d,p,r,start,date,op,f};m.reservation=reservation;m.quality=q.quality+(reservation?' Rezervační spoj: skutečná poloha neověřená.':'');m.setLatLng([q.lat,q.lon]);m.setRadius(zoom>=11?7.5:6);
    }
@@ -264,10 +267,10 @@ async function openOverviewTrip(p){
 
 function render(){
  if(!cfg||!index)return;
- const b=cfg.map.getBounds().pad(.03),zoom=cfg.map.getZoom(),showStops=zoom>=12,stopRefs=new Map();
+ const b=cfg.map.getBounds().pad(.03),zoom=cfg.map.getZoom(),showStops=zoom>=12,showMajor=window.CITY.key==='monaco'&&zoom>=10,stopRefs=new Map();
  let loaded=0,availableToday=false;
  for(const f of wanted){const d=cache.get(f.id);if(!d)continue;loaded++;let c=clock(d.tz);if(d.dates.includes(c.d))availableToday=true;
- if(showStops&&f.id!=='reservations')for(let i=0;i<d.stops.length;i++){let p=d.stops[i];if(!b.contains([p[1],p[2]]))continue;let key=norm(p[0])+'|'+p[1].toFixed(4)+'|'+p[2].toFixed(4),v=stopRefs.get(key);if(!v){v={s:p,refs:[]};stopRefs.set(key,v)}v.refs.push({f,d,i})}
+ if((showStops||showMajor)&&f.id!=='reservations')for(let i=0;i<d.stops.length;i++){let p=d.stops[i];if(!b.contains([p[1],p[2]])||(!showStops&&!/monaco.monte.carlo|nice.ville|nice.saint.augustin|vintimille|ventimiglia|a[eé]roport|airport|menton(?: gare|$)/i.test(p[0])))continue;let key=norm(p[0])+'|'+p[1].toFixed(4)+'|'+p[2].toFixed(4),v=stopRefs.get(key);if(!v){v={s:p,refs:[]};stopRefs.set(key,v)}v.refs.push({f,d,i})}
  }
  const reservationCount=paintReservations(b,zoom),estimateCount=cfg.showEstimated?paintEstimates(b,zoom):0;
  for(const [key,v] of stopRefs){let m=stations.get(key);if(!m){m=L.circleMarker([v.s[1],v.s[2]],{renderer:stationRenderer,pane:'stations',interactive:false,bubblingMouseEvents:false,radius:3.5,color:'#45576a',weight:1,fillColor:'#fff',fillOpacity:1}).addTo(stopLayer);m.bindTooltip(esc(v.s[0]));cfg.registerTap(m,'station',at=>board(m.refs,at));stations.set(key,m)}m.refs=v.refs}
