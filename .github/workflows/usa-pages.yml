@@ -1,0 +1,39 @@
+name: Publish USA radar on existing Pages site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'usa-radar.html'
+      - 'usa-radar-v2.js'
+      - 'usa-schedule-v2.js'
+      - '.github/workflows/usa-pages.yml'
+  workflow_run:
+    workflows: ['USA nationwide public transit catalog']
+    types: [completed]
+permissions:
+  pages: write
+  contents: read
+concurrency:
+  group: usa-pages-request
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{status,build_type,source,html_url}'
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
+          for i in $(seq 1 36); do
+            result=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest")
+            echo "$result" | jq '{status,commit,error,updated_at}'
+            status=$(echo "$result" | jq -r .status)
+            if [ "$status" = "built" ]; then exit 0; fi
+            if [ "$status" = "errored" ]; then exit 1; fi
+            sleep 15
+          done
+          exit 1
