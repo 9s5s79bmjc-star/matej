@@ -132,7 +132,17 @@ def import_one(code,cfg,source):
             record={"id":sid,"name":name,"url":url,"info":info,"license":license,"zone":zone,"published":feedinfo.get("feed_version") or modified or "", "downloaded":dt.datetime.now(dt.timezone.utc).isoformat(),
                 "sha256":sha,"status":"ok" if result else "expired-or-empty","source_from":str(first or ""),"source_to":str(latest or ""),"from":str(start or ""),"to":str(end or ""),"total":total,"trips":len(result),"today":active_today,"march31":march_count,"frequency_templates":freqcount,"nonexact_intervals":interval,"invalid":bad}
             if result:
-                v={"license":license,"source":name,"info":info,"downloaded":record["downloaded"],"published":record["published"],"zone":zone,"stops":stops,"routes":routes,"services":service_list,"trips":result}
+                # Deduplicate sequences using relative arrival/departure times.
+                # This avoids hundreds of MB of repeated city bus patterns.
+                patterns=[];pattern_ids={}
+                for t in result:
+                    base=t[4][0][2]
+                    p=tuple((s,a-base,d-base) for s,a,d in t[4])
+                    idx=pattern_ids.get(p)
+                    if idx is None:
+                        idx=len(patterns);pattern_ids[p]=idx;patterns.append(p)
+                    t[4]=idx;t.append(base)
+                v={"patterns":patterns,"format":2,"license":license,"source":name,"info":info,"downloaded":record["downloaded"],"published":record["published"],"zone":zone,"stops":stops,"routes":routes,"services":service_list,"trips":result}
                 encoded=json.dumps(v,ensure_ascii=False,separators=(",",":")).encode()
                 if len(encoded)>90_000_000:raise ValueError("Datový výstup přes 90 MB; nutné další rozdělení zdroje")
                 out=gzip.compress(encoded,compresslevel=5,mtime=0)
