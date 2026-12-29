@@ -1,6 +1,11 @@
 name: Refresh RegioJet train radar
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'regiojet-rail/update.py'
+      - '.github/workflows/regiojet-rail-refresh.yml'
   schedule:
     - cron: '15 3 * * *'
 permissions:
