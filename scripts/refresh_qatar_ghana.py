@@ -8,7 +8,8 @@ ROOT=pathlib.Path(".")
 QA=ROOT/"nove-radary/qa"
 GH=ROOT/"published-radar-data/ghana-departures.json"
 COVERAGE=ROOT/"nove-radary/legacy-coverage.json"
-JIA="https://www.ridejia.com/bus/accra-to-kumasi"
+JIA="https://www.ridejia.com/operators/jia-express"
+JIA_SOURCES=[JIA,"https://www.ridejia.com/bus/accra-to-kumasi","https://www.ridejia.com/bus/kumasi-to-accra"]
 MOOVIT="https://moovitapp.com/index/en/public_transit-time-"
 SPECS={
  "R702":{"template":"karwa-r702-dec29.json","endpoints":[("Lusail Bus Station","Aquatic Research Center","r702-Doha-5877-1497526-94695722-6440914-0"),("Aquatic Research Center","Lusail Bus Station","r702-Doha-5877-1497526-94695722-6440915-0")]},
@@ -101,11 +102,9 @@ def qatar():
     if new:
         cover["qa"].extend(new);COVERAGE.write_text(json.dumps(cover,ensure_ascii=False,indent=2)+"\n")
     return len(new)
-def ghana():
-    today=dt.datetime.now(ZoneInfo("Africa/Accra")).date()
-    page=Page(get(JIA));joined="\n".join(page.text)
-    # Headings show day of week, calendar day and month, so infer the year only
-    # by matching one actual date within the visible next seven days.
+def parse_ghana_page(body,today):
+    page=Page(body);joined="\n".join(page.text)
+    # Match the actual weekday, day and month to the next eight calendar dates.
     headers=list(re.finditer(r"(?m)^(Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(\d{1,2})\s+([A-Z][a-z]{2})$",joined))
     dates={d.strftime("%a %d %b").replace(" 0"," "):d.isoformat() for d in (today+dt.timedelta(days=i) for i in range(8))}
     trips={}
@@ -123,10 +122,23 @@ def ghana():
                 a,boarding,b,destination="Kumasi","Asafo","Accra","Circle"
             else:continue
             t={"date":date,"time":m.group(1),"from":a,"boarding":boarding,"to":b,"destination":destination,"arrival":None}
-            trips[(date,t["time"],a)]=t
-    if not trips:raise ValueError("Booking page did not expose actual dated departures")
-    GH.write_text(json.dumps({"checked":today.isoformat(),"zone":"Africa/Accra","operator":"JIA Express","source":JIA,"trips":[trips[k] for k in sorted(trips)]},indent=2,ensure_ascii=False)+"\n")
-    print("Ghana verified",len(trips),"dated departures, no arrival or GPS",flush=True)
+            trips[(date,t["time"],a,boarding,destination)]=t
+    return trips
+def ghana():
+    today=dt.datetime.now(ZoneInfo("Africa/Accra")).date()
+    trips={};used=[];failed=[]
+    for url in JIA_SOURCES:
+        try:
+            rows=parse_ghana_page(get(url),today)
+            if not rows:raise ValueError("No explicitly dated departures")
+            trips.update(rows);used.append(url)
+            print("Ghana source",url,len(rows),flush=True)
+        except Exception as e:
+            failed.append({"source":url,"error":str(e)[:160]})
+            print("Ghana source unavailable",url,str(e)[:160],flush=True)
+    if not trips:raise ValueError("Booking pages did not expose actual dated departures")
+    GH.write_text(json.dumps({"checked":today.isoformat(),"zone":"Africa/Accra","operator":"JIA Express","source":used[0],"sources":used,"failedSources":failed,"trips":[trips[k] for k in sorted(trips)]},indent=2,ensure_ascii=False)+"\n")
+    print("Ghana verified",len(trips),"unique dated departures, no arrival or GPS",flush=True)
     return 1
 def main():
     ok=0
