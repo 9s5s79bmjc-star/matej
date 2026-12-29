@@ -1,0 +1,32 @@
+name: Check Gdansk public parking occupancy
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/check-gdansk-parking.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Validate official parking data
+        run: |
+          python - <<'PY'
+          import json, urllib.request
+          urls = {
+            'list': 'https://ckan.multimediagdansk.pl/dataset/cb1e2708-aec1-4b21-9c8c-db2626ae31a6/resource/d361dff3-202b-402d-92a5-445d8ba6fd7f/download/parking-lots.json',
+            'occupancy': 'https://ckan2.multimediagdansk.pl/parkingLots'
+          }
+          for name, url in urls.items():
+            try:
+              req=urllib.request.Request(url, headers={'User-Agent':'Matej public transit project / public parking data','Accept':'application/json','Origin':'https://9s5s79bmjc-star.github.io'})
+              with urllib.request.urlopen(req,timeout=20) as res:
+                obj=json.loads(res.read(100000))
+                print(name, 'HTTP',res.status,'CORS',res.headers.get('Access-Control-Allow-Origin'),'response Date',res.headers.get('Date'), flush=True)
+                print(json.dumps(obj,ensure_ascii=False)[:12000],flush=True)
+            except Exception as exc:
+              print(name,type(exc).__name__,str(exc),flush=True)
+              if name=='occupancy': raise
+          PY
