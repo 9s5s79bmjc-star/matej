@@ -126,6 +126,21 @@ def main():
                 urls=[url]
                 if key=="czrail":
                     urls.append("https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip")
+                elif key=="skrail":
+                    # ŽSR's old page now serves HTML; resolve the current ZIP
+                    # from the national open-data catalog, as the Slovakia
+                    # and combined RegioJet/FlixBus radars already do.
+                    payload={"language":"sk","page":1,"pageSize":1,"filters":{"id":["ebeeedf1-aca2-451a-bdc0-35d536714888"]},"requiredFacets":[]}
+                    req=urllib.request.Request("https://data.slovensko.sk/datasets/search",data=json.dumps(payload).encode("utf-8"),headers={"Content-Type":"application/json","Accept":"application/json","User-Agent":"RegioJet timetable map/1.0"})
+                    try:
+                        with urllib.request.urlopen(req,timeout=40) as response:
+                            meta=json.load(response)
+                        distributions=[d for d in meta.get("items",[{}])[0].get("distributions",[]) if d.get("downloadUrl","").startswith("https://")]
+                        distributions.sort(key=lambda d:(d.get("modified") or d.get("issued") or "",".zip" in d["downloadUrl"].lower()),reverse=True)
+                        urls=list(dict.fromkeys([d["downloadUrl"] for d in distributions[:2]]+["https://data.slovensko.sk/download?id=65f12583-ddfc-4363-a82f-371cf62dd4ec",url]))
+                    except Exception as e:
+                        print("ŽSR catalog error:",e,flush=True)
+                        urls=["https://data.slovensko.sk/download?id=65f12583-ddfc-4363-a82f-371cf62dd4ec",url]
                 failures=[]
                 for attempt, candidate in enumerate(urls if len(urls)>1 else urls*2):
                     try:
