@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/brazil-metrofor.yml'
+      - 'scripts/import_metrofor_public_timetable.py'
   schedule:
     - cron: '25 5 * * *'
 permissions:
@@ -16,9 +17,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
+      - name: Fetch and validate official METROFOR GTFS
+        id: official
+        continue-on-error: true
+        run: |
           python3 - <<'PY'
-          import urllib.request, zipfile, io, csv, datetime, pathlib
+          import urllib.request, zipfile, io, csv, datetime, pathlib, json
           url='https://info.metrofor.ce.gov.br/gtfs_file'
           with urllib.request.urlopen(url,timeout=60) as r:
               data=r.read(30000001)
@@ -38,12 +42,18 @@ jobs:
           p=pathlib.Path('public-extra-gtfs/brazil-metrofor.zip')
           p.parent.mkdir(exist_ok=True)
           p.write_bytes(data)
+          p.with_name('brazil-metrofor-source.json').write_text(json.dumps({'source':url,'publisher':'METROFOR','license':'https://creativecommons.org/licenses/by/4.0/','derived':False},indent=2)+'\n')
           PY
+      - name: Import licensed published schedule if official archive is unavailable
+        if: steps.official.outcome == 'failure'
+        run: |
+          python3 -m pip install --quiet lxml
+          python3 scripts/import_metrofor_public_timetable.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public-extra-gtfs/brazil-metrofor.zip
+          git add public-extra-gtfs/brazil-metrofor.zip public-extra-gtfs/brazil-metrofor-source.json
           git diff --cached --quiet && exit 0
-          git commit -m "Refresh official Metrofor GTFS (CC BY 4.0)"
+          git commit -m "Refresh METROFOR timetable cache (CC BY 4.0; source metadata included)"
           for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep 5; done
           exit 1

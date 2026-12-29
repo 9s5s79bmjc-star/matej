@@ -3,13 +3,15 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '15 6 * * *'
-  push:
-    paths:
-      - '.github/workflows/check-99-project-runtime.yml'
+  workflow_run:
+    workflows: ['Publish verified legacy radar Pages']
+    types: [completed]
+    branches: [main]
 permissions:
   contents: read
 jobs:
   browser:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
@@ -53,13 +55,19 @@ jobs:
           async def one(browser,url):
               ctx=await browser.new_context(viewport={'width':1000,'height':750},timezone_id='Europe/Prague',locale='cs-CZ')
               page=await ctx.new_page()
-              errors=[];own_fail=[];own_http=[];successful=set()
+              errors=[];own_fail=[];own_http=[];successful=set();pending=set()
               raw='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/'
               def key(url):
                   if url.startswith(ROOT):return url[len(ROOT):]
                   if url.startswith(raw):return url[len(raw):]
                   return None
+              def requested(req):
+                  k=key(req.url)
+                  if k is not None and req.resource_type in ('script','xhr','fetch'):pending.add(req.url)
+              def finished(req):
+                  pending.discard(req.url)
               def failed(req):
+                  finished(req)
                   k=key(req.url)
                   if k is not None and req.resource_type in ('script','xhr','fetch'):own_fail.append((k,req.resource_type))
               def response(res):
@@ -68,6 +76,8 @@ jobs:
                   if 200<=res.status<400:successful.add(k)
                   elif res.status>=400:own_http.append((k,res.status,res.request.resource_type))
               page.on('pageerror',lambda e: errors.append(str(e)[:250]))
+              page.on('request',requested)
+              page.on('requestfinished',finished)
               page.on('requestfailed',failed)
               page.on('response',response)
               # No bulk map-tile downloading: inspect page logic and DOM, not basemap imagery.
@@ -82,6 +92,10 @@ jobs:
                   resp=await page.goto(url,wait_until='domcontentloaded',timeout=18000)
                   result['http']=resp.status if resp else None
                   await page.wait_for_timeout(6500)
+                  # Allow an already-started large data transfer or fallback to finish.
+                  for _ in range(12):
+                      if not pending:break
+                      await page.wait_for_timeout(1000)
                   info=await page.evaluate("""() => {
                     let status = [...document.querySelectorAll('#status,#count,#liveStatus,#municipalStatus,#busStatus,#sourceStatus,#summary,.status,.stats,[role=status]')].map(e=>e.innerText?.trim()).filter(Boolean).join(' | ');
                     let body = document.body?.innerText || '';
