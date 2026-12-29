@@ -1,0 +1,47 @@
+name: USA GTFS Flex public service coverage
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/usa_flex.py'
+      - '.github/workflows/usa-flex.yml'
+  schedule:
+    - cron: '35 5 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: usa-flex-public-coverage
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          sparse-checkout: |
+            /usa-data/catalog.json
+            /usa-data/flex.json
+            /scripts/usa_flex.py
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/usa_flex.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add usa-data/flex.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh verified demand-responsive service areas and stops"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
+            sleep 7
+          done
+          exit 1
+      - name: Request Pages update
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"

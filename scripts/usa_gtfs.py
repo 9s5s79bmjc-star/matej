@@ -127,6 +127,20 @@ for fid,name,url,license,national in extras:
 for f in feeds:
     if f['id']=='mdb-516':
         f['alternates']=list(dict.fromkeys([f['url']]+f['alternates']));f['url']='https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip';f['overview']=True
+# Known current publisher URLs, checked against Transitland's active feed directory.
+SOURCE_REPAIRS={
+    'mdb-34':'https://transit.torranceca.gov/gtfs_feed',
+    'mdb-581':'https://mjcaction.com/MJC_GTFS_Public/MountainExpress_google_transit.zip',
+    'mdb-2363':'https://danvillemasstransit.tripshot.com/v1/gtfs.zip',
+    'mdb-2608':'https://myheleonbus.org/gtfs',
+}
+for f in feeds:
+    if f['id'] in SOURCE_REPAIRS:
+        u=SOURCE_REPAIRS[f['id']]
+        f['alternates']=list(dict.fromkeys(x for x in [f['url']]+f['alternates'] if x!=u))
+        f['url']=u
+        if f['id']=='mdb-2608' and not f['license']:
+            f['license']='https://www.heleonbus.hawaiicounty.gov/resources/document-library-and-links/general-transit-feed-specifications-gtfs'
 byid={f['id']:f for f in feeds}
 rt=[]
 for groups in rtgroups.values():
@@ -134,6 +148,8 @@ for groups in rtgroups.values():
         bb=[byid[i]['bounds'] for i in x['scheduleIds'] if i in byid and byid[i]['bounds']]
         if not x['bounds'] and bb:x['bounds']=[min(b[0] for b in bb),min(b[1] for b in bb),max(b[2] for b in bb),max(b[3] for b in bb)]
         rt.append(x)
+if 'mdb-2608' in byid and not any(x.get('url')=='https://myheleonbus.org/gtfs-rt/vehiclepositions' for x in rt):
+    rt.append(dict(id='rt-hele-on-publisher',name='Hele-On Bus',region='Hawaii',city='Hawaii County',bounds=[18.8,-156.2,20.3,-154.7],scheduleIds=['mdb-2608'],overview=False,url='https://myheleonbus.org/gtfs-rt/vehiclepositions',updates='https://myheleonbus.org/gtfs-rt/tripupdates'))
 write(root/'catalog.json',dict(updated=now.isoformat(),static=feeds,realtime=rt,source='Mobility Database and original publishers'))
 def convert(f):
     # Spool large archives to disk instead of keeping the compressed archive in RAM.
@@ -285,6 +301,8 @@ if retry:
         while rows:
             queue.extend(q.popleft() for q in rows);rows=[q for q in rows if q]
 else:queue=[]
+# Give confirmed publisher replacements priority without losing existing regional queue.
+queue.sort(key=lambda f: f['id'] not in SOURCE_REPAIRS)
 total=sum(x.get('bytes',0) for x in data.values() if x.get('status')=='ok')
 deadline=time.monotonic()+int(os.environ.get('USA_IMPORT_SECONDS','870'))
 def checkpoint():
