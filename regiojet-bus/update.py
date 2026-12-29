@@ -138,17 +138,25 @@ def main():
       for key,(label,url,kind) in SOURCES.items():
         try:
             path=(args.cache or Path(tmp))/(key+".zip")
-            if not args.cache:
-                for attempt in range(3):
+            if args.cache:
+                trips,routes,agencies=read_feed(path,key,first,days)
+            else:
+                candidates=[url,"https://motis.obehy.cz/get-feeds/cz-jdf-filtered-gtfs.zip"] if key=="czbus" else [url]*3
+                failures=[]
+                for attempt,candidate in enumerate(candidates):
                     try:
-                        with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"RegioJet timetable map/1.0"}),timeout=90) as src, open(path,"wb") as out:
+                        with urllib.request.urlopen(urllib.request.Request(candidate,headers={"User-Agent":"RegioJet timetable map/1.0"}),timeout=90) as src, open(path,"wb") as out:
                             while chunk:=src.read(1024*1024): out.write(chunk)
                         if not zipfile.is_zipfile(path): raise ValueError("Invalid source ZIP")
+                        trips,routes,agencies=read_feed(path,key,first,days)
+                        if not any(any(d>=2 for d in t["days"]) for t in trips):raise ValueError("No current or upcoming RegioJet services")
+                        url=candidate
+                        if "motis.obehy.cz" in candidate:label="CZ/CIS JŘ – Oběhy / JrUtil (filtrovaný výřez)"
                         break
-                    except Exception:
-                        if attempt==2:raise
-                        retry_time.sleep(5*(attempt+1))
-            trips,routes,agencies=read_feed(path,key,first,days)
+                    except Exception as e:
+                        failures.append(f"{candidate}: {e}")
+                        if attempt+1<len(candidates):retry_time.sleep(5*(attempt+1))
+                else:raise ValueError("; ".join(failures))
             dataset["trips"].extend(trips)
             dataset["feeds"].append({"key":key,"label":label,"url":url,"ok":True,"trips":len(trips),"routes":routes,"agencies":agencies})
             print(key,len(trips),"trips",routes,"routes")
