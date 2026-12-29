@@ -33,7 +33,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add usa-data/flex.json usa-data/flex.json.gz usa-data/flex-status.json
+          git add --sparse usa-data/flex.json usa-data/flex.json.gz usa-data/flex-status.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh verified demand-responsive service areas and stops"
           for attempt in 1 2 3 4; do
