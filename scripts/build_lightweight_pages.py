@@ -116,7 +116,7 @@ def write_legacy_plan(selected,omitted,dest):
         if suffix and str(p.parent)!=".":groups[(str(p.parent),suffix)].append(e["path"])
     for (folder,suffix),members in groups.items():
         if len(members)<2:continue
-        if not any(str(Path(p).parent)==folder and p.lower().endswith(suffix) for p in kept):
+        if not any(p.startswith(folder+"/") and p.lower().endswith(suffix) for p in kept):
             excluded.add(folder+"/*"+suffix)
     config={"include":included,"exclude":["scripts",".github","node_modules",*sorted(excluded)],"markdown":"kramdown"}
     plan={"config":config,"selected":[e["path"] for e in selected],
