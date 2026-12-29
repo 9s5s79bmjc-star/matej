@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T03:55:15.781400+00:00",
+  "generated": "2026-12-29T05:04:30.906322+00:00",
   "sources": [
     {
       "id": "ee",
@@ -20,8 +20,16 @@
       "name": "Lotyšsko – ATD",
       "source": "https://data.gov.lv/dati/eng/dataset/atd-gtfs",
       "license": "CC0 1.0",
-      "status": "error",
-      "error": "HTTP Error 403: Forbidden; 'exception_type'"
+      "downloadUrl": "https://files.mobilitydatabase.org/mdb-992/mdb-992-202610210125/mdb-992-202610210125.zip",
+      "archived": "2026-10-21",
+      "note": "Archivovaný zdroj ATD; kalendář zahrnuje datum, pozdější změny neověřeny.",
+      "count": 13235,
+      "mapped": 12358,
+      "file": "lv.json.gz",
+      "files": [
+        "lv.json.gz"
+      ],
+      "status": "ok"
     },
     {
       "id": "lt",
