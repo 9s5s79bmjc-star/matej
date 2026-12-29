@@ -16,8 +16,5 @@
     "Vlt Sobral - Linha Sul": 42
   },
   "trips": 331,
-  "stop_records": 65,
-  "stop_times": 3789,
-  "retrieved": "2026-12-29",
-  "source_generated": "2026-12-16"
+  "stop_records": 65
 }
