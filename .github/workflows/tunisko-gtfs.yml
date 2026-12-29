@@ -23,7 +23,7 @@ jobs:
           python3 -u - <<'PY'
           import json, pathlib, urllib.request, urllib.parse, zipfile, io, csv
           from concurrent.futures import ThreadPoolExecutor
-          bases = ['https://catalogue-data.transport.tn','https://catalog.data.gov.tn']
+          bases = ['https://catalog.data.gov.tn','https://data.transport.tn','http://data.transport.tn','https://catalogue-data.transport.tn']
           feeds = [["transtu","horaires-des-voyages-de-la-transtu-gtfs"],["sntri","horaires-des-bus-de-la-sntri-gtfs1"],["sts","horaires-des-bus-de-la-societe-de-transport-du-sahel"],["kef","horaires-des-bus-de-la-srt-kef"],["jendouba","horaires-des-voyages-de-la-societe-regionale-du-transport-du-jendouba-srtj-gtfs"],["kairouan","gtfs"],["sncft","horaires-du-reseau-ferre-de-la-sncft-gtfs-gtfs"]]
           out = pathlib.Path('tunisko-data')
           out.mkdir(exist_ok=True)
@@ -37,7 +37,7 @@ jobs:
           def get_package(slug, kind):
               for host in bases:
                   try:
-                      info=json.loads(fetch(host+'/api/3/action/package_show?id='+urllib.parse.quote(slug),2000000,12))['result']
+                      info=json.loads(fetch(host+'/api/3/action/package_show?id='+urllib.parse.quote('dfe6b078-3fea-4486-8cd0-4bf7b84946cb' if host=='https://catalog.data.gov.tn' and slug=='horaires-des-voyages-de-la-transtu-gtfs' else slug),2000000,12))['result']
                       if str(info.get('license_id','')).lower().strip() not in allowed: continue
                       resources=info.get('resources',[])
                       if kind=='zip':
