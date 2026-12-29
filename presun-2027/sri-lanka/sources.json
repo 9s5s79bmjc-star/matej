@@ -1,16 +1,90 @@
 {
-  "snapshot": "2026-12-28",
+  "snapshot": "2026-12-29",
   "feeds": [
     {
       "id": "slr",
       "path": "./slr.json",
-      "name": "Sri Lanka Railways – jízdní řád (GTFS)",
+      "name": "Sri Lanka Railways – jízdní řád (GTFS) (71 starších rozpisů v dotčené oblasti nezobrazujeme)",
       "from": "20260706",
       "to": "20261231",
       "url": "https://api.transit.seyone.dev",
       "license": "CC BY 4.0 · Transit Seyone, OpenStreetMap ODbL (geometrie)",
-      "trips": 494,
-      "bytes": 0
+      "trips": 423,
+      "bytes": 0,
+      "excludeTripIds": [
+        "TR_110",
+        "TR_185",
+        "TR_378",
+        "TR_379",
+        "TR_182",
+        "TR_412",
+        "TR_410",
+        "TR_382",
+        "TR_192",
+        "TR_340",
+        "TR_249",
+        "TR_193",
+        "TR_250",
+        "TR_341",
+        "TR_194",
+        "TR_252",
+        "TR_195",
+        "TR_406",
+        "TR_251",
+        "TR_407",
+        "TR_398",
+        "TR_265",
+        "TR_187",
+        "TR_428",
+        "TR_181",
+        "TR_76",
+        "TR_92",
+        "TR_77",
+        "TR_91",
+        "TR_94",
+        "TR_93",
+        "TR_240",
+        "TR_241",
+        "TR_426",
+        "TR_393",
+        "TR_90",
+        "TR_74",
+        "TR_75",
+        "TR_438",
+        "TR_444",
+        "TR_106",
+        "TR_247",
+        "TR_98",
+        "TR_97",
+        "TR_73",
+        "TR_95",
+        "TR_78",
+        "TR_188",
+        "TR_266",
+        "TR_109",
+        "TR_446",
+        "TR_395",
+        "TR_242",
+        "TR_397",
+        "TR_243",
+        "TR_244",
+        "TR_453",
+        "TR_404",
+        "TR_394",
+        "TR_408",
+        "TR_396",
+        "TR_189",
+        "TR_409",
+        "TR_392",
+        "TR_72",
+        "TR_405",
+        "TR_214",
+        "TR_190",
+        "TR_191",
+        "TR_339",
+        "TR_248"
+      ],
+      "archivedTrips": 494
     },
     {
       "id": "lmt",
@@ -22,10 +96,61 @@
       "license": "CC BY 4.0 · Lanka Metro Transit",
       "trips": 6031,
       "bytes": 0
+    },
+    {
+      "id": "ella-odyssey-dated",
+      "path": "./ella-odyssey-20261229.json",
+      "name": "Ella Odyssey – čtyři konkrétní zveřejněné dny (sekundární zdroje)",
+      "from": "20261230",
+      "to": "20270120",
+      "url": "https://zipptours.com/guides/sri-lanka-scenic-train-guide",
+      "license": "Jednotlivé zveřejněné časy; zastávky původní GTFS Transit Seyone CC BY 4.0",
+      "trips": 2,
+      "datedDepartures": 4,
+      "bytes": 0
     }
   ],
-  "notes": "Železnice do 31. 12. 2026; autobusový výřez Colombo skončil 25. 11. 2026. Žádné automatické prodlužování kalendáře. Polohy jsou odhady dle jízdních řádů; pokud chybí geometrie, jde o přímkový odhad.",
-  "tests": [
+  "notes": "Rozpisy původního GTFS mají konec 31. 12. 2026; 71 starších vlakových rozpisů, které obsluhují stanice v oblasti s výlukami, je skryto do nového ověření, archiv zůstává beze změny. Ella Odyssey: 4 konkrétní dny, nejpozději 20. 1. 2027, podle zveřejněné kontroly rezervací třetí stranou, nikoli vlastní živé kontroly dopravce. Autobusy Colombo skončily 25. 11. 2026. Žádné automatické prodlužování kalendáře. Polohy jsou odhady, nikoli GPS.",
+  "tests": {
+    "datedDepartures": [
+      {
+        "date": "2026-12-30T04:30:00Z",
+        "active": [
+          "1044SPL"
+        ]
+      },
+      {
+        "date": "2027-01-06T08:00:00Z",
+        "active": [
+          "1043SPL"
+        ]
+      },
+      {
+        "date": "2027-01-07T08:00:00Z",
+        "active": []
+      },
+      {
+        "date": "2027-01-13T08:00:00Z",
+        "active": [
+          "1043SPL"
+        ]
+      },
+      {
+        "date": "2027-01-20T04:30:00Z",
+        "active": [
+          "1044SPL"
+        ]
+      },
+      {
+        "date": "2027-01-21T04:30:00Z",
+        "active": []
+      }
+    ],
+    "previousRawRailTrips": 494,
+    "hiddenRailTrips": 71,
+    "remainingRailTrips": 423
+  },
+  "previousTests": [
     {
       "id": "slr",
       "data": [
