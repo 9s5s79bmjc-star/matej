@@ -73,7 +73,7 @@ def fetch(f):
     errors=[]
     for u in [f['url'],*f['alternates']]:
         try:
-            s=flex.parse(flex.http(u),f,u)
+            s=flex.parse(flex.http(u,limit=180_000_000 if f['kind'] in ('existing','publisher') else 65_000_000),f,u)
             s.update(info=f['info'],country=f['country'],kind=f['kind'])
             return f,flex.compact(s),None
         except Exception as e:errors.append(str(e)[:160])

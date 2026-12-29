@@ -6,10 +6,10 @@ ROOT=pathlib.Path('usa-data')
 LIMIT=45_000_000
 def val(r,k): return str(r.get(k) or '').strip()
 def datekey(d): return d.strftime('%Y%m%d')
-def http(u):
+def http(u,limit=LIMIT):
     with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Public transit GTFS Flex map/1.0'}),timeout=23) as r:
-        raw=r.read(LIMIT+1)
-        if len(raw)>LIMIT: raise ValueError('download size limit')
+        raw=r.read(limit+1)
+        if len(raw)>limit: raise ValueError('download size limit')
         return raw
 def safeurl(u):
     p=urlparse(u)
@@ -35,8 +35,13 @@ def parse(raw,f,source,now=None):
             if z.getinfo(key).file_size>120_000_000:raise ValueError('file size limit '+n)
             return z.read(key)
         def rows(n):
-            data=read(n)
-            return csv.DictReader(io.StringIO(data.decode('utf-8-sig'))) if data else ()
+            key=names.get(n)
+            if not key:return
+            limit=1_100_000_000 if n=='stop_times.txt' else 120_000_000
+            if z.getinfo(key).file_size>limit:raise ValueError('file size limit '+n)
+            with z.open(key) as raw:
+                with io.TextIOWrapper(raw,encoding='utf-8-sig',newline='') as stream:
+                    yield from csv.DictReader(stream)
         agency=list(rows('agency.txt'))
         if not agency:raise ValueError('no agency')
         tz=agency[0].get('agency_timezone','')

@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/world_flex.py'
+      - 'scripts/connect_world_flex.py'
       - '.github/workflows/world-flex.yml'
       - 'flex-world/projects.json'
   schedule:
@@ -25,16 +26,103 @@ jobs:
           fetch-depth: 0
           sparse-checkout: |
             /scripts/world_flex.py
+            /scripts/connect_world_flex.py
             /scripts/usa_flex.py
             /nove-radary/sources.json
             /usa-data/flex-status.json
             /flex-world/
+            /andorra-radar.html
+            /australie/index.html
+            /bosna-radar.html
+            /brazilie-radar.html
+            /britanie-radar.html
+            /cambodia-radar.html
+            /cesko-regionalni-radar.html
+            /chile-radar.html
+            /chorvatsko-radar.html
+            /dublin-radar.html
+            /egypt-radar.html
+            /etiopie-radar.html
+            /finsko-radar.html
+            /ghana-radar.html
+            /irsko-radar.html
+            /italie-radar.html
+            /japonsko-radar.html
+            /jihoafricka-republika-radar.html
+            /kanada-radar/index.html
+            /kena-radar.html
+            /kolumbie-radar.html
+            /laos-radar.html
+            /london-radar.html
+            /maroko-radar.html
+            /nemecko-radar.html
+            /nemecko-recko-radar.html
+            /nizozemsko-radar.html
+            /norsko-radar.html
+            /nove-radary/ae/index.html
+            /nove-radary/al/index.html
+            /nove-radary/am/index.html
+            /nove-radary/ar/index.html
+            /nove-radary/atlas/index.html
+            /nove-radary/az/index.html
+            /nove-radary/be/index.html
+            /nove-radary/bo/index.html
+            /nove-radary/cn/index.html
+            /nove-radary/dk/index.html
+            /nove-radary/fr/index.html
+            /nove-radary/ge/index.html
+            /nove-radary/hu/index.html
+            /nove-radary/il/index.html
+            /nove-radary/jo/index.html
+            /nove-radary/kr/index.html
+            /nove-radary/kz/index.html
+            /nove-radary/mk/index.html
+            /nove-radary/mx/index.html
+            /nove-radary/om/index.html
+            /nove-radary/qa/index.html
+            /nove-radary/ru/index.html
+            /nove-radary/tw/index.html
+            /nove-radary/xk/index.html
+            /novy-zeland/index.html
+            /paraguay-radar.html
+            /peru-radar.html
+            /pobalti-radar.html
+            /polsko-ukrajina-radar.html
+            /presun-2027/bg-ro-pt/bulharsko.html
+            /presun-2027/bg-ro-pt/portugalsko.html
+            /presun-2027/bg-ro-pt/rumunsko.html
+            /presun-2027/bosna-dalkove.html
+            /presun-2027/indie/index.html
+            /presun-2027/kypr.html
+            /presun-2027/lichtenstejnsko.html
+            /presun-2027/sri-lanka/index.html
+            /radar-cesko-praha-jedna-mapa.html
+            /radary-2027/gdansk/index.html
+            /radary-2027/kuvajt/index.html
+            /radary-2027/recko/index.html
+            /radary-2027/riga/index.html
+            /radary-2027/turecko/index.html
+            /slovensko-radar.html
+            /slovinsko-radar.html
+            /spanelsko-radar.html
+            /stockholm-radar.html
+            /svycarsko-radar.html
+            /thajsko-radar.html
+            /toledo-radar.html
+            /tunisko-radar.html
+            /turecko-radar.html
+            /uruguay-radar.html
+            /usa-radar.html
+            /viden-radar.html
+            /vietnam-radar.html
           sparse-checkout-cone-mode: false
       - run: python3 scripts/world_flex.py
+      - run: python3 scripts/connect_world_flex.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add --sparse flex-world
+          git add --sparse -u
           git diff --cached --quiet && exit 0
           git commit -m "Update verified worldwide Flex and on-request transit coverage"
           for attempt in 1 2 3 4; do
