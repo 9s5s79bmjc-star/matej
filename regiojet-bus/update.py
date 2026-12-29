@@ -155,11 +155,38 @@ def main():
         except Exception as e:
             dataset["feeds"].append({"key":key,"label":label,"url":url,"ok":False,"error":str(e)[:160]})
             print(key,"UNAVAILABLE:",e)
-    if not dataset["trips"]: raise SystemExit("No usable data; old snapshot remains intact")
-    # Keep successful previous snapshot unless all required feeds remain available.
+    # A source outage must not block other real data. Reuse only source trips
+    # already published on exactly the same dated calendar; no extension.
     mandatory={"czbus","skbus"}
-    if not mandatory.issubset({f["key"] for f in dataset["feeds"] if f["ok"] and f.get("trips",0)}):
-        raise SystemExit("A required source is missing; old snapshot remains intact")
+    available={f["key"] for f in dataset["feeds"] if f["ok"] and f.get("trips",0)}
+    missing=mandatory-available
+    if missing:
+        try:
+            old=json.loads(gzip.decompress(base64.b64decode(json.loads((BASE/"data.js").read_text().strip().removeprefix("window.RJ_DATA_GZ=").removesuffix(";")))))
+            new_index={day:i for i,day in enumerate(dataset["dates"])}
+            restored=defaultdict(list)
+            for original in old["trips"]:
+                key=original.get("source")
+                if key not in missing:continue
+                t=copy.deepcopy(original)
+                valid=[new_index[old["dates"][i]] for i in t["days"] if 0<=i<len(old["dates"]) and old["dates"][i] in new_index]
+                if not valid:continue
+                t["days"]=sorted(set(valid))
+                if "shapeRef" in t:
+                    ref=t.pop("shapeRef")
+                    t["shape"]=old.get("shapes",[])[ref] if isinstance(ref,int) and 0<=ref<len(old.get("shapes",[])) else []
+                restored[key].append(t)
+            for key,items in restored.items():
+                current=any(dataset["dates"][d]>=today.isoformat() for t in items for d in t["days"])
+                if not items or not current:continue
+                dataset["trips"].extend(items)
+                meta=next(f for f in dataset["feeds"] if f["key"]==key)
+                meta.update({"cached":True,"cache_generated":old.get("generated"),"cache_valid_through":max(dataset["dates"][d] for t in items for d in t["days"]),"trips":len(items)})
+                available.add(key)
+                print(key,"retained",len(items),"previously dated trip patterns",meta["cache_valid_through"],flush=True)
+        except Exception as e:print("Previous source cache unavailable:",e)
+    if not mandatory.issubset(available):
+        raise SystemExit("A required source has no current or retained dated records; old snapshot remains intact")
     original_source=copy.deepcopy(dataset["trips"])
     loc=None;sections=[];extra=[]
     try:

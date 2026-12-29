@@ -60,7 +60,7 @@ def process(key,url):
         eligible={k for k,c in cal.items() if c.get("end_date","")>=begin and c.get("start_date","")<=end}
         eligible.update(k for k,ds in ex.items() if any(begin<=d<=end and x=="1" for d,x in ds.items()))
         trips={k:t for k,t in trips.items() if t["service"] in eligible}
-        if not trips: raise ValueError("No current or upcoming RegioJet services in feed")
+        if not trips: raise ValueError("No current or upcoming National Express services in feed")
         svc={t["service"] for t in trips.values()}
         cal={k:v for k,v in cal.items() if k in svc}
         ex={k:v for k,v in ex.items() if k in svc}
@@ -82,9 +82,9 @@ def process(key,url):
         sid=shape_ids.get(t["id"])
         if sid not in raw: continue
         ids=tuple(x["sid"] for x in t["st"])
-        key=(sid,ids)
-        if key not in memo:
-            memo[key]=None
+        match_key=(sid,ids)
+        if match_key not in memo:
+            memo[match_key]=None
             pts=[p for _,p in sorted(raw[sid])]
             if len(pts)<3 or any(dist(a,b)>2500 for a,b in zip(pts,pts[1:])): continue
             inds=[]
@@ -100,14 +100,23 @@ def process(key,url):
             if any(len(leg)<2 for leg in legs): continue
             name=str(len(shapes))
             shapes[name]=legs
-            memo[key]=name
-        if memo[key] is not None: t["shape_ref"]=memo[key]
+            memo[match_key]=name
+        if memo[match_key] is not None: t["shape_ref"]=memo[match_key]
     print("Published geometry:",len(shapes),"patterns,",sum("shape_ref" in t for t in trips.values()),"trips")
     used={s["sid"] for t in trips.values() for s in t["st"]}
     return {"key":key,"source":url,"stops":{k:stops[k] for k in used},"trips":list(trips.values()),"shapes":shapes,"cal":cal,"ex":dict(ex),"info":next(rows(z,"feed_info.txt"),{})}
 try:
-    with open("national-express-data.json",encoding="utf-8") as f: previous={m["key"]:m for m in json.load(f).get("models",[])}
-except (OSError,ValueError,KeyError): previous={}
+    with open("national-express-data.json",encoding="utf-8") as f:
+        previous={}
+        for m in json.load(f).get("models",[]):
+            k=m.get("key")
+            if not isinstance(k,str):
+                # Older geometry loop accidentally overwrote the feed key.
+                k=next((key for key,url in urls if m.get("source")==url),None)
+            if k:
+                m["key"]=k
+                previous[k]=m
+except (OSError,ValueError,KeyError,TypeError): previous={}
 out={"generated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"models":[],"errors":[]}
 for key,url in urls:
     try:
