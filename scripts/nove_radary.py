@@ -17,13 +17,14 @@ def sec(s):
     except:return None
 def import_one(code,cfg,source):
     sid,name,url,info,license=source
+    opts=cfg.get("sourceOptions",{}).get(sid,{})
     dst=ROOT/code;dst.mkdir(exist_ok=True)
     file=dst/(sid+".json.gz");meta=dst/(sid+".meta.json")
     today=dt.datetime.now(ZoneInfo(cfg["zone"])).date()
     cutoff=today-dt.timedelta(days=2)
     first,latest=None,None
     try:
-        limit=cfg.get("maxZip",110_000_000)
+        limit=opts.get("maxZip",cfg.get("maxZip",110_000_000))
         # Oman: retry the previous official Mwasalat distribution endpoint only
         # when the primary endpoint cannot provide a valid ZIP. Do not revive
         # an archive of unknown age; the GTFS calendar below must also be valid.
@@ -66,7 +67,7 @@ def import_one(code,cfg,source):
                 return old
         with zipfile.ZipFile(data) as z:
             names={n.rsplit("/",1)[-1]:n for n in z.namelist() if not n.endswith("/")}
-            if sum(i.file_size for i in z.infolist() if i.filename.rsplit("/",1)[-1] in {"agency.txt","stops.txt","routes.txt","trips.txt","stop_times.txt","calendar.txt","calendar_dates.txt","frequencies.txt","translations.txt"})>cfg.get("maxExtract",1_300_000_000):raise ValueError("Rozbalené požadované GTFS tabulky přesahují limit")
+            if sum(i.file_size for i in z.infolist() if i.filename.rsplit("/",1)[-1] in {"agency.txt","stops.txt","routes.txt","trips.txt","stop_times.txt","calendar.txt","calendar_dates.txt","frequencies.txt","translations.txt"})>opts.get("maxExtract",cfg.get("maxExtract",1_300_000_000)):raise ValueError("Rozbalené požadované GTFS tabulky přesahují limit")
             def rows(n):
                 if n+".txt" in names:
                     with z.open(names[n+".txt"]) as f:
@@ -103,7 +104,18 @@ def import_one(code,cfg,source):
                 while b>=a and not active(s,b):b-=dt.timedelta(days=1)
                 if b<a:continue
                 first=min(first,a) if first else a;latest=max(latest,b) if latest else b
-                if b>=cutoff:live[k]=(s,a,b)
+                if b>=cutoff:
+                    if opts.get("windowDays"):
+                        # Bound only our cached slice, never extend the published service.
+                        low=max(a,cutoff);high=min(b,today+dt.timedelta(days=opts["windowDays"]-1))
+                        lo_key=int(low.strftime("%Y%m%d"));hi_key=int(high.strftime("%Y%m%d"))
+                        if low>high:continue
+                        reg_lo=max(s[0],lo_key);reg_hi=min(s[1],hi_key)
+                        v=[reg_lo,reg_hi,s[2],[x for x in s[3] if lo_key<=x<=hi_key],[x for x in s[4] if lo_key<=x<=hi_key]] if s[0] and reg_lo<=reg_hi else [0,0,0,[x for x in s[3] if lo_key<=x<=hi_key],[x for x in s[4] if lo_key<=x<=hi_key]]
+                        while low<=high and not active(v,low):low+=dt.timedelta(days=1)
+                        while high>=low and not active(v,high):high-=dt.timedelta(days=1)
+                        if low<=high:live[k]=(v,low,high)
+                    else:live[k]=(s,a,b)
             stopids={};stops=[];translations={}
             if code=="tw":
                 for r in rows("translations"):
@@ -133,7 +145,7 @@ def import_one(code,cfg,source):
                 total+=1
                 if r.get("service_id") not in servids:continue
                 trips[r["trip_id"]]=[routeids[r["route_id"]],servids[r["service_id"]],r.get("trip_headsign",""),r.get("trip_short_name",""),[],[]]
-            if len(trips)>600000:raise ValueError("Více než 600 000 platných záznamů; nutné rozdělení zdroje")
+            if len(trips)>opts.get("maxTrips",600000):raise ValueError("Překročen bezpečný limit počtu rozpisů; nutné rozdělení zdroje")
             for r in rows("frequencies"):
                 t=trips.get(r.get("trip_id"))
                 if t is None:continue
@@ -171,6 +183,8 @@ def import_one(code,cfg,source):
             active_today=sum(tcount[i] for i,s in enumerate(service_list) if active(s,today))
             record={"id":sid,"name":name,"url":url,"info":info,"license":license,"zone":zone,"published":feedinfo.get("feed_version") or modified or "", "downloaded":dt.datetime.now(dt.timezone.utc).isoformat(),
                 "checked_date":today.isoformat(),"sha256":sha,"status":"ok" if result else "expired-or-empty","source_from":str(first or ""),"source_to":str(latest or ""),"from":str(start or ""),"to":str(end or ""),"total":total,"trips":len(result),"today":active_today,"march31":march_count,"frequency_templates":freqcount,"nonexact_intervals":interval,"invalid":bad}
+            if opts.get("windowDays"):
+                record["note"]="Klouzavý uložený výřez do "+str(end or "bez dat")+"; konec zdrojového kalendáře "+str(latest or "neověřen")+". Časy vycházejí výhradně z původního GTFS."
             if result:
                 # Deduplicate sequences using relative arrival/departure times.
                 # This avoids hundreds of MB of repeated city bus patterns.
@@ -229,8 +243,11 @@ def main():
     jobs=[(code,cfg,source) for code,cfg in CFG.items() for source in cfg["sources"]]
     result=collections.defaultdict(list)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
-        futures={pool.submit(import_one,*j):j[0] for j in jobs}
+        futures={pool.submit(import_one,*j):j[0] for j in jobs if not j[1].get("sourceOptions",{}).get(j[2][0],{}).get("exclusive")}
         for f in concurrent.futures.as_completed(futures):result[futures[f]].append(f.result())
+    for j in jobs:
+        if j[1].get("sourceOptions",{}).get(j[2][0],{}).get("exclusive"):
+            result[j[0]].append(import_one(*j))
     for code,cfg in CFG.items():
         d=ROOT/code;d.mkdir(exist_ok=True)
         ordered=sorted(result[code],key=lambda r:r["id"])

@@ -35,6 +35,55 @@
         "https://data.twisto.fr/api/explore/v2.1/catalog/datasets/fichier-gtfs-du-reseau-twisto/alternative_exports/gtfs_twisto_zip/",
         "https://data.twisto.fr/explore/dataset/fichier-gtfs-du-reseau-twisto/information/",
         "ODbL-1.0"
+      ],
+      [
+        "strasbourg",
+        "CTS Strasbourg",
+        "https://opendata.cts-strasbourg.eu/google_transit.zip",
+        "https://transport.data.gouv.fr/datasets/donnees-theoriques-gtfs-et-temps-reel-siri-lite-du-reseau-cts",
+        "Etalab-2.0"
+      ],
+      [
+        "bordeaux",
+        "TBM Bordeaux Métropole",
+        "https://bdx.mecatran.com/utw/ws/gtfsfeed/static/bordeaux?apiKey=opendata-bordeaux-metropole-flux-gtfs-rt",
+        "https://transport.data.gouv.fr/datasets/offres-de-services-bus-tram-et-scolaire-au-format-gtfs-netex-gtfs-rt-siri-lite",
+        "Etalab-1.0"
+      ],
+      [
+        "toulouse",
+        "Tisséo Toulouse",
+        "https://data.toulouse-metropole.fr/explore/dataset/tisseo-gtfs/files/fc1dda89077cf37e4f7521760e0ef4e9/download/",
+        "https://transport.data.gouv.fr/datasets/tisseo-reseau-transport-urbain-toulousain/",
+        "ODbL-1.0"
+      ],
+      [
+        "marseille",
+        "RTM Marseille",
+        "https://app.mecatran.com/utw/ws/gtfsfeed/static/mamp-rtm?apiKey=16421b08630a7d065c6d250051780f484b673659",
+        "https://transport.data.gouv.fr/datasets/reseaux-de-transports-en-commun-de-la-metropole-daix-marseille-provence-et-des-bouches-du-rhone",
+        "Etalab-2.0"
+      ],
+      [
+        "lille",
+        "ilévia Lille",
+        "https://media.ilevia.fr/opendata/gtfs.zip",
+        "https://transport.data.gouv.fr/datasets/ilevia-localisation-des-arrets-bus-metro-et-tram-gtfs",
+        "Etalab-2.0"
+      ],
+      [
+        "nice",
+        "Lignes d’Azur Nice",
+        "https://chouette.enroute.mobi/api/v1/datas/OpendataRLA/gtfs.zip",
+        "https://transport.data.gouv.fr/datasets/donnees-statiques-et-dynamiques-du-reseau-de-transport-lignes-dazur",
+        "Etalab-2.0"
+      ],
+      [
+        "rennes",
+        "STAR Rennes",
+        "https://eu.ftp.opendatasoft.com/star/gtfs/GTFS_STAR_BUS_METRO_EN_COURS.zip",
+        "https://transport.data.gouv.fr/datasets/versions-des-horaires-theoriques-des-lignes-de-bus-et-de-metro-du-reseau-star-dans-les-formats-gtfs-et-netex-ainsi-que-les-urls-dacces-au-gtfs-rt-1",
+        "ODbL-1.0"
       ]
     ]
   },
@@ -71,8 +120,24 @@
         "https://go.bkk.hu/api/static/v1/public-gtfs/budapest_gtfs.zip",
         "https://opendata.bkk.hu/data-sources",
         "CC-BY-4.0"
+      ],
+      [
+        "volan",
+        "MÁV Személyszállítás / Volánbusz – regionální a místní autobusy",
+        "https://gtfs.kti.hu/public-gtfs/volanbusz_gtfs.zip",
+        "https://www.transit.land/data/feeds/f-volanbusz~hu",
+        "CC0-1.0"
       ]
-    ]
+    ],
+    "sourceOptions": {
+      "volan": {
+        "maxZip": 220000000,
+        "maxExtract": 2300000000,
+        "windowDays": 28,
+        "maxTrips": 400000,
+        "exclusive": true
+      }
+    }
   },
   "kr": {
     "title": "Jižní Korea – železniční radar",
@@ -289,7 +354,16 @@
         "https://data.belgianmobility.io/en/terms.html",
         "CC-BY-4.0"
       ]
-    ]
+    ],
+    "sourceOptions": {
+      "delijn": {
+        "maxZip": 260000000,
+        "maxExtract": 2900000000,
+        "windowDays": 21,
+        "maxTrips": 400000,
+        "exclusive": true
+      }
+    }
   },
   "tw": {
     "title": "Tchaj-wan – vlaky a metro",
