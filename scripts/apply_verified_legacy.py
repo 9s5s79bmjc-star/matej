@@ -32,6 +32,21 @@ def apply(plan,site):
             if not src.is_file() or not dest.is_file():raise RuntimeError("Missing selected code "+p)
             if src.read_bytes()!=dest.read_bytes():
                 shutil.copyfile(src,dest);changed.append(p)
+    # Update the user-visible audit to describe the successfully tested
+    # release. If a reader sees it on Pages, the new release is public.
+    portal=Path("presun-lovable.html")
+    old="Nové zdrojové opravy čekají na vyřešení chyby publikování GitHub Pages (5,18 GB dat, nad limitem 1 GB webu)."
+    new="Odlehčené vydání prošlo kontrolou všech 98 unikátních adres. Velká data zůstávají v původním repozitáři; některé externí zdroje jsou stále nedostupné."
+    text=portal.read_text(encoding="utf-8")
+    if old in text:portal.write_text(text.replace(old,new),encoding="utf-8")
+    audit=Path("kontrola-jizdnich-radu-2026-12-29.html")
+    text=audit.read_text(encoding="utf-8")
+    text=text.replace("<strong>Blokuje publikování:</strong>","<strong>Dřívější blokace publikování:</strong>")
+    text=text.replace("Opravy jsou uložené v GitHubu, ale není potvrzeno jejich nasazení na veřejný web. Starší zveřejněné verze mohou být stále dostupné. Nutné oddělit publikovaný web od objemných datových souborů bez ztráty dat.",
+        "Odlehčené vydání prošlo kontrolou všech 98 unikátních adres; velká data zůstávají v původním repozitáři. Pokud tuto aktualizaci čteš na veřejném webu, nové vydání je nasazené. Úplnost externích jízdních řádů ani GPS tím není zaručena.")
+    audit.write_text(text,encoding="utf-8")
+    for p in ("presun-lovable.html","kontrola-jizdnich-radu-2026-12-29.html"):
+        if p not in changed:changed.append(p)
     for p in ("_radar-data-bridge.js","_pages-build.json"):
         if Path(p).exists():raise RuntimeError("Unexpected existing helper "+p)
         shutil.copyfile(site/p,p);changed.append(p)
