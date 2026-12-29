@@ -43,7 +43,7 @@ def parse(html):
     # Require the dedicated departure section and its following section heading
     # rather than extracting arbitrary clock times from the rest of the page.
     if not end:
-        end = re.search(r"Other Connections to/from Malpensa|Altri collegamenti da/per Malpensa", txt, re.I)
+        end = re.search(r"Practical Info|Informazioni pratiche|Other Connections to/from (?:Malpensa|Bergamo)|Altri collegamenti da/per (?:Malpensa|Bergamo)", txt, re.I)
     start = re.search(r"\b(?:Departure times|Orari di partenza)\b", txt, re.I)
     if not start or not end or start.end() >= end.start():
         raise ValueError("No bounded current public departure section")
@@ -66,7 +66,7 @@ def download_pair(url, it_url):
     failures = []
     for attempt in range(3):
         try:
-            request = Request(url if attempt != 1 else it_url, headers={"User-Agent": "Milan public timetable refresh/1.0", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-GB,en;q=0.9", "Cache-Control": "no-cache"})
+            request = Request((url + "?noredirect=en_US%2F") if attempt == 2 else (it_url if attempt == 1 else url), headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-GB,en;q=0.9", "Cache-Control": "no-cache"})
             with urlopen(request, timeout=40) as response:
                 body = response.read(3_000_001)
                 if len(body) > 3_000_000:
