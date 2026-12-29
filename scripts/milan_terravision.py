@@ -2,6 +2,7 @@
 """Refresh the public Terravision Malpensa departure list without passenger data."""
 import json
 import re
+import time
 from datetime import datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
@@ -37,9 +38,15 @@ def parse(html):
     txt = " ".join(" ".join(parser.parts).split())
     # The official page presents two Night/Morning/Afternoon/Evening lists.
     end = re.search(r"Times are updated daily from our booking system", txt, re.I)
+    # The footer is sometimes omitted in the official page's alternate layout.
+    # Require the dedicated departure section and its following section heading
+    # rather than extracting arbitrary clock times from the rest of the page.
     if not end:
-        raise ValueError("No current public departure-list footer")
-    previous = txt[:end.start()]
+        end = re.search(r"Other Connections to/from Malpensa", txt, re.I)
+    start = re.search(r"\bDeparture times\b", txt, re.I)
+    if not start or not end or start.end() >= end.start():
+        raise ValueError("No bounded current public departure section")
+    previous = txt[start.end():end.start()]
     nights = list(re.finditer(r"\bNight\b", previous, re.I))
     if len(nights) < 2:
         raise ValueError("Two direction lists not found")
@@ -55,13 +62,24 @@ def parse(html):
     return result
 
 def refresh():
-    request = Request(URL, headers={"User-Agent": "Milan public timetable refresh/1.0", "Accept": "text/html"})
-    with urlopen(request, timeout=40) as response:
-        body = response.read(3_000_001)
-        if len(body) > 3_000_000:
-            raise ValueError("Unexpected response size")
-        html = body.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
-    inbound, outbound = parse(html)
+    failures = []
+    for attempt in range(3):
+        try:
+            request = Request(URL, headers={"User-Agent": "Milan public timetable refresh/1.0", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-GB,en;q=0.9", "Cache-Control": "no-cache"})
+            with urlopen(request, timeout=40) as response:
+                body = response.read(3_000_001)
+                if len(body) > 3_000_000:
+                    raise ValueError("Unexpected response size")
+                html = body.decode(response.headers.get_content_charset() or "utf-8", errors="replace")
+            inbound, outbound = parse(html)
+            break
+        except Exception as e:
+            failures.append(str(e))
+            print(f"Terravision attempt {attempt+1}: {e}", flush=True)
+            if attempt < 2:
+                time.sleep(8 * (attempt+1))
+    else:
+        raise RuntimeError("No verified public departures; previous dated snapshot unchanged: " + "; ".join(failures))
     today = datetime.now(ZoneInfo("Europe/Rome")).date()
     date = today.isoformat()
     calendar = {"from": date, "to": date, "weekdays": list(range(7)), "exclude": []}
