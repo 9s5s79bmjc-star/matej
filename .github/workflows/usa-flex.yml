@@ -25,6 +25,8 @@ jobs:
           sparse-checkout: |
             /usa-data/catalog.json
             /usa-data/flex.json
+            /usa-data/flex.json.gz
+            /usa-data/flex-status.json
             /scripts/usa_flex.py
           sparse-checkout-cone-mode: false
       - run: python3 scripts/usa_flex.py
