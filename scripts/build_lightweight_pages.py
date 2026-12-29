@@ -9,7 +9,7 @@ DATA = re.compile(r"\.(json|jsonl|geojson|gz|zip|csv|tsv|txt|pb|pbf|bin|parquet|
 MAX_DATA = 1_000_000
 MAX_SITE = 850_000_000
 HELPERS = ("scripts/build_lightweight_pages.py", "scripts/pages-data-bridge.js",
-           "scripts/test_lightweight_pages.py")
+           "scripts/test_lightweight_pages.py", "scripts/legacy_pages_verify.py")
 BRIDGE = '<script src="/matej/_radar-data-bridge.js"></script>'
 
 def git(*args):
@@ -38,7 +38,7 @@ def select(entries):
             continue
         if e.get("mode")=="120000":
             raise RuntimeError(f"Unexpected symlink in public source: {p}")
-        if DATA.search(p) and e["size"]>MAX_DATA:
+        if DATA.search(p) and e["size"]>MAX_DATA and not p.startswith("nove-radary/"):
             omitted.append(e); continue
         selected.append(e)
     size=sum(e["size"] for e in selected)
@@ -98,11 +98,26 @@ def build(selected,omitted,out,bridge):
         if not (out/p).exists(): raise RuntimeError(f"Required page missing: {p}")
     print("BUILD_RESULT",json.dumps(meta),flush=True)
 
+
+def write_legacy_plan(selected,omitted,dest):
+    # Jekyll normally ignores underscore-prefixed files; explicitly include
+    # every selected small data file and the two generated helper files.
+    included=[e["path"] for e in selected if DATA.search(e["path"]) or
+              (e["path"]!=".nojekyll" and any(part.startswith(("_",".")) for part in Path(e["path"]).parts))]
+    included += ["_radar-data-bridge.js","_pages-build.json"]
+    ext="json jsonl geojson gz zip csv tsv txt pb pbf bin parquet xml".split()
+    config={"include":sorted(set(included)),"exclude":["scripts",".github","node_modules",
+        *["**/*."+x for x in ext]],"markdown":"kramdown"}
+    plan={"config":config,"selected":[e["path"] for e in selected],
+          "omitted":[e["path"] for e in omitted]}
+    dest.write_text(json.dumps(plan,ensure_ascii=False),encoding="utf-8")
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",type=Path,required=True)
     parser.add_argument("--tree-json",type=Path,help="Use supplied tree metadata for local verification")
     parser.add_argument("--no-sparse",action="store_true",help="Use existing checkout")
+    parser.add_argument("--legacy-plan",type=Path,help="Write the legacy Pages configuration and data selection metadata")
     args=parser.parse_args()
     # Read helper before updating sparse checkout.
     bridge=Path("scripts/pages-data-bridge.js").read_text(encoding="utf-8")
@@ -111,3 +126,5 @@ if __name__=="__main__":
     print("SELECTED",len(selected),"OMITTED_DATA",len(omitted),flush=True)
     if not args.no_sparse: sparse(selected)
     build(selected,omitted,args.out,bridge)
+    if args.legacy_plan:
+        write_legacy_plan(selected,omitted,args.legacy_plan)
