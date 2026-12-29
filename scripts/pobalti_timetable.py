@@ -16,7 +16,14 @@ def get(url):
 def rows(z,name):
     names=[n for n in z.namelist() if n.rsplit("/",1)[-1]==name]
     if names:
-        with z.open(names[0]) as f: yield from csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
+        with z.open(names[0]) as f:
+            reader=csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig",newline=""))
+            columns=[str(v or "").strip().lower().replace("\ufeff","") for v in (reader.fieldnames or [])]
+            if name=="calendar_dates.txt":
+                print("Calendar dates columns", columns, flush=True)
+            reader.fieldnames=columns
+            for row in reader:
+                yield {k:(v.strip() if isinstance(v,str) else v) for k,v in row.items() if k is not None}
 def secs(v):
     try:
         h,m,s=map(int,v.split(":"))
@@ -56,7 +63,12 @@ def extract(z,key,tzdefault):
             if -90<=lat<=90 and -180<=lon<=180:stops[r["stop_id"]]=[r.get("stop_name",""),round(lat,5),round(lon,5),r.get("platform_code","")]
         except:pass
     cal={r["service_id"]:r for r in rows(z,"calendar.txt")}; ex=collections.defaultdict(dict)
-    for r in rows(z,"calendar_dates.txt"):ex[r["service_id"]][r["date"]]=r["exception_type"]
+    for r in rows(z,"calendar_dates.txt"):
+        if not {"service_id","date","exception_type"}.issubset(r):
+            raise ValueError("Invalid calendar_dates header: "+",".join(r))
+        if r["exception_type"] not in ("1","2"):
+            raise ValueError("Invalid exception_type: "+str(r["exception_type"]))
+        ex[r["service_id"]][r["date"]]=r["exception_type"]
     def active(s,d):
         ds=d.strftime("%Y%m%d");e=ex.get(s,{}).get(ds);c=cal.get(s,{})
         return e=="1" or (e!="2" and c.get("start_date","")<=ds<=c.get("end_date","") and c.get(d.strftime("%A").lower())=="1")
