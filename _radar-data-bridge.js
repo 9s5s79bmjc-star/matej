@@ -25,12 +25,16 @@
   g.fetch=async function(input,init){
     const c=candidate(input,init);
     if(c){
+      // Prefer the published same-origin snapshot; avoid unnecessary raw-host rate limits.
+      let local;
+      try { local=await nativeFetch(input,init); if(local.ok)return local; } catch(e){if(c.opts.signal?.aborted)throw e;}
       try{
         const r=await nativeFetch(c.raw,c.opts);
         if(r.ok)return r;
       }catch(e){
         if(c.opts.signal?.aborted)throw e;
       }
+      if(local)return local;
     }
     return nativeFetch(input,init);
   };
