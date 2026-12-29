@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-29T03:56:12.823165+00:00",
+  "checked": "2026-12-29T05:28:56.417780+00:00",
   "dates": [
     "20261228",
     "20261229",
@@ -47,13 +47,6 @@
       "provider": "STIE",
       "status": "ok",
       "trips": 566,
-      "error": null
-    },
-    {
-      "asset": 132058,
-      "provider": "TRASPBS-SUD",
-      "status": "ok",
-      "trips": 625,
       "error": null
     },
     {
@@ -323,11 +316,18 @@
       "error": null
     },
     {
+      "asset": 132058,
+      "provider": "TRASPBS-SUD",
+      "status": "ok",
+      "trips": 625,
+      "error": null
+    },
+    {
       "asset": 132312,
       "provider": "BRESCIATRASP",
-      "status": "retained",
-      "trips": 2063,
-      "error": "[Errno 104] Connection reset by peer"
+      "status": "ok",
+      "trips": 3542,
+      "error": null
     },
     {
       "asset": 132349,
@@ -348,7 +348,7 @@
       "provider": "ATM",
       "status": "unavailable",
       "trips": 0,
-      "error": "[Errno 104] Connection reset by peer"
+      "error": "XML too large"
     },
     {
       "asset": 686247,
