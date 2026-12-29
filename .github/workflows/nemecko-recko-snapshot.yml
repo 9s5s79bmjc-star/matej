@@ -18,6 +18,11 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            scripts
+            nemecko-recko-data
       - run: python3 -m pip install shapely
       - run: python3 scripts/nemecko_recko_snapshot.py
       - run: |
