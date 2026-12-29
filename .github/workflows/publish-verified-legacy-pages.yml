@@ -57,9 +57,21 @@ jobs:
           git config user.name "Radar Pages publisher"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --stat
-          echo "source=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          base=$(git rev-parse HEAD)
+          echo "source=$base" >> "$GITHUB_OUTPUT"
           git commit -m "Publish bounded radar web with legacy Jekyll; preserve every original data file"
-          git push origin HEAD:refs/heads/main
+          published=0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:refs/heads/main; then published=1; break; fi
+            # A concurrent data refresh can advance main. Never overwrite
+            # changed application/source configuration or force-push.
+            git fetch --filter=blob:none --depth=100 origin main
+            changed=$(git diff --name-only "$base" FETCH_HEAD -- '*.html' '*.htm' '*.js' '*.mjs' '*.css' '*.svg' '*.wasm' '*.webmanifest' '_config.yml' '.nojekyll' 'scripts/build_lightweight_pages.py' 'scripts/pages-data-bridge.js' 'scripts/legacy_pages_verify.py' 'scripts/test_lightweight_pages.py')
+            if [ -n "$changed" ]; then echo "UI changed; re-test before publishing: $changed"; exit 1; fi
+            git rebase FETCH_HEAD || { git rebase --abort; exit 1; }
+            sleep 3
+          done
+          test "$published" = 1
           echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Request one supported legacy Pages build
         if: steps.gate.outputs.run == 'true'
@@ -76,6 +88,10 @@ jobs:
             if [ "$commit" = "$RELEASE_SHA" ]; then
               if [ "$status" = built ]; then exit 0; fi
               if [ "$status" = errored ]; then exit 1; fi
+            elif [ "$status" = built ] && [ -n "$commit" ] && [ "$commit" != null ]; then
+              relation=$(gh api "repos/${GITHUB_REPOSITORY}/compare/$RELEASE_SHA...$commit" --jq .status 2>/dev/null || true)
+              # A just-refreshed data commit can be newer than the release.
+              if [ "$relation" = ahead ] || [ "$relation" = identical ]; then exit 0; fi
             fi
             sleep 15
           done
