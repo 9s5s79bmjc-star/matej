@@ -1,0 +1,130 @@
+name: Publish verified legacy radar Pages
+on:
+  workflow_run:
+    workflows: ["Build and verify lightweight radar Pages"]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  actions: read
+concurrency:
+  group: verified-legacy-radar-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.event != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TESTED_COMMIT: ${{ github.event.workflow_run.head_sha }}
+      TESTED_RUN: ${{ github.event.workflow_run.id }}
+    steps:
+      - name: Require the successful full preview and existing legacy source
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$TESTED_RUN" --jq .conclusion)" = success
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$TESTED_RUN" --jq .head_sha)" = "$TESTED_COMMIT"
+          if [ "$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type)" != legacy ]; then echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          test "$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .source.branch)" = main
+          if ! gh api "repos/${GITHUB_REPOSITORY}/contents/.nojekyll?ref=main" >/dev/null 2>&1; then echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          verified=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/$TESTED_RUN/jobs" --jq '[.jobs[]|select(.name=="build" and .conclusion=="success")|.steps[]|select(.name=="Verify the 99 projects on the staged web before deployment" and .conclusion=="success")]|length')
+          test "$verified" = 1
+          echo "run=true" >> "$GITHUB_OUTPUT"
+          gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq '{status,error,commit}' || true
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: scripts
+          sparse-checkout-cone-mode: true
+      - name: Prepare the verified branch files, without altering transit data
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp scripts/apply_verified_legacy.py /tmp/apply_verified_legacy.py
+          python scripts/build_lightweight_pages.py --out _site/matej --legacy-plan /tmp/radar-legacy-plan.json
+          test -z "$(git status --porcelain --untracked-files=no)"
+          PYTHONPATH="$PWD/scripts" python /tmp/apply_verified_legacy.py --tested-commit "$TESTED_COMMIT" --plan /tmp/radar-legacy-plan.json --site _site/matej
+      - name: Commit only the tested site code and reversible Pages configuration
+        if: steps.gate.outputs.run == 'true'
+        id: commit
+        run: |
+          git config user.name "Radar Pages publisher"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --stat
+          echo "source=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git commit -m "Publish bounded radar web with legacy Jekyll; preserve every original data file"
+          git push origin HEAD:refs/heads/main
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Request one supported legacy Pages build
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ steps.commit.outputs.commit }}
+        run: |
+          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
+          for i in $(seq 1 36); do
+            result=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest")
+            echo "$result" | jq '{status,commit,error,updated_at}'
+            commit=$(echo "$result" | jq -r .commit)
+            status=$(echo "$result" | jq -r .status)
+            if [ "$commit" = "$RELEASE_SHA" ]; then
+              if [ "$status" = built ]; then exit 0; fi
+              if [ "$status" = errored ]; then exit 1; fi
+            fi
+            sleep 15
+          done
+          echo "The expected release has not yet been confirmed by Pages."
+          exit 1
+      - name: Verify the new public build and every original page URL
+        if: steps.gate.outputs.run == 'true'
+        env:
+          EXPECTED_SOURCE: ${{ steps.commit.outputs.source }}
+        run: |
+          python - <<'PY'
+          import concurrent.futures,json,os,time,urllib.request,urllib.parse
+          from html.parser import HTMLParser
+          ROOT="https://9s5s79bmjc-star.github.io/matej/"
+          def get(url):
+              u=url+("&" if "?" in url else "?")+"release="+os.environ["EXPECTED_SOURCE"][:12]
+              req=urllib.request.Request(u,headers={"Cache-Control":"no-cache","User-Agent":"Matej public release verification"})
+              with urllib.request.urlopen(req,timeout=25) as r:return r.status,r.read()
+          for _ in range(12):
+              try:
+                  status,data=get(ROOT+"_pages-build.json");m=json.loads(data)
+                  if status==200 and m.get("commit")==os.environ["EXPECTED_SOURCE"]:break
+              except Exception:pass
+              time.sleep(10)
+          else:raise RuntimeError("New release marker not yet publicly available")
+          print("PUBLIC_RELEASE",json.dumps(m),flush=True)
+          assert "installRadarDataBridge" in get(ROOT+"_radar-data-bridge.js")[1].decode()
+          class Portal(HTMLParser):
+              def __init__(self):super().__init__();self.body=False;self.row=None;self.rows=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=="tbody":self.body=True
+                  if self.body and tag=="tr":self.row=[]
+                  if self.row is not None and tag=="a":
+                      h=dict(attrs).get("href","")
+                      if h.startswith("./"):self.row.append(urllib.parse.urljoin(ROOT,h))
+              def handle_endtag(self,tag):
+                  if tag=="tr" and self.row is not None:self.rows.append(self.row);self.row=None
+                  if tag=="tbody":self.body=False
+          p=Portal();p.feed(get(ROOT+"presun-lovable.html")[1].decode())
+          assert len(p.rows)==99 and all(p.rows)
+          urls=list(dict.fromkeys(u for row in p.rows for u in row))
+          def check(u):
+              try:
+                  status,body=get(u)
+                  return u,status,status==200 and b"_radar-data-bridge.js" in body
+              except Exception as e:return u,0,str(e)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              results=list(pool.map(check,urls))
+          errors=[r for r in results if r[1]!=200 or r[2] is not True]
+          print("PUBLIC_SUMMARY",json.dumps({"projects":len(p.rows),"urls":len(urls),"verified":len(urls)-len(errors),"errors":errors}),flush=True)
+          if errors:raise RuntimeError("Some public project pages are stale or inaccessible")
+          PY

@@ -102,12 +102,23 @@ def build(selected,omitted,out,bridge):
 def write_legacy_plan(selected,omitted,dest):
     # Jekyll normally ignores underscore-prefixed files; explicitly include
     # every selected small data file and the two generated helper files.
-    included=[e["path"] for e in selected if DATA.search(e["path"]) or
-              (e["path"]!=".nojekyll" and any(part.startswith(("_",".")) for part in Path(e["path"]).parts))]
-    included += ["_radar-data-bridge.js","_pages-build.json"]
-    ext="json jsonl geojson gz zip csv tsv txt pb pbf bin parquet xml".split()
-    config={"include":sorted(set(included)),"exclude":["scripts",".github","node_modules",
-        *["**/*."+x for x in ext]],"markdown":"kramdown"}
+    included=["_radar-data-bridge.js","_pages-build.json"]
+    # Exact exclusions are authoritative in Jekyll 3.x. Broad extension globs
+    # cannot be overridden by per-file includes. Use a future-proof directory
+    # glob only when it matches no selected local fallback file.
+    excluded={e["path"] for e in omitted}
+    kept=[e["path"] for e in selected]
+    from collections import defaultdict
+    groups=defaultdict(list)
+    for e in omitted:
+        p=Path(e["path"])
+        suffix=next((x for x in (".jsonl.gz",".json.gz",".csv.gz",".gz",".json",".zip",".csv",".txt",".jsonl",".geojson") if p.name.lower().endswith(x)),None)
+        if suffix and str(p.parent)!=".":groups[(str(p.parent),suffix)].append(e["path"])
+    for (folder,suffix),members in groups.items():
+        if len(members)<2:continue
+        if not any(str(Path(p).parent)==folder and p.lower().endswith(suffix) for p in kept):
+            excluded.add(folder+"/*"+suffix)
+    config={"include":included,"exclude":["scripts",".github","node_modules",*sorted(excluded)],"markdown":"kramdown"}
     plan={"config":config,"selected":[e["path"] for e in selected],
           "omitted":[e["path"] for e in omitted]}
     dest.write_text(json.dumps(plan,ensure_ascii=False),encoding="utf-8")

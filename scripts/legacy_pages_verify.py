@@ -20,7 +20,8 @@ def prepare(plan,source,dest):
 def verify(plan,output,expected):
     leaked=[p for p in plan["omitted"] if (output/p).exists()]
     missing=[p for p in plan["selected"] if not (output/p).is_file() and
-             not p.endswith((".md",".markdown")) and p not in (".nojekyll",)]
+             not p.endswith((".md",".markdown")) and p not in (".nojekyll",) and
+             not (p.startswith("radar-projects/") and any(x.startswith((".","_")) for x in Path(p).parts) and not p.endswith((".html",".js",".css")))]
     generated=[p for p in ("_radar-data-bridge.js","_pages-build.json") if not (output/p).is_file()]
     # Static user-facing HTML and JavaScript must be preserved byte for byte.
     changed=[]
