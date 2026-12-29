@@ -1,10 +1,13 @@
 name: Prepare Czech regional radar
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '10 1 * * *'
   push:
     paths:
       - '.github/workflows/cz-region-radar.yml'
       - 'scripts/cz_region_radar.py'
+      - 'scripts/split_pid_timetable.py'
 permissions:
   contents: write
 concurrency:
@@ -13,16 +16,28 @@ concurrency:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/cz_region_radar.py
+      - run: python3 scripts/split_pid_timetable.py
       - name: Save derived timetable snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add 'cz-radar-data/*.json'
+          git add -A -- cz-radar-data
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Update Czech regional radar timetables"
-          git pull --rebase
-          git push
+          published=0
+          for attempt in 1 2 3 4 5 6; do
+            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              published=1
+              break
+            fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then
+              git rebase --abort
+              exit 1
+            fi
+            sleep $((attempt * 3))
+          done
+          test "$published" = 1

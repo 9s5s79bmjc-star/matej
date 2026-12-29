@@ -15,7 +15,7 @@ concurrency:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - run: python3 scripts/import-norsko.py
@@ -26,5 +26,16 @@ jobs:
           git add norsko-data/timetable.json.gz norsko-data/calendar-coverage.json
           git diff --cached --quiet && exit 0
           git commit -m "Update Norway public timetable"
-          git pull --rebase
-          git push
+          published=0
+          for attempt in 1 2 3 4 5 6; do
+            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              published=1
+              break
+            fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then
+              git rebase --abort
+              exit 1
+            fi
+            sleep $((attempt * 3))
+          done
+          test "$published" = 1

@@ -9,7 +9,7 @@ permissions:
 jobs:
   import:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Fetch official stop indicators
@@ -40,5 +40,16 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add national-express-stands.json
           git commit -m "Import official stop stand indicators" || exit 0
-          git pull --rebase
-          git push
+          published=0
+          for attempt in 1 2 3 4 5 6; do
+            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              published=1
+              break
+            fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then
+              git rebase --abort
+              exit 1
+            fi
+            sleep $((attempt * 3))
+          done
+          test "$published" = 1

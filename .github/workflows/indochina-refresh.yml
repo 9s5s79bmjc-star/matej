@@ -26,5 +26,16 @@ jobs:
           git add laos-extra-v10-20261219.js cambodia-extra-v29-20261219.js vietnam-extra-v12-20261219.js
           git diff --cached --quiet && exit 0
           git commit -m "Refresh verified Indochina public timetables"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          published=0
+          for attempt in 1 2 3 4 5 6; do
+            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+              published=1
+              break
+            fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then
+              git rebase --abort
+              exit 1
+            fi
+            sleep $((attempt * 3))
+          done
+          test "$published" = 1
