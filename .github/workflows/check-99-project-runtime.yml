@@ -1,0 +1,86 @@
+name: Browser smoke check for all 99 projects
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/check-99-project-runtime.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Check published radar UI
+        env:
+          AUDIT_SHARD: ${{ matrix.shard }}
+        run: |
+          python - <<'PY'
+          import asyncio, json, os, re, urllib.request, urllib.parse
+          from html.parser import HTMLParser
+          from playwright.async_api import async_playwright
+          ROOT='https://9s5s79bmjc-star.github.io/matej/'
+          class Portal(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.inbody=False;self.row=None;self.projects=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='tbody':self.inbody=True
+                  if self.inbody and tag=='tr':self.row=[]
+                  if self.row is not None and tag=='a':
+                      h=dict(attrs).get('href','')
+                      if h.startswith('./'):self.row.append(urllib.parse.urljoin(ROOT,h))
+              def handle_endtag(self,tag):
+                  if tag=='tr' and self.row is not None:self.projects.append(self.row);self.row=None
+                  if tag=='tbody':self.inbody=False
+          p=Portal()
+          with urllib.request.urlopen(ROOT+'presun-lovable.html',timeout=20) as r:p.feed(r.read().decode())
+          assert len(p.projects)==99 and all(p.projects)
+          urls=list(dict.fromkeys(u for row in p.projects for u in row))
+          shard=int(os.environ['AUDIT_SHARD'])
+          selected=urls[shard::4]
+          async def one(browser,url):
+              ctx=await browser.new_context(viewport={'width':1000,'height':750},timezone_id='Europe/Prague',locale='cs-CZ')
+              page=await ctx.new_page()
+              errors=[];own_fail=[];own_http=[]
+              page.on('pageerror',lambda e: errors.append(str(e)[:250]))
+              page.on('requestfailed',lambda req: own_fail.append(urllib.parse.urlparse(req.url).path) if req.url.startswith(ROOT) and req.resource_type in ('script','xhr','fetch') else None)
+              page.on('response',lambda res: own_http.append([urllib.parse.urlparse(res.url).path,res.status]) if res.url.startswith(ROOT) and res.status>=400 and res.request.resource_type in ('script','xhr','fetch') else None)
+              # No bulk map-tile downloading: inspect page logic and DOM, not basemap imagery.
+              async def route(r):
+                  if r.request.resource_type=='image':
+                      await r.abort()
+                  else:
+                      await r.continue_()
+              await ctx.route('**/*',route)
+              result={'url':url,'page_errors':errors,'local_failed':own_fail,'local_http':own_http}
+              try:
+                  resp=await page.goto(url,wait_until='domcontentloaded',timeout=18000)
+                  result['http']=resp.status if resp else None
+                  await page.wait_for_timeout(6500)
+                  info=await page.evaluate("""() => {
+                    let status = [...document.querySelectorAll('#status,#count,#liveStatus,#municipalStatus,#busStatus,#sourceStatus,#summary,.status,.stats,[role=status]')].map(e=>e.innerText?.trim()).filter(Boolean).join(' | ');
+                    let body = document.body?.innerText || '';
+                    return {title:document.title, status:status.slice(0,1200), visible:body.slice(0,1200),map:!!document.querySelector('.leaflet-container,.maplibregl-map,.mapboxgl-map'),svgMarkers:document.querySelectorAll('.leaflet-marker-icon,.leaflet-interactive').length}
+                  }""")
+                  result.update(info)
+              except Exception as e:result['error']=str(e)[:350]
+              finally:
+                  print('RUNTIME',json.dumps(result,ensure_ascii=False),flush=True)
+                  await ctx.close()
+          async def main():
+              async with async_playwright() as pw:
+                  browser=await pw.chromium.launch(headless=True)
+                  for i in range(0,len(selected),2):
+                      await asyncio.gather(*(one(browser,url) for url in selected[i:i+2]))
+                  await browser.close()
+              print('SHARD',shard,'CHECKED',len(selected),'OF',len(urls),flush=True)
+          asyncio.run(main())
+          PY
