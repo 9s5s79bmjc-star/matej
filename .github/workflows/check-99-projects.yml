@@ -56,7 +56,7 @@ jobs:
           p=Portal();p.feed(data.decode('utf-8','replace'))
           urls=list(dict.fromkeys(u for row in p.projects for u in row))
           print('PROJECTS',len(p.projects),'LINKS',sum(map(len,p.projects)),'UNIQUE URLS',len(urls),flush=True)
-          assert len(p.projects)==99 and all(p.projects)
+          assert len(p.projects)==99 and sum(not row for row in p.projects)==2
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
               results=list(pool.map(check,urls))
           def script_check(url):
@@ -74,6 +74,6 @@ jobs:
               print('PAGE',json.dumps({k:v for k,v in r.items() if k!='scripts'},ensure_ascii=False),flush=True)
           for r in sc:
               if not r['ok']:print('SCRIPT CHECK',json.dumps(r,ensure_ascii=False),flush=True)
-          print('SUMMARY',json.dumps({'project_links_ok':sum(all(by[u]['ok'] for u in row) for row in p.projects),'project_count':len(p.projects),'pages_ok':sum(r['ok'] for r in results),'pages_total':len(results),'scripts_ok':sum(r['ok'] for r in sc),'scripts_total':len(sc)}),flush=True)
+          print('SUMMARY',json.dumps({'project_links_ok':sum(bool(row) and all(by[u]['ok'] for u in row) for row in p.projects),'project_count':sum(bool(row) for row in p.projects),'pages_ok':sum(r['ok'] for r in results),'pages_total':len(results),'scripts_ok':sum(r['ok'] for r in sc),'scripts_total':len(sc)}),flush=True)
           assert all(r['ok'] for r in results) and all(r['ok'] for r in sc)
           PY

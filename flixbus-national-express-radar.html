@@ -435,10 +435,15 @@ async function refreshSchedules(all=false){
  if(batchRunning)return;
  batchRunning=true;
  try{
-  const keys=Object.keys(zones).filter(key=>all||(!loadedByRegion.has(key)&&!(loadedByRegion.has('us')&&(key==='ca'||key==='mx')))||Date.parse(loadedByRegion.get(key)?.through+'T23:59:59Z')<Date.now());
+  const fresh=key=>{const f=loadedByRegion.get(key);return !!f&&!f.partial&&Date.parse(f.through+'T23:59:59Z')>=Date.now();};
+  const wants=key=>all||!loadedByRegion.has(key)||!fresh(key);
+  // North American GTFS contains US, Canadian and Mexican stops. Try it before redundant country downloads.
+  const keys=Object.keys(zones).filter(key=>key!=='ca'&&key!=='mx'&&wants(key));
   let cursor=0;
   // Three transfers at a time; Europe is queued first.
   await Promise.all(Array.from({length:Math.min(3,keys.length)},async()=>{while(cursor<keys.length){const key=keys[cursor++];await loadSchedule(key);}}));
+  if(fresh('us')){triedRegions.add('ca');triedRegions.add('mx');}
+  else await Promise.all(['ca','mx'].filter(key=>wants(key)).map(loadSchedule));
  }finally{batchRunning=false;draw();}
 }
 function fmt(t,tz){

@@ -131,7 +131,7 @@ jobs:
                   if tag=="tr" and self.row is not None:self.rows.append(self.row);self.row=None
                   if tag=="tbody":self.body=False
           p=Portal();p.feed(get(ROOT+"presun-lovable.html")[1].decode())
-          assert len(p.rows)==99 and all(p.rows)
+          assert len(p.rows)==99 and sum(not row for row in p.rows)==2
           urls=list(dict.fromkeys(u for row in p.rows for u in row))
           def check(u):
               try:

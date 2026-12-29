@@ -20,17 +20,30 @@
     for(const [name] of headers)if(!['accept','range','cache-control','pragma'].includes(name.toLowerCase()))return null;
     const raw=new URL(rawBase+u.pathname.slice(prefix.length));
     raw.search=u.search;
-    return {raw,opts:{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers,signal:init?.signal??input?.signal,cache:init?.cache??input?.cache??'default'}};
+    const path=u.pathname.slice(prefix.length);
+    // These timetable collections are refreshed in the repo and large files
+    // are intentionally excluded from Pages. Request the current data first.
+    const rawFirst=/^(?:dublin-data|london-data|andorra-data|cz-radar-data|presun-2027|kolumbie-data|coach-world-radar\/data|italie-data|spain-data|uk-complete-data|nizozemsko-data|published-radar-data|usa-data)\//.test(path)
+      || /^(?:uk-flixbus-data|national-express-data|cerny-most-liberec-data)\.json$/.test(path);
+    return {rawFirst,raw,opts:{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers,signal:init?.signal??input?.signal,cache:init?.cache??input?.cache??'default'}};
   }
   g.fetch=async function(input,init){
     const c=candidate(input,init);
     if(c){
-      try{
-        const r=await nativeFetch(c.raw,c.opts);
-        if(r.ok)return r;
-      }catch(e){
-        if(c.opts.signal?.aborted)throw e;
+      const sources=c.rawFirst?[[c.raw,c.opts],[input,init]]:[[input,init],[c.raw,c.opts]];
+      let lastResponse,lastError;
+      for(const [url,opts] of sources){
+        try{
+          const r=await nativeFetch(url,opts);
+          if(r.ok)return r;
+          lastResponse=r;
+        }catch(e){
+          if(c.opts.signal?.aborted)throw e;
+          lastError=e;
+        }
       }
+      if(lastResponse)return lastResponse;
+      throw lastError||new Error('No data source available');
     }
     return nativeFetch(input,init);
   };

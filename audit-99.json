@@ -2777,5 +2777,7 @@
       "deleteSafe": false,
       "coverage": "Taxi radar záměrně odstraněn; neověřovat jako aktivní stránku."
     }
-  ]
+  ],
+  "activeProjectCount": 97,
+  "retiredProjectCount": 2
 }

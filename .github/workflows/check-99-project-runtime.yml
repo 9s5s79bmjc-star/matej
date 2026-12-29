@@ -44,7 +44,7 @@ jobs:
                   if tag=='tbody':self.inbody=False
           p=Portal()
           with urllib.request.urlopen(ROOT+'presun-lovable.html',timeout=20) as r:p.feed(r.read().decode())
-          assert len(p.projects)==99
+          assert len(p.projects)==99 and sum(not row for row in p.projects)==2
           print('Historical projects without active links:',sum(not row for row in p.projects),flush=True)
           urls=list(dict.fromkeys(u for row in p.projects for u in row))
           shard=int(os.environ['AUDIT_SHARD'])
@@ -53,10 +53,23 @@ jobs:
           async def one(browser,url):
               ctx=await browser.new_context(viewport={'width':1000,'height':750},timezone_id='Europe/Prague',locale='cs-CZ')
               page=await ctx.new_page()
-              errors=[];own_fail=[];own_http=[]
+              errors=[];own_fail=[];own_http=[];successful=set()
+              raw='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/'
+              def key(url):
+                  if url.startswith(ROOT):return url[len(ROOT):]
+                  if url.startswith(raw):return url[len(raw):]
+                  return None
+              def failed(req):
+                  k=key(req.url)
+                  if k is not None and req.resource_type in ('script','xhr','fetch'):own_fail.append((k,req.resource_type))
+              def response(res):
+                  k=key(res.url)
+                  if k is None or res.request.resource_type not in ('script','xhr','fetch'):return
+                  if 200<=res.status<400:successful.add(k)
+                  elif res.status>=400:own_http.append((k,res.status,res.request.resource_type))
               page.on('pageerror',lambda e: errors.append(str(e)[:250]))
-              page.on('requestfailed',lambda req: own_fail.append(urllib.parse.urlparse(req.url).path) if req.url.startswith(ROOT) and req.resource_type in ('script','xhr','fetch') else None)
-              page.on('response',lambda res: own_http.append([urllib.parse.urlparse(res.url).path,res.status]) if res.url.startswith(ROOT) and res.status>=400 and res.request.resource_type in ('script','xhr','fetch') else None)
+              page.on('requestfailed',failed)
+              page.on('response',response)
               # No bulk map-tile downloading: inspect page logic and DOM, not basemap imagery.
               async def route(r):
                   if r.request.resource_type=='image':
@@ -77,8 +90,12 @@ jobs:
                   result.update(info)
               except Exception as e:result['error']=str(e)[:350]
               finally:
+                  unresolved_http=[item for item in own_http if item[0] not in successful]
+                  unresolved_failed=[item for item in own_fail if item[0] not in successful]
+                  recovered=sorted({item[0] for item in own_http+own_fail if item[0] in successful})
+                  result.update({'recovered_data':recovered,'unresolved_http':unresolved_http,'unresolved_failed':unresolved_failed})
                   print('RUNTIME',json.dumps(result,ensure_ascii=False),flush=True)
-                  if result.get('error') or result.get('http') != 200 or errors or own_fail or own_http:
+                  if result.get('error') or result.get('http') != 200 or errors or unresolved_failed or unresolved_http:
                       failures.append(url)
                   await ctx.close()
           async def main():
