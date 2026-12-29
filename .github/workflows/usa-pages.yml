@@ -1,4 +1,4 @@
-name: Publish USA radar on existing Pages site
+name: Publish USA and regional timetable data on existing Pages site
 on:
   workflow_dispatch:
   push:
@@ -8,7 +8,7 @@ on:
       - 'usa-schedule-v2.js'
       - '.github/workflows/usa-pages.yml'
   workflow_run:
-    workflows: ['USA nationwide public transit catalog']
+    workflows: ['USA nationwide public transit catalog', 'Prepare Dublin timetable', 'Prepare London timetable', 'Prepare Andorra timetable']
     types: [completed]
 permissions:
   pages: write
