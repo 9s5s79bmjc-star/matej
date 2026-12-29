@@ -11,12 +11,19 @@ permissions:
   contents: write
 concurrency:
   group: brazil-metrofor
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - name: Fetch only the verified importer (avoid cloning the large radar repository)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p scripts
+          gh api "repos/${GITHUB_REPOSITORY}/contents/scripts/import_metrofor_public_timetable.py?ref=${GITHUB_SHA}" --jq .content | base64 -d > scripts/import_metrofor_public_timetable.py
+          test -s scripts/import_metrofor_public_timetable.py
       - name: Fetch and validate official METROFOR GTFS
         id: official
         continue-on-error: true
@@ -49,11 +56,51 @@ jobs:
         run: |
           python3 -m pip install --quiet lxml
           python3 scripts/import_metrofor_public_timetable.py
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public-extra-gtfs/brazil-metrofor.zip public-extra-gtfs/brazil-metrofor-source.json
-          git diff --cached --quiet && exit 0
-          git commit -m "Refresh METROFOR timetable cache (CC BY 4.0; source metadata included)"
-          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep 5; done
-          exit 1
+      - name: Publish only both validated cache files atomically, without a full repository clone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, os, pathlib, subprocess, time
+          repo=os.environ['GITHUB_REPOSITORY']
+          paths=['public-extra-gtfs/brazil-metrofor.zip','public-extra-gtfs/brazil-metrofor-source.json']
+          def api(path,method='GET',body=None):
+              cmd=['gh','api','repos/'+repo+'/'+path,'-X',method]
+              if body is not None: cmd+=['--input','-']
+              result=subprocess.run(cmd,input=json.dumps(body) if body is not None else None,text=True,capture_output=True,timeout=45)
+              if result.returncode: raise RuntimeError(result.stderr[:300])
+              return json.loads(result.stdout)
+          files={p:pathlib.Path(p).read_bytes() for p in paths}
+          hashes={p:hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest() for p,b in files.items()}
+          def remote_files(head):
+              tree=api(f'git/trees/{head["commit"]["tree"]["sha"]}')['tree']
+              d=next((x for x in tree if x['path']=='public-extra-gtfs'),None)
+              entries=api('git/trees/'+d['sha'])['tree'] if d else []
+              return {p:next((x['sha'] for x in entries if x['path']==p.split('/')[-1]),None) for p in paths}
+          initial=None
+          for _ in range(4):
+              head=api('branches/main')['commit']
+              current=remote_files(head)
+              if all(current[p]==hashes[p] for p in paths):
+                  print('Verified cache already current')
+                  break
+              if initial is None: initial=current
+              elif current!=initial:
+                  raise RuntimeError('Another updater published a different METROFOR cache; preserve it')
+              elements=[]
+              for p,b in files.items():
+                  if current[p]==hashes[p]:continue
+                  blob=api('git/blobs','POST',{'content':base64.b64encode(b).decode(),'encoding':'base64'})['sha']
+                  if blob!=hashes[p]:raise ValueError('Blob integrity mismatch')
+                  elements.append({'path':p,'mode':'100644','type':'blob','sha':blob})
+              tree=api('git/trees','POST',{'base_tree':head['commit']['tree']['sha'],'tree':elements})['sha']
+              commit=api('git/commits','POST',{'message':'Refresh METROFOR timetable cache (CC BY 4.0)','tree':tree,'parents':[head['sha']]})['sha']
+              try:
+                  api('git/refs/heads/main','PATCH',{'sha':commit,'force':False})
+                  print('Published',commit)
+                  break
+              except RuntimeError as e:
+                  print('Branch moved or write failed:',str(e)[:150])
+                  time.sleep(3)
+          else: raise RuntimeError('Cache publication could not be verified')
+          PY

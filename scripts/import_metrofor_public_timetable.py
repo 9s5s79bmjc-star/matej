@@ -169,7 +169,7 @@ def main():
             w.writerow(header)
             w.writerows(rows)
             z.writestr(zipfile.ZipInfo(name,date_time=(1980,1,1,0,0,0)),f.getvalue().encode('utf-8'),compress_type=zipfile.ZIP_DEFLATED)
-        z.writestr('SOURCE.txt','METROFOR timetable data (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/); reproduced from '+ROOT+'. Converted displayed times and stop coordinates into a derived schedule archive. Times marked approximate by the publisher are retained as timepoint=0. Not GPS, not the original GTFS archive.')
+        z.writestr(zipfile.ZipInfo('SOURCE.txt',date_time=(1980,1,1,0,0,0)),'METROFOR timetable data (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/); reproduced from '+ROOT+'. Converted displayed times and stop coordinates into a derived schedule archive. Times marked approximate by the publisher are retained as timepoint=0. Not GPS, not the original GTFS archive.')
     DEST.mkdir(exist_ok=True)
     (DEST/'brazil-metrofor.zip').write_bytes(out.getvalue())
     metadata={'source':ROOT,'publisher':'METROFOR','license':'https://creativecommons.org/licenses/by/4.0/','derived':True,'position':'schedule estimate only','start':start.isoformat(),'end':end.isoformat(),'routes':by_route,'trips':len(trips),'stop_records':len(stops)}
