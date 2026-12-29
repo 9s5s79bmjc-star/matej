@@ -55,7 +55,7 @@ def apply(plan,site):
     # Removing a zero-byte publishing marker is reversible in Git. All the
     # timetable/GPS files remain untouched in the original branch.
     subprocess.run(["git","rm","--",".nojekyll"],check=True)
-    subprocess.run(["git","add","--",*changed],check=True)
+    subprocess.run(["git","add","--sparse","--",*changed],check=True)
     print("LEGACY_PATCH",len(changed),"code/config files, no transit data removed",flush=True)
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--tested-commit",required=True)
