@@ -1,0 +1,38 @@
+"""Connect the public booking offer layer across general maps; never add fictional offers."""
+import argparse, datetime as dt, json, pathlib, re
+ROOT=pathlib.Path('booking-data')
+LEAFLET=re.compile(r'<script\b[^>]*\bsrc\s*=\s*["\'][^"\']*leaflet(?:\.min)?\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>',re.I)
+MARKER='/matej/shared-bookings.js'
+def file_for(path):
+    path=path.split('?')[0]
+    return pathlib.Path(path+'index.html' if path.endswith('/') else path)
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--audit-only',action='store_true')
+    args=parser.parse_args()
+    spec=json.loads(pathlib.Path('flex-world/projects.json').read_text())
+    scope={}
+    for project in spec['projects']:
+        for m in project['maps']:
+            if m['countries']:scope.setdefault(file_for(m['path']),set()).update(m['countries'])
+    results=[]
+    for path,cc in sorted(scope.items(),key=lambda x:str(x[0])):
+        countries=sorted(cc)
+        result=dict(path=str(path),countries=countries)
+        if not path.exists():result['status']='page-not-in-checkout'
+        else:
+            h=path.read_text(encoding='utf-8-sig')
+            if re.search(r'<script\b[^>]*\bsrc\s*=\s*["\'][^"\']*shared-bookings\.js',h,re.I):
+                result['status']='connected' if 'data-countries=' in h and MARKER in h else 'existing-booking-integration'
+            else:
+                m=LEAFLET.search(h)
+                if not m:result['status']='bundled-or-redirect-no-leaflet-hook'
+                elif args.audit_only:result['status']='compatible-not-yet-connected'
+                else:
+                    tag='<script src="'+MARKER+'?v=20261229-world" data-countries="'+' '.join(countries)+'"></script>'
+                    path.write_text(h[:m.end()]+tag+h[m.end():],encoding='utf-8')
+                    result['status']='connected'
+        results.append(result)
+    (ROOT/'connections.json').write_text(json.dumps(dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(),scopeProjects=len(spec['projects']),maps=results),ensure_ascii=False,separators=(',',':'))+'\n')
+    print('BOOKING CONNECTIONS',len(results),'general map paths',sum(x['status'] in ('connected','existing-booking-integration') for x in results),'connected or existing',flush=True)
+if __name__=='__main__':main()

@@ -9,7 +9,7 @@
 #map .leaflet-pane canvas{pointer-events:none!important}.leaflet-popup{pointer-events:auto}.sourcebox{font-size:11px;color:#596b7d}
 </style></head>
 <body><main id="map" aria-label="Dopravní mapa Turecka"></main><aside id="info"><strong>🇹🇷 Turecko · dopravní radar</strong><div id="legend"><span><i class="dot" style="background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 1px #2563eb"></i>hlášená poloha</span><span><i class="dot" style="background:white;border:2px solid #dc2626"></i>vlak</span><span><i class="dot" style="background:white;border:2px solid #2563eb"></i>bus</span><span><i class="dot" style="background:white;border:2px solid #7c3aed"></i>metro / tramvaj</span><span><i class="dot" style="background:white;border:2px solid #0891b2"></i>trajekt</span></div><div id="status" role="status">Načítám veřejné zdroje…</div><div style="font-size:11px;color:#526174;margin-top:3px">Prázdné: zastávky a rezervace · poloplné: odhad podle JŘ · plné: hlášená poloha.</div></aside>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/matej/shared-bookings.js?v=20261229-world" data-countries="TR"></script><script>
 (()=>{'use strict';
 const status=document.getElementById('status');
 if(!window.L){status.textContent='Mapové rozhraní se nepodařilo načíst.';return}

@@ -1,0 +1,137 @@
+name: Connect worldwide public booking offers
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/connect_bookings.py'
+      - 'shared-bookings.js'
+      - '.github/workflows/booking-world-connect.yml'
+      - 'flex-world/projects.json'
+  schedule:
+    - cron: '54 5 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: worldwide-booking-connections
+  cancel-in-progress: false
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/connect_bookings.py
+            /shared-bookings.js
+            /booking-data/
+            /flex-world/projects.json
+            /nove-radary/tw/index.html
+            /brazilie-radar.html
+            /kena-radar.html
+            /kolumbie-radar.html
+            /japonsko-radar.html
+            /polsko-ukrajina-radar.html
+            /radar-cesko-praha-jedna-mapa.html
+            /ghana-radar.html
+            /pobalti-radar.html
+            /maroko-radar.html
+            /paraguay-radar.html
+            /toledo-radar.html
+            /britanie-radar.html
+            /radary-2027/gdansk/index.html
+            /irsko-radar.html
+            /nizozemsko-radar.html
+            /nove-radary/il/index.html
+            /slovensko-radar.html
+            /nemecko-radar.html
+            /radary-2027/recko/index.html
+            /nemecko-recko-radar.html
+            /bosna-radar.html
+            /presun-2027/bosna-dalkove.html
+            /svycarsko-radar.html
+            /presun-2027/bg-ro-pt/bulharsko.html
+            /presun-2027/bg-ro-pt/rumunsko.html
+            /presun-2027/bg-ro-pt/portugalsko.html
+            /nove-radary/ru/index.html
+            /nove-radary/be/index.html
+            /kanada-radar/index.html
+            /cesko-regionalni-radar.html
+            /radary-2027/riga/index.html
+            /chorvatsko-radar.html
+            /slovinsko-radar.html
+            /spanelsko-radar.html
+            /nove-radary/bo/index.html
+            /nove-radary/ge/index.html
+            /nove-radary/am/index.html
+            /italie-radar.html
+            /presun-2027/kypr.html
+            /presun-2027/lichtenstejnsko.html
+            /norsko-radar.html
+            /andorra-radar.html
+            /chile-radar.html
+            /nove-radary/cn/index.html
+            /nove-radary/dk/index.html
+            /vietnam-radar.html
+            /presun-2027/sri-lanka/index.html
+            /cambodia-radar.html
+            /thajsko-radar.html
+            /laos-radar.html
+            /nove-radary/om/index.html
+            /uruguay-radar.html
+            /nove-radary/kz/index.html
+            /nove-radary/jo/index.html
+            /egypt-radar.html
+            /nove-radary/mx/index.html
+            /nove-radary/az/index.html
+            /jihoafricka-republika-radar.html
+            /dublin-radar.html
+            /etiopie-radar.html
+            /viden-radar.html
+            /nove-radary/atlas/index.html
+            /nove-radary/hu/index.html
+            /nove-radary/qa/index.html
+            /nove-radary/al/index.html
+            /nove-radary/mk/index.html
+            /nove-radary/xk/index.html
+            /nove-radary/kr/index.html
+            /nove-radary/fr/index.html
+            /london-radar.html
+            /finsko-radar.html
+            /stockholm-radar.html
+            /australie/index.html
+            /novy-zeland/index.html
+            /usa-radar.html
+            /presun-2027/indie/index.html
+            /turecko-radar.html
+            /radary-2027/turecko/index.html
+            /radary-2027/kuvajt/index.html
+            /tunisko-radar.html
+            /peru-radar.html
+            /nove-radary/ae/index.html
+            /nove-radary/ar/index.html
+      - run: python3 -m py_compile scripts/connect_bookings.py
+      - run: node --check shared-bookings.js
+      - run: python3 scripts/connect_bookings.py
+      - name: Save compatible map connections
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          git add booking-data/connections.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Connect public dated booking offers on compatible general radars"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --no-tags origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; exit 1; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'

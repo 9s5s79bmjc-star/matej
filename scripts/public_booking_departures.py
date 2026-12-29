@@ -25,10 +25,10 @@ def clock(s):
         h=h%12+(12 if m[3]=='pm' else 0)
     if 0<=h<24 and 0<=n<60:return f'{h:02d}:{n:02d}'
 def duration(s):
-    m=re.fullmatch(r'\s*(?:(\d+)\s*h(?:rs?)?)?\s*(?:(\d+)\s*m(?:in)?)?\s*',s,re.I)
+    m=re.fullmatch(r'\s*(?:(\d+)\s*d(?:ays?)?)?\s*(?:(\d+)\s*h(?:rs?)?)?\s*(?:(\d+)\s*m(?:in)?)?\s*',s,re.I)
     if not m:return None
-    t=int(m[1] or 0)*60+int(m[2] or 0)
-    return t if 5<=t<=1800 else None
+    t=int(m[1] or 0)*1440+int(m[2] or 0)*60+int(m[3] or 0)
+    return t if 5<=t<=4320 else None
 def parse(body,item):
     soup=BeautifulSoup(body,'html.parser');out=[]
     for table in soup.select('table'):
@@ -73,10 +73,12 @@ def main():
         if e.code==404:rp.allow_all=True
         else:print('robots unavailable:',e);return
     except Exception as e:print('robots unavailable:',e);return
-    # Rotate Italy's large catalogue. Core routes are checked each run. Respect crawl delay and stop on denial.
-    core=[x for x in catalog if x['area']!='it'];italy=[x for x in catalog if x['area']=='it']
-    slot=(dt.datetime.now(dt.timezone.utc).hour//6+TODAY.toordinal()*4)%max(1,(len(italy)+23)//24)
-    chosen=core+italy[slot*24:(slot+1)*24]
+    # Rotate all international routes, including the previous large Italy catalogue.
+    # Limit total requests per run; each verified route remains eligible every rotation.
+    core=[x for x in catalog if x['area'] in ('coach','uk','pl')]
+    extra=[x for x in catalog if x['area'] not in ('coach','uk','pl')]
+    slot=(dt.datetime.now(dt.timezone.utc).hour//6+TODAY.toordinal()*4)%max(1,(len(extra)+31)//32)
+    chosen=core+extra[slot*32:(slot+1)*32]
     fresh=[];good=set();wait=max(2,rp.crawl_delay(UA) or rp.crawl_delay('*') or 0)
     if wait>60:print('crawl delay too high for batch');return
     for item in chosen:
@@ -91,7 +93,7 @@ def main():
             if e.code in (401,403,429):break
         except Exception as e:print(url,str(e)[:160],flush=True)
         time.sleep(wait)
-    lo=TODAY.isoformat();hi=(TODAY+dt.timedelta(days=8)).isoformat()
+    lo=(TODAY-dt.timedelta(days=2)).isoformat();hi=(TODAY+dt.timedelta(days=8)).isoformat()
     key=lambda r:tuple(r.get(k,'') for k in ('a','b','date','operator','dep','arr','from','to'))
     merged=list({key(r):r for r in old.get('rows',[])+fresh if lo<=r.get('date','')<=hi}.values())
     if fresh or len(merged)!=len(old.get('rows',[])):

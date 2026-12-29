@@ -42,6 +42,9 @@ EXPLICIT=[
  ("lt-ltsa-check","LTSA – Lithuania","LT",["https://www.visimarsrutai.lt/gtfs/gtfs_all.zip"],"LTSA · CC BY 4.0; adapted","https://data.gov.lt/datasets/1929/"),
  ("at-wien-check","Wiener Linien","AT",["https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/gtfs.zip"],"Wiener Linien · CC BY 4.0; adapted","https://www.wienerlinien.at/de/open-data"),
  ("cz-cis-check","Spojenka / CIS JŘ – celostátní autobusové jízdní řády","CZ",["https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip"],"Spojenka / CIS JŘ a SŽ · nekomerční výřez veřejných jízdních řádů","https://www.spojenka.cz/jrdata"),
+ ("au-nsw-ondemand","Transport for NSW – On Demand Flex","AU",["https://opendata.transport.nsw.gov.au/data/dataset/a5ecd906-ce73-484c-8cea-fa6fecfe368e/resource/e25092cc-67a1-469c-b57a-20793c259486/download/ondemand_gtfsflex.zip"],"Transport for NSW · CC BY 4.0; adapted","https://www.transit.land/feeds/f-nsw~flex"),
+ ("de-vrs-check","VRS – Rhein-Sieg, Köln/Bonn","DE",["https://www.vrs.de/fileadmin/05_Zukunftsmobilitaet/Fuer_Unternehmen/GTFS_VRS_mit_SPNV_hID_GlobalID.zip","https://download.vrs.de/gtfs/google_transit_goR.zip"],"VRS · Datenlizenz Deutschland Zero 2.0; adapted","https://www.vrs.de/en/future-mobility/for-companies/open-data-service"),
+ ("fi-hsl-check","HSL – Helsinki region","FI",["https://infopalvelut.storage.hsldev.com/gtfs/hsl.zip"],"© HSL, CC BY 4.0; adapted public timetable, import date recorded","https://www.hsl.fi/en/opendata"),
 ]
 def load_candidates(scope):
     byid={};seen=set();unlicensed=[]
