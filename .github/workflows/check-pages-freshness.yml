@@ -1,0 +1,43 @@
+name: Diagnose public Pages freshness
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/check-pages-freshness.yml'
+permissions:
+  contents: read
+  pages: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check publishing mode, size and current data versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request, urllib.error, hashlib, concurrent.futures
+          repo=os.environ['GITHUB_REPOSITORY']
+          def get(url,auth=False):
+              headers={'User-Agent':'Matej site version audit','Cache-Control':'no-cache'}
+              if auth:headers.update({'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=30) as r:return r.read(100*1024*1024)
+          api='https://api.github.com/repos/'+repo
+          try:
+              p=json.loads(get(api+'/pages',True));print('PAGES',json.dumps({k:p.get(k) for k in ('status','build_type','source','html_url')},ensure_ascii=False),flush=True)
+          except Exception as e:print('PAGES metadata unavailable:',str(e),flush=True)
+          try:
+              t=json.loads(get(api+'/git/trees/main?recursive=1',True));files=[x for x in t['tree'] if x['type']=='blob'];size=sum(x.get('size',0) or 0 for x in files);print('TREE',len(files),'bytes',size,'truncated',t.get('truncated'),flush=True)
+              print('LARGEST',json.dumps(sorted([(x.get('size',0),x['path']) for x in files],reverse=True)[:10]),flush=True)
+          except Exception as e:print('TREE unavailable:',str(e),flush=True)
+          paths=['japonsko-worker.js','japonsko-data/manifest.json','pobalti-data/manifest.json','cz-radar-data/pid-index.json','slovinsko-compact-worker.js','nove-radary/tw/index.html','nove-radary/tw/municipal-bus.js','presun-2027/indie/index.html','ghana-radar.html','presun-lovable.html']
+          def inspect(path):
+              r={}
+              for label,url in [('pages','https://9s5s79bmjc-star.github.io/matej/'+path),('raw','https://raw.githubusercontent.com/'+repo+'/main/'+path)]:
+                  try:
+                      b=get(url);r[label]={'size':len(b),'sha':hashlib.sha256(b).hexdigest()}
+                  except Exception as e:r[label]={'error':str(e)}
+              print('COMPARE',path,json.dumps(r),'same',r.get('pages')==r.get('raw'),flush=True)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(inspect,paths))
+          PY
