@@ -65,13 +65,17 @@ jobs:
                       if not url.startswith(('https://','http://')): raise ValueError('invalid URL')
                       payload=fetch(url,35*1024*1024)
                   except Exception:
-                      # The original TRANSTU dataset explicitly publishes GTFS under OTL.
-                      # This secondary catalog links to the same government dataset:
-                      # https://catalogue-data.transport.tn/dataset/horaires-des-voyages-de-la-transtu-gtfs
-                      if name!='transtu': raise
-                      url='https://www.data4tunisia.org/api/1/datasets/r/44dc8b27-7e5b-4d83-aefe-8417b26dd400'
+                      # Exact government datasets published under OTL, mirrored by Data4Tunisia.
+                      # https://catalogue-data.transport.tn/dataset/?license_id=OTL&res_format=ZIP
+                      mirrors={
+                          'transtu':'44dc8b27-7e5b-4d83-aefe-8417b26dd400',
+                          'sntri':'dcfc81e3-e659-45ff-85c3-40911eeab52a',
+                          'sts':'637dee84-d67a-47c4-b406-93d0d5e97053',
+                      }
+                      if name not in mirrors: raise
+                      url='https://www.data4tunisia.org/api/1/datasets/r/'+mirrors[name]
                       payload=fetch(url,35*1024*1024)
-                      print('Fetched TRANSTU via the secondary public catalog')
+                      print('Fetched',name,'via the secondary public catalog')
                   with zipfile.ZipFile(io.BytesIO(payload)) as z:
                       names={pathlib.PurePosixPath(n).name.lower() for n in z.namelist()}
                       if not {'stops.txt','trips.txt','stop_times.txt','routes.txt'}.issubset(names): raise ValueError('not GTFS')
@@ -82,29 +86,51 @@ jobs:
               except Exception as e:
                   print('No updated public data for',name,':',e)
           tables = [["table-sntri-trips","sations-lignes-d-exploitation-et-horaires-des-bus-de-la-sntri"],["table-sntri-stations","cartographie-des-stations-sntri"],["table-nabeul-trips","les-horaires-des-voyages-des-bus-de-srtgn-pendant-toute-l-annee"],["table-nabeul-stations","positions-geographiques-des-stations-du-reseau-bus-de-la-srtgn"],["table-bizerte-trips","les-horaires-des-voyages-des-bus-de-la-srt-bizerte"],["table-bizerte-stations","la-liste-des-stations-des-bus-de-la-srt-bizerte"],["table-sfax-trips","les-horaires-des-voyages-de-soretras"],["table-sfax-stations","les-stations-regionales-de-soretras"],["table-medenine-trips","horaires-des-bus-de-la-srtm"],["table-medenine-stations","liste-des-stations-de-la-srtm-et-leurs-positions-geographiques"],["table-kef-trips","les-voyages-entre-kef-kairouan-et-les-horaires-de-depart-et-d-arrivee"],["table-transtu-trips","horaires-des-bus-de-la-transtu"]]
+          def parse_csv(raw):
+              txt=raw.decode('utf-8-sig',errors='strict')
+              if txt.lstrip().startswith('<'): raise ValueError('HTML instead of CSV')
+              try: dialect=csv.Sniffer().sniff(txt[:4096],delimiters=',;\t')
+              except csv.Error: dialect=csv.excel
+              reader=csv.DictReader(io.StringIO(txt),dialect=dialect)
+              if not reader.fieldnames or len(reader.fieldnames)<2: raise ValueError('invalid CSV header')
+              records=[r for r in reader if any(str(v or '').strip() for v in r.values())]
+              if not records: raise ValueError('no public rows')
+              return records[:10000]
           def refresh_table(item):
               name,slug=item
               try:
-                  host,r=get_package(slug,'table')
                   records=[]
-                  if r.get('datastore_active'):
-                      try:
-                          for offset in range(0,10000,500):
-                              params=urllib.parse.urlencode({'resource_id':r['id'],'limit':500,'offset':offset})
-                              result=json.loads(fetch(host+'/api/3/action/datastore_search?'+params,8000000))['result']
-                              batch=result['records']
-                              records.extend(batch)
-                              if len(batch)<500 or len(records)>=result.get('total',10000): break
-                      except Exception:
-                          records=[]
-                  if not records and str(r.get('format','')).upper()=='CSV':
-                      raw=fetch(r['url'],15000000)
-                      txt=raw.decode('utf-8-sig',errors='replace')
-                      try: dialect=csv.Sniffer().sniff(txt[:4096],delimiters=',;\t')
-                      except csv.Error: dialect=csv.excel
-                      records=list(csv.DictReader(io.StringIO(txt),dialect=dialect))[:10000]
-                  if not records: raise ValueError('no public rows')
-                  info={'dataset':slug,'records':records}
+                  source=None
+                  try:
+                      host,r=get_package(slug,'table')
+                      if r.get('datastore_active'):
+                          try:
+                              for offset in range(0,10000,500):
+                                  params=urllib.parse.urlencode({'resource_id':r['id'],'limit':500,'offset':offset})
+                                  result=json.loads(fetch(host+'/api/3/action/datastore_search?'+params,8000000))['result']
+                                  batch=result['records']
+                                  records.extend(batch)
+                                  if len(batch)<500 or len(records)>=result.get('total',10000): break
+                              source=host+'/dataset/'+slug
+                          except Exception:
+                              records=[]
+                      if not records and str(r.get('format','')).upper()=='CSV':
+                          records=parse_csv(fetch(r['url'],15000000))
+                          source=r['url']
+                      if not records: raise ValueError('no public rows')
+                  except Exception:
+                      # Original government CSV resources explicitly carry OTL.
+                      # https://catalogue-data.transport.tn/dataset/sations-lignes-d-exploitation-et-horaires-des-bus-de-la-sntri/resource/3620edbd-f5c2-4383-a80b-21679b02e0a0
+                      # https://catalogue-data.transport.tn/dataset/les-horaires-des-voyages-des-bus-de-srtgn-pendant-toute-l-annee/resource/3338b770-a97a-45c6-8639-1029993f6563
+                      mirrors={
+                          'table-sntri-trips':'6181b689-b8c0-4f11-b530-24a0655ee6b7',
+                          'table-nabeul-trips':'2d026a46-dab2-4b4e-8fe3-e01ed5cfb058',
+                      }
+                      if name not in mirrors: raise
+                      source='https://www.data4tunisia.org/api/1/datasets/r/'+mirrors[name]
+                      records=parse_csv(fetch(source,15000000))
+                      print('Fetched',name,'via the secondary public catalog')
+                  info={'dataset':slug,'source':source,'records':records}
                   (out/(name+'.json')).write_text(json.dumps(info,ensure_ascii=False,separators=(',',':'),sort_keys=True),encoding='utf-8')
                   print('Downloaded',name,len(records),'records')
                   return name+'.json'
