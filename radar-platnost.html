@@ -15,4 +15,26 @@
  const a=m.source_calendar,c=m.radar_cache;
  row.querySelector('.calendar-result').textContent='Ověřený zdrojový kalendář do '+fmt(a.active_through)+'; '+num(a.march_trip_records)+' březnových záznamů ('+num(a.march_departures)+' datovaných spojů). Uloženo v radaru do '+fmt(c.active_through)+', '+num(c.march_trip_records)+' březnových záznamů. '+(c.active_through!==a.active_through?'Kvůli velikosti souboru je radarový výřez kratší. ':'')+'Aktualizováno '+m.generated.slice(0,10)+'.';
  }catch{}}));})();
+
+(async()=>{
+ const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Prague'}),fmt=d=>d?d.split('-').reverse().join('. '):'neověřeno',num=n=>Number(n||0).toLocaleString('cs-CZ');
+ try {
+  const [coverage,legacy]=await Promise.all([
+   fetch('./nove-radary/coverage.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()}),
+   fetch('./nove-radary/legacy-coverage.json',{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))
+  ]);
+  for(const a of document.querySelectorAll('tr td:first-child a[href^="./nove-radary/"]')){
+   const country=a.getAttribute('href').split('/')[2],base=coverage[country];if(!Array.isArray(base))continue;
+   const sources=[...base,...(legacy[country]||[]).filter(s=>!s.replaces||!base.some(v=>v.id===s.replaces&&v.file))];
+   const available=sources.filter(s=>s.file),current=available.filter(s=>s.to&&s.to>=today),end=current.map(s=>s.to).sort().at(-1),unavailable=sources.filter(s=>!s.file),stale=available.filter(s=>s.status==='stale'),expired=available.filter(s=>s.to&&s.to<today);
+   const td=a.closest('tr').cells[1],headline=td.querySelector('strong'),old=td.querySelector('small');
+   if(headline)headline.textContent=end?'Uložené dílčí kalendáře / výřezy do '+fmt(end):'Bez doloženého aktuálního kalendáře';
+   if(old)old.textContent='Předchozí kontrola: '+old.textContent;
+   const line=document.createElement('small');line.className='calendar-result';line.textContent='Aktuální přehled zdrojů: '+current.length+'/'+sources.length+' s uloženým výřezem zasahujícím do dneška či budoucna, '+num(current.reduce((n,s)=>n+(s.trips||0),0))+' rozpisů (nikoli počet vozidel); '+num(current.reduce((n,s)=>n+(s.march31||0),0))+' záznamů s kalendářem 31. 3. 2027. '+unavailable.length+' bez dat, '+stale.length+' s neúspěšnou obnovou, '+expired.length+' po konci platnosti. Nezaručuje úplné pokrytí země.';
+   td.insertBefore(line,old||null);
+   const details=document.createElement('small');details.textContent=sources.map(s=>s.name+': '+(s.file?(s.snapshot?'výřez do ':'do ')+fmt(s.to)+' ('+num(s.trips)+' rozpisů'+(s.status==='stale'?', obnova selhala':'')+')':s.source_to?'kalendář do '+fmt(s.source_to)+', bez použitelných rozpisů':'bez dat')).join(' · ');
+   td.append(details);
+  }
+ }catch{}
+})();
 </script></body></html>
