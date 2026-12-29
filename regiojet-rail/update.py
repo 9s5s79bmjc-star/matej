@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a dated RegioJet coach-only timetable from public GTFS feeds (no synthetic trips)."""
-import argparse, base64, csv, gzip, io, json, os, re, tempfile, urllib.request, zipfile
+import argparse, base64, csv, gzip, io, json, os, re, tempfile, urllib.request, zipfile, time as retry_time
 from collections import defaultdict
 from datetime import datetime, timedelta, time
 from pathlib import Path
@@ -11,7 +11,7 @@ from enrich import fill_coordinates, extend_buses, deduplicate_buses, compress_s
 
 BASE = Path(__file__).resolve().parent
 SOURCES = {
-    "czrail": ("CZPTT – JrUtil", "https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip", "train"),
+    "czrail": ("CZPTT – Oběhy / JrUtil", "https://motis.obehy.cz/get-feeds/cz-czptt-gtfs.zip", "train"),
     "skrail": ("ŽSR – iTranSys", "https://www.zsr.sk/files/pre-cestujucich/cestovny-poriadok/gtfs/gtfs.zip", "train"),
     "plrail": ("Polish trains – PKP PLK / Koleje Mazowieckie / Mikołaj Kuranowski", "https://mkuran.pl/gtfs/polish_trains.zip", "train"),
     "pid": ("PID – ROPID", "https://data.pid.cz/PID_GTFS.zip", "train"),
@@ -120,10 +120,29 @@ def main():
       for key,(label,url,kind) in SOURCES.items():
         try:
             path=(args.cache or Path(tmp))/(key+".zip")
-            if not args.cache:
-                with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"RegioJet timetable map/1.0"}),timeout=180) as src,open(path,"wb") as out:
-                    while chunk:=src.read(1024*1024):out.write(chunk)
-            trips,routes,agencies=read_feed(path,key,first,days)
+            if args.cache:
+                trips,routes,agencies=read_feed(path,key,first,days)
+            else:
+                urls=[url]
+                if key=="czrail":
+                    urls.append("https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip")
+                failures=[]
+                for attempt, candidate in enumerate(urls if len(urls)>1 else urls*2):
+                    try:
+                        request=urllib.request.Request(candidate,headers={"User-Agent":"RegioJet timetable map/1.0","Accept":"application/zip,application/octet-stream,*/*"})
+                        with urllib.request.urlopen(request,timeout=100) as src,open(path,"wb") as out:
+                            while chunk:=src.read(1024*1024):out.write(chunk)
+                        trips,routes,agencies=read_feed(path,key,first,days)
+                        if not any(any(d>=2 for d in t["days"]) for t in trips):
+                            raise ValueError("No current or upcoming RegioJet services in source")
+                        url=candidate
+                        break
+                    except Exception as e:
+                        failures.append(f"{candidate}: {e}")
+                        print(key,"attempt",attempt+1,"failed:",e,flush=True)
+                        if attempt==0:retry_time.sleep(5)
+                else:
+                    raise ValueError("; ".join(failures))
             (pid if key=="pid" else dataset["trips"]).extend(trips)
             dataset["feeds"].append({"key":key,"label":label,"url":url,"ok":True,"trips":len(trips),"routes":routes,"agencies":agencies})
             print(key,len(trips),"patterns",flush=True)
