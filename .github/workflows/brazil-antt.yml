@@ -1,0 +1,52 @@
+name: Brazil ANTT public timetable import
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/brazil-antt.yml'
+  schedule:
+    - cron: '40 5 * * 2'
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import urllib.request,json,csv,io,pathlib,re
+          base='https://dados.antt.gov.br'
+          pkg=json.load(urllib.request.urlopen(base+'/api/3/action/package_show?id=gerenciamento-de-autorizacoes',timeout=60))['result']
+          out=pathlib.Path('brazil-antt-data')
+          out.mkdir(exist_ok=True)
+          months='jan fev mar abr mai jun jul ago set out nov dez'.split()
+          groups={}
+          for r in pkg['resources']:
+              n=r['name'].lower()
+              m=re.search(r'([a-z]{3})([0-9]{2})',n)
+              if not m or m[1] not in months or 'horário' not in n or r.get('format','').lower()!='csv': continue
+              key='international' if 'internacional' in n else 'domestic'
+              date=(int(m[2]),months.index(m[1]))
+              if key not in groups or date>groups[key][0]: groups[key]=(date,r)
+          assert groups,'No timetable resources'
+          for key,(_,r) in groups.items():
+              raw=urllib.request.urlopen(r['url'],timeout=90).read(50000001)
+              assert len(raw)<50000001
+              try: s=raw.decode('utf-8-sig')
+              except UnicodeDecodeError: s=raw.decode('latin-1')
+              dialect=csv.Sniffer().sniff(s[:8192],delimiters=';,')
+              rows=list(csv.DictReader(io.StringIO(s),dialect=dialect))
+              assert rows and any('horario' in k.lower() for k in rows[0]), 'Invalid timetable'
+              (out/(key+'.csv')).write_text(s,encoding='utf-8')
+              (out/(key+'.json')).write_text(json.dumps({'source':r['url'],'name':r['name'],'rows':len(rows),'license':pkg.get('license_title')},ensure_ascii=False))
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add brazil-antt-data
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh official ANTT timetable source files"
+          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
