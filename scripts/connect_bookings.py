@@ -22,7 +22,11 @@ def main():
         if not path.exists():result['status']='page-not-in-checkout'
         else:
             h=path.read_text(encoding='utf-8-sig')
-            if re.search(r'<script\b[^>]*\bsrc\s*=\s*["\'][^"\']*shared-bookings\.js',h,re.I):
+            if str(path)=='britanie-radar.html' and pathlib.Path('britanie-coach-radar.html').exists() and 'TransportBooking?.attach' in pathlib.Path('britanie-coach-radar.html').read_text(encoding='utf-8-sig'):
+                result['status']='redirect-connected'
+            elif str(path)=='irsko-radar.html' and 'public-booking-ie-rows' in h:
+                result['status']='embedded-partial'
+            elif re.search(r'<script\b[^>]*\bsrc\s*=\s*["\'][^"\']*shared-bookings\.js',h,re.I):
                 result['status']='connected' if 'data-countries=' in h and MARKER in h else 'existing-booking-integration'
             else:
                 m=LEAFLET.search(h)
@@ -34,5 +38,5 @@ def main():
                     result['status']='connected'
         results.append(result)
     (ROOT/'connections.json').write_text(json.dumps(dict(updated=dt.datetime.now(dt.timezone.utc).isoformat(),scopeProjects=len(spec['projects']),maps=results),ensure_ascii=False,separators=(',',':'))+'\n')
-    print('BOOKING CONNECTIONS',len(results),'general map paths',sum(x['status'] in ('connected','existing-booking-integration') for x in results),'connected or existing',flush=True)
+    print('BOOKING CONNECTIONS',len(results),'general map paths',sum(x['status'] in ('connected','existing-booking-integration','redirect-connected','embedded-partial') for x in results),'connected or existing',flush=True)
 if __name__=='__main__':main()

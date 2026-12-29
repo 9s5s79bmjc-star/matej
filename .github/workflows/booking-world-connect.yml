@@ -28,6 +28,7 @@ jobs:
           sparse-checkout: |
             /scripts/connect_bookings.py
             /shared-bookings.js
+            /britanie-coach-radar.html
             /booking-data/
             /flex-world/projects.json
             /nove-radary/tw/index.html
