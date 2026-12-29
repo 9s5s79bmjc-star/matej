@@ -62,11 +62,11 @@ def parse(html):
         result.append(times)
     return result
 
-def refresh():
+def download_pair(url, it_url):
     failures = []
     for attempt in range(3):
         try:
-            request = Request(URL if attempt != 1 else IT_URL, headers={"User-Agent": "Milan public timetable refresh/1.0", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-GB,en;q=0.9", "Cache-Control": "no-cache"})
+            request = Request(url if attempt != 1 else it_url, headers={"User-Agent": "Milan public timetable refresh/1.0", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-GB,en;q=0.9", "Cache-Control": "no-cache"})
             with urlopen(request, timeout=40) as response:
                 body = response.read(3_000_001)
                 if len(body) > 3_000_000:
@@ -81,21 +81,39 @@ def refresh():
                 time.sleep(8 * (attempt+1))
     else:
         raise RuntimeError("No verified public departures; previous dated snapshot unchanged: " + "; ".join(failures))
+    return inbound, outbound
+
+def refresh():
     today = datetime.now(ZoneInfo("Europe/Rome")).date()
     date = today.isoformat()
     calendar = {"from": date, "to": date, "weekdays": list(range(7)), "exclude": []}
-    def group(stops, offsets, line, times):
-        return {"op":"Terravision","source":URL,"calendar":calendar,"mode":"AIRPORT","stops":stops,"offsets":offsets,
+    def group(stops, offsets, line, times, source):
+        return {"op":"Terravision","source":source,"calendar":calendar,"mode":"AIRPORT","stops":stops,"offsets":offsets,
                 "runs":[[line,t] for t in times],"estimatedArrival":True,"estimatedStops":[1]}
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     cutoff = (today - timedelta(days=2)).isoformat()
     groups = [g for g in old.get("groups",[]) if cutoff <= g.get("calendar",{}).get("from","") < date]
-    groups += [group([T1,T2,CENTRAL],[0,10,50],"MXP–Centrale",inbound),
-               group([CENTRAL,T2,T1],[0,40,50],"Centrale–MXP",outbound)]
+    bergamo = ["Bergamo Airport Orio al Serio",45.6689,9.6995,""]
+    bgy_url = "https://www.terravision.eu/airport_transfer/bus-bergamo-airport-milan/"
+    bgy_it = "https://www.terravision.eu/italiano/airport_transfer/bus-aeroporto-di-bergamo-milano/"
+    failures = []
+    for url, it_url, routes in [
+        (URL, IT_URL, [([T1,T2,CENTRAL],[0,10,50],"MXP–Centrale"),([CENTRAL,T2,T1],[0,40,50],"Centrale–MXP")]),
+        (bgy_url,bgy_it,[([bergamo,CENTRAL],[0,50],"BGY–Centrale"),([CENTRAL,bergamo],[0,50],"Centrale–BGY")])
+    ]:
+        try:
+            pair = download_pair(url,it_url)
+            groups.extend(group(stops,offsets,line,times,url) for (stops,offsets,line),times in zip(routes,pair))
+        except Exception as e:
+            failures.append(str(e))
+            groups.extend(g for g in old.get("groups",[]) if g.get("source")==url and g.get("calendar",{}).get("from")==date)
+    if not groups:
+        raise RuntimeError("No verified public departures")
     data = {"asOf":date,"note":"Daily public timetable snapshot; estimated journey times, no GPS or seat availability. Prior dated snapshots retained briefly for overnight trips.", "groups":groups}
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     tmp.replace(OUT)
-    print(f"{date}: {len(inbound)} airport departures and {len(outbound)} city departures")
+    print(f"{date}: {len(groups)} dated route groups")
+    if failures: raise RuntimeError("; ".join(failures))
 if __name__ == "__main__":
     refresh()
