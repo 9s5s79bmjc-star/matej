@@ -1,13 +1,13 @@
 {
-  "asOf": "2026-12-23",
-  "note": "Daily public departure lists, arrival times estimated using published 50-minute duration and public route offers. Date-specific, no GPS or seats.",
+  "asOf": "2026-12-29",
+  "note": "Daily public timetable snapshot; estimated journey times, no GPS or seat availability. Prior dated snapshots retained briefly for overnight trips.",
   "groups": [
     {
       "op": "Terravision",
       "source": "https://www.terravision.eu/airport_transfer/busmalpensa-airport-milan/",
       "calendar": {
-        "from": "2026-12-23",
-        "to": "2026-12-23",
+        "from": "2026-12-29",
+        "to": "2026-12-29",
         "weekdays": [
           0,
           1,
@@ -214,17 +214,14 @@
       "estimatedArrival": true,
       "estimatedStops": [
         1
-      ],
-      "additionalSources": [
-        "https://www.omio.com/buses/milan-malpensa-airport/milan-centrale-kkbic"
       ]
     },
     {
       "op": "Terravision",
       "source": "https://www.terravision.eu/airport_transfer/busmalpensa-airport-milan/",
       "calendar": {
-        "from": "2026-12-23",
-        "to": "2026-12-23",
+        "from": "2026-12-29",
+        "to": "2026-12-29",
         "weekdays": [
           0,
           1,
@@ -431,9 +428,6 @@
       "estimatedArrival": true,
       "estimatedStops": [
         1
-      ],
-      "additionalSources": [
-        "https://www.omio.fr/bus/milan/aeroport-de-milan-malpensa-w9l92"
       ]
     }
   ]
