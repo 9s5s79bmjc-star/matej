@@ -1,3 +1,41 @@
+/* The public website contains code and small snapshots; larger/current public
+ * transit datasets remain in the original repository. No synthetic data. */
+(function installRadarDataBridge(){
+  'use strict';
+  const g=globalThis;
+  if(g.__matejDataBridge||typeof g.fetch!=='function'||!g.location)return;
+  g.__matejDataBridge=true;
+  const nativeFetch=g.fetch.bind(g);
+  const prefix='/matej/';
+  const published='https://9s5s79bmjc-star.github.io';
+  const rawBase='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/';
+  const dataFile=/\.(?:json|jsonl|geojson|gz|zip|csv|tsv|txt|pb|pbf|bin|parquet|xml)$/i;
+  function candidate(input,init){
+    let u;try{u=new URL(typeof input==='string'||input instanceof URL?input:input.url,g.location.href)}catch(e){return null}
+    if((u.origin!==g.location.origin&&u.origin!==published)||!u.pathname.startsWith(prefix)||!dataFile.test(u.pathname))return null;
+    const method=String(init?.method??input?.method??'GET').toUpperCase();
+    if(method!=='GET'||init?.integrity||input?.integrity)return null;
+    const headers=new Headers(init?.headers??input?.headers??{});
+    // Never transfer credentials or custom request tokens to another host.
+    for(const [name] of headers)if(!['accept','range','cache-control','pragma'].includes(name.toLowerCase()))return null;
+    const raw=new URL(rawBase+u.pathname.slice(prefix.length));
+    raw.search=u.search;
+    return {raw,opts:{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers,signal:init?.signal??input?.signal,cache:init?.cache??input?.cache??'default'}};
+  }
+  g.fetch=async function(input,init){
+    const c=candidate(input,init);
+    if(c){
+      try{
+        const r=await nativeFetch(c.raw,c.opts);
+        if(r.ok)return r;
+      }catch(e){
+        if(c.opts.signal?.aborted)throw e;
+      }
+    }
+    return nativeFetch(input,init);
+  };
+})();
+
 importScripts('https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js','https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js');
 // Selected main station times. Source: https://www.seat61.com/Thailand.htm and https://www.seat61.com/Laos.htm. Coordinates OTP Namtang, except Vientiane OSM node 11591757054. Not complete stops, not GPS.
 const thaiRailStations={"B":["Bangkok (Krung Thep Aphiwat)",13.804104892148,100.53986236453],"D":["Don Muang",13.91971,100.60102],"A":["Ayutthaya",14.356609227982,100.58319345117],"L":["Lopburi",14.798545813219,100.61533972621],"P":["Phitsanulok",16.815014311265,100.26567488909],"M":["Lamphun",18.593689313761,99.02101457119],"C":["Chiang Mai",18.782988294366,99.01661708951],"N":["Nong Khai",17.864598473249,102.7309602499],"U":["Udon Thani",17.404415646619,102.8055806458],"R":["Ubon Ratchathani",15.200553406277,104.85847100616],"X":["Nakhon Pathom",13.82441,100.05938],"H":["Hua Hin",12.567135221866,99.954738467932],"J":["Chumphon",10.503051717338,99.175846427679],"S":["Surat Thani",9.1041625118163,99.230373054743],"Y":["Hat Yai Junction",7.0037739859652,100.46728178859],"K":["Su-Ngai Kolok",6.0257585647478,101.96337640285],"Z":["Yala",6.5598979383544,101.29341423512],"V":["Vientiane Khamsavath",17.95766,102.67486]};

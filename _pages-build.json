@@ -1,0 +1,10 @@
+{
+  "commit": "38cc1f1bddb420e3b9c020e42220e87a455ff498",
+  "size_bytes": 486362937,
+  "included_files": 4701,
+  "remote_data_files": 718,
+  "remote_data_bytes": 4689991608,
+  "remote_probe": "usa-data/mdb-513.json.gz",
+  "built_at": "2026-12-29T05:35:55.587084+00:00",
+  "data_mode": "current public raw data; local small snapshots when unavailable"
+}

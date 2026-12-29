@@ -1,3 +1,41 @@
+/* The public website contains code and small snapshots; larger/current public
+ * transit datasets remain in the original repository. No synthetic data. */
+(function installRadarDataBridge(){
+  'use strict';
+  const g=globalThis;
+  if(g.__matejDataBridge||typeof g.fetch!=='function'||!g.location)return;
+  g.__matejDataBridge=true;
+  const nativeFetch=g.fetch.bind(g);
+  const prefix='/matej/';
+  const published='https://9s5s79bmjc-star.github.io';
+  const rawBase='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/';
+  const dataFile=/\.(?:json|jsonl|geojson|gz|zip|csv|tsv|txt|pb|pbf|bin|parquet|xml)$/i;
+  function candidate(input,init){
+    let u;try{u=new URL(typeof input==='string'||input instanceof URL?input:input.url,g.location.href)}catch(e){return null}
+    if((u.origin!==g.location.origin&&u.origin!==published)||!u.pathname.startsWith(prefix)||!dataFile.test(u.pathname))return null;
+    const method=String(init?.method??input?.method??'GET').toUpperCase();
+    if(method!=='GET'||init?.integrity||input?.integrity)return null;
+    const headers=new Headers(init?.headers??input?.headers??{});
+    // Never transfer credentials or custom request tokens to another host.
+    for(const [name] of headers)if(!['accept','range','cache-control','pragma'].includes(name.toLowerCase()))return null;
+    const raw=new URL(rawBase+u.pathname.slice(prefix.length));
+    raw.search=u.search;
+    return {raw,opts:{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers,signal:init?.signal??input?.signal,cache:init?.cache??input?.cache??'default'}};
+  }
+  g.fetch=async function(input,init){
+    const c=candidate(input,init);
+    if(c){
+      try{
+        const r=await nativeFetch(c.raw,c.opts);
+        if(r.ok)return r;
+      }catch(e){
+        if(c.opts.signal?.aborted)throw e;
+      }
+    }
+    return nativeFetch(input,init);
+  };
+})();
+
 let realtime=new Map(),rtState='čeká na živá data',rtBusy=false,rtTimer=null;
 function* fields(b){let i=0;function vi(){let n=0,m=1,lo=0;for(let k=0;i<b.length&&k<10;k++){const x=b[i++];n+=(x&127)*m;m*=128;if(k<5)lo|=(x&127)<<(k*7);if(x<128)return [n,lo|0]}throw Error('protobuf')}while(i<b.length){let k=vi()[0],n=Math.floor(k/8),w=k%8;if(!n)throw Error('protobuf');if(w===0){const [v,lo]=vi();yield {n,v,lo}}else if(w===2||w===5||w===1){const l=w===2?vi()[0]:w===5?4:8;if(i+l>b.length)throw Error('protobuf');yield {n,b:b.subarray(i,i+l)};i+=l}else throw Error('protobuf')}}const dec=new TextDecoder(),str=b=>b?dec.decode(b):'';
 function event(b){let o={};for(const f of fields(b)){if(f.n===1)o.delay=f.lo;if(f.n===2)o.time=f.v}return o}

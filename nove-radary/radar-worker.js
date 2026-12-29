@@ -1,3 +1,41 @@
+/* The public website contains code and small snapshots; larger/current public
+ * transit datasets remain in the original repository. No synthetic data. */
+(function installRadarDataBridge(){
+  'use strict';
+  const g=globalThis;
+  if(g.__matejDataBridge||typeof g.fetch!=='function'||!g.location)return;
+  g.__matejDataBridge=true;
+  const nativeFetch=g.fetch.bind(g);
+  const prefix='/matej/';
+  const published='https://9s5s79bmjc-star.github.io';
+  const rawBase='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/';
+  const dataFile=/\.(?:json|jsonl|geojson|gz|zip|csv|tsv|txt|pb|pbf|bin|parquet|xml)$/i;
+  function candidate(input,init){
+    let u;try{u=new URL(typeof input==='string'||input instanceof URL?input:input.url,g.location.href)}catch(e){return null}
+    if((u.origin!==g.location.origin&&u.origin!==published)||!u.pathname.startsWith(prefix)||!dataFile.test(u.pathname))return null;
+    const method=String(init?.method??input?.method??'GET').toUpperCase();
+    if(method!=='GET'||init?.integrity||input?.integrity)return null;
+    const headers=new Headers(init?.headers??input?.headers??{});
+    // Never transfer credentials or custom request tokens to another host.
+    for(const [name] of headers)if(!['accept','range','cache-control','pragma'].includes(name.toLowerCase()))return null;
+    const raw=new URL(rawBase+u.pathname.slice(prefix.length));
+    raw.search=u.search;
+    return {raw,opts:{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers,signal:init?.signal??input?.signal,cache:init?.cache??input?.cache??'default'}};
+  }
+  g.fetch=async function(input,init){
+    const c=candidate(input,init);
+    if(c){
+      try{
+        const r=await nativeFetch(c.raw,c.opts);
+        if(r.ok)return r;
+      }catch(e){
+        if(c.opts.signal?.aborted)throw e;
+      }
+    }
+    return nativeFetch(input,init);
+  };
+})();
+
 async function freshRadarFetch(input,options={}){const u=new URL(input,location.href);const prefix="/matej/";let urls=[u.href];if(u.hostname==="9s5s79bmjc-star.github.io"&&u.pathname.startsWith(prefix)){const r="https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/"+u.pathname.slice(prefix.length)+u.search;urls=[r,u.href]}let last;for(const url of urls)try{const r=await fetch(url,{...options,cache:"no-store",signal:AbortSignal.timeout(options.timeout||60000)});if(r.ok)return r;last=Error("HTTP "+r.status)}catch(e){last=e}throw last||Error("Data nedostupná")}
 let data,source,clockFormatter;
 const D=86400,dayKeys=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
