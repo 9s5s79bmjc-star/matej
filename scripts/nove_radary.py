@@ -1,7 +1,7 @@
 """Import verified public GTFS schedules, not live locations.
 Each source retains its original license; JSON is an adapted subset.
 Never extend a source calendar. No credentials or paid services."""
-import csv, io, json, zipfile, urllib.request, urllib.parse, datetime as dt, pathlib, gzip, concurrent.futures, collections, re, hashlib, sys, tempfile
+import csv, io, json, zipfile, urllib.request, urllib.parse, datetime as dt, pathlib, gzip, concurrent.futures, collections, re, hashlib, sys, tempfile, unicodedata
 from zoneinfo import ZoneInfo
 ROOT=pathlib.Path("nove-radary")
 CFG=json.loads((ROOT/"sources.json").read_text())
@@ -62,7 +62,8 @@ def import_one(code,cfg,source):
             raise ValueError("; ".join(errors))
         if meta.exists() and file.exists():
             old=json.loads(meta.read_text())
-            if old.get("sha256")==sha and old.get("status")=="ok":return old
+            if old.get("sha256")==sha and old.get("status")=="ok" and old.get("checked_date")==today.isoformat():
+                return old
         with zipfile.ZipFile(data) as z:
             names={n.rsplit("/",1)[-1]:n for n in z.namelist() if not n.endswith("/")}
             if sum(i.file_size for i in z.infolist() if i.filename.rsplit("/",1)[-1] in {"agency.txt","stops.txt","routes.txt","trips.txt","stop_times.txt","calendar.txt","calendar_dates.txt","frequencies.txt","translations.txt"})>cfg.get("maxExtract",1_300_000_000):raise ValueError("Rozbalené požadované GTFS tabulky přesahují limit")
@@ -115,13 +116,17 @@ def import_one(code,cfg,source):
                     stops.append([translations.get(r.get("stop_id")) or r.get("stop_name",""),round(lat,5),round(lon,5),r.get("platform_code","")])
                 except:continue
             routeids={};routes=[]
+            exclude_agency=cfg.get("excludeAgencyBySource",{}).get(sid)
             for r in rows("routes"):
                 try:typ=int(r["route_type"])
                 except:continue
                 if typ==1100 or 1101<=typ<1200:continue # no aviation
                 if cfg.get("railOnly") and not (typ in (0,1,2) or 100<=typ<200 or 300<=typ<500 or 900<=typ<1000):continue
+                agency_name=agency.get(r.get("agency_id",""),next(iter(agency.values()),{})).get("agency_name",name)
+                normalized="".join(ch for ch in unicodedata.normalize("NFKD",agency_name.lower()) if not unicodedata.combining(ch))
+                if exclude_agency and re.search(exclude_agency,normalized):continue
                 routeids[r["route_id"]]=len(routes)
-                routes.append([r.get("route_short_name") or r.get("route_long_name") or r["route_id"],r.get("route_long_name",""),typ,agency.get(r.get("agency_id",""),next(iter(agency.values()),{})).get("agency_name",name)])
+                routes.append([r.get("route_short_name") or r.get("route_long_name") or r["route_id"],r.get("route_long_name",""),typ,agency_name])
             servids={x:i for i,x in enumerate(live)};trips={};total=0
             for r in rows("trips"):
                 if r.get("route_id") not in routeids:continue
@@ -165,7 +170,7 @@ def import_one(code,cfg,source):
             march_count=sum(tcount[i] for i,s in enumerate(service_list) if active(s,march))
             active_today=sum(tcount[i] for i,s in enumerate(service_list) if active(s,today))
             record={"id":sid,"name":name,"url":url,"info":info,"license":license,"zone":zone,"published":feedinfo.get("feed_version") or modified or "", "downloaded":dt.datetime.now(dt.timezone.utc).isoformat(),
-                "sha256":sha,"status":"ok" if result else "expired-or-empty","source_from":str(first or ""),"source_to":str(latest or ""),"from":str(start or ""),"to":str(end or ""),"total":total,"trips":len(result),"today":active_today,"march31":march_count,"frequency_templates":freqcount,"nonexact_intervals":interval,"invalid":bad}
+                "checked_date":today.isoformat(),"sha256":sha,"status":"ok" if result else "expired-or-empty","source_from":str(first or ""),"source_to":str(latest or ""),"from":str(start or ""),"to":str(end or ""),"total":total,"trips":len(result),"today":active_today,"march31":march_count,"frequency_templates":freqcount,"nonexact_intervals":interval,"invalid":bad}
             if result:
                 # Deduplicate sequences using relative arrival/departure times.
                 # This avoids hundreds of MB of repeated city bus patterns.
@@ -183,7 +188,7 @@ def import_one(code,cfg,source):
                 out=gzip.compress(encoded,compresslevel=5,mtime=0)
                 if len(out)>48_000_000:raise ValueError("Komprimovaný datový výstup přes 48 MB")
                 file.write_bytes(out);record["file"]=file.name;record["bytes"]=len(out)
-            elif file.exists():file.unlink()
+            elif file.exists():record["archive_file"]=file.name
             dump(meta,record)
             print(code,sid,record["status"],record["trips"],record["to"],flush=True)
             return record

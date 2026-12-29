@@ -211,11 +211,49 @@
         "https://hdtp.codeandomexico.org/gtfs/mex-oax-salinacruz.zip",
         "https://hdtp.codeandomexico.org/",
         "ODC-By-1.0"
+      ],
+      [
+        "metrobus",
+        "Codeando México – Metrobús CDMX",
+        "https://hdtp.codeandomexico.org/gtfs/mex-cdmx-cdmx-metrobus.zip",
+        "https://hdtp.codeandomexico.org/datos/mex-cdmx-cdmx-metrobus",
+        "ODC-By-1.0"
+      ],
+      [
+        "cdmx",
+        "SEMOVI – Mexico City",
+        "https://hdtp.codeandomexico.org/gtfs/mex-cdmx-cdmx.zip",
+        "https://hdtp.codeandomexico.org/datos/mex-cdmx-cdmx",
+        "CC-BY-4.0"
+      ],
+      [
+        "insurgente",
+        "El Insurgente – komunitní GTFS (OSM a dopravce)",
+        "https://hdtp.codeandomexico.org/gtfs/mex-cdmx-elinsurgente.zip",
+        "https://hdtp.codeandomexico.org/datos/mex-cdmx-elinsurgente",
+        "ODC-By-1.0"
+      ],
+      [
+        "jilotepec",
+        "Jilotepec – městská doprava",
+        "https://hdtp.codeandomexico.org/gtfs/mex-mex-jilotepec.zip",
+        "https://hdtp.codeandomexico.org/datos/mex-mex-jilotepec",
+        "CC-BY-4.0"
+      ],
+      [
+        "huatulco",
+        "Codeando México – Huatulco",
+        "https://hdtp.codeandomexico.org/gtfs/mex-oax-huatulco.zip",
+        "https://hdtp.codeandomexico.org/datos/mex-oax-huatulco",
+        "ODC-By-1.0"
       ]
-    ]
+    ],
+    "excludeAgencyBySource": {
+      "cdmx": "metrobus"
+    }
   },
   "be": {
-    "title": "Belgie – železniční radar",
+    "title": "Belgie – vlaky, autobusy, tramvaje a metro",
     "center": [
       50.85,
       4.35
@@ -227,6 +265,27 @@
         "sncb",
         "NMBS-SNCB – Open Data (iRail mirror)",
         "https://gtfs.irail.be/nmbs/gtfs/latest.zip",
+        "https://data.belgianmobility.io/en/terms.html",
+        "CC-BY-4.0"
+      ],
+      [
+        "delijn",
+        "De Lijn – Open Data",
+        "https://api-management-discovery-production.azure-api.net/api/gtfs/feed/delijn/static",
+        "https://data.belgianmobility.io/en/terms.html",
+        "CC-BY-4.0"
+      ],
+      [
+        "stibmivb",
+        "STIB-MIVB – Open Data",
+        "https://api-management-discovery-production.azure-api.net/api/gtfs/feed/stibmivb/static",
+        "https://data.belgianmobility.io/en/terms.html",
+        "CC-BY-4.0"
+      ],
+      [
+        "tec",
+        "LETEC – Open Data",
+        "https://api-management-discovery-production.azure-api.net/api/gtfs/feed/tec/static",
         "https://data.belgianmobility.io/en/terms.html",
         "CC-BY-4.0"
       ]
