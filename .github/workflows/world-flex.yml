@@ -1,0 +1,50 @@
+name: Worldwide on-demand transport coverage
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/world_flex.py'
+      - '.github/workflows/world-flex.yml'
+      - 'flex-world/projects.json'
+  schedule:
+    - cron: '25 4 * * 2,5'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: worldwide-flex-data
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          sparse-checkout: |
+            /scripts/world_flex.py
+            /scripts/usa_flex.py
+            /nove-radary/sources.json
+            /usa-data/flex-status.json
+            /flex-world/
+          sparse-checkout-cone-mode: false
+      - run: python3 scripts/world_flex.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse flex-world
+          git diff --cached --quiet && exit 0
+          git commit -m "Update verified worldwide Flex and on-request transit coverage"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
+            sleep 7
+          done
+          exit 1
+      - name: Request Pages update
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
