@@ -15,9 +15,14 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/milan_terravision.py
+            milan-data/terravision-daily.json
       - run: python3 scripts/milan_terravision.py
       - name: Save validated dated snapshot
         run: |
