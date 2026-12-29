@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build a dated RegioJet coach-only timetable from public GTFS feeds (no synthetic trips)."""
-import argparse, base64, csv, gzip, io, json, os, re, tempfile, urllib.request, zipfile, copy
+import argparse, base64, csv, gzip, io, json, os, re, tempfile, urllib.request, zipfile, copy, time as retry_time
 from collections import defaultdict
 from datetime import datetime, timedelta, time
 from pathlib import Path
@@ -139,8 +139,15 @@ def main():
         try:
             path=(args.cache or Path(tmp))/(key+".zip")
             if not args.cache:
-                with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"RegioJet timetable map/1.0"}),timeout=180) as src, open(path,"wb") as out:
-                    while chunk:=src.read(1024*1024): out.write(chunk)
+                for attempt in range(3):
+                    try:
+                        with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"RegioJet timetable map/1.0"}),timeout=90) as src, open(path,"wb") as out:
+                            while chunk:=src.read(1024*1024): out.write(chunk)
+                        if not zipfile.is_zipfile(path): raise ValueError("Invalid source ZIP")
+                        break
+                    except Exception:
+                        if attempt==2:raise
+                        retry_time.sleep(5*(attempt+1))
             trips,routes,agencies=read_feed(path,key,first,days)
             dataset["trips"].extend(trips)
             dataset["feeds"].append({"key":key,"label":label,"url":url,"ok":True,"trips":len(trips),"routes":routes,"agencies":agencies})

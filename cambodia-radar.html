@@ -129,7 +129,7 @@ let scheduleCache=null;
 function dailySchedule(today){
  if(scheduleCache&&scheduleCache.today===today&&scheduleCache.services===D.services&&scheduleCache.length===D.services.length)return scheduleCache.rows;
  const rows=[],days=Array.from({length:4},(_,back)=>{const day=dayBack(today,back);return {day,origin:stamp(day,0),weekday:new Date(day+"T00:00:00Z").getUTCDay()}});
- for(const x of D.services){if(x.suspended)continue;
+ for(const x of D.services){if(x.suspended||x.cityRef||x.cityFallback||x.cityModel||x.quality==='headway')continue;
   for(const {day,origin,weekday} of days){
    const os=x.offers.filter(o=>o.date===day);
    if(day<x.from||day>x.to||x.weekdays&&!x.weekdays.includes(weekday)&&!os.length&&!x.confirmedDates?.includes(day))continue;
@@ -273,7 +273,7 @@ function statsAt(now,a=activeAt(now)){return {active:a.length,rail:a.filter(t=>i
 // from public OSM/Mapcarta and the October 2026 public municipal terminal list.
 const cityBaseTotal=D.services.length;
 const cityReady=D.railBookingDec19?.trains===4&&D.bus26Dec?.rows>0&&D.bookmebusDec19?.rows>0&&cityBaseTotal>=5620;
-let cityStatus="MHD: připravuji model podle provozní doby";
+let cityStatus="MHD bez konkrétních časů: modelové odjezdy skryty";
 const cityRef=new Set("1A 1B 1C 2A 2B 2C 3 4A 4B 5 6 7 8 9 10 11A 11B 11C 12A 12B 13".split(" "));
 const weekendRefs=new Set(["1C","2A","3","4A"]);
 const terminalRows={
@@ -379,7 +379,7 @@ const num=n=>n.toLocaleString("cs-CZ"),dated=D.services.filter(x=>x.offers.some(
 let lastStatusAt=0;
 function render(){const now=Date.now(),a=activeAt(now),today=dateLocal(now);
 if(now-lastStatusAt>=1000||now<lastStatusAt){lastStatusAt=now;const s=statsAt(now,a);
-$("count").textContent=num(a.length)+" záznamů dle JŘ/modelu";const byMode={};for(const t of a)byMode[t.x.mode]=(byMode[t.x.mode]||0)+1;for(const m of Object.keys(counters))counters[m].textContent=num(byMode[m]||0);$("summary").textContent="Busy celkem "+num(s.bus)+" · Vlaky "+num(s.rail)+" · Mezinárodní "+num(s.international)+" · Datované rezervace "+num(s.booking)+" · Databáze "+num(cityBaseTotal)+" záznamů";
+$("count").textContent=num(a.length)+" záznamů dle JŘ";const byMode={};for(const t of a)byMode[t.x.mode]=(byMode[t.x.mode]||0)+1;for(const m of Object.keys(counters))counters[m].textContent=num(byMode[m]||0);$("summary").textContent="Busy celkem "+num(s.bus)+" · Vlaky "+num(s.rail)+" · Mezinárodní "+num(s.international)+" · Datované rezervace "+num(s.booking)+" · Databáze "+num(D.services.filter(x=>!x.cityRef&&!x.cityFallback&&!x.cityModel&&x.quality!=="headway").length)+" doložených časových záznamů";
 $("status").textContent=new Date(now).toLocaleTimeString("cs-CZ",{timeZone:"Asia/Phnom_Penh",hour:"2-digit",minute:"2-digit",second:"2-digit"})+" ICT · Odhady, ne GPS · pohyb dle JŘ · "+num(a.filter(t=>t.road).length)+" po silnici · "+num(a.filter(t=>t.rail).length)+" po kolejích · "+num(a.filter(t=>t.kind==="corridor"||t.kind==="direct").length)+" přibližně mezi zastávkami · "+num(a.filter(t=>t.kind==="station").length)+" na plánovaném bodě"+(roadFailures?" · OSRM chyby: "+roadFailures:"")+(today>D.coverage.to?" · Platnost uložených dat skončila.":" · Nejde o unikátní počet vozidel.");if(s.rail===0){let next=Infinity;for(const x of D.services.filter(isRail)){for(let offset=0;offset<=2;offset++){const day=dayBack(today,-offset);if(day<x.from||day>x.to||x.suspended||x.weekdays&&!x.weekdays.includes(new Date(day+"T00:00:00Z").getUTCDay()))continue;const t=stamp(day,x.calls[0][2]);if(t>now)next=Math.min(next,t)}}if(Number.isFinite(next))$("status").textContent+=" · Další vlak "+new Date(next).toLocaleString("cs-CZ",{timeZone:"Asia/Phnom_Penh",day:"numeric",month:"numeric",hour:"2-digit",minute:"2-digit"});}
 $("status").textContent+=" · "+cityStatus;if(!byMode.sleeperRail)$("status").textContent+=" · Lůžkové vlaky: bez doloženého provozu";if(!cityReady)$("status").textContent+=" · POZOR: některá data nové verze se nenačetla";}const groups=new Map(),seen=new Set(),radius=map.getZoom()<7?3.6:map.getZoom()<10?4.7:6;
 for(const t of a){const k=t.xy.map(v=>v.toFixed(5)).join(",");if(!groups.has(k))groups.set(k,[]);groups.get(k).push(t)}
@@ -388,7 +388,7 @@ for(const t of a){const k=t.xy.map(v=>v.toFixed(5)).join(",");if(!groups.has(k))
 for(const [k,g] of groups){for(const t of g){const id=recordKey(t);seen.add(id);let m=markers.get(id);const style={radius,stroke:true,color:"#fff",weight:1.3,fillColor:(K[t.x.mode]||["Neurčený typ","#64748b"])[1],fillOpacity:t.unrouted ? .72 : .97,opacity:1,bubblingMouseEvents:false};if(!m){m=L.circleMarker(t.xy,style).addTo(layer);m.on("click",e=>{if(e.originalEvent)L.DomEvent.stopPropagation(e.originalEvent);showDetail(m._records)});markers.set(id,m)}else{const prev=m.getLatLng();if(prev.lat!==t.xy[0]||prev.lng!==t.xy[1])m.setLatLng(t.xy);if(m.options.radius!==radius)m.setRadius(radius);if(m.options.fillColor!==style.fillColor||m.options.fillOpacity!==style.fillOpacity)m.setStyle(style)}m._records=g;}}
 for(const [id,m] of markers)if(!seen.has(id)){layer.removeLayer(m);markers.delete(id)}}
 map.on("zoomend",render);
-loadCityFallback();setInterval(()=>{if(!document.hidden)render()},500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});window.addEventListener("pageshow",render);render();initialRoads(activeAt(Date.now()).filter(t=>!t.x.cityFallback));loadRails().then(render);loadCity().then(render);
+loadCityFallback();setInterval(()=>{if(!document.hidden)render()},500);document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()});window.addEventListener("pageshow",render);render();initialRoads(activeAt(Date.now()).filter(t=>!t.x.cityFallback));loadRails().then(render);render();
 }
 if(typeof document!=="undefined")boot();
 </script></body></html>
