@@ -1,5 +1,5 @@
 """Import real GTFS Flex service areas and on-request stops, never vehicle locations."""
-import collections, concurrent.futures, csv, datetime as dt, io, json, pathlib, re, urllib.request, zipfile
+import collections, concurrent.futures, csv, datetime as dt, gzip, io, json, pathlib, re, urllib.request, zipfile
 from zoneinfo import ZoneInfo
 from urllib.parse import urlparse
 ROOT=pathlib.Path('usa-data')
@@ -40,6 +40,7 @@ def parse(raw,f,source,now=None):
         agency=list(rows('agency.txt'))
         if not agency:raise ValueError('no agency')
         tz=agency[0].get('agency_timezone','')
+        tz={'US/Mountain':'America/Denver','US/Pacific':'America/Los_Angeles','US/Central':'America/Chicago','US/Eastern':'America/New_York','US/Arizona':'America/Phoenix','US/Alaska':'America/Anchorage','US/Hawaii':'Pacific/Honolulu','US/Aleutian':'America/Adak','US/Michigan':'America/Detroit','US/East-Indiana':'America/Indiana/Indianapolis'}.get(tz,tz)
         today=now.astimezone(ZoneInfo(tz)).date()
         days=[today+dt.timedelta(days=i) for i in range(91)]
         active=collections.defaultdict(set)
@@ -119,6 +120,17 @@ def get(f):
         try:return f,parse(http(url),f,url),None
         except Exception as e:errors.append(str(e)[:140])
     return f,None,' / '.join(errors)
+def compact(source):
+    if 'calendars' in source:return source
+    calendars=[];indices={}
+    for feature in source['features']:
+        for entry in feature['properties']['services']:
+            dates=tuple(entry.pop('dates'))
+            if dates not in indices:
+                indices[dates]=len(calendars);calendars.append(dates)
+            entry['calendar']=indices[dates]
+    source['calendars']=calendars
+    return source
 def main():
     catalog=json.loads((ROOT/'catalog.json').read_text())
     target=ROOT/'flex.json'
@@ -134,9 +146,14 @@ def main():
                     out.append(e)
                 fail.append(dict(id=f['id'],provider=f['provider'],reason=error))
                 print('Not imported',f['id'],error,flush=True)
-    data=dict(schema=1,updated=dt.datetime.now(dt.timezone.utc).isoformat(),attempted=len(feeds),verified=verified,sources=out,failures=fail)
+    out=[compact(s) for s in out]
+    data=dict(schema=2,updated=dt.datetime.now(dt.timezone.utc).isoformat(),attempted=len(feeds),verified=verified,sources=out,failures=fail)
     b=json.dumps(data,ensure_ascii=False,separators=(',',':'))
     if len(b.encode())>48_000_000:raise ValueError('combined Flex file exceeds 48 MB')
     tmp=target.with_suffix('.tmp');tmp.write_text(b);tmp.replace(target)
+    packed=target.with_suffix('.json.gz')
+    tempgz=packed.with_suffix('.tmp');tempgz.write_bytes(gzip.compress(b.encode(),compresslevel=5,mtime=0));tempgz.replace(packed)
+    summary=dict(updated=data['updated'],attempted=len(feeds),verified=verified,available=len(out),features=sum(len(x['features']) for x in out),bytes=len(b.encode()),compressedBytes=packed.stat().st_size,sources=[dict(id=x['id'],provider=x['provider'],features=len(x['features']),validFrom=x['validFrom'],validTo=x['validTo'],updated=x['updated']) for x in out],failures=fail)
+    (ROOT/'flex-status.json').write_text(json.dumps(summary,ensure_ascii=False,separators=(',',':')))
     print('FLEX SUMMARY',verified,'verified',len(out),'available',sum(len(x['features']) for x in out),'features',flush=True)
 if __name__=='__main__':main()

@@ -1,0 +1,50 @@
+name: Bengaluru licensed bus timetable
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/india_bengaluru.py'
+      - '.github/workflows/india-bengaluru.yml'
+  schedule:
+    - cron: '50 4 * * 1'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: india-bengaluru-schedule
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          sparse-checkout: |
+            /nove-radary/sources.json
+            /scripts/nove_radary.py
+            /scripts/india_bengaluru.py
+            /presun-2027/indie/index.html
+            /presun-2027/indie/sources.json
+            /presun-2027/indie/feedy/bengaluru.json.gz
+          sparse-checkout-cone-mode: false
+      - run: mkdir -p presun-2027/indie/feedy && python3 scripts/india_bengaluru.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add presun-2027/indie/index.html presun-2027/indie/sources.json presun-2027/indie/feedy/bengaluru.json.gz
+          git diff --cached --quiet && exit 0
+          git commit -m "Import verified licensed Bengaluru GTFS timetable"
+          for attempt in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; fi
+            sleep 7
+          done
+          exit 1
+      - name: Request Pages update
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
