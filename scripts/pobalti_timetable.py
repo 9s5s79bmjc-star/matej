@@ -106,6 +106,26 @@ def extract(z,key,tzdefault):
             base=int(dt.datetime.combine(day,dt.time(12),zone).timestamp())-43200
             out.append([r,head,base,[[s,a,d] for _,s,a,d in v],sh if indices else "",indices or []])
     return {"stops":outst,"routes":outr,"shapes":outsh,"trips":out,"frequencyOmitted":len(freq)}
+def encode(data):
+    return gzip.compress(json.dumps(data,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)
+def subset(data,trips):
+    stops={s for t in trips for s,_,_ in t[3]}
+    routes={t[0] for t in trips}
+    shapes={t[4] for t in trips if t[4]}
+    return {"stops":{s:data["stops"][s] for s in stops},"routes":{r:data["routes"][r] for r in routes},"shapes":{s:data["shapes"][s] for s in shapes},"trips":trips,"frequencyOmitted":data["frequencyOmitted"]}
+def partition(data):
+    # Split by route so geometry is shared inside each shard, without dropping trips.
+    stack=[data]; result=[]
+    while stack:
+        d=stack.pop()
+        encoded=encode(d)
+        if len(encoded)<=12*1024*1024:
+            result.append(encoded); continue
+        if len(d["trips"])<=1:raise ValueError("one trip exceeds 12 MB")
+        trips=sorted(d["trips"],key=lambda t:(t[0],t[4],t[2]))
+        mid=len(trips)//2
+        stack.extend([subset(d,trips[mid:]),subset(d,trips[:mid])])
+    return result
 manifest={"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":[]}
 for key,name,url,source,lic,tz in FEEDS:
     entry={"id":key,"name":name,"source":source,"license":lic}
@@ -126,10 +146,12 @@ for key,name,url,source,lic,tz in FEEDS:
             f.seek(0)
             with zipfile.ZipFile(f) as z:data=extract(z,key,tz)
         if not data["trips"]:raise ValueError("no valid services for dates")
-        encoded=gzip.compress(json.dumps(data,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)
-        if len(encoded)>12*1024*1024:raise ValueError("compressed result exceeds 12 MB")
-        (OUT/(key+".json.gz")).write_bytes(encoded)
-        entry.update(count=len(data["trips"]),mapped=sum(bool(t[4]) for t in data["trips"]),file=key+".json.gz",status="ok")
+        shards=partition(data)
+        files=[key+".json.gz"] if len(shards)==1 else [f"{key}-part-{i:02d}.json.gz" for i in range(len(shards))]
+        for p in list(OUT.glob(key+"-part-*.json.gz"))+[OUT/(key+".json.gz")]:
+            if p.name not in files:p.unlink(missing_ok=True)
+        for file,encoded in zip(files,shards):(OUT/file).write_bytes(encoded)
+        entry.update(count=len(data["trips"]),mapped=sum(bool(t[4]) for t in data["trips"]),file=files[0],files=files,status="ok")
     except Exception as e:
         print(name,str(e));entry.update(status="error",error=str(e)[:150])
         (OUT/(key+".json.gz")).unlink(missing_ok=True)

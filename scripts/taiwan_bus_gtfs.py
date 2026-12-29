@@ -2,8 +2,9 @@
 Keep the rail data unchanged. No account or API key. No inferred services."""
 import csv, io, json, zipfile, urllib.request, tempfile, pathlib, hashlib, shutil, datetime as dt, collections, contextlib
 import nove_radary as nr
-URL="https://github.com/jcanizalez/tdx-gtfs-mirror/releases/download/latest/tw-gtfs.zip"
-INFO="https://github.com/jcanizalez/tdx-gtfs-mirror"
+URL="https://gtfs-source-feeds.transit.land/taiwan-tdx.zip"
+FALLBACK="https://github.com/jcanizalez/tdx-gtfs-mirror/releases/download/latest/tw-gtfs.zip"
+INFO="https://www.transit.land/feeds/f-taiwan~tdx"
 LIC="Taiwan Open Government Data License 1.0"
 ROOT=pathlib.Path("nove-radary/tw")
 N=6
@@ -16,17 +17,27 @@ def main():
     with tempfile.TemporaryDirectory() as temp:
         tmp=pathlib.Path(temp)
         archive=tmp/"source.zip"
-        req=urllib.request.Request(URL,headers={"User-Agent":"Matej public timetable radar"})
-        with urllib.request.urlopen(req,timeout=120) as r, archive.open("wb") as w:
-            stamp=r.headers.get("Last-Modified","")
-            size=0
-            while True:
-                b=r.read(1024*1024)
-                if not b:break
-                size+=len(b)
-                if size>550_000_000:raise ValueError("TDX archive exceeds 550 MB")
-                w.write(b)
-        print("Downloaded",size,stamp,flush=True)
+        for url in (URL,FALLBACK):
+            try:
+                req=urllib.request.Request(url,headers={"User-Agent":"Matej public timetable radar"})
+                with urllib.request.urlopen(req,timeout=120) as r, archive.open("wb") as w:
+                    stamp=r.headers.get("Last-Modified","")
+                    size=0
+                    while True:
+                        b=r.read(1024*1024)
+                        if not b:break
+                        size+=len(b)
+                        if size>550_000_000:raise ValueError("TDX archive exceeds 550 MB")
+                        w.write(b)
+                if not zipfile.is_zipfile(archive):raise ValueError("not a GTFS ZIP")
+                with zipfile.ZipFile(archive) as check:
+                    names={p.rsplit("/",1)[-1] for p in check.namelist()}
+                    if not {"routes.txt","trips.txt","stops.txt","stop_times.txt"}<=names:raise ValueError("source is not a flat GTFS feed")
+                break
+            except Exception as e:
+                print("Download failed",url,str(e),flush=True)
+                if url==FALLBACK:raise
+        print("Downloaded",size,stamp,url,flush=True)
         with zipfile.ZipFile(archive) as z, contextlib.ExitStack() as stack:
             names={p.rsplit("/",1)[-1]:p for p in z.namelist() if not p.endswith("/")}
             if any(k not in names for k in ("routes.txt","trips.txt","stop_times.txt","stops.txt")):raise ValueError("Missing GTFS tables")
@@ -89,7 +100,7 @@ def main():
             sid=f"tdx-bus-{i}"
             name=f"TDX Taiwan – autobusy a ostatní neletecká doprava ({i+1}/{N})"
             r=nr.import_one("tw",cfg,[sid,name,(tmp/f"part-{i}.zip").as_uri(),INFO,LIC])
-            r.update(url=URL,info=INFO,name=name)
+            r.update(url=url,info=INFO if url==URL else "https://github.com/jcanizalez/tdx-gtfs-mirror",name=name)
             if r.get("status")=="ok":r["published"]=stamp or r.get("published","")
             nr.dump(ROOT/(sid+".meta.json"),r)
             records.append(r)
