@@ -1,6 +1,8 @@
 name: Browser smoke check for all 99 projects
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '15 6 * * *'
   push:
     paths:
       - '.github/workflows/check-99-project-runtime.yml'
@@ -42,7 +44,8 @@ jobs:
                   if tag=='tbody':self.inbody=False
           p=Portal()
           with urllib.request.urlopen(ROOT+'presun-lovable.html',timeout=20) as r:p.feed(r.read().decode())
-          assert len(p.projects)==99 and all(p.projects)
+          assert len(p.projects)==99
+          print('Historical projects without active links:',sum(not row for row in p.projects),flush=True)
           urls=list(dict.fromkeys(u for row in p.projects for u in row))
           shard=int(os.environ['AUDIT_SHARD'])
           selected=urls[shard::4]
