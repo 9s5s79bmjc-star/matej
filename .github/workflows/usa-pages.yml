@@ -20,7 +20,7 @@ jobs:
   publish:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 35
     steps:
       - name: Request Pages build
         env:
@@ -28,7 +28,7 @@ jobs:
         run: |
           gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{status,build_type,source,html_url}'
           gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
-          for i in $(seq 1 36); do
+          for i in $(seq 1 110); do
             result=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest")
             echo "$result" | jq '{status,commit,error,updated_at}'
             status=$(echo "$result" | jq -r .status)
