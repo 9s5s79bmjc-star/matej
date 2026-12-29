@@ -1,0 +1,26 @@
+{
+  "last_attempt": "2026-12-29T14:15:14Z",
+  "files": [],
+  "refreshed": [],
+  "missing": [
+    "jendouba.zip",
+    "kairouan.zip",
+    "kef.zip",
+    "sncft.zip",
+    "sntri.zip",
+    "sts.zip",
+    "table-bizerte-stations.json",
+    "table-bizerte-trips.json",
+    "table-kef-trips.json",
+    "table-medenine-stations.json",
+    "table-medenine-trips.json",
+    "table-nabeul-stations.json",
+    "table-nabeul-trips.json",
+    "table-sfax-stations.json",
+    "table-sfax-trips.json",
+    "table-sntri-stations.json",
+    "table-sntri-trips.json",
+    "table-transtu-trips.json",
+    "transtu.zip"
+  ]
+}

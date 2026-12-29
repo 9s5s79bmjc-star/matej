@@ -27,7 +27,7 @@ jobs:
         shell: bash
         run: |
           python3 -u - <<'PY'
-          import json, pathlib, urllib.request, urllib.parse, zipfile, io, csv, ssl, certifi
+          import json, pathlib, urllib.request, urllib.parse, zipfile, io, csv, ssl, certifi, datetime
           context=ssl.create_default_context()
           context.load_verify_locations(cafile=certifi.where())
           from concurrent.futures import ThreadPoolExecutor
@@ -59,16 +59,26 @@ jobs:
           def refresh_feed(item):
               name,slug=item
               try:
-                  host,resource=get_package(slug,'zip')
-                  url=resource['url']
-                  if not url.startswith(('https://','http://')): raise ValueError('invalid URL')
-                  payload=fetch(url,35*1024*1024)
+                  try:
+                      host,resource=get_package(slug,'zip')
+                      url=resource['url']
+                      if not url.startswith(('https://','http://')): raise ValueError('invalid URL')
+                      payload=fetch(url,35*1024*1024)
+                  except Exception:
+                      # The original TRANSTU dataset explicitly publishes GTFS under OTL.
+                      # This secondary catalog links to the same government dataset:
+                      # https://catalogue-data.transport.tn/dataset/horaires-des-voyages-de-la-transtu-gtfs
+                      if name!='transtu': raise
+                      url='https://www.data4tunisia.org/api/1/datasets/r/44dc8b27-7e5b-4d83-aefe-8417b26dd400'
+                      payload=fetch(url,35*1024*1024)
+                      print('Fetched TRANSTU via the secondary public catalog')
                   with zipfile.ZipFile(io.BytesIO(payload)) as z:
                       names={pathlib.PurePosixPath(n).name.lower() for n in z.namelist()}
                       if not {'stops.txt','trips.txt','stop_times.txt','routes.txt'}.issubset(names): raise ValueError('not GTFS')
                       if not ({'calendar.txt','calendar_dates.txt'} & names): raise ValueError('no calendar')
                   (out/(name+'.zip')).write_bytes(payload)
                   print('Downloaded',name,len(payload))
+                  return name+'.zip'
               except Exception as e:
                   print('No updated public data for',name,':',e)
           tables = [["table-sntri-trips","sations-lignes-d-exploitation-et-horaires-des-bus-de-la-sntri"],["table-sntri-stations","cartographie-des-stations-sntri"],["table-nabeul-trips","les-horaires-des-voyages-des-bus-de-srtgn-pendant-toute-l-annee"],["table-nabeul-stations","positions-geographiques-des-stations-du-reseau-bus-de-la-srtgn"],["table-bizerte-trips","les-horaires-des-voyages-des-bus-de-la-srt-bizerte"],["table-bizerte-stations","la-liste-des-stations-des-bus-de-la-srt-bizerte"],["table-sfax-trips","les-horaires-des-voyages-de-soretras"],["table-sfax-stations","les-stations-regionales-de-soretras"],["table-medenine-trips","horaires-des-bus-de-la-srtm"],["table-medenine-stations","liste-des-stations-de-la-srtm-et-leurs-positions-geographiques"],["table-kef-trips","les-voyages-entre-kef-kairouan-et-les-horaires-de-depart-et-d-arrivee"],["table-transtu-trips","horaires-des-bus-de-la-transtu"]]
@@ -97,25 +107,31 @@ jobs:
                   info={'dataset':slug,'records':records}
                   (out/(name+'.json')).write_text(json.dumps(info,ensure_ascii=False,separators=(',',':'),sort_keys=True),encoding='utf-8')
                   print('Downloaded',name,len(records),'records')
+                  return name+'.json'
               except Exception as e:
                   print('No updated public data for',name,':',e)
           with ThreadPoolExecutor(max_workers=3) as pool:
-              list(pool.map(refresh_feed,feeds))
-              list(pool.map(refresh_table,tables))
+              refreshed=[x for x in pool.map(refresh_feed,feeds) if x]
+              refreshed += [x for x in pool.map(refresh_table,tables) if x]
+          expected={name+'.zip' for name,_ in feeds}|{name+'.json' for name,_ in tables}
+          files=sorted(p.name for p in out.iterdir() if p.is_file() and p.name in expected)
+          index={'last_attempt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':files,'refreshed':sorted(refreshed),'missing':sorted(expected-set(files))}
+          (out/'availability.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+          print('CACHE_STATUS',json.dumps(index),flush=True)
           PY
       - name: Commit only changed public feeds
         run: |
           git config user.name "Transit radar updater"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(find tunisko-data -type f -print -quit)" ]; then echo 'No open feeds downloaded'; exit 1; fi
           git add tunisko-data/
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh Tunisia public GTFS archives"
+            git commit -m "Refresh Tunisia public GTFS archives and availability"
+            published=0
             for attempt in 1 2 3; do
-              git pull --rebase origin main && git push && exit 0
+              git pull --rebase origin main || { git rebase --abort; exit 1; }
+              if git push origin HEAD:main; then published=1; break; fi
               sleep 5
             done
-            exit 1
-          else
-            echo "No archive changes"
+            test "$published" = 1
           fi
+          python3 -c 'import json; d=json.load(open("tunisko-data/availability.json")); print("Refreshed:",len(d["refreshed"]),"Missing:",len(d["missing"])); raise SystemExit(0 if d["refreshed"] else 1)'
