@@ -1,0 +1,23 @@
+{
+  "source": "https://sites.gtfs.zone/metrofor/",
+  "publisher": "METROFOR",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "derived": true,
+  "position": "schedule estimate only",
+  "start": "2026-01-01",
+  "end": "2027-12-31",
+  "routes": {
+    "Linha Nordeste": 46,
+    "Linha Oeste": 30,
+    "Linha Sul": 106,
+    "Vlt Aeroporto": 38,
+    "Vlt Cariri": 26,
+    "Vlt Sobral - Linha Norte": 43,
+    "Vlt Sobral - Linha Sul": 42
+  },
+  "trips": 331,
+  "stop_records": 65,
+  "stop_times": 3789,
+  "retrieved": "2026-12-29",
+  "source_generated": "2026-12-16"
+}
