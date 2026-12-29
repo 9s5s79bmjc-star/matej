@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "milan-data" / "terravision-daily.json"
 URL = "https://www.terravision.eu/airport_transfer/busmalpensa-airport-milan/"
+IT_URL = "https://www.terravision.eu/italiano/airport_transfer/bus-aeroporto-di-malpensa-milano/"
 T1 = ["Malpensa Airport T1", 45.6301, 8.7128, ""]
 T2 = ["Malpensa Airport T2", 45.6493, 8.7211, ""]
 CENTRAL = ["Milano Centrale – Via Sammartini", 45.4876, 9.2046, ""]
@@ -37,23 +38,23 @@ def parse(html):
     parser.feed(html)
     txt = " ".join(" ".join(parser.parts).split())
     # The official page presents two Night/Morning/Afternoon/Evening lists.
-    end = re.search(r"Times are updated daily from our booking system", txt, re.I)
+    end = re.search(r"Times are updated daily from our booking system|Gli orari vengono aggiornati ogni giorno", txt, re.I)
     # The footer is sometimes omitted in the official page's alternate layout.
     # Require the dedicated departure section and its following section heading
     # rather than extracting arbitrary clock times from the rest of the page.
     if not end:
-        end = re.search(r"Other Connections to/from Malpensa", txt, re.I)
-    start = re.search(r"\bDeparture times\b", txt, re.I)
+        end = re.search(r"Other Connections to/from Malpensa|Altri collegamenti da/per Malpensa", txt, re.I)
+    start = re.search(r"\b(?:Departure times|Orari di partenza)\b", txt, re.I)
     if not start or not end or start.end() >= end.start():
         raise ValueError("No bounded current public departure section")
     previous = txt[start.end():end.start()]
-    nights = list(re.finditer(r"\bNight\b", previous, re.I))
+    nights = list(re.finditer(r"\b(?:Night|Notte)\b", previous, re.I))
     if len(nights) < 2:
         raise ValueError("Two direction lists not found")
     blocks = [previous[nights[-2].end():nights[-1].start()], previous[nights[-1].end():]]
     result = []
     for block in blocks:
-        if not all(re.search(r"\b" + day + r"\b", block, re.I) for day in ("Morning","Afternoon","Evening")):
+        if not all(re.search(r"\b" + day + r"\b", block, re.I) for day in ("(?:Morning|Mattina)","(?:Afternoon|Pomeriggio)","(?:Evening|Sera)")):
             raise ValueError("Incomplete departure-list sections")
         times = TIME.findall(block)
         if not 15 <= len(times) <= 80 or len(set(times)) != len(times) or times != sorted(times):
@@ -65,7 +66,7 @@ def refresh():
     failures = []
     for attempt in range(3):
         try:
-            request = Request(URL, headers={"User-Agent": "Milan public timetable refresh/1.0", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-GB,en;q=0.9", "Cache-Control": "no-cache"})
+            request = Request(URL if attempt != 1 else IT_URL, headers={"User-Agent": "Milan public timetable refresh/1.0", "Accept": "text/html,application/xhtml+xml", "Accept-Language": "en-GB,en;q=0.9", "Cache-Control": "no-cache"})
             with urlopen(request, timeout=40) as response:
                 body = response.read(3_000_001)
                 if len(body) > 3_000_000:
