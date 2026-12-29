@@ -1,0 +1,89 @@
+name: Build and verify lightweight radar Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/publish-lightweight-pages.yml'
+      - 'scripts/build_lightweight_pages.py'
+      - 'scripts/pages-data-bridge.js'
+      - 'scripts/test_lightweight_pages.py'
+      - '**.html'
+      - '**.js'
+      - '**.css'
+  schedule:
+    - cron: '35 2 * * *'
+concurrency:
+  group: lightweight-radar-pages
+  cancel-in-progress: true
+permissions:
+  contents: read
+  pages: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      mode: ${{ steps.config.outputs.mode }}
+      run_build: ${{ steps.config.outputs.run_build }}
+    steps:
+      - id: config
+        name: Read existing publishing mode (never change settings)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mode=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type)
+          echo "Pages source mode: $mode"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ "$mode" != workflow ]; then
+            echo "run_build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_build=true" >> "$GITHUB_OUTPUT"
+          fi
+  build:
+    needs: gate
+    if: needs.gate.outputs.run_build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          sparse-checkout: scripts
+          sparse-checkout-cone-mode: true
+          persist-credentials: true
+      - name: Build under the Pages limit, without removing source data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/build_lightweight_pages.py --out _site/matej
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install --quiet playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify the 99 projects on the staged web before deployment
+        run: |
+          python -m http.server 8765 --directory _site > /tmp/radar-stage-http.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/matej/_pages-build.json && break; sleep 1; done
+          python scripts/test_lightweight_pages.py
+      - name: Upload the tested Pages artifact only for a configured Actions site
+        if: needs.gate.outputs.mode == 'workflow'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site/matej
+          retention-days: 1
+  deploy:
+    needs: [gate, build]
+    if: needs.gate.outputs.mode == 'workflow' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy only the verified lightweight web
+        id: deployment
+        uses: actions/deploy-pages@v4

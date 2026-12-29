@@ -1,0 +1,113 @@
+"""Build only deployable web files from the original repository. Never delete
+or move source data. Use a sparse checkout to avoid downloading gigabytes of
+historic feeds. The runtime bridge requests the real current public data."""
+import argparse, datetime, json, os, re, shutil, subprocess, urllib.request
+from pathlib import Path
+
+REPO = "9s5s79bmjc-star/matej"
+DATA = re.compile(r"\.(json|jsonl|geojson|gz|zip|csv|tsv|txt|pb|pbf|bin|parquet|xml)$", re.I)
+MAX_DATA = 1_000_000
+MAX_SITE = 850_000_000
+HELPERS = ("scripts/build_lightweight_pages.py", "scripts/pages-data-bridge.js",
+           "scripts/test_lightweight_pages.py")
+BRIDGE = '<script src="/matej/_radar-data-bridge.js"></script>'
+
+def git(*args):
+    return subprocess.check_output(["git", *args], text=True).strip()
+
+def fetch_tree():
+    sha = git("rev-parse", "HEAD^{tree}")
+    token = os.environ.get("GH_TOKEN")
+    if not token:
+        raise RuntimeError("GH_TOKEN is required to fetch tree metadata")
+    url = f"https://api.github.com/repos/{REPO}/git/trees/{sha}?recursive=1"
+    req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}",
+        "Accept":"application/vnd.github+json","User-Agent":"Matej lightweight Pages build"})
+    with urllib.request.urlopen(req,timeout=60) as r:
+        tree=json.load(r)
+    if tree.get("truncated"):
+        raise RuntimeError("Incomplete tree; refuse to publish")
+    return tree["tree"]
+
+def select(entries):
+    selected, omitted = [], []
+    for e in entries:
+        if e["type"]!="blob": continue
+        p=e["path"]
+        if p.startswith((".github/","scripts/")) or any(x in (".git","node_modules") for x in Path(p).parts):
+            continue
+        if e.get("mode")=="120000":
+            raise RuntimeError(f"Unexpected symlink in public source: {p}")
+        if DATA.search(p) and e["size"]>MAX_DATA:
+            omitted.append(e); continue
+        selected.append(e)
+    size=sum(e["size"] for e in selected)
+    if size>MAX_SITE-10_000_000:
+        raise RuntimeError(f"Selected source files too large: {size} bytes")
+    return selected, omitted
+
+def sparse(selected):
+    # Anchor every literal path; escape gitignore pattern metacharacters.
+    def pattern(p):
+        return "/" + re.sub(r"([\\*?\[\]!# ])", r"\\\1",p)
+    paths=[e["path"] for e in selected]+list(HELPERS)
+    subprocess.run(["git","sparse-checkout","set","--no-cone","--stdin"],
+        input="\n".join(pattern(p) for p in paths)+"\n",text=True,check=True)
+
+def inject_html(raw):
+    if BRIDGE in raw: return raw
+    # Synchronous and before any application code. Preserve the document doctype.
+    m=re.search(r"<head\b[^>]*>",raw,re.I)
+    if m: return raw[:m.end()]+BRIDGE+raw[m.end():]
+    m=re.search(r"<!doctype[^>]*>",raw,re.I)
+    if m: return raw[:m.end()]+BRIDGE+raw[m.end():]
+    return BRIDGE+raw
+
+def is_worker(p):
+    return p.lower().endswith((".js",".mjs")) and re.search(r"worker(?:[-._/a-z0-9]*)\.m?js$",p,re.I)
+
+def inject_worker(raw,bridge):
+    # Keep a top-level use strict directive effective.
+    m=re.match(r'(\ufeff?\s*(?:(?://[^\n]*\n|/\*[\s\S]*?\*/)\s*)*[\'"]use strict[\'"]\s*;)',raw)
+    if m: return raw[:m.end()]+"\n"+bridge+"\n"+raw[m.end():]
+    return bridge+"\n"+raw
+
+def build(selected,omitted,out,bridge):
+    if out.exists(): shutil.rmtree(out)
+    out.mkdir(parents=True)
+    for e in selected:
+        p=e["path"]; src=Path(p); dest=out/p
+        if not src.is_file(): raise RuntimeError(f"Missing selected file: {p}")
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        if p.lower().endswith((".html",".htm")):
+            dest.write_text(inject_html(src.read_text(encoding="utf-8-sig")),encoding="utf-8")
+        elif is_worker(p):
+            dest.write_text(inject_worker(src.read_text(encoding="utf-8-sig"),bridge),encoding="utf-8")
+        else: shutil.copyfile(src,dest)
+    (out/"_radar-data-bridge.js").write_text(bridge,encoding="utf-8")
+    (out/".nojekyll").touch()
+    size=sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
+    if size>MAX_SITE: raise RuntimeError(f"Built site exceeds safe size: {size} bytes")
+    meta={"commit":git("rev-parse","HEAD"),"size_bytes":size,"included_files":len(selected),
+          "remote_data_files":len(omitted),"remote_data_bytes":sum(e["size"] for e in omitted),
+          "remote_probe":min(omitted,key=lambda e:e["size"])["path"] if omitted else None,
+          "built_at":datetime.datetime.now(datetime.timezone.utc).isoformat(),
+          "data_mode":"current public raw data; local small snapshots when unavailable"}
+    (out/"_pages-build.json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
+    for p in ("index.html","presun-lovable.html","kontrola-jizdnich-radu-2026-12-29.html"):
+        if not (out/p).exists(): raise RuntimeError(f"Required page missing: {p}")
+    print("BUILD_RESULT",json.dumps(meta),flush=True)
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--tree-json",type=Path,help="Use supplied tree metadata for local verification")
+    parser.add_argument("--no-sparse",action="store_true",help="Use existing checkout")
+    args=parser.parse_args()
+    # Read helper before updating sparse checkout.
+    bridge=Path("scripts/pages-data-bridge.js").read_text(encoding="utf-8")
+    entries=json.loads(args.tree_json.read_text())["tree"] if args.tree_json else fetch_tree()
+    selected,omitted=select(entries)
+    print("SELECTED",len(selected),"OMITTED_DATA",len(omitted),flush=True)
+    if not args.no_sparse: sparse(selected)
+    build(selected,omitted,args.out,bridge)
