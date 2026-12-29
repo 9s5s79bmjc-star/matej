@@ -14,7 +14,7 @@ concurrency:
 jobs:
   refresh-public-feeds:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Fetch authorized public GTFS archives
@@ -23,12 +23,12 @@ jobs:
           python3 -u - <<'PY'
           import json, pathlib, urllib.request, urllib.parse, zipfile, io, csv
           from concurrent.futures import ThreadPoolExecutor
-          bases = ['https://catalog.data.gov.tn','https://data.transport.tn','http://data.transport.tn','https://catalogue-data.transport.tn']
+          bases = ['https://catalogue-data.transport.tn','https://catalog.data.gov.tn','https://data.transport.tn','http://data.transport.tn']
           feeds = [["transtu","horaires-des-voyages-de-la-transtu-gtfs"],["sntri","horaires-des-bus-de-la-sntri-gtfs1"],["sts","horaires-des-bus-de-la-societe-de-transport-du-sahel"],["kef","horaires-des-bus-de-la-srt-kef"],["jendouba","horaires-des-voyages-de-la-societe-regionale-du-transport-du-jendouba-srtj-gtfs"],["kairouan","gtfs"],["sncft","horaires-du-reseau-ferre-de-la-sncft-gtfs-gtfs"]]
           out = pathlib.Path('tunisko-data')
           out.mkdir(exist_ok=True)
           def fetch(url, limit, timeout=25):
-              req=urllib.request.Request(url,headers={'User-Agent':'TunisiaTransitRadar/1.0'})
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (compatible; TunisiaTransitRadar/1.0)'})
               with urllib.request.urlopen(req,timeout=timeout) as res:
                   data=res.read(limit+1)
               if len(data)>limit: raise ValueError('download exceeds size limit')
@@ -99,7 +99,7 @@ jobs:
         run: |
           git config user.name "Transit radar updater"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(find tunisko-data -type f -print -quit)" ]; then echo 'No open feeds'; exit 0; fi
+          if [ -z "$(find tunisko-data -type f -print -quit)" ]; then echo 'No open feeds downloaded'; exit 1; fi
           git add tunisko-data/
           if ! git diff --cached --quiet; then
             git commit -m "Refresh Tunisia public GTFS archives"
