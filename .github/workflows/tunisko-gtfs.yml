@@ -2,7 +2,7 @@ name: Tunisia public timetable refresh
 on:
   workflow_dispatch:
   schedule:
-    - cron: '35 3 * * 1'
+    - cron: '35 3 * * *'
   push:
     paths:
       - '.github/workflows/tunisko-gtfs.yml'
