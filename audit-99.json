@@ -2714,27 +2714,10 @@
     {
       "id": 96,
       "name": "Britský Taxi Radar",
-      "classification": "Související stránka, úplnost neověřena",
-      "records": [
-        {
-          "url": "./uk-taxi-uber-bolt-radar.html",
-          "path": "uk-taxi-uber-bolt-radar.html",
-          "exists": true,
-          "read": true,
-          "htmlTitle": "Velká Británie – Taxi, Uber a Bolt (simulace)",
-          "htmlEvidence": {
-            "map": true,
-            "board": false,
-            "calendar": false,
-            "gps": true
-          },
-          "validity": "není jízdní řád",
-          "validityNote": "Modelová simulace, nikoli poloha skutečných taxi.",
-          "created": false
-        }
-      ],
+      "classification": "Odstraněno na žádost uživatele",
+      "records": [],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Taxi radar záměrně odstraněn; neověřovat jako aktivní stránku."
     },
     {
       "id": 97,
@@ -2789,27 +2772,10 @@
     {
       "id": 99,
       "name": "Taxi Evropa",
-      "classification": "Související stránka, úplnost neověřena",
-      "records": [
-        {
-          "url": "./uk-taxi-uber-bolt-radar.html",
-          "path": "uk-taxi-uber-bolt-radar.html",
-          "exists": true,
-          "read": true,
-          "htmlTitle": "Velká Británie – Taxi, Uber a Bolt (simulace)",
-          "htmlEvidence": {
-            "map": true,
-            "board": false,
-            "calendar": false,
-            "gps": true
-          },
-          "validity": "není jízdní řád",
-          "validityNote": "Modelová simulace, nikoli poloha skutečných taxi.",
-          "created": false
-        }
-      ],
+      "classification": "Odstraněno na žádost uživatele",
+      "records": [],
       "deleteSafe": false,
-      "coverage": "Ověření přesné shody s původním projektem zatím nemožné bez jeho exportu; nejedná se o důkaz úplného pokrytí."
+      "coverage": "Taxi radar záměrně odstraněn; neověřovat jako aktivní stránku."
     }
   ]
 }
