@@ -1,0 +1,45 @@
+name: Taipei and New Taipei municipal bus timetables
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/taipei_public_bus.py'
+      - '.github/workflows/taipei-public-bus.yml'
+  schedule:
+    - cron: '22 18 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: taipei-municipal-bus
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            nove-radary/tw
+            scripts/taipei_public_bus.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m py_compile scripts/taipei_public_bus.py
+      - run: python3 scripts/taipei_public_bus.py
+      - name: Save official schedules
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- nove-radary/tw/municipal-bus.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Update Taipei municipal bus departures"
+          for attempt in 1 2 3 4 5 6; do
+            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; exit 1; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
