@@ -14,9 +14,12 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: slovinsko-live
+          fetch-depth: 1
       - run: |
           mkdir -p /tmp/slovinsko-live
           python3 - <<'PY'
@@ -36,7 +39,7 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin refs/heads/slovinsko-live:refs/remotes/origin/slovinsko-live && git switch -C slovinsko-live origin/slovinsko-live || git switch --orphan slovinsko-live
+          test "$(git branch --show-current)" = slovinsko-live
           cp /tmp/slovinsko-live/ijpp.pb ijpp.pb
           git add ijpp.pb
           if git diff --cached --quiet; then exit 0; fi
