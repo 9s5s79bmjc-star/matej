@@ -49,6 +49,7 @@ jobs:
           urls=list(dict.fromkeys(u for row in p.projects for u in row))
           shard=int(os.environ['AUDIT_SHARD'])
           selected=urls[shard::4]
+          failures=[]
           async def one(browser,url):
               ctx=await browser.new_context(viewport={'width':1000,'height':750},timezone_id='Europe/Prague',locale='cs-CZ')
               page=await ctx.new_page()
@@ -77,6 +78,8 @@ jobs:
               except Exception as e:result['error']=str(e)[:350]
               finally:
                   print('RUNTIME',json.dumps(result,ensure_ascii=False),flush=True)
+                  if result.get('error') or result.get('http') != 200 or errors or own_fail or own_http:
+                      failures.append(url)
                   await ctx.close()
           async def main():
               async with async_playwright() as pw:
@@ -86,4 +89,6 @@ jobs:
                   await browser.close()
               print('SHARD',shard,'CHECKED',len(selected),'OF',len(urls),flush=True)
           asyncio.run(main())
+          if failures:
+              raise SystemExit('Radar errors: '+', '.join(failures))
           PY
