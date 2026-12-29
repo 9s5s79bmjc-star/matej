@@ -3,25 +3,13 @@
   "zone": "Africa/Accra",
   "operator": "JIA Express",
   "source": "https://www.ridejia.com/operators/jia-express",
+  "sources": [
+    "https://www.ridejia.com/operators/jia-express",
+    "https://www.ridejia.com/bus/accra-to-kumasi",
+    "https://www.ridejia.com/bus/kumasi-to-accra"
+  ],
+  "failedSources": [],
   "trips": [
-    {
-      "date": "2026-12-29",
-      "time": "07:00",
-      "from": "Accra",
-      "boarding": "Achimota New Station",
-      "to": "Kumasi",
-      "destination": "Adum",
-      "arrival": null
-    },
-    {
-      "date": "2026-12-29",
-      "time": "07:00",
-      "from": "Kumasi",
-      "boarding": "Asafo",
-      "to": "Accra",
-      "destination": "Circle",
-      "arrival": null
-    },
     {
       "date": "2026-12-29",
       "time": "10:00",
