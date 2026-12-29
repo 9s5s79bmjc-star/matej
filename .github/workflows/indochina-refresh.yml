@@ -15,9 +15,16 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            scripts/indochina_refresh.py
+            laos-extra-v10-20261219.js
+            cambodia-extra-v29-20261219.js
+            vietnam-extra-v12-20261219.js
       - run: python3 scripts/indochina_refresh.py
       - name: Save verified dated changes
         run: |
