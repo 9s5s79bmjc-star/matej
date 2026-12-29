@@ -1,0 +1,49 @@
+name: Brazil Metrofor timetable refresh
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/brazil-metrofor.yml'
+  schedule:
+    - cron: '25 5 * * 2'
+permissions:
+  contents: write
+concurrency:
+  group: brazil-metrofor
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import urllib.request, zipfile, io, csv, datetime, pathlib
+          url='https://info.metrofor.ce.gov.br/gtfs_file'
+          with urllib.request.urlopen(url,timeout=60) as r:
+              data=r.read(30000001)
+          assert len(data)<=30000000
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              assert {'agency.txt','routes.txt','trips.txt','stops.txt','stop_times.txt'} <= set(z.namelist())
+              today=datetime.date.today().strftime('%Y%m%d')
+              valid=False
+              for name in ('calendar.txt','calendar_dates.txt'):
+                  if name not in z.namelist(): continue
+                  for row in csv.DictReader(io.TextIOWrapper(z.open(name),encoding='utf-8-sig')):
+                      if name=='calendar.txt':
+                          valid |= row['start_date']<=today<=row['end_date']
+                      else:
+                          valid |= row['date']>=today and row['exception_type']=='1'
+              assert valid, 'No current service calendar'
+          p=pathlib.Path('public-extra-gtfs/brazil-metrofor.zip')
+          p.parent.mkdir(exist_ok=True)
+          p.write_bytes(data)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public-extra-gtfs/brazil-metrofor.zip
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh official Metrofor GTFS (CC BY 4.0)"
+          for i in 1 2 3 4; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1
