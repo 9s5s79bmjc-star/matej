@@ -136,15 +136,33 @@ for key,name,url,source,lic,tz in FEEDS:
                 candidates=[r for r in pkg["resources"] if r.get("format","").lower()=="zip"]
                 if candidates:url=max(candidates,key=lambda r:r.get("last_modified") or r.get("created") or "")["url"]
             except Exception:pass
-        with tempfile.TemporaryFile() as f:
-            with get(url) as remote:
-                total=0
-                while chunk:=remote.read(1024*1024):
-                    total+=len(chunk)
-                    if total>250*1024*1024:raise ValueError("feed exceeds size limit")
-                    f.write(chunk)
-            f.seek(0)
-            with zipfile.ZipFile(f) as z:data=extract(z,key,tz)
+        candidates=[(url,None)]
+        if key=="lv":
+            # Official ATD calendar archived by MobilityData on 21 October,
+            # source calendar through 20 April 2027; only actual active dates
+            # from that file are used. Fresh official source always wins.
+            candidates.append(("https://files.mobilitydatabase.org/mdb-992/mdb-992-202610210125/mdb-992-202610210125.zip","2026-10-21"))
+        errors=[]
+        for candidate,archived in candidates:
+            try:
+                with tempfile.TemporaryFile() as f:
+                    with get(candidate) as remote:
+                        total=0
+                        while chunk:=remote.read(1024*1024):
+                            total+=len(chunk)
+                            if total>250*1024*1024:raise ValueError("feed exceeds size limit")
+                            f.write(chunk)
+                    f.seek(0)
+                    with zipfile.ZipFile(f) as z:data=extract(z,key,tz)
+                if not data["trips"]:raise ValueError("no valid services for dates")
+                entry["downloadUrl"]=candidate
+                if archived:
+                    entry["archived"]=archived
+                    entry["note"]="Archivovaný zdroj ATD; kalendář zahrnuje datum, pozdější změny neověřeny."
+                break
+            except Exception as e:
+                errors.append(str(e));data=None
+        if data is None:raise ValueError("; ".join(errors))
         if not data["trips"]:raise ValueError("no valid services for dates")
         shards=partition(data)
         files=[key+".json.gz"] if len(shards)==1 else [f"{key}-part-{i:02d}.json.gz" for i in range(len(shards))]
