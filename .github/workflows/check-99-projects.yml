@@ -1,0 +1,79 @@
+name: Check all 99 published project links
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/check-99-projects.yml'
+permissions:
+  contents: read
+jobs:
+  public-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check public website and linked scripts
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.parse, urllib.error, concurrent.futures, re, json, time
+          from html.parser import HTMLParser
+          ROOT='https://9s5s79bmjc-star.github.io/matej/'
+          class Portal(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.inbody=False;self.row=None;self.projects=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag=='tbody':self.inbody=True
+                  if self.inbody and tag=='tr':self.row=[]
+                  if self.row is not None and tag=='a':
+                      h=dict(attrs).get('href','')
+                      if h.startswith('./'):self.row.append(urllib.parse.urljoin(ROOT,h))
+              def handle_endtag(self,tag):
+                  if tag=='tr' and self.row is not None:self.projects.append(self.row);self.row=None
+                  if tag=='tbody':self.inbody=False
+          class Page(HTMLParser):
+              def __init__(self,url):
+                  super().__init__();self.url=url;self.scripts=[];self.title='';self.intitle=False
+              def handle_starttag(self,tag,attrs):
+                  a=dict(attrs)
+                  if tag=='title':self.intitle=True
+                  if tag=='script' and a.get('src'):
+                      u=urllib.parse.urljoin(self.url,a['src'])
+                      if u.startswith(ROOT):self.scripts.append(u)
+              def handle_endtag(self,tag):
+                  if tag=='title':self.intitle=False
+              def handle_data(self,data):
+                  if self.intitle:self.title+=data
+          def request(url,method='GET'):
+              req=urllib.request.Request(url,method=method,headers={'User-Agent':'Matej GitHub Pages link check','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=22) as r:
+                  return r.status,r.geturl(),r.headers.get('Content-Type',''),r.read(6*1024*1024) if method=='GET' else b''
+          def check(url):
+              try:
+                  status,final,typ,raw=request(url)
+                  if status!=200 or 'html' not in typ.lower():return {'url':url,'status':status,'type':typ,'ok':False,'scripts':[]}
+                  p=Page(final);p.feed(raw.decode('utf-8','replace'));return {'url':url,'status':status,'title':p.title.strip(),'ok':bool(p.title.strip()),'scripts':p.scripts}
+              except Exception as e:return {'url':url,'ok':False,'error':str(e),'scripts':[]}
+          _,_,_,data=request(ROOT+'presun-lovable.html')
+          p=Portal();p.feed(data.decode('utf-8','replace'))
+          urls=list(dict.fromkeys(u for row in p.projects for u in row))
+          print('PROJECTS',len(p.projects),'LINKS',sum(map(len,p.projects)),'UNIQUE URLS',len(urls),flush=True)
+          assert len(p.projects)==99 and all(p.projects)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              results=list(pool.map(check,urls))
+          def script_check(url):
+              try:
+                  s,_,typ,_=request(url,'HEAD')
+                  return {'url':url,'ok':s==200 and 'html' not in typ.lower(),'status':s,'type':typ}
+              except Exception as e:return {'url':url,'ok':False,'error':str(e)}
+          scripts=list(dict.fromkeys(u for r in results for u in r['scripts']))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+              sc=list(pool.map(script_check,scripts))
+          by={r['url']:r for r in results}
+          for n,row in enumerate(p.projects,1):
+              print('PROJECT',n,'OK' if all(by[u]['ok'] for u in row) else 'CHECK', '; '.join(u.replace(ROOT,'') for u in row),flush=True)
+          for r in results:
+              print('PAGE',json.dumps({k:v for k,v in r.items() if k!='scripts'},ensure_ascii=False),flush=True)
+          for r in sc:
+              if not r['ok']:print('SCRIPT CHECK',json.dumps(r,ensure_ascii=False),flush=True)
+          print('SUMMARY',json.dumps({'project_links_ok':sum(all(by[u]['ok'] for u in row) for row in p.projects),'project_count':len(p.projects),'pages_ok':sum(r['ok'] for r in results),'pages_total':len(results),'scripts_ok':sum(r['ok'] for r in sc),'scripts_total':len(sc)}),flush=True)
+          assert all(r['ok'] for r in results) and all(r['ok'] for r in sc)
+          PY
