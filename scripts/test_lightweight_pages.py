@@ -22,7 +22,7 @@ class Portal(HTMLParser):
 async def run():
     p=Portal()
     with urllib.request.urlopen(ROOT+"presun-lovable.html",timeout=10) as r:p.feed(r.read().decode())
-    assert len(p.projects)==99 and all(p.projects),f"Expected 99 projects, found {len(p.projects)}"
+    assert len(p.projects)==99 and sum(not row for row in p.projects)==2,f"Expected 99 historical projects including 2 retired taxi entries, found {len(p.projects)}"
     urls=list(dict.fromkeys(u for row in p.projects for u in row))
     meta=json.loads(urllib.request.urlopen(ROOT+"_pages-build.json",timeout=10).read())
     print("CHECKING",len(urls),"unique URLs; build",meta["commit"],flush=True)
