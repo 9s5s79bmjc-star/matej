@@ -37,7 +37,7 @@ def parse(raw,f,source,now=None):
         def rows(n):
             key=names.get(n)
             if not key:return
-            limit=1_100_000_000 if n=='stop_times.txt' else 120_000_000
+            limit=(2_000_000_000 if f.get('large') else 1_100_000_000) if n=='stop_times.txt' else 120_000_000
             if z.getinfo(key).file_size>limit:raise ValueError('file size limit '+n)
             with z.open(key) as raw:
                 with io.TextIOWrapper(raw,encoding='utf-8-sig',newline='') as stream:
@@ -97,6 +97,8 @@ def parse(raw,f,source,now=None):
             # Only actual Flex references, windows, booking rules or explicitly on-request stops.
             if not (loc or group or (a and b) or pr or dr or pick in ('2','3') or drop in ('2','3')):continue
             if pick=='1' and drop=='1':continue
+            # PID regular request stops (signal to driver) are not bookable services.
+            if f.get('bookingOnly') and not (loc or group or (a and b) or pr or dr or pick=='2' or drop=='2' or (f['id']=='cz-pid-check' and routes[trip[0]].split(' · ')[0] in ('886','887','888','889'))):continue
             ids=['area:'+loc] if loc else groups.get(group,[]) if group else ['stop:'+stop]
             route,service=trip
             k=(routes[route],a,b,pick,drop,pr,dr,val(r,'arrival_time') if not a else '',val(r,'departure_time') if not a else '')
@@ -112,7 +114,8 @@ def parse(raw,f,source,now=None):
         if not features:raise ValueError('no dated Flex areas or on-request stops with valid geometry')
         dates=sorted({d for ftr in features for item in ftr['properties']['services'] for d in item['dates']})
         result=dict(id=f['id'],provider=f['provider'],region=f.get('region',''),timezone=tz,source=source,license=f.get('license',''),website=safeurl(agency[0].get('agency_url','')),phone=val(agency[0],'agency_phone'),updated=now.isoformat(),validFrom=dates[0],validTo=dates[-1],rules=rules,features=features)
-        if len(json.dumps(result,ensure_ascii=False,separators=(',',':')).encode())>12_000_000:raise ValueError('Flex result size limit')
+        if f.get('compactBeforeLimit'):result=compact(result)
+        if len(json.dumps(result,ensure_ascii=False,separators=(',',':')).encode())>f.get('resultLimit',12_000_000):raise ValueError('Flex result size limit (after calendar deduplication)' if f.get('compactBeforeLimit') else 'Flex result size limit')
         return result
 def candidates(catalog):
     return [f for f in catalog['static'] if re.search(r'flex|on.demand|dial.a.ride', ' '.join([f.get('name',''),f.get('provider',''),f.get('url',''),*f.get('alternates',[])]),re.I)]

@@ -6,7 +6,7 @@ import usa_flex as flex
 ROOT=pathlib.Path('flex-world')
 CATALOG='https://files.mobilitydatabase.org/feeds_v2.csv'
 PUBLIC_AUTH={'','0','0.0','none','no','no_authentication','no authentication','not_required','public','no authentication required'}
-FLEX=re.compile(r'\bflex\b|gtfs[-_ ]?flex|flex[-_ ]?v[12]|on[-_ ]?demand|dial[-_ ]?a[-_ ]?ride|demand[-_ ]?responsive|transport à la demande|\bruchbus\b|\brufbus\b|\banrufsammeltaxi\b|\bdrt\b|poptávkov|na zavolání',re.I)
+FLEX=re.compile(r'\bflex\b|gtfs[-_ ]?flex|flex[-_ ]?v[12]|on[-_ ]?demand|dial[-_ ]?a[-_ ]?ride|demand[-_ ]?responsive|transport [àa] la demande|\bTAD\b|flexi[-_ ]?bus|flexibus|\bruchbus\b|\brufbus\b|\banrufsammeltaxi\b|\bdrt\b|poptávkov|na zavolání|a demanda|a chiamata|a richiesta|op afroep|belbus|buurtbus|na żądanie|bestillingstransport|bestillingsbuss|anropsstyrd|närtrafik|tilausliikenne|kutsuohjattu|デマンド|乗合タクシー',re.I)
 def val(r,*keys):
     for k in keys:
         for alt in (k,k.replace('.','_')):
@@ -31,6 +31,17 @@ EXPLICIT=[
  ('fr-corolis-flex','Corolis – Beauvaisis','FR',['https://api.oisemob.cityway.fr/dataflow/tad/download?dataFormat=gtfs&provider=COROLIS_INT'],FR_LICENSE,'https://transport.data.gouv.fr/datasets/donnees-theoriques-et-temps-reel-du-reseau-corolis-interurbain-communaute-dagglomeration-du-beauvaisis'),
  ('fr-axo-flex','AXO – Creil Sud Oise','FR',['https://api.oisemob.cityway.fr/dataflow/tad/download?dataFormat=gtfs&provider=AXO'],FR_LICENSE,'https://transport.data.gouv.fr/datasets/donnees-theoriques-et-temps-reel-du-reseau-axo-communaute-dagglomeration-creil-sud-oise'),
  ('cz-pid-check','PID – Praha a region','CZ',['https://data.pid.cz/PID_GTFS.zip'],'ROPID / PID, CC-BY · adapted public timetable data','https://pid.cz/o-systemu/opendata/'),
+ ("fr-passthelle-flex","Pass Thelle Bus – CC Thelloise","FR",["https://api.oisemob.cityway.fr/dataflow/tad/download?dataFormat=gtfs&provider=PASSTHELLE","https://transport.data.gouv.fr/resources/81648/download"],"Oise Mobilité / CC Thelloise · Licence Ouverte 2.0; données adaptées","https://transport.data.gouv.fr/resources/81648"),
+ ("cz-jmk-check","KORDIS JMK / IDS JMK","CZ",["https://kordis-jmk.cz/gtfs/gtfs.zip","https://www.arcgis.com/sharing/rest/content/items/379d2e9a7907460c8ca7fda1f3e84328/data"],"KORDIS IDS JMK · CC BY 4.0; upravený výřez","https://data.brno.cz/datasets/379d2e9a7907460c8ca7fda1f3e84328/about"),
+ ("cz-pmdp-check","Plzeňské městské dopravní podniky","CZ",["https://jizdnirady.pmdp.cz/jr/gtfs"],"PMDP · CC BY 4.0; upravený výřez","https://www.pmdp.cz/"),
+ ("de-vbb-check","VBB – Berlín a Braniborsko","DE",["https://www.vbb.de/vbbgtfs"],"VBB · CC BY 4.0; adapted public timetable data","https://www.vbb.de/vbb-services/api-open-data/"),
+ ("de-delfi-local-check","DELFI / GTFS.de – místní doprava","DE",["https://download.gtfs.de/germany/nv_free/latest.zip"],"DELFI / GTFS.de · CC BY 4.0; adapted public timetable data","https://gtfs.de/"),
+ ("no-entur-check","Entur – Norway national public transport","NO",["https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs.zip"],"Contains data under the Norwegian licence for Open Government data (NLOD) distributed by Entur; adapted","https://developer.entur.no/open-data/timetable"),
+ ("lv-atd-check","Latvia – Autotransporta direkcija","LV",["https://www.atd.lv/sites/default/files/GTFS/gtfs-latvia-lv.zip"],"ATD · CC0 1.0; adapted","https://data.gov.lv/dati/eng/dataset/atd-gtfs"),
+ ("lv-riga-check","Rīgas satiksme","LV",["https://saraksti.rigassatiksme.lv/riga/gtfs.zip"],"Rīgas satiksme · CC0 1.0; adapted","https://data.gov.lv/dati/eng/dataset/marsrutu-saraksti-rigas-satiksme-sabiedriskam-transportam"),
+ ("lt-ltsa-check","LTSA – Lithuania","LT",["https://www.visimarsrutai.lt/gtfs/gtfs_all.zip"],"LTSA · CC BY 4.0; adapted","https://data.gov.lt/datasets/1929/"),
+ ("at-wien-check","Wiener Linien","AT",["https://www.wienerlinien.at/ogd_realtime/doku/ogd/gtfs/gtfs.zip"],"Wiener Linien · CC BY 4.0; adapted","https://www.wienerlinien.at/de/open-data"),
+ ("cz-cis-check","Spojenka / CIS JŘ – celostátní autobusové jízdní řády","CZ",["https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip"],"Spojenka / CIS JŘ a SŽ · nekomerční výřez veřejných jízdních řádů","https://www.spojenka.cz/jrdata"),
 ]
 def load_candidates(scope):
     byid={};seen=set();unlicensed=[]
@@ -40,6 +51,33 @@ def load_candidates(scope):
         if seen.intersection(u):return
         seen.update(u);byid[f['id']]=f
     for args in EXPLICIT:add(make(*args,kind='publisher'))
+    # Official French national access point: look beyond feed names to explicit
+    # Flex features and resource titles. Only reuse clearly permissive licences.
+    if 'FR' in scope:
+        try:
+            datasets=json.loads(flex.http('https://transport.data.gouv.fr/api/datasets',limit=30_000_000))
+            if isinstance(datasets,dict):datasets=datasets.get('datasets',datasets.get('data',[]))
+            for d in datasets:
+                if not isinstance(d,dict):continue
+                lic=str(d.get('licence') or d.get('license') or '')
+                if not re.search(r'licence ouverte|open licen[cs]e|\blov2\b|\betalab\b|\bcc[-_ ]?by\b|\bcc0\b',lic,re.I):continue
+                title=str(d.get('title') or d.get('name') or 'France PAN')
+                for r in d.get('resources') or []:
+                    if not isinstance(r,dict) or str(r.get('format','')).upper() not in ('GTFS','GTFS-FLEX'):continue
+                    if r.get('is_available') is False:continue
+                    features=json.dumps(r.get('features') or [],ensure_ascii=False)
+                    label=str(r.get('title') or r.get('name') or '')
+                    if not (FLEX.search(label) or re.search(r'booking.?rules|demand.?responsive|zone.?based|fixed.?stops.?demand|gtfs.?flex',features,re.I)):continue
+                    ident=str(r.get('id') or '')
+                    if not re.fullmatch(r'[A-Za-z0-9_-]+',ident):continue
+                    direct=r.get('url') or r.get('download_url') or ''
+                    if not isinstance(direct,str):continue
+                    info='https://transport.data.gouv.fr/resources/'+ident
+                    provider=title+' – '+label if label else title
+                    add(make('fr-pan-'+ident,provider,'FR',[direct,info+'/download'],lic+' · '+title+'; données adaptées',info,kind='publisher'))
+            print('FR PAN catalogue scan complete',flush=True)
+        except Exception as e:
+            print('FR PAN catalogue unavailable',str(e)[:160],flush=True)
     # Read the complete public directory and look for every named Flex/DRT feed,
     # including non-European countries. Ordinary sources are not reported as missing Flex.
     rows=list(csv.DictReader(io.StringIO(flex.http(CATALOG).decode('utf-8-sig'))))
@@ -73,8 +111,11 @@ def fetch(f):
     errors=[]
     for u in [f['url'],*f['alternates']]:
         try:
-            s=flex.parse(flex.http(u,limit=180_000_000 if f['kind'] in ('existing','publisher') else 65_000_000),f,u)
+            opts=dict(f,compactBeforeLimit=True,resultLimit=36_000_000,large=f['kind'] in ('existing','publisher'))
+            if f['id'] in ('cz-pid-check','cz-cis-check','cz-jmk-check','cz-pmdp-check'):opts['bookingOnly']=True
+            s=flex.parse(flex.http(u,limit=240_000_000 if opts['large'] else 65_000_000),opts,u)
             s.update(info=f['info'],country=f['country'],kind=f['kind'])
+            if opts.get('bookingOnly'):s['selection']='Objednávaná nebo výslovně pružná obsluha; běžné zastávky na znamení nejsou v této vrstvě zahrnuty.'
             return f,flex.compact(s),None
         except Exception as e:errors.append(str(e)[:160])
     return f,None,' / '.join(errors)
