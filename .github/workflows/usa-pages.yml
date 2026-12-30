@@ -58,10 +58,15 @@ jobs:
               if b"_radar-data-bridge.js" not in html:
                   raise ValueError(f"{page}: public data bridge missing")
               if kind == "flix":
-                  zones = {"eu":"Europe/Prague", "gb":"Europe/London", "us":"America/New_York", "tr":"Europe/Istanbul", "br":"America/Sao_Paulo", "cl":"America/Santiago", "in":"Asia/Kolkata", "mx":"America/Mexico_City", "au":"Australia/Sydney", "pe":"America/Lima", "ca":"America/Toronto"}
+                  zones = {"eu":"Europe/Prague", "gb":"Europe/London", "us":"America/New_York", "tr":"Europe/Istanbul", "br":"America/Sao_Paulo", "cl":"America/Santiago", "in":"Asia/Kolkata", "au":"Australia/Sydney", "pe":"America/Lima"}
                   expired, valid = [], []
                   for region, tz in zones.items():
-                      s = get(raw + "flixbus/data-" + region + ".js", 65536).decode("utf-8", errors="replace")
+                      try:
+                          url = raw + "flixbus/data-" + region + ".js"
+                          s = get(url, None if region == "us" else 65536).decode("utf-8", errors="replace")
+                      except Exception as exc:
+                          expired.append(region + ": " + str(exc))
+                          continue
                       start = re.search(r'"from"\s*:\s*"(\d{4}-\d{2}-\d{2})"', s)
                       end = re.search(r'"through"\s*:\s*"(\d{4}-\d{2}-\d{2})"', s)
                       if not start or not end:
@@ -70,6 +75,21 @@ jobs:
                           expired.append(region + ": " + start[1] + " to " + end[1])
                       else:
                           valid.append(region)
+                      if region == "us":
+                          # Canada and Mexico are intentionally served by the shared
+                          # North America feed, not duplicate country files.
+                          north = json.loads(s.strip()[len("window.FLIX_DATA.push("):-2])
+                          for country, tz, pattern in [
+                              ("ca", "America/Toronto", r"America/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Montreal|Regina)"),
+                              ("mx", "America/Mexico_City", r"America/(Mexico_City|Monterrey|Tijuana|Cancun|Merida|Chihuahua|Mazatlan|Hermosillo)"),
+                          ]:
+                              ids = {k for k, v in north["stops"].items() if len(v) > 4 and re.fullmatch(pattern, v[4])}
+                              date = today(tz).replace("-", "")
+                              active = any(any(d[0] == date for d in north["days"].get(t[3], [])) and any(e[1] in ids for e in t[4]) for t in north["trips"])
+                              if active:
+                                  valid.append(country + " (shared us)")
+                              else:
+                                  expired.append(country + ": no current trips in shared North America feed")
                   print(f"{page}: current regional indexes {', '.join(valid)}", flush=True)
                   if expired:
                       raise ValueError("FlixBus incomplete current dates: " + "; ".join(expired))
@@ -80,7 +100,7 @@ jobs:
                   if not ok:
                       raise ValueError(f"{path}: no current nonempty feed for {day}")
                   print(f"{page}: {len(ok)}/{len(data['feeds'])} feeds list trips for {day}", flush=True)
-                  if kind == "feeds" and page == "usa-radar.html":
+                  if page == "usa-radar.html":
                       sample = path.rsplit("/", 1)[0] + "/" + ok[0]["id"] + ".json.gz"
                       if get(raw + sample, 2) != b"\x1f\x8b":
                           raise ValueError(f"{sample}: missing gzip data")
