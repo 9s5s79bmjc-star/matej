@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T11:57:16.431Z",
+  "updated": "2026-12-30T15:57:10.042Z",
   "rows": [
     {
       "date": "2026-12-30",
@@ -17535,6 +17535,3746 @@
       "from": "Tbilisi Ortachala Bus Station",
       "to": "Bus station (bus terminal Metro), Batumi",
       "duration": 355,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-tirana-sarande/r/srq54g-srn4z8",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srn4z8",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "AlbanianBus",
+      "dep": "09:30",
+      "arr": "14:00",
+      "from": "Kastrati Station Shell, Tirana Airport",
+      "to": "Saranda Skenderbeg Street",
+      "duration": 270,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-tirana-sarande/r/srq54g-srn4z8",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srn4z8",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "AlbanianBus",
+      "dep": "06:30",
+      "arr": "12:00",
+      "from": "Tirana - International Hotel Bus Stop, Sheshi Skenderbej, Tirana",
+      "to": "Saranda Skenderbeg Street",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-tirana-sarande/r/srq54g-srn4z8",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srn4z8",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "AlbanianBus",
+      "dep": "07:30",
+      "arr": "11:30",
+      "from": "South and North Albania Bus Terminal",
+      "to": "Saranda Skenderbeg Street",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-tirana-sarande/r/srq54g-srn4z8",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srn4z8",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "AlbanianBus",
+      "dep": "08:30",
+      "arr": "12:30",
+      "from": "South and North Albania Bus Terminal",
+      "to": "Saranda Skenderbeg Street",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-30",
+      "operator": "Via Bariloche",
+      "dep": "19:10",
+      "arr": "07:00",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Cordoba",
+      "duration": 710,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-30",
+      "operator": "Urquiza",
+      "dep": "21:31",
+      "arr": "05:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 489,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-30",
+      "operator": "Flecha Bus",
+      "dep": "00:05",
+      "arr": "09:50",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 585,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-30",
+      "operator": "Urquiza",
+      "dep": "06:00",
+      "arr": "17:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 690,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-30",
+      "operator": "Chevallier",
+      "dep": "10:00",
+      "arr": "20:10",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 610,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-30",
+      "operator": "Sierras de Cordoba",
+      "dep": "12:00",
+      "arr": "22:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-30",
+      "operator": "La 20 de Junio",
+      "dep": "12:00",
+      "arr": "22:00",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-30",
+      "operator": "Balut",
+      "dep": "21:30",
+      "arr": "07:00",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 570,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-31",
+      "operator": "La 20 de Junio",
+      "dep": "08:00",
+      "arr": "17:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 570,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-31",
+      "operator": "La 20 de Junio",
+      "dep": "10:00",
+      "arr": "19:00",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-31",
+      "operator": "Flecha Bus",
+      "dep": "00:05",
+      "arr": "09:15",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 550,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-31",
+      "operator": "Urquiza",
+      "dep": "06:00",
+      "arr": "17:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 690,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-31",
+      "operator": "La 20 de Junio",
+      "dep": "07:00",
+      "arr": "16:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 570,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2026-12-31",
+      "operator": "Urquiza",
+      "dep": "07:00",
+      "arr": "18:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 690,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-01",
+      "operator": "Via Tac",
+      "dep": "13:00",
+      "arr": "23:15",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Cordoba",
+      "duration": 615,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-01",
+      "operator": "Urquiza",
+      "dep": "21:31",
+      "arr": "05:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 489,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-01",
+      "operator": "Chevallier",
+      "dep": "10:00",
+      "arr": "20:10",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 610,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-01",
+      "operator": "La 20 de Junio",
+      "dep": "10:00",
+      "arr": "19:00",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-01",
+      "operator": "Sierras de Cordoba",
+      "dep": "12:00",
+      "arr": "22:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-01",
+      "operator": "Urquiza",
+      "dep": "13:30",
+      "arr": "00:15",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 645,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-01",
+      "operator": "Expreso Rio Parana",
+      "dep": "13:45",
+      "arr": "23:00",
+      "from": "Terminal Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 555,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-01",
+      "operator": "El Turista",
+      "dep": "21:00",
+      "arr": "06:05",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 545,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-02",
+      "operator": "Via Tac",
+      "dep": "13:00",
+      "arr": "23:15",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Cordoba",
+      "duration": 615,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-02",
+      "operator": "Urquiza",
+      "dep": "21:31",
+      "arr": "05:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 489,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-02",
+      "operator": "Flecha Bus",
+      "dep": "00:05",
+      "arr": "09:50",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 585,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-02",
+      "operator": "Tony Tur",
+      "dep": "00:10",
+      "arr": "08:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 500,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-02",
+      "operator": "Urquiza",
+      "dep": "06:00",
+      "arr": "17:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 690,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-02",
+      "operator": "La 20 de Junio",
+      "dep": "07:00",
+      "arr": "16:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 570,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-02",
+      "operator": "Chevallier",
+      "dep": "10:00",
+      "arr": "20:10",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 610,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-02",
+      "operator": "Sierras de Cordoba",
+      "dep": "12:00",
+      "arr": "22:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-03",
+      "operator": "Via Tac",
+      "dep": "13:00",
+      "arr": "23:15",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Cordoba",
+      "duration": 615,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-03",
+      "operator": "Urquiza",
+      "dep": "21:31",
+      "arr": "05:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 489,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-03",
+      "operator": "Flecha Bus",
+      "dep": "00:05",
+      "arr": "09:50",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 585,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-03",
+      "operator": "Tony Tur",
+      "dep": "00:10",
+      "arr": "08:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 500,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-03",
+      "operator": "Urquiza",
+      "dep": "06:00",
+      "arr": "17:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 690,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-03",
+      "operator": "La 20 de Junio",
+      "dep": "07:00",
+      "arr": "16:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 570,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-03",
+      "operator": "Chevallier",
+      "dep": "10:00",
+      "arr": "20:10",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 610,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-03",
+      "operator": "Sierras de Cordoba",
+      "dep": "12:00",
+      "arr": "22:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-04",
+      "operator": "Via Tac",
+      "dep": "13:00",
+      "arr": "23:15",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Cordoba",
+      "duration": 615,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-04",
+      "operator": "Urquiza",
+      "dep": "21:31",
+      "arr": "05:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 489,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-04",
+      "operator": "Flecha Bus",
+      "dep": "00:05",
+      "arr": "09:50",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 585,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-04",
+      "operator": "Urquiza",
+      "dep": "06:00",
+      "arr": "17:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 690,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-04",
+      "operator": "La 20 de Junio",
+      "dep": "07:00",
+      "arr": "16:30",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 570,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-04",
+      "operator": "Chevallier",
+      "dep": "10:00",
+      "arr": "20:10",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 610,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-04",
+      "operator": "Sierras de Cordoba",
+      "dep": "12:00",
+      "arr": "22:40",
+      "from": "Terminal de Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-buenos-aires-cordoba/r/69y7pd-6d6m79",
+      "area": "ar",
+      "a": "69y7pd",
+      "b": "6d6m79",
+      "countries": [
+        "AR"
+      ],
+      "tz": "America/Argentina/Buenos_Aires",
+      "arrivalTz": "America/Argentina/Cordoba",
+      "date": "2027-01-04",
+      "operator": "Expreso Rio Parana",
+      "dep": "13:45",
+      "arr": "23:00",
+      "from": "Terminal Retiro",
+      "to": "Terminal de Córdoba",
+      "duration": 555,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-30",
+      "operator": "Flixbus Chile",
+      "dep": "06:00",
+      "arr": "08:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-30",
+      "operator": "Flixbus Chile",
+      "dep": "22:25",
+      "arr": "23:45",
+      "from": "Santiago (Pajaritos)",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 80,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-30",
+      "operator": "Flixbus Chile",
+      "dep": "06:45",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-30",
+      "operator": "Flixbus Chile",
+      "dep": "07:00",
+      "arr": "09:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-30",
+      "operator": "Flixbus Chile",
+      "dep": "07:15",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 90,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-30",
+      "operator": "Flixbus Chile",
+      "dep": "07:30",
+      "arr": "09:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-30",
+      "operator": "Flixbus Chile",
+      "dep": "08:00",
+      "arr": "10:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-30",
+      "operator": "Flixbus Chile",
+      "dep": "08:45",
+      "arr": "10:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-31",
+      "operator": "Flixbus Chile",
+      "dep": "06:00",
+      "arr": "08:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-31",
+      "operator": "Flixbus Chile",
+      "dep": "07:15",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 90,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-31",
+      "operator": "Flixbus Chile",
+      "dep": "06:45",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-31",
+      "operator": "Flixbus Chile",
+      "dep": "07:00",
+      "arr": "09:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-31",
+      "operator": "Flixbus Chile",
+      "dep": "07:30",
+      "arr": "09:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-31",
+      "operator": "Flixbus Chile",
+      "dep": "08:00",
+      "arr": "10:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-31",
+      "operator": "Flixbus Chile",
+      "dep": "08:45",
+      "arr": "10:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2026-12-31",
+      "operator": "Flixbus Chile",
+      "dep": "09:00",
+      "arr": "11:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-01",
+      "operator": "Flixbus Chile",
+      "dep": "19:46",
+      "arr": "21:46",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-01",
+      "operator": "Flixbus Chile",
+      "dep": "22:25",
+      "arr": "23:45",
+      "from": "Santiago (Pajaritos)",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 80,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-01",
+      "operator": "Flixbus Chile",
+      "dep": "06:30",
+      "arr": "08:20",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 110,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-01",
+      "operator": "Flixbus Chile",
+      "dep": "06:45",
+      "arr": "08:35",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 110,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-01",
+      "operator": "Flixbus Chile",
+      "dep": "07:00",
+      "arr": "08:50",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 110,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-01",
+      "operator": "Flixbus Chile",
+      "dep": "07:15",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 90,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-01",
+      "operator": "Flixbus Chile",
+      "dep": "07:30",
+      "arr": "09:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-01",
+      "operator": "Flixbus Chile",
+      "dep": "08:45",
+      "arr": "10:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-02",
+      "operator": "Flixbus Chile",
+      "dep": "06:30",
+      "arr": "08:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-02",
+      "operator": "Flixbus Chile",
+      "dep": "22:25",
+      "arr": "23:45",
+      "from": "Santiago (Pajaritos)",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 80,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-02",
+      "operator": "Flixbus Chile",
+      "dep": "06:00",
+      "arr": "07:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 105,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-02",
+      "operator": "Flixbus Chile",
+      "dep": "06:45",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-02",
+      "operator": "Flixbus Chile",
+      "dep": "07:00",
+      "arr": "09:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-02",
+      "operator": "Flixbus Chile",
+      "dep": "07:15",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 90,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-02",
+      "operator": "Flixbus Chile",
+      "dep": "07:30",
+      "arr": "09:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-02",
+      "operator": "Flixbus Chile",
+      "dep": "08:00",
+      "arr": "10:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-03",
+      "operator": "Flixbus Chile",
+      "dep": "14:00",
+      "arr": "16:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-03",
+      "operator": "Flixbus Chile",
+      "dep": "22:25",
+      "arr": "23:45",
+      "from": "Santiago (Pajaritos)",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 80,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-03",
+      "operator": "Flixbus Chile",
+      "dep": "06:30",
+      "arr": "08:15",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 105,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-03",
+      "operator": "Flixbus Chile",
+      "dep": "07:00",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 105,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-03",
+      "operator": "Flixbus Chile",
+      "dep": "07:15",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 90,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-03",
+      "operator": "Flixbus Chile",
+      "dep": "07:30",
+      "arr": "09:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-03",
+      "operator": "Flixbus Chile",
+      "dep": "08:00",
+      "arr": "10:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-03",
+      "operator": "Flixbus Chile",
+      "dep": "08:30",
+      "arr": "10:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-04",
+      "operator": "Flixbus Chile",
+      "dep": "06:00",
+      "arr": "08:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-04",
+      "operator": "Flixbus Chile",
+      "dep": "22:25",
+      "arr": "23:45",
+      "from": "Santiago (Pajaritos)",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 80,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-04",
+      "operator": "Flixbus Chile",
+      "dep": "06:30",
+      "arr": "08:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-04",
+      "operator": "Flixbus Chile",
+      "dep": "06:45",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-04",
+      "operator": "Flixbus Chile",
+      "dep": "07:00",
+      "arr": "09:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-04",
+      "operator": "Flixbus Chile",
+      "dep": "07:15",
+      "arr": "08:45",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 90,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-04",
+      "operator": "Flixbus Chile",
+      "dep": "07:30",
+      "arr": "09:30",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-santiago-de-chile-valparaiso/r/66jcf4-66jh40",
+      "area": "cl",
+      "a": "66jcf4",
+      "b": "66jh40",
+      "countries": [
+        "CL"
+      ],
+      "tz": "America/Santiago",
+      "arrivalTz": "America/Santiago",
+      "date": "2027-01-04",
+      "operator": "Flixbus Chile",
+      "dep": "08:00",
+      "arr": "10:00",
+      "from": "Terminal San Borja",
+      "to": "Valparaíso (Terminal Rodoviario)",
+      "duration": 120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-30",
+      "operator": "Arauca",
+      "dep": "04:00",
+      "arr": "13:00",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-30",
+      "operator": "Arauca",
+      "dep": "08:20",
+      "arr": "17:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-30",
+      "operator": "Expreso Bolivariano",
+      "dep": "09:00",
+      "arr": "19:40",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-30",
+      "operator": "Flota Magdalena",
+      "dep": "06:20",
+      "arr": "16:10",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 590,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-30",
+      "operator": "Coonorte",
+      "dep": "12:00",
+      "arr": "22:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-30",
+      "operator": "Rápido Tolima",
+      "dep": "09:40",
+      "arr": "20:30",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-31",
+      "operator": "Coonorte",
+      "dep": "12:00",
+      "arr": "22:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-31",
+      "operator": "Rápido Ochoa",
+      "dep": "10:20",
+      "arr": "21:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 660,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-31",
+      "operator": "Coonorte",
+      "dep": "19:45",
+      "arr": "06:35",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-31",
+      "operator": "Rápido Tolima",
+      "dep": "09:40",
+      "arr": "20:30",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-31",
+      "operator": "Coonorte",
+      "dep": "20:45",
+      "arr": "07:35",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-31",
+      "operator": "Rápido Tolima",
+      "dep": "11:00",
+      "arr": "21:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2026-12-31",
+      "operator": "Rápido Tolima",
+      "dep": "08:00",
+      "arr": "18:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-01",
+      "operator": "Rápido Ochoa",
+      "dep": "10:20",
+      "arr": "19:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-01",
+      "operator": "Rápido Ochoa",
+      "dep": "18:30",
+      "arr": "04:30",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-01",
+      "operator": "Expreso Bolivariano",
+      "dep": "09:00",
+      "arr": "19:40",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-01",
+      "operator": "Flota Magdalena",
+      "dep": "17:00",
+      "arr": "02:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 590,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-01",
+      "operator": "Coonorte",
+      "dep": "12:00",
+      "arr": "22:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-01",
+      "operator": "Rápido Tolima",
+      "dep": "11:00",
+      "arr": "21:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-02",
+      "operator": "Expreso Bolivariano",
+      "dep": "06:40",
+      "arr": "17:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-02",
+      "operator": "Rápido Ochoa",
+      "dep": "10:20",
+      "arr": "19:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-02",
+      "operator": "Expreso Brasilia",
+      "dep": "21:30",
+      "arr": "07:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 620,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-02",
+      "operator": "Rápido Ochoa",
+      "dep": "18:30",
+      "arr": "04:30",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-02",
+      "operator": "Arauca",
+      "dep": "04:00",
+      "arr": "13:00",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-02",
+      "operator": "Expreso Bolivariano",
+      "dep": "09:00",
+      "arr": "19:40",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-02",
+      "operator": "Flota Magdalena",
+      "dep": "17:00",
+      "arr": "02:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 590,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-02",
+      "operator": "Coonorte",
+      "dep": "12:00",
+      "arr": "22:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-03",
+      "operator": "Expreso Brasilia",
+      "dep": "21:30",
+      "arr": "07:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 620,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-03",
+      "operator": "Rápido Ochoa",
+      "dep": "10:20",
+      "arr": "19:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-03",
+      "operator": "Rápido Ochoa",
+      "dep": "18:30",
+      "arr": "04:30",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-03",
+      "operator": "Arauca",
+      "dep": "04:00",
+      "arr": "13:00",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-03",
+      "operator": "Flota Magdalena",
+      "dep": "17:00",
+      "arr": "02:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 590,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-03",
+      "operator": "Coonorte",
+      "dep": "12:00",
+      "arr": "22:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-03",
+      "operator": "Rápido Tolima",
+      "dep": "09:40",
+      "arr": "20:30",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-03",
+      "operator": "Rápido Ochoa",
+      "dep": "21:00",
+      "arr": "07:00",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-04",
+      "operator": "Expreso Bolivariano",
+      "dep": "06:40",
+      "arr": "17:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-04",
+      "operator": "Rápido Ochoa",
+      "dep": "10:20",
+      "arr": "19:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-04",
+      "operator": "Expreso Brasilia",
+      "dep": "21:30",
+      "arr": "07:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 620,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-04",
+      "operator": "Rápido Ochoa",
+      "dep": "18:30",
+      "arr": "04:30",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-04",
+      "operator": "Arauca",
+      "dep": "04:00",
+      "arr": "13:00",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-04",
+      "operator": "Expreso Bolivariano",
+      "dep": "09:00",
+      "arr": "19:40",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-04",
+      "operator": "Flota Magdalena",
+      "dep": "17:00",
+      "arr": "02:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 590,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-04",
+      "operator": "Coonorte",
+      "dep": "12:00",
+      "arr": "22:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-05",
+      "operator": "Expreso Bolivariano",
+      "dep": "06:40",
+      "arr": "17:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-05",
+      "operator": "Rápido Ochoa",
+      "dep": "10:20",
+      "arr": "19:20",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-05",
+      "operator": "Expreso Brasilia",
+      "dep": "21:30",
+      "arr": "07:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 620,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-05",
+      "operator": "Rápido Ochoa",
+      "dep": "18:30",
+      "arr": "04:30",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-05",
+      "operator": "Arauca",
+      "dep": "04:00",
+      "arr": "13:00",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-05",
+      "operator": "Expreso Bolivariano",
+      "dep": "09:00",
+      "arr": "19:40",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 640,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-05",
+      "operator": "Flota Magdalena",
+      "dep": "17:00",
+      "arr": "02:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 590,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bogota-medellin/r/d2g64p-d345rz",
+      "area": "co",
+      "a": "d2g64p",
+      "b": "d345rz",
+      "countries": [
+        "CO"
+      ],
+      "tz": "America/Bogota",
+      "arrivalTz": "America/Bogota",
+      "date": "2027-01-05",
+      "operator": "Coonorte",
+      "dep": "12:00",
+      "arr": "22:50",
+      "from": "Bogotá - Terminal de Salitre",
+      "to": "Terminal del Norte",
+      "duration": 650,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bangkok-chiang-mai/r/w4rqpz-w5q6us",
+      "area": "th",
+      "a": "w4rqpz",
+      "b": "w5q6us",
+      "countries": [
+        "TH"
+      ],
+      "tz": "Asia/Bangkok",
+      "arrivalTz": "Asia/Bangkok",
+      "date": "2026-12-30",
+      "operator": "Tipthara Travel",
+      "dep": "18:30",
+      "arr": "06:30",
+      "from": "Bangkok Tara Travel",
+      "to": "Chiang Mai Bus Station 3",
+      "duration": 720,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-jaipur-delhi/r/tsvchd-ttngj6",
+      "area": "in",
+      "a": "tsvchd",
+      "b": "ttngj6",
+      "countries": [
+        "IN"
+      ],
+      "tz": "Asia/Kolkata",
+      "arrivalTz": "Asia/Kolkata",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "08:45",
+      "arr": "14:50",
+      "from": "Jaipur - Ridhi Sidhi Circle (E)",
+      "to": "Delhi RK Ashram (Flixbus Lounge)",
+      "duration": 365,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2026-12-30",
+      "operator": "Imani Coach",
+      "dep": "20:00",
+      "arr": "05:00",
+      "from": "Chania Genesis",
+      "to": "Mombasa Majengo Coaches",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2026-12-30",
+      "operator": "Royal Liner Express",
+      "dep": "22:55",
+      "arr": "07:40",
+      "from": "Nairobi Coast Bus Bus Stop",
+      "to": "Mombasa Royal Liner office",
+      "duration": 525,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2026-12-30",
+      "operator": "ENA Coach",
+      "dep": "20:30",
+      "arr": "06:00",
+      "from": "Nairobi South C Parcel Office",
+      "to": "Mombasa Mwembe Tayari",
+      "duration": 570,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2026-12-30",
+      "operator": "Coast Bus",
+      "dep": "20:00",
+      "arr": "06:00",
+      "from": "Nairobi Coast Bus Bus Stop",
+      "to": "Mombasa Mwembe Tayari",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2026-12-30",
+      "operator": "Mombasa Raha",
+      "dep": "20:00",
+      "arr": "05:00",
+      "from": "Nairobi River road, River Road Street, CBD, Nairobi",
+      "to": "Mombasa Mwembe Tayari",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2026-12-30",
+      "operator": "Tahmeed Express",
+      "dep": "20:00",
+      "arr": "06:00",
+      "from": "Nairobi Zahra Building",
+      "to": "Mombasa Tahmeed Bus Stop",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2026-12-30",
+      "operator": "ENA Coach",
+      "dep": "20:00",
+      "arr": "06:00",
+      "from": "Nairobi KPCU Building",
+      "to": "Mombasa Mwembe Tayari",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2027-01-01",
+      "operator": "Imani Coach",
+      "dep": "20:00",
+      "arr": "05:00",
+      "from": "Chania Genesis",
+      "to": "Mombasa Majengo Coaches",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2027-01-01",
+      "operator": "Royal Liner Express",
+      "dep": "22:55",
+      "arr": "07:40",
+      "from": "Nairobi Coast Bus Bus Stop",
+      "to": "Mombasa Royal Liner office",
+      "duration": 525,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2027-01-01",
+      "operator": "ENA Coach",
+      "dep": "20:30",
+      "arr": "06:00",
+      "from": "Nairobi South C Parcel Office",
+      "to": "Mombasa Mwembe Tayari",
+      "duration": 570,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2027-01-01",
+      "operator": "Coast Bus",
+      "dep": "20:00",
+      "arr": "06:00",
+      "from": "Nairobi Coast Bus Bus Stop",
+      "to": "Mombasa Mwembe Tayari",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2027-01-01",
+      "operator": "Mombasa Raha",
+      "dep": "20:00",
+      "arr": "05:00",
+      "from": "Nairobi River road, River Road Street, CBD, Nairobi",
+      "to": "Mombasa Mwembe Tayari",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2027-01-01",
+      "operator": "Tahmeed Express",
+      "dep": "20:00",
+      "arr": "06:00",
+      "from": "Nairobi Zahra Building",
+      "to": "Mombasa Tahmeed Bus Stop",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-nairobi-mombasa/r/kzf0ty-kzk0yt",
+      "area": "ke",
+      "a": "kzf0ty",
+      "b": "kzk0yt",
+      "countries": [
+        "KE"
+      ],
+      "tz": "Africa/Nairobi",
+      "arrivalTz": "Africa/Nairobi",
+      "date": "2027-01-01",
+      "operator": "ENA Coach",
+      "dep": "20:00",
+      "arr": "06:00",
+      "from": "Nairobi KPCU Building",
+      "to": "Mombasa Mwembe Tayari",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-30",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "00:00",
+      "arr": "05:15",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 315,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-30",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "16:00",
+      "arr": "19:59",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 239,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-30",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "00:30",
+      "arr": "05:30",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 300,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-30",
+      "operator": "Expreso Paraguay",
+      "dep": "00:20",
+      "arr": "05:26",
+      "from": "Terminal de Ómnibus",
+      "to": "Ciudad Del Este - PY",
+      "duration": 306,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-30",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "07:30",
+      "arr": "13:00",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-30",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "10:00",
+      "arr": "15:15",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 315,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-30",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "12:00",
+      "arr": "17:30",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-30",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "13:40",
+      "arr": "18:55",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 315,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-31",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "00:00",
+      "arr": "05:15",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 315,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-31",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "13:40",
+      "arr": "17:55",
+      "from": "Terminal de Ómnibus",
+      "to": "KM 30 - Terminal de Omnibus De Minga Guazú, (Ciudad del Este)",
+      "duration": 255,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-31",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "00:15",
+      "arr": "05:30",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 315,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-31",
+      "operator": "Expreso Paraguay",
+      "dep": "00:20",
+      "arr": "05:26",
+      "from": "Terminal de Ómnibus",
+      "to": "Ciudad Del Este - PY",
+      "duration": 306,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-31",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "00:30",
+      "arr": "05:30",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 300,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-31",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "07:30",
+      "arr": "13:00",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-31",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "10:00",
+      "arr": "15:15",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 315,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2026-12-31",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "12:00",
+      "arr": "17:30",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2027-01-01",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "09:00",
+      "arr": "14:30",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2027-01-01",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "16:00",
+      "arr": "19:59",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 239,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2027-01-01",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "10:00",
+      "arr": "15:15",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 315,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2027-01-01",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "12:00",
+      "arr": "18:00",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2027-01-01",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "13:40",
+      "arr": "18:55",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 315,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-asuncion-ciudad-del-este/r/6ex006-6g3nv4",
+      "area": "py",
+      "a": "6ex006",
+      "b": "6g3nv4",
+      "countries": [
+        "PY"
+      ],
+      "tz": "America/Asuncion",
+      "arrivalTz": "America/Asuncion",
+      "date": "2027-01-01",
+      "operator": "Nuestra Señora de la Asuncion",
+      "dep": "18:40",
+      "arr": "22:39",
+      "from": "Terminal de Ómnibus",
+      "to": "Terminal de Ómnibus de Ciudad del Este",
+      "duration": 239,
       "kind": "bus",
       "seen": "2026-12-30"
     }

@@ -1668,5 +1668,27 @@
     ],
     "tz": "Europe/Sofia",
     "arrivalTz": "Europe/Sofia"
+  },
+  {
+    "url": "https://www.busbud.com/en-ie/bus-tirana-sarande/r/srq54g-srn4z8",
+    "area": "al",
+    "a": "srq54g",
+    "b": "srn4z8",
+    "countries": [
+      "AL"
+    ],
+    "tz": "Europe/Tirane",
+    "arrivalTz": "Europe/Tirane"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-jaipur-delhi/r/tsvchd-ttngj6",
+    "area": "in",
+    "a": "tsvchd",
+    "b": "ttngj6",
+    "countries": [
+      "IN"
+    ],
+    "tz": "Asia/Kolkata",
+    "arrivalTz": "Asia/Kolkata"
   }
 ]
