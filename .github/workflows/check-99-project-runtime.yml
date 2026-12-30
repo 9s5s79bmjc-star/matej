@@ -108,7 +108,7 @@ jobs:
                   unresolved_failed=[item for item in own_fail if item[0] not in successful]
                   recovered=sorted({item[0] for item in own_http+own_fail if item[0] in successful})
                   result.update({'recovered_data':recovered,'unresolved_http':unresolved_http,'unresolved_failed':unresolved_failed})
-                  print('RUNTIME',json.dumps(result,ensure_ascii=False),flush=True)
+                  print('RUNTIME',json.dumps(result,ensure_ascii=True),flush=True)
                   if result.get('error') or result.get('http') != 200 or errors or unresolved_failed or unresolved_http:
                       failures.append(url)
                   await ctx.close()
