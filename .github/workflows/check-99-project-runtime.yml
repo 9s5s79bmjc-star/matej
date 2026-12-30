@@ -1,6 +1,10 @@
 name: Browser smoke check for all 99 projects
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/check-99-project-runtime.yml'
   schedule:
     - cron: '15 6 * * *'
   workflow_run:
