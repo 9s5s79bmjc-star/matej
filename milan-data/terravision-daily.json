@@ -1307,6 +1307,10 @@
         ],
         [
           "BGY–Centrale",
+          "00:40"
+        ],
+        [
+          "BGY–Centrale",
           "01:10"
         ],
         [
@@ -1699,6 +1703,14 @@
         [
           "Centrale–BGY",
           "22:40"
+        ],
+        [
+          "Centrale–BGY",
+          "23:10"
+        ],
+        [
+          "Centrale–BGY",
+          "23:40"
         ]
       ],
       "estimatedArrival": true,
