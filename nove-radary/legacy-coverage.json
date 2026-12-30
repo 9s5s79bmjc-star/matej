@@ -688,7 +688,7 @@
       "license": "Veřejně publikované časy jednotlivých spojů; zdroj Longway.",
       "status": "ok",
       "published": "2026-12-30",
-      "from": "2026-12-30",
+      "from": "2026-12-29",
       "to": "2027-01-05",
       "trips": 14,
       "today": 14,
@@ -696,7 +696,7 @@
       "file": "longway-coaches.json",
       "format": "json",
       "snapshot": true,
-      "note": "7 odjezdů v každém směru podle dopravce. Směr Tbilisi→Jerevan zobrazen v datovaném přehledu do 5.1.; Jerevan→Tbilisi kontrolní den 30.12. (https://longway.ge/en/yerevan-to-tbilisi-bus). Doba jízdy přibližně 6 h.",
+      "note": "Veřejný pravidelný rozpis 7 odjezdů v každém směru ověřen 2026-12-30, jízdní doba přibližně šest hodin. Délka platnosti nevyhlášena; další dny pouze pokud doložené dřívějším datovaným rozpisem. Zpět: https://longway.ge/en/yerevan-to-tbilisi-bus.",
       "detailNote": "Plánovaný minibus dle zveřejněného rozpisu. Příjezd přibližný podle uváděné šestihodinové jízdní doby; výstup a nástup podle rezervace. Nejde o GPS."
     }
   ]
