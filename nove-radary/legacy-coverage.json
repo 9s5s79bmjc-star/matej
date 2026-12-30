@@ -734,6 +734,24 @@
       "snapshot": true,
       "note": "Datované časy z CheckMyBus, Busbud a TransKomAlania (30.–31.12.2026); turecké a ruské časy převedeny do gruzínské časové zóny. Dny bez ověření nepřidány.",
       "detailNote": "Odhad podle zveřejněných časů, nikoli GPS. Pouze koncové stanice; některé souřadnice jsou přibližné."
+    },
+    {
+      "id": "batumi-10-16",
+      "name": "Batumi Transport Company – MHD 10 a 16 (letiště, Sarpi, Green Cape)",
+      "info": "https://moovitapp.com/index/en/public_transit-time-10-%E1%83%91%E1%83%90%E1%83%97%E1%83%A3%E1%83%9B%E1%83%98_Batumi-5777-1424948-7284455-5823670-0",
+      "license": "Jednotlivé veřejně publikované časy spojů; zdroj Moovit.",
+      "status": "ok",
+      "published": "2026-12-30",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "trips": 164,
+      "today": 164,
+      "march31": 0,
+      "file": "batumi-bus-timetable.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Rozpis 52 odjezdů linky 10 a 112 odjezdů linky 16 ověřen 30.12.2026. Další dny zatím neověřeny. Linka 16: https://moovitapp.com/index/en/public_transit-time-16-%E1%83%91%E1%83%90%E1%83%97%E1%83%A3%E1%83%9B%E1%83%98_Batumi-5777-1424948-7284460-3875796-0",
+      "detailNote": "Odhad podle JŘ, nikoli GPS. Pouze tři doložené zastávky na variantu; polohy některých zastávek přibližné."
     }
   ]
 }
