@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T11:48:33.186Z",
+  "updated": "2026-12-30T11:57:16.431Z",
   "rows": [
     {
       "date": "2026-12-30",
@@ -11775,6 +11775,5766 @@
       "from": "Tbilisi Ortachala Bus Station",
       "to": "Bus station (bus terminal Metro), Batumi",
       "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Beydağı Turizm",
+      "dep": "14:00",
+      "arr": "22:00",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 480,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Metro Turizm",
+      "dep": "01:30",
+      "arr": "08:45",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 435,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "08:00",
+      "arr": "14:45",
+      "from": "Esenler Otogarı",
+      "to": "Ankara Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "08:00",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "02:00",
+      "arr": "08:45",
+      "from": "Esenler Otogarı",
+      "to": "Ankara Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Metro Turizm",
+      "dep": "01:30",
+      "arr": "08:45",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 435,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "08:00",
+      "arr": "14:45",
+      "from": "Esenler Otogarı",
+      "to": "Ankara Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Beydağı Turizm",
+      "dep": "16:00",
+      "arr": "23:59",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 479,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Metro Turizm",
+      "dep": "08:45",
+      "arr": "13:30",
+      "from": "Samandira Tesisi",
+      "to": "Aşti",
+      "duration": 285,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Metro Turizm",
+      "dep": "00:30",
+      "arr": "08:00",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 450,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "01:00",
+      "arr": "07:45",
+      "from": "Esenler Otogarı",
+      "to": "Ankara Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "08:00",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "02:00",
+      "arr": "08:45",
+      "from": "Esenler Otogarı",
+      "to": "Ankara Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Metro Turizm",
+      "dep": "01:30",
+      "arr": "08:45",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 435,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "08:00",
+      "arr": "14:45",
+      "from": "Esenler Otogarı",
+      "to": "Ankara Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-03",
+      "operator": "Beydağı Turizm",
+      "dep": "10:00",
+      "arr": "17:30",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 450,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-03",
+      "operator": "Metro Turizm",
+      "dep": "08:45",
+      "arr": "13:30",
+      "from": "Samandira Tesisi",
+      "to": "Aşti",
+      "duration": 285,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-03",
+      "operator": "Metro Turizm",
+      "dep": "00:30",
+      "arr": "08:00",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 450,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "01:00",
+      "arr": "07:45",
+      "from": "Esenler Otogarı",
+      "to": "Ankara Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-03",
+      "operator": "Beydağı Turizm",
+      "dep": "12:00",
+      "arr": "19:30",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 450,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-03",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "08:00",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "02:00",
+      "arr": "08:45",
+      "from": "Esenler Otogarı",
+      "to": "Ankara Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-istanbul-europe-ankara/r/sxk96f-sxp75e",
+      "area": "tr",
+      "a": "sxk96f",
+      "b": "sxp75e",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-03",
+      "operator": "Beydağı Turizm",
+      "dep": "14:00",
+      "arr": "22:00",
+      "from": "Esenler Otogarı",
+      "to": "Aşti",
+      "duration": 480,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "00:15",
+      "arr": "07:30",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 435,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "17:30",
+      "arr": "21:00",
+      "from": "Aşti",
+      "to": "Samandira Tesisi",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "00:45",
+      "arr": "07:45",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "00:30",
+      "arr": "07:20",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 410,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "07:00",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "01:00",
+      "arr": "07:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "01:30",
+      "arr": "08:00",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 390,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "02:00",
+      "arr": "08:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Metro Turizm",
+      "dep": "00:15",
+      "arr": "07:30",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 435,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Metro Turizm",
+      "dep": "17:30",
+      "arr": "21:00",
+      "from": "Aşti",
+      "to": "Samandira Tesisi",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Metro Turizm",
+      "dep": "00:45",
+      "arr": "07:45",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "01:00",
+      "arr": "07:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "07:00",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "02:00",
+      "arr": "08:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Metro Turizm",
+      "dep": "01:30",
+      "arr": "08:00",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 390,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "06:00",
+      "arr": "12:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Beydağı Turizm",
+      "dep": "23:59",
+      "arr": "05:00",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 301,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Metro Turizm",
+      "dep": "20:00",
+      "arr": "23:30",
+      "from": "Aşti",
+      "to": "Alibeyköy Cep Otogarı",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Metro Turizm",
+      "dep": "00:15",
+      "arr": "07:30",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 435,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "01:00",
+      "arr": "07:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Metro Turizm",
+      "dep": "00:45",
+      "arr": "07:45",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "02:00",
+      "arr": "08:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "07:00",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "07:00",
+      "arr": "13:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Beydağı Turizm",
+      "dep": "23:59",
+      "arr": "05:00",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 301,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Metro Turizm",
+      "dep": "20:00",
+      "arr": "23:30",
+      "from": "Aşti",
+      "to": "Alibeyköy Cep Otogarı",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Metro Turizm",
+      "dep": "00:15",
+      "arr": "07:30",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 435,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "01:00",
+      "arr": "07:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Metro Turizm",
+      "dep": "00:45",
+      "arr": "07:30",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "02:00",
+      "arr": "08:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "07:00",
+      "from": "Aşti",
+      "to": "Esenler Otogarı",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+      "area": "tr",
+      "a": "sxp75e",
+      "b": "sxk96f",
+      "countries": [
+        "TR"
+      ],
+      "tz": "Europe/Istanbul",
+      "arrivalTz": "Europe/Istanbul",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "07:00",
+      "arr": "13:45",
+      "from": "Ankara Otogarı",
+      "to": "Esenler Otogarı",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Rede Expressos",
+      "dep": "20:00",
+      "arr": "23:30",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Rede Expressos",
+      "dep": "12:30",
+      "arr": "15:45",
+      "from": "Lisbon (Oriente)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "12:15",
+      "arr": "15:55",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 220,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "12:30",
+      "arr": "15:45",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "13:00",
+      "arr": "16:15",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Rede Expressos",
+      "dep": "19:00",
+      "arr": "22:30",
+      "from": "Lisbon (Oriente)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Rede Expressos",
+      "dep": "01:15",
+      "arr": "04:15",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:15",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "07:00",
+      "arr": "12:59",
+      "from": "Lisbon Sete Rios",
+      "to": "Aeroporto do Porto (OPO)",
+      "duration": 359,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "01:30",
+      "arr": "05:00",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "07:30",
+      "arr": "12:59",
+      "from": "Lisboa Oriente (Internacional Embarque 51)",
+      "to": "Aeroporto do Porto (OPO)",
+      "duration": 329,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "02:30",
+      "arr": "06:05",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 215,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Rede Expressos",
+      "dep": "17:00",
+      "arr": "20:30",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Rede Expressos",
+      "dep": "08:00",
+      "arr": "11:15",
+      "from": "Lisbon (Oriente)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Rede Expressos",
+      "dep": "06:15",
+      "arr": "09:45",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "07:00",
+      "arr": "12:59",
+      "from": "Lisbon Sete Rios",
+      "to": "Aeroporto do Porto (OPO)",
+      "duration": 359,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "07:15",
+      "arr": "10:30",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "09:15",
+      "arr": "13:40",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 265,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Rede Expressos",
+      "dep": "07:30",
+      "arr": "10:50",
+      "from": "Lisbon (Oriente)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 200,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Rede Expressos",
+      "dep": "01:15",
+      "arr": "04:15",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:15",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "07:00",
+      "arr": "11:45",
+      "from": "Lisbon Sete Rios",
+      "to": "TIC - Terminal Intermodal Campanhã- R. de Bonjóia, 4300-084 Porto",
+      "duration": 285,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "01:30",
+      "arr": "05:00",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "01:55",
+      "arr": "05:10",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Rede Expressos",
+      "dep": "08:10",
+      "arr": "11:45",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 215,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Rede Expressos",
+      "dep": "01:15",
+      "arr": "04:15",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:15",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "07:00",
+      "arr": "11:45",
+      "from": "Lisbon Sete Rios",
+      "to": "TIC - Terminal Intermodal Campanhã- R. de Bonjóia, 4300-084 Porto",
+      "duration": 285,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "01:30",
+      "arr": "05:00",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "01:55",
+      "arr": "05:10",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Rede Expressos",
+      "dep": "00:30",
+      "arr": "03:45",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Rede Expressos",
+      "dep": "01:15",
+      "arr": "04:15",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:15",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Flixbus",
+      "dep": "01:30",
+      "arr": "05:00",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Flixbus",
+      "dep": "01:55",
+      "arr": "05:10",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Flixbus",
+      "dep": "02:30",
+      "arr": "06:05",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 215,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Rede Expressos",
+      "dep": "08:10",
+      "arr": "11:45",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 215,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Rede Expressos",
+      "dep": "01:15",
+      "arr": "04:15",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:15",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "07:00",
+      "arr": "11:45",
+      "from": "Lisbon Sete Rios",
+      "to": "TIC - Terminal Intermodal Campanhã- R. de Bonjóia, 4300-084 Porto",
+      "duration": 285,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Flixbus",
+      "dep": "01:30",
+      "arr": "05:00",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Flixbus",
+      "dep": "02:30",
+      "arr": "06:05",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 215,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-06",
+      "operator": "Rede Expressos",
+      "dep": "08:10",
+      "arr": "11:45",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 215,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-06",
+      "operator": "Rede Expressos",
+      "dep": "01:15",
+      "arr": "04:15",
+      "from": "AEROPUERTO LISBOA",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-06",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:15",
+      "from": "Sete Rios (Estação)",
+      "to": "TIC - Terminal Intermodal Campanhã",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-06",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "07:00",
+      "arr": "11:45",
+      "from": "Lisbon Sete Rios",
+      "to": "TIC - Terminal Intermodal Campanhã- R. de Bonjóia, 4300-084 Porto",
+      "duration": 285,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-06",
+      "operator": "Flixbus",
+      "dep": "01:30",
+      "arr": "05:00",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+      "area": "pt",
+      "a": "eycs20",
+      "b": "ez3fh5",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-06",
+      "operator": "Flixbus",
+      "dep": "02:30",
+      "arr": "06:05",
+      "from": "Lisbon (Oriente)",
+      "to": "Campanhã Bus terminal",
+      "duration": 215,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Rede Expressos",
+      "dep": "07:00",
+      "arr": "10:15",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Lisbon (Oriente)",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Rede Expressos",
+      "dep": "06:30",
+      "arr": "09:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:20",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 245,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "15:00",
+      "arr": "20:29",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "Lisboa Oriente (Internacional Embarque 51)",
+      "duration": 329,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "01:40",
+      "arr": "05:55",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 255,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Rede Expressos",
+      "dep": "05:00",
+      "arr": "08:15",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Sete Rios (Estação)",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Rede Expressos",
+      "dep": "06:30",
+      "arr": "09:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:20",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 245,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "15:00",
+      "arr": "20:29",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "Lisboa Oriente (Internacional Embarque 51)",
+      "duration": 329,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "01:40",
+      "arr": "05:55",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 255,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "04:30",
+      "arr": "07:45",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Rede Expressos",
+      "dep": "07:00",
+      "arr": "10:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Sete Rios (Estação)",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Rede Expressos",
+      "dep": "06:15",
+      "arr": "09:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Lisbon (Oriente)",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Rede Expressos",
+      "dep": "05:50",
+      "arr": "09:30",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "Lisbon (Oriente)",
+      "duration": 220,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "15:00",
+      "arr": "20:29",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "Lisboa Oriente (Internacional Embarque 51)",
+      "duration": 329,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "15:15",
+      "arr": "18:30",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Rede Expressos",
+      "dep": "06:00",
+      "arr": "09:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Sete Rios (Estação)",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-01",
+      "operator": "Flixbus",
+      "dep": "15:45",
+      "arr": "19:00",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Rede Expressos",
+      "dep": "01:45",
+      "arr": "05:05",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Lisbon (Oriente)",
+      "duration": 200,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Rede Expressos",
+      "dep": "06:30",
+      "arr": "09:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:20",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 245,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "15:00",
+      "arr": "20:29",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "Lisboa Oriente (Internacional Embarque 51)",
+      "duration": 329,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "01:40",
+      "arr": "05:55",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 255,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "04:30",
+      "arr": "07:45",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Rede Expressos",
+      "dep": "05:00",
+      "arr": "08:15",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Sete Rios (Estação)",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Rede Expressos",
+      "dep": "06:30",
+      "arr": "09:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:20",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 245,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "15:00",
+      "arr": "20:29",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "Lisboa Oriente (Internacional Embarque 51)",
+      "duration": 329,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "BlaBlaCar Bus",
+      "dep": "00:50",
+      "arr": "16:00",
+      "from": "TIC - Terminal Intermodal Campanhã- R. de Bonjóia, 4300-084 Porto",
+      "to": "Lisbon Oriente",
+      "duration": 910,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "01:40",
+      "arr": "05:55",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 255,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Rede Expressos",
+      "dep": "01:45",
+      "arr": "05:05",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Lisbon (Oriente)",
+      "duration": 200,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Rede Expressos",
+      "dep": "06:30",
+      "arr": "09:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:20",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 245,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "15:00",
+      "arr": "20:29",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "Lisboa Oriente (Internacional Embarque 51)",
+      "duration": 329,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Flixbus",
+      "dep": "01:40",
+      "arr": "05:55",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 255,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-04",
+      "operator": "Flixbus",
+      "dep": "04:30",
+      "arr": "07:45",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Rede Expressos",
+      "dep": "05:00",
+      "arr": "08:15",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "Sete Rios (Estação)",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Rede Expressos",
+      "dep": "06:30",
+      "arr": "09:30",
+      "from": "TIC - Terminal Intermodal Campanhã",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Rede Expressos",
+      "dep": "00:15",
+      "arr": "04:20",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "AEROPUERTO LISBOA",
+      "duration": 245,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "ALSA INTERNACIONAL",
+      "dep": "15:00",
+      "arr": "20:29",
+      "from": "Aeroporto do Porto (OPO)",
+      "to": "Lisboa Oriente (Internacional Embarque 51)",
+      "duration": 329,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Flixbus",
+      "dep": "01:40",
+      "arr": "05:55",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 255,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+      "area": "pt",
+      "a": "ez3fh5",
+      "b": "eycs20",
+      "countries": [
+        "PT"
+      ],
+      "tz": "Europe/Lisbon",
+      "arrivalTz": "Europe/Lisbon",
+      "date": "2027-01-05",
+      "operator": "Flixbus",
+      "dep": "05:00",
+      "arr": "08:15",
+      "from": "Campanhã Bus terminal",
+      "to": "Aeroporto Lisboa",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "Delta Coaches",
+      "dep": "13:00",
+      "arr": "09:00",
+      "from": "Johannesburg (Park Station)",
+      "to": "Train Station, 1 Old Marine Dr.",
+      "duration": 1200,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "Eagle Liner",
+      "dep": "13:00",
+      "arr": "07:40",
+      "from": "Johannesburg (Park Station)",
+      "to": "Cape Town Bus Station - 1 Old Marine Drive",
+      "duration": 1120,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-03",
+      "operator": "Delta Coaches",
+      "dep": "13:00",
+      "arr": "09:00",
+      "from": "Johannesburg (Park Station)",
+      "to": "Train Station, 1 Old Marine Dr.",
+      "duration": 1200,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Delta Coaches",
+      "dep": "13:00",
+      "arr": "09:00",
+      "from": "Johannesburg (Park Station)",
+      "to": "Train Station, 1 Old Marine Dr.",
+      "duration": 1200,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Greyhound",
+      "dep": "11:30",
+      "arr": "06:55",
+      "from": "Park Station, 96 Rissik St.",
+      "to": "Bellville - Greyhound Office",
+      "duration": 1165,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Delta Coaches",
+      "dep": "13:00",
+      "arr": "09:00",
+      "from": "Johannesburg (Park Station)",
+      "to": "Train Station, 1 Old Marine Dr.",
+      "duration": 1200,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Delta Coaches",
+      "dep": "19:05",
+      "arr": "11:00",
+      "from": "Johannesburg (Park Station)",
+      "to": "Train Station, 1 Old Marine Dr.",
+      "duration": 955,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Intercape Sleepliner",
+      "dep": "11:30",
+      "arr": "06:30",
+      "from": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "to": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "duration": 1140,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Big Sky",
+      "dep": "18:00",
+      "arr": "13:10",
+      "from": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "to": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "duration": 1150,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Delta Coaches",
+      "dep": "19:00",
+      "arr": "11:00",
+      "from": "Johannesburg (Park Station)",
+      "to": "Train Station, 1 Old Marine Dr.",
+      "duration": 960,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-johannesburg-cape-town/r/ke7fyn-k3vngp",
+      "area": "za",
+      "a": "ke7fyn",
+      "b": "k3vngp",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Greyhound",
+      "dep": "11:30",
+      "arr": "06:55",
+      "from": "Park Station, 96 Rissik St.",
+      "to": "Bellville - Greyhound Office",
+      "duration": 1165,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-30",
+      "operator": "APMWC",
+      "dep": "13:00",
+      "arr": "08:55",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-30",
+      "operator": "Delta Coaches",
+      "dep": "16:10",
+      "arr": "08:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 980,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-30",
+      "operator": "Intercape Sleepliner",
+      "dep": "11:00",
+      "arr": "06:00",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1140,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-30",
+      "operator": "Delta Coaches",
+      "dep": "13:20",
+      "arr": "06:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1030,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-30",
+      "operator": "Greyhound",
+      "dep": "11:00",
+      "arr": "06:30",
+      "from": "Cape Town, 1 Old Marine Drive",
+      "to": "Park Station, 96 Rissik St.",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-30",
+      "operator": "Intercity Xpress",
+      "dep": "13:30",
+      "arr": "07:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1095,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-30",
+      "operator": "Eagle Liner",
+      "dep": "13:00",
+      "arr": "06:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1065,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-31",
+      "operator": "APMWC",
+      "dep": "13:00",
+      "arr": "08:55",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-31",
+      "operator": "Delta Coaches",
+      "dep": "16:10",
+      "arr": "08:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 980,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-31",
+      "operator": "Intercape Sleepliner",
+      "dep": "11:00",
+      "arr": "06:00",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1140,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-31",
+      "operator": "Delta Coaches",
+      "dep": "13:20",
+      "arr": "06:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1030,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-31",
+      "operator": "Greyhound",
+      "dep": "11:00",
+      "arr": "06:30",
+      "from": "Cape Town, 1 Old Marine Drive",
+      "to": "Park Station, 96 Rissik St.",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-31",
+      "operator": "Intercity Xpress",
+      "dep": "13:30",
+      "arr": "07:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1095,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2026-12-31",
+      "operator": "Eagle Liner",
+      "dep": "13:00",
+      "arr": "06:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1065,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-01",
+      "operator": "APMWC",
+      "dep": "11:30",
+      "arr": "07:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1200,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-01",
+      "operator": "Delta Coaches",
+      "dep": "16:10",
+      "arr": "08:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 980,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-01",
+      "operator": "Intercape Sleepliner",
+      "dep": "11:00",
+      "arr": "06:00",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1140,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-01",
+      "operator": "Delta Coaches",
+      "dep": "13:20",
+      "arr": "06:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1030,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-01",
+      "operator": "Greyhound",
+      "dep": "11:00",
+      "arr": "06:30",
+      "from": "Cape Town, 1 Old Marine Drive",
+      "to": "Park Station, 96 Rissik St.",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-01",
+      "operator": "Intercity Xpress",
+      "dep": "13:30",
+      "arr": "07:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1095,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-01",
+      "operator": "Eagle Liner",
+      "dep": "13:00",
+      "arr": "06:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1065,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "APMWC",
+      "dep": "18:00",
+      "arr": "13:55",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "Delta Coaches",
+      "dep": "16:10",
+      "arr": "08:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 980,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "Intercape Sleepliner",
+      "dep": "11:00",
+      "arr": "06:00",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1140,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "Big Sky",
+      "dep": "18:15",
+      "arr": "13:45",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "Delta Coaches",
+      "dep": "13:20",
+      "arr": "06:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1030,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "Greyhound",
+      "dep": "11:00",
+      "arr": "06:30",
+      "from": "Cape Town, 1 Old Marine Drive",
+      "to": "Park Station, 96 Rissik St.",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-02",
+      "operator": "Intercity Xpress",
+      "dep": "13:30",
+      "arr": "07:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1095,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-03",
+      "operator": "APMWC",
+      "dep": "18:00",
+      "arr": "13:55",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-03",
+      "operator": "Delta Coaches",
+      "dep": "16:10",
+      "arr": "08:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 980,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-03",
+      "operator": "Intercape Sleepliner",
+      "dep": "11:00",
+      "arr": "06:00",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1140,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-03",
+      "operator": "Big Sky",
+      "dep": "18:15",
+      "arr": "13:45",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-03",
+      "operator": "Delta Coaches",
+      "dep": "13:20",
+      "arr": "06:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1030,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-03",
+      "operator": "Greyhound",
+      "dep": "11:00",
+      "arr": "06:30",
+      "from": "Cape Town, 1 Old Marine Drive",
+      "to": "Park Station, 96 Rissik St.",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-03",
+      "operator": "Intercity Xpress",
+      "dep": "13:30",
+      "arr": "07:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1095,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Delta Coaches",
+      "dep": "18:00",
+      "arr": "11:45",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1065,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Delta Coaches",
+      "dep": "16:10",
+      "arr": "08:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 980,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Intercape Sleepliner",
+      "dep": "11:00",
+      "arr": "06:00",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1140,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Big Sky",
+      "dep": "18:15",
+      "arr": "13:45",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Delta Coaches",
+      "dep": "13:20",
+      "arr": "06:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1030,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Greyhound",
+      "dep": "11:00",
+      "arr": "06:30",
+      "from": "Cape Town, 1 Old Marine Drive",
+      "to": "Park Station, 96 Rissik St.",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-04",
+      "operator": "Intercity Xpress",
+      "dep": "13:30",
+      "arr": "07:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1095,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Delta Coaches",
+      "dep": "16:10",
+      "arr": "08:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 980,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Intercape Sleepliner",
+      "dep": "11:00",
+      "arr": "06:00",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1140,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Big Sky",
+      "dep": "18:15",
+      "arr": "13:45",
+      "from": "Bellville - Intercape Office, 8 Mabel Street (turnoff from Durban Road)",
+      "to": "Intercape Office, C/O Rissik and Wolmarans Street (Johannesburg Station)",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Delta Coaches",
+      "dep": "13:20",
+      "arr": "06:30",
+      "from": "Train Station, 1 Old Marine Dr.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1030,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Greyhound",
+      "dep": "11:00",
+      "arr": "06:30",
+      "from": "Cape Town, 1 Old Marine Drive",
+      "to": "Park Station, 96 Rissik St.",
+      "duration": 1170,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Intercity Xpress",
+      "dep": "13:30",
+      "arr": "07:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1095,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+      "area": "za",
+      "a": "k3vngp",
+      "b": "ke7fyn",
+      "countries": [
+        "ZA"
+      ],
+      "tz": "Africa/Johannesburg",
+      "arrivalTz": "Africa/Johannesburg",
+      "date": "2027-01-05",
+      "operator": "Eagle Liner",
+      "dep": "13:00",
+      "arr": "06:45",
+      "from": "Bellville - 8 Mabel St.",
+      "to": "Johannesburg (Park Station)",
+      "duration": 1065,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Autobuses Emperador",
+      "dep": "22:30",
+      "arr": "07:30",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Trans Omar",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Panasur",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Cruz del Norte",
+      "dep": "20:30",
+      "arr": "05:30",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Trans Titicaca",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Cisne Bus Uyuni",
+      "dep": "21:15",
+      "arr": "06:15",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-02",
+      "operator": "Trans Omar",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-02",
+      "operator": "Panasur",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-02",
+      "operator": "Cruz del Norte",
+      "dep": "20:30",
+      "arr": "05:30",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-02",
+      "operator": "Trans Titicaca",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-02",
+      "operator": "Autobuses Emperador",
+      "dep": "22:30",
+      "arr": "07:30",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-02",
+      "operator": "Cisne Bus Uyuni",
+      "dep": "21:15",
+      "arr": "06:15",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-03",
+      "operator": "Trans Omar",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-03",
+      "operator": "Panasur",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-03",
+      "operator": "Cruz del Norte",
+      "dep": "20:30",
+      "arr": "05:30",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-03",
+      "operator": "Trans Titicaca",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-03",
+      "operator": "Autobuses Emperador",
+      "dep": "22:30",
+      "arr": "07:30",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-03",
+      "operator": "Cisne Bus Uyuni",
+      "dep": "21:15",
+      "arr": "06:15",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-03",
+      "operator": "Todo Turismo",
+      "dep": "21:00",
+      "arr": "07:00",
+      "from": "Todo Turismo office - La Paz",
+      "to": "Todo Turismo office S.R.L.",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-04",
+      "operator": "Trans Omar",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-04",
+      "operator": "Panasur",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-04",
+      "operator": "Cruz del Norte",
+      "dep": "20:30",
+      "arr": "05:30",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-04",
+      "operator": "Trans Titicaca",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal De Buses La Paz",
+      "to": "Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-04",
+      "operator": "Autobuses Emperador",
+      "dep": "22:30",
+      "arr": "07:30",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+      "area": "bo",
+      "a": "6mpd1k",
+      "b": "6s27x7",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2027-01-04",
+      "operator": "Cisne Bus Uyuni",
+      "dep": "21:15",
+      "arr": "06:15",
+      "from": "Terminal De Buses La Paz",
+      "to": "Terminal Terrestre Uyuni",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+      "area": "bo",
+      "a": "6s27x7",
+      "b": "6mpd1k",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Autobuses Emperador",
+      "dep": "22:30",
+      "arr": "07:30",
+      "from": "Terminal Terrestre Uyuni",
+      "to": "Terminal De Buses La Paz",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+      "area": "bo",
+      "a": "6s27x7",
+      "b": "6mpd1k",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Trans Omar",
+      "dep": "21:30",
+      "arr": "06:30",
+      "from": "Terminal Terrestre Uyuni",
+      "to": "Terminal De Buses La Paz",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+      "area": "bo",
+      "a": "6s27x7",
+      "b": "6mpd1k",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Panasur",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal Terrestre Uyuni",
+      "to": "Terminal De Buses La Paz",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+      "area": "bo",
+      "a": "6s27x7",
+      "b": "6mpd1k",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Cruz del Norte",
+      "dep": "22:30",
+      "arr": "07:30",
+      "from": "Terminal Terrestre Uyuni",
+      "to": "Terminal De Buses La Paz",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+      "area": "bo",
+      "a": "6s27x7",
+      "b": "6mpd1k",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Trans Titicaca",
+      "dep": "21:00",
+      "arr": "06:00",
+      "from": "Terminal Terrestre Uyuni",
+      "to": "Terminal De Buses La Paz",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+      "area": "bo",
+      "a": "6s27x7",
+      "b": "6mpd1k",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Cisne Bus Uyuni",
+      "dep": "21:15",
+      "arr": "06:15",
+      "from": "Terminal Terrestre Uyuni",
+      "to": "Terminal De Buses La Paz",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+      "area": "bo",
+      "a": "6s27x7",
+      "b": "6mpd1k",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Todo Turismo",
+      "dep": "21:00",
+      "arr": "07:00",
+      "from": "Todo Turismo office S.R.L.",
+      "to": "Todo Turismo office - La Paz",
+      "duration": 600,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+      "area": "bo",
+      "a": "6s27x7",
+      "b": "6mpd1k",
+      "countries": [
+        "BO"
+      ],
+      "tz": "America/La_Paz",
+      "arrivalTz": "America/La_Paz",
+      "date": "2026-12-30",
+      "operator": "Panasur",
+      "dep": "22:15",
+      "arr": "07:15",
+      "from": "Terminal Terrestre Uyuni",
+      "to": "Terminal De Buses La Paz",
+      "duration": 540,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-amman-aqaba/r/sv9tc1-sv2bh2",
+      "area": "jo",
+      "a": "sv9tc1",
+      "b": "sv2bh2",
+      "countries": [
+        "JO"
+      ],
+      "tz": "Asia/Amman",
+      "arrivalTz": "Asia/Amman",
+      "date": "2026-12-30",
+      "operator": "JETT",
+      "dep": "14:00",
+      "arr": "18:00",
+      "from": "Abdali - JETT Bus Station",
+      "to": "JETT Office - King Hussein St",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-amman-aqaba/r/sv9tc1-sv2bh2",
+      "area": "jo",
+      "a": "sv9tc1",
+      "b": "sv2bh2",
+      "countries": [
+        "JO"
+      ],
+      "tz": "Asia/Amman",
+      "arrivalTz": "Asia/Amman",
+      "date": "2026-12-30",
+      "operator": "JETT",
+      "dep": "15:00",
+      "arr": "19:00",
+      "from": "7th Circle - JETT Office",
+      "to": "JETT Office - King Hussein St",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-amman-aqaba/r/sv9tc1-sv2bh2",
+      "area": "jo",
+      "a": "sv9tc1",
+      "b": "sv2bh2",
+      "countries": [
+        "JO"
+      ],
+      "tz": "Asia/Amman",
+      "arrivalTz": "Asia/Amman",
+      "date": "2026-12-30",
+      "operator": "JETT",
+      "dep": "17:30",
+      "arr": "21:30",
+      "from": "7th Circle - JETT Office",
+      "to": "JETT Office - King Hussein St",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-amman-aqaba/r/sv9tc1-sv2bh2",
+      "area": "jo",
+      "a": "sv9tc1",
+      "b": "sv2bh2",
+      "countries": [
+        "JO"
+      ],
+      "tz": "Asia/Amman",
+      "arrivalTz": "Asia/Amman",
+      "date": "2026-12-30",
+      "operator": "JETT",
+      "dep": "18:00",
+      "arr": "22:00",
+      "from": "Abdali - JETT Bus Station",
+      "to": "JETT Office - King Hussein St",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-amman-aqaba/r/sv9tc1-sv2bh2",
+      "area": "jo",
+      "a": "sv9tc1",
+      "b": "sv2bh2",
+      "countries": [
+        "JO"
+      ],
+      "tz": "Asia/Amman",
+      "arrivalTz": "Asia/Amman",
+      "date": "2026-12-30",
+      "operator": "JETT",
+      "dep": "21:00",
+      "arr": "01:00",
+      "from": "7th Circle - JETT Office",
+      "to": "JETT Office - King Hussein St",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+      "area": "bg",
+      "a": "sx8dfu",
+      "b": "sxevg7",
+      "countries": [
+        "BG"
+      ],
+      "tz": "Europe/Sofia",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Union Ivkoni",
+      "dep": "00:30",
+      "arr": "07:00",
+      "from": "Sofia Central Bus Station",
+      "to": "Varna Central Bus Station",
+      "duration": 390,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+      "area": "bg",
+      "a": "sx8dfu",
+      "b": "sxevg7",
+      "countries": [
+        "BG"
+      ],
+      "tz": "Europe/Sofia",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Biomet",
+      "dep": "16:00",
+      "arr": "22:15",
+      "from": "Sofia Central Bus Station",
+      "to": "Varna Central Bus Station",
+      "duration": 375,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+      "area": "bg",
+      "a": "sx8dfu",
+      "b": "sxevg7",
+      "countries": [
+        "BG"
+      ],
+      "tz": "Europe/Sofia",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Union Ivkoni",
+      "dep": "06:30",
+      "arr": "13:30",
+      "from": "Sofia Central Bus Station",
+      "to": "Varna Central Bus Station",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+      "area": "bg",
+      "a": "sx8dfu",
+      "b": "sxevg7",
+      "countries": [
+        "BG"
+      ],
+      "tz": "Europe/Sofia",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Grup Plus",
+      "dep": "15:30",
+      "arr": "22:15",
+      "from": "Sofia Central Bus Station",
+      "to": "Varna Central Bus Station",
+      "duration": 405,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+      "area": "bg",
+      "a": "sx8dfu",
+      "b": "sxevg7",
+      "countries": [
+        "BG"
+      ],
+      "tz": "Europe/Sofia",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Biomet",
+      "dep": "17:00",
+      "arr": "23:15",
+      "from": "Sofia Central Bus Station",
+      "to": "Varna Central Bus Station",
+      "duration": 375,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+      "area": "bg",
+      "a": "sx8dfu",
+      "b": "sxevg7",
+      "countries": [
+        "BG"
+      ],
+      "tz": "Europe/Sofia",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Union Ivkoni",
+      "dep": "09:30",
+      "arr": "16:40",
+      "from": "Sofia Central Bus Station",
+      "to": "Varna Central Bus Station",
+      "duration": 430,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+      "area": "bg",
+      "a": "sx8dfu",
+      "b": "sxevg7",
+      "countries": [
+        "BG"
+      ],
+      "tz": "Europe/Sofia",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Grup Plus",
+      "dep": "19:30",
+      "arr": "02:00",
+      "from": "Sofia Central Bus Station",
+      "to": "Varna Central Bus Station",
+      "duration": 390,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+      "area": "bg",
+      "a": "sx8dfu",
+      "b": "sxevg7",
+      "countries": [
+        "BG"
+      ],
+      "tz": "Europe/Sofia",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Biomet",
+      "dep": "22:30",
+      "arr": "05:05",
+      "from": "Sofia Central Bus Station",
+      "to": "Varna Central Bus Station",
+      "duration": 395,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-30",
+      "operator": "Citybus Georgia",
+      "dep": "16:00",
+      "arr": "21:55",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 355,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "16:00",
+      "arr": "21:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 300,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "13:30",
+      "arr": "19:30",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-30",
+      "operator": "Citybus Georgia",
+      "dep": "18:00",
+      "arr": "23:30",
+      "from": "Okriba Bus Station, 151 Akakia Tsereteli str., Platform 5, Tbilisi",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "15:00",
+      "arr": "20:45",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 345,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-30",
+      "operator": "Citybus Georgia",
+      "dep": "23:55",
+      "arr": "05:35",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 340,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-30",
+      "operator": "Metro Turizm",
+      "dep": "17:00",
+      "arr": "23:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-31",
+      "operator": "Metro Turizm",
+      "dep": "05:00",
+      "arr": "10:45",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 345,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2026-12-31",
+      "operator": "Metro Turizm",
+      "dep": "09:00",
+      "arr": "15:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-01",
+      "operator": "Metro Turizm",
+      "dep": "09:00",
+      "arr": "15:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-01",
+      "operator": "Citybus Georgia",
+      "dep": "16:00",
+      "arr": "21:55",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 355,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-01",
+      "operator": "Metro Turizm",
+      "dep": "10:30",
+      "arr": "16:30",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-01",
+      "operator": "Citybus Georgia",
+      "dep": "18:00",
+      "arr": "23:30",
+      "from": "Okriba Bus Station, 151 Akakia Tsereteli str., Platform 5, Tbilisi",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-03",
+      "operator": "Citybus Georgia",
+      "dep": "09:00",
+      "arr": "15:00",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-03",
+      "operator": "Metro Turizm",
+      "dep": "12:00",
+      "arr": "17:30",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-03",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "07:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-03",
+      "operator": "Citybus Georgia",
+      "dep": "16:00",
+      "arr": "21:55",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 355,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-03",
+      "operator": "Metro Turizm",
+      "dep": "05:00",
+      "arr": "10:45",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 345,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-03",
+      "operator": "Citybus Georgia",
+      "dep": "18:00",
+      "arr": "23:30",
+      "from": "Okriba Bus Station, 151 Akakia Tsereteli str., Platform 5, Tbilisi",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-03",
+      "operator": "Metro Turizm",
+      "dep": "08:00",
+      "arr": "14:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-03",
+      "operator": "Citybus Georgia",
+      "dep": "23:55",
+      "arr": "05:35",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 340,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-04",
+      "operator": "Citybus Georgia",
+      "dep": "09:00",
+      "arr": "15:00",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-04",
+      "operator": "Metro Turizm",
+      "dep": "12:00",
+      "arr": "17:30",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-04",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "07:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-04",
+      "operator": "Citybus Georgia",
+      "dep": "16:00",
+      "arr": "21:55",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 355,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-04",
+      "operator": "Metro Turizm",
+      "dep": "05:00",
+      "arr": "10:45",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 345,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-04",
+      "operator": "Citybus Georgia",
+      "dep": "18:00",
+      "arr": "23:30",
+      "from": "Okriba Bus Station, 151 Akakia Tsereteli str., Platform 5, Tbilisi",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-04",
+      "operator": "Metro Turizm",
+      "dep": "09:00",
+      "arr": "15:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-04",
+      "operator": "Citybus Georgia",
+      "dep": "23:55",
+      "arr": "05:35",
+      "from": "CENTRAL BUS STATION",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 340,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-05",
+      "operator": "Metro Turizm",
+      "dep": "01:00",
+      "arr": "07:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-05",
+      "operator": "Metro Turizm",
+      "dep": "12:00",
+      "arr": "17:30",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-05",
+      "operator": "Metro Turizm",
+      "dep": "05:00",
+      "arr": "10:45",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 345,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-05",
+      "operator": "City Bus Georgia",
+      "dep": "18:00",
+      "arr": "23:30",
+      "from": "Okriba Bus Station, 151 Akakia Tsereteli str., Platform 5, Tbilisi",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 330,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-05",
+      "operator": "Metro Turizm",
+      "dep": "08:00",
+      "arr": "14:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-05",
+      "operator": "City Bus Georgia",
+      "dep": "09:00",
+      "arr": "15:00",
+      "from": "Tbilisi Ortachala Bus Station",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-05",
+      "operator": "Metro Turizm",
+      "dep": "09:00",
+      "arr": "15:00",
+      "from": "Tblisi Central Bus Station",
+      "to": "Batum (Gürcistan)",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tbilisi-batumi/r/szrv73-szmsgv",
+      "area": "ge",
+      "a": "szrv73",
+      "b": "szmsgv",
+      "countries": [
+        "GE"
+      ],
+      "tz": "Asia/Tbilisi",
+      "arrivalTz": "Asia/Tbilisi",
+      "date": "2027-01-05",
+      "operator": "City Bus Georgia",
+      "dep": "16:00",
+      "arr": "21:55",
+      "from": "Tbilisi Ortachala Bus Station",
+      "to": "Bus station (bus terminal Metro), Batumi",
+      "duration": 355,
       "kind": "bus",
       "seen": "2026-12-30"
     }

@@ -1580,5 +1580,93 @@
     ],
     "tz": "Asia/Tbilisi",
     "arrivalTz": "Asia/Tbilisi"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-ankara-istanbul-europe/r/sxp75e-sxk96f",
+    "area": "tr",
+    "a": "sxp75e",
+    "b": "sxk96f",
+    "countries": [
+      "TR"
+    ],
+    "tz": "Europe/Istanbul",
+    "arrivalTz": "Europe/Istanbul"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-lisbon-porto/r/eycs20-ez3fh5",
+    "area": "pt",
+    "a": "eycs20",
+    "b": "ez3fh5",
+    "countries": [
+      "PT"
+    ],
+    "tz": "Europe/Lisbon",
+    "arrivalTz": "Europe/Lisbon"
+  },
+  {
+    "url": "https://www.busbud.com/en-gb/bus-porto-lisbon/r/ez3fh5-eycs20",
+    "area": "pt",
+    "a": "ez3fh5",
+    "b": "eycs20",
+    "countries": [
+      "PT"
+    ],
+    "tz": "Europe/Lisbon",
+    "arrivalTz": "Europe/Lisbon"
+  },
+  {
+    "url": "https://www.busbud.com/en-za/bus-cape-town-johannesburg/r/k3vngp-ke7fyn",
+    "area": "za",
+    "a": "k3vngp",
+    "b": "ke7fyn",
+    "countries": [
+      "ZA"
+    ],
+    "tz": "Africa/Johannesburg",
+    "arrivalTz": "Africa/Johannesburg"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-la-paz-uyuni/r/6mpd1k-6s27x7",
+    "area": "bo",
+    "a": "6mpd1k",
+    "b": "6s27x7",
+    "countries": [
+      "BO"
+    ],
+    "tz": "America/La_Paz",
+    "arrivalTz": "America/La_Paz"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-uyuni-la-paz/r/6s27x7-6mpd1k",
+    "area": "bo",
+    "a": "6s27x7",
+    "b": "6mpd1k",
+    "countries": [
+      "BO"
+    ],
+    "tz": "America/La_Paz",
+    "arrivalTz": "America/La_Paz"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-aqaba-amman/r/sv2bh2-sv9tc1",
+    "area": "jo",
+    "a": "sv2bh2",
+    "b": "sv9tc1",
+    "countries": [
+      "JO"
+    ],
+    "tz": "Asia/Amman",
+    "arrivalTz": "Asia/Amman"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-sofia-varna/r/sx8dfu-sxevg7",
+    "area": "bg",
+    "a": "sx8dfu",
+    "b": "sxevg7",
+    "countries": [
+      "BG"
+    ],
+    "tz": "Europe/Sofia",
+    "arrivalTz": "Europe/Sofia"
   }
 ]
