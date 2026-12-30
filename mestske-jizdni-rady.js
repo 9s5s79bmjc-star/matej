@@ -36,7 +36,9 @@ async function get(name){
  if(name==='index.json'){
   const [national,supp]=await Promise.all([getJSON('./italie-data/index.json'),getJSON('./mestske-data/index.json').catch(()=>({updated:'pending',feeds:[]}))]);
   const city=window.CITY.key,feeds=(supp.feeds||[]).filter(f=>f.city===city);
-  if(city==='bologna'&&!feeds.some(f=>f.id==='city-oebb'&&f.status==='ok'))feeds.push({id:'city-nightjet-seed',name:'ÖBB Nightjet · standardní JŘ (TrainVenture, CC BY 4.0; kontrolní výřez)',provider:'ÖBB Nightjet',status:'ok',bounds:[41.9,11.3,48.3,16.5],bytes:4000,active_through:'2027-01-03'});
+  // Do not display the standard Nightjet seed alongside a fresh dated feed: coupled train portions share the same physical train through Bologna.
+  const cityToday=clock('Europe/Rome').d;
+  if(city==='bologna'&&!feeds.some(f=>['city-oebb','city-delfi-rail'].includes(f.id)&&f.status==='ok'&&f.active_dates?.includes(cityToday)))feeds.push({id:'city-nightjet-seed',name:'ÖBB Nightjet · standardní JŘ (TrainVenture, CC BY 4.0; kontrolní výřez)',provider:'ÖBB Nightjet',status:'ok',bounds:[41.9,11.3,48.3,16.5],bytes:4000,active_through:'2027-01-03'});
   if(city==='monaco'&&!feeds.some(f=>f.id==='city-sncf'&&f.status==='ok'))feeds.push({id:'city-sncf-cache',name:'SNCF Voyageurs (francouzský import)',provider:'SNCF',status:'ok',bounds:[43.5,6.8,44.1,8.2],bytes:1782355,active_through:'2027-06-25'});
   const el=document.getElementById('coverage');if(el)el.textContent=feeds.filter(f=>f.status==='ok').length+' doplňkových zdrojů · '+(feeds.some(f=>f.status!=='ok')?'další zdroje čekají / nedostupné':'úplnost není zaručena');
   // Prefer official fresh regional feeds over corresponding mirrors.
