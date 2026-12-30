@@ -298,6 +298,14 @@ SOURCES = [
     "pisa"
   ],
   [
+    "city-delfi-rail",
+    "DELFI e.V. / gtfs.de – mezinárodní dálkové vlaky (výřez Bologna, upravený GTFS, CC BY 4.0)",
+    "https://download.gtfs.de/germany/fv_free/latest.zip",
+    "https://www.gtfs.de/en/feeds/de_fv/",
+    "https://creativecommons.org/licenses/by/4.0/",
+    "bologna"
+  ],
+  [
     "city-oebb",
     "Mobilitätsverbünde Österreich OG – ÖBB/EC/NJ (data.mobilitaetsverbuende.at)",
     "https://gtfs-source-feeds.transit.land/at-mvo-66.zip",
@@ -313,6 +321,7 @@ def task(row):
     f=dict(id=fid,name=name,provider=name,url=url,info=info,license=license,city=city,areas=AREAS[city])
     # The French NAP download path redirects to the current resource; use the established beta host as fallback.
     candidates=[url]
+    if fid=='city-delfi-rail':candidates.append('https://files.mobilitydatabase.org/mdb-768/latest.zip')
     if fid=='city-pisa-urban':candidates.append('https://files.mobilitydatabase.org/tld-6970/latest.zip')
     if fid=='city-pisa-extra':candidates.append('https://files.mobilitydatabase.org/tld-6967/latest.zip')
     if 'transport.data.gouv.fr/resources/' in url:candidates.append(url.replace('transport.data.gouv.fr','transport.beta.gouv.fr'))
