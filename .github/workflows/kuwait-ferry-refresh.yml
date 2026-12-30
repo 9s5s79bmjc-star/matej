@@ -1,0 +1,52 @@
+name: Refresh Kuwait official ferry timetables
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/refresh_kuwait_ferries.py'
+      - '.github/workflows/kuwait-ferry-refresh.yml'
+  schedule:
+    - cron: '12 2,10,18 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: kuwait-ferry-schedules
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            radary-2027/kuvajt/joan-ferries.json
+            scripts/refresh_kuwait_ferries.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m py_compile scripts/refresh_kuwait_ferries.py
+      - name: Validate parser and refresh public schedules
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0, "scripts")
+          from refresh_kuwait_ferries import parse
+          html = "<table><tr><td>Wed 30/12/2026</td><td>13:30</td><td>15:00</td><td>17:00</td><td>18:30</td><td>Scheduled</td></tr><tr><td>Thu 31/12/2026</td><td>13:45</td><td>15:15</td><td>16:15</td><td>17:45</td><td>Scheduled No return Trip</td></tr><tr><td>Wed 02/12/2026</td><td>Cancelled</td></tr></table>"
+          records = parse(html, "2026-12")
+          assert len(records) == 3 and records[-1]["direction"] == "outbound"
+          assert parse("<p>The timetable for January 2027 has not been published yet.</p>", "2027-01") is None
+          PY
+          python3 scripts/refresh_kuwait_ferries.py
+      - name: Save dated verified records
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- radary-2027/kuvajt/joan-ferries.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh verified Kuwait ferry schedule"
+          for attempt in 1 2 3 4 5 6; do
+            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then exit 0; fi
+            if test -d .git/rebase-merge || test -d .git/rebase-apply; then git rebase --abort; exit 1; fi
+            sleep $((attempt * 3))
+          done
+          exit 1
