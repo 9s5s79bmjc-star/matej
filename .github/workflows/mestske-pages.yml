@@ -47,6 +47,11 @@ jobs:
               if "mestske-jizdni-rady.js" not in page or ('"key":"'+city+'"') not in page:
                   raise RuntimeError("Unexpected public page: "+city)
           feeds=[f for f in catalog["feeds"] if f.get("city") in cities and f.get("status")=="ok"]
+          def decode_mask(value):
+              # Feed masks may be JSON integers, decimal strings, or hexadecimal strings.
+              if isinstance(value,str) and value.lower().startswith('0x'):
+                  return int(value,16)
+              return int(value)
           def check(f):
               ident=f["id"]
               if not re.fullmatch(r"city-[a-z0-9-]+",ident): raise ValueError("Invalid feed ID")
@@ -56,7 +61,7 @@ jobs:
               n=0
               if today in j["dates"]:
                   bit=1<<j["dates"].index(today)
-                  n=sum(1 for row in j["departures"] if len(row)>2 and int(row[2])&bit)
+                  n=sum(1 for row in j["departures"] if len(row)>2 and decode_mask(row[2])&bit)
               if today in f.get("active_dates",[]) and n==0:
                   raise ValueError("Catalog promises service today but no dated record: "+ident)
               return f["city"],ident,n
