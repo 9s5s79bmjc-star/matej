@@ -47,6 +47,7 @@ def parse(raw,today):
     cutoff=today-dt.timedelta(days=1)
     for row in reader:
         scanned+=1
+        if scanned<=3: print('SOURCE EXAMPLE',json.dumps(row,ensure_ascii=False),flush=True)
         try:
             v={k:str(row.get(h) or "").strip() for k,h in keys.items()}
             a,b=date(v["start"]),date(v["end"]);minute=time(v["time"])
