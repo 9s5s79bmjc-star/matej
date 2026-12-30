@@ -35,7 +35,10 @@ async function get(name){
  if(name==='city-sncf-cache.json')return cachedSNCF();
  if(name==='index.json'){
   const [national,supp]=await Promise.all([getJSON('./italie-data/index.json'),getJSON('./mestske-data/index.json').catch(()=>({updated:'pending',feeds:[]}))]);
-  const city=window.CITY.key,feeds=(supp.feeds||[]).filter(f=>f.city===city);
+  const city=window.CITY.key,cityDate=clock('Europe/Rome').d;
+  // STA republishes the same Bologna/Brenner regional services already provided by Trenitalia. Keep it as a fallback on days with no primary rail coverage.
+  const primaryRailAvailable=(national.feeds||[]).some(f=>['it-trenitalia','mdb-3718'].includes(f.id)&&f.status==='ok'&&f.active_dates?.includes(cityDate));
+  const feeds=(supp.feeds||[]).filter(f=>f.city===city&&!(f.id==='city-sta-rail'&&primaryRailAvailable));
   // Do not display the standard Nightjet seed alongside a fresh dated feed: coupled train portions share the same physical train through Bologna.
   const cityToday=clock('Europe/Rome').d;
   if(city==='bologna'&&!feeds.some(f=>['city-oebb','city-delfi-rail'].includes(f.id)&&f.status==='ok'&&f.active_dates?.includes(cityToday)))feeds.push({id:'city-nightjet-seed',name:'ÖBB Nightjet · standardní JŘ (TrainVenture, CC BY 4.0; kontrolní výřez)',provider:'ÖBB Nightjet',status:'ok',bounds:[41.9,11.3,48.3,16.5],bytes:4000,active_through:'2027-01-03'});
