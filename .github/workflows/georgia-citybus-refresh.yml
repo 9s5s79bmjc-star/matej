@@ -1,0 +1,45 @@
+name: Refresh Georgia verified CityBus coach schedules
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/refresh_georgia_citybus.py'
+      - '.github/workflows/georgia-citybus-refresh.yml'
+  schedule:
+    - cron: '15 20 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: georgia-citybus
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            nove-radary/ge/citybus-coaches.json
+            nove-radary/legacy-coverage.json
+            scripts/refresh_georgia_citybus.py
+          sparse-checkout-cone-mode: false
+      - run: python3 -m py_compile scripts/refresh_georgia_citybus.py
+      - run: python3 scripts/refresh_georgia_citybus.py
+      - name: Save and publish data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- nove-radary/ge/citybus-coaches.json nove-radary/legacy-coverage.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh verified CityBus Georgia coach schedules"
+          for i in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            sleep 3
+          done
+          exit 1
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
