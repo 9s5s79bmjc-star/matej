@@ -1,5 +1,6 @@
 """Fetch only official open GTFS with validation, retain last known valid cache on failure."""
-import io, re, pathlib, urllib.request, urllib.parse, zipfile, shutil
+import io, re, pathlib, urllib.request, urllib.parse, zipfile, shutil, csv, datetime
+from zoneinfo import ZoneInfo
 P=pathlib.Path("public-extra-gtfs")
 P.mkdir(exist_ok=True)
 feeds={
@@ -21,10 +22,31 @@ feeds={
   "brazil-artesp.zip": [
     "https://dadosabertos.artesp.sp.gov.br/dataset/92e8bb31-df66-4700-ad9a-42a48f04fb7f/resource/4c0f3a81-b587-4ead-ab10-4584c02614e0/download/artesp_gtfs.zip"
   ],
+  "brazil-curitiba.zip": [
+    "https://github.com/benaytms/urbs-gtfs/releases/download/latest/gtfs_curitiba.zip"
+  ],
+  "brazil-rio.zip": [
+    "https://dados.mobilidade.rio/gtfs/schedule"
+  ],
   "uruguay-metropolitan.zip": [
     "https://catalogodatos.gub.uy/dataset/1d50ccf7-121d-48a7-951e-28a02858d24e/resource/9f44b654-751a-42a4-a481-af91b7c9a2e4/download/gtfs_20260921.zip"
   ]
 }
+def has_current_service(z,names):
+    today=datetime.datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    def rows(name):
+        if name in names:
+            with z.open(names[name]) as f:
+                yield from csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
+    active=set()
+    for row in rows("calendar.txt"):
+        if row.get("start_date","")<=today.strftime("%Y%m%d")<=row.get("end_date","") and row.get(today.strftime("%A").lower())=="1":
+            active.add(row.get("service_id"))
+    for row in rows("calendar_dates.txt"):
+        if row.get("date")==today.strftime("%Y%m%d"):
+            if row.get("exception_type")=="1":active.add(row.get("service_id"))
+            elif row.get("exception_type")=="2":active.discard(row.get("service_id"))
+    return any(row.get("service_id") in active for row in rows("trips.txt"))
 def fetch(url,cap):
     req=urllib.request.Request(url,headers={"User-Agent":"PublicTransitRadar/1.0 (public dataset reader)"})
     with urllib.request.urlopen(req,timeout=60) as r:
@@ -53,6 +75,7 @@ for filename,urls in feeds.items():
                 if not {"calendar.txt","calendar_dates.txt"} & names.keys():raise ValueError("missing dates")
                 if sum(i.file_size for i in z.infolist())>650_000_000:raise ValueError("uncompressed feed too large")
                 if any(z.getinfo(names[n]).file_size<10 for n in ("stops.txt","routes.txt","trips.txt","stop_times.txt")):raise ValueError("empty feed")
+                if filename in {"brazil-curitiba.zip","brazil-rio.zip"} and not has_current_service(z,names):raise ValueError("no valid service on current local date")
             if len(data)>85_000_000:raise ValueError("cache exceeds limit")
             path=P/filename
             if not path.exists() or path.read_bytes()!=data:path.write_bytes(data)
