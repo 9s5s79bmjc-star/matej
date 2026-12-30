@@ -634,5 +634,64 @@
       "note": "Rozpis 52 odjezdů linky 10 a 112 odjezdů linky 16 ověřen 30.12.2026. Další dny zatím neověřeny. Linka 16: https://moovitapp.com/index/en/public_transit-time-16-%E1%83%91%E1%83%90%E1%83%97%E1%83%A3%E1%83%9B%E1%83%98_Batumi-5777-1424948-7284460-3875796-0",
       "detailNote": "Odhad podle JŘ, nikoli GPS. Pouze tři doložené zastávky na variantu; polohy některých zastávek přibližné."
     }
+  ],
+  "tw": [
+    {
+      "id": "moovit-orange13-dec31",
+      "name": "Han Cheng Bus Orange 13 – oba směry",
+      "info": "https://moovitapp.com/index/en/public_transit-time-%E6%A9%9813_%E8%87%BA%E5%8D%97%E8%BD%89%E9%81%8B%E7%AB%99%E2%86%92%E9%BA%BB%E8%B1%86%E8%BD%89%E9%81%8B%E7%AB%99-Taipei-3843-3792911-345621895-10708900-0",
+      "license": "Jednotlivé zveřejněné jízdní časy, zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-27",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "trips": 42,
+      "today": 42,
+      "march31": 0,
+      "file": "moovit-orange13-dec31.json",
+      "format": "json",
+      "snapshot": true,
+      "interpolate": true,
+      "note": "21 jízd tam a 21 zpět; zveřejněný denní/pracovní rozpis pro kontrolní čtvrtek 31.12. Konec platnosti není doložen. Zpět: https://moovitapp.com/index/en/public_transit-time-orange_13_madou_transfer_station_%E2%86%92_tainan_transfer_station-Taipei-3843-3792911-345621896-10710166-0. Pouze zastávky s dohledanými souřadnicemi.",
+      "detailNote": "Plánované časy na vybraných zastávkách; přímkový odhad mezi nimi, souřadnice některých zastávek přibližné. Nejde o GPS ani údaj o zpoždění."
+    },
+    {
+      "id": "moovit-6670h-dec31",
+      "name": "Nantou Bus 6670H – oba směry",
+      "info": "https://moovitapp.com/index/en/public_transit-time-6670h-Taipei-3843-3792834-345620510-10709419-0",
+      "license": "Jednotlivé zveřejněné jízdní časy, zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-20",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "trips": 12,
+      "today": 12,
+      "march31": 0,
+      "file": "moovit-6670h-dec31.json",
+      "format": "json",
+      "snapshot": true,
+      "interpolate": true,
+      "note": "6 jízd tam a 6 zpět; zveřejněný denní/pracovní rozpis pro kontrolní čtvrtek 31.12. Konec platnosti není doložen. Zpět: https://moovitapp.com/index/en/public_transit-time-6670h-Taipei-3843-3792834-345620510-10708786-0. Pouze zastávky s dohledanými souřadnicemi.",
+      "detailNote": "Plánované časy na vybraných zastávkách; přímkový odhad mezi nimi, souřadnice některých zastávek přibližné. Nejde o GPS ani údaj o zpoždění."
+    },
+    {
+      "id": "moovit-154-dec31",
+      "name": "Taichung Bus 154 – oba směry",
+      "info": "https://moovitapp.com/index/en/public_transit-time-154-Taipei-3843-3792754-345619210-10713559-0",
+      "license": "Jednotlivé zveřejněné jízdní časy, zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-27",
+      "from": "2026-12-31",
+      "to": "2026-12-31",
+      "trips": 53,
+      "today": 53,
+      "march31": 0,
+      "file": "moovit-154-dec31.json",
+      "format": "json",
+      "snapshot": true,
+      "interpolate": true,
+      "note": "27 jízd tam a 26 zpět; zveřejněný denní/pracovní rozpis pro kontrolní čtvrtek 31.12. Konec platnosti není doložen. Zpět: https://moovitapp.com/index/en/public_transit-time-154-Taipei-3843-3792754-345619210-10708953-0. Pouze zastávky s dohledanými souřadnicemi.",
+      "detailNote": "Plánované časy na vybraných zastávkách; přímkový odhad mezi nimi, souřadnice některých zastávek přibližné. Nejde o GPS ani údaj o zpoždění."
+    }
   ]
 }
