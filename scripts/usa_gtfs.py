@@ -271,11 +271,75 @@ def convert_zip(f,z):
     active_dates=[d.isoformat() for i,d in enumerate(days) if active_mask & (1<<i)]
     return packed,dict(f,schema=3,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
 
+def alaska_published_winter(f):
+    """Official 2026/27 Alaska Railroad winter timetable; use only if GTFS fails.
+    https://www.alaskarailroad.com/ride-a-train/schedules
+    Stop locations: OpenStreetMap/USGS, Twin Bridges estimated by published mileposts.
+    Flagstop times can vary; all positions are timetable estimates, not GPS.
+    """
+    tz='America/Anchorage'
+    schedule='https://www.alaskarailroad.com/ride-a-train/schedules'
+    # name, latitude, longitude, northbound, southbound; times from operator.
+    stations=[
+        ('Anchorage',61.22167,-149.89047,'08:30','20:00'),
+        ('Wasilla',61.57861,-149.42228,'09:50','18:25'),
+        ('Talkeetna',62.3238,-150.1116,'11:25','16:50'),
+        ('Chase (flagstop)',62.45611,-150.11528,'11:40','16:25'),
+        ('Curry (flagstop)',62.61472,-150.01194,'12:10','16:00'),
+        ('Sherman (flagstop)',62.70330,-149.82195,'12:20','15:45'),
+        ('Gold Creek (flagstop)',62.75199,-149.70214,'12:35','15:30'),
+        ('Canyon (flagstop)',62.82139,-149.64444,'12:50','15:20'),
+        ('Twin Bridges (flagstop; approximate coordinates)',62.84085,-149.62715,'12:55','15:15'),
+        ('Chulitna (flagstop)',62.88708,-149.58608,'13:05','15:05'),
+        ('Hurricane (flagstop)',62.97765,-149.63971,'13:20','14:45'),
+        ('Denali',63.73058,-148.91342,'15:55','12:30'),
+        ('Healy',63.85740,-148.96666,'16:40','11:45'),
+        ('Nenana',64.56437,-149.09589,'18:25','10:10'),
+        ('Fairbanks',64.85130,-147.74090,'20:00','08:30')]
+    stops=[[name,lat,lon,'','arr-winter-'+str(i),tz] for i,(name,lat,lon,_,__) in enumerate(stations)]
+    operator='Alaska Railroad'
+    fares='https://www.alaskarailroad.com/ride-a-train/fares'
+    routes=[
+        ['Aurora Winter','Aurora Winter Train (flagstop times may vary)','rail',operator,'aurora-winter',tz,schedule,fares],
+        ['Hurricane Turn','Hurricane Turn – winter (flagstop times may vary)','rail',operator,'hurricane-winter',tz,schedule,fares]]
+    D=datetime.date.fromisoformat
+    first,last=D('2026-09-19'),D('2027-05-09')
+    north_extra={D(x) for x in ('2027-02-09','2027-02-16','2027-02-23','2027-02-25','2027-03-02','2027-03-04','2027-03-09','2027-03-11','2027-03-16','2027-03-18','2027-03-23','2027-03-25','2027-03-30')}
+    south_extra={d+datetime.timedelta(days=1) for d in north_extra}
+    hurricane_dates={D(x) for x in ('2026-10-01','2026-11-05','2026-12-03','2027-01-07','2027-02-04','2027-04-01','2027-05-06')}
+    predicates=[lambda d:first<=d<=last and (d.weekday()==5 or d in north_extra),
+                lambda d:first<=d<=last and (d.weekday()==6 or d in south_extra),
+                lambda d:d in hurricane_dates]
+    masks=[sum(1<<i for i,d in enumerate(days) if p(d)) for p in predicates]
+    patterns=[];departures=[]
+    def add(route,head,seq,mask,trip):
+        if not mask:return
+        start=secs(seq[0][1]+':00')
+        times=[(i,secs(a+':00')-start,secs(b+':00')-start) for i,a,b in seq]
+        if any(a>b or (i>0 and times[i-1][2]>a) for i,(_,a,b) in enumerate(times)):
+            raise ValueError('invalid published Alaska timetable')
+        ix=len(patterns)
+        patterns.append([route,head,times])
+        departures.append([ix,start,wire_mask(mask),trip,'',False])
+    add(0,'Fairbanks',[(i,x[3],x[3]) for i,x in enumerate(stations)],masks[0],'aurora-north')
+    add(0,'Anchorage',[(i,stations[i][4],stations[i][4]) for i in reversed(range(len(stations)))],masks[1],'aurora-south')
+    # One physical round trip: 85-minute scheduled layover at Hurricane.
+    add(1,'Hurricane – Anchorage',[(0,'08:30','08:30'),(1,'09:50','09:50'),(2,'11:25','11:25'),(10,'13:20','14:45'),(2,'16:45','16:45'),(1,'18:25','18:25'),(0,'20:00','20:00')],masks[2],'hurricane-roundtrip')
+    active_mask=masks[0]|masks[1]|masks[2]
+    if not departures:raise ValueError('published Alaska winter timetable has no remaining dates')
+    active_dates=[d.isoformat() for i,d in enumerate(days) if active_mask & (1<<i)]
+    data={'schema':3,'dates':[d.isoformat() for d in days],'tz':tz,'stops':stops,'routes':routes,'patterns':patterns,'departures':departures}
+    blob=gzip.compress(json.dumps(data,ensure_ascii=False,separators=(',',':')).encode(),compresslevel=5,mtime=0)
+    return blob,dict(f,url=schedule,source_type='official published timetable fallback',schema=3,bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)],stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
+
 def task(f):
     errors=[]
     for url in list(dict.fromkeys([f['url']]+f['alternates'])):
         try:return f,convert(dict(f,url=url)),None
         except Exception as e:errors.append(str(e));print(f['id'],str(e)[:120],flush=True)
+    if f['id']=='us-alaska-rail':
+        try:return f,alaska_published_winter(f),None
+        except Exception as e:errors.append(str(e))
     return f,None,' / '.join(errors)[:180]
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
