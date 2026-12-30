@@ -1,0 +1,237 @@
+{
+  "id": "coastal-dated-jan",
+  "name": "Sri Lanka Railways – Colombo Fort–Galle, lednový výřez",
+  "license": "Jednotlivé zveřejněné časy; zastávky původní GTFS Transit Seyone CC BY 4.0",
+  "url": "https://www.rome2rio.com/Train/Fort-Station/Galle-Sri-Lanka",
+  "built": "2026-12-30",
+  "note": "Pouze veřejně uvedené konkrétní dny, poloha mezi dvěma stanicemi je odhad. Nevztahuje se na výluku Kandy–Badulla; aktuální vypravení neověřeno.",
+  "sourceUrls": [
+    "https://www.rome2rio.com/Train/Fort-Station/Galle-Sri-Lanka",
+    "https://www.rome2rio.com/Train/Galle-Sri-Lanka/Colombo"
+  ],
+  "validFrom": "20270101",
+  "validTo": "20270104",
+  "skipped": 0,
+  "stops": [
+    {
+      "id": "ST_COLOMBO_FORT",
+      "n": "Colombo Fort",
+      "lat": 6.93386,
+      "lon": 79.85005
+    },
+    {
+      "id": "ST_GALLE",
+      "n": "Galle",
+      "lat": 6.03355,
+      "lon": 80.21428
+    }
+  ],
+  "routes": [
+    {
+      "id": "COASTAL-PUBLIC",
+      "short": "SLR",
+      "long": "Colombo Fort – Galle",
+      "mode": "train",
+      "agency": "Sri Lanka Railways"
+    }
+  ],
+  "services": {
+    "COAST0": {
+      "d": "0000000",
+      "s": "20270101",
+      "e": "20270103",
+      "add": [
+        "20270101",
+        "20270102",
+        "20270103"
+      ],
+      "rem": []
+    },
+    "COAST1": {
+      "d": "0000000",
+      "s": "20270101",
+      "e": "20270103",
+      "add": [
+        "20270101",
+        "20270102",
+        "20270103"
+      ],
+      "rem": []
+    },
+    "COAST2": {
+      "d": "0000000",
+      "s": "20270101",
+      "e": "20270103",
+      "add": [
+        "20270101",
+        "20270103"
+      ],
+      "rem": []
+    },
+    "COAST3": {
+      "d": "0000000",
+      "s": "20270101",
+      "e": "20270101",
+      "add": [
+        "20270101"
+      ],
+      "rem": []
+    },
+    "COAST4": {
+      "d": "0000000",
+      "s": "20270101",
+      "e": "20270104",
+      "add": [
+        "20270101",
+        "20270102",
+        "20270103",
+        "20270104"
+      ],
+      "rem": []
+    },
+    "COAST5": {
+      "d": "0000000",
+      "s": "20270101",
+      "e": "20270104",
+      "add": [
+        "20270101",
+        "20270102",
+        "20270103",
+        "20270104"
+      ],
+      "rem": []
+    },
+    "COAST6": {
+      "d": "0000000",
+      "s": "20270101",
+      "e": "20270104",
+      "add": [
+        "20270101",
+        "20270104"
+      ],
+      "rem": []
+    }
+  },
+  "trips": [
+    {
+      "id": "COAST0",
+      "r": 0,
+      "sv": "COAST0",
+      "h": "Galle",
+      "n": "",
+      "st": [
+        0,
+        24600,
+        24600,
+        0,
+        1,
+        33540,
+        33540,
+        1
+      ]
+    },
+    {
+      "id": "COAST1",
+      "r": 0,
+      "sv": "COAST1",
+      "h": "Galle",
+      "n": "",
+      "st": [
+        0,
+        52800,
+        52800,
+        0,
+        1,
+        59940,
+        59940,
+        1
+      ]
+    },
+    {
+      "id": "COAST2",
+      "r": 0,
+      "sv": "COAST2",
+      "h": "Galle",
+      "n": "",
+      "st": [
+        0,
+        60360,
+        60360,
+        0,
+        1,
+        67560,
+        67560,
+        1
+      ]
+    },
+    {
+      "id": "COAST3",
+      "r": 0,
+      "sv": "COAST3",
+      "h": "Galle",
+      "n": "",
+      "st": [
+        0,
+        65820,
+        65820,
+        0,
+        1,
+        75000,
+        75000,
+        1
+      ]
+    },
+    {
+      "id": "COAST4",
+      "r": 0,
+      "sv": "COAST4",
+      "h": "Colombo Fort",
+      "n": "",
+      "st": [
+        1,
+        29400,
+        29400,
+        0,
+        0,
+        38880,
+        38880,
+        1
+      ]
+    },
+    {
+      "id": "COAST5",
+      "r": 0,
+      "sv": "COAST5",
+      "h": "Colombo Fort",
+      "n": "",
+      "st": [
+        1,
+        56100,
+        56100,
+        0,
+        0,
+        65580,
+        65580,
+        1
+      ]
+    },
+    {
+      "id": "COAST6",
+      "r": 0,
+      "sv": "COAST6",
+      "h": "Colombo Fort",
+      "n": "",
+      "st": [
+        1,
+        21180,
+        21180,
+        0,
+        0,
+        29520,
+        29520,
+        1
+      ]
+    }
+  ],
+  "segs": {}
+}

@@ -60,6 +60,24 @@
       "snapshot": true,
       "note": "Další zdroje: https://www.rome2rio.com/Train/Astana-Station/Almaty a https://www.rome2rio.com/Train/Almaty/Astana-Nurly-Zhol-Station. Jen zveřejněné dny; čísla jednotlivých vlaků nebyla jednoznačně přiřazena.",
       "detailNote": "Konkrétní časy odjezdu a příjezdu; mezilehlé časy nejsou zahrnuty. Poloha je přímkový odhad, nikoli GPS."
+    },
+    {
+      "name": "KTZ – Almaty–Astana: lednové datované dálkové a noční vlaky",
+      "info": "https://www.rome2rio.com/Train/Almaty-2/Astana",
+      "license": "Jednotlivé zveřejněné jízdní časy, zdroje uvedeny.",
+      "status": "ok",
+      "published": "2026-12-30",
+      "format": "json",
+      "snapshot": true,
+      "note": "Další zdroje https://www.rome2rio.com/Train/Astana-Station/Almaty a https://www.rome2rio.com/Train/Almaty/Astana-Nurly-Zhol-Station. Jen lednové výřezy, nezopakováno mimo doložené dny.",
+      "detailNote": "Plánované časy z datovaného výřezu. Přímkový odhad mezi vybranými stanicemi, nikoli GPS. Dostupnost míst a skutečné vypravení neověřeny.",
+      "id": "ktz-almaty-astana-jan",
+      "file": "ktz-almaty-astana-jan.json",
+      "from": "2027-01-01",
+      "to": "2027-01-05",
+      "trips": 8,
+      "today": 0,
+      "march31": 0
     }
   ],
   "ru": [
@@ -113,6 +131,24 @@
       "file": "legacy-krasnoyarsk.json",
       "format": "json",
       "note": "Pouze vybrané linky s doloženým koncem 2026."
+    },
+    {
+      "name": "RŽD – Moskva–Petrohrad, výběr s konkrétními daty",
+      "info": "https://www.rome2rio.com/Train/Moscow/Saint-Petersburg",
+      "license": "Jednotlivé zveřejněné jízdní časy, zdroje uvedeny.",
+      "status": "ok",
+      "published": "2026-12-30",
+      "format": "json",
+      "snapshot": true,
+      "note": "Další zdroje https://www.rome2rio.com/Train/Saint-Petersburg/Moscow a https://www.rome2rio.com/Train/St-Petersburg-Glavny/Moscow. Pouze přímo zveřejněná data, nejde o kompletní rozpis. Čísla vlaků nebyla jednoznačně určena.",
+      "detailNote": "Plánované časy z datovaného výřezu. Přímkový odhad mezi vybranými stanicemi, nikoli GPS. Dostupnost míst a skutečné vypravení neověřeny.",
+      "id": "rzd-moscow-spb-dated-20261230",
+      "file": "rzd-moscow-spb-dated-20261230.json",
+      "from": "2026-12-30",
+      "to": "2027-01-05",
+      "trips": 10,
+      "today": 10,
+      "march31": 0
     }
   ],
   "ar": [
@@ -449,6 +485,24 @@
       "snapshot": true,
       "note": "Denní rozpis ověřen 30.12.2026; konec platnosti neznámý. Obrácený směr: https://moovitapp.com/index/en/public_transit-time-r704-Doha-5877-1497526-94695738-6440939-0",
       "detailNote": "Poloha dle JŘ, nikoli GPS. Stanice Al Gharafa: OpenStreetMap way 1320391643. Al Ruwais přibližná poloha obce."
+    },
+    {
+      "name": "Karwa R701 – denní rozpis, oba směry",
+      "info": "https://moovitapp.com/index/en/public_transit-time-r701-Doha-5877-1497526-94695761-6440967-0",
+      "license": "Jednotlivé zveřejněné jízdní časy, zdroje uvedeny.",
+      "status": "ok",
+      "published": "2026-12-30",
+      "format": "json",
+      "snapshot": true,
+      "note": "Zpět https://moovitapp.com/index/en/public_transit-time-r701-Doha-5877-1497526-94695761-6440968-0. Pravidelný rozpis, kontrolní den 30.12.2026. Další dny ověřuje workflow.",
+      "detailNote": "Jízdní časy koncových zastávek; souřadnice jen přibližné lokality, nikoli GPS.",
+      "id": "karwa-r701-daily",
+      "file": "karwa-r701-daily.json",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "trips": 51,
+      "today": 51,
+      "march31": 0
     }
   ],
   "az": [
