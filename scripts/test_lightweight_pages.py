@@ -1,6 +1,6 @@
 """Verify every unique public project URL in a staged site. No map-tile
 downloads. Verify that a real large data file is fetched from the repository."""
-import asyncio, json, os, sys, urllib.parse, urllib.request
+import asyncio, datetime, json, os, sys, urllib.parse, urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 from playwright.async_api import async_playwright
@@ -48,6 +48,25 @@ async def run():
             r=await probe.evaluate("""async url=>{let c=new AbortController(),t=setTimeout(()=>c.abort(),20000);try{const r=await fetch(url,{headers:{Range:'bytes=0-63'},signal:c.signal});const result={ok:r.ok,status:r.status,url:r.url};await r.body?.cancel();return result}finally{clearTimeout(t)}}""",address)
             print("REMOTE_DATA_PROBE",json.dumps(r),flush=True)
             assert r["ok"] and r["url"].startswith("https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/"),r
+        # Regression: all 16 previously reported missing resources must be fetched
+        # from their real source. The four hourly filenames rotate automatically.
+        required_paths=["chorvatsko-data/feed1.json","chorvatsko-data/feed2.json","chorvatsko-data/feed3.json","chorvatsko-data/feed4.json","chorvatsko-data/feed9.json","chorvatsko-data/feed12.json","thajsko-data/namtang-compact.zip","viden-data/vor.json.gz","viden-data/wienerlinien.json.gz","viden-data/idsbk-city.json.gz","viden-data/hu-bus.json.gz","flex-world/fr.json.gz"]
+        for directory in ["polsko-ukrajina-data","slovensko-data","nemecko-recko-data","turecko-svycarsko-data"]:
+            manifest=await probe.evaluate("""async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(25000),cache:'no-cache'});if(!r.ok)throw Error('Manifest HTTP '+r.status);return await r.json()}""",ROOT+directory+"/manifest.json")
+            hours=manifest["hours"]
+            now=datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d-%H")
+            keys=sorted(hours)
+            assert keys, f"No timetable snapshots in {directory}"
+            key=now if now in hours else max((k for k in keys if k<=now),default=keys[0])
+            required_paths.append(directory+"/"+hours[key])
+        async def check_data(path):
+            address=urllib.parse.urljoin(ROOT,urllib.parse.quote(path,safe="/"))
+            r=await probe.evaluate("""async url=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),35000);try{const r=await fetch(url,{headers:{Range:'bytes=0-63'},signal:c.signal});let sample=0;if(r.body){const reader=r.body.getReader();const part=await reader.read();sample=part.value?.length||0;await reader.cancel()}return {ok:r.ok,status:r.status,url:r.url,sample}}finally{clearTimeout(t)}}""",address)
+            print("REPAIRED_DATA_PROBE",path,json.dumps(r),flush=True)
+            assert r["ok"] and r["sample"]>0 and r["url"].startswith("https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/"),r
+        for i in range(0,len(required_paths),4):
+            await asyncio.gather(*(check_data(path) for path in required_paths[i:i+4]))
+        print("REPAIRED_DATA_PROBES_OK",len(required_paths),flush=True)
         await ctx.close()
         async def one(url):
             ctx=await new_context();page=await ctx.new_page()
