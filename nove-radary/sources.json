@@ -434,7 +434,7 @@
     ]
   },
   "ge": {
-    "title": "Gruzie – železniční radar",
+    "title": "Gruzie – dopravní radar",
     "center": [
       41.9,
       44.1
@@ -448,15 +448,32 @@
         "https://georailway.com/gtfs/georgian-railway.zip",
         "https://georailway.com/whats-new/",
         "Veřejně zveřejněný GTFS; atribuce Georgian Railway Map"
+      ],
+      [
+        "tbilisi",
+        "Tbilisi Transport Company / Transitous – autobusy, minibusy, metro a lanovky",
+        "https://api.transitous.org/gtfs/ge_tbilisi-transport-company.gtfs.zip",
+        "https://github.com/public-transport/transitous/blob/main/feeds/ge.json",
+        "Jízdní řády TTC; atribuce Tbilisi Transport Company a Transitous; licence podkladů není výslovně uvedena"
       ]
     ],
-    "note": "Komunitní železniční jízdní řád, mezinárodní vlaky v dostupném souboru; provoz dopravce je potřeba ověřit.",
+    "note": "Vlaky včetně dostupných mezistátních spojů a MHD Tbilisi. Poloha dle platných jízdních řádů, nikoli GPS.",
     "refs": [
       [
         "Tbilisi – katalog jízdních řádů",
         "https://sites.gtfs.zone/countries/ge/"
+      ],
+      [
+        "CityBus Georgia – dálkové jízdní řády",
+        "https://citybus.ge/en/"
       ]
-    ]
+    ],
+    "sourceOptions": {
+      "tbilisi": {
+        "windowDays": 14,
+        "maxTrips": 150000
+      }
+    }
   },
   "om": {
     "title": "Omán – dopravní radar",
