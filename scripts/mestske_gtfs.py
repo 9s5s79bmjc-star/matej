@@ -94,6 +94,7 @@ def convert_zip(f,z):
     for r in rows('routes.txt'):
         m=mode(r.get('route_type'))
         if not m:continue
+        if f['id']=='city-sta-rail' and m!='rail':continue
         # CAM publishes its harbour shuttle with the bus route type; BB is a boat.
         if f['id']=='city-cam' and r.get('route_short_name','').strip().upper()=='BB':m='ferry'
         rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider'])])
@@ -296,6 +297,14 @@ SOURCES = [
     "https://www.dati.toscana.it/dataset/rt-oraritb/resource/e2166dd2-5424-4dfe-82f8-486becd15bf2",
     "Regione Toscana OpenData",
     "pisa"
+  ],
+  [
+    "city-sta-rail",
+    "STA / südtirolmobil – železniční spoje přes Jižní Tyrolsko (výřez Bologna, CC0)",
+    "https://gtfs.api.opendatahub.com/v1/dataset/sta-time-tables/raw",
+    "https://www.transit.land/data/feeds/f-sta~altoadige",
+    "CC0-1.0",
+    "bologna"
   ],
   [
     "city-delfi-rail",
