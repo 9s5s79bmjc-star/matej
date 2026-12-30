@@ -22,7 +22,11 @@ class Portal(HTMLParser):
 async def run():
     p=Portal()
     with urllib.request.urlopen(ROOT+"presun-lovable.html",timeout=10) as r:p.feed(r.read().decode())
-    assert len(p.projects)==99 and sum(not row for row in p.projects)==2,f"Expected 99 historical projects including 2 retired taxi entries, found {len(p.projects)}"
+    # Historical project IDs are retained, but explicitly retired projects must have no active URL.
+    retired_ids={2,3,4,90,96,99}
+    assert len(p.projects)==99,f"Expected 99 historical projects, found {len(p.projects)}"
+    actual_retired={i for i,row in enumerate(p.projects,1) if not row}
+    assert actual_retired==retired_ids,f"Retired project mismatch: expected {retired_ids}, found {actual_retired}"
     urls=list(dict.fromkeys(u for row in p.projects for u in row))
     meta=json.loads(urllib.request.urlopen(ROOT+"_pages-build.json",timeout=10).read())
     print("CHECKING",len(urls),"unique URLs; build",meta["commit"],flush=True)
