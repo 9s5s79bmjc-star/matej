@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:57:10.042Z",
+  "updated": "2026-12-30T16:03:58.943Z",
   "rows": [
     {
       "date": "2026-12-30",
@@ -21275,6 +21275,1163 @@
       "from": "Terminal de Ómnibus",
       "to": "Terminal de Ómnibus de Ciudad del Este",
       "duration": 239,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "08:45",
+      "arr": "12:00",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "10:50",
+      "arr": "20:40",
+      "from": "Bucharest Henri Coanda Airport",
+      "to": "Autogara Sud",
+      "duration": 590,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "16:30",
+      "arr": "20:40",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 250,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "17:50",
+      "arr": "21:05",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "18:30",
+      "arr": "21:45",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "16:55",
+      "arr": "21:05",
+      "from": "Autogara Obor",
+      "to": "Autogara Sud",
+      "duration": 250,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "08:45",
+      "arr": "12:00",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "10:50",
+      "arr": "20:40",
+      "from": "Bucharest Henri Coanda Airport",
+      "to": "Autogara Sud",
+      "duration": 590,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-31",
+      "operator": "Flixbus",
+      "dep": "16:30",
+      "arr": "20:40",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 250,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "17:50",
+      "arr": "21:05",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "18:30",
+      "arr": "21:45",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2027-01-02",
+      "operator": "Flixbus",
+      "dep": "16:55",
+      "arr": "21:05",
+      "from": "Autogara Obor",
+      "to": "Autogara Sud",
+      "duration": 250,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "18:30",
+      "arr": "21:45",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "17:50",
+      "arr": "21:05",
+      "from": "Militari",
+      "to": "Autogara Sud",
+      "duration": 195,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "sxu7k4",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2027-01-03",
+      "operator": "Flixbus",
+      "dep": "16:55",
+      "arr": "21:05",
+      "from": "Autogara Obor",
+      "to": "Autogara Sud",
+      "duration": 250,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bucharest-timisoara/r/sxfsf0-u2ph70",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "u2ph70",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "21:15",
+      "arr": "07:00",
+      "from": "Militari",
+      "to": "Timișoara",
+      "duration": 585,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bucharest-timisoara/r/sxfsf0-u2ph70",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "u2ph70",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "10:30",
+      "arr": "19:00",
+      "from": "Militari",
+      "to": "Timișoara",
+      "duration": 510,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bucharest-timisoara/r/sxfsf0-u2ph70",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "u2ph70",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "09:00",
+      "arr": "19:10",
+      "from": "Militari",
+      "to": "Timișoara",
+      "duration": 610,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bucharest-timisoara/r/sxfsf0-u2ph70",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "u2ph70",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "11:45",
+      "arr": "21:05",
+      "from": "Militari",
+      "to": "Timișoara",
+      "duration": 560,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bucharest-timisoara/r/sxfsf0-u2ph70",
+      "area": "ro",
+      "a": "sxfsf0",
+      "b": "u2ph70",
+      "countries": [
+        "RO"
+      ],
+      "tz": "Europe/Bucharest",
+      "arrivalTz": "Europe/Bucharest",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "17:00",
+      "arr": "04:30",
+      "from": "Militari",
+      "to": "Timișoara",
+      "duration": 690,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-vienna-vie-airport-graz/i/u2ec9n1-u26gz8",
+      "area": "at",
+      "a": "u2ec9n1",
+      "b": "u26gz8",
+      "countries": [
+        "AT"
+      ],
+      "tz": "Europe/Vienna",
+      "arrivalTz": "Europe/Vienna",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "08:15",
+      "arr": "10:50",
+      "from": "Flughafen / Airport (VIE)",
+      "to": "Graz (Girardigasse)",
+      "duration": 155,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-vienna-vie-airport-graz/i/u2ec9n1-u26gz8",
+      "area": "at",
+      "a": "u2ec9n1",
+      "b": "u26gz8",
+      "countries": [
+        "AT"
+      ],
+      "tz": "Europe/Vienna",
+      "arrivalTz": "Europe/Vienna",
+      "date": "2026-12-30",
+      "operator": "Flixbus",
+      "dep": "10:15",
+      "arr": "12:50",
+      "from": "Flughafen / Airport (VIE)",
+      "to": "Graz (Girardigasse)",
+      "duration": 155,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-athens-sofia/r/swbbh5-sx8dfu",
+      "area": "gr",
+      "a": "swbbh5",
+      "b": "sx8dfu",
+      "countries": [
+        "GR",
+        "BG"
+      ],
+      "tz": "Europe/Athens",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Union Ivkoni",
+      "dep": "18:30",
+      "arr": "06:15",
+      "from": "Karolou str.",
+      "to": "Serdika",
+      "duration": 705,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-athens-sofia/r/swbbh5-sx8dfu",
+      "area": "gr",
+      "a": "swbbh5",
+      "b": "sx8dfu",
+      "countries": [
+        "GR",
+        "BG"
+      ],
+      "tz": "Europe/Athens",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2026-12-30",
+      "operator": "Tourist Service",
+      "dep": "19:00",
+      "arr": "06:45",
+      "from": "Karolou str.",
+      "to": "Serdika",
+      "duration": 705,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-athens-sofia/r/swbbh5-sx8dfu",
+      "area": "gr",
+      "a": "swbbh5",
+      "b": "sx8dfu",
+      "countries": [
+        "GR",
+        "BG"
+      ],
+      "tz": "Europe/Athens",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2027-01-02",
+      "operator": "Openline",
+      "dep": "06:30",
+      "arr": "17:50",
+      "from": "Theodore Diligiannis, 21",
+      "to": "Sofia Central Bus Station",
+      "duration": 680,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-athens-sofia/r/swbbh5-sx8dfu",
+      "area": "gr",
+      "a": "swbbh5",
+      "b": "sx8dfu",
+      "countries": [
+        "GR",
+        "BG"
+      ],
+      "tz": "Europe/Athens",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2027-01-02",
+      "operator": "Tourist Service",
+      "dep": "19:00",
+      "arr": "06:45",
+      "from": "Karolou str.",
+      "to": "Serdika",
+      "duration": 705,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-athens-sofia/r/swbbh5-sx8dfu",
+      "area": "gr",
+      "a": "swbbh5",
+      "b": "sx8dfu",
+      "countries": [
+        "GR",
+        "BG"
+      ],
+      "tz": "Europe/Athens",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2027-01-03",
+      "operator": "Arda Tur",
+      "dep": "17:30",
+      "arr": "05:00",
+      "from": "34-36 Akominatu str.",
+      "to": "Serdika",
+      "duration": 690,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-athens-sofia/r/swbbh5-sx8dfu",
+      "area": "gr",
+      "a": "swbbh5",
+      "b": "sx8dfu",
+      "countries": [
+        "GR",
+        "BG"
+      ],
+      "tz": "Europe/Athens",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2027-01-03",
+      "operator": "Tourist Service",
+      "dep": "19:00",
+      "arr": "06:45",
+      "from": "Karolou str.",
+      "to": "Serdika",
+      "duration": 705,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-athens-sofia/r/swbbh5-sx8dfu",
+      "area": "gr",
+      "a": "swbbh5",
+      "b": "sx8dfu",
+      "countries": [
+        "GR",
+        "BG"
+      ],
+      "tz": "Europe/Athens",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2027-01-03",
+      "operator": "Union Ivkoni",
+      "dep": "09:00",
+      "arr": "22:00",
+      "from": "Karolou str.",
+      "to": "Serdika",
+      "duration": 780,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-athens-sofia/r/swbbh5-sx8dfu",
+      "area": "gr",
+      "a": "swbbh5",
+      "b": "sx8dfu",
+      "countries": [
+        "GR",
+        "BG"
+      ],
+      "tz": "Europe/Athens",
+      "arrivalTz": "Europe/Sofia",
+      "date": "2027-01-03",
+      "operator": "Union Ivkoni",
+      "dep": "18:30",
+      "arr": "06:15",
+      "from": "Karolou str.",
+      "to": "Serdika",
+      "duration": 705,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-za/bus-pristina-tirana/r/srx49r-srq54g",
+      "area": "xk",
+      "a": "srx49r",
+      "b": "srq54g",
+      "countries": [
+        "XK",
+        "AL"
+      ],
+      "tz": "Europe/Belgrade",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "Kabashi Tours",
+      "dep": "06:00",
+      "arr": "10:00",
+      "from": "Pristina Central Bus Station",
+      "to": "Tirana East Bus Terminal",
+      "duration": 240,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ca/bus-phnom-penh-ho-chi-minh-city/r/w649dv-w3gv5n",
+      "area": "kh",
+      "a": "w649dv",
+      "b": "w3gv5n",
+      "countries": [
+        "KH",
+        "VN"
+      ],
+      "tz": "Asia/Phnom_Penh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Long Phuong Cambodia",
+      "dep": "08:30",
+      "arr": "15:30",
+      "from": "Phnom Penh Kumho",
+      "to": "Ho Chi Minh Office",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ca/bus-phnom-penh-ho-chi-minh-city/r/w649dv-w3gv5n",
+      "area": "kh",
+      "a": "w649dv",
+      "b": "w3gv5n",
+      "countries": [
+        "KH",
+        "VN"
+      ],
+      "tz": "Asia/Phnom_Penh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Meko Limo",
+      "dep": "08:50",
+      "arr": "13:20",
+      "from": "Phnom Penh MekoLimo Office",
+      "to": "Ho Chi Minh Cu Chi Bus Station, QL22 904, Củ Chi, Ho Chi Minh",
+      "duration": 270,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ca/bus-phnom-penh-ho-chi-minh-city/r/w649dv-w3gv5n",
+      "area": "kh",
+      "a": "w649dv",
+      "b": "w3gv5n",
+      "countries": [
+        "KH",
+        "VN"
+      ],
+      "tz": "Asia/Phnom_Penh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Long Phuong Cambodia",
+      "dep": "06:30",
+      "arr": "13:30",
+      "from": "Phnom Penh Kumho",
+      "to": "Ho Chi Minh Office",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ca/bus-phnom-penh-ho-chi-minh-city/r/w649dv-w3gv5n",
+      "area": "kh",
+      "a": "w649dv",
+      "b": "w3gv5n",
+      "countries": [
+        "KH",
+        "VN"
+      ],
+      "tz": "Asia/Phnom_Penh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Thai Duong Limousine",
+      "dep": "07:00",
+      "arr": "14:00",
+      "from": "Phnom Penh",
+      "to": "Ho Chi Minh",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ca/bus-phnom-penh-ho-chi-minh-city/r/w649dv-w3gv5n",
+      "area": "kh",
+      "a": "w649dv",
+      "b": "w3gv5n",
+      "countries": [
+        "KH",
+        "VN"
+      ],
+      "tz": "Asia/Phnom_Penh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Nita Bus Line (Kumho)",
+      "dep": "08:45",
+      "arr": "14:45",
+      "from": "Phnom Penh Office, Kumho Samco",
+      "to": "205 Pham Ngu Lao",
+      "duration": 360,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ca/bus-phnom-penh-ho-chi-minh-city/r/w649dv-w3gv5n",
+      "area": "kh",
+      "a": "w649dv",
+      "b": "w3gv5n",
+      "countries": [
+        "KH",
+        "VN"
+      ],
+      "tz": "Asia/Phnom_Penh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Meko Limo",
+      "dep": "12:00",
+      "arr": "17:10",
+      "from": "Phnom Penh MekoLimo Office",
+      "to": "An Suong Military gas station",
+      "duration": 310,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ca/bus-phnom-penh-ho-chi-minh-city/r/w649dv-w3gv5n",
+      "area": "kh",
+      "a": "w649dv",
+      "b": "w3gv5n",
+      "countries": [
+        "KH",
+        "VN"
+      ],
+      "tz": "Asia/Phnom_Penh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Long Phuong Cambodia",
+      "dep": "15:30",
+      "arr": "22:30",
+      "from": "Phnom Penh Kumho",
+      "to": "Ho Chi Minh Office",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en-ca/bus-phnom-penh-ho-chi-minh-city/r/w649dv-w3gv5n",
+      "area": "kh",
+      "a": "w649dv",
+      "b": "w3gv5n",
+      "countries": [
+        "KH",
+        "VN"
+      ],
+      "tz": "Asia/Phnom_Penh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Thai Duong Limousine",
+      "dep": "08:30",
+      "arr": "15:30",
+      "from": "Phnom Penh",
+      "to": "Ho Chi Minh",
+      "duration": 420,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-pakse-vientiane/r/w6enp2-w70yx0",
+      "area": "la",
+      "a": "w6enp2",
+      "b": "w70yx0",
+      "countries": [
+        "LA"
+      ],
+      "tz": "Asia/Vientiane",
+      "arrivalTz": "Asia/Vientiane",
+      "date": "2026-12-30",
+      "operator": "CHITPRASONG",
+      "dep": "20:00",
+      "arr": "08:00",
+      "from": "Chitpasong Bus Station",
+      "to": "CPS-Vientiane-C.NO18",
+      "duration": 720,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-halong-hanoi/r/w7sp48-w7er87",
+      "area": "vn",
+      "a": "w7sp48",
+      "b": "w7er87",
+      "countries": [
+        "VN"
+      ],
+      "tz": "Asia/Ho_Chi_Minh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Ha Long Travel Limousine",
+      "dep": "05:00",
+      "arr": "09:10",
+      "from": "Sun World Park",
+      "to": "Ha Long Travel Limousine office",
+      "duration": 250,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-halong-hanoi/r/w7sp48-w7er87",
+      "area": "vn",
+      "a": "w7sp48",
+      "b": "w7er87",
+      "countries": [
+        "VN"
+      ],
+      "tz": "Asia/Ho_Chi_Minh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Hạ Long Star Limousine",
+      "dep": "04:00",
+      "arr": "07:00",
+      "from": "Ha Long Ha Long Star Limousine Office",
+      "to": "Hanoi Noi Bai Airport - Domestic Terminal T1",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-halong-hanoi/r/w7sp48-w7er87",
+      "area": "vn",
+      "a": "w7sp48",
+      "b": "w7er87",
+      "countries": [
+        "VN"
+      ],
+      "tz": "Asia/Ho_Chi_Minh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Ha Long Travel Limousine",
+      "dep": "06:00",
+      "arr": "10:10",
+      "from": "Sun World Park",
+      "to": "Ha Long Travel Limousine office",
+      "duration": 250,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-halong-hanoi/r/w7sp48-w7er87",
+      "area": "vn",
+      "a": "w7sp48",
+      "b": "w7er87",
+      "countries": [
+        "VN"
+      ],
+      "tz": "Asia/Ho_Chi_Minh",
+      "arrivalTz": "Asia/Ho_Chi_Minh",
+      "date": "2026-12-30",
+      "operator": "Hạ Long Star Limousine",
+      "dep": "05:00",
+      "arr": "08:00",
+      "from": "Ha Long Ha Long Star Limousine Office",
+      "to": "Hanoi Noi Bai Airport - Domestic Terminal T1",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "AlbanianBus",
+      "dep": "05:15",
+      "arr": "06:50",
+      "from": "Tirana - International Hotel Bus Stop",
+      "to": "Shkoder Hotel Rozafa",
+      "duration": 95,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "AlbanianBus",
+      "dep": "06:00",
+      "arr": "06:50",
+      "from": "Kastrati Station Shell, Tirana Airport",
+      "to": "Shkoder Hotel Rozafa",
+      "duration": 50,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "BERISHA",
+      "dep": "05:30",
+      "arr": "07:20",
+      "from": "Tirana - International Hotel Bus Stop",
+      "to": "Berisha Info Point",
+      "duration": 110,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "AlbanianBus",
+      "dep": "10:00",
+      "arr": "13:30",
+      "from": "Tirana Parking Dinamo Stadium",
+      "to": "Shkoder Hotel Rozafa",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "BERISHA",
+      "dep": "10:30",
+      "arr": "13:30",
+      "from": "Tirana Parking Dinamo Stadium",
+      "to": "Berisha Info Point",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-30",
+      "operator": "AlbanianBus",
+      "dep": "11:00",
+      "arr": "13:30",
+      "from": "Kastrati Station Shell, Tirana Airport",
+      "to": "Shkoder Hotel Rozafa",
+      "duration": 150,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-31",
+      "operator": "AlbanianBus",
+      "dep": "05:15",
+      "arr": "06:50",
+      "from": "Tirana - International Hotel Bus Stop",
+      "to": "Shkoder Hotel Rozafa",
+      "duration": 95,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-31",
+      "operator": "BERISHA",
+      "dep": "05:30",
+      "arr": "07:20",
+      "from": "Tirana - International Hotel Bus Stop",
+      "to": "Berisha Info Point",
+      "duration": 110,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-31",
+      "operator": "AlbanianBus",
+      "dep": "10:00",
+      "arr": "13:30",
+      "from": "Tirana Parking Dinamo Stadium",
+      "to": "Shkoder Hotel Rozafa",
+      "duration": 210,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-tirana-shkoder/r/srq54g-srmz7f",
+      "area": "al",
+      "a": "srq54g",
+      "b": "srmz7f",
+      "countries": [
+        "AL"
+      ],
+      "tz": "Europe/Tirane",
+      "arrivalTz": "Europe/Tirane",
+      "date": "2026-12-31",
+      "operator": "BERISHA",
+      "dep": "10:30",
+      "arr": "13:30",
+      "from": "Tirana Parking Dinamo Stadium",
+      "to": "Berisha Info Point",
+      "duration": 180,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bangkok-phuket/r/w4rqpz-w1muyu",
+      "area": "th",
+      "a": "w4rqpz",
+      "b": "w1muyu",
+      "countries": [
+        "TH"
+      ],
+      "tz": "Asia/Bangkok",
+      "arrivalTz": "Asia/Bangkok",
+      "date": "2026-12-30",
+      "operator": "Tipthara Travel",
+      "dep": "16:00",
+      "arr": "07:00",
+      "from": "Bangkok Tara Travel",
+      "to": "Mueang Phuket Bus Terminal 2",
+      "duration": 900,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bangkok-phuket/r/w4rqpz-w1muyu",
+      "area": "th",
+      "a": "w4rqpz",
+      "b": "w1muyu",
+      "countries": [
+        "TH"
+      ],
+      "tz": "Asia/Bangkok",
+      "arrivalTz": "Asia/Bangkok",
+      "date": "2026-12-31",
+      "operator": "Tipthara Travel",
+      "dep": "16:00",
+      "arr": "07:00",
+      "from": "Bangkok Tara Travel",
+      "to": "Mueang Phuket Bus Terminal 2",
+      "duration": 900,
+      "kind": "bus",
+      "seen": "2026-12-30"
+    },
+    {
+      "url": "https://www.busbud.com/en/bus-bangkok-phuket/r/w4rqpz-w1muyu",
+      "area": "th",
+      "a": "w4rqpz",
+      "b": "w1muyu",
+      "countries": [
+        "TH"
+      ],
+      "tz": "Asia/Bangkok",
+      "arrivalTz": "Asia/Bangkok",
+      "date": "2026-12-31",
+      "operator": "Montanathip",
+      "dep": "19:00",
+      "arr": "12:30",
+      "from": "Thanon Tani 20, Bangkok",
+      "to": "Phuket Mueang Phuket Bus Terminal 1",
+      "duration": 1050,
       "kind": "bus",
       "seen": "2026-12-30"
     }

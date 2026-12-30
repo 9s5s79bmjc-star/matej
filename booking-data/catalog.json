@@ -1690,5 +1690,72 @@
     ],
     "tz": "Asia/Kolkata",
     "arrivalTz": "Asia/Kolkata"
+  },
+  {
+    "url": "https://www.busbud.com/en-ie/bus-bucharest-constanta/r/sxfsf0-sxu7k4",
+    "area": "ro",
+    "a": "sxfsf0",
+    "b": "sxu7k4",
+    "countries": [
+      "RO"
+    ],
+    "tz": "Europe/Bucharest",
+    "arrivalTz": "Europe/Bucharest"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-bucharest-timisoara/r/sxfsf0-u2ph70",
+    "area": "ro",
+    "a": "sxfsf0",
+    "b": "u2ph70",
+    "countries": [
+      "RO"
+    ],
+    "tz": "Europe/Bucharest",
+    "arrivalTz": "Europe/Bucharest"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-vienna-vie-airport-graz/i/u2ec9n1-u26gz8",
+    "area": "at",
+    "a": "u2ec9n1",
+    "b": "u26gz8",
+    "countries": [
+      "AT"
+    ],
+    "tz": "Europe/Vienna",
+    "arrivalTz": "Europe/Vienna"
+  },
+  {
+    "url": "https://www.busbud.com/en-za/bus-pristina-tirana/r/srx49r-srq54g",
+    "area": "xk",
+    "a": "srx49r",
+    "b": "srq54g",
+    "countries": [
+      "XK",
+      "AL"
+    ],
+    "tz": "Europe/Belgrade",
+    "arrivalTz": "Europe/Tirane"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-pakse-vientiane/r/w6enp2-w70yx0",
+    "area": "la",
+    "a": "w6enp2",
+    "b": "w70yx0",
+    "countries": [
+      "LA"
+    ],
+    "tz": "Asia/Vientiane",
+    "arrivalTz": "Asia/Vientiane"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-halong-hanoi/r/w7sp48-w7er87",
+    "area": "vn",
+    "a": "w7sp48",
+    "b": "w7er87",
+    "countries": [
+      "VN"
+    ],
+    "tz": "Asia/Ho_Chi_Minh",
+    "arrivalTz": "Asia/Ho_Chi_Minh"
   }
 ]
