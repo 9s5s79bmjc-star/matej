@@ -1,0 +1,17 @@
+/* Fixed departure-only markers from Taiwan Highway Bureau. */
+(function(){
+"use strict";
+const status=document.getElementById("highwayStatus"), group=L.layerGroup().addTo(map);
+let data=null,markers=new Map(),busy=false;
+const fmt=t=>String(Math.floor(t/60)%24).padStart(2,"0")+":"+String(t%60).padStart(2,"0")+(t>=1440?" (+1 den)":"");
+function now(){let p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Taipei",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));let d=p.year+"-"+p.month+"-"+p.day;return {date:d,min:+p.hour*60+ +p.minute,week:(new Date(d+"T00:00:00Z").getUTCDay()+6)%7}}
+function live(r,n){return r[6]&&r[7]&&r[6]<=n.date&&n.date<=r[7]&&(r[5]&(1<<n.week))}
+function text(el,tag,s){let x=document.createElement(tag);x.textContent=s;el.append(x);return x}
+function popup(s){let el=document.createElement("div");el.style.maxHeight="45vh";el.style.overflowY="auto";text(el,"strong",s[0]);const n=now(),weekly=data.status==="weekly-reference";text(el,"p",weekly?"Zveřejněný týdenní rozpis 26. 12. 2026; platnost dnešního spoje není ověřena. Pevná zastávka, nikoli vozidlo.":"Pevná zastávka · zveřejněné plánované odjezdy. Příjezdy, GPS a obsazenost nejsou ověřeny.");
+let rows=weekly?s[3]:s[3].filter(r=>live(r,n));if(!weekly)rows=rows.filter(r=>r[4]>=n.min);rows=rows.slice().sort((a,b)=>a[4]-b[4]);
+for(const r of rows.slice(0,100)){const line=text(el,"div","");line.style.borderTop="1px solid #e5e7eb";line.style.padding="5px 0";text(line,"b",fmt(r[4])+" · "+r[1]+" · "+r[3]);text(line,"div",r[0]+(weekly?(r[5]===127?" · každý den":" · po–pá"):""));line.insertAdjacentHTML("beforeend",window.TaiwanBooking.booking(r[0],3,r[1]))}
+if(!rows.length)text(el,"p","Žádný další odjezd ve zveřejněném kalendáři.");const a=text(el,"a","Zdroj jízdních řádů");a.href=data.source;a.target="_blank";a.rel="noopener noreferrer";return el}
+function paint(){if(!data)return;const n=now(),weekly=data.status==="weekly-reference",today=weekly?0:data.stops.reduce((a,s)=>a+s[3].filter(r=>live(r,n)).length,0);status.textContent=weekly?"🟣 iBus: 21 zveřejněných odjezdových časů (týdenní referenční rozpis, dnešní platnost neověřena). Celostátní import čeká.":"🟣 Silniční úřad: "+today.toLocaleString("cs")+" odjezdů dnes · "+data.routes+" linek · "+data.operators+" dopravců. Pevné body, ne GPS.";const b=map.getBounds().pad(.1),near=map.getZoom()>=9,seen=new Set();for(const [i,s] of data.stops.entries()){if(!b.contains([s[1],s[2]])||(!weekly&&!near)||(!weekly&&!s[3].some(r=>live(r,n))))continue;seen.add(i);if(!markers.has(i)){let m=L.circleMarker([s[1],s[2]],{radius:6,color:"#7837b3",weight:2,fillColor:"#fff",fillOpacity:1}).addTo(group);m.bindPopup(()=>popup(s),{maxWidth:360});markers.set(i,m)}}for(const [i,m] of markers)if(!seen.has(i)){group.removeLayer(m);markers.delete(i)}}
+async function refresh(){if(busy)return;busy=true;try{const r=await freshRadarFetch("./highway-departures.json",{timeout:30000}),d=await r.json();if(!Array.isArray(d.stops)||!d.stops.length||!["ok","weekly-reference"].includes(d.status))throw Error("Neplatný zdroj");group.clearLayers();markers.clear();data=d;paint()}catch(e){if(!data)status.textContent="Silniční úřad: jízdní řády zatím nedostupné."}finally{busy=false}}
+map.on("moveend zoomend",paint);refresh();setInterval(()=>{if(!document.hidden){paint();refresh()}},300000);
+})();
