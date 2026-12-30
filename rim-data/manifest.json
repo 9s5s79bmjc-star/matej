@@ -1,15 +1,13 @@
 {
-  "generated": "2026-12-29T05:13:23.920002+00:00",
+  "generated": "2026-12-30T04:10:45.355921+00:00",
   "sources": [
     {
       "id": "rome",
       "name": "Roma Servizi per la Mobilità",
       "source": "https://romamobilita.it/sistemi-e-tecnologie/open-data/",
       "license": "CC BY 3.0; pouze pro podporu cestování",
-      "count": 100620,
-      "mapped": 100314,
-      "file": "rome.json.gz",
-      "status": "ok"
+      "status": "error",
+      "error": "compressed result exceeds 12 MB"
     }
   ]
 }
