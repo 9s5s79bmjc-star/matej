@@ -1,0 +1,54 @@
+name: Refresh Georgia rail and public bus timetables
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/georgia-refresh.yml'
+  schedule:
+    - cron: '20 2 * * *'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: georgia-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            nove-radary/ge
+            nove-radary/sources.json
+            scripts/nove_radary.py
+          sparse-checkout-cone-mode: false
+      - name: Refresh and validate Georgia source data
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0,"scripts")
+          import nove_radary as n
+          cfg=n.CFG["ge"]
+          records=[n.import_one("ge",cfg,s) for s in cfg["sources"]]
+          n.dump(n.ROOT/"ge"/"manifest.json",{"title":cfg["title"],"sources":records,"note":cfg.get("note",""),"refs":cfg.get("refs",[]),"stationLayer":False})
+          if not any(r["id"]=="tbilisi" and r.get("status")=="ok" and r.get("today",0)>0 for r in records):
+              raise SystemExit("No validated current Tbilisi timetable; retained prior published data.")
+          PY
+      - name: Save and publish data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- nove-radary/ge
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh verified Georgia rail and public bus timetables"
+          for i in 1 2 3 4; do
+            git pull --rebase && git push && exit 0
+            sleep 3
+          done
+          exit 1
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
