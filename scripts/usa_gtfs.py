@@ -129,6 +129,11 @@ for f in feeds:
         f['alternates']=list(dict.fromkeys([f['url']]+f['alternates']));f['url']='https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip';f['overview']=True
 # Known current publisher URLs, checked against Transitland's active feed directory.
 SOURCE_REPAIRS={
+    'mdb-340':'https://gopasco.rideralerts.com/InfoPoint/gtfs-zip.ashx',
+    'mdb-3434':'https://maxtransit.org/wp-content/uploads/2026/11/Nov-2026.zip',
+    'ntd-90217':'https://s3.amazonaws.com/etatransit.gtfs/mantecatransit.etaspot.net/gtfs.zip',
+    'mdb-2238':'https://gtfs.dds.dot.ca.gov/gtfs_files/WestBerkeleyShuttleGTFS.zip',
+    'tld-5769':'https://gtfs.krt.cadavl.com/KRT/GTFS/GTFS_KRT.zip',
     'mdb-34':'https://transit.torranceca.gov/gtfs_feed',
     'mdb-581':'https://mjcaction.com/MJC_GTFS_Public/MountainExpress_google_transit.zip',
     'mdb-2363':'https://danvillemasstransit.tripshot.com/v1/gtfs.zip',
@@ -139,6 +144,8 @@ for f in feeds:
         u=SOURCE_REPAIRS[f['id']]
         f['alternates']=list(dict.fromkeys(x for x in [f['url']]+f['alternates'] if x!=u))
         f['url']=u
+        if f['id']=='ntd-90217' and not f['license']:
+            f['license']='https://www.manteca.gov/384/GTFS-Data'
         if f['id']=='mdb-2608' and not f['license']:
             f['license']='https://www.heleonbus.hawaiicounty.gov/resources/document-library-and-links/general-transit-feed-specifications-gtfs'
 byid={f['id']:f for f in feeds}
