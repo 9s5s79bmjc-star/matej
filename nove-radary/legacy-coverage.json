@@ -622,6 +622,24 @@
       "snapshot": true,
       "note": "Denní rozpis ověřen 30.12.2026; konec platnosti neznámý. Obrácený směr: https://moovitapp.com/index/en/public_transit-time-r705-Doha-5877-1497526-94695707-6440892-0",
       "detailNote": "Přesné časy koncových zastávek; souřadnice přibližné lokality. Poloha dle JŘ, nikoli GPS."
+    },
+    {
+      "id": "karwa-r704-daily",
+      "name": "Karwa R704 – Al Ruwais–Al Gharafa Bus Station (oba směry)",
+      "info": "https://moovitapp.com/index/en/public_transit-time-r704-Doha-5877-1497526-94695738-6440938-0",
+      "license": "Doložené jednotlivé jízdní časy, zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-27",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "trips": 50,
+      "today": 50,
+      "march31": 0,
+      "file": "karwa-r704-daily.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Denní rozpis ověřen 30.12.2026; konec platnosti neznámý. Obrácený směr: https://moovitapp.com/index/en/public_transit-time-r704-Doha-5877-1497526-94695738-6440939-0",
+      "detailNote": "Poloha dle JŘ, nikoli GPS. Stanice Al Gharafa: OpenStreetMap way 1320391643. Al Ruwais přibližná poloha obce."
     }
   ],
   "az": [
