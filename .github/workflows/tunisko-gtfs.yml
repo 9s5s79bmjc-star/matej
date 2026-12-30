@@ -28,6 +28,11 @@ jobs:
         run: |
           python3 -u - <<'PY'
           import json, pathlib, urllib.request, urllib.parse, zipfile, io, csv, ssl, certifi, datetime
+          import threading, time
+          from urllib.error import HTTPError, URLError
+          host_lock=threading.Lock()
+          blocked_hosts={}
+          host_cooldown=180
           context=ssl.create_default_context()
           context.load_verify_locations(cafile=certifi.where())
           from concurrent.futures import ThreadPoolExecutor
@@ -45,6 +50,10 @@ jobs:
           def get_package(slug, kind):
               reachable=False
               for host in bases:
+                  with host_lock:
+                      blocked_until=blocked_hosts.get(host,0)
+                  if blocked_until>time.monotonic():
+                      continue
                   try:
                       info=json.loads(fetch(host+'/api/3/action/package_show?id='+urllib.parse.quote('dfe6b078-3fea-4486-8cd0-4bf7b84946cb' if host=='https://catalog.data.gov.tn' and slug=='horaires-des-voyages-de-la-transtu-gtfs' else slug),2000000,12))['result']
                       reachable=True
@@ -56,6 +65,12 @@ jobs:
                           items=sorted([r for r in resources if r.get('datastore_active') or str(r.get('format','')).upper()=='CSV'],key=lambda r:(not bool(r.get('datastore_active')),str(r.get('format','')).upper()!='CSV'))
                       if items: return host,items[0]
                   except Exception as e:
+                      # A catalog outage or TLS error affects all its datasets. Avoid repeated slow requests during this run; never disable TLS verification.
+                      # Do not block a host for a missing dataset (HTTP 4xx).
+                      network_failure=(isinstance(e,(URLError,TimeoutError,OSError)) and not isinstance(e,HTTPError)) or (isinstance(e,HTTPError) and e.code>=500)
+                      if network_failure:
+                          with host_lock:
+                              blocked_hosts[host]=time.monotonic()+host_cooldown
                       print('Catalog unavailable',host,slug,str(e)[:160])
               if not reachable: raise ConnectionError('all public catalogs unavailable; license and resource not verified')
               raise ValueError('no openly licensed resource found in reachable catalog')
