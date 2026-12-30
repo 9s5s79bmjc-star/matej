@@ -12,6 +12,7 @@ JIA="https://www.ridejia.com/operators/jia-express"
 JIA_SOURCES=[JIA,"https://www.ridejia.com/bus/accra-to-kumasi","https://www.ridejia.com/bus/kumasi-to-accra"]
 MOOVIT="https://moovitapp.com/index/en/public_transit-time-"
 SPECS={
+ "R704":{"template":"karwa-r704-daily.json","endpoints":[("Al Ruwais","Al Gharafa Bus Station","r704-Doha-5877-1497526-94695738-6440938-0"),("Al Gharafa Bus Station","Al Ruwais","r704-Doha-5877-1497526-94695738-6440939-0")]},
  "R702":{"template":"karwa-r702-dec29.json","endpoints":[("Lusail Bus Station","Aquatic Research Center","r702-Doha-5877-1497526-94695722-6440914-0"),("Aquatic Research Center","Lusail Bus Station","r702-Doha-5877-1497526-94695722-6440915-0")]},
  "R705":{"template":"karwa-r705-dec29.json","endpoints":[("Al Ruwais","Al Khor","r705-Doha-5877-1497526-94695707-6440891-0"),("Al Khor","Al Ruwais","r705-Doha-5877-1497526-94695707-6440892-0")]}
 }
