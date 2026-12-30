@@ -1,41 +1,78 @@
-name: Publish Monaco Pisa Bologna radars on existing Pages site
+name: Verify Monaco Pisa Bologna radars and timetable feeds
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
-      - 'monaco-radar.html'
-      - 'pisa-radar.html'
-      - 'bologna-radar.html'
-      - 'mestske-radary.js'
-      - 'mestske-jizdni-rady.js'
       - '.github/workflows/mestske-pages.yml'
   workflow_run:
     workflows: ["Monaco Pisa Bologna timetable feeds"]
     types: [completed]
+    branches: [main]
 permissions:
-  pages: write
   contents: read
 concurrency:
-  group: mestske-pages-request
-  cancel-in-progress: false
+  group: mestske-data-verification
+  cancel-in-progress: true
 jobs:
-  publish:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+  verify:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
-      - name: Request build using repository's existing Pages configuration
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Verify the public maps and current timetable data
         run: |
-          gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '{status,build_type,source,html_url}'
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq '{status,commit,url}'
-          for i in $(seq 1 24); do
-            result=$(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest")
-            echo "$result" | jq '{status,commit,error,updated_at}'
-            status=$(echo "$result" | jq -r .status)
-            if [ "$status" = "built" ]; then exit 0; fi
-            if [ "$status" = "errored" ]; then exit 1; fi
-            sleep 15
-          done
-          exit 1
+          python3 - <<'PY'
+          import json, os, re, time, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          root = "https://9s5s79bmjc-star.github.io/matej/"
+          raw = "https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/mestske-data/"
+          today = datetime.now(ZoneInfo("Europe/Rome")).date().isoformat()
+          def get(url):
+              for attempt in range(3):
+                  try:
+                      req=urllib.request.Request(url+"?audit="+str(time.time_ns()),headers={"Cache-Control":"no-cache","User-Agent":"Matěj radar feed audit".encode("ascii","ignore").decode()})
+                      with urllib.request.urlopen(req,timeout=35) as res:
+                          if res.status != 200: raise RuntimeError(f"HTTP {res.status}")
+                          return res.read()
+                  except Exception:
+                      if attempt==2: raise
+                      time.sleep(2*(attempt+1))
+          catalog=json.loads(get(raw+"index.json"))
+          cities=("monaco","pisa","bologna")
+          for city in cities:
+              page=get(root+city+"-radar.html").decode("utf-8")
+              if "mestske-jizdni-rady.js" not in page or ('"key":"'+city+'"') not in page:
+                  raise RuntimeError("Unexpected public page: "+city)
+          feeds=[f for f in catalog["feeds"] if f.get("city") in cities and f.get("status")=="ok"]
+          def check(f):
+              ident=f["id"]
+              if not re.fullmatch(r"city-[a-z0-9-]+",ident): raise ValueError("Invalid feed ID")
+              j=json.loads(get(raw+ident+".json"))
+              if not all(isinstance(j.get(k),list) for k in ("dates","departures","routes","patterns","stops")):
+                  raise ValueError("Invalid timetable "+ident)
+              n=0
+              if today in j["dates"]:
+                  bit=1<<j["dates"].index(today)
+                  n=sum(1 for row in j["departures"] if len(row)>2 and int(row[2])&bit)
+              if today in f.get("active_dates",[]) and n==0:
+                  raise ValueError("Catalog promises service today but no dated record: "+ident)
+              return f["city"],ident,n
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              results=list(pool.map(check,feeds))
+          lines=["## City timetable verification","Catalog updated: "+str(catalog.get("updated")),"Date: "+today]
+          for city in cities:
+              found=[x for x in results if x[0]==city]
+              active=sum(x[2] for x in found)
+              lines.append(f"- {city}: {len(found)} verified feed files; {active} dated records today")
+              if not active: raise RuntimeError("No current dated feed for "+city)
+          for f in catalog["feeds"]:
+              if f.get("city") in cities and f.get("status")!="ok":
+                  lines.append("- Unavailable: "+str(f.get("id"))+" (not counted)")
+          print("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out: out.write("\n".join(lines)+"\n")
+          PY
+      # Data is read from the repository. Site-code publication is owned by
+      # Build and verify lightweight radar Pages / Publish verified legacy radar Pages.

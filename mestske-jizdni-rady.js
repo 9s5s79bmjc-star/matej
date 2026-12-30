@@ -7,7 +7,13 @@ const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const clocks=new Map(),h=s=>String(Math.floor(((s%86400)+86400)%86400/3600)).padStart(2,'0')+':'+String(Math.floor(((s%3600)+3600)%3600/60)).padStart(2,'0');
 function clock(tz){try{if(!clocks.has(tz))clocks.set(tz,new Intl.DateTimeFormat('en-GB',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));let p=Object.fromEntries(clocks.get(tz).formatToParts(new Date()).map(x=>[x.type,x.value]));return {d:p.year+'-'+p.month+'-'+p.day,s:(+p.hour%24)*3600+(+p.minute)*60+(+p.second)}}catch{return clock('Europe/Rome')}}
 function day(d,n){let t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)}
-async function getJSON(url){const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function getJSON(url){
+ const paths=[url];
+ if(url.startsWith('./mestske-data/'))paths.unshift('https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/'+url.slice(2));
+ let last;
+ for(const p of paths)try{const r=await fetch(p,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(p===url?60000:25000)});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}catch(e){last=e}
+ throw last||Error('Jízdní řády nedostupné');
+}
 async function cachedSNCF(){
  const r=await fetch('./nove-radary/fr/sncf.json.gz',{cache:'no-cache',signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('SNCF '+r.status);
  const raw=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();

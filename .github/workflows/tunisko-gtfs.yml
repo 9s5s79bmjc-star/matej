@@ -43,9 +43,11 @@ jobs:
               return data
           allowed = ('otl','other-open','cc-by','cc-zero','odc-by','odc-odbl')
           def get_package(slug, kind):
+              reachable=False
               for host in bases:
                   try:
                       info=json.loads(fetch(host+'/api/3/action/package_show?id='+urllib.parse.quote('dfe6b078-3fea-4486-8cd0-4bf7b84946cb' if host=='https://catalog.data.gov.tn' and slug=='horaires-des-voyages-de-la-transtu-gtfs' else slug),2000000,12))['result']
+                      reachable=True
                       if str(info.get('license_id','')).lower().strip() not in allowed: continue
                       resources=info.get('resources',[])
                       if kind=='zip':
@@ -55,7 +57,8 @@ jobs:
                       if items: return host,items[0]
                   except Exception as e:
                       print('Catalog unavailable',host,slug,str(e)[:160])
-              raise ValueError('no openly licensed resource')
+              if not reachable: raise ConnectionError('all public catalogs unavailable; license and resource not verified')
+              raise ValueError('no openly licensed resource found in reachable catalog')
           def refresh_feed(item):
               name,slug=item
               try:
@@ -160,4 +163,18 @@ jobs:
             done
             test "$published" = 1
           fi
-          python3 -c 'import json; d=json.load(open("tunisko-data/availability.json")); print("Refreshed:",len(d["refreshed"]),"Missing:",len(d["missing"])); raise SystemExit(0 if d["refreshed"] else 1)'
+      - name: Check external feed availability (separate from Git commit)
+        run: |
+          python3 - <<'PY'
+          import json, os
+          d=json.load(open("tunisko-data/availability.json"))
+          lines=["## Tunisia external sources",f"Refreshed: {len(d['refreshed'])}; available cached files: {len(d['files'])}; missing: {len(d['missing'])}","Last attempt: "+d["last_attempt"]]
+          if d["missing"]: lines.append("Missing: "+", ".join(d["missing"]))
+          print("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out: out.write("\n".join(lines)+"\n")
+          if not d["refreshed"]:
+              print("::error title=External Tunisia feed outage::No new public file verified. Existing data and its calendar have been preserved. The Git commit did not fail.")
+              raise SystemExit(1)
+          if d["missing"]:
+              print("::warning title=Incomplete Tunisia sources::Some public files remain unavailable.")
+          PY
