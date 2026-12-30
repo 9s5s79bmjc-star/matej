@@ -23,6 +23,9 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Install browser test dependencies
         run: |
           python -m pip install --quiet playwright
@@ -32,25 +35,47 @@ jobs:
           AUDIT_SHARD: ${{ matrix.shard }}
         run: |
           python - <<'PY'
-          import asyncio, json, os, re, urllib.request, urllib.parse
+          import asyncio, json, os, re, time, urllib.request, urllib.parse
           from html.parser import HTMLParser
           from playwright.async_api import async_playwright
           ROOT='https://9s5s79bmjc-star.github.io/matej/'
           class Portal(HTMLParser):
               def __init__(self):
-                  super().__init__();self.inbody=False;self.row=None;self.projects=[]
+                  super().__init__();self.inbody=False;self.row=None;self.projects=[];self.labels=[];self.label=''
               def handle_starttag(self,tag,attrs):
                   if tag=='tbody':self.inbody=True
-                  if self.inbody and tag=='tr':self.row=[]
+                  if self.inbody and tag=='tr':self.row=[];self.label=''
                   if self.row is not None and tag=='a':
                       h=dict(attrs).get('href','')
                       if h.startswith('./'):self.row.append(urllib.parse.urljoin(ROOT,h))
               def handle_endtag(self,tag):
-                  if tag=='tr' and self.row is not None:self.projects.append(self.row);self.row=None
+                  if tag=='tr' and self.row is not None:self.projects.append(self.row);self.labels.append(self.label);self.row=None
                   if tag=='tbody':self.inbody=False
-          p=Portal()
-          with urllib.request.urlopen(ROOT+'presun-lovable.html',timeout=20) as r:p.feed(r.read().decode())
-          assert len(p.projects)==99 and sum(not row for row in p.projects)==2
+              def handle_data(self,data):
+                  if self.row is not None:self.label+=data
+          def parse_portal(data):
+              portal=Portal()
+              portal.feed(data)
+              return portal
+          with open('presun-lovable.html',encoding='utf-8') as f:
+              expected=parse_portal(f.read())
+          if len(expected.projects)!=99 or any(not row and 'Odstraněno na žádost uživatele' not in label for row,label in zip(expected.projects,expected.labels)):
+              raise SystemExit('Repository catalog must contain all 99 original entries; only explicitly retired entries may lack URLs')
+          expected_retired=[n for n,row in enumerate(expected.projects,1) if not row]
+          p=None
+          for attempt in range(7):
+              try:
+                  catalog_request=urllib.request.Request(ROOT+'presun-lovable.html?audit='+str(time.time_ns()),headers={'Cache-Control':'no-cache','User-Agent':'Matej radar audit'})
+                  with urllib.request.urlopen(catalog_request,timeout=20) as r:
+                      p=parse_portal(r.read().decode('utf-8'))
+                  if p.projects==expected.projects:break
+                  print('Waiting for current published catalog:',len(p.projects),'rows; retired:',[n for n,row in enumerate(p.projects,1) if not row],flush=True)
+              except Exception as e:
+                  print('Catalog fetch:',str(e),flush=True)
+              if attempt<6:time.sleep(10)
+          if p is None or p.projects!=expected.projects:
+              raise SystemExit('Published catalog differs from main; expected retired IDs '+str(expected_retired))
+          print('Verified current public catalog: 99 entries; retired IDs:',expected_retired,flush=True)
           print('Historical projects without active links:',sum(not row for row in p.projects),flush=True)
           urls=list(dict.fromkeys(u for row in p.projects for u in row))
           shard=int(os.environ['AUDIT_SHARD'])
