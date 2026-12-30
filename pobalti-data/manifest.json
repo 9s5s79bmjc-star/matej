@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T05:12:25.639620+00:00",
+  "generated": "2026-12-30T04:12:36.531738+00:00",
   "sources": [
     {
       "id": "ee",
@@ -7,8 +7,8 @@
       "source": "https://imo.ut.ee/en/public-transport-register-open-data/",
       "license": "otevřený registr, licence zrcadla uváděná CC0",
       "downloadUrl": "https://eu-gtfs.remix.com/estonia_unified_gtfs.zip",
-      "count": 46998,
-      "mapped": 45949,
+      "count": 47204,
+      "mapped": 46149,
       "file": "ee.json.gz",
       "files": [
         "ee.json.gz"
@@ -23,8 +23,8 @@
       "downloadUrl": "https://files.mobilitydatabase.org/mdb-992/mdb-992-202610210125/mdb-992-202610210125.zip",
       "archived": "2026-10-21",
       "note": "Archivovaný zdroj ATD; kalendář zahrnuje datum, pozdější změny neověřeny.",
-      "count": 13235,
-      "mapped": 12358,
+      "count": 12121,
+      "mapped": 11286,
       "file": "lv.json.gz",
       "files": [
         "lv.json.gz"
@@ -37,8 +37,8 @@
       "source": "https://data.gov.lt/datasets/1929/",
       "license": "CC BY 4.0",
       "downloadUrl": "https://www.visimarsrutai.lt/gtfs/gtfs_all.zip",
-      "count": 92795,
-      "mapped": 92067,
+      "count": 92185,
+      "mapped": 91455,
       "file": "lt-part-00.json.gz",
       "files": [
         "lt-part-00.json.gz",
@@ -68,8 +68,8 @@
       "source": "https://data.gov.lv/dati/eng/dataset/marsrutu-saraksti-rigas-satiksme-sabiedriskajam-transportam",
       "license": "CC0 1.0",
       "downloadUrl": "https://data.gov.lv/dati/dataset/6d78358a-0095-4ce3-b119-6cde5d0ac54f/resource/c0b5da80-dcb0-493e-9504-3d6fa6229a92/download/marsrutusaraksti11_2026.zip",
-      "count": 23865,
-      "mapped": 23865,
+      "count": 20592,
+      "mapped": 20592,
       "file": "riga.json.gz",
       "files": [
         "riga.json.gz"
@@ -82,7 +82,7 @@
       "source": "https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1/",
       "license": "ODbL 1.0",
       "downloadUrl": "https://transport.data.gouv.fr/resources/11681/download",
-      "count": 94,
+      "count": 95,
       "mapped": 14,
       "file": "flix.json.gz",
       "files": [
