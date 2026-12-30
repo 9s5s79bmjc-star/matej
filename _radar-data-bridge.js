@@ -23,7 +23,7 @@
     const path=u.pathname.slice(prefix.length);
     // These timetable collections are refreshed in the repo and large files
     // are intentionally excluded from Pages. Request the current data first.
-    const rawFirst=/^(?:dublin-data|london-data|andorra-data|cz-radar-data|presun-2027|kolumbie-data|coach-world-radar\/data|italie-data|spain-data|uk-complete-data|nizozemsko-data|published-radar-data|usa-data|public-extra-gtfs|polsko-ukrajina-data|slovensko-data|nemecko-recko-data|chorvatsko-data|thajsko-data|viden-data|flex-world|turecko-svycarsko-data)\//.test(path)
+    const rawFirst=/^(?:dublin-data|london-data|andorra-data|cz-radar-data|presun-2027|kolumbie-data|coach-world-radar\/data|italie-data|spain-data|uk-complete-data|nizozemsko-data|published-radar-data|usa-data|public-extra-gtfs|polsko-ukrajina-data|slovensko-data|nemecko-recko-data|chorvatsko-data|thajsko-data|viden-data|flex-world|turecko-svycarsko-data|japonsko-data|radary-2027\/kuvajt)\//.test(path)
       || /^(?:uk-flixbus-data|national-express-data|cerny-most-liberec-data)\.json$/.test(path);
     return {rawFirst,raw,opts:{method:'GET',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',headers,signal:init?.signal??input?.signal,cache:init?.cache??input?.cache??'default'}};
   }

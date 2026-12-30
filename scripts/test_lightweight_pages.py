@@ -23,11 +23,13 @@ async def run():
     p=Portal()
     with urllib.request.urlopen(ROOT+"presun-lovable.html",timeout=10) as r:p.feed(r.read().decode())
     # Historical project IDs are retained, but explicitly retired projects must have no active URL.
-    retired_ids={2,3,4,90,96,99}
+    retired_ids={96,99}
     assert len(p.projects)==99,f"Expected 99 historical projects, found {len(p.projects)}"
     actual_retired={i for i,row in enumerate(p.projects,1) if not row}
     assert actual_retired==retired_ids,f"Retired project mismatch: expected {retired_ids}, found {actual_retired}"
     urls=list(dict.fromkeys(u for row in p.projects for u in row))
+    restored_urls={ROOT+p for p in ["brazilie-radar.html","kena-radar.html","kolumbie-radar.html","japonsko-radar.html","radary-2027/kuvajt/index.html"]}
+    assert restored_urls.issubset(urls),f"Restored radar links missing: {restored_urls-set(urls)}"
     meta=json.loads(urllib.request.urlopen(ROOT+"_pages-build.json",timeout=10).read())
     print("CHECKING",len(urls),"unique URLs; build",meta["commit"],flush=True)
     results=[]
@@ -67,6 +69,15 @@ async def run():
         for i in range(0,len(required_paths),4):
             await asyncio.gather(*(check_data(path) for path in required_paths[i:i+4]))
         print("REPAIRED_DATA_PROBES_OK",len(required_paths),flush=True)
+        # Verify the original data associated with the five restored radar pages.
+        jp=await probe.evaluate("""async url=>{const r=await fetch(url,{signal:AbortSignal.timeout(25000),cache:"no-cache"});if(!r.ok)throw Error("Japan manifest HTTP "+r.status);return await r.json()}""",ROOT+"japonsko-data/manifest.json")
+        jp_keys=sorted(jp["hours"])
+        jp_now=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(hours=9)).strftime("%Y%m%d-%H")
+        jp_key=jp_now if jp_now in jp["hours"] else max((k for k in jp_keys if k<=jp_now),default=jp_keys[0])
+        restored_data=["published-radar-data/brazilie.json","published-radar-data/kena.json","published-radar-data/kolumbie.json","kolumbie-data/timetable.json.gz","radary-2027/kuvajt/joan-ferries.json","japonsko-data/"+jp["hours"][jp_key]]
+        for i in range(0,len(restored_data),3):
+            await asyncio.gather(*(check_data(path) for path in restored_data[i:i+3]))
+        print("RESTORED_RADAR_DATA_PROBES_OK",len(restored_data),flush=True)
         await ctx.close()
         async def one(url):
             ctx=await new_context();page=await ctx.new_page()
@@ -98,6 +109,9 @@ async def run():
             results.extend(await asyncio.gather(*(one(u) for u in urls[i:i+4])))
         await browser.close()
     broken=[r for r in results if r.get("http")!=200 or r.get("navigation_error") or not r.get("bridge") or r["errors"] or r["scripts"]]
+    for r in results:
+        if r["url"] in restored_urls and not r.get("map") and r not in broken:
+            broken.append(r)
     missing={x[0] for r in results for x in r["data_errors"]}
     summary={"projects":len(p.projects),"urls":len(results),"usable":len(results)-len(broken),
              "maps":sum(bool(r.get("map")) for r in results),"data_errors":len(missing),"broken":broken}
