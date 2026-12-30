@@ -698,6 +698,42 @@
       "snapshot": true,
       "note": "Veřejný pravidelný rozpis 7 odjezdů v každém směru ověřen 2026-12-30, jízdní doba přibližně šest hodin. Délka platnosti nevyhlášena; další dny pouze pokud doložené dřívějším datovaným rozpisem. Zpět: https://longway.ge/en/yerevan-to-tbilisi-bus.",
       "detailNote": "Plánovaný minibus dle zveřejněného rozpisu. Příjezd přibližný podle uváděné šestihodinové jízdní doby; výstup a nástup podle rezervace. Nejde o GPS."
+    },
+    {
+      "id": "georgian-bus-ge",
+      "name": "Georgian Bus – Tbilisi, Kutaisi, Batumi",
+      "info": "https://georgianbus.com/",
+      "license": "Jednotlivé publikované jízdní časy, zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-30",
+      "from": "2026-12-30",
+      "to": "2026-12-30",
+      "trips": 4,
+      "today": 4,
+      "march31": 0,
+      "file": "georgian-bus.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Veřejný rozpis ověřen 30.12.2026. Kratší nabídky se stejným odjezdem vynechány kvůli možnému zdvojení. Další dny zatím neověřeny.",
+      "detailNote": "Odhad podle zveřejněných časů, nikoli GPS. Pouze koncové stanice; některé souřadnice jsou přibližné."
+    },
+    {
+      "id": "ge-international-dec30",
+      "name": "Metro Turizm, LuxBus, Lüks Karadeniz, TransKomAlania – dálkové a mezistátní autobusy",
+      "info": "https://www.checkmybus.com/",
+      "license": "Jednotlivé publikované jízdní časy, zdroj uveden.",
+      "status": "ok",
+      "published": "2026-12-30",
+      "from": "2026-12-30",
+      "to": "2026-12-31",
+      "trips": 16,
+      "today": 14,
+      "march31": 0,
+      "file": "international-coaches-dec30.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Datované časy z CheckMyBus, Busbud a TransKomAlania (30.–31.12.2026); turecké a ruské časy převedeny do gruzínské časové zóny. Dny bez ověření nepřidány.",
+      "detailNote": "Odhad podle zveřejněných časů, nikoli GPS. Pouze koncové stanice; některé souřadnice jsou přibližné."
     }
   ]
 }
