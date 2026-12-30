@@ -1,0 +1,312 @@
+{
+  "source": "https://www.joanalkuwait.com/en/ferry-schedule",
+  "checked": "2026-12-30",
+  "months": [
+    "2026-12"
+  ],
+  "unpublished": [
+    "2027-01"
+  ],
+  "trips": [
+    {
+      "date": "2026-12-01",
+      "departure": "14:45",
+      "arrival": "16:15",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-01",
+      "departure": "17:15",
+      "arrival": "18:45",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-03",
+      "departure": "15:30",
+      "arrival": "17:00",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-03",
+      "departure": "17:30",
+      "arrival": "19:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-05",
+      "departure": "07:45",
+      "arrival": "09:15",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-05",
+      "departure": "09:30",
+      "arrival": "11:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-06",
+      "departure": "08:45",
+      "arrival": "10:15",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-06",
+      "departure": "10:45",
+      "arrival": "12:15",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-07",
+      "departure": "10:00",
+      "arrival": "11:30",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-07",
+      "departure": "12:30",
+      "arrival": "14:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-08",
+      "departure": "10:45",
+      "arrival": "12:15",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-08",
+      "departure": "13:15",
+      "arrival": "14:45",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-09",
+      "departure": "11:30",
+      "arrival": "13:00",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-09",
+      "departure": "14:30",
+      "arrival": "16:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-10",
+      "departure": "12:00",
+      "arrival": "13:30",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-10",
+      "departure": "14:30",
+      "arrival": "16:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-12",
+      "departure": "12:30",
+      "arrival": "14:00",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-12",
+      "departure": "14:30",
+      "arrival": "16:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-13",
+      "departure": "12:30",
+      "arrival": "14:00",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-13",
+      "departure": "15:00",
+      "arrival": "16:30",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-14",
+      "departure": "15:15",
+      "arrival": "16:45",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-15",
+      "departure": "13:30",
+      "arrival": "15:00",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-15",
+      "departure": "15:30",
+      "arrival": "17:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-16",
+      "departure": "14:00",
+      "arrival": "15:30",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-16",
+      "departure": "17:30",
+      "arrival": "19:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-17",
+      "departure": "14:15",
+      "arrival": "15:45",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-19",
+      "departure": "15:00",
+      "arrival": "16:30",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-19",
+      "departure": "17:00",
+      "arrival": "18:30",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-20",
+      "departure": "15:15",
+      "arrival": "16:45",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-20",
+      "departure": "17:15",
+      "arrival": "18:45",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-21",
+      "departure": "15:30",
+      "arrival": "17:00",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-21",
+      "departure": "17:30",
+      "arrival": "19:00",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-22",
+      "departure": "09:15",
+      "arrival": "10:45",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-22",
+      "departure": "11:00",
+      "arrival": "12:30",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-23",
+      "departure": "10:15",
+      "arrival": "11:45",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-23",
+      "departure": "12:45",
+      "arrival": "14:15",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-24",
+      "departure": "10:45",
+      "arrival": "12:15",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-24",
+      "departure": "12:45",
+      "arrival": "14:15",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-26",
+      "departure": "11:45",
+      "arrival": "13:15",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-26",
+      "departure": "14:15",
+      "arrival": "15:45",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-27",
+      "departure": "12:15",
+      "arrival": "13:45",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-27",
+      "departure": "14:45",
+      "arrival": "16:15",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-28",
+      "departure": "12:45",
+      "arrival": "14:15",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-28",
+      "departure": "16:15",
+      "arrival": "17:45",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-29",
+      "departure": "13:15",
+      "arrival": "14:45",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-29",
+      "departure": "16:45",
+      "arrival": "18:15",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-30",
+      "departure": "13:30",
+      "arrival": "15:00",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-30",
+      "departure": "17:00",
+      "arrival": "18:30",
+      "direction": "inbound"
+    },
+    {
+      "date": "2026-12-31",
+      "departure": "13:45",
+      "arrival": "15:15",
+      "direction": "outbound"
+    },
+    {
+      "date": "2026-12-31",
+      "departure": "16:15",
+      "arrival": "17:45",
+      "direction": "inbound"
+    }
+  ]
+}
