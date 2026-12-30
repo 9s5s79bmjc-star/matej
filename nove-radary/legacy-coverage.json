@@ -661,5 +661,25 @@
       "note": "Druhý zdroj: https://rail.day.az/en/route/baku-xirdalan. Jen potvrzený den, bez domýšlení dalších dat.",
       "detailNote": "Jen zveřejněné koncové časy. Mezilehlé časy nejsou doložené; poloha je přímkový odhad, nikoli GPS."
     }
+  ],
+  "ge": [
+    {
+      "id": "citybus-ge",
+      "name": "CityBus Georgia – dálkové autobusy",
+      "info": "https://citybus.ge/en/tbilisi-batumi/",
+      "license": "Jednotlivé publikované jízdní časy a polohy zastávek; zdroj CityBus Georgia.",
+      "status": "ok",
+      "published": "2026-12-30",
+      "from": "2026-12-29",
+      "to": "2026-12-30",
+      "trips": 9,
+      "today": 7,
+      "march31": 0,
+      "file": "citybus-coaches.json",
+      "format": "json",
+      "snapshot": true,
+      "note": "Zveřejněný týdenní rozpis zkontrolován 30.12.; kontrolní dny 29.–30.12. (vč. nočních spojů), bez deklarovaného konce platnosti. Zpět: https://citybus.ge/en/batumi-tbilisi/ · Sarpi: https://citybus.ge/en/tbilisi-sarpi/.",
+      "detailNote": "Poloha dle JŘ, nikoli GPS. U 09:00 z Tbilisi, 01:00 z Batumi a 01:00 do Sarpi jsou uvedeny mezizastávky dle dopravce. U ostatních jen koncové stanice."
+    }
   ]
 }
