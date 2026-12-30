@@ -1067,30 +1067,6 @@
         [
           "MXP–Centrale",
           "20:40"
-        ],
-        [
-          "MXP–Centrale",
-          "21:10"
-        ],
-        [
-          "MXP–Centrale",
-          "21:40"
-        ],
-        [
-          "MXP–Centrale",
-          "22:10"
-        ],
-        [
-          "MXP–Centrale",
-          "22:40"
-        ],
-        [
-          "MXP–Centrale",
-          "23:10"
-        ],
-        [
-          "MXP–Centrale",
-          "23:40"
         ]
       ],
       "estimatedArrival": true,
@@ -1281,30 +1257,6 @@
         [
           "Centrale–MXP",
           "20:30"
-        ],
-        [
-          "Centrale–MXP",
-          "21:00"
-        ],
-        [
-          "Centrale–MXP",
-          "21:30"
-        ],
-        [
-          "Centrale–MXP",
-          "22:00"
-        ],
-        [
-          "Centrale–MXP",
-          "22:30"
-        ],
-        [
-          "Centrale–MXP",
-          "23:00"
-        ],
-        [
-          "Centrale–MXP",
-          "23:30"
         ]
       ],
       "estimatedArrival": true,
@@ -1352,10 +1304,6 @@
         [
           "BGY–Centrale",
           "00:10"
-        ],
-        [
-          "BGY–Centrale",
-          "00:40"
         ],
         [
           "BGY–Centrale",
@@ -1751,14 +1699,6 @@
         [
           "Centrale–BGY",
           "22:40"
-        ],
-        [
-          "Centrale–BGY",
-          "23:10"
-        ],
-        [
-          "Centrale–BGY",
-          "23:40"
         ]
       ],
       "estimatedArrival": true,
