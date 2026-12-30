@@ -9,7 +9,6 @@ on:
     - cron: '15 5,17 * * *'
 permissions:
   contents: write
-  pages: write
 concurrency:
   group: usa-public-timetables
   cancel-in-progress: false
@@ -43,11 +42,6 @@ jobs:
             sleep 7
           done
           exit 1
-      - name: Request Pages update for intercity data
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
       - name: Continue all regional feeds
         env:
           USA_IMPORT_SECONDS: '870'
