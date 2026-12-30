@@ -678,7 +678,7 @@
       "file": "citybus-coaches.json",
       "format": "json",
       "snapshot": true,
-      "note": "Zveřejněný týdenní rozpis zkontrolován 30.12.; kontrolní dny 29.–30.12. (vč. nočních spojů), bez deklarovaného konce platnosti. Zpět: https://citybus.ge/en/batumi-tbilisi/ · Sarpi: https://citybus.ge/en/tbilisi-sarpi/.",
+      "note": "Zveřejněný týdenní rozpis zkontrolován 2026-12-30; kontrolní dny 2026-12-29–2026-12-30 (vč. nočních spojů), bez deklarovaného konce platnosti. Zpět: https://citybus.ge/en/batumi-tbilisi/ · Sarpi: https://citybus.ge/en/tbilisi-sarpi/.",
       "detailNote": "Poloha dle JŘ, nikoli GPS. U 09:00 z Tbilisi, 01:00 z Batumi a 01:00 do Sarpi jsou uvedeny mezizastávky dle dopravce. U ostatních jen koncové stanice."
     }
   ]
