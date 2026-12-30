@@ -1,0 +1,3474 @@
+{
+  "checked": "2026-12-30",
+  "zone": "Asia/Taipei",
+  "status": "published_departures_only",
+  "sources": {
+    "gov": "https://www.motcmpb.gov.tw/ServerFile/Get/4d94db5a-b29f-4c43-a292-77d6f4ac1016?DLCount=1&Odf=True",
+    "penghu": "https://tnc-kao.com.tw/file/0a511c947b79a9f708025eb33d0ebae3",
+    "penghuDec": "https://tnc-kao.com.tw/schedule/timetable",
+    "matsu": "https://www.matsuebs.com/news/Detail/202612300000002",
+    "green30": "https://www.farnlin.com.tw/calendar_main_routestand.html?date=2026-12-30&mon=&routestand=25&year=",
+    "green31": "https://www.farnlin.com.tw/calendar_main_routestand.html?date=2026-12-31&mon=&routestand=25&year="
+  },
+  "ports": {
+    "kh": [
+      "Kaohsiung – Pier 1",
+      22.61988,
+      120.2726,
+      "https://tnc-kao.com.tw/guide",
+      "Referenční bod u autobusové zastávky Xinbin, cca 200 m od přístavní pokladny. Adresa: 5 Jiexing 1st St.",
+      "https://mapcarta.com/N2558130613"
+    ],
+    "mg": [
+      "Magong (Penghu) – passenger terminal",
+      23.56262,
+      119.56469,
+      "https://tnc-kao.com.tw/guide",
+      "Linhai Rd 36-1",
+      "https://mapcarta.com/N2423110537"
+    ],
+    "kl": [
+      "Keelung – West Passenger Terminal",
+      25.13508,
+      121.74162,
+      "https://www.matsu-nsa.gov.tw/en-US/transport/ferry",
+      "",
+      "https://mapcarta.com/N5171581149"
+    ],
+    "dy": [
+      "Dongyin – Zhongzhu Harbor",
+      26.363861,
+      120.484333,
+      "https://www.matsu-nsa.gov.tw/en-US/transport/ferry",
+      "",
+      "https://en.wikipedia.org/wiki/Zhongzhu_Harbor"
+    ],
+    "ng": [
+      "Nangan – Fuao Harbor",
+      26.1616,
+      119.940039,
+      "https://www.matsu-nsa.gov.tw/en-US/transport/ferry",
+      "",
+      "https://commons.wikimedia.org/wiki/Category:Fu%27ao_Harbor"
+    ],
+    "fg": [
+      "Taitung – Fugang Harbor",
+      22.791674,
+      121.19205,
+      "https://www.eastcoast-nsa.gov.tw/en/service/ferry/",
+      "",
+      "https://eng.taiwan.net.tw/m1.aspx?id=5855&sno=0000208"
+    ],
+    "gi": [
+      "Green Island – Nanliao Harbor",
+      22.659111,
+      121.474278,
+      "https://www.eastcoast-nsa.gov.tw/en/service/ferry/",
+      "",
+      "https://en.wikipedia.org/wiki/Green_Island_Nanliao_Harbor"
+    ],
+    "oi": [
+      "Orchid Island – Kaiyuan Harbor",
+      22.058222,
+      121.508167,
+      "https://www.eastcoast-nsa.gov.tw/en/service/ferry/",
+      "",
+      "https://commons.wikimedia.org/wiki/Category:Kaiyuan_Harbor"
+    ],
+    "dg": [
+      "Donggang – Passenger Port",
+      22.468611,
+      120.444444,
+      "https://www.tungliuen.com/",
+      "",
+      "https://www.motcmpb.gov.tw/ServerFile/Get/4ce29ad0-935a-4422-86b5-c4ed6cb2ef5f?DLCount=1&attachTable=4"
+    ],
+    "bs": [
+      "Xiaoliuqiu – Baisha Tourist Harbor",
+      22.35312,
+      120.38313,
+      "https://www.tungliuen.com/",
+      "",
+      "https://www.dbnsa.gov.tw/en/attraction/AttractionPage?a=187"
+    ]
+  },
+  "carriers": {
+    "penghu": [
+      "Penghu Ferry – Taiwan Navigation",
+      "https://tnc-kao.com.tw/en/schedule/information/booking"
+    ],
+    "matsu": [
+      "New Taima Ferry",
+      "https://www.matsuebs.com/"
+    ],
+    "fanli": [
+      "Fanli / Triumph",
+      "https://www.farnlin.com.tw/"
+    ],
+    "greenstar": [
+      "Green Island Star",
+      "https://280108.com.tw/"
+    ],
+    "goldstar": [
+      "Golden Star",
+      "https://www.281477.com.tw/"
+    ],
+    "unknown": [
+      "Dopravce podle odjezdové tabule",
+      "https://www.eastcoast-nsa.gov.tw/en/service/ferry/"
+    ],
+    "tungliu": [
+      "Tungliu Joint Ferry",
+      "https://www.tungliuen.com/"
+    ],
+    "taifu": [
+      "Tai Fu",
+      "https://tfship.com.tw/taifu/internet_ticket.aspx"
+    ],
+    "bluewhite": [
+      "Blue & White",
+      "https://t.bwship.tw/booking"
+    ]
+  },
+  "rows": [
+    {
+      "date": "2026-12-30",
+      "time": "07:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "07:40",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "08:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "08:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "08:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "09:00",
+      "from": "fg",
+      "to": "oi",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "09:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "09:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "green30"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "09:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "09:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "10:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "10:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "10:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "green30"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "10:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "10:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "10:45",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "11:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "11:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "11:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "11:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "12:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "12:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "12:36",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "13:00",
+      "from": "oi",
+      "to": "fg",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "13:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "green30"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "green30"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "14:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "15:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:15",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-30",
+      "time": "22:30",
+      "from": "kl",
+      "to": "dy",
+      "operator": "matsu",
+      "ship": "New Taima Ferry",
+      "source": "matsu"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "07:00",
+      "from": "dy",
+      "to": "ng",
+      "operator": "matsu",
+      "ship": "New Taima Ferry",
+      "source": "matsu"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "07:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "07:40",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "08:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "08:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "08:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "09:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "09:30",
+      "from": "ng",
+      "to": "kl",
+      "operator": "matsu",
+      "ship": "New Taima Ferry",
+      "source": "matsu"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "09:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "green31"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "09:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "09:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "10:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "10:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "10:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "green31"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "10:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "10:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "10:45",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "11:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "11:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "11:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "11:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "12:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "12:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "12:36",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "green31"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "green31"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "14:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "unknown",
+      "ship": "豪華客輪",
+      "source": "green31"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "15:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "17:15",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2026-12-31",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghuDec"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "07:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "07:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "07:40",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "08:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "08:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "08:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "08:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "09:00",
+      "from": "fg",
+      "to": "oi",
+      "operator": "goldstar",
+      "ship": "Golden Star 3",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "09:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "09:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "09:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "09:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "10:45",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "11:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "11:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "11:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "11:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "11:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "12:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "12:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "12:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "12:36",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "13:00",
+      "from": "oi",
+      "to": "fg",
+      "operator": "goldstar",
+      "ship": "Golden Star 3",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "13:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "14:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "14:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "14:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "14:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "15:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "15:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "15:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "15:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "16:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "16:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "17:15",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-01",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "07:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "07:40",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "08:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "08:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "08:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "09:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "09:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "09:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "09:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "10:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "10:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "10:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "10:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "10:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "10:45",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "11:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "11:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "11:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "11:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "11:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "12:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "12:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "12:36",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "13:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "14:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "14:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "14:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "14:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "15:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "16:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "16:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "17:15",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-02",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "07:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "07:40",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "08:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "08:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "08:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "09:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "09:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "09:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "09:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "10:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "10:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "10:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "10:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "10:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "10:45",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "11:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "11:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "11:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "11:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "12:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "12:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "12:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "fanli",
+      "ship": "Triumph 9",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "12:36",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "13:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "14:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "14:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "14:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "14:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "15:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "15:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "15:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "15:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "16:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "16:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "17:15",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-03",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "07:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "07:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "07:40",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "08:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "08:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "08:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "08:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:00",
+      "from": "fg",
+      "to": "oi",
+      "operator": "goldstar",
+      "ship": "Golden Star 3",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "09:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "10:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "10:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "10:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "10:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "10:45",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "11:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "11:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "11:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "11:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "12:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "12:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "12:36",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "12:50",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "13:00",
+      "from": "oi",
+      "to": "fg",
+      "operator": "goldstar",
+      "ship": "Golden Star 3",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "13:30",
+      "from": "fg",
+      "to": "gi",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "13:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "14:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "14:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "14:30",
+      "from": "gi",
+      "to": "fg",
+      "operator": "greenstar",
+      "ship": "Green Island Star",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "14:30",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "15:00",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "15:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "15:20",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "15:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "16:00",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "16:10",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "16:30",
+      "from": "dg",
+      "to": "bs",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "16:50",
+      "from": "dg",
+      "to": "bs",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "17:15",
+      "from": "bs",
+      "to": "dg",
+      "operator": "tungliu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "taifu",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-04",
+      "time": "17:20",
+      "from": "bs",
+      "to": "dg",
+      "operator": "bluewhite",
+      "ship": "",
+      "source": "gov"
+    },
+    {
+      "date": "2027-01-06",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-07",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-08",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-10",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-13",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-14",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-15",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-17",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-20",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-21",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-22",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-24",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-27",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-28",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-29",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-01-31",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-01",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-02",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-03",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-03",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-04",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-05",
+      "time": "11:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-06",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-06",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-07",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-09",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-10",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-10",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-11",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-11",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-12",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-14",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-17",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-18",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-19",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-21",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-24",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-25",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-02-26",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-01",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-02",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-02",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-03",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-05",
+      "time": "09:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-05",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-07",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-08",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-09",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-10",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-12",
+      "time": "09:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-12",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-14",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-17",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-19",
+      "time": "09:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-19",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-21",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-22",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-23",
+      "time": "16:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-24",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-26",
+      "time": "09:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-26",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-28",
+      "time": "15:30",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-29",
+      "time": "09:00",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-30",
+      "time": "09:00",
+      "from": "mg",
+      "to": "kh",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    },
+    {
+      "date": "2027-03-31",
+      "time": "23:30",
+      "from": "kh",
+      "to": "mg",
+      "operator": "penghu",
+      "ship": "Penghu",
+      "source": "penghu"
+    }
+  ]
+}
