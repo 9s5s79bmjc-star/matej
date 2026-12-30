@@ -7,7 +7,7 @@
     5
   ],
   "slug": "jihoafricka-republika-radar",
-  "summary": "Dálkové autobusy podle konkrétních zveřejněných nabídek. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026, také letní příměstské vlaky PRASA 14.12.–10.1.. Nejde o potvrzená živá vozidla. Doplněny více-denní lůžkové vlaky Rovos Rail a Blue Train s daty v roce 2027, Gautrain a Southern Shuttle. Další regionální, noční a přeshraniční jízdní řády a rezervace; přibližná poloha. Další veřejné dopravní rozpisy a rezervace 28.12.2026. Doplněno 30.12.2026: 15 vybraných svátečních a nedělních vlakových rozpisů PRASA na koridoru Kraaifontein–Bellville–Cape Town pro 1., 3. a 10.1.2027. Nejde o kompletní sváteční provoz.",
+  "summary": "Dálkové autobusy podle konkrétních zveřejněných nabídek. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026, také letní příměstské vlaky PRASA 14.12.–10.1.. Nejde o potvrzená živá vozidla. Doplněny více-denní lůžkové vlaky Rovos Rail a Blue Train s daty v roce 2027, Gautrain a Southern Shuttle. Další regionální, noční a přeshraniční jízdní řády a rezervace; přibližná poloha. Další veřejné dopravní rozpisy a rezervace 28.12.2026. Doplněno 30.12.2026: 15 vybraných svátečních a nedělních vlakových rozpisů PRASA na koridoru Kraaifontein–Bellville–Cape Town pro 1., 3. a 10.1.2027. Nejde o kompletní sváteční provoz. Doplněno 30.12.2026: 80 autobusových spojů z datovaných nabídek na 3.–4.1.2027, bez nereálných jízdních dob a duplicit.",
   "verified": "2026-12-30",
   "services": [
     {
@@ -21949,6 +21949,2338 @@
         "2027-01-10"
       ],
       "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-dated-2027-01-03-17949883533835",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 17949883533835 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          870
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1980
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-1778669360397",
+      "operator": "INTERCAPE SLEEPLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 1778669360397 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          780
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1970
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-179722504133416",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 179722504133416 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1080
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2265
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-4001",
+      "operator": "CITY TO CITY",
+      "mode": "bus",
+      "name": "Spoj 4001 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          780
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1835
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-179723939744099",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 179723939744099 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          690
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1880
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-178332499497291",
+      "operator": "INTERCAPE MEGALINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 178332499497291 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1140
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2280
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866997957964",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866997957964 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1110
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2295
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866991369314",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866991369314 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1080
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2250
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866947126292",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866947126292 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          930
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2280
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-17983751555666",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 17983751555666 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          720
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1965
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866907819328",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866907819328 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          690
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1880
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-4000",
+      "operator": "CITY TO CITY",
+      "mode": "bus",
+      "name": "Spoj 4000 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          660
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1755
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-179723928147907",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 179723928147907 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          615
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1800
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-179722494159483",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 179722494159483 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1020
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2130
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-17932760931566",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 17932760931566 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1050
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2265
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866913323142",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866913323142 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          690
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1935
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866930053616",
+      "operator": "INTERCAPE SLEEPLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177866930053616 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          780
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1965
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866994280041",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866994280041 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1110
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2325
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-179498705537597",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 179498705537597 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          870
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2040
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866942163940",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866942163940 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          960
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2265
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866988129295",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866988129295 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1080
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2240
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177866905746403",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866905746403 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          615
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1800
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-179319477274164",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 179319477274164 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          420
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          840
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-17866966314820",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 17866966314820 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          570
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1050
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-17866972048302",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 17866972048302 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1170
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1830
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-178669340494491",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 178669340494491 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1200
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1755
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-178669336834694",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 178669336834694 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          510
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1185
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177884138867039",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 177884138867039 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1230
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1720
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-177867300626074",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177867300626074 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          450
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          900
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-17787439166370",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 17787439166370 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          480
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1020
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-179319598937487",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 179319598937487 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          750
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1200
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-178669930527796",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 178669930527796 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          660
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1140
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-179301742629272",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 179301742629272 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1230
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1685
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-03-1778758415362",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 1778758415362 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          540
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1810
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-03",
+      "from": "2027-01-03",
+      "to": "2027-01-03",
+      "days": [],
+      "dates": [
+        "2027-01-03"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866936044170",
+      "operator": "INTERCAPE SLEEPLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177866936044170 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          780
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1970
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-179498835385747",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 179498835385747 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          870
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1980
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-4001",
+      "operator": "CITY TO CITY",
+      "mode": "bus",
+      "name": "Spoj 4001 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          780
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1835
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-179722504191011",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 179722504191011 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1080
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2265
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-17972393977427",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 17972393977427 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          690
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1880
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-178332499492503",
+      "operator": "INTERCAPE MEGALINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 178332499492503 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1140
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2280
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866947143137",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866947143137 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          930
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2280
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866997981757",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866997981757 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1110
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2295
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866907892436",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866907892436 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          690
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1880
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-179837515572984",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 179837515572984 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          720
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1965
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866991337735",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866991337735 · Johannesburg → Cape Town",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1080
+        ],
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          2250
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-cape-town/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-4000",
+      "operator": "CITY TO CITY",
+      "mode": "bus",
+      "name": "Spoj 4000 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          660
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1755
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-179723928160737",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 179723928160737 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          615
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1800
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-1797224941531",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 1797224941531 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1020
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2130
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-179327609316685",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 179327609316685 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1050
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2265
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866930037445",
+      "operator": "INTERCAPE SLEEPLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177866930037445 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          780
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1965
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866988128055",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866988128055 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1080
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2240
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866905772735",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866905772735 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          615
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1800
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-17949870556697",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 17949870556697 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          870
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2040
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866942135782",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866942135782 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          960
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2265
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866913373807",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866913373807 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          690
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1935
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177866994290214",
+      "operator": "INTERCAPE SLEEPLINER",
+      "mode": "bus",
+      "name": "Spoj 177866994290214 · Cape Town → Johannesburg",
+      "stops": [
+        [
+          "Cape Town",
+          -33.925,
+          18.424,
+          1110
+        ],
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          2325
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/cape-town-to-johannesburg/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-178669336869791",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 178669336869791 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          510
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1185
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-179319598927438",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 179319598927438 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          750
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1200
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-179301742647560",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 179301742647560 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1230
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1685
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-178669340446181",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 178669340446181 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1200
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1755
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-17866972049161",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 17866972049161 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1170
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1830
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177884138818863",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 177884138818863 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1230
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1720
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-179319477230851",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 179319477230851 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          420
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          840
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-17866993051516",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 17866993051516 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          660
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1140
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-17866966314783",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 17866966314783 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          570
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1050
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177867300651124",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177867300651124 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          450
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          900
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-17787439163325",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 17787439163325 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          480
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1020
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177875841591661",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 177875841591661 · Johannesburg → Durban",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          540
+        ],
+        [
+          "Durban",
+          -29.858,
+          31.022,
+          1810
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-durban/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177997222299329",
+      "operator": "INTERCAPE BUDGETLINER",
+      "mode": "bus",
+      "name": "Spoj 177997222299329 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1140
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1950
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177980397571752",
+      "operator": "INTERCAPE BUDGETLINER",
+      "mode": "bus",
+      "name": "Spoj 177980397571752 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1050
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          2085
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177978846342010",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 177978846342010 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1080
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1900
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          2090
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177997200314650",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 177997200314650 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1110
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1910
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177997190598875",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177997190598875 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1140
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          2085
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177978519313634",
+      "operator": "INTERCAPE BUDGETLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 177978519313634 · Johannesburg → Mthatha",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1170
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1995
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-mthatha/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-177980243718811",
+      "operator": "BIG SKY",
+      "mode": "bus",
+      "name": "Spoj 177980243718811 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1020
+        ],
+        [
+          "Mthatha",
+          -31.59,
+          28.79,
+          1750
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1995
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-178333052179147",
+      "operator": "INTERCAPE MEGALINER",
+      "mode": "bus",
+      "name": "Spoj 178333052179147 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          735
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1680
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-17949119122207",
+      "operator": "INTERCAPE MAINLINER EXPRESS",
+      "mode": "bus",
+      "name": "Spoj 17949119122207 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1080
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1875
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-178333100121771",
+      "operator": "INTERCAPE MEGALINER",
+      "mode": "bus",
+      "name": "Spoj 178333100121771 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1110
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1980
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-178575925338944",
+      "operator": "INTERCAPE MAINLINER",
+      "mode": "bus",
+      "name": "Spoj 178575925338944 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          735
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          1680
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-dated-2027-01-04-5613",
+      "operator": "JACOBSCOACHES",
+      "mode": "bus",
+      "name": "Spoj 5613 · Johannesburg → East London",
+      "stops": [
+        [
+          "Johannesburg",
+          -26.204,
+          28.047,
+          1150
+        ],
+        [
+          "East London",
+          -33.015,
+          27.911,
+          2025
+        ]
+      ],
+      "source": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "booking": "https://travelticket.co.za/routes/johannesburg-to-east-london/2027-01-04",
+      "from": "2027-01-04",
+      "to": "2027-01-04",
+      "days": [],
+      "dates": [
+        "2027-01-04"
+      ],
+      "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
     }
   ]
 }
