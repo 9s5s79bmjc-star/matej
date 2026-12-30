@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-29T05:28:56.417780+00:00",
+  "checked": "2026-12-30T04:30:23.445072+00:00",
   "dates": [
-    "20261228",
     "20261229",
     "20261230",
-    "20261231"
+    "20261231",
+    "20270101"
   ],
   "sources": [
     {
@@ -25,14 +25,14 @@
       "asset": 131910,
       "provider": "BONOMI",
       "status": "ok",
-      "trips": 46,
+      "trips": 52,
       "error": null
     },
     {
       "asset": 131947,
       "provider": "GIANOLINI",
       "status": "ok",
-      "trips": 81,
+      "trips": 89,
       "error": null
     },
     {
@@ -50,6 +50,13 @@
       "error": null
     },
     {
+      "asset": 132058,
+      "provider": "TRASPBS-SUD",
+      "status": "ok",
+      "trips": 625,
+      "error": null
+    },
+    {
       "asset": 132275,
       "provider": "CTB",
       "status": "ok",
@@ -60,14 +67,14 @@
       "asset": 132386,
       "provider": "STPS",
       "status": "ok",
-      "trips": 319,
+      "trips": 383,
       "error": null
     },
     {
       "asset": 131679,
       "provider": "CAL",
       "status": "ok",
-      "trips": 1932,
+      "trips": 1596,
       "error": null
     },
     {
@@ -88,21 +95,21 @@
       "asset": 131790,
       "provider": "BGTRASP-EST",
       "status": "ok",
-      "trips": 914,
+      "trips": 999,
       "error": null
     },
     {
       "asset": 132121,
       "provider": "PEREGO",
       "status": "ok",
-      "trips": 230,
+      "trips": 338,
       "error": null
     },
     {
       "asset": 132158,
       "provider": "SABBA",
       "status": "ok",
-      "trips": 28,
+      "trips": 27,
       "error": null
     },
     {
@@ -116,7 +123,7 @@
       "asset": 132232,
       "provider": "APAM",
       "status": "ok",
-      "trips": 977,
+      "trips": 1229,
       "error": null
     },
     {
@@ -144,7 +151,7 @@
       "asset": 131346,
       "provider": "COMO-FUNBUS",
       "status": "ok",
-      "trips": 669,
+      "trips": 756,
       "error": null
     },
     {
@@ -172,7 +179,7 @@
       "asset": 131494,
       "provider": "TRENORD",
       "status": "ok",
-      "trips": 2396,
+      "trips": 2520,
       "error": null
     },
     {
@@ -186,7 +193,7 @@
       "asset": 131568,
       "provider": "BGTRASP-OV",
       "status": "ok",
-      "trips": 686,
+      "trips": 769,
       "error": null
     },
     {
@@ -200,14 +207,14 @@
       "asset": 131642,
       "provider": "NLI",
       "status": "ok",
-      "trips": 267,
+      "trips": 291,
       "error": null
     },
     {
       "asset": 310527,
       "provider": "TRENITALIA",
       "status": "ok",
-      "trips": 376,
+      "trips": 425,
       "error": null
     },
     {
@@ -235,7 +242,7 @@
       "asset": 1251813,
       "provider": "VARESINE",
       "status": "ok",
-      "trips": 1298,
+      "trips": 1260,
       "error": null
     },
     {
@@ -248,9 +255,9 @@
     {
       "asset": 1999880,
       "provider": "COMINARDISRL",
-      "status": "ok",
-      "trips": 3,
-      "error": null
+      "status": "unavailable",
+      "trips": 0,
+      "error": "no date-valid local trips"
     },
     {
       "asset": 2000073,
@@ -263,7 +270,7 @@
       "asset": 2000110,
       "provider": "VERTICAB",
       "status": "ok",
-      "trips": 424,
+      "trips": 594,
       "error": null
     },
     {
@@ -316,17 +323,10 @@
       "error": null
     },
     {
-      "asset": 132058,
-      "provider": "TRASPBS-SUD",
-      "status": "ok",
-      "trips": 625,
-      "error": null
-    },
-    {
       "asset": 132312,
       "provider": "BRESCIATRASP",
       "status": "ok",
-      "trips": 3542,
+      "trips": 4571,
       "error": null
     },
     {
@@ -340,7 +340,7 @@
       "asset": 131309,
       "provider": "ATB",
       "status": "ok",
-      "trips": 6808,
+      "trips": 6275,
       "error": null
     },
     {
