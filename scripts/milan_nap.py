@@ -8,7 +8,11 @@ BASE=pathlib.Path(__file__).resolve().parents[1]
 OUT=BASE/"milan-data"
 TZ=ZoneInfo("Europe/Rome")
 TODAY=dt.datetime.now(TZ).date()
-DAYS=[TODAY+dt.timedelta(days=i) for i in range(-1,3)]
+# Retain exactly published service days through the requested quarter.
+# After March, resume the ordinary rolling four-day horizon automatically.
+TARGET=dt.date(2027,3,31)
+HORIZON=max(TODAY+dt.timedelta(days=2),TARGET)
+DAYS=[TODAY+dt.timedelta(days=i) for i in range(-1,(HORIZON-TODAY).days+1)]
 DATES=[d.strftime("%Y%m%d") for d in DAYS]
 STARTS=[int(dt.datetime.combine(d,dt.time(12),TZ).timestamp())-43200 for d in DAYS]
 CAT="https://www.cciss.it/nap/mmtis/public/en/catalog/Dataset/5486"
@@ -243,7 +247,8 @@ def main():
         for t in tr:
             for s in t[6]:s[0]+=base
         allst.extend(st);allt.extend(tr)
-        manifest.append({"asset":asset,"provider":label,"status":result,"trips":len(tr),"error":err})
+        counts=collections.Counter(DATES[i] for t in tr for i in t[4])
+        manifest.append({"asset":asset,"provider":label,"status":result,"trips":len(tr),"error":err,"last_service":max(counts,default=None),"endpoint_counts":{d:counts[d] for d in ("20270101","20270131","20270228","20270331") if d in DATES}})
     data={"key":"nap","generated":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"Regione Lombardia / Italian NAP / original operators (NeTEx)","source_url":CAT,"dates":DATES,"starts":STARTS,"stops":allst,"trips":allt,"shapes":{}}
     if allt:
         tmp=OUT/"nap.tmp.gz"

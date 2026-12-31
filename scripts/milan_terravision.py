@@ -106,18 +106,20 @@ def refresh():
     bgy_url = "https://www.terravision.eu/airport_transfer/bus-bergamo-airport-milan/"
     bgy_it = "https://www.terravision.eu/italiano/airport_transfer/bus-aeroporto-di-bergamo-milano/"
     failures = []
+    refreshed = 0
     for url, it_url, routes in [
         (URL, IT_URL, [([T1,T2,CENTRAL],[0,10,50],"MXP–Centrale"),([CENTRAL,T2,T1],[0,40,50],"Centrale–MXP")]),
         (bgy_url,bgy_it,[([bergamo,CENTRAL],[0,50],"BGY–Centrale"),([CENTRAL,bergamo],[0,50],"Centrale–BGY")])
     ]:
         try:
             pair = download_pair(url,it_url)
+            refreshed += 1
             groups.extend(group(stops,offsets,line,times,url) for (stops,offsets,line),times in zip(routes,pair))
         except Exception as e:
             failures.append(str(e))
             groups.extend(g for g in old.get("groups",[]) if g.get("source")==url and g.get("calendar",{}).get("from")==date)
-    if not groups:
-        raise RuntimeError("No verified public departures")
+    if not refreshed:
+        raise RuntimeError("No newly verified public departures; previous snapshot unchanged: " + "; ".join(failures))
     data = {"asOf":date,"note":"Daily public timetable snapshot; estimated journey times, no GPS or seat availability. Prior dated snapshots retained briefly for overnight trips.", "groups":groups}
     tmp = OUT.with_suffix(".tmp")
     tmp.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

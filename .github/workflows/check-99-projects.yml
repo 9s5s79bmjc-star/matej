@@ -81,6 +81,32 @@ jobs:
               raise SystemExit('Published catalog differs from main; expected retired IDs '+str(expected_retired))
           print('Verified current public catalog: 99 entries; retired IDs:',expected_retired,flush=True)
           urls=list(dict.fromkeys(u for row in p.projects for u in row))
+          # The original 99-project catalog predates standalone city maps and boards.
+          # Include every advertised local destination on the current homepage too.
+          class HomeLinks(HTMLParser):
+              def __init__(self):
+                  super().__init__();self.urls=[]
+              def handle_starttag(self,tag,attrs):
+                  if tag!='a':return
+                  h=dict(attrs).get('href','')
+                  if not h.startswith('./'):return
+                  u=urllib.parse.urljoin(ROOT,h)
+                  if not u.startswith(ROOT):return
+                  path=urllib.parse.urlsplit(u).path
+                  if path.endswith(('/radar-platnost.html','/presun-lovable.html','/radary-lovable.html')):return
+                  self.urls.append(u)
+          def canonical(u):
+              a=urllib.parse.urlsplit(u)
+              path=a.path.removesuffix('index.html').rstrip('/')
+              query=urllib.parse.urlencode(sorted((k,v) for k,v in urllib.parse.parse_qsl(a.query) if k!='v'))
+              return (path,query)
+          with open('index.html',encoding='utf-8') as f:
+              homepage=HomeLinks();homepage.feed(f.read())
+          by_key={canonical(u):u for u in urls}
+          original_urls=list(urls)
+          for u in homepage.urls:by_key.setdefault(canonical(u),u)
+          print('ORIGINAL TARGETS',len(urls),'TOTAL INCLUDING NEW RADARS AND BOARDS',len(by_key),flush=True)
+          urls=list(dict.fromkeys(original_urls+list(by_key.values())))
           print('PROJECTS',len(p.projects),'LINKS',sum(map(len,p.projects)),'UNIQUE URLS',len(urls),flush=True)
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
               results=list(pool.map(check,urls))

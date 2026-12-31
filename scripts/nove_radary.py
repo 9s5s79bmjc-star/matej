@@ -179,10 +179,15 @@ def import_one(code,cfg,source):
             end=max((b for a,b in used_ranges),default=None)
             start=min((a for a,b in used_ranges),default=None)
             march=dt.date(2027,3,31)
-            march_count=sum(tcount[i] for i,s in enumerate(service_list) if active(s,march))
+            endpoints=[dt.date(2027,1,1),dt.date(2027,1,31),dt.date(2027,2,28),march]
+            endpoint_counts={d.isoformat():sum(tcount[i] for i,s in enumerate(service_list) if active(s,d)) for d in endpoints}
+            march_count=endpoint_counts[march.isoformat()]
+            # A clipped cache can be shorter than the source calendar. Count only
+            # already validated trip templates with service on the full source calendar.
+            original_march_count=sum(tcount[i] for i,k in enumerate(live) if active(services[k],march))
             active_today=sum(tcount[i] for i,s in enumerate(service_list) if active(s,today))
             record={"id":sid,"name":name,"url":url,"info":info,"license":license,"zone":zone,"published":feedinfo.get("feed_version") or modified or "", "downloaded":dt.datetime.now(dt.timezone.utc).isoformat(),
-                "checked_date":today.isoformat(),"sha256":sha,"status":"ok" if result else "expired-or-empty","source_from":str(first or ""),"source_to":str(latest or ""),"from":str(start or ""),"to":str(end or ""),"total":total,"trips":len(result),"today":active_today,"march31":march_count,"frequency_templates":freqcount,"nonexact_intervals":interval,"invalid":bad}
+                "checked_date":today.isoformat(),"sha256":sha,"status":"ok" if result else "expired-or-empty","source_from":str(first or ""),"source_to":str(latest or ""),"from":str(start or ""),"to":str(end or ""),"total":total,"trips":len(result),"today":active_today,"march31":march_count,"endpoint_counts":endpoint_counts,"source_march31_for_cached_templates":original_march_count,"frequency_templates":freqcount,"nonexact_intervals":interval,"invalid":bad}
             if opts.get("windowDays"):
                 record["note"]="Klouzavý uložený výřez do "+str(end or "bez dat")+"; konec zdrojového kalendáře "+str(latest or "neověřen")+". Časy vycházejí výhradně z původního GTFS."
             if result:

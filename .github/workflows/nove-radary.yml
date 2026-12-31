@@ -30,22 +30,35 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # Generate against the current main on each attempt. A concurrent
-          # publisher may change the same binary GTFS files or manifests.
-          # Never force-push or auto-merge incompatible snapshots.
-          for i in 1 2 3; do
-            git fetch --depth=1 origin main
-            git reset --hard FETCH_HEAD
+          # Download once; rebase on unrelated concurrent publishers rather than
+          # spending another 7 minutes downloading the same data after each push.
+          # Only regenerate if there is a real overlapping data conflict.
+          for generation in 1 2; do
+            git fetch --no-tags origin main
+            git reset --hard origin/main
             python3 -m py_compile scripts/nove_radary.py
             python3 scripts/nove_radary.py
             git add -A -- nove-radary
             if git diff --cached --quiet; then exit 0; fi
             git commit -m "Refresh verified source timetables for replacement radars"
-            if git push origin HEAD:main; then exit 0; fi
-            echo "Publish rejected; regenerating against latest main (attempt $i/3)" >&2
-            sleep $((i * 5))
+            conflict=0
+            for publish in 1 2 3 4 5 6 7 8; do
+              if ! git fetch --no-tags origin main; then sleep 3; continue; fi
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                conflict=1
+                break
+              fi
+              if git push origin HEAD:main; then exit 0; fi
+              sleep $((publish * 2))
+            done
+            if test "$conflict" = 0; then
+              echo "Publishing could not complete; no force push attempted." >&2
+              exit 1
+            fi
+            echo "Overlapping data change; regenerating against latest main" >&2
           done
-          echo "Unable to publish after 3 attempts; no existing data overwritten." >&2
+          echo "Unable to publish without overwriting newer source data." >&2
           exit 1
       - name: Request Pages rebuild
         env:

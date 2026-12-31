@@ -1,4 +1,4 @@
-"""Build a three-service-day Milan and Lombardy GTFS fallback; no synthetic trips."""
+"""Build date-validated Milan and Lombardy GTFS through March 2027; no synthetic trips."""
 import collections, csv, datetime as dt, gzip, html.parser, io, json, math, pathlib, re, shutil, tempfile, urllib.request, urllib.parse, zipfile
 from zoneinfo import ZoneInfo
 BASE=pathlib.Path(__file__).resolve().parents[1]
@@ -8,7 +8,11 @@ LIST="https://api.transitous.org/gtfs/"
 UA="MilanTransportRadar/2.0 (+https://github.com/9s5s79bmjc-star/matej/issues)"
 T=ZoneInfo("Europe/Rome")
 TODAY=dt.datetime.now(T).date()
-DAYS=[TODAY+dt.timedelta(days=i) for i in range(-1,3)]
+# Retain exactly published service days through the requested quarter.
+# After March, resume the ordinary rolling four-day horizon automatically.
+TARGET=dt.date(2027,3,31)
+HORIZON=max(TODAY+dt.timedelta(days=2),TARGET)
+DAYS=[TODAY+dt.timedelta(days=i) for i in range(-1,(HORIZON-TODAY).days+1)]
 DATES=[d.strftime("%Y%m%d") for d in DAYS]
 EPOCH=[int(dt.datetime.combine(d,dt.time(12),T).timestamp())-43200 for d in DAYS]
 def get(url):
@@ -59,6 +63,8 @@ def extract(z,key,source):
         i=DATES.index(r["date"])
         if r.get("exception_type")=="1":services[r["service_id"]].add(i)
         elif r.get("exception_type")=="2":services[r["service_id"]].discard(i)
+    # Reuse each service's immutable list across trips (important on national feeds).
+    services={key:sorted(days) for key,days in services.items()}
     agency={r.get("agency_id",""):r.get("agency_name","") for r in rows(z,"agency.txt")}
     routes={}
     for r in rows(z,"routes.txt"):
@@ -77,7 +83,7 @@ def extract(z,key,source):
     for r in rows(z,"trips.txt"):
         days=services.get(r.get("service_id"))
         route=routes.get(r.get("route_id"))
-        if days and route:trips[r["trip_id"]]=[route,sorted(days),r.get("shape_id",""),r.get("trip_headsign",""),r.get("trip_short_name","")]
+        if days and route:trips[r["trip_id"]]=[route,days,r.get("shape_id",""),r.get("trip_headsign",""),r.get("trip_short_name","")]
     if not trips or not local:raise ValueError(f"{key}: no valid schedules in {DATES}")
     times=collections.defaultdict(list)
     touches=set()
@@ -197,9 +203,10 @@ def build(key,urls,source):
                 if temp.stat().st_size>40_000_000:temp.unlink();raise ValueError("fallback exceeds reasonable size")
                 temp.replace(target)
                 print(key,len(data["stops"]),len(data["trips"]),len(data["shapes"]),"stops/trips/shapes",flush=True)
-                return True
+                counts=collections.Counter(DATES[i] for t in data["trips"] for i in t[4])
+                return {"trip_templates":len(data["trips"]), "last_service":max(counts,default=None), "endpoint_counts":{d:counts[d] for d in ("20270101","20270131","20270228","20270331") if d in DATES}}
         except Exception as e:print("Failed",key,type(e).__name__,str(e)[:250],flush=True)
-    return False
+    return None
 
 # Direct official datasets and date-validated supplements.
 TPL="https://www.agenziatpl.it/open-data/gtfs"
@@ -290,8 +297,8 @@ def main():
         preferred=["https://proxy.busone.app/"+BUSONE[key]+"/gtfs.zip"] if key in BUSONE else []
         if key=="swiss":preferred+=sw
         urls=list(dict.fromkeys(preferred+([dynamic[key]] if key in dynamic else [])+urls+([mirror[key]] if key in mirror else [])))
-        ok=build(key,urls,source)
-        return {"key":key,"source":source,"status":"ok" if ok else "unavailable","file":key+".json.gz","urls":urls}
+        coverage=build(key,urls,source)
+        return {"key":key,"source":source,"status":"ok" if coverage else "unavailable","file":key+".json.gz","urls":urls,**(coverage or {})}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         result=list(pool.map(one,FEEDS))
     manifest={"checked":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":result,"dates":DATES}

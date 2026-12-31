@@ -23,8 +23,11 @@ jobs:
           sparse-checkout: |
             scripts/milan_terravision.py
             milan-data/terravision-daily.json
-      - run: python3 scripts/milan_terravision.py
+      - name: Fetch and validate public departures
+        id: fetch
+        run: python3 scripts/milan_terravision.py
       - name: Save validated dated snapshot
+        if: ${{ !cancelled() && (steps.fetch.outcome == 'success' || steps.fetch.outcome == 'failure') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

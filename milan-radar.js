@@ -38,7 +38,7 @@ function airportShuttle(terminal){const night=terminal==="1"?"02:30–04:00":"02
 function cityMode(t,f){let s=(t[1]+" "+t[2]+" "+t[8]).toLowerCase(),m=t[3];if((m==="RAIL"||m==="REGIONAL_RAIL")&&/intercity notte|nightjet|euro.?night/.test(s))return "NIGHT_RAIL";if(m==="RAIL"&&/frecciarossa|frecciargento|italo/.test(s))return "HIGHSPEED_RAIL";if(m==="RAIL"&&/trenord/.test(s)&&/^s\d/i.test(t[1]))return "SUBURBAN";if((m==="BUS"||m==="COACH")&&/malpensa|linate|orio al serio|airport|aeroporto|shuttle/.test(s))return "AIRPORT";if(["flix","blabla"].includes(f.key))return "COACH";return m}
 function addFeed(f){
  if(!f||!Array.isArray(f.trips)||!Array.isArray(f.stops)||!Array.isArray(f.dates))return;
- const usable=new Set(),assetsByDate=new Map(),modesByDate=new Map();for(const t of f.trips)for(const d of t[4]||[])if(f.dates[d]){const day=f.dates[d];usable.add(day);if(f.key==="atm"){if(!modesByDate.has(day))modesByDate.set(day,new Set());modesByDate.get(day).add(cityMode(t,f));}if(f.key==="nap"&&t[11]?.asset){if(!assetsByDate.has(day))assetsByDate.set(day,new Set());assetsByDate.get(day).add(t[11].asset)}}f.serviceDates=usable;f.assetsByDate=assetsByDate;f.modesByDate=modesByDate;const prev=feeds.get(f.key);if(prev&&prev.source_url!==f.source_url){rt.delete(f.key);live.delete(f.key)}feeds.set(f.key,f);
+ const usable=new Set(),assetsByDate=new Map(),modesByDate=new Map();for(const t of f.trips){const mode=f.key==="atm"?cityMode(t,f):null;for(const d of t[4]||[])if(f.dates[d]){const day=f.dates[d];usable.add(day);if(mode){if(!modesByDate.has(day))modesByDate.set(day,new Set());modesByDate.get(day).add(mode);}if(f.key==="nap"&&t[11]?.asset){if(!assetsByDate.has(day))assetsByDate.set(day,new Set());assetsByDate.get(day).add(t[11].asset)}}}f.serviceDates=usable;f.assetsByDate=assetsByDate;f.modesByDate=modesByDate;const prev=feeds.get(f.key);if(prev&&prev.source_url!==f.source_url){rt.delete(f.key);live.delete(f.key)}feeds.set(f.key,f);
 }
 async function getJSON(url,gz=false){
  const r=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status);
@@ -151,7 +151,7 @@ async function fallbackFlix(){
 function instances(f,t,now){
  let res=[],ss=t[6];if(!ss||ss.length<2)return res;
  for(const i of t[4]){
-  const epoch=f.starts[i],date=f.dates[i];if(!Number.isFinite(epoch))continue;
+  const epoch=f.starts[i],date=f.dates[i];if(!Number.isFinite(epoch)||epoch>now+25*3600)continue; // do not expand future-quarter frequency windows
   let offsets=[[0,false]];
    // ATM publishes interval-based services as well as exact scheduled departures.
    // Expand only published service windows; non-exact departures remain explicitly approximate.
