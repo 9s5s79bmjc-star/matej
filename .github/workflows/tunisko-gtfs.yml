@@ -125,7 +125,7 @@ jobs:
                   if blocked_until>time.monotonic():
                       continue
                   try:
-                      info=json.loads(fetch(host+'/api/3/action/package_show?id='+urllib.parse.quote('dfe6b078-3fea-4486-8cd0-4bf7b84946cb' if host=='https://catalog.data.gov.tn' and slug=='horaires-des-voyages-de-la-transtu-gtfs' else slug),2000000,12))['result']
+                      info=json.loads(fetch(host+'/api/3/action/package_show?id='+urllib.parse.quote('dfe6b078-3fea-4486-8cd0-4bf7b84946cb' if host=='https://catalog.data.gov.tn' and slug=='horaires-des-voyages-de-la-transtu-gtfs' else ('bef00987-6fae-4a99-b60d-c5d8e3747221' if host=='https://catalog.data.gov.tn' and slug=='horaires-du-reseau-ferre-de-la-sncft-gtfs-gtfs' else slug)),2000000,12))['result']
                       reachable=True
                       if str(info.get('license_id','')).lower().strip() not in allowed: continue
                       resources=info.get('resources',[])
