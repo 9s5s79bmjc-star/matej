@@ -117,15 +117,33 @@ jobs:
               if len(data)>limit: raise ValueError('download exceeds size limit')
               return data
           allowed = ('otl','other-open','cc-by','cc-zero','odc-by','odc-odbl')
-          def get_package(slug, kind):
+          # Verified permanent dataset IDs for national and sectoral catalogues.
+          ids={
+              ('https://catalog.data.gov.tn','horaires-des-voyages-de-la-transtu-gtfs'):'dfe6b078-3fea-4486-8cd0-4bf7b84946cb',
+              ('https://catalog.data.gov.tn','horaires-du-reseau-ferre-de-la-sncft-gtfs-gtfs'):'bef00987-6fae-4a99-b60d-c5d8e3747221',
+              ('https://catalog.data.gov.tn','horaires-des-voyages-de-la-societe-regionale-du-transport-du-jendouba-srtj-gtfs'):'4a049f4d-9e66-4be9-98c0-67013a449b7e',
+              ('https://catalogue-data.transport.tn','horaires-des-voyages-de-la-transtu-gtfs'):'fe6c29b8-86c8-44cd-b36d-d41b70fab3f2',
+              ('https://catalogue-data.transport.tn','horaires-du-reseau-ferre-de-la-sncft-gtfs-gtfs'):'f5a61fc9-5ed8-426f-a58a-6c39c8075560',
+              ('https://catalogue-data.transport.tn','horaires-des-voyages-de-la-societe-regionale-du-transport-du-jendouba-srtj-gtfs'):'76f61e42-45bf-476f-9704-3cad7b76bab6',
+          }
+          def packages(slug, kind):
               reachable=False
+              yielded=False
               for host in bases:
                   with host_lock:
                       blocked_until=blocked_hosts.get(host,0)
                   if blocked_until>time.monotonic():
                       continue
                   try:
-                      info=json.loads(fetch(host+'/api/3/action/package_show?id='+urllib.parse.quote('dfe6b078-3fea-4486-8cd0-4bf7b84946cb' if host=='https://catalog.data.gov.tn' and slug=='horaires-des-voyages-de-la-transtu-gtfs' else ('bef00987-6fae-4a99-b60d-c5d8e3747221' if host=='https://catalog.data.gov.tn' and slug=='horaires-du-reseau-ferre-de-la-sncft-gtfs-gtfs' else slug)),2000000,12))['result']
+                      candidates=list(dict.fromkeys([ids.get((host,slug),slug),slug]))
+                      info=None
+                      for ident in candidates:
+                          try:
+                              info=json.loads(fetch(host+'/api/3/action/package_show?id='+urllib.parse.quote(ident),2000000,12))['result']
+                              break
+                          except HTTPError as e:
+                              if e.code not in (400,404): raise
+                      if info is None:continue
                       reachable=True
                       if str(info.get('license_id','')).lower().strip() not in allowed: continue
                       resources=info.get('resources',[])
@@ -133,7 +151,9 @@ jobs:
                           items=[r for r in resources if str(r.get('format','')).upper()=='ZIP' or str(r.get('url','')).lower().split('?')[0].endswith('.zip')]
                       else:
                           items=sorted([r for r in resources if r.get('datastore_active') or str(r.get('format','')).upper() in ('CSV','XLSX')],key=lambda r:(not bool(r.get('datastore_active')),str(r.get('format','')).upper()!='CSV'))
-                      if items: return host,items[0]
+                      for item in items:
+                          yielded=True
+                          yield host,item
                   except Exception as e:
                       # A catalog outage or TLS error affects all its datasets. Avoid repeated slow requests during this run; never disable TLS verification.
                       # Do not block a host for a missing dataset (HTTP 4xx).
@@ -142,8 +162,11 @@ jobs:
                           with host_lock:
                               blocked_hosts[host]=time.monotonic()+host_cooldown
                       print('Catalog unavailable',host,slug,str(e)[:160])
-              if not reachable: raise ConnectionError('all public catalogs unavailable; license and resource not verified')
-              raise ValueError('no openly licensed resource found in reachable catalog')
+              if not yielded:
+                  if not reachable: raise ConnectionError('all public catalogs unavailable; license and resource not verified')
+                  raise ValueError('no openly licensed resource found in reachable catalog')
+          def get_package(slug, kind):
+              return next(packages(slug,kind))
           def validate_gtfs(payload):
               # Require a usable schedule calendar; an archived feed is not today's timetable.
               with zipfile.ZipFile(io.BytesIO(payload)) as z:
@@ -177,11 +200,22 @@ jobs:
               name,slug=item
               try:
                   try:
-                      host,resource=get_package(slug,'zip')
-                      url=resource['url']
-                      if not url.startswith(('https://','http://')): raise ValueError('invalid URL')
-                      payload=fetch(url,35*1024*1024)
-                      last=validate_gtfs(payload)
+                      # If a catalogue has an expired or broken ZIP, keep trying
+                      # the other openly licensed versions instead of stopping.
+                      attempted=set()
+                      errors=[]
+                      for host,resource in packages(slug,'zip'):
+                          url=resource.get('url','')
+                          if not url.startswith(('https://','http://')) or url in attempted:continue
+                          attempted.add(url)
+                          try:
+                              payload=fetch(url,35*1024*1024)
+                              last=validate_gtfs(payload)
+                              break
+                          except Exception as e:
+                              errors.append(str(e)[:120])
+                              print('Rejected GTFS version',name,host,str(e)[:120])
+                      else:raise ValueError('no current licensed ZIP: '+'; '.join(errors))
                   except Exception:
                       # Exact government datasets published under OTL, mirrored by Data4Tunisia.
                       # https://catalogue-data.transport.tn/dataset/?license_id=OTL&res_format=ZIP

@@ -1,0 +1,3558 @@
+{
+ "checked": "2026-12-31",
+ "target": "2027-03-31",
+ "technicalRun": 52937940002,
+ "summary": {
+  "projects": 99,
+  "active": 97,
+  "retired": 2,
+  "pages": 124,
+  "technicalPassed": 124,
+  "projectStatuses": {
+   "date-limited": 22,
+   "partially-confirmed": 23,
+   "not-verified": 50,
+   "retired": 2,
+   "live-board": 2
+  },
+  "records": 122
+ },
+ "method": "Kontrola existujících zdrojových kalendářů a výslovně datovaných rozpisů v repozitáři. Výsledky nejsou důkazem úplnosti ani volných míst. Technický test je samostatný; data z mapového výřezu se nezaměňují za konec celého jízdního řádu. Nula znamená, že v kontrolovaném souboru nebyl nalezen kladný záznam pro daný den, nikoli že v zemi nejede žádná doprava. Přítomnost dne 31. 3. pouze potvrzuje část zdrojů; chybění tohoto dne může být běžným dnem bez provozu.",
+ "projects": [
+  {
+   "id": 1,
+   "name": "Dopravni Radar Tchajwan",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/tw/",
+     "url": "./nove-radary/tw/",
+     "technical": true,
+     "priorValidity": "TRA do 28. 2. 2027; autobusy podle konkrétních zdrojů",
+     "priorData": "Ve snímku: Taipei/New Taipei 3352 čerstvých GPS autobusů, další 286 datovaných odjezdů silničního úřadu a 864 linek v doplňkové vrstvě. Celostátní autobusové GTFS nemá doložené aktivní jízdy; TRA pouze zveřejněné datumové kalendáře.",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – TW",
+       "path": "nove-radary/coverage.json",
+       "total": 4,
+       "audited": 4,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-11",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      },
+      {
+       "label": "TRA – oficiální datumové kalendáře",
+       "path": "nove-radary/tw/tra-manifest.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 0
+       },
+       "last": "2027-02-28",
+       "note": "Doložené jednotlivé dny v souboru."
+      },
+      {
+       "label": "TDX autobusové GTFS",
+       "path": "nove-radary/tw/bus-manifest.json",
+       "total": 6,
+       "audited": 6,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-11",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Světová doprava na mapě",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "brazilie-radar.html",
+     "url": "./brazilie-radar.html",
+     "technical": true,
+     "priorValidity": "28. 2. / odhad do 31. 3. 2027",
+     "priorData": "82 uložených rozpisů; 2 denní rozpisy Vale EFVM do 31. 3. jsou odhad pokračování. Připojeny samostatné GTFS zdroje, jejich aktuální pokrytí není potvrzeno.",
+     "evidence": [
+      {
+       "label": "brazilie – výslovně datované uložené spoje",
+       "path": "published-radar-data/brazilie.json",
+       "total": 82,
+       "audited": 64,
+       "counts": {
+        "2027-01-01": 2,
+        "2027-01-31": 3,
+        "2027-02-28": 3,
+        "2027-03-31": 0
+       },
+       "last": "2027-02-28",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    },
+    {
+     "path": "kena-radar.html",
+     "url": "./kena-radar.html",
+     "technical": true,
+     "priorValidity": "31. 1. / odhad do 31. 3. 2027",
+     "priorData": "236 rozpisů, z toho 40 odhadů pokračování pravidelného JŘ do 31. 3.; konkrétní jednotlivé termíny nejsou potvrzené.",
+     "evidence": [
+      {
+       "label": "kena – výslovně datované uložené spoje",
+       "path": "published-radar-data/kena.json",
+       "total": 236,
+       "audited": 95,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-11",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Colombia Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "kolumbie-radar.html",
+     "url": "./kolumbie-radar.html",
+     "technical": true,
+     "priorValidity": "7. 1. / 31. 1. / Bogotá 9. 4. 2027",
+     "priorData": "471 dálkových rozpisů (464 do 7. 1., 3 do 31. 1., 4 do 31. 12.); uložený MHD Bogotá kalendář do 9. 4. 2027 (157 455 rozpisů), Ibagué vlastní GTFS. Celostátní pokrytí neúplné.",
+     "evidence": [
+      {
+       "label": "Bogotá – kalendář zdroje",
+       "path": "kolumbie-data/calendar-coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-04-10",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      },
+      {
+       "label": "Dálkové spoje",
+       "path": "published-radar-data/kolumbie.json",
+       "total": 471,
+       "audited": 4,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2026-12-31",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "Japonský Dopravní Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "japonsko-radar.html",
+     "url": "./japonsko-radar.html",
+     "technical": true,
+     "priorValidity": "31. 12. 2026 – 1. 1. 2027 (hodinový výřez JST)",
+     "priorData": "270 z 535 zdrojů ve snímku. Průběžná obnova; delší platnost ani pokrytí všech dopravců nejsou potvrzeny.",
+     "evidence": [
+      {
+       "label": "Japonsko – GTFS kalendáře",
+       "path": "japonsko-data/manifest.json",
+       "total": 535,
+       "audited": 535,
+       "counts": {
+        "2027-01-01": 193,
+        "2027-01-31": 303,
+        "2027-02-28": 296,
+        "2027-03-31": 434
+       },
+       "last": "2027-04-03",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "name": "Poland Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "polsko-ukrajina-radar.html",
+     "url": "./polsko-ukrajina-radar.html",
+     "technical": true,
+     "priorValidity": "29. 12. 2026 (hodinový výřez)",
+     "priorData": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+     "evidence": [
+      {
+       "label": "Polsko a Ukrajina – aktuální mapový výřez",
+       "path": "polsko-ukrajina-data/manifest.json",
+       "total": 142,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "name": "Radar Dopravy Česko",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radar-cesko-praha-jedna-mapa.html",
+     "url": "./radar-cesko-praha-jedna-mapa.html",
+     "technical": true,
+     "priorValidity": "17. 12. 2026 – stará záloha",
+     "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "name": "Ghana Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "ghana-radar.html",
+     "url": "./ghana-radar.html",
+     "technical": true,
+     "priorValidity": "JIA Express do 1. 1. 2027; MMT bez doloženého kalendáře",
+     "priorData": "JIA Express: 14 konkrétních odjezdů 31.12. a 1.1.; Metro Mass Transit: 62 oficiálních tras bez potvrzené platnosti jednotlivých dnů. Archivní GTFS 0/3 dostupné v testu. Příjezdy JIA neznámé.",
+     "evidence": [
+      {
+       "label": "JIA – datované rezervace",
+       "path": "published-radar-data/ghana-departures.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-01",
+       "note": "Doložené jednotlivé dny v souboru."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "name": "Baltic Transit Pulse",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "pobalti-radar.html",
+     "url": "./pobalti-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno",
+     "priorData": "4 ze 6 GTFS zdrojů zpracovány, 2 nedostupné; kalendářový konec neověřen.",
+     "evidence": [
+      {
+       "label": "Pobaltí – aktuální GTFS",
+       "path": "pobalti-data/manifest.json",
+       "total": 6,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": null
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "name": "Morocco Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "maroko-radar.html",
+     "url": "./maroko-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "435 záznamů, 62 konkrétních březnových plaveb Baleària (včetně noční Nador–Almería). Vlaky ONCF do 31. 1.; autobusové rezervace kratší.",
+     "evidence": [
+      {
+       "label": "maroko – výslovně datované uložené spoje",
+       "path": "published-radar-data/maroko.json",
+       "total": 435,
+       "audited": 410,
+       "counts": {
+        "2027-01-01": 37,
+        "2027-01-31": 114,
+        "2027-02-28": 0,
+        "2027-03-31": 2
+       },
+       "last": "2027-03-31",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "name": "Paraguay Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "paraguay-radar.html",
+     "url": "./paraguay-radar.html",
+     "technical": true,
+     "priorValidity": "15. 1. / odhad do 31. 3. 2027",
+     "priorData": "867 pravidelných autobusových rozpisů terminálu Asunción do 31. 3. jako odhad pokračování; konkrétní datum není potvrzené. Ostatní končí dříve.",
+     "evidence": [
+      {
+       "label": "paraguay – výslovně datované uložené spoje",
+       "path": "published-radar-data/paraguay.json",
+       "total": 929,
+       "audited": 59,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 0
+       },
+       "last": "2027-02-28",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "name": "Radar Toledo",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "toledo-radar.html",
+     "url": "./toledo-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "name": "RegioJet Bus Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "regiojet-autobusy-v2.html",
+     "url": "./regiojet-autobusy-v2.html",
+     "technical": true,
+     "priorValidity": "neověřeno",
+     "priorData": "Přiložená komprimovaná záloha RegioJet, plus průběžný zdroj; konec zálohy neověřen.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "name": "Britský Dopravní Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "britanie-radar.html",
+     "url": "./britanie-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "name": "Gdańsk Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radary-2027/gdansk/index.html",
+     "url": "./radary-2027/gdansk/index.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "polsko-ukrajina-radar.html",
+     "url": "./polsko-ukrajina-radar.html?city=gdansk",
+     "technical": true,
+     "priorValidity": "29. 12. 2026 (hodinový výřez)",
+     "priorData": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+     "evidence": [
+      {
+       "label": "Polsko a Ukrajina – aktuální mapový výřez",
+       "path": "polsko-ukrajina-data/manifest.json",
+       "total": 142,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "name": "Ireland Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "irsko-radar.html",
+     "url": "./irsko-radar.html",
+     "technical": true,
+     "priorValidity": "průběžně / neověřeno",
+     "priorData": "Připojené externí mapy, datum konce JŘ zde není.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "name": "Lowlands &amp; Lines",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nizozemsko-radar.html",
+     "url": "./nizozemsko-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno / živě",
+     "priorData": "Kompresní GTFS kalendář se nepodařilo rozbalit; průběžné zdroje podle dostupnosti. Platí také pro Amsterdam a Rotterdam.",
+     "evidence": [
+      {
+       "label": "Nizozemský celostátní kalendář",
+       "path": "nizozemsko-data/calendar-coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-04-10",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "name": "Izraelský Dopravní Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/il/",
+     "url": "./nove-radary/il/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – IL",
+       "path": "nove-radary/coverage.json",
+       "total": 2,
+       "audited": 2,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-30",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "name": "Central Europe Rail Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radar-cesko-praha-jedna-mapa.html",
+     "url": "./radar-cesko-praha-jedna-mapa.html",
+     "technical": true,
+     "priorValidity": "17. 12. 2026 – stará záloha",
+     "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "slovensko-radar.html",
+     "url": "./slovensko-radar.html",
+     "technical": true,
+     "priorValidity": "29. 12. 2026 (hodinový výřez)",
+     "priorData": "21 zdrojů v posledním snímku; průběžná aktualizace, neověřený konec celého JŘ.",
+     "evidence": [
+      {
+       "label": "Slovensko – aktuální mapový výřez",
+       "path": "slovensko-data/manifest.json",
+       "total": 22,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "nemecko-radar.html",
+     "url": "./nemecko-radar.html",
+     "technical": true,
+     "priorValidity": "5. 1. 2027 + průběžně",
+     "priorData": "Datované doplňky do 5. 1.; živé GTFS a další dynamické zdroje podle dostupnosti.",
+     "evidence": [
+      {
+       "label": "Německo – GTFS (s částí Řecka)",
+       "path": "nemecko-recko-data/manifest.json",
+       "total": 4,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "name": "Řecký Dopravní Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radary-2027/recko/index.html",
+     "url": "./radary-2027/recko/index.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "nemecko-recko-radar.html",
+     "url": "./nemecko-recko-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "Německo a Řecko – GTFS",
+       "path": "nemecko-recko-data/manifest.json",
+       "total": 8,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "name": "Bosnia Transit Radar (67)",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "bosna-radar.html",
+     "url": "./bosna-radar.html",
+     "technical": true,
+     "priorValidity": "konec neověřen",
+     "priorData": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "presun-2027/bosna-dalkove.html",
+     "url": "./presun-2027/bosna-dalkove.html",
+     "technical": true,
+     "priorValidity": "11. 2. / 26. 6. 2027",
+     "priorData": "78 rozpisů Li-Bus a FlixBus; 31. 3. čtyři datované jízdy. Samostatný doplněk původní mapy, nikoli celý radar.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "name": "Swiss Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "svycarsko-radar.html",
+     "url": "./svycarsko-radar.html",
+     "technical": true,
+     "priorValidity": "29. 12. / část 31. 8. 2029",
+     "priorData": "Hodinový výřez do 29. 12.; některé povolené mezinárodní linky BAV mají vlastní platnost až do 31. 8. 2029; národní zdroje průběžně.",
+     "evidence": [
+      {
+       "label": "Švýcarsko – GTFS",
+       "path": "turecko-svycarsko-data/manifest.json",
+       "total": 3,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "name": "Radar BG RO PT",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "presun-2027/bg-ro-pt/bulharsko.html",
+     "url": "./presun-2027/bg-ro-pt/bulharsko.html",
+     "technical": true,
+     "priorValidity": "31. 12. 2026 / 26. 1. / 27. 6. 2027",
+     "priorData": "12 330 místních rozpisů (BDZ, Plovdiv, Varna) a sdílený mezinárodní FlixBus. Místní MHD jen do konce prosince, železnice do 26. 1.; FlixBus má vlastní kalendář.",
+     "evidence": [
+      {
+       "label": "Bulharsko – doplňkové GTFS",
+       "path": "public-extra-gtfs/supplements/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-12-31",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    },
+    {
+     "path": "presun-2027/bg-ro-pt/rumunsko.html",
+     "url": "./presun-2027/bg-ro-pt/rumunsko.html",
+     "technical": true,
+     "priorValidity": "11. 12. 2027 / 27. 6. 2027",
+     "priorData": "2 033 železničních rozpisů, 1 884 naplánovaných jízd 31. 3. Doložené trasy CFR chybějí, proto jsou vlaky v tabulích zastávek bez odhadovaných teček; mezinárodní FlixBus má společný zdroj.",
+     "evidence": [
+      {
+       "label": "Rumunsko – doplňkové GTFS",
+       "path": "public-extra-gtfs/supplements/coverage.json",
+       "total": 4,
+       "audited": 4,
+       "counts": {
+        "2027-01-01": 4,
+        "2027-01-31": 3,
+        "2027-02-28": 3,
+        "2027-03-31": 2
+       },
+       "last": "2027-04-30",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      },
+      {
+       "label": "Rumunsko – ostatní GTFS",
+       "path": "rumunsko-data/manifest.json",
+       "total": 30,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    },
+    {
+     "path": "presun-2027/bg-ro-pt/portugalsko.html",
+     "url": "./presun-2027/bg-ro-pt/portugalsko.html",
+     "technical": true,
+     "priorValidity": "31. 12. 2026 / 1. 1. / 27. 6. 2027",
+     "priorData": "21 184 rozpisů MHD Porto (STCP, Metro do Porto). Místní výřezy do 31. 12. / 1. 1.; FlixBus má vlastní kalendář. Není kompletní celostátní železnice.",
+     "evidence": [
+      {
+       "label": "Portugalsko – doplňkové GTFS",
+       "path": "public-extra-gtfs/supplements/coverage.json",
+       "total": 4,
+       "audited": 4,
+       "counts": {
+        "2027-01-01": 4,
+        "2027-01-31": 4,
+        "2027-02-28": 4,
+        "2027-03-31": 4
+       },
+       "last": "2027-12-11",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "name": "Rusko Transitní Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/ru/",
+     "url": "./nove-radary/ru/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – RU",
+       "path": "nove-radary/coverage.json",
+       "total": 4,
+       "audited": 4,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-05",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "name": "Belgium Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/be/",
+     "url": "./nove-radary/be/",
+     "technical": true,
+     "priorValidity": "30. 09. 2027",
+     "priorData": "49 952 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – BE",
+       "path": "nove-radary/coverage.json",
+       "total": 4,
+       "audited": 4,
+       "counts": {
+        "2027-01-01": 4,
+        "2027-01-31": 2,
+        "2027-02-28": 2,
+        "2027-03-31": 1
+       },
+       "last": "2027-09-30",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "name": "Canadian Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "kanada-radar/",
+     "url": "./kanada-radar/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "name": "BusRadar Plzeňský kraj",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "cesko-regionalni-radar.html",
+     "url": "./cesko-regionalni-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "name": "Riga Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radary-2027/riga/index.html",
+     "url": "./radary-2027/riga/index.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "name": "Europe Bus Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "regiojet-flixbus-autobusy.html",
+     "url": "./regiojet-flixbus-autobusy.html",
+     "technical": true,
+     "priorValidity": "průběžně / neověřeno",
+     "priorData": "Živá poloha podle zdroje; u evropské komprimované zálohy konec neověřen. FlixBus GB/US snímky do 4. 1.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "coach-world-radar/",
+     "url": "./coach-world-radar/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "name": "Balkan Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "bosna-radar.html",
+     "url": "./bosna-radar.html",
+     "technical": true,
+     "priorValidity": "konec neověřen",
+     "priorData": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "chorvatsko-radar.html",
+     "url": "./chorvatsko-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno",
+     "priorData": "Lokální GTFS soubory; rozsah jednotlivých kalendářů zatím neověřen.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "slovinsko-radar.html",
+     "url": "./slovinsko-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno",
+     "priorData": "IJPP, LPP, FlixBus a další zálohy; dlouhodobý rozsah neověřen.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "name": "Radar España",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "spanelsko-radar.html",
+     "url": "./spanelsko-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "name": "Bolivijský Dopravní Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/bo/",
+     "url": "./nove-radary/bo/",
+     "technical": true,
+     "priorValidity": "31. 12. 2026",
+     "priorData": "44 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – BO",
+       "path": "nove-radary/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2026-12-31",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "name": "Georgia Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/ge/",
+     "url": "./nove-radary/ge/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – GE",
+       "path": "nove-radary/coverage.json",
+       "total": 7,
+       "audited": 7,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 1
+       },
+       "last": "2027-06-28",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "name": "Bosnia Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "bosna-radar.html",
+     "url": "./bosna-radar.html",
+     "technical": true,
+     "priorValidity": "konec neověřen",
+     "priorData": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "presun-2027/bosna-dalkove.html",
+     "url": "./presun-2027/bosna-dalkove.html",
+     "technical": true,
+     "priorValidity": "11. 2. / 26. 6. 2027",
+     "priorData": "78 rozpisů Li-Bus a FlixBus; 31. 3. čtyři datované jízdy. Samostatný doplněk původní mapy, nikoli celý radar.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "name": "Busboard Route Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "cerny-most-liberec-odjezdy.html",
+     "url": "./cerny-most-liberec-odjezdy.html",
+     "technical": true,
+     "priorValidity": "1. 1. 2027",
+     "priorData": "Uložené odjezdy do 1. 1.; živé doplňky samostatně.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "name": "Vlakový Radar Česko",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radar-cesko-praha-jedna-mapa.html",
+     "url": "./radar-cesko-praha-jedna-mapa.html",
+     "technical": true,
+     "priorValidity": "17. 12. 2026 – stará záloha",
+     "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "name": "Armenia Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/am/",
+     "url": "./nove-radary/am/",
+     "technical": true,
+     "priorValidity": "13. 06. 2027",
+     "priorData": "14 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – AM",
+       "path": "nove-radary/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-06-13",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "name": "Ukraine Transit Map",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "polsko-ukrajina-radar.html",
+     "url": "./polsko-ukrajina-radar.html",
+     "technical": true,
+     "priorValidity": "29. 12. 2026 (hodinový výřez)",
+     "priorData": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+     "evidence": [
+      {
+       "label": "Polsko a Ukrajina – aktuální mapový výřez",
+       "path": "polsko-ukrajina-data/manifest.json",
+       "total": 142,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "name": "Italy Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "italie-radar.html",
+     "url": "./italie-radar.html",
+     "technical": true,
+     "priorValidity": "43 zdrojů s aktivním dnem 31. 3. 2027",
+     "priorData": "Italský katalog: 136 ze 140 zdrojů má stav ok/retained; 43 zdrojů uvádí 31.3. mezi skutečnými aktivními dny (mimo jiné Trenitalia, Trenord, Italo, FlixBus). Nejde o úplné pokrytí všech dopravců.",
+     "evidence": [
+      {
+       "label": "Itálie – skutečné aktivní dny",
+       "path": "italie-data/index.json",
+       "total": 140,
+       "audited": 136,
+       "counts": {
+        "2027-01-01": 71,
+        "2027-01-31": 62,
+        "2027-02-28": 49,
+        "2027-03-31": 43
+       },
+       "last": "2027-04-03",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "name": "Cyprus Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "presun-2027/kypr.html",
+     "url": "./presun-2027/kypr.html",
+     "technical": true,
+     "priorValidity": "28. 3. 2027 / Pame 29. 1. 2027",
+     "priorData": "7 zdrojů, 53 371 rozpisů; 15. 3. 5 587 skutečně kalendářovaných jízd, 31. 3. zatím žádné. Odhad poloh, nikoli GPS.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "name": "Liechtenstein Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "presun-2027/lichtenstejnsko.html",
+     "url": "./presun-2027/lichtenstejnsko.html",
+     "technical": true,
+     "priorValidity": "11. 12. 2027",
+     "priorData": "8 410 rozpisů z oficiálního švýcarského GTFS, 31. 3. 2 136 jízd. Uložený výřez 28. 12. 2026; pravidelná obnova zatím nepřipojená.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "name": "Plzen Prague Rail Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radar-cesko-praha-jedna-mapa.html",
+     "url": "./radar-cesko-praha-jedna-mapa.html",
+     "technical": true,
+     "priorValidity": "17. 12. 2026 – stará záloha",
+     "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "name": "Dopravní radar Německo",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "nemecko-radar.html",
+     "url": "./nemecko-radar.html",
+     "technical": true,
+     "priorValidity": "5. 1. 2027 + průběžně",
+     "priorData": "Datované doplňky do 5. 1.; živé GTFS a další dynamické zdroje podle dostupnosti.",
+     "evidence": [
+      {
+       "label": "Německo – GTFS (s částí Řecka)",
+       "path": "nemecko-recko-data/manifest.json",
+       "total": 4,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 43,
+   "name": "Dopravní Radar Norsko",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "norsko-radar.html",
+     "url": "./norsko-radar.html",
+     "technical": true,
+     "priorValidity": "17. 1. 2027 (Špicberky)",
+     "priorData": "Doplňkový kalendář Špicberk do 17. 1.; národní komprimovaný GTFS konec neověřen. Živé zdroje samostatně.",
+     "evidence": [
+      {
+       "label": "Norsko – Entur",
+       "path": "norsko-data/calendar-coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-04-10",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 44,
+   "name": "FlixBus Radar Česko",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "flixbus-national-express-radar.html",
+     "url": "./flixbus-national-express-radar.html",
+     "technical": true,
+     "priorValidity": "27. 6. 2027 (GB FlixBus)",
+     "priorData": "GTFS feed_info GB FlixBus; živé vrstvy podle dostupnosti, úplný konec National Express neověřen.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "regiojet-flixbus-cz-radar.html",
+     "url": "./regiojet-flixbus-cz-radar.html",
+     "technical": true,
+     "priorValidity": "29. 12. 2026",
+     "priorData": "Pohyblivý hodinový výřez 28.–29. 12.; delší platnost neověřena.",
+     "evidence": [
+      {
+       "label": "RegioJet a FlixBus – GTFS",
+       "path": "regiojet-flixbus-cz-data/manifest.json",
+       "total": 7,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 45,
+   "name": "Taiwan Railway Arrival Board",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/tw-board/",
+     "url": "./nove-radary/tw-board/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – TW",
+       "path": "nove-radary/coverage.json",
+       "total": 4,
+       "audited": 4,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-11",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      },
+      {
+       "label": "TRA – oficiální datumové kalendáře",
+       "path": "nove-radary/tw/tra-manifest.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 0
+       },
+       "last": "2027-02-28",
+       "note": "Doložené jednotlivé dny v souboru."
+      },
+      {
+       "label": "TDX autobusové GTFS",
+       "path": "nove-radary/tw/bus-manifest.json",
+       "total": 6,
+       "audited": 6,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-11",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "name": "Dopravni Radar Andorra",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "andorra-radar.html",
+     "url": "./andorra-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno",
+     "priorData": "4 784 autobusových, 406 železničních a 1 022 dálkových záznamů v indexu; konec jednotlivých kalendářů neověřen.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 47,
+   "name": "Chile Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "chile-radar.html",
+     "url": "./chile-radar.html",
+     "technical": true,
+     "priorValidity": "28. 12. / 31. 1. / 30. 4.",
+     "priorData": "176 záznamů: 45 do 31. 1., 27 do 30. 4. 2027; 104 datovaných nejpozději 28. 12. 2026. Další GTFS vrstvy zvlášť.",
+     "evidence": [
+      {
+       "label": "chile – výslovně datované uložené spoje",
+       "path": "published-radar-data/chile.json",
+       "total": 176,
+       "audited": 104,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2026-12-28",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "name": "Slovinsko Dopravní Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "slovinsko-radar.html",
+     "url": "./slovinsko-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno",
+     "priorData": "IJPP, LPP, FlixBus a další zálohy; dlouhodobý rozsah neověřen.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "name": "Dopravní radar Česko",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radar-cesko-praha-jedna-mapa.html",
+     "url": "./radar-cesko-praha-jedna-mapa.html",
+     "technical": true,
+     "priorValidity": "17. 12. 2026 – stará záloha",
+     "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "name": "China Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/cn/",
+     "url": "./nove-radary/cn/",
+     "technical": true,
+     "priorValidity": "17. 03. 2027",
+     "priorData": "13 048 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – CN",
+       "path": "nove-radary/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 0
+       },
+       "last": "2027-03-22",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "name": "Radar Dopravy Dánsko",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/dk/",
+     "url": "./nove-radary/dk/",
+     "technical": true,
+     "priorValidity": "24. 03. 2027",
+     "priorData": "124 877 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – DK",
+       "path": "nove-radary/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 0
+       },
+       "last": "2027-03-24",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "name": "Vietnam Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "vietnam-radar.html",
+     "url": "./vietnam-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "name": "Sri Lanka Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "presun-2027/sri-lanka/index.html",
+     "url": "./presun-2027/sri-lanka/index.html",
+     "technical": true,
+     "priorValidity": "31. 12. 2026",
+     "priorData": "494 vlakových rozpisů do konce prosince; 6 031 autobusových záznamů Colombo má již skončenou platnost k 25. 11. 2026. Potřebná nová vydání, nikoli umělé prodloužení.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "name": "Southeast Asia Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "vietnam-radar.html",
+     "url": "./vietnam-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "cambodia-radar.html",
+     "url": "./cambodia-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "2 118 datovaných položek; 30 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "thajsko-radar.html",
+     "url": "./thajsko-radar.html",
+     "technical": true,
+     "priorValidity": "31. 12. 2026 (rezervační vrstva)",
+     "priorData": "Základní OTP/Namtang GTFS a 37 vybraných hlavních vlakových jízdních řádů; konec celého GTFS neověřen.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "laos-radar.html",
+     "url": "./laos-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "180 datovaných položek; 14 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "name": "RegioJet Vlakový Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "regiojet-radar.html",
+     "url": "./regiojet-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "name": "Ománský Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/om/",
+     "url": "./nove-radary/om/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – OM",
+       "path": "nove-radary/coverage.json",
+       "total": 10,
+       "audited": 10,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-02-15",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 57,
+   "name": "Uruguay Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "uruguay-radar.html",
+     "url": "./uruguay-radar.html",
+     "technical": true,
+     "priorValidity": "28. 2. / část do 31. 5. 2027",
+     "priorData": "1223 záznamů; doplněno 27 rozpisů přeshraničních trajektů Colonia Express (1056 datovaných odjezdů) do 31. 5.; národní autobusy do 28. 2.",
+     "evidence": [
+      {
+       "label": "uruguay – výslovně datované uložené spoje",
+       "path": "published-radar-data/uruguay.json",
+       "total": 1223,
+       "audited": 1188,
+       "counts": {
+        "2027-01-01": 769,
+        "2027-01-31": 789,
+        "2027-02-28": 787,
+        "2027-03-31": 10
+       },
+       "last": "2027-05-31",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "name": "Kazakhstan Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/kz/",
+     "url": "./nove-radary/kz/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – KZ",
+       "path": "nove-radary/coverage.json",
+       "total": 3,
+       "audited": 3,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-11",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 59,
+   "name": "Jordan Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/jo/",
+     "url": "./nove-radary/jo/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – JO",
+       "path": "nove-radary/coverage.json",
+       "total": 3,
+       "audited": 3,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-03",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "name": "Egypt Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "egypt-radar.html",
+     "url": "./egypt-radar.html",
+     "technical": true,
+     "priorValidity": "část / odhad do 31. 3. 2027",
+     "priorData": "243 železničních rozpisů včetně lůžkových do 31. 3. podle pravidelného JŘ jako odhad pokračování; konkrétní datum není potvrzené. Vybraný Blue Bus již do 31. 3.",
+     "evidence": [
+      {
+       "label": "egypt – výslovně datované uložené spoje",
+       "path": "published-radar-data/egypt.json",
+       "total": 655,
+       "audited": 138,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-16",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "name": "Mexico Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/mx/",
+     "url": "./nove-radary/mx/",
+     "technical": true,
+     "priorValidity": "01. 01. 2028",
+     "priorData": "130 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – MX",
+       "path": "nove-radary/coverage.json",
+       "total": 6,
+       "audited": 6,
+       "counts": {
+        "2027-01-01": 6,
+        "2027-01-31": 6,
+        "2027-02-28": 6,
+        "2027-03-31": 6
+       },
+       "last": "2028-01-01",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 62,
+   "name": "Radar Pobaltí",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "pobalti-radar.html",
+     "url": "./pobalti-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno",
+     "priorData": "4 ze 6 GTFS zdrojů zpracovány, 2 nedostupné; kalendářový konec neověřen.",
+     "evidence": [
+      {
+       "label": "Pobaltí – aktuální GTFS",
+       "path": "pobalti-data/manifest.json",
+       "total": 6,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": null
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 63,
+   "name": "Azerbaijan Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/az/",
+     "url": "./nove-radary/az/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – AZ",
+       "path": "nove-radary/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2026-12-31",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "name": "Vlakoměr Česko",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "radar-cesko-praha-jedna-mapa.html",
+     "url": "./radar-cesko-praha-jedna-mapa.html",
+     "technical": true,
+     "priorValidity": "17. 12. 2026 – stará záloha",
+     "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "name": "South Africa Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "jihoafricka-republika-radar.html",
+     "url": "./jihoafricka-republika-radar.html",
+     "technical": true,
+     "priorValidity": "PRASA do 10. 1. 2027; jiné zdroje mají vlastní odlišné termíny",
+     "priorData": "Po testu doplněno 15 rozpisů PRASA pro 1., 3. a 10.1. (45 jízd), celkem 746 uložených rozpisů. Vybrané luxusní vlaky mají termíny později v roce 2027. GPS není dostupné.",
+     "evidence": [
+      {
+       "label": "jar – výslovně datované uložené spoje",
+       "path": "published-radar-data/jar.json",
+       "total": 746,
+       "audited": 707,
+       "counts": {
+        "2027-01-01": 124,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 0
+       },
+       "last": "2027-12-16",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [
+      {
+       "country": "ZA",
+       "calendar": 17,
+       "march": 6,
+       "last": "2027-03-25"
+      }
+     ],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "name": "Britain And Dublin Transit Map",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "britanie-radar.html",
+     "url": "./britanie-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "dublin-radar.html",
+     "url": "./dublin-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "Dublin – mapové soubory",
+       "path": "dublin-data/index.json",
+       "total": 0,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-02"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "name": "Etiopie v Pohybu",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "etiopie-radar.html",
+     "url": "./etiopie-radar.html",
+     "technical": true,
+     "priorValidity": "konec neověřen",
+     "priorData": "EDR: zveřejněný rozpis 6. 9. 2026 bez ověřeného konce; městské linky z AddisMap/OSM bez ověřených jízdních časů.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 68,
+   "name": "Rakouský Dopravní Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "viden-radar.html",
+     "url": "./viden-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 12. 2027",
+     "priorData": "Doplňkový výpočet pravidelných spojů do 31. 12. 2027 (některé surové kalendáře delší); dynamické zdroje zvlášť.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "name": "Transit Atlas",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "nove-radary/atlas/",
+     "url": "./nove-radary/atlas/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "name": "Hungary Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/hu/",
+     "url": "./nove-radary/hu/",
+     "technical": true,
+     "priorValidity": "Import se opravuje",
+     "priorData": "0 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – HU",
+       "path": "nove-radary/coverage.json",
+       "total": 2,
+       "audited": 2,
+       "counts": {
+        "2027-01-01": 2,
+        "2027-01-31": 1,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-02-01",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "name": "Qatar Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/qa/",
+     "url": "./nove-radary/qa/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – QA",
+       "path": "nove-radary/coverage.json",
+       "total": 10,
+       "audited": 10,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2026-12-31",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 72,
+   "name": "Albania Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/al/",
+     "url": "./nove-radary/al/",
+     "technical": true,
+     "priorValidity": "31. 12. 2027",
+     "priorData": "24 631 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – AL",
+       "path": "nove-radary/coverage.json",
+       "total": 2,
+       "audited": 2,
+       "counts": {
+        "2027-01-01": 2,
+        "2027-01-31": 2,
+        "2027-02-28": 2,
+        "2027-03-31": 2
+       },
+       "last": "2027-12-31",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 73,
+   "name": "Vánoční Noční Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "nocni-radar.html",
+     "url": "./nocni-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 74,
+   "name": "North Macedonia Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/mk/",
+     "url": "./nove-radary/mk/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – MK",
+       "path": "nove-radary/coverage.json",
+       "total": 3,
+       "audited": 3,
+       "counts": {
+        "2027-01-01": 2,
+        "2027-01-31": 2,
+        "2027-02-28": 2,
+        "2027-03-31": 2
+       },
+       "last": "2027-12-11",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 75,
+   "name": "Kosovo Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/xk/",
+     "url": "./nove-radary/xk/",
+     "technical": true,
+     "priorValidity": "15. 04. 2027",
+     "priorData": "6 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – XK",
+       "path": "nove-radary/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-04-15",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 76,
+   "name": "Korea Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/kr/",
+     "url": "./nove-radary/kr/",
+     "technical": true,
+     "priorValidity": "01. 11. 2027",
+     "priorData": "1 069 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – KR",
+       "path": "nove-radary/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-11-01",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 77,
+   "name": "Dopravní Radar Francie",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/fr/",
+     "url": "./nove-radary/fr/",
+     "technical": true,
+     "priorValidity": "31. 08. 2027",
+     "priorData": "210 816 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – FR",
+       "path": "nove-radary/coverage.json",
+       "total": 13,
+       "audited": 13,
+       "counts": {
+        "2027-01-01": 13,
+        "2027-01-31": 11,
+        "2027-02-28": 9,
+        "2027-03-31": 7
+       },
+       "last": "2027-08-31",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 78,
+   "name": "Britain Transport Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "britanie-radar.html",
+     "url": "./britanie-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "london-radar.html",
+     "url": "./london-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "Londýn – mapové soubory",
+       "path": "london-data/index.json",
+       "total": 0,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-02"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 79,
+   "name": "Ireland Transit Radar (08)",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "irsko-radar.html",
+     "url": "./irsko-radar.html",
+     "technical": true,
+     "priorValidity": "průběžně / neověřeno",
+     "priorData": "Připojené externí mapy, datum konce JŘ zde není.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "dublin-radar.html",
+     "url": "./dublin-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "Dublin – mapové soubory",
+       "path": "dublin-data/index.json",
+       "total": 0,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-02"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 80,
+   "name": "Nordic Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "norsko-radar.html",
+     "url": "./norsko-radar.html",
+     "technical": true,
+     "priorValidity": "17. 1. 2027 (Špicberky)",
+     "priorData": "Doplňkový kalendář Špicberk do 17. 1.; národní komprimovaný GTFS konec neověřen. Živé zdroje samostatně.",
+     "evidence": [
+      {
+       "label": "Norsko – Entur",
+       "path": "norsko-data/calendar-coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-04-10",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    },
+    {
+     "path": "finsko-radar.html",
+     "url": "./finsko-radar.html",
+     "technical": true,
+     "priorValidity": "průběžně / neověřeno",
+     "priorData": "Přímé dynamické zdroje, bez ověřeného konce všech kalendářů.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "stockholm-radar.html",
+     "url": "./stockholm-radar.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "Stockholm – Trafiklab",
+       "path": "stockholm-data/calendar-coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-04-10",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "name": "Slovak Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "slovensko-radar.html",
+     "url": "./slovensko-radar.html",
+     "technical": true,
+     "priorValidity": "29. 12. 2026 (hodinový výřez)",
+     "priorData": "21 zdrojů v posledním snímku; průběžná aktualizace, neověřený konec celého JŘ.",
+     "evidence": [
+      {
+       "label": "Slovensko – aktuální mapový výřez",
+       "path": "slovensko-data/manifest.json",
+       "total": 22,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 82,
+   "name": "Southern Cross Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "australie/",
+     "url": "./australie/",
+     "technical": true,
+     "priorValidity": "29. 12. / část 2027",
+     "priorData": "Místní výřezy 27.–29. 12.; samostatné dálkové a lůžkové vlaky mají vlastní termíny, vybrané až do 31. 12. 2027.",
+     "evidence": [
+      {
+       "label": "Australské GTFS",
+       "path": "australie/data/manifest.json",
+       "total": 73,
+       "audited": 72,
+       "counts": {
+        "2027-01-01": 60,
+        "2027-01-31": 57,
+        "2027-02-28": 56,
+        "2027-03-31": 43
+       },
+       "last": "2027-04-04",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [
+      {
+       "country": "AU",
+       "calendar": 662,
+       "march": 224,
+       "last": "2027-03-31"
+      }
+     ],
+     "status": "partially-confirmed"
+    },
+    {
+     "path": "novy-zeland/",
+     "url": "./novy-zeland/",
+     "technical": true,
+     "priorValidity": "část do 31. 12. 2027",
+     "priorData": "Vybrané dálkové vlaky včetně TranzAlpine mají kalendář do 31. 12.; místní zdroje samostatně.",
+     "evidence": [
+      {
+       "label": "Novozélandské GTFS",
+       "path": "novy-zeland/data/manifest.json",
+       "total": 10,
+       "audited": 9,
+       "counts": {
+        "2027-01-01": 7,
+        "2027-01-31": 6,
+        "2027-02-28": 6,
+        "2027-03-31": 7
+       },
+       "last": "2027-04-04",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [
+      {
+       "country": "NZ",
+       "calendar": 419,
+       "march": 142,
+       "last": "2027-03-31"
+      }
+     ],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 83,
+   "name": "Dopravní Radar USA",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "usa-radar.html",
+     "url": "./usa-radar.html",
+     "technical": true,
+     "priorValidity": "533 zdrojů s aktivním dnem 31. 3. 2027",
+     "priorData": "Americký katalog: 845 z 921 zdrojů ve stavu ok/retained; 533 zdrojů uvádí 31.3. mezi aktivními dny, včetně Amtrak. Test zaznamenal 64 GPS vozidel, 292 odhadů JŘ; data se průběžně mění.",
+     "evidence": [
+      {
+       "label": "USA – skutečné aktivní dny",
+       "path": "usa-data/index.json",
+       "total": 921,
+       "audited": 845,
+       "counts": {
+        "2027-01-01": 429,
+        "2027-01-31": 400,
+        "2027-02-28": 358,
+        "2027-03-31": 533
+       },
+       "last": "2027-04-10",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 84,
+   "name": "Laos Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "laos-radar.html",
+     "url": "./laos-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "180 datovaných položek; 14 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 85,
+   "name": "Croatia Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "chorvatsko-radar.html",
+     "url": "./chorvatsko-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno",
+     "priorData": "Lokální GTFS soubory; rozsah jednotlivých kalendářů zatím neověřen.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "chorvatsko-lodni-radar.html",
+     "url": "./chorvatsko-lodni-radar.html",
+     "technical": true,
+     "priorValidity": "průběžně",
+     "priorData": "AIS lodní mapa; nezávisí na jízdním řádu.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 86,
+   "name": "Radar Indie 2027",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "presun-2027/indie/index.html",
+     "url": "./presun-2027/indie/index.html",
+     "technical": true,
+     "priorValidity": "různé kalendáře, část do 1. 2. 2031",
+     "priorData": "26 z 27 zdrojů, 185 704 rozpisů a 552 intervalů. Na 31. 3. 2027 má 67 488 záznamů aktivní kalendář (bez rozvinutí intervalů). Část zdrojů končí v únoru; chybí velký feed Bengaluru bus. GPS nepřenesena.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 87,
+   "name": "Czech Coach Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "regiojet-flixbus-cz-radar.html",
+     "url": "./regiojet-flixbus-cz-radar.html",
+     "technical": true,
+     "priorValidity": "29. 12. 2026",
+     "priorData": "Pohyblivý hodinový výřez 28.–29. 12.; delší platnost neověřena.",
+     "evidence": [
+      {
+       "label": "RegioJet a FlixBus – GTFS",
+       "path": "regiojet-flixbus-cz-data/manifest.json",
+       "total": 7,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 88,
+   "name": "Dopravní Radar Nizozemsko",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nizozemsko-radar.html",
+     "url": "./nizozemsko-radar.html",
+     "technical": true,
+     "priorValidity": "neověřeno / živě",
+     "priorData": "Kompresní GTFS kalendář se nepodařilo rozbalit; průběžné zdroje podle dostupnosti. Platí také pro Amsterdam a Rotterdam.",
+     "evidence": [
+      {
+       "label": "Nizozemský celostátní kalendář",
+       "path": "nizozemsko-data/calendar-coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 1,
+        "2027-03-31": 1
+       },
+       "last": "2027-04-10",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 89,
+   "name": "Turecký Dopravní Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "turecko-radar.html",
+     "url": "./turecko-radar.html",
+     "technical": true,
+     "priorValidity": "29. 12. 2026",
+     "priorData": "Pohyblivý hodinový výřez i rezervace zatím 28.–29. 12.; datum kompletního ročního JŘ neověřeno.",
+     "evidence": [
+      {
+       "label": "Turecko – GTFS",
+       "path": "turecko-svycarsko-data/manifest.json",
+       "total": 29,
+       "audited": 0,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": null,
+       "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
+       "cacheThrough": "2027-01-01"
+      }
+     ],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "radary-2027/turecko/index.html",
+     "url": "./radary-2027/turecko/index.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 90,
+   "name": "Kuwait Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "radary-2027/kuvajt/index.html",
+     "url": "./radary-2027/kuvajt/index.html",
+     "technical": true,
+     "priorValidity": "Trajekty do 31. 12. 2026",
+     "priorData": "50 datovaných jízd trajektů za prosinec; lednový rozpis zatím nezveřejněn. 23 autobusových linek uvádí orientační provozní intervaly, ne jednotlivé spoje ani GPS. Bez doložené osobní železnice.",
+     "evidence": [
+      {
+       "label": "Kuvajt – trajekty",
+       "path": "radary-2027/kuvajt/joan-ferries.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2026-12-31",
+       "note": "Doložené jednotlivé dny v souboru."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 91,
+   "name": "Vietnam Cambodia Transit Radar",
+   "retired": false,
+   "status": "not-verified",
+   "records": [
+    {
+     "path": "vietnam-radar.html",
+     "url": "./vietnam-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    },
+    {
+     "path": "cambodia-radar.html",
+     "url": "./cambodia-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "2 118 datovaných položek; 30 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+     "evidence": [],
+     "booking": [],
+     "status": "not-verified"
+    }
+   ]
+  },
+  {
+   "id": 92,
+   "name": "Tunisia Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "tunisko-radar.html",
+     "url": "./tunisko-radar.html",
+     "technical": true,
+     "priorValidity": "část do 30. 6. 2027",
+     "priorData": "39 dálkových vlakových rozpisů doplněno do 30. 6. 2027 mimo ramadán; od 13. 3. je návrat standardního režimu předpoklad. Ostatní zdroje mají své vlastní termíny.",
+     "evidence": [
+      {
+       "label": "Tunisko – konkrétní zveřejněné dny ve zdrojových rozpisových šablonách",
+       "path": "tunisko-radar.html",
+       "total": 1826,
+       "audited": 492,
+       "counts": {
+        "2027-01-01": 340,
+        "2027-01-31": 1,
+        "2027-02-28": 2,
+        "2027-03-31": 2
+       },
+       "last": "2027-03-31",
+       "note": "Výslovné jednotlivé dny nebo jednodenní kalendář s odpovídajícím dnem v týdnu. Běžné pravidelné JŘ bez jednotlivých dat nejsou započtené; 19 externích souborů zůstává nevydaných či nedostupných."
+      }
+     ],
+     "booking": [],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 93,
+   "name": "Peru Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "peru-radar.html",
+     "url": "./peru-radar.html",
+     "technical": true,
+     "priorValidity": "část do 31. 3. 2027",
+     "priorData": "29 pravidelných vlakových rozpisů PeruRail na trase Ollantaytambo–Machu Picchu na základě sezónního rozpisu 2026/27 do 31. 3.; 10 rozpisů Inca Rail podle nabídky cest do 20. 3. 2027; další vlaky a autobusy mají kratší termíny.",
+     "evidence": [
+      {
+       "label": "peru – výslovně datované uložené spoje",
+       "path": "published-radar-data/peru.json",
+       "total": 522,
+       "audited": 223,
+       "counts": {
+        "2027-01-01": 5,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-03",
+       "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 94,
+   "name": "UAE Transit Radar",
+   "retired": false,
+   "status": "date-limited",
+   "records": [
+    {
+     "path": "nove-radary/ae/",
+     "url": "./nove-radary/ae/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – AE",
+       "path": "nove-radary/coverage.json",
+       "total": 7,
+       "audited": 7,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+       },
+       "last": "2027-01-05",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [],
+     "status": "date-limited"
+    }
+   ]
+  },
+  {
+   "id": 95,
+   "name": "Argentina Transit Radar",
+   "retired": false,
+   "status": "partially-confirmed",
+   "records": [
+    {
+     "path": "nove-radary/ar/",
+     "url": "./nove-radary/ar/",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [
+      {
+       "label": "GTFS a uložené rozpisy – AR",
+       "path": "nove-radary/coverage.json",
+       "total": 1,
+       "audited": 1,
+       "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 1
+       },
+       "last": "2027-04-04",
+       "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+      }
+     ],
+     "booking": [
+      {
+       "country": "AR",
+       "calendar": 746,
+       "march": 256,
+       "last": "2027-03-31"
+      }
+     ],
+     "status": "partially-confirmed"
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "name": "Britský Taxi Radar",
+   "retired": true,
+   "status": "retired",
+   "records": []
+  },
+  {
+   "id": 97,
+   "name": "Taipei Flight Board",
+   "retired": false,
+   "status": "live-board",
+   "records": [
+    {
+     "path": "taiwan-flight-board.html",
+     "url": "./taiwan-flight-board.html",
+     "technical": true,
+     "priorValidity": null,
+     "priorData": null,
+     "evidence": [],
+     "booking": [],
+     "status": "live-board"
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "name": "Letiště Tel Aviv Live",
+   "retired": false,
+   "status": "live-board",
+   "records": [
+    {
+     "path": "tel-aviv-odlety.html",
+     "url": "./tel-aviv-odlety.html",
+     "technical": true,
+     "priorValidity": "průběžně",
+     "priorData": "Živá odletová tabule; dostupnost gate závisí na zdroji.",
+     "evidence": [],
+     "booking": [],
+     "status": "live-board"
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "name": "Taxi Evropa",
+   "retired": true,
+   "status": "retired",
+   "records": []
+  }
+ ],
+ "additionalPages": [
+  {
+   "path": "monaco-radar.html",
+   "url": "./monaco-radar.html",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "paraguay-radar/",
+   "url": "./paraguay-radar/",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "nizozemsko-radar.html",
+   "url": "./nizozemsko-radar.html?view=amsterdam&v=20261222-2",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [
+    {
+     "label": "Nizozemský celostátní kalendář",
+     "path": "nizozemsko-data/calendar-coverage.json",
+     "total": 1,
+     "audited": 1,
+     "counts": {
+      "2027-01-01": 1,
+      "2027-01-31": 1,
+      "2027-02-28": 1,
+      "2027-03-31": 1
+     },
+     "last": "2027-04-10",
+     "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+    }
+   ],
+   "booking": [],
+   "status": "partially-confirmed"
+  },
+  {
+   "path": "milan-letiste-tabule.html",
+   "url": "./milan-letiste-tabule.html?v=20261223-xmas",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": "V době testu 28 dostupných souborů a 16 216 záznamů na letištních tabulích; nejde o 16 216 unikátních spojů.",
+   "evidence": [],
+   "booking": [],
+   "status": "live-board"
+  },
+  {
+   "path": "brno-flixbus-odjezdy.html",
+   "url": "./brno-flixbus-odjezdy.html",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "britanie-coach-radar.html",
+   "url": "./britanie-coach-radar.html?v=13",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "londyn-gatwick-victoria-odjezdy.html",
+   "url": "./londyn-gatwick-victoria-odjezdy.html?station=victoria",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "praha-odlety.html",
+   "url": "./praha-odlety.html",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "live-board"
+  },
+  {
+   "path": "australie-novy-zeland/",
+   "url": "./australie-novy-zeland/",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "norsko-radar.html",
+   "url": "./norsko-radar.html?view=svalbard&v=20261222-2",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [
+    {
+     "label": "Norsko – Entur",
+     "path": "norsko-data/calendar-coverage.json",
+     "total": 1,
+     "audited": 1,
+     "counts": {
+      "2027-01-01": 1,
+      "2027-01-31": 1,
+      "2027-02-28": 1,
+      "2027-03-31": 1
+     },
+     "last": "2027-04-10",
+     "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+    }
+   ],
+   "booking": [],
+   "status": "partially-confirmed"
+  },
+  {
+   "path": "letiste-tabule.html",
+   "url": "./letiste-tabule.html?airport=HEL",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "live-board"
+  },
+  {
+   "path": "cerny-most-liberec-odjezdy.html",
+   "url": "./cerny-most-liberec-odjezdy.html?station=liberec",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "londyn-gatwick-victoria-odjezdy.html",
+   "url": "./londyn-gatwick-victoria-odjezdy.html?station=gatwick",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "pisa-radar.html",
+   "url": "./pisa-radar.html",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "australie-novy-zeland/",
+   "url": "./australie-novy-zeland/?oblast=au",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "nizozemsko-radar.html",
+   "url": "./nizozemsko-radar.html?view=rotterdam&v=20261222-2",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [
+    {
+     "label": "Nizozemský celostátní kalendář",
+     "path": "nizozemsko-data/calendar-coverage.json",
+     "total": 1,
+     "audited": 1,
+     "counts": {
+      "2027-01-01": 1,
+      "2027-01-31": 1,
+      "2027-02-28": 1,
+      "2027-03-31": 1
+     },
+     "last": "2027-04-10",
+     "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+    }
+   ],
+   "booking": [],
+   "status": "partially-confirmed"
+  },
+  {
+   "path": "milan-radar.html",
+   "url": "./milan-radar.html?v=20261224-25",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": "Opravené načítání JŘ; Air Pullman APT2 oběma směry do 28.2.2027. NAP doplňky NET/MOVIBUS/STAV: import zatím nezískal nové publikované jízdy po známém konci kalendáře.",
+   "evidence": [
+    {
+     "label": "Milán – GTFS",
+     "path": "milan-data/manifest.json",
+     "total": 26,
+     "audited": 22,
+     "counts": {
+      "2027-01-01": 16,
+      "2027-01-31": 18,
+      "2027-02-28": 17,
+      "2027-03-31": 17
+     },
+     "last": "2027-03-31",
+     "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+    },
+    {
+     "label": "Milán – NAP",
+     "path": "milan-data/nap-manifest.json",
+     "total": 50,
+     "audited": 50,
+     "counts": {
+      "2027-01-01": 21,
+      "2027-01-31": 25,
+      "2027-02-28": 22,
+      "2027-03-31": 33
+     },
+     "last": "2027-03-31",
+     "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+    }
+   ],
+   "booking": [],
+   "status": "partially-confirmed"
+  },
+  {
+   "path": "letiste-tabule.html",
+   "url": "./letiste-tabule.html?airport=VIE",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "live-board"
+  },
+  {
+   "path": "uk-coach-radar.html",
+   "url": "./uk-coach-radar.html",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "rumunsko-radar.html",
+   "url": "./rumunsko-radar.html",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "bologna-radar.html",
+   "url": "./bologna-radar.html",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "australie-novy-zeland/",
+   "url": "./australie-novy-zeland/?oblast=nz",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "cerny-most-liberec-odjezdy.html",
+   "url": "./cerny-most-liberec-odjezdy.html?station=cerny-most",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "norsko-radar.html",
+   "url": "./norsko-radar.html?view=oslo&v=20261222-2",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [
+    {
+     "label": "Norsko – Entur",
+     "path": "norsko-data/calendar-coverage.json",
+     "total": 1,
+     "audited": 1,
+     "counts": {
+      "2027-01-01": 1,
+      "2027-01-31": 1,
+      "2027-02-28": 1,
+      "2027-03-31": 1
+     },
+     "last": "2027-04-10",
+     "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+    }
+   ],
+   "booking": [],
+   "status": "partially-confirmed"
+  },
+  {
+   "path": "letiste-tabule.html",
+   "url": "./letiste-tabule.html?airport=BER",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "live-board"
+  },
+  {
+   "path": "national-express-radar-live.html",
+   "url": "./national-express-radar-live.html",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [],
+   "booking": [],
+   "status": "not-verified"
+  },
+  {
+   "path": "kolumbie-radar.html",
+   "url": "./kolumbie-radar.html?view=bogota",
+   "technical": true,
+   "priorValidity": null,
+   "priorData": null,
+   "evidence": [
+    {
+     "label": "Bogotá – kalendář zdroje",
+     "path": "kolumbie-data/calendar-coverage.json",
+     "total": 1,
+     "audited": 1,
+     "counts": {
+      "2027-01-01": 1,
+      "2027-01-31": 1,
+      "2027-02-28": 1,
+      "2027-03-31": 1
+     },
+     "last": "2027-04-10",
+     "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+    },
+    {
+     "label": "Dálkové spoje",
+     "path": "published-radar-data/kolumbie.json",
+     "total": 471,
+     "audited": 4,
+     "counts": {
+      "2027-01-01": 0,
+      "2027-01-31": 0,
+      "2027-02-28": 0,
+      "2027-03-31": 0
+     },
+     "last": "2026-12-31",
+     "note": "Pouze jednotlivě uvedená data v uložených rozpisových šablonách. Pravidelné předpokládané pokračování bez výslovného dne se nepočítá."
+    }
+   ],
+   "booking": [],
+   "status": "partially-confirmed"
+  }
+ ]
+}

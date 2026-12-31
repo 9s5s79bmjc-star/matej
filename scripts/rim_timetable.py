@@ -1,5 +1,6 @@
-import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, collections, gzip, tempfile, math
+import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, collections, gzip, tempfile, math, hashlib
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit
 OUT=pathlib.Path("rim-data")
 OUT.mkdir(exist_ok=True)
 TODAY=dt.datetime.now(ZoneInfo("Europe/Rome")).date()
@@ -102,7 +103,31 @@ def extract(z,key,tzdefault):
         for day in days:
             base=int(dt.datetime.combine(day,dt.time(12),zone).timestamp())-43200
             out.append([r,head,base,[[s,a,d,q] for q,s,a,d in v],sh if indices else "",indices or [],k,day.strftime("%Y%m%d")])
-    return {"stops":outst,"routes":outr,"shapes":outsh,"trips":out,"frequencyOmitted":len(freq)}
+    source_calendar=calendar_audit(lambda name:rows(z,name),set(routes),TODAY)
+    return {"stops":outst,"routes":outr,"shapes":outsh,"trips":out,"frequencyOmitted":len(freq),"source_calendar":source_calendar}
+def split_cache(data):
+    # Generate independent bounded chunks, preserving all validated trips.
+    # Each part has the reference dictionaries needed by its own trips.
+    def chunk(trips):
+        ss={st[0] for t in trips for st in t[3]}
+        rr={t[0] for t in trips}
+        sh={t[4] for t in trips if t[4]}
+        part={"stops":{k:data["stops"][k] for k in ss},
+              "routes":{k:data["routes"][k] for k in rr},
+              "shapes":{k:data["shapes"][k] for k in sh},"trips":trips}
+        raw=gzip.compress(json.dumps(part,ensure_ascii=False,separators=(",",":"),sort_keys=True).encode(),mtime=0)
+        if len(raw)<=12*1024*1024:
+            yield raw
+        elif len(trips)>1:
+            mid=len(trips)//2
+            yield from chunk(trips[:mid])
+            yield from chunk(trips[mid:])
+        else:
+            raise ValueError("one trip exceeds cache part size")
+    # Compact partition by actual service day first.
+    for day in sorted({t[7] for t in data["trips"]}):
+        day_trips=[t for t in data["trips"] if t[7]==day]
+        yield from chunk(day_trips)
 manifest={"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":[]}
 for key,name,url,source,lic,tz in FEEDS:
     entry={"id":key,"name":name,"source":source,"license":lic}
@@ -123,13 +148,25 @@ for key,name,url,source,lic,tz in FEEDS:
             f.seek(0)
             with zipfile.ZipFile(f) as z:data=extract(z,key,tz)
         if not data["trips"]:raise ValueError("no valid services for dates")
-        encoded=gzip.compress(json.dumps(data,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)
-        if len(encoded)>12*1024*1024:raise ValueError("compressed result exceeds 12 MB")
-        (OUT/(key+".json.gz")).write_bytes(encoded)
-        entry.update(count=len(data["trips"]),mapped=sum(bool(t[4]) for t in data["trips"]),file=key+".json.gz",status="ok")
+        parts=list(split_cache(data))
+        files=[]
+        for encoded in parts:
+            filename=key+"-"+hashlib.sha256(encoded).hexdigest()[:16]+".json.gz"
+            if filename not in files:files.append(filename)
+            (OUT/filename).write_bytes(encoded)
+        entry.update(count=len(data["trips"]),mapped=sum(bool(t[4]) for t in data["trips"]),files=files,file=files[0],status="ok",source_calendar=data["source_calendar"])
+        for old in OUT.glob(key+"*.json.gz"):
+            if old.name not in files:old.unlink()
     except Exception as e:
         print(name,str(e));entry.update(status="error",error=str(e)[:150])
-        (OUT/(key+".json.gz")).unlink(missing_ok=True)
+        # Preserve previous valid files; do not advertise a failed new import.
+        try:
+            old=json.loads((OUT/"manifest.json").read_text())
+            prior=next(x for x in old["sources"] if x["id"]==key and x["status"] in ("ok","retained"))
+            files=prior.get("files") or [prior["file"]]
+            if files and all((OUT/f).is_file() for f in files):
+                entry={**prior,"status":"retained","error":str(e)[:150],"generated":prior.get("generated") or old["generated"]}
+        except (OSError,ValueError,KeyError,StopIteration):pass
     manifest["sources"].append(entry)
     print(entry,flush=True)
 (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2))

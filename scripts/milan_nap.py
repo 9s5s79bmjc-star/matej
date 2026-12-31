@@ -2,7 +2,7 @@
 No calendar extension, no inferred service days, no live position claims.
 Only timetabled passing times with known coordinates are retained.
 """
-import collections, concurrent.futures, datetime as dt, gzip, io, json, math, pathlib, re, time, urllib.request, xml.etree.ElementTree as ET
+import collections, concurrent.futures, datetime as dt, gzip, io, json, math, pathlib, re, tempfile, time, urllib.request, xml.etree.ElementTree as ET
 from zoneinfo import ZoneInfo
 BASE=pathlib.Path(__file__).resolve().parents[1]
 OUT=BASE/"milan-data"
@@ -100,6 +100,34 @@ def seconds(e,kind):
     return h*3600+mi*60+s+offset*86400
 def parse(body,asset,label,source_url=None):
     root=ET.fromstring(body)
+    return parse_root(root,asset,label,source_url)
+
+# NeTEx may be hundreds of MB decompressed. Retain the small reference
+# objects in pass one, then process each complete journey separately in
+# pass two. Never build the entire XML tree for the oversized assets.
+METADATA_TAGS={"OperatingDay","UicOperatingPeriod","DayTypeAssignment","Operator",
+               "StopPlace","ScheduledStopPoint","PassengerStopAssignment",
+               "Line","Route","ServiceJourneyPattern","JourneyPattern"}
+def selected_elements(path,names):
+    stack=[]
+    kept=None
+    for event,e in ET.iterparse(path,events=("start","end")):
+        if event=="start":
+            stack.append(e)
+            if kept is None and tag(e) in names:kept=e
+            continue
+        if kept is e:
+            yield e
+            kept=None
+        if kept is None and len(stack)>1:
+            stack[-2].remove(e)
+        stack.pop()
+def parse_stream(path,asset,label,source_url=None):
+    root=ET.Element("metadata")
+    for e in selected_elements(path,METADATA_TAGS):root.append(e)
+    return parse_root(root,asset,label,source_url,selected_elements(path,{"ServiceJourney"}))
+
+def parse_root(root,asset,label,source_url=None,journeys=None):
     daytypes=calendar(root)
     if not any(daytypes.values()):raise ValueError("no date-valid service calendars")
     ops={e.get("id"):display_name(e) for e in descendants(root,"Operator") if e.get("id")}
@@ -144,7 +172,7 @@ def parse(body,asset,label,source_url=None):
             if k and s:links.append((k,s))
         if links:patterns[e.get("id")]=(line,links)
     stops=[];sidx={};trips=[]
-    for sj in descendants(root,"ServiceJourney"):
+    for sj in (descendants(root,"ServiceJourney") if journeys is None else journeys):
         tid=sj.get("id")
         days=set()
         for d in descendants(sj,"DayTypeRef"):days.update(daytypes.get(d.get("ref"),set()))
@@ -193,16 +221,34 @@ def one_resource(item,resource="checkedResource"):
         with urllib.request.urlopen(req,timeout=70) as r:
             raw=r.read(75_000_001)
         if len(raw)>75_000_000:raise ValueError("download too large")
-        # Large assets use the bounded larger limit and run alone.
-        limit=320_000_000 if label in LARGE_ASSETS else 180_000_000
-        if raw[:2]==b"\x1f\x8b":
-            with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:body=z.read(limit+1)
-        else:body=raw
-        if len(body)>limit:raise ValueError("XML too large")
-        del raw
-        # ElementTree does not resolve remote entities; additionally reject DTD.
-        if b"<!DOCTYPE" in body[:65536].upper():raise ValueError("unexpected DTD")
-        stops,trips=parse(body,asset,label,url)
+        # Oversized official assets are decompressed to a bounded temporary
+        # file and parsed in two streaming passes instead of keeping XML in RAM.
+        if label in LARGE_ASSETS:
+            compressed=raw[:2]==b"\x1f\x8b"
+            stream=gzip.GzipFile(fileobj=io.BytesIO(raw)) if compressed else io.BytesIO(raw)
+            limit=1_500_000_000
+            with stream, tempfile.TemporaryDirectory(prefix="milan-nap-") as directory:
+                xml=pathlib.Path(directory)/"resource.xml"
+                written=0
+                with xml.open("wb") as target:
+                    while True:
+                        block=stream.read(1024*1024)
+                        if not block:break
+                        if written==0 and b"<!DOCTYPE" in block[:65536].upper():raise ValueError("unexpected DTD")
+                        written+=len(block)
+                        if written>limit:raise ValueError("XML exceeds bounded streaming size")
+                        target.write(block)
+                del raw
+                stops,trips=parse_stream(xml,asset,label,url)
+        else:
+            limit=180_000_000
+            if raw[:2]==b"\x1f\x8b":
+                with gzip.GzipFile(fileobj=io.BytesIO(raw)) as z:body=z.read(limit+1)
+            else:body=raw
+            if len(body)>limit:raise ValueError("XML too large")
+            del raw
+            if b"<!DOCTYPE" in body[:65536].upper():raise ValueError("unexpected DTD")
+            stops,trips=parse(body,asset,label,url)
         if not trips or not any(any(i>=1 for i in t[4]) for t in trips):raise ValueError("no date-valid local trips")
         print(label,len(trips),"trips",flush=True)
         return asset,label,stops,trips,None
@@ -211,7 +257,7 @@ def one_resource(item,resource="checkedResource"):
 # The official NAP also links to the latest imported resource. Try that
 # only for three providers with gaps, and only accept explicit future days
 # after the validated resource ends. Never extend or guess the old calendar.
-LATEST_GAP_ASSETS={"NET","MOVIBUS","STAV"}
+LATEST_GAP_ASSETS={"NET","MOVIBUS","STAV","SAI","STAR-MOB","ATM","AUTOGUIDOVIE"}
 def one(item):
     checked=one_resource(item)
     asset,label,stops,trips,error=checked

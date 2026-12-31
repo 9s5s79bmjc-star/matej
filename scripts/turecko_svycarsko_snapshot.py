@@ -1,5 +1,6 @@
 import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, gzip, collections, concurrent.futures, tempfile, shutil, math, os
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit
 TZ=dt.timezone.utc
 today=dt.datetime.now(TZ).date()
 days=[today+dt.timedelta(days=i) for i in range(-2,3)]
@@ -94,7 +95,7 @@ def izban_api(src):
     return [(h,{'source':src['id'],'stops':ss,'routes':rr,'trips':tt,'shapes':[]}) for h,tt in enumerate(buckets) if tt]
 
 def process(src):
-    if src['id']=='tr-izban-api':return izban_api(src)
+    if src['id']=='tr-izban-api':return izban_api(src),None
     # Large nationwide train feeds must be downloaded to a temporary disk file.
     # CSV members are streamed, not extracted or loaded into RAM.
     if src['id'] in ('ch-national','ch-flix') or src.get('large'):
@@ -154,6 +155,12 @@ def process(src):
                 if m!='bus' or re.search(r'flixbus|flixtrain|blablacar|bla.?bla.?bus',agency+' '+label,re.I):continue
             if src['id']=='ch-blablabus' and m!='bus':continue
             routes[r['route_id']]=[label,r.get('route_long_name',''),agency,m]
+    # Audit the licensed source calendar independently of the 48-hour map cache.
+    # An audit failure cannot invalidate otherwise usable current trips.
+    try:audit=calendar_audit(lambda n: rows(n.removesuffix('.txt')), set(routes), today)
+    except Exception as e:
+        audit=None
+        print(src['id'],'calendar audit unavailable:',str(e)[:160],flush=True)
     dates=[d.strftime('%Y%m%d') for d in days]
     services={}
     for r in rows('calendar'):
@@ -259,21 +266,24 @@ def process(src):
         src['bus_coverage']={a:len(rr) for a,rr in sorted(bus_coverage.items())}
     z.close()
     if src['id'] in ('ch-national','ch-flix') or src.get('large'):archive.close()
-    return result
+    return result,audit
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
     handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
     coach_handles=[gzip.open(work/('coach-%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
     coach_sources={'ch-flix','ch-blablabus','ch-cz-coach'}
-    ok=[];bad=[]
+    ok=[];bad=[];no_current=[]
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
             jobs={pool.submit(process,s):s for s in sources}
             for f in concurrent.futures.as_completed(jobs):
                 s=jobs.pop(f)
                 try:
-                    data=f.result()
-                    if not data:raise ValueError('no active land trips in date window')
+                    data,audit=f.result()
+                    audited=dict(s,source_calendar=audit) if audit is not None else s
+                    if not data:
+                        if audit is None:raise ValueError('no active land trips in date window')
+                        no_current.append(dict(audited,status='no-materialized-trips',reason='No usable trips in current map window'));continue
                     for h,row in data:
                         if s['id'] in coach_sources:
                             line=json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n'
@@ -281,7 +291,7 @@ def run():
                             handles[h].write(line)
                         else:
                             handles[h].write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
-                    ok.append(s);print(s['id'],'OK',flush=True)
+                    ok.append(audited);print(s['id'],'OK',flush=True)
                 except Exception as e:bad.append({'id':s['id'],'name':s['name'],'error':str(e)[:160]});print(s['id'],str(e)[:120],flush=True)
     finally:
         for h in handles+coach_handles:h.close()
@@ -296,7 +306,7 @@ def run():
         if p.stat().st_size>45_000_000:raise ValueError('Hour file exceeds limit')
         name=key+'.jsonl.gz';shutil.move(p,BASE/name);hours[key]=name
         shutil.move(work/('coach-%02d.jsonl.gz'%h),coach_dir/name);coach_hours[key]='coaches/'+name
-    manifest={'generated':dt.datetime.now(TZ).isoformat(),'hours':hours,'coachHours':coach_hours,'sources':ok,'failed':bad,'total':len(sources),'catalog':CAT}
+    manifest={'generated':dt.datetime.now(TZ).isoformat(),'hours':hours,'coachHours':coach_hours,'sources':ok,'failed':bad,'no_current':no_current,'total':len(sources),'catalog':CAT}
     (BASE/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     for p in BASE.glob('*.jsonl.gz'):
         if p.name not in hours.values():p.unlink()

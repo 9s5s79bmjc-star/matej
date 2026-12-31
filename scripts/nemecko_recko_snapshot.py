@@ -1,5 +1,6 @@
 import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, gzip, collections, concurrent.futures, tempfile, shutil, math, os
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit
 TZ=dt.timezone.utc
 today=dt.datetime.now(TZ).date()
 days=[today+dt.timedelta(days=i) for i in range(-2,3)]
@@ -92,6 +93,12 @@ def process(src):
         except:continue
         if src['id'].startswith('de-') and src['id'] in ('de-fv','de-rv','de-nv') and 'flix' in agencies.get(r.get('agency_id',''),'').lower():continue
         if m:routes[r['route_id']]=[r.get('route_short_name') or r.get('route_long_name') or r['route_id'],r.get('route_long_name',''),agencies.get(r.get('agency_id',''),next(iter(agencies.values()),src['name'])),m]
+    # Audit the licensed source calendar independently of the 48-hour map cache.
+    # An audit failure cannot invalidate otherwise usable current trips.
+    try:audit=calendar_audit(lambda n: rows(n.removesuffix('.txt')), set(routes), today)
+    except Exception as e:
+        audit=None
+        print(src['id'],'calendar audit unavailable:',str(e)[:160],flush=True)
     dates=[d.strftime('%Y%m%d') for d in days]
     services={}
     for r in rows('calendar'):
@@ -185,31 +192,37 @@ def process(src):
         result.append((h,{'source':src['id'],'stops':ss,'routes':rr,'trips':out,'shapes':gg}))
     z.close()
     if src.get('large'):archive.close()
-    return result
+    return result,audit
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
     handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
-    ok=[];bad=[]
+    ok=[];bad=[];no_current=[]
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
             jobs={pool.submit(process,s):s for s in sources if not s.get('fallback')}
             for f in concurrent.futures.as_completed(jobs):
                 s=jobs.pop(f)
                 try:
-                    data=f.result()
-                    if not data:raise ValueError('no active land trips in date window')
+                    data,audit=f.result()
+                    audited=dict(s,source_calendar=audit) if audit is not None else s
+                    if not data:
+                        if audit is None:raise ValueError('no active land trips in date window')
+                        no_current.append(dict(audited,status='no-materialized-trips',reason='No usable trips in current map window'));continue
                     for h,row in data:handles[h].write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
-                    ok.append(s);print(s['id'],'OK',flush=True)
+                    ok.append(audited);print(s['id'],'OK',flush=True)
                 except Exception as e:bad.append({'id':s['id'],'name':s['name'],'error':str(e)[:160]});print(s['id'],str(e)[:120],flush=True)
         for s in sources:
             if not s.get('fallback'):continue
             if any(x['id']==s['fallback'] for x in ok):
                 bad.append({'id':s['id'],'name':s['name'],'error':'Záloha není potřebná'});continue
             try:
-                data=process(s)
-                if not data:raise ValueError('no active land trips in date window')
+                data,audit=process(s)
+                audited=dict(s,source_calendar=audit) if audit is not None else s
+                if not data:
+                    if audit is None:raise ValueError('no active land trips in date window')
+                    no_current.append(dict(audited,status='no-materialized-trips',reason='No usable trips in current map window'));continue
                 for h,row in data:handles[h].write(json.dumps(row,ensure_ascii=False,separators=(',',':'))+'\n')
-                ok.append(s)
+                ok.append(audited)
             except Exception as e:bad.append({'id':s['id'],'name':s['name'],'error':str(e)[:160]})
     finally:
         for h in handles:h.close()
@@ -222,7 +235,7 @@ def run():
         p=work/('%02d.jsonl.gz'%h)
         if p.stat().st_size>45_000_000:raise ValueError('Hour file exceeds limit')
         name=key+'.jsonl.gz';shutil.move(p,BASE/name);hours[key]=name
-    manifest={'generated':dt.datetime.now(TZ).isoformat(),'hours':hours,'sources':ok,'failed':bad,'total':len(sources),'catalog':CAT}
+    manifest={'generated':dt.datetime.now(TZ).isoformat(),'hours':hours,'sources':ok,'failed':bad,'no_current':no_current,'total':len(sources),'catalog':CAT}
     (BASE/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
     for p in BASE.glob('*.jsonl.gz'):
         if p.name not in hours.values():p.unlink()
