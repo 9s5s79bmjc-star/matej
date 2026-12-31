@@ -40,8 +40,20 @@ function addFeed(f){
  if(!f||!Array.isArray(f.trips)||!Array.isArray(f.stops)||!Array.isArray(f.dates))return;
  const usable=new Set(),assetsByDate=new Map(),modesByDate=new Map();for(const t of f.trips){const mode=f.key==="atm"?cityMode(t,f):null;for(const d of t[4]||[])if(f.dates[d]){const day=f.dates[d];usable.add(day);if(mode){if(!modesByDate.has(day))modesByDate.set(day,new Set());modesByDate.get(day).add(mode);}if(f.key==="nap"&&t[11]?.asset){if(!assetsByDate.has(day))assetsByDate.set(day,new Set());assetsByDate.get(day).add(t[11].asset)}}}f.serviceDates=usable;f.assetsByDate=assetsByDate;f.modesByDate=modesByDate;const prev=feeds.get(f.key);if(prev&&prev.source_url!==f.source_url){rt.delete(f.key);live.delete(f.key)}feeds.set(f.key,f);
 }
+// Large and frequently refreshed datasets live in the repository, not the Pages build.
+async function milanDataResponse(url){
+ const local=new URL(url,location.href);
+ const prefix="/matej/milan-data/";
+ const raw=new URL("https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/milan-data/"+local.pathname.slice(prefix.length));
+ raw.search=local.search;
+ let last;
+ for(const target of local.pathname.startsWith(prefix)?[raw,local]:[local]){
+  try{const response=await fetch(target.href,{cache:"no-cache",credentials:"omit",signal:AbortSignal.timeout(60000)});if(response.ok)return response;last=Error("HTTP "+response.status)}catch(error){last=error}
+ }
+ throw last||Error("Data nedostupná");
+}
 async function getJSON(url,gz=false){
- const r=await fetch(url,{cache:"no-cache",signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status);
+ const r=await milanDataResponse(url);
  if(!gz)return r.json();
  if(!window.DecompressionStream)throw Error("Prohlížeč nepodporuje kompresi");
  return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).json();
@@ -635,7 +647,9 @@ async function refreshFeeds(){
   await getFeed("atm");
   if(initialCityLoad){initialCityLoad=false;await rebuild();void getBookings();}
   await manifestLoad;
-  const keys=Object.keys(feedNames).filter(k=>k!=="atm");let next=0,done=0;await Promise.all(Array.from({length:3},async()=>{while(next<keys.length){await breathe();const key=keys[next++];if(!key)break;await getFeed(key);if(++done===4)void rebuild()}}));
+  // Do not request non-existent direct feeds when their published manifest marks them unavailable.
+ const unavailable=new Set((manifest?.sources||[]).filter(s=>s.status==="unavailable").map(s=>s.key));
+ const keys=Object.keys(feedNames).filter(k=>k!=="atm"&&!unavailable.has(k));let next=0,done=0;await Promise.all(Array.from({length:3},async()=>{while(next<keys.length){await breathe();const key=keys[next++];if(!key)break;await getFeed(key);if(++done===4)void rebuild()}}));
  if(!feeds.get("flix")?.serviceDates.has(dateNow()))await fallbackFlix();
  loading=false;void rebuild();void refreshRT()
  }finally{feedRefresh=false;loading=false}
