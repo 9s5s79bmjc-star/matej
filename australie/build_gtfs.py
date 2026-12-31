@@ -17,13 +17,14 @@ DATES=[TODAY+dt.timedelta(days=i) for i in range(-1,4)]
 WINDOWS=[(d,s,int(dt.datetime.combine(d,dt.time(),UTC).timestamp())+s*STEP) for d in DATES[1:4] for s in range(6)]
 WD="monday tuesday wednesday thursday friday saturday sunday".split()
 FEEDS=[
+("byron-express","Byron Bay Express","https://byronbayexpress.com.au/wp-content/uploads/2026/09/byronbayexpress_gtfs.zip","https://byronbayexpress.com.au/timetable/","Australia/Brisbane"),
 ("qld-seq","Queensland – South East","https://gtfsrt.api.translink.com.au/GTFS/SEQ_GTFS.zip","https://translink.com.au/about-translink/open-data","Australia/Brisbane"),
 ("sa-adelaide","Adelaide Metro","https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip","https://gtfs.adelaidemetro.com.au/","Australia/Adelaide"),
 ("wa-pta","PTA Western Australia","https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip","https://www.transperth.wa.gov.au/About/Spatial-Data-Access","Australia/Perth"),
 ("tas","Transport Tasmania","https://www.transport.tas.gov.au/__data/assets/file/0011/557615/tas_gtfs.zip","https://www.transport.tas.gov.au/public_transport/gtfs-data","Australia/Hobart"),
 ("act-bus","Transport Canberra – bus and light rail","https://transport.api.act.gov.au/gtfs/data/gtfs/v2/google_transit.zip","https://www.transport.act.gov.au/","Australia/Sydney"),
-("nt-darwin","Darwin","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-darwin.zip?v=0.39.1","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
-("nt-alice","Alice Springs","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-alice.zip?v=0.14.1","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
+("nt-darwin","Darwin","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-darwin.zip","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
+("nt-alice","Alice Springs","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-alice.zip","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
 ("vic","Transport Victoria","https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip","https://opendata.transport.vic.gov.au/dataset/gtfs-schedule","Australia/Melbourne"),
 ]
 UA="Matej-Australia-Radar/1.0 (public timetable map; github.com/9s5s79bmjc-star/matej)"
