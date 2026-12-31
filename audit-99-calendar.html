@@ -3,10 +3,10 @@ const labels={'partially-confirmed':'Část zdrojů má doložený 31. 3.','date
 const $=id=>document.getElementById(id);
 function el(parent,tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n}
 function link(parent,label,url){const a=el(parent,'a',label);a.href=url;return a}
-function showRecord(parent,r){const b=el(parent,'div');b.className='evidence';link(b,r.path,r.url);el(b,'small',labels[r.status]);if(r.priorValidity)el(b,'small','Předchozí kontrola: '+r.priorValidity);for(const e of r.evidence){const line=el(b,'div');link(line,e.label,e.path);if(e.audited){el(line,'small','Poslední uložený doložený den: '+(e.last||'—')+' · kladné záznamy: 1. 1. '+e.counts['2027-01-01']+', 31. 1. '+e.counts['2027-01-31']+', 28. 2. '+e.counts['2027-02-28']+', 31. 3. '+e.counts['2027-03-31']+' · kontrolováno '+e.audited+' z '+e.total+' položek.');}else el(line,'small',e.cacheThrough?'Poslední mapový výřez: '+e.cacheThrough:'Zdrojový kalendář zatím nezaznamenán.');if(e.refreshStamp)el(line,'small','Verze zdroje: '+e.refreshStamp);el(line,'small',e.note)}for(const b0 of r.booking||[])el(b,'small','Samostatná rezervační vrstva '+b0.country+': '+b0.calendar+' datovaných rozpisů, z toho '+b0.march+' v březnu; volná místa nepotvrzena.');if(r.priorData)el(b,'small',r.priorData);}
+function showRecord(parent,r){const b=el(parent,'div');b.className='evidence';link(b,r.path,r.url);el(b,'small',labels[r.status]);if(r.priorValidity)el(b,'small','Předchozí kontrola: '+r.priorValidity);for(const e of r.evidence){const line=el(b,'div');link(line,e.label,e.path);if(e.audited){el(line,'small','Poslední uložený doložený den: '+(e.last||'—')+' · kladné záznamy: 1. 1. '+e.counts['2027-01-01']+', 31. 1. '+e.counts['2027-01-31']+', 28. 2. '+e.counts['2027-02-28']+', 31. 3. '+e.counts['2027-03-31']+' · kontrolováno '+e.audited+' z '+e.total+' položek.');}else el(line,'small',e.cacheThrough?'Poslední mapový výřez: '+e.cacheThrough:'Zdrojový kalendář zatím nezaznamenán.');if(e.refreshStamp)el(line,'small','Verze zdroje: '+e.refreshStamp);el(line,'small',e.note)}for(const b0 of r.booking||[])el(b,'small','Samostatná rezervační vrstva '+b0.country+': '+b0.calendar+' datovaných rozpisů, z toho '+b0.march+' v březnu; volná místa nepotvrzena.');if(r.priorData)el(b,'small','Dřívější poznámka: '+r.priorData);}
 function badge(p,status){const b=el(p,'span',labels[status]);b.className='badge '+status}
 
-const calendarPaths=new Set(['polsko-ukrajina-data/manifest.json','slovensko-data/manifest.json','nemecko-recko-data/manifest.json','rumunsko-data/manifest.json','turecko-svycarsko-data/manifest.json','regiojet-flixbus-cz-data/manifest.json','japonsko-data/manifest.json','australie/data/manifest.json','novy-zeland/data/manifest.json','milan-data/manifest.json','milan-data/nap-manifest.json','rim-data/manifest.json','italie-data/index.json']);
+const calendarPaths=new Set(['polsko-ukrajina-data/manifest.json','slovensko-data/manifest.json','nemecko-recko-data/manifest.json','rumunsko-data/manifest.json','turecko-svycarsko-data/manifest.json','regiojet-flixbus-cz-data/manifest.json','japonsko-data/manifest.json','australie/data/manifest.json','novy-zeland/data/manifest.json','milan-data/manifest.json','milan-data/nap-manifest.json','rim-data/manifest.json','italie-data/index.json','spain-data/index.json','pobalti-data/manifest.json']);
 const dates=['2027-01-01','2027-01-31','2027-02-28','2027-03-31'];
 const iso=v=>typeof v==='string'&&/^\d{8}$/.test(v)?v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6):typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
 const manifests=new Map();
@@ -15,6 +15,16 @@ function calendarEvidence(m,e,record){
   if(!m)return null;
   let rows=[...(m.sources||m.feeds||[]),...(m.no_current||[]),...(m.failed||[])];
   if(e.path==='turecko-svycarsko-data/manifest.json'){const prefix=record.path==='svycarsko-radar.html'?'ch-':'tr-';rows=rows.filter(x=>String(x.id||'').startsWith(prefix))}
+  if(e.path==='pobalti-data/manifest.json')rows=rows.filter(x=>x.id!=='flix');
+  if(e.path==='polsko-ukrajina-data/manifest.json'){
+    if(record.auditScope==='ua')rows=rows.filter(x=>String(x.id||'').startsWith('ua-'));
+    if(record.auditScope==='pl')rows=rows.filter(x=>String(x.id||'').startsWith('pl-')||['polish-trains','krakow-tram','krakow-bus','poz','szczecin'].includes(x.id));
+    if(record.auditScope==='gdansk')rows=rows.filter(x=>['pl-12','pl-wejherowo','pl-gdansk','pl-gdansk-ferry'].includes(x.id));
+  }
+  if(e.path==='nemecko-recko-data/manifest.json'){
+    if(record.auditScope==='de')rows=rows.filter(x=>['de-fv','de-rv','de-nv','de-vbb'].includes(x.id));
+    if(record.auditScope==='gr')rows=rows.filter(x=>String(x.id||'').startsWith('gr-'));
+  }
   if(e.path==='italie-data/index.json'&&record.path==='rim-mhd-radar.html')rows=rows.filter(x=>x.id==='mdb-1294');
   const unique=new Map();
   for(const [i,x] of rows.entries()){const key=x.id||x.key||x.asset||i;if(!unique.has(key)||x.source_calendar)unique.set(key,x)}

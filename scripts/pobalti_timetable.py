@@ -1,5 +1,6 @@
 import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, collections, gzip, tempfile, math
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit
 OUT=pathlib.Path("pobalti-data")
 OUT.mkdir(exist_ok=True)
 TODAY=dt.datetime.now(ZoneInfo("Europe/Riga")).date()
@@ -117,7 +118,10 @@ def extract(z,key,tzdefault):
         for day in days:
             base=int(dt.datetime.combine(day,dt.time(12),zone).timestamp())-43200
             out.append([r,head,base,[[s,a,d] for _,s,a,d in v],sh if indices else "",indices or []])
-    return {"stops":outst,"routes":outr,"shapes":outsh,"trips":out,"frequencyOmitted":len(freq)}
+    # Record published calendar dates independently from the rolling map file.
+    # Whole-feed counts for FlixBus are explicitly not a Baltic-only trip total.
+    report=calendar_audit(lambda name:rows(z,name),set(routes),TODAY)
+    return {"stops":outst,"routes":outr,"shapes":outsh,"trips":out,"frequencyOmitted":len(freq),"source_calendar":report}
 def encode(data):
     return gzip.compress(json.dumps(data,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)
 def subset(data,trips):
@@ -176,6 +180,8 @@ for key,name,url,source,lic,tz in FEEDS:
                 errors.append(str(e));data=None
         if data is None:raise ValueError("; ".join(errors))
         if not data["trips"]:raise ValueError("no valid services for dates")
+        report=data.pop("source_calendar",None)
+        if report:entry["source_calendar"]=report
         shards=partition(data)
         files=[key+".json.gz"] if len(shards)==1 else [f"{key}-part-{i:02d}.json.gz" for i in range(len(shards))]
         for p in list(OUT.glob(key+"-part-*.json.gz"))+[OUT/(key+".json.gz")]:
