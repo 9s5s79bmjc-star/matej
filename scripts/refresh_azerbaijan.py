@@ -11,6 +11,21 @@ from collections import Counter
 
 URLS = ["https://rail.day.az/en/route/baku-sumqayit", "https://rail.day.az/en/route/baku-xirdalan"]
 COORDS = {"Baku":[40.3805137,49.8498448],"Sumgayit":[40.5611457,49.6813023],"Khirdalan":[40.4458169,49.7480334],"Zabrat 2":[40.4882698,49.9592119],"Pirshaghi":[40.5533259,49.8871491],"Darnagul":[40.42572,49.86388]}
+# OSM station/stop positions, verified individually; mapcarta.com OSM node pages.
+# Keshla 5162809065; Koroglu 11626573112; Bakikhanov 6742509928;
+# Sabunchu 13946970 (station page); Zabrat 1 8595761423; Mammadli 6518304819;
+# Goradil 3082734892; Novkhani 8595761450; Bilajari 10295778076.
+COORDS.update({
+    "Keshla": [40.39793, 49.89259],
+    "Koroglu": [40.41942, 49.91963],
+    "Bakikhanov": [40.43194, 49.95384],
+    "Sabunchu": [40.44623, 49.94641],
+    "Zabrat 1": [40.47153, 49.95444],
+    "Mammadli": [40.51332, 49.94520],
+    "Goradil": [40.55266, 49.82808],
+    "Novkhani": [40.55623, 49.77803],
+    "Bilajari": [40.43596, 49.80602],
+})
 META = {"id":"ady-suburban","name":"ADY – příměstské vlaky Baku / Sumgayit / Khirdalan","info":"https://rail.day.az/en/route/baku-sumqayit","license":"Jednotlivé zveřejněné časy ADY (Day.Az); souřadnice © OpenStreetMap contributors, ODbL 1.0; upravené.","status":"ok","published":"2026-12-29","from":"2026-12-29","to":"2026-12-29","trips":116,"today":116,"march31":0,"file":"ady-suburban.json","format":"json","snapshot":True,"note":"Druhý zdroj: https://rail.day.az/en/route/baku-xirdalan. Jen potvrzený den, bez domýšlení dalších dat.","detailNote":"Jen zveřejněné koncové časy. Mezilehlé časy nejsou doložené; poloha je přímkový odhad, nikoli GPS."}
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "nove-radary" / "az" / "ady-suburban.json"
