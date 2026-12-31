@@ -36,6 +36,7 @@ def qld_regions():
         for r in data["result"]["resources"]:
             u=r.get("url","")
             name=r.get("name","").split("—")[0].split(" - ")[0].strip()
+            if "network map" in (name+" "+u).lower():continue
             if "south east queensland" in name.lower() or "seq_gtfs" in u.lower():continue
             if r.get("format","").upper()!="ZIP" or not u.lower().startswith("https://"):continue
             if not any(x in u.lower() for x in ["gtfsrt.api.translink.com.au/","data.qld.gov.au/","translink.com.au/"]):continue
