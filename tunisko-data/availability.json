@@ -1,5 +1,5 @@
 {
-  "last_attempt": "2026-12-31T08:54:15.283525+00:00",
+  "last_attempt": "2026-12-31T12:16:15.456143+00:00",
   "files": [],
   "refreshed": [],
   "missing": [
@@ -28,7 +28,7 @@
   "external_status": "unavailable",
   "fallback": {
     "date": "2026-12-31",
-    "stored_records": 1816,
+    "stored_records": 1826,
     "dated_records_today": 868,
     "rail_today": 325,
     "bus_today": 521,
