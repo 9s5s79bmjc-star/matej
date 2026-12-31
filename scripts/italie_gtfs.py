@@ -254,7 +254,19 @@ index=[];total=0
 # Reuse successful feeds during retries on the same calendar days.
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
-keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists() and (not x['id'].startswith('it-') or x.get('geometry_version')==1)}
+# Retry expiring sources even on the same calendar day. A short cooldown prevents
+# the core/full stages of a single run from downloading the same feed twice.
+def refresh_due(item):
+    if (item.get('active_through') or '')>(today+datetime.timedelta(days=2)).isoformat():
+        return False
+    try:
+        last=datetime.datetime.fromisoformat(item.get('last_checked_at',''))
+        if last.tzinfo is not None and datetime.timedelta(0)<=now-last<datetime.timedelta(minutes=20):
+            return False
+    except (ValueError,TypeError):
+        pass
+    return True
+keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and not refresh_due(x) and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists() and (not x['id'].startswith('it-') or x.get('geometry_version')==1)}
 old_by_id={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok'}
 for f in feeds:
     if f['id'] in keep:
@@ -266,13 +278,13 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         if error:
             previous=old_by_id.get(f['id'])
             previous_dates=previous.get('cache_dates',old.get('dates',[])) if previous else []
-            if previous and now.date().isoformat() in previous_dates and (root/(f['id']+'.json')).exists() and total+previous['bytes']<=220000000:
-                index.append(dict(previous,cache_dates=previous_dates,refresh_error=error));total+=previous['bytes'];print(f['id'],'retaining still-valid timetable:',error,flush=True);continue
+            if previous and today.isoformat() in previous_dates and previous.get('active_through','')>=today.isoformat() and (root/(f['id']+'.json')).exists() and total+previous['bytes']<=220000000:
+                index.append(dict(previous,cache_dates=previous_dates,refresh_error=error,last_checked_at=now.isoformat()));total+=previous['bytes'];print(f['id'],'retaining still-valid timetable:',error,flush=True);continue
             index.append(dict(f,status='unavailable',reason=error));print(f['id'],error,flush=True);continue
         blob,item=result
         if total+len(blob)>220000000:
             index.append(dict(f,status='unavailable',reason='total storage limit'));continue
-        total+=len(blob);(root/(f['id']+'.json')).write_bytes(blob);item['cache_dates']=[d.isoformat() for d in days];index.append(item)
+        total+=len(blob);(root/(f['id']+'.json')).write_bytes(blob);item['cache_dates']=[d.isoformat() for d in days];item['last_checked_at']=now.isoformat();index.append(item)
         print(f['id'],item['name'],item['trips'],flush=True)
 if core_mode:
     # Priority refresh must not temporarily delete the existing regional caches.

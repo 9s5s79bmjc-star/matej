@@ -355,15 +355,23 @@ for f in feeds:
 # feeds so a time-limited run continues with the remaining regions on its next run.
 retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('schema')!=3 or not data[f['id']].get('active_dates') or data[f['id']].get('requested_through','')<(today+datetime.timedelta(days=80)).isoformat() or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
 if os.environ.get('USA_ONLY_NATIONAL')=='1':retry=[f for f in retry if f['national']]
+def refresh_tier(f):
+    # Prevent newly missing sources from starving operators due to expire now.
+    # Limit urgency to the last week so long-defunct feeds cannot monopolize it.
+    old=previous.get(f['id'],{})
+    end=old.get('active_through') or old.get('through') or ''
+    if (today-datetime.timedelta(days=7)).isoformat()<=end<=(today+datetime.timedelta(days=3)).isoformat():
+        return 0
+    return 1 if data[f['id']]['status']!='ok' else 2
 def order(f):
     old=previous.get(f['id'],{})
-    return (0 if f['national'] else 1,0 if data[f['id']]['status']!='ok' else 1,old.get('lastAttempt',''),0 if f['overview'] else 1,f['region'],f['id'])
+    return (0 if f['national'] else 1,refresh_tier(f),old.get('lastAttempt',''),0 if f['overview'] else 1,f['region'],f['id'])
 retry.sort(key=order)
 if retry:
     groups=collections.defaultdict(collections.deque)
     nationwide=[x for x in retry if x['national']]
     for f in retry:
-        if not f['national']:groups[(('0' if data[f['id']]['status']!='ok' else '1')+previous.get(f['id'],{}).get('lastAttempt',''),f['region'])].append(f)
+        if not f['national']:groups[((str(refresh_tier(f))+previous.get(f['id'],{}).get('lastAttempt','')),f['region'])].append(f)
     # oldest-attempt groups first, round-robin among states within each wave
     dates=sorted({k[0] for k in groups})
     queue=list(nationwide)
@@ -390,7 +398,9 @@ def apply(f,result,error):
             print('IMPORTED',f['id'],meta['trips'],len(blob),flush=True)
         elif data[f['id']].get('status')!='ok':data[f['id']]=dict(f,status='pending',reason='current storage budget',lastAttempt=now.isoformat())
     elif data[f['id']].get('status')!='ok':data[f['id']]=dict(f,status='unavailable',reason=error,lastAttempt=now.isoformat())
-    else:data[f['id']]['lastAttempt']=now.isoformat()
+    else:
+        data[f['id']]['lastAttempt']=now.isoformat()
+        data[f['id']]['lastRefreshError']=str(error or 'refresh unavailable')[:180]
 checkpoint()
 with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
     todo=iter(queue);jobs={}
