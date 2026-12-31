@@ -15,25 +15,31 @@ sources=[
 ]
 fallback=("spojenka","Spojenka / CIS JŘ a Správa železnic","https://www.spojenka.cz/jrdata/jizdnirady-gtfs.zip")
 def norm(s):return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",s or "").encode("ascii","ignore").decode().lower())
-def target(s,mode):
+def target(s,mode,local=False):
     n=norm(s)
+    if mode in {"bus","tram"}:
+        if re.fullmatch(r"liberec(?:fugnerova|fugnerovabusstation)(?:[a-z]?\d{1,2})?",n) or (local and re.fullmatch(r"fugnerova(?:[a-z]?\d{1,2})?",n)):
+            return "liberec-fugnerova"
     if mode=="bus":
         if re.fullmatch(r"(?:praha|prague)?cernymost(?:aut(?:nadr|st|obusovenadrazi|obusovestanoviste)|busstation|[a-z]?\d{1,2})?",n):
             return "cerny-most"
         if re.fullmatch(r"liberec(?:aut(?:nadr(?:azi)?|st|stan|obusovenadrazi|obusovestanice)|busstation|coachstation)(?:[a-z]?\d{1,2})?",n):
             return "liberec-bus"
-        if re.fullmatch(r"liberec(?:fugnerova|fugnerovabusstation)(?:[a-z]?\d{1,2})?",n):
-            return "liberec-fugnerova"
     if mode=="rail" and n in {"liberec","liberechln","liberechlavninadrazi","libereczelst","libereczelnadr","liberecnadrazi","liberecrailwaystation"}:
         return "liberec-rail"
     return None
 def mode(t):
     try:t=int(t)
     except:return None
+    if t==0 or 900<=t<1000:return "tram"
     if t==3 or 200<=t<300 or 700<=t<800:return "bus"
     if t==2 or 100<=t<200 or 300<=t<400:return "rail"
 def coach(route):
     return route[0]=="bus" and (bool(re.search(r"regio\s*jet|student\s*agency|flix\s*bus",route[2],re.I)) or "154420" in route[1])
+def board_target(raw,route):
+    if raw=="liberec-fugnerova" and not coach(route):return "liberec-fugnerova-mhd"
+    return raw
+
 def rows(z,n):
     names=[x for x in z.namelist() if x.rsplit("/",1)[-1]==n]
     if names:
@@ -80,15 +86,15 @@ def extract(src,archive=None):
             targets={}
             for k,s in stops.items():
                 parent=stops.get(s[2],[""])[0]
-                for m in ("bus","rail"):
-                    t=target(s[0],m) or target(parent,m)
+                for m in ("bus","rail","tram"):
+                    t=target(s[0],m,key=="dpmlj") or target(parent,m,key=="dpmlj")
                     if t:targets[(k,m)]=t
             trips={r["trip_id"]:[routes[r["route_id"]],masks[r["service_id"]],r.get("trip_short_name",""),r.get("trip_headsign","")] for r in rows(z,"trips.txt") if r.get("route_id") in routes and masks.get(r.get("service_id"),0)}
             hit=set()
             for r in rows(z,"stop_times.txt"):
                 k=r["trip_id"]
                 if k in trips and (r["stop_id"],trips[k][0][0]) in targets and r.get("pickup_type","0")!="1":
-                    if targets[(r["stop_id"],trips[k][0][0])]!="liberec-fugnerova" or coach(trips[k][0]):hit.add(k)
+                    hit.add(k)
             times=defaultdict(list)
             for r in rows(z,"stop_times.txt"):
                 k=r["trip_id"];s=r["stop_id"]
@@ -107,7 +113,7 @@ def extract(src,archive=None):
                 v=[x for x in v if not (x[4]=="1" and x[5]=="1")]
                 if len(v)<2:continue
                 st=[[stops[s][0],a,d,stops[s][1],q,s] for q,s,a,d,p,o in v]
-                ix=[[targets[(s,m)],i] for i,(q,s,a,d,p,o) in enumerate(v) if (s,m) in targets and p!="1" and i<len(v)-1 and (targets[(s,m)]!="liberec-fugnerova" or coach(route))]
+                ix=[[board_target(targets[(s,m)],route),i] for i,(q,s,a,d,p,o) in enumerate(v) if (s,m) in targets and p!="1" and i<len(v)-1]
                 if not ix:continue
                 for name,i in ix:counts[name]+=1
                 result.append({"mode":m,"line":line,"carrier":carrier,"mask":mask,"number":num,"destination":dest or st[-1][0],"stops":st,"targets":ix,"id":k,"source":key})
