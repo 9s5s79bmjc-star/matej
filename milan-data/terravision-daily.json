@@ -2149,42 +2149,6 @@
         ],
         [
           "BGY–Centrale",
-          "01:10"
-        ],
-        [
-          "BGY–Centrale",
-          "01:40"
-        ],
-        [
-          "BGY–Centrale",
-          "02:10"
-        ],
-        [
-          "BGY–Centrale",
-          "02:40"
-        ],
-        [
-          "BGY–Centrale",
-          "03:40"
-        ],
-        [
-          "BGY–Centrale",
-          "05:10"
-        ],
-        [
-          "BGY–Centrale",
-          "05:40"
-        ],
-        [
-          "BGY–Centrale",
-          "06:10"
-        ],
-        [
-          "BGY–Centrale",
-          "06:40"
-        ],
-        [
-          "BGY–Centrale",
           "07:10"
         ],
         [
@@ -2364,18 +2328,6 @@
       "runs": [
         [
           "Centrale–BGY",
-          "00:10"
-        ],
-        [
-          "Centrale–BGY",
-          "01:40"
-        ],
-        [
-          "Centrale–BGY",
-          "02:10"
-        ],
-        [
-          "Centrale–BGY",
           "02:40"
         ],
         [
@@ -2541,6 +2493,14 @@
         [
           "Centrale–BGY",
           "22:40"
+        ],
+        [
+          "Centrale–BGY",
+          "23:10"
+        ],
+        [
+          "Centrale–BGY",
+          "23:40"
         ]
       ],
       "estimatedArrival": true,
