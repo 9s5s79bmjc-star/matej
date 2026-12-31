@@ -34,15 +34,15 @@
       [
         "stcp-porto",
         "STCP Porto – autobusy",
-        "https://opendata.porto.digital/dataset/5275c986-592c-43f5-8f87-aabbd4e4f3a4/resource/3c88db83-09be-46a4-a22d-07d45f999757/download/gtfs_feed.zip",
-        "https://opendata.porto.digital/",
-        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+        "https://dadosabertos.cm-porto.pt/dataset/71490e40-9e19-11f1-84ed-6abdb6d5cf34/resource/cbf5d1b1-4b8d-408c-9429-39ce96d57bb2/download/gtfs_feed.zip",
+        "https://dadosabertos.cm-porto.pt/en/dataset/horarios-paragens-e-rotas-stcp",
+        "CC0 – STCP / Porto Digital"
       ],
       [
         "metro-porto",
         "Metro do Porto",
-        "https://opendata.porto.digital/dataset/15f22603-a216-492a-ab1c-40b1d8aa2f08/resource/dc78a9c2-e3e3-4e8d-823d-08ae99666682/download/horarios_gtfs_mdp_02_04_2026.zip",
-        "https://opendata.porto.digital/",
+        "https://dadosabertos.cm-porto.pt/dataset/713a680c-9e19-11f1-84ed-6abdb6d5cf34/resource/ed724df6-2dda-467c-a6d5-cb027426d82c/download/horarios_gtfs_mdp_07_09_2026.zip",
+        "https://dadosabertos.cm-porto.pt/en/dataset/horarios-paragens-e-rotas-metro-porto",
         "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
       ]
     ],
