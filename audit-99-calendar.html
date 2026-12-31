@@ -3,7 +3,68 @@ const labels={'partially-confirmed':'Část zdrojů má doložený 31. 3.','date
 const $=id=>document.getElementById(id);
 function el(parent,tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n}
 function link(parent,label,url){const a=el(parent,'a',label);a.href=url;return a}
-function showRecord(parent,r){const b=el(parent,'div');b.className='evidence';link(b,r.path,r.url);el(b,'small',labels[r.status]);if(r.priorValidity)el(b,'small','Předchozí kontrola: '+r.priorValidity);for(const e of r.evidence){const line=el(b,'div');link(line,e.label,e.path);if(e.audited){el(line,'small','Poslední uložený doložený den: '+(e.last||'—')+' · kladné záznamy: 1. 1. '+e.counts['2027-01-01']+', 31. 1. '+e.counts['2027-01-31']+', 28. 2. '+e.counts['2027-02-28']+', 31. 3. '+e.counts['2027-03-31']+' · kontrolováno '+e.audited+' z '+e.total+' položek.');}else el(line,'small',e.cacheThrough?'Poslední mapový výřez: '+e.cacheThrough:'Zdrojový kalendář zatím nezaznamenán.');el(line,'small',e.note)}for(const b0 of r.booking||[])el(b,'small','Samostatná rezervační vrstva '+b0.country+': '+b0.calendar+' datovaných rozpisů, z toho '+b0.march+' v březnu; volná místa nepotvrzena.');if(r.priorData)el(b,'small',r.priorData);}
+function showRecord(parent,r){const b=el(parent,'div');b.className='evidence';link(b,r.path,r.url);el(b,'small',labels[r.status]);if(r.priorValidity)el(b,'small','Předchozí kontrola: '+r.priorValidity);for(const e of r.evidence){const line=el(b,'div');link(line,e.label,e.path);if(e.audited){el(line,'small','Poslední uložený doložený den: '+(e.last||'—')+' · kladné záznamy: 1. 1. '+e.counts['2027-01-01']+', 31. 1. '+e.counts['2027-01-31']+', 28. 2. '+e.counts['2027-02-28']+', 31. 3. '+e.counts['2027-03-31']+' · kontrolováno '+e.audited+' z '+e.total+' položek.');}else el(line,'small',e.cacheThrough?'Poslední mapový výřez: '+e.cacheThrough:'Zdrojový kalendář zatím nezaznamenán.');if(e.refreshStamp)el(line,'small','Verze zdroje: '+e.refreshStamp);el(line,'small',e.note)}for(const b0 of r.booking||[])el(b,'small','Samostatná rezervační vrstva '+b0.country+': '+b0.calendar+' datovaných rozpisů, z toho '+b0.march+' v březnu; volná místa nepotvrzena.');if(r.priorData)el(b,'small',r.priorData);}
 function badge(p,status){const b=el(p,'span',labels[status]);b.className='badge '+status}
-(async()=>{try{const res=await fetch('audit-99-calendar.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const r=await res.json();const s=r.summary,sc=s.projectStatuses;$('summary').textContent='Kontrola '+r.checked+': '+s.projects+' projektů · '+s.active+' aktivních · '+s.retired+' odstraněné. '+sc['partially-confirmed']+' projektů s alespoň jedním doloženým zdrojem 31. 3. 2027 · '+sc['date-limited']+' s omezenými datovanými údaji · '+sc['not-verified']+' bez potvrzeného kalendáře do cílového dne · '+sc['live-board']+' průběžné letištní tabule. Samostatný technický test: '+s.technicalPassed+'/'+s.pages+' stránek.';$('method').textContent=r.method;for(const p of r.projects){const tr=el($('projects'),'tr'),name=el(tr,'td',p.id+'. '+p.name),col=el(tr,'td');badge(col,p.status);for(const rec of p.records)showRecord(col,rec)}for(const rec of r.additionalPages){const tr=el($('additional'),'tr');el(tr,'td',rec.path);showRecord(el(tr,'td'),rec)}}catch(e){$('summary').textContent='Přehled dat není dostupný: '+e.message}})();
+
+const calendarPaths=new Set(['polsko-ukrajina-data/manifest.json','slovensko-data/manifest.json','nemecko-recko-data/manifest.json','rumunsko-data/manifest.json','turecko-svycarsko-data/manifest.json','regiojet-flixbus-cz-data/manifest.json','japonsko-data/manifest.json','australie/data/manifest.json','novy-zeland/data/manifest.json','milan-data/manifest.json','milan-data/nap-manifest.json','rim-data/manifest.json','italie-data/index.json']);
+const dates=['2027-01-01','2027-01-31','2027-02-28','2027-03-31'];
+const iso=v=>typeof v==='string'&&/^\d{8}$/.test(v)?v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6):typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
+const manifests=new Map();
+function readManifest(path){if(!manifests.has(path)){manifests.set(path,(async()=>{try{const res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(12000)});return res.ok?await res.json():null}catch(e){return null}})())}return manifests.get(path)}
+function calendarEvidence(m,e,record){
+  if(!m)return null;
+  let rows=[...(m.sources||m.feeds||[]),...(m.no_current||[]),...(m.failed||[])];
+  if(e.path==='turecko-svycarsko-data/manifest.json'){const prefix=record.path==='svycarsko-radar.html'?'ch-':'tr-';rows=rows.filter(x=>String(x.id||'').startsWith(prefix))}
+  if(e.path==='italie-data/index.json'&&record.path==='rim-mhd-radar.html')rows=rows.filter(x=>x.id==='mdb-1294');
+  const unique=new Map();
+  for(const [i,x] of rows.entries()){const key=x.id||x.key||x.asset||i;if(!unique.has(key)||x.source_calendar)unique.set(key,x)}
+  const counts=Object.fromEntries(dates.map(d=>[d,0]));let audited=0,last=null;let retained=0;
+  for(const x of unique.values()){
+    const cal=x.source_calendar;
+    const valid=!['unavailable','error','failed'].includes(x.status)&&x.ok!==false;
+    if(!valid&&!cal)continue;
+    let lookup=null,through=null;
+    if(cal&&cal.daily_trip_templates&&typeof cal.daily_trip_templates==='object'){
+      lookup=d=>cal.daily_trip_templates[d];through=iso(cal.active_through);
+    }else if(valid&&x.endpoint_counts&&typeof x.endpoint_counts==='object'){
+      lookup=d=>x.endpoint_counts[d]??x.endpoint_counts[d.replaceAll('-','')];through=iso(x.last_service);
+    }else if(valid&&Array.isArray(x.active_dates)){
+      const days=new Set(x.active_dates.map(iso).filter(Boolean));lookup=d=>days.has(d)?1:0;through=[...days].sort().at(-1)||null;
+    }
+    if(!lookup)continue;
+    audited++;if(x.status==='retained')retained++;
+    for(const d of dates)if(Number(lookup(d))>0)counts[d]++;
+    if(through&&(!last||through>last))last=through;
+  }
+  if(!audited)return null;
+  return {...e,total:unique.size,audited,counts,last,refreshStamp:m.generated||m.checked||m.updated||null,note:'Aktuálně načtený zdrojový kalendář: počet zdrojů s kladnými záznamy, nikoli počet spojů. Může obsahovat překryvy a nepotvrzuje GPS ani rezervace.'+(retained?' '+retained+' zdrojů používá zachovaná data z předchozího importu.':'')};
+}
+function classify(r){if(['live-board','retired'].includes(r.status))return r.status;if(r.evidence.some(e=>e.audited&&e.counts?.['2027-03-31']>0))return 'partially-confirmed';return r.evidence.some(e=>e.audited)?'date-limited':'not-verified'}
+async function refreshCalendars(r){
+  if(![...r.projects.flatMap(p=>p.records),...r.additionalPages].some(x=>x.path==='rim-mhd-radar.html')){
+    r.additionalPages.push({path:'rim-mhd-radar.html',url:'./rim-mhd-radar.html',status:'not-verified',priorData:'Samostatný Řím: datum národní zálohy nezaručuje dostupnost samostatného mapového importu.',evidence:[{label:'Řím – vlastní import',path:'rim-data/manifest.json',total:1,audited:0,counts:{},note:'Kalendář samostatného importu zatím nedoložen.'},{label:'Řím – oficiální zdroj v národním GTFS katalogu (MDB 1294)',path:'italie-data/index.json',total:1,audited:0,counts:{},note:'Záložní kalendář stejného zdroje, nikoli důkaz vykreslení v samostatné mapě.'}],booking:[]});
+  }
+  const records=[...r.projects.flatMap(p=>p.records),...r.additionalPages];
+  await Promise.all(records.map(async record=>{
+    record.evidence=await Promise.all(record.evidence.map(async e=>{
+      if(!calendarPaths.has(e.path))return e;
+      const m=await readManifest(e.path);const updated=calendarEvidence(m,e,record);
+      if(updated)return updated;
+      return {...e,note:e.note+(m?' Poslední načtený manifest zatím neposkytl nový doložený kalendář.':' Aktuální manifest se nepodařilo načíst; zobrazen uložený výsledek.')};
+    }));
+    record.status=classify(record);
+  }));
+  const counts={'partially-confirmed':0,'date-limited':0,'not-verified':0,'live-board':0,'retired':0};
+  for(const p of r.projects){
+    if(p.retired)p.status='retired';
+    else if(p.records.some(x=>x.status==='partially-confirmed'))p.status='partially-confirmed';
+    else if(p.records.some(x=>x.status==='date-limited'))p.status='date-limited';
+    else if(p.records.length&&p.records.every(x=>x.status==='live-board'))p.status='live-board';
+    else p.status='not-verified';
+    counts[p.status]++;
+  }
+  r.summary.projectStatuses=counts;
+}
+
+(async()=>{try{const res=await fetch('audit-99-calendar.json',{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);const r=await res.json();await refreshCalendars(r);const s=r.summary,sc=s.projectStatuses;$('summary').textContent='Základní kontrola '+r.checked+' + aktuální manifesty: '+s.projects+' projektů · '+s.active+' aktivních · '+s.retired+' odstraněné. '+sc['partially-confirmed']+' projektů s alespoň jedním doloženým zdrojem 31. 3. 2027 · '+sc['date-limited']+' s omezenými datovanými údaji · '+sc['not-verified']+' bez potvrzeného kalendáře do cílového dne · '+sc['live-board']+' průběžné letištní tabule. Samostatný technický test: '+s.technicalPassed+'/'+s.pages+' stránek.';$('method').textContent=r.method;for(const p of r.projects){const tr=el($('projects'),'tr'),name=el(tr,'td',p.id+'. '+p.name),col=el(tr,'td');badge(col,p.status);for(const rec of p.records)showRecord(col,rec)}for(const rec of r.additionalPages){const tr=el($('additional'),'tr');el(tr,'td',rec.path);showRecord(el(tr,'td'),rec)}}catch(e){$('summary').textContent='Přehled dat není dostupný: '+e.message}})();
 </script></body></html>

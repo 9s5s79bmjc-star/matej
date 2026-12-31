@@ -132,22 +132,29 @@ manifest={"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":[]}
 for key,name,url,source,lic,tz in FEEDS:
     entry={"id":key,"name":name,"source":source,"license":lic}
     try:
-        if False:
+        # The same public, attributed Roma feed is also catalogued at MobilityDatabase
+        # (mdb-1294); italy-data/index.json confirms matching service dates and counts.
+        candidates=[url,"https://files.mobilitydatabase.org/mdb-1294/latest.zip"]
+        errors=[]
+        for candidate in candidates:
             try:
-                with get("https://data.gov.lv/dati/api/3/action/package_show?id=marsrutu-saraksti-rigas-satiksme-sabiedriskajam-transportam") as f:pkg=json.load(f)["result"]
-                candidates=[r for r in pkg["resources"] if r.get("format","").lower()=="zip"]
-                if candidates:url=max(candidates,key=lambda r:r.get("last_modified") or r.get("created") or "")["url"]
-            except Exception:pass
-        with tempfile.TemporaryFile() as f:
-            with get(url) as remote:
-                total=0
-                while chunk:=remote.read(1024*1024):
-                    total+=len(chunk)
-                    if total>250*1024*1024:raise ValueError("feed exceeds size limit")
-                    f.write(chunk)
-            f.seek(0)
-            with zipfile.ZipFile(f) as z:data=extract(z,key,tz)
-        if not data["trips"]:raise ValueError("no valid services for dates")
+                with tempfile.TemporaryFile() as f:
+                    with get(candidate) as remote:
+                        total=0
+                        while chunk:=remote.read(1024*1024):
+                            total+=len(chunk)
+                            if total>250*1024*1024:raise ValueError("feed exceeds size limit")
+                            f.write(chunk)
+                    f.seek(0)
+                    with zipfile.ZipFile(f) as z:data=extract(z,key,tz)
+                if not data["trips"]:raise ValueError("no valid services for dates")
+                entry["download_url"]=candidate
+                break
+            except Exception as exc:
+                errors.append(candidate+": "+str(exc))
+                print("Rome source attempt failed:",errors[-1],flush=True)
+        else:
+            raise ValueError("; ".join(errors))
         parts=list(split_cache(data))
         files=[]
         for encoded in parts:
