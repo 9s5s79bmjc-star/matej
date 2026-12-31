@@ -1,7 +1,7 @@
 """Import verified public GTFS schedules, not live locations.
 Each source retains its original license; JSON is an adapted subset.
 Never extend a source calendar. No credentials or paid services."""
-import csv, io, json, zipfile, urllib.request, urllib.parse, datetime as dt, pathlib, gzip, concurrent.futures, collections, re, hashlib, sys, tempfile, unicodedata
+import os, csv, io, json, zipfile, urllib.request, urllib.parse, datetime as dt, pathlib, gzip, concurrent.futures, collections, re, hashlib, sys, tempfile, unicodedata
 from zoneinfo import ZoneInfo
 ROOT=pathlib.Path("nove-radary")
 CFG=json.loads((ROOT/"sources.json").read_text())
@@ -245,7 +245,15 @@ def import_stations(code,cfg):
     except Exception as e:print(code,"OSM stations unavailable",str(e)[:140],flush=True)
 
 def main():
-    jobs=[(code,cfg,source) for code,cfg in CFG.items() for source in cfg["sources"]]
+    # Short-calendar sources can be refreshed daily without refetching large national feeds.
+    selected=set(os.environ.get("RADAR_COUNTRIES","").split()) or set(CFG)
+    if not selected <= set(CFG):raise ValueError("Unknown radar country: "+", ".join(sorted(selected-set(CFG))))
+    # Keep shared source manifests consistent when only part of the catalog is refreshed.
+    while True:
+        expanded=selected | {CFG[k]["alias"] for k in selected if CFG[k].get("alias")} | {k for k,c in CFG.items() if c.get("alias") in selected}
+        if expanded==selected:break
+        selected=expanded
+    jobs=[(code,cfg,source) for code,cfg in CFG.items() if code in selected for source in cfg["sources"]]
     result=collections.defaultdict(list)
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         futures={pool.submit(import_one,*j):j[0] for j in jobs if not j[1].get("sourceOptions",{}).get(j[2][0],{}).get("exclusive")}
@@ -254,6 +262,7 @@ def main():
         if j[1].get("sourceOptions",{}).get(j[2][0],{}).get("exclusive"):
             result[j[0]].append(import_one(*j))
     for code,cfg in CFG.items():
+        if code not in selected:continue
         d=ROOT/code;d.mkdir(exist_ok=True)
         ordered=sorted(result[code],key=lambda r:r["id"])
         if cfg.get("alias"):
@@ -263,6 +272,6 @@ def main():
                 ordered.append(v)
         dump(d/"manifest.json",{"title":cfg["title"],"sources":ordered,"note":cfg.get("note",""),"refs":cfg.get("refs",[]),"stationLayer":bool(cfg.get("stations"))})
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as osm:
-        list(osm.map(lambda k: import_stations(k,CFG[k]),CFG))
+        list(osm.map(lambda k: import_stations(k,CFG[k]),sorted(selected)))
     dump(ROOT/"coverage.json",{code:json.loads((ROOT/code/"manifest.json").read_text())["sources"] for code in CFG})
 if __name__=="__main__":main()

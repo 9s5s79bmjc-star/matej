@@ -84,6 +84,20 @@
         "https://eu.ftp.opendatasoft.com/star/gtfs/GTFS_STAR_BUS_METRO_EN_COURS.zip",
         "https://transport.data.gouv.fr/datasets/versions-des-horaires-theoriques-des-lignes-de-bus-et-de-metro-du-reseau-star-dans-les-formats-gtfs-et-netex-ainsi-que-les-urls-dacces-au-gtfs-rt-1",
         "ODbL-1.0"
+      ],
+      [
+        "montpellier",
+        "TaM Montpellier – městské a příměstské autobusy a tramvaje",
+        "https://gtfsproxy.e-tam.fr/COMMON/GTFS.zip",
+        "https://transport.data.gouv.fr/datasets/offre-de-transport-tam-en-temps-reel-gtfs-rt-urbain-et-suburbain",
+        "ODbL-1.0; specifické podmínky na stránce zdroje"
+      ],
+      [
+        "nantes",
+        "Naolib Nantes Métropole – MHD",
+        "https://data.nantesmetropole.fr/explore/dataset/244400404_transports_commun_naolib_nantes_metropole_gtfs/files/0cc0469a72de54ee045cb66d1a21de9e/download/",
+        "https://transport.data.gouv.fr/datasets/reseau-de-transports-collectifs-naolib",
+        "Etalab-2.0"
       ]
     ]
   },
@@ -190,8 +204,16 @@
         "https://pt.tirana.al/gtfs/gtfs.zip",
         "https://mobilitydatabase.org/feeds/gtfs/mdb-2345",
         "CC-BY-SA-4.0"
+      ],
+      [
+        "busmagus",
+        "BusMagus – zveřejněné dálkové a mezistátní spoje",
+        "https://busmagus.com/gtfs.zip",
+        "https://magusgroup.al/lajme/busmagus-live",
+        "Veřejný GTFS BusMagus pro vývojáře; licence není výslovně uvedena"
       ]
-    ]
+    ],
+    "note": "MHD Tirana a zveřejněné dálkové rozpisy BusMagus podle dostupných kalendářů; nejde o potvrzení volných míst."
   },
   "xk": {
     "title": "Kosovo – železniční radar",
@@ -632,7 +654,7 @@
     ]
   },
   "mk": {
-    "title": "Severní Makedonie – železniční radar",
+    "title": "Severní Makedonie – vlaky a autobusy",
     "center": [
       41.65,
       21.7
@@ -646,9 +668,23 @@
         "https://github.com/deryclem/gtfs-north-macedonia/raw/main/gtfs-north-macedonia.zip",
         "https://github.com/deryclem/gtfs-north-macedonia",
         "CC0-1.0"
+      ],
+      [
+        "galeb",
+        "AD Galeb – dálkové a mezistátní autobusy",
+        "https://galeb.mk/gtfs/galeb-gtfs.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-3653",
+        "Veřejný jízdní řád AD Galeb; licence není v katalogu výslovně uvedena"
+      ],
+      [
+        "jsp",
+        "JSP Skopje – městské a příměstské autobusy",
+        "https://www.modeshift.app/api/v1/9814b106-2afe-47c8-919b-bdec6a5e521e/transport/gtfs/gtfs.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-3045",
+        "Veřejný jízdní řád JSP Skopje; licence není v katalogu výslovně uvedena"
       ]
     ],
-    "note": "Železniční rozpis; MHD a dálkové autobusy zatím čekají na potvrzení využití.",
+    "note": "Železnice, MHD Skopje a dálkové autobusy AD Galeb podle dostupných GTFS. Zobrazeny pouze jízdy s platným kalendářem; Skopje zveřejňuje krátké výřezy. Poloha dle JŘ, nikoli GPS.",
     "refs": [
       [
         "JSP Skopje – GTFS katalog",

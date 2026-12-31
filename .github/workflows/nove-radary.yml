@@ -2,7 +2,7 @@ name: Replacement GitHub radars - public GTFS
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 4 * * 2,5'
+    - cron: '15 4 * * *'
   push:
     paths:
       - 'scripts/nove_radary.py'
@@ -30,6 +30,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The full set runs Tuesday/Friday as before; short Balkan calendars
+          # are renewed on the other days without re-downloading national feeds.
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            day=$(date -u +%u)
+            if [ "$day" != 2 ] && [ "$day" != 5 ]; then
+              export RADAR_COUNTRIES="al mk"
+            fi
+          fi
           # Download once; rebase on unrelated concurrent publishers rather than
           # spending another 7 minutes downloading the same data after each push.
           # Only regenerate if there is a real overlapping data conflict.
