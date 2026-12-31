@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T14:48:31.537658+00:00",
+  "checked": "2026-12-31T15:20:12.539523+00:00",
   "dates": [
     "20261230",
     "20261231",
@@ -246,6 +246,21 @@
       }
     },
     {
+      "asset": 131716,
+      "provider": "LECCOTRASP",
+      "status": "ok",
+      "trips": 3083,
+      "imported_trips": 0,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 195,
+        "20270228": 173,
+        "20270331": 504
+      }
+    },
+    {
       "asset": 131753,
       "provider": "FORTI",
       "status": "ok",
@@ -453,6 +468,21 @@
         "20270131": 2161,
         "20270228": 2161,
         "20270331": 2835
+      }
+    },
+    {
+      "asset": 131531,
+      "provider": "BGTRASP-SUD",
+      "status": "ok",
+      "trips": 1384,
+      "imported_trips": 0,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 136
       }
     },
     {
@@ -738,36 +768,6 @@
         "20270131": 120,
         "20270228": 120,
         "20270331": 111
-      }
-    },
-    {
-      "asset": 131716,
-      "provider": "LECCOTRASP",
-      "status": "ok",
-      "trips": 3083,
-      "imported_trips": 0,
-      "error": null,
-      "last_service": "20270331",
-      "endpoint_counts": {
-        "20270101": 0,
-        "20270131": 195,
-        "20270228": 173,
-        "20270331": 504
-      }
-    },
-    {
-      "asset": 131531,
-      "provider": "BGTRASP-SUD",
-      "status": "ok",
-      "trips": 1384,
-      "imported_trips": 0,
-      "error": null,
-      "last_service": "20270331",
-      "endpoint_counts": {
-        "20270101": 0,
-        "20270131": 0,
-        "20270228": 0,
-        "20270331": 136
       }
     },
     {
