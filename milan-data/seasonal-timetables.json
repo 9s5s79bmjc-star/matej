@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-31",
   "note": "Official winter published timetable subsets; sample TEB dates only. Service dates/weekday rules from source, conservative holiday exclusions. Coordinates approximate OSM; no actual booking or measured location. Lake Como direct legs only, not the entire network. Airport coach supplements: exact published times; validity limited pending re-verification of schedules with no end date; holiday exclusions conservative. Terravision's daily departure list is captured for Dec 22 only. Flibco's regular schedule is used only after Christmas special period; no unknown intermediate times inferred. Terravision departure times come from the public booking-derived timetable; endpoint arrivals are estimates based on the stated typical journey time, not exact booked arrivals. Caronte ordinary-day timetable reproduced only for Dec 27–Jan 3, not reduced holidays.\n2026-12-23: Flibco official winter schedule, Autostradale airport PDF. Intermediate times marked approximate where necessary; regular schedules may differ on holidays. No seat availability or GPS inferred.\n2026-12-23: Airport audit, Orio Shuttle lines 1 and 3 incl. special dates, Flibco Bergamo winter schedule, dated Terravision listing, ATB airport stop and railway station segment, Air Pullman APT2. Estimated endpoints explicitly marked; uncertain holiday dates and unverified timetables omitted.\n2026-12-23: Doplnění oficiálních letištních jízdních řádů STN Novara, Saco V170/V176, Flibco Como–BGY, Autostradale Cremona/Brescia/Desenzano a zimních transferů Canazei, Marilleva, FlySki. U Saco a horských linek vybrané zastávky s ověřenými časy; některé polohy orientační. Pro nepopsané svátky a platnost bez konce použito konzervativní omezení. Nejde o živý inventář rezervací; ceny ani obsazenost se nedopočítávají.",
   "groups": [
     {
@@ -56390,15 +56390,15 @@
       "mode": "AIRPORT",
       "stops": [
         [
-          "Linate Airport – arrivals",
-          45.4616,
-          9.2763,
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
           ""
         ],
         [
-          "Milano Centrale – Via Sammartini",
-          45.4876,
-          9.2046,
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
           ""
         ]
       ],
@@ -56426,124 +56426,6 @@
         [
           "APT2",
           "15:30"
-        ]
-      ]
-    },
-    {
-      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
-      "calendar": {
-        "from": "2027-01-04",
-        "to": "2027-01-10",
-        "weekdays": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "exclude": []
-      },
-      "op": "Air Pullman / Linate Shuttle",
-      "mode": "AIRPORT",
-      "stops": [
-        [
-          "Linate Airport – arrivals",
-          45.4616,
-          9.2763,
-          ""
-        ],
-        [
-          "Milano Centrale – Via Sammartini",
-          45.4876,
-          9.2046,
-          ""
-        ]
-      ],
-      "offsets": [
-        0,
-        25
-      ],
-      "runs": [
-        [
-          "APT2",
-          "06:45"
-        ],
-        [
-          "APT2",
-          "09:30"
-        ],
-        [
-          "APT2",
-          "11:30"
-        ],
-        [
-          "APT2",
-          "13:30"
-        ],
-        [
-          "APT2",
-          "15:30"
-        ]
-      ]
-    },
-    {
-      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
-      "calendar": {
-        "from": "2026-12-28",
-        "to": "2027-01-03",
-        "weekdays": [
-          0,
-          1,
-          2,
-          3,
-          4,
-          5,
-          6
-        ],
-        "exclude": []
-      },
-      "op": "Air Pullman / Linate Shuttle",
-      "mode": "AIRPORT",
-      "stops": [
-        [
-          "Linate Airport – arrivals",
-          45.4616,
-          9.2763,
-          ""
-        ],
-        [
-          "Milano Centrale – Via Sammartini",
-          45.4876,
-          9.2046,
-          ""
-        ]
-      ],
-      "offsets": [
-        0,
-        25
-      ],
-      "runs": [
-        [
-          "APT2",
-          "07:30"
-        ],
-        [
-          "APT2",
-          "10:00"
-        ],
-        [
-          "APT2",
-          "12:00"
-        ],
-        [
-          "APT2",
-          "14:00"
-        ],
-        [
-          "APT2",
-          "16:00"
         ]
       ]
     },
@@ -56567,15 +56449,15 @@
       "mode": "AIRPORT",
       "stops": [
         [
-          "Milano Centrale – Via Sammartini",
-          45.4876,
-          9.2046,
-          ""
-        ],
-        [
           "Linate Airport – arrivals",
           45.4616,
           9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
           ""
         ]
       ],
@@ -56624,9 +56506,52 @@
       "mode": "AIRPORT",
       "stops": [
         [
-          "Milano Centrale – Via Sammartini",
-          45.4876,
-          9.2046,
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "16:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
           ""
         ],
         [
@@ -56643,7 +56568,1026 @@
       "runs": [
         [
           "APT2",
+          "07:30"
+        ],
+        [
+          "APT2",
+          "10:00"
+        ],
+        [
+          "APT2",
+          "12:00"
+        ],
+        [
+          "APT2",
+          "14:00"
+        ],
+        [
+          "APT2",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2026-12-28",
+        "to": "2027-01-03",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "09:00"
+        ],
+        [
+          "APT2",
+          "11:00"
+        ],
+        [
+          "APT2",
+          "13:00"
+        ],
+        [
+          "APT2",
+          "15:00"
+        ],
+        [
+          "APT2",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2027-01-04",
+        "to": "2027-01-10",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "06:45"
+        ],
+        [
+          "APT2",
+          "09:30"
+        ],
+        [
+          "APT2",
+          "11:30"
+        ],
+        [
+          "APT2",
+          "13:30"
+        ],
+        [
+          "APT2",
+          "15:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2027-01-04",
+        "to": "2027-01-10",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "08:30"
+        ],
+        [
+          "APT2",
+          "10:30"
+        ],
+        [
+          "APT2",
+          "12:30"
+        ],
+        [
+          "APT2",
+          "14:30"
+        ],
+        [
+          "APT2",
           "16:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "07:30"
+        ],
+        [
+          "APT2",
+          "10:00"
+        ],
+        [
+          "APT2",
+          "12:00"
+        ],
+        [
+          "APT2",
+          "14:00"
+        ],
+        [
+          "APT2",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2027-01-11",
+        "to": "2027-01-17",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "09:00"
+        ],
+        [
+          "APT2",
+          "11:00"
+        ],
+        [
+          "APT2",
+          "13:00"
+        ],
+        [
+          "APT2",
+          "15:00"
+        ],
+        [
+          "APT2",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2027-01-18",
+        "to": "2027-01-24",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "06:45"
+        ],
+        [
+          "APT2",
+          "09:30"
+        ],
+        [
+          "APT2",
+          "11:30"
+        ],
+        [
+          "APT2",
+          "13:30"
+        ],
+        [
+          "APT2",
+          "15:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2027-01-18",
+        "to": "2027-01-24",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "08:30"
+        ],
+        [
+          "APT2",
+          "10:30"
+        ],
+        [
+          "APT2",
+          "12:30"
+        ],
+        [
+          "APT2",
+          "14:30"
+        ],
+        [
+          "APT2",
+          "16:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2027-01-25",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "07:30"
+        ],
+        [
+          "APT2",
+          "10:00"
+        ],
+        [
+          "APT2",
+          "12:00"
+        ],
+        [
+          "APT2",
+          "14:00"
+        ],
+        [
+          "APT2",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2027-01-25",
+        "to": "2027-01-31",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "09:00"
+        ],
+        [
+          "APT2",
+          "11:00"
+        ],
+        [
+          "APT2",
+          "13:00"
+        ],
+        [
+          "APT2",
+          "15:00"
+        ],
+        [
+          "APT2",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2027-02-01",
+        "to": "2027-02-07",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "06:45"
+        ],
+        [
+          "APT2",
+          "09:30"
+        ],
+        [
+          "APT2",
+          "11:30"
+        ],
+        [
+          "APT2",
+          "13:30"
+        ],
+        [
+          "APT2",
+          "15:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2027-02-01",
+        "to": "2027-02-07",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "08:30"
+        ],
+        [
+          "APT2",
+          "10:30"
+        ],
+        [
+          "APT2",
+          "12:30"
+        ],
+        [
+          "APT2",
+          "14:30"
+        ],
+        [
+          "APT2",
+          "16:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2027-02-08",
+        "to": "2027-02-14",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "07:30"
+        ],
+        [
+          "APT2",
+          "10:00"
+        ],
+        [
+          "APT2",
+          "12:00"
+        ],
+        [
+          "APT2",
+          "14:00"
+        ],
+        [
+          "APT2",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2027-02-08",
+        "to": "2027-02-14",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "09:00"
+        ],
+        [
+          "APT2",
+          "11:00"
+        ],
+        [
+          "APT2",
+          "13:00"
+        ],
+        [
+          "APT2",
+          "15:00"
+        ],
+        [
+          "APT2",
+          "17:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2027-02-15",
+        "to": "2027-02-21",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "06:45"
+        ],
+        [
+          "APT2",
+          "09:30"
+        ],
+        [
+          "APT2",
+          "11:30"
+        ],
+        [
+          "APT2",
+          "13:30"
+        ],
+        [
+          "APT2",
+          "15:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2027-02-15",
+        "to": "2027-02-21",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "08:30"
+        ],
+        [
+          "APT2",
+          "10:30"
+        ],
+        [
+          "APT2",
+          "12:30"
+        ],
+        [
+          "APT2",
+          "14:30"
+        ],
+        [
+          "APT2",
+          "16:30"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/c0187a2932c5-052.-apt2-linate-milano-centrale-spa-da-9-nov-2026-a-28-feb-2027-andata.pdf",
+      "calendar": {
+        "from": "2027-02-22",
+        "to": "2027-02-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ],
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "07:30"
+        ],
+        [
+          "APT2",
+          "10:00"
+        ],
+        [
+          "APT2",
+          "12:00"
+        ],
+        [
+          "APT2",
+          "14:00"
+        ],
+        [
+          "APT2",
+          "16:00"
+        ]
+      ]
+    },
+    {
+      "source": "https://www.linateshuttle.it/uploads/afd76b620e76-052.-apt2-linate-milano-centrale-spa-da-14-dicembre-ritorno.pdf",
+      "calendar": {
+        "from": "2027-02-22",
+        "to": "2027-02-28",
+        "weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "exclude": []
+      },
+      "op": "Air Pullman / Linate Shuttle",
+      "mode": "AIRPORT",
+      "stops": [
+        [
+          "Linate Airport – arrivals",
+          45.4616,
+          9.2763,
+          ""
+        ],
+        [
+          "Milano Centrale – Piazza Luigi di Savoia",
+          45.4845,
+          9.2071,
+          ""
+        ]
+      ],
+      "offsets": [
+        0,
+        25
+      ],
+      "runs": [
+        [
+          "APT2",
+          "09:00"
+        ],
+        [
+          "APT2",
+          "11:00"
+        ],
+        [
+          "APT2",
+          "13:00"
+        ],
+        [
+          "APT2",
+          "15:00"
+        ],
+        [
+          "APT2",
+          "17:00"
         ]
       ]
     },

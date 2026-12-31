@@ -98,7 +98,7 @@ def seconds(e,kind):
     except ValueError:return None
     if not 0<=mi<60 or not 0<=s<60 or not 0<=offset<=3:return None
     return h*3600+mi*60+s+offset*86400
-def parse(body,asset,label):
+def parse(body,asset,label,source_url=None):
     root=ET.fromstring(body)
     daytypes=calendar(root)
     if not any(daytypes.values()):raise ValueError("no date-valid service calendars")
@@ -181,13 +181,13 @@ def parse(body,asset,label):
             st.append([sidx[key],a,b,None])
         num,op,m=line
         if m=="RAIL":num=value(sj,"PublicCode") or value(sj,"PrivateCode") or num
-        meta={"kind":"nap","source":API+str(asset)+"/checkedResource","primary":PRIMARY.get(label),"asset":label}
+        meta={"kind":"nap","source":source_url or API+str(asset)+"/checkedResource","primary":PRIMARY.get(label),"asset":label}
         trips.append([str(asset)+":"+tid,num,op,m,sorted(days),"",st,[],display_name(sj),[x[4] for x in seq],[x[0] for x in seq],meta])
     return stops,trips
 # Try larger official assets serially, never in the concurrent parsing pool.
 LARGE_ASSETS={"ATB","ATM","BRESCIATRASP","STAR-MOB","AUTOGUIDOVIE"}
-def one(item):
-    asset,label=item;url=API+str(asset)+"/checkedResource"
+def one_resource(item,resource="checkedResource"):
+    asset,label=item;url=API+str(asset)+"/"+resource
     try:
         req=urllib.request.Request(url,headers={"User-Agent":"MilanTransportRadar/3.0 (public timetable lookup)","Accept":"*/*"})
         with urllib.request.urlopen(req,timeout=70) as r:
@@ -202,12 +202,40 @@ def one(item):
         del raw
         # ElementTree does not resolve remote entities; additionally reject DTD.
         if b"<!DOCTYPE" in body[:65536].upper():raise ValueError("unexpected DTD")
-        stops,trips=parse(body,asset,label)
+        stops,trips=parse(body,asset,label,url)
         if not trips or not any(any(i>=1 for i in t[4]) for t in trips):raise ValueError("no date-valid local trips")
         print(label,len(trips),"trips",flush=True)
         return asset,label,stops,trips,None
     except Exception as e:
         print(label,"unavailable",str(e)[:160],flush=True);return asset,label,[],[],str(e)[:160]
+# The official NAP also links to the latest imported resource. Try that
+# only for three providers with gaps, and only accept explicit future days
+# after the validated resource ends. Never extend or guess the old calendar.
+LATEST_GAP_ASSETS={"NET","MOVIBUS","STAV"}
+def one(item):
+    checked=one_resource(item)
+    asset,label,stops,trips,error=checked
+    if label not in LATEST_GAP_ASSETS:return checked
+    last=max((i for t in trips for i in t[4]),default=-1)
+    if last>=len(DATES)-1:return checked
+    _,_,extra_stops,extra_trips,extra_error=one_resource(item,"resource")
+    if not extra_trips:
+        if not trips and error and extra_error:return asset,label,[],[],error+"; latest import: "+extra_error
+        return checked
+    extension=[]
+    for t in extra_trips:
+        only_new=[i for i in t[4] if i>last]
+        if not only_new:continue
+        t[4]=only_new
+        # The newer resource may reuse the same trip identifier. Keep
+        # separate version identifiers for disjoint service dates.
+        t[0]+=":imported"
+        for st in t[6]:st[0]+=len(stops)
+        extension.append(t)
+    if not extension:return checked
+    print(label,"newer imported resource:",len(extension),"date-valid trip templates",flush=True)
+    return asset,label,stops+extra_stops,trips+extension,None
+
 def main():
     OUT.mkdir(exist_ok=True)
     file=OUT/"nap.json.gz"
@@ -248,7 +276,7 @@ def main():
             for s in t[6]:s[0]+=base
         allst.extend(st);allt.extend(tr)
         counts=collections.Counter(DATES[i] for t in tr for i in t[4])
-        manifest.append({"asset":asset,"provider":label,"status":result,"trips":len(tr),"error":err,"last_service":max(counts,default=None),"endpoint_counts":{d:counts[d] for d in ("20270101","20270131","20270228","20270331") if d in DATES}})
+        manifest.append({"asset":asset,"provider":label,"status":result,"trips":len(tr),"imported_trips":sum(1 for t in tr if len(t)>11 and str(t[11].get("source","")).endswith("/resource")),"error":err,"last_service":max(counts,default=None),"endpoint_counts":{d:counts[d] for d in ("20270101","20270131","20270228","20270331") if d in DATES}})
     data={"key":"nap","generated":dt.datetime.now(dt.timezone.utc).isoformat(),"source":"Regione Lombardia / Italian NAP / original operators (NeTEx)","source_url":CAT,"dates":DATES,"starts":STARTS,"stops":allst,"trips":allt,"shapes":{}}
     if allt:
         tmp=OUT/"nap.tmp.gz"
