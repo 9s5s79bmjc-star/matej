@@ -1,6 +1,7 @@
 """Read explicitly dated public departure tables. Never book, authenticate or evade access restrictions."""
 import datetime as dt, json, pathlib, re, time, urllib.request, urllib.parse, urllib.robotparser, urllib.error
 from bs4 import BeautifulSoup
+from zoneinfo import ZoneInfo
 ROOT=pathlib.Path(__file__).resolve().parents[1]/'booking-data'
 TODAY=dt.date.today()
 UA='PublicTransportRadar/1.0 (+https://github.com/9s5s79bmjc-star/matej/issues)'
@@ -32,6 +33,9 @@ def duration(s):
 def parse(body,item):
     soup=BeautifulSoup(body,'html.parser');out=[]
     for table in soup.select('table'):
+        # Historical search examples are not current reservation offers, even if they contain a date.
+        section=table.find_previous('h2')
+        if section and re.search(r'previously seen|past searches|previous journeys|historical',section.get_text(' ',strip=True),re.I):continue
         heads=[x.get_text(' ',strip=True) for x in table.select('caption,thead')]
         if table.find_previous(string=DATE):heads.append(str(table.find_previous(string=DATE)))
         day=next((v for v in map(date_label,heads) if v),None)
@@ -51,6 +55,12 @@ def parse(body,item):
             if not kind or 'train' in mode and 'bus' in mode:continue
             a,b=clock(val[2]),clock(val[5]);length=duration(val[4])
             if not a or not b or not length or not val[3] or not val[6]:continue
+            if item.get('tz') and item.get('arrivalTz'):
+                try:
+                    start=dt.datetime.fromisoformat(day+'T'+a).replace(tzinfo=ZoneInfo(item['tz']))
+                    end=(start.astimezone(dt.timezone.utc)+dt.timedelta(minutes=length)).astimezone(ZoneInfo(item['arrivalTz']))
+                    if end.strftime('%H:%M')!=b:continue
+                except (ValueError,KeyError):continue
             out.append(dict(item,date=day,operator=op,dep=a,arr=b,from_=val[3][:200],to=val[6][:200],duration=length,kind=kind,seen=TODAY.isoformat()))
     for r in out:r['from']=r.pop('from_')
     return out
@@ -108,8 +118,8 @@ def main():
         time.sleep(wait)
     lo=(TODAY-dt.timedelta(days=2)).isoformat();hi=(TODAY+dt.timedelta(days=8)).isoformat()
     key=lambda r:tuple(r.get(k,'') for k in ('a','b','date','operator','dep','arr','from','to'))
-    refreshed={(r['url'],r['date']) for r in fresh}
-    retained=[r for r in old.get('rows',[]) if (r.get('url'),r.get('date')) not in refreshed]
+    refreshed={(r['a'],r['b'],r['date']) for r in fresh}
+    retained=[r for r in old.get('rows',[]) if (r.get('a'),r.get('b'),r.get('date')) not in refreshed]
     merged=list({key(r):r for r in retained+fresh if lo<=r.get('date','')<=hi}.values())
     now=dt.datetime.now(dt.timezone.utc).isoformat()
     if fresh or len(merged)!=len(old.get('rows',[])) or checks!=old.get('checks',{}):
