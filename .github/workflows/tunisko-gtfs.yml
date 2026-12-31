@@ -2,7 +2,8 @@ name: Tunisia public timetable refresh
 on:
   workflow_dispatch:
   schedule:
-    - cron: '35 3 * * *'
+    # Retry external service outages during the day without changing published schedules.
+    - cron: '35 3,11,19 * * *'
   push:
     paths:
       - '.github/workflows/tunisko-gtfs.yml'
@@ -74,6 +75,35 @@ jobs:
                       print('Catalog unavailable',host,slug,str(e)[:160])
               if not reachable: raise ConnectionError('all public catalogs unavailable; license and resource not verified')
               raise ValueError('no openly licensed resource found in reachable catalog')
+          def validate_gtfs(payload):
+              # Require a usable schedule calendar; an archived feed is not today's timetable.
+              with zipfile.ZipFile(io.BytesIO(payload)) as z:
+                  members={pathlib.PurePosixPath(n).name.lower():n for n in z.namelist() if not n.endswith('/')}
+                  required={'stops.txt','trips.txt','stop_times.txt','routes.txt'}
+                  if not required.issubset(members): raise ValueError('not GTFS')
+                  if not ({'calendar.txt','calendar_dates.txt'} & members.keys()): raise ValueError('no calendar')
+                  def rows(filename):
+                      if filename not in members: return []
+                      with z.open(members[filename]) as f:
+                          return list(csv.DictReader(io.TextIOWrapper(f, encoding='utf-8-sig', newline='')))
+                  today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).date()
+                  services={r.get('service_id') for r in rows('trips.txt') if r.get('service_id')}
+                  def valid_date(value):
+                      try: return datetime.datetime.strptime(value or '', '%Y%m%d').date()
+                      except (TypeError, ValueError): return None
+                  ends=[]
+                  for r in rows('calendar.txt'):
+                      start,end=valid_date(r.get('start_date')),valid_date(r.get('end_date'))
+                      if r.get('service_id') in services and start and end and start<=end and any(r.get(day)=='1' for day in ('monday','tuesday','wednesday','thursday','friday','saturday','sunday')):
+                          ends.append(end)
+                  for r in rows('calendar_dates.txt'):
+                      day=valid_date(r.get('date'))
+                      if r.get('service_id') in services and r.get('exception_type')=='1' and day:
+                          ends.append(day)
+                  if not ends: raise ValueError('no usable service calendar')
+                  last=max(ends)
+                  if last<today: raise ValueError('expired GTFS calendar: '+last.isoformat())
+                  return last.isoformat()
           def refresh_feed(item):
               name,slug=item
               try:
@@ -82,6 +112,7 @@ jobs:
                       url=resource['url']
                       if not url.startswith(('https://','http://')): raise ValueError('invalid URL')
                       payload=fetch(url,35*1024*1024)
+                      last=validate_gtfs(payload)
                   except Exception:
                       # Exact government datasets published under OTL, mirrored by Data4Tunisia.
                       # https://catalogue-data.transport.tn/dataset/?license_id=OTL&res_format=ZIP
@@ -93,13 +124,10 @@ jobs:
                       if name not in mirrors: raise
                       url='https://www.data4tunisia.org/api/1/datasets/r/'+mirrors[name]
                       payload=fetch(url,35*1024*1024)
+                      last=validate_gtfs(payload)
                       print('Fetched',name,'via the secondary public catalog')
-                  with zipfile.ZipFile(io.BytesIO(payload)) as z:
-                      names={pathlib.PurePosixPath(n).name.lower() for n in z.namelist()}
-                      if not {'stops.txt','trips.txt','stop_times.txt','routes.txt'}.issubset(names): raise ValueError('not GTFS')
-                      if not ({'calendar.txt','calendar_dates.txt'} & names): raise ValueError('no calendar')
                   (out/(name+'.zip')).write_bytes(payload)
-                  print('Downloaded',name,len(payload))
+                  print('Downloaded',name,len(payload),'calendar ends',last)
                   return name+'.zip'
               except Exception as e:
                   print('No updated public data for',name,':',e)
@@ -154,12 +182,31 @@ jobs:
                   return name+'.json'
               except Exception as e:
                   print('No updated public data for',name,':',e)
+          expected={name+'.zip' for name,_ in feeds}|{name+'.json' for name,_ in tables}
           with ThreadPoolExecutor(max_workers=3) as pool:
               refreshed=[x for x in pool.map(refresh_feed,feeds) if x]
               refreshed += [x for x in pool.map(refresh_table,tables) if x]
-          expected={name+'.zip' for name,_ in feeds}|{name+'.json' for name,_ in tables}
+          # A transient network failure should not suppress every later dataset for the whole run.
+          # Retry only unsuccessful files once, after a cooldown and with fresh host status.
+          failed_feeds=[item for item in feeds if item[0]+'.zip' not in refreshed]
+          failed_tables=[item for item in tables if item[0]+'.json' not in refreshed]
+          if failed_feeds or failed_tables:
+              print('Retrying',len(failed_feeds)+len(failed_tables),'unavailable sources after cooldown',flush=True)
+              time.sleep(60)
+              with host_lock: blocked_hosts.clear()
+              with ThreadPoolExecutor(max_workers=3) as pool:
+                  refreshed += [x for x in pool.map(refresh_feed,failed_feeds) if x]
+                  refreshed += [x for x in pool.map(refresh_table,failed_tables) if x]
           files=sorted(p.name for p in out.iterdir() if p.is_file() and p.name in expected)
-          index={'last_attempt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':files,'refreshed':sorted(refreshed),'missing':sorted(expected-set(files))}
+          calendar_ends={}
+          invalid_cached=[]
+          for name in files:
+              if name.endswith('.zip'):
+                  try: calendar_ends[name]=validate_gtfs((out/name).read_bytes())
+                  except Exception as e:
+                      invalid_cached.append(name)
+                      print('Cached GTFS not current or invalid',name,':',e)
+          index={'last_attempt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':files,'refreshed':sorted(refreshed),'missing':sorted(expected-set(files)),'calendar_ends':calendar_ends,'invalid_cached':invalid_cached}
           (out/'availability.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print('CACHE_STATUS',json.dumps(index),flush=True)
           PY
@@ -190,11 +237,13 @@ jobs:
           d=json.load(open("tunisko-data/availability.json"))
           lines=["## Tunisia external sources",f"Refreshed: {len(d['refreshed'])}; available cached files: {len(d['files'])}; missing: {len(d['missing'])}","Last attempt: "+d["last_attempt"]]
           if d["missing"]: lines.append("Missing: "+", ".join(d["missing"]))
+          if d.get("calendar_ends"): lines.append("Verified GTFS calendar end dates: "+", ".join(f"{name}: {end}" for name,end in sorted(d["calendar_ends"].items())))
+          if d.get("invalid_cached"): lines.append("Expired/invalid cached GTFS (not current timetables): "+", ".join(d["invalid_cached"]))
           print("\n".join(lines))
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out: out.write("\n".join(lines)+"\n")
           if not d["refreshed"]:
-              print("::error title=External Tunisia feed outage::No new public file verified. Existing data and its calendar have been preserved. The Git commit did not fail.")
+              print("::error title=External Tunisia feed outage::No new public file verified after retry. No timetable was fabricated or overwritten. The Git commit did not fail.")
               raise SystemExit(1)
-          if d["missing"]:
-              print("::warning title=Incomplete Tunisia sources::Some public files remain unavailable.")
+          if d["missing"] or d.get("invalid_cached"):
+              print("::warning title=Incomplete Tunisia sources::Some public files remain unavailable or have expired calendars.")
           PY
