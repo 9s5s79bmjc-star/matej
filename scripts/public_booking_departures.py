@@ -4,19 +4,27 @@ from bs4 import BeautifulSoup
 from zoneinfo import ZoneInfo
 ROOT=pathlib.Path(__file__).resolve().parents[1]/'booking-data'
 TODAY=dt.date.today()
+QUARTER_END=dt.date(2027,3,31)
+# Keep the normal rolling horizon after the requested quarter ends.
+HORIZON=max(TODAY+dt.timedelta(days=10),QUARTER_END)
 UA='PublicTransportRadar/1.0 (+https://github.com/9s5s79bmjc-star/matej/issues)'
 HOST='www.busbud.com'
 MONTHS={m.lower():i for i,m in enumerate(['January','February','March','April','May','June','July','August','September','October','November','December'],1)}
-DATE=re.compile(r'Next (?:bus |train |ferry )?departures (?:for|from) .+? on (?:(?P<m1>[A-Za-z]+) (?P<d1>\d{1,2})|(?P<d2>\d{1,2}) (?P<m2>[A-Za-z]+))\b',re.I)
+DATE=re.compile(r'Next (?:bus |train |ferry )?departures (?:for|from) .+? on (?:(?P<m1>[A-Za-z]+) (?P<d1>\d{1,2})|(?P<d2>\d{1,2}) (?P<m2>[A-Za-z]+))\b(?:,?\s+(?P<year>20\d{2})\b)?',re.I)
 def date_label(s):
     m=DATE.search(s or '')
     if not m:return None
     month=MONTHS.get((m['m1'] or m['m2']).lower())
     if not month:return None
-    for year in (TODAY.year,TODAY.year+1,TODAY.year-1):
+    explicit_year=m['year']
+    years=(int(explicit_year),) if explicit_year else (TODAY.year,TODAY.year+1,TODAY.year-1)
+    # Distant dates require an explicit year. Never attach a speculative year
+    # to an undated public marketing timetable.
+    limit=HORIZON if explicit_year else TODAY+dt.timedelta(days=10)
+    for year in years:
         try:d=dt.date(year,month,int(m['d1'] or m['d2']))
         except ValueError:continue
-        if TODAY-dt.timedelta(days=1)<=d<=TODAY+dt.timedelta(days=10):return d.isoformat()
+        if TODAY-dt.timedelta(days=1)<=d<=limit:return d.isoformat()
 def clock(s):
     m=re.fullmatch(r'(\d{1,2}):(\d{2})\s*(am|pm)?',s.strip().lower())
     if not m:return None
@@ -118,7 +126,7 @@ def main():
             checks[url]={'checked':attempt,'status':'source-error','count':0}
             print(url,str(e)[:160],flush=True)
         time.sleep(wait)
-    lo=(TODAY-dt.timedelta(days=2)).isoformat();hi=(TODAY+dt.timedelta(days=8)).isoformat()
+    lo=(TODAY-dt.timedelta(days=2)).isoformat();hi=HORIZON.isoformat() # Preserve explicitly dated future offers through March.
     key=lambda r:tuple(r.get(k,'') for k in ('a','b','date','operator','dep','arr','from','to','checkIn'))
     refreshed={(r['a'],r['b'],r['date']) for r in fresh}
     retained=[r for r in old.get('rows',[]) if r.get('manualOnly') or (r.get('a'),r.get('b'),r.get('date')) not in refreshed]
