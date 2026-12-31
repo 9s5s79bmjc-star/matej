@@ -24,11 +24,80 @@ jobs:
           sudo apt-get install -y --reinstall ca-certificates
           sudo update-ca-certificates
           python3 -m pip install --upgrade certifi
+      - name: Validate saved radar fallback and dated services
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime, json, os, pathlib, re, subprocess, math
+          from collections import Counter
+          root=pathlib.Path('.')
+          html=(root/'tunisko-radar.html').read_text(encoding='utf-8')
+          supplement=(root/'tunisko-supplement.js').read_text(encoding='utf-8')
+          boards=root/'tunisko-calendar-boards.js'
+          for path in [root/'tunisko-supplement.js',boards]:
+              subprocess.run(['node','--check',str(path)],check=True)
+          for script in re.findall(r'<script\b[^>]*>(.*?)</script\s*>',html,re.I|re.S):
+              if script.strip():
+                  subprocess.run(['node','--check'],input=script,text=True,check=True)
+          if 'tunisko-supplement.js' not in html or 'window.TunisiaSupplement' not in html:
+              raise ValueError('Supplemental timetable is not linked to the radar')
+          def read_array(text, marker):
+              start=text.index(marker)+len(marker)
+              arr,_=json.JSONDecoder().raw_decode(text[start:].lstrip())
+              if not isinstance(arr,list): raise ValueError('invalid timetable array')
+              return arr
+          trips=read_array(html,'const base = ')+read_array(supplement,'window.TunisiaSupplement = ')
+          today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).date()
+          day=today.strftime('%Y%m%d')
+          weekday=str((today.weekday()+1)%7)
+          uncertain=re.compile(r'(?:dny (?:provozu|jízdy)|kalendář provozu)[^.]{0,90}(?:předpoklád|předpoklad|nepotvrz|nedolož|nezjiště|neověř|nejsou[^.]{0,40}(?:rozlišen|uveden)|nerozlišen)',re.I)
+          def seconds(v):
+              if isinstance(v,(int,float)) and not isinstance(v,bool) and math.isfinite(v): return v
+              if not isinstance(v,str): return None
+              match=re.fullmatch(r'(\d{1,2}):(\d{2})(?::(\d{2}))?',v.strip())
+              if not match: return None
+              h,m,s=(int(x or 0) for x in match.groups())
+              return h*3600+m*60+s if m<60 and s<60 else None
+          def dated_today(t):
+              if t.get('calendarUnverified') is True or uncertain.search(str(t.get('note',''))): return False
+              if not str(t.get('source','')).startswith('https://'): return False
+              service=t.get('service') or t
+              exceptions=service.get('ex') or {}
+              if day in exceptions: return exceptions[day]==1
+              return (isinstance(service.get('start'),str) and isinstance(service.get('end'),str)
+                      and service['start']<=day<=service['end'] and weekday in str(service.get('days','')))
+          def usable_points(t):
+              points=t.get('points')
+              if not isinstance(points,list) or len(points)<2: return False
+              last=None
+              for point in points:
+                  if not isinstance(point,list) or len(point)<5: return False
+                  _,lat,lon,arr,dep=point[:5]
+                  try: lat,lon=float(lat),float(lon)
+                  except (ValueError,TypeError): return False
+                  a,b=seconds(arr),seconds(dep)
+                  if not (math.isfinite(lat) and math.isfinite(lon) and abs(lat)<=90 and abs(lon)<=180): return False
+                  if a is None or b is None or a<0 or b<a or (last is not None and a<last): return False
+                  last=b
+              return seconds(points[-1][3])>seconds(points[0][4])
+          counts=Counter()
+          for trip in trips:
+              if not isinstance(trip,dict): continue
+              if dated_today(trip) and usable_points(trip): counts[str(trip.get('kind','other'))]+=1
+          rail=counts['train']+counts['rail']
+          bus=counts['bus']+counts['coach']
+          report={'date':today.isoformat(),'stored_records':len(trips),'dated_records_today':sum(counts.values()),'rail_today':rail,'bus_today':bus,'ferry_today':counts['ferry'],'healthy':rail>0 and bus>0}
+          report_path=pathlib.Path(os.environ['RUNNER_TEMP'])/'tunisia-fallback-health.json'
+          report_path.write_text(json.dumps(report),encoding='utf-8')
+          print('SAVED_FALLBACK',json.dumps(report))
+          if not report['healthy']:
+              print('::warning title=Saved fallback incomplete::At least one essential mode has no usable dated local timetable today.')
+          PY
       - name: Fetch authorized public GTFS archives
         shell: bash
         run: |
           python3 -u - <<'PY'
-          import json, pathlib, urllib.request, urllib.parse, zipfile, io, csv, ssl, certifi, datetime
+          import json, pathlib, urllib.request, urllib.parse, zipfile, io, csv, ssl, certifi, datetime, os
           import threading, time
           from urllib.error import HTTPError, URLError
           host_lock=threading.Lock()
@@ -207,6 +276,8 @@ jobs:
                       invalid_cached.append(name)
                       print('Cached GTFS not current or invalid',name,':',e)
           index={'last_attempt':datetime.datetime.now(datetime.timezone.utc).isoformat(),'files':files,'refreshed':sorted(refreshed),'missing':sorted(expected-set(files)),'calendar_ends':calendar_ends,'invalid_cached':invalid_cached}
+          index['external_status']='unavailable' if not refreshed else ('partial' if index['missing'] or invalid_cached else 'refreshed')
+          index['fallback']=json.loads((pathlib.Path(os.environ['RUNNER_TEMP'])/'tunisia-fallback-health.json').read_text(encoding='utf-8'))
           (out/'availability.json').write_text(json.dumps(index,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           print('CACHE_STATUS',json.dumps(index),flush=True)
           PY
@@ -214,9 +285,22 @@ jobs:
         run: |
           git config user.name "Transit radar updater"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          # Do not publish timestamp-only changes during a full source outage.
-          if python3 -c 'import json,sys; sys.exit(0 if not json.load(open("tunisko-data/availability.json"))["refreshed"] else 1)'; then
-            echo "No verified new data; preserving repository cache."
+          # Preserve the last successful files. Publish changed availability or a daily checkpoint;
+          # do not create a commit just because the same outage was checked again that day.
+          if python3 - <<'PY'
+          import json, pathlib, subprocess, sys
+          path='tunisko-data/availability.json'
+          current=json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
+          previous=subprocess.run(['git','show','HEAD:'+path],capture_output=True,text=True)
+          if previous.returncode or current.get('refreshed'): sys.exit(1)
+          old=json.loads(previous.stdout)
+          keys=('files','refreshed','missing','calendar_ends','invalid_cached','external_status','fallback')
+          unchanged=all(current.get(k)==old.get(k) for k in keys)
+          same_day=current['last_attempt'][:10]==old.get('last_attempt','')[:10]
+          sys.exit(0 if unchanged and same_day else 1)
+          PY
+          then
+            echo "No new verified files; unchanged availability already recorded today."
             exit 0
           fi
           git add tunisko-data/
@@ -230,7 +314,7 @@ jobs:
             done
             test "$published" = 1
           fi
-      - name: Check external feed availability (separate from Git commit)
+      - name: Report external availability and enforce saved-radar health
         run: |
           python3 - <<'PY'
           import json, os
@@ -241,9 +325,15 @@ jobs:
           if d.get("invalid_cached"): lines.append("Expired/invalid cached GTFS (not current timetables): "+", ".join(d["invalid_cached"]))
           print("\n".join(lines))
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out: out.write("\n".join(lines)+"\n")
+          fallback=d["fallback"]
+          lines=["## Saved timetable fallback",f"Date: {fallback['date']}",f"Stored records: {fallback['stored_records']}; dated usable records: {fallback['dated_records_today']} (rail {fallback['rail_today']}, bus {fallback['bus_today']}, ferry {fallback['ferry_today']})","Validation: calendar, explicit source, stop coordinates/times and JavaScript syntax; not a new verification of every operator or real-time positions.","Radar health: "+("local dated rail and bus timetables are usable" if fallback['healthy'] else "essential dated fallback is incomplete"),"External import: "+d["external_status"]]
+          print("\n".join(lines))
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out: out.write("\n"+"\n".join(lines)+"\n")
           if not d["refreshed"]:
-              print("::error title=External Tunisia feed outage::No new public file verified after retry. No timetable was fabricated or overwritten. The Git commit did not fail.")
-              raise SystemExit(1)
-          if d["missing"] or d.get("invalid_cached"):
+              print("::warning title=External Tunisia feeds unavailable::No new public archive or table verified after retry; see missing file list. This is not a successful external import. Saved dated timetables are checked separately.")
+          elif d["missing"] or d.get("invalid_cached"):
               print("::warning title=Incomplete Tunisia sources::Some public files remain unavailable or have expired calendars.")
+          if not fallback["healthy"]:
+              print("::error title=Tunisia radar fallback incomplete::No usable dated rail or bus fallback for today. Updated timetables are required.")
+              raise SystemExit(1)
           PY
