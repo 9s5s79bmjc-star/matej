@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T08:46:07.487584+00:00",
+  "checked": "2026-12-31T09:10:13.362294+00:00",
   "dates": [
     "20261230",
     "20261231",
@@ -100,6 +100,7 @@
       "provider": "AMSC",
       "status": "ok",
       "trips": 106,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20261231",
       "endpoint_counts": {
@@ -114,6 +115,7 @@
       "provider": "GELMI",
       "status": "ok",
       "trips": 51,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -128,6 +130,7 @@
       "provider": "BONOMI",
       "status": "ok",
       "trips": 237,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -142,6 +145,7 @@
       "provider": "GIANOLINI",
       "status": "ok",
       "trips": 323,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -152,10 +156,26 @@
       }
     },
     {
+      "asset": 131984,
+      "provider": "STECAV",
+      "status": "ok",
+      "trips": 2735,
+      "imported_trips": 0,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 262,
+        "20270228": 262,
+        "20270331": 1321
+      }
+    },
+    {
       "asset": 132021,
       "provider": "STIE",
       "status": "ok",
       "trips": 1876,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -170,6 +190,7 @@
       "provider": "TRASPBS-SUD",
       "status": "ok",
       "trips": 625,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20261231",
       "endpoint_counts": {
@@ -184,6 +205,7 @@
       "provider": "CTB",
       "status": "ok",
       "trips": 281,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -198,6 +220,7 @@
       "provider": "STPS",
       "status": "ok",
       "trips": 1776,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -212,6 +235,7 @@
       "provider": "CAL",
       "status": "ok",
       "trips": 1260,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20261231",
       "endpoint_counts": {
@@ -226,6 +250,7 @@
       "provider": "LECCOTRASP",
       "status": "ok",
       "trips": 3083,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -240,6 +265,7 @@
       "provider": "FORTI",
       "status": "ok",
       "trips": 24,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -254,6 +280,7 @@
       "provider": "BGTRASP-EST",
       "status": "ok",
       "trips": 2896,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -268,6 +295,7 @@
       "provider": "PEREGO",
       "status": "ok",
       "trips": 1121,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -282,6 +310,7 @@
       "provider": "SABBA",
       "status": "ok",
       "trips": 144,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -296,6 +325,7 @@
       "provider": "MOVIBUS",
       "status": "ok",
       "trips": 481,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270106",
       "endpoint_counts": {
@@ -310,6 +340,7 @@
       "provider": "APAM",
       "status": "ok",
       "trips": 11373,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -324,6 +355,7 @@
       "provider": "FNMA",
       "status": "ok",
       "trips": 2416,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -338,6 +370,7 @@
       "provider": "RAINOLDI",
       "status": "ok",
       "trips": 104,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -352,6 +385,7 @@
       "provider": "NET",
       "status": "ok",
       "trips": 1194,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20261231",
       "endpoint_counts": {
@@ -366,6 +400,7 @@
       "provider": "COMO-FUNBUS",
       "status": "ok",
       "trips": 1943,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -380,6 +415,7 @@
       "provider": "ARRIVA-ITA",
       "status": "ok",
       "trips": 878,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -394,6 +430,7 @@
       "provider": "SAV",
       "status": "ok",
       "trips": 158,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -408,6 +445,7 @@
       "provider": "LAVALLE",
       "status": "ok",
       "trips": 91,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -422,6 +460,7 @@
       "provider": "TRENORD",
       "status": "ok",
       "trips": 3775,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -436,6 +475,7 @@
       "provider": "BGTRASP-SUD",
       "status": "ok",
       "trips": 1384,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -450,6 +490,7 @@
       "provider": "BGTRASP-OV",
       "status": "ok",
       "trips": 2236,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -464,6 +505,7 @@
       "provider": "TRASPBS-NORD",
       "status": "ok",
       "trips": 842,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20261231",
       "endpoint_counts": {
@@ -478,6 +520,7 @@
       "provider": "NLI",
       "status": "ok",
       "trips": 315,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270321",
       "endpoint_counts": {
@@ -492,6 +535,7 @@
       "provider": "TRENITALIA",
       "status": "ok",
       "trips": 830,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -506,6 +550,7 @@
       "provider": "SAI",
       "status": "unavailable",
       "trips": 0,
+      "imported_trips": 0,
       "error": "no date-valid service calendars",
       "last_service": null,
       "endpoint_counts": {
@@ -520,6 +565,7 @@
       "provider": "FOGLIANI",
       "status": "ok",
       "trips": 19,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -534,6 +580,7 @@
       "provider": "TEB",
       "status": "ok",
       "trips": 130,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20261231",
       "endpoint_counts": {
@@ -548,6 +595,7 @@
       "provider": "VARESINE",
       "status": "ok",
       "trips": 4345,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -562,6 +610,7 @@
       "provider": "CALDANA",
       "status": "ok",
       "trips": 5,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -576,6 +625,7 @@
       "provider": "COMINARDISRL",
       "status": "ok",
       "trips": 3,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270330",
       "endpoint_counts": {
@@ -590,6 +640,7 @@
       "provider": "CASARGO",
       "status": "ok",
       "trips": 20,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -604,6 +655,7 @@
       "provider": "VERTICAB",
       "status": "ok",
       "trips": 594,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -618,6 +670,7 @@
       "provider": "ADDABUS",
       "status": "ok",
       "trips": 74,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -632,6 +685,7 @@
       "provider": "SACO",
       "status": "ok",
       "trips": 180,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -646,6 +700,7 @@
       "provider": "SKIVALCH",
       "status": "ok",
       "trips": 39,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -660,6 +715,7 @@
       "provider": "GORGONZOLA",
       "status": "ok",
       "trips": 7,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270107",
       "endpoint_counts": {
@@ -674,6 +730,7 @@
       "provider": "SILVESTRI",
       "status": "ok",
       "trips": 254,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270228",
       "endpoint_counts": {
@@ -688,6 +745,7 @@
       "provider": "STAV",
       "status": "ok",
       "trips": 17,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -702,6 +760,7 @@
       "provider": "MONTEISOLA",
       "status": "ok",
       "trips": 232,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -712,24 +771,11 @@
       }
     },
     {
-      "asset": 131984,
-      "provider": "STECAV",
-      "status": "ok",
-      "trips": 2735,
-      "error": null,
-      "last_service": "20270331",
-      "endpoint_counts": {
-        "20270101": 0,
-        "20270131": 262,
-        "20270228": 262,
-        "20270331": 1321
-      }
-    },
-    {
       "asset": 132312,
       "provider": "BRESCIATRASP",
       "status": "ok",
       "trips": 10858,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270228",
       "endpoint_counts": {
@@ -744,6 +790,7 @@
       "provider": "STAR-MOB",
       "status": "unavailable",
       "trips": 0,
+      "imported_trips": 0,
       "error": "XML too large",
       "last_service": null,
       "endpoint_counts": {
@@ -758,6 +805,7 @@
       "provider": "ATB",
       "status": "ok",
       "trips": 23102,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270131",
       "endpoint_counts": {
@@ -772,6 +820,7 @@
       "provider": "ATM",
       "status": "unavailable",
       "trips": 0,
+      "imported_trips": 0,
       "error": "XML too large",
       "last_service": null,
       "endpoint_counts": {
@@ -786,6 +835,7 @@
       "provider": "AUTOGUIDOVIE",
       "status": "unavailable",
       "trips": 0,
+      "imported_trips": 0,
       "error": "XML too large",
       "last_service": null,
       "endpoint_counts": {
