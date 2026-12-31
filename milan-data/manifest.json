@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T08:42:55.755722+00:00",
+  "checked": "2026-12-31T15:12:48.433031+00:00",
   "sources": [
     {
       "key": "atm",
@@ -225,13 +225,13 @@
       "urls": [
         "https://proxy.busone.app/asf/gtfs.zip"
       ],
-      "trip_templates": 4711,
+      "trip_templates": 4737,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 87,
         "20270131": 637,
         "20270228": 637,
-        "20270331": 1991
+        "20270331": 1983
       }
     },
     {
