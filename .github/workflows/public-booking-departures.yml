@@ -2,7 +2,7 @@ name: Refresh public booking departures
 on:
   workflow_dispatch:
   schedule:
-    - cron: '21 */6 * * *'
+    - cron: '21 */4 * * *'
   push:
     paths:
       - '.github/workflows/public-booking-departures.yml'

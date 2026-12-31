@@ -1,0 +1,1803 @@
+{
+  "checked": "2026-12-31",
+  "run": 52934437847,
+  "summary": {
+    "projects": 99,
+    "active": 97,
+    "retired": 2,
+    "pages": 124,
+    "passed": 124,
+    "maps": 108
+  },
+  "projects": [
+    {
+      "id": 1,
+      "name": "Dopravni Radar Tchajwan",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/tw/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Vlaky: 122 · Noční vlaky: 15 · Autobusy: 6 | 🟢 Taipei / New Taipei: 3165 čerstvých GPS autobusů · 11 049 plánovaných odjezdů dnes. Šedozelené body = výchozí zastávky (JŘ).",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Světová doprava na mapě",
+      "retired": false,
+      "records": [
+        {
+          "url": "./brazilie-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Celý radar nyní (JŘ): 21 | 🚌 19 · 🚆 2\nNoční 21 · mezinárodní 11 · cama/lůžkové 2\nDnes plán: 16 | 🚌 11 · 🚆 5\nNoční 10 · mezinárodní 11 · cama/lůžkové 4\nZáznamů: 187 · odhady, nikoli GPS.",
+          "dataNote": "82 uložených rozpisů; 2 denní rozpisy Vale EFVM do 31. 3. jsou odhad pokračování. Připojeny samostatné GTFS zdroje, jejich aktuální pokrytí není potvrzeno.",
+          "oldValidity": "28. 2. / odhad do 31. 3. 2027"
+        },
+        {
+          "url": "./kena-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "46 spojů právě podle JŘ · 138 plánovaných odjezdů dnes · 236 záznamů celkem. GPS a živé zpoždění nejsou dostupné.",
+          "dataNote": "236 rozpisů, z toho 40 odhadů pokračování pravidelného JŘ do 31. 3.; konkrétní jednotlivé termíny nejsou potvrzené.",
+          "oldValidity": "31. 1. / odhad do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Colombia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./kolumbie-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "GPS TransMilenio nedostupné · Živá zpoždění nedostupná · MHD Bogotá dle JŘ · Rezervační JŘ · odhad",
+          "dataNote": "471 dálkových rozpisů (464 do 7. 1., 3 do 31. 1., 4 do 31. 12.); uložený MHD Bogotá kalendář do 9. 4. 2027 (157 455 rozpisů), Ibagué vlastní GTFS. Celostátní pokrytí neúplné.",
+          "oldValidity": "7. 1. / 31. 1. / Bogotá 9. 4. 2027"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Japonský Dopravní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./japonsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "3412 spojů | 270/535 zdrojů zpracováno · 17:52 JST · Odhad JŘ · živá data Tokio nedostupná",
+          "dataNote": "270 z 535 zdrojů ve snímku. Průběžná obnova; delší platnost ani pokrytí všech dopravců nejsou potvrzeny.",
+          "oldValidity": "31. 12. 2026 – 1. 1. 2027 (hodinový výřez JST)"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Poland Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./polsko-ukrajina-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "7192 spojů | 142/148 zdrojů zpracováno · 09:52 PL · Odhad JŘ · 16 / 93 zdrojů s čerstvým hlášením",
+          "dataNote": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+          "oldValidity": "29. 12. 2026 (hodinový výřez)"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Radar Dopravy Česko",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Oběhy: 913 zobrazených spojů · odhady, nikoli GPS · 10:07",
+          "dataNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "oldValidity": "17. 12. 2026 – stará záloha"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Ghana Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./ghana-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 0 zastávek | 0/3 zdrojů načteno · Kumasi – INGEROP / DT4A: Chyba: Zdroj nedostupný. Ve Zdroje lze ručně importovat ZIP. · Accra – AMA / DT4A: Chyba: Zdroj nedostupný. Ve Zdroje lze ručně importovat ZIP. · Accra – Trufi / Trotro (2022): Stahuji data…",
+          "dataNote": "Accra a Kumasi: pouze historické zastávky, nikoli vozidla nebo platný březnový jízdní řád.",
+          "oldValidity": "archiv 2019–2022"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Baltic Transit Pulse",
+      "retired": false,
+      "records": [
+        {
+          "url": "./pobalti-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1837 odhadů na mapě · 70 aktivních spojů bez trasy · GPS není připojena · data 31. 12. 2026 5:09:56",
+          "dataNote": "4 ze 6 GTFS zdrojů zpracovány, 2 nedostupné; kalendářový konec neověřen.",
+          "oldValidity": "neověřeno"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Morocco Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./maroko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Radar nyní (JŘ): 38 | 🚌 9 · 🚆 21 · ⛴ 8\nNoční 11 · mezinárodní 10 · lůžkové 0\nDnes plán (JŘ): 179 | 🚌 20 · 🚆 114 · ⛴ 45\nNoční 36 · mezinárodní 47 · lůžkové 2\nZáznamů: 435 · odhady, nikoli GPS.",
+          "dataNote": "435 záznamů, 62 konkrétních březnových plaveb Baleària (včetně noční Nador–Almería). Vlaky ONCF do 31. 1.; autobusové rezervace kratší.",
+          "oldValidity": "část do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Paraguay Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./paraguay-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Celý radar nyní (JŘ): 133 | 🚌 133 · 🚆 0\nNoční 81 · mezinárodní 19 · cama/lůžkové 3\nDnes plán: 902 | 🚌 856 · 🚆 46\nNoční 152 · mezinárodní 71 · cama/lůžkové 6\nZáznamů: 1017 · odhady, nikoli GPS.",
+          "dataNote": "867 pravidelných autobusových rozpisů terminálu Asunción do 31. 3. jako odhad pokračování; konkrétní datum není potvrzené. Ostatní končí dříve.",
+          "oldValidity": "15. 1. / odhad do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Radar Toledo",
+      "retired": false,
+      "records": [
+        {
+          "url": "./toledo-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "270 zastávek · 56 variant linek · 961 spojů vybraného dne · 31 plánovaných právě jedoucích/stojících (body na poslední plánované zastávce)",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "RegioJet Bus Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./regiojet-autobusy-v2.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "RegioJet BUS\n· JŘ + rezervace\nPoloha podle JŘ, ne GPS",
+          "dataNote": "Přiložená komprimovaná záloha RegioJet, plus průběžný zdroj; konec zálohy neověřen.",
+          "oldValidity": "neověřeno"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Britský Dopravní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./britanie-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "FlixBus: 141 GPS · National Express: 157 GPS · Luton doprava · GPS: 41 · RegioJet: JŘ (bez GPS)",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Gdańsk Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radary-2027/gdansk/index.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "6 zdrojů v regionu · 10:07 PL · bez čerstvé GPS; odhad JŘ · 4 zdrojů hlášení zpoždění · dálkové rezervační JŘ dle zdrojů",
+          "dataNote": null,
+          "oldValidity": null
+        },
+        {
+          "url": "./polsko-ukrajina-radar.html?city=gdansk",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "7160 spojů | 142/148 zdrojů zpracováno · 09:53 PL · Odhad JŘ · 16 / 93 zdrojů s čerstvým hlášením",
+          "dataNote": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+          "oldValidity": "29. 12. 2026 (hodinový výřez)"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Ireland Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./irsko-radar.html",
+          "http": 200,
+          "map": false,
+          "technical": true,
+          "status": "Dublin a okolí: autobusy, DART, Luas a vlaky podle skutečných jízdních řádů TFI. Tečky jsou odhady, nikoli GPS. Mapový podklad OpenStreetMap. Pro větší mapu použij tlačítko níže.",
+          "dataNote": "Připojené externí mapy, datum konce JŘ zde není.",
+          "oldValidity": "průběžně / neověřeno"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Lowlands &amp; Lines",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nizozemsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "4 074 spojů | ● Vlaky 409\n● Busy 3 319\n● Tram/métro 323\n● Lodě 23 | 0 GPS · 0 zpožděných · 4 zdroje JŘ · 09:53 · GPS zdroj není dostupný",
+          "dataNote": "Kompresní GTFS kalendář se nepodařilo rozbalit; průběžné zdroje podle dostupnosti. Platí také pro Amsterdam a Rotterdam.",
+          "oldValidity": "neověřeno / živě"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Izraelský Dopravní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/il/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "4 915 odhadovaných spojů · Autobusy: 4 799 · Tramvaje: 66 · Vlaky: 50",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Central Europe Rail Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Oběhy: 913 zobrazených spojů · odhady, nikoli GPS · 10:07",
+          "dataNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "oldValidity": "17. 12. 2026 – stará záloha"
+        },
+        {
+          "url": "./slovensko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "575 spojů | 22/28 zdrojů zpracováno · 09:53 · JŘ / GPS · 0 / 1 zdrojů s čerstvým hlášením · GPS: 0/1 zdrojů s čerstvými daty",
+          "dataNote": "21 zdrojů v posledním snímku; průběžná aktualizace, neověřený konec celého JŘ.",
+          "oldValidity": "29. 12. 2026 (hodinový výřez)"
+        },
+        {
+          "url": "./nemecko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Živé polohy: připojeno (dle pokrytí) · Jízdní řády: připojeny · Přibliž mapu pro místní dopravu.",
+          "dataNote": "Datované doplňky do 5. 1.; živé GTFS a další dynamické zdroje podle dostupnosti.",
+          "oldValidity": "5. 1. 2027 + průběžně"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Řecký Dopravní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radary-2027/recko/index.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Řecko · 31. 12. 10:53 · odhad dle JŘ · MHD po přiblížení",
+          "dataNote": null,
+          "oldValidity": null
+        },
+        {
+          "url": "./nemecko-recko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "19296 spojů | 8/11 zdrojů zpracováno · 10:08 · JŘ / GPS · zpoždění nedostupné · GPS: 0/1 zdrojů s čerstvými daty · Řecké busy API: 2/2 dostupných rozhraní",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Bosnia Transit Radar (67)",
+      "retired": false,
+      "records": [
+        {
+          "url": "./bosna-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Poloha dle jízdního řádu · GPS nedostupné | Sarajevo MHD: načteno · Centrotrans: bez aktivních spojů dnes · Mostar Bus: načteno · Tuzla MHD: načteno · Banja Luka MHD: načteno · Brčko: načteno · Li-Bus Livno: načteno · ŽFBiH + ŽRS: načteno",
+          "dataNote": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+          "oldValidity": "konec neověřen"
+        },
+        {
+          "url": "./presun-2027/bosna-dalkove.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 09:53 · 3 odhadovaných poloh · 7 jízd v tento den",
+          "dataNote": "78 rozpisů Li-Bus a FlixBus; 31. 3. čtyři datované jízdy. Samostatný doplněk původní mapy, nikoli celý radar.",
+          "oldValidity": "11. 2. / 26. 6. 2027"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Swiss Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./svycarsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Akt. 09:53 · Poloha dle JŘ, ne GPS",
+          "dataNote": "Hodinový výřez do 29. 12.; některé povolené mezinárodní linky BAV mají vlastní platnost až do 31. 8. 2029; národní zdroje průběžně.",
+          "oldValidity": "29. 12. / část 31. 8. 2029"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Radar BG RO PT",
+      "retired": false,
+      "records": [
+        {
+          "url": "./presun-2027/bg-ro-pt/bulharsko.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 11:08 · 194 odhadovaných poloh v zobrazené oblasti",
+          "dataNote": "12 330 místních rozpisů (BDZ, Plovdiv, Varna) a sdílený mezinárodní FlixBus. Místní MHD jen do konce prosince, železnice do 26. 1.; FlixBus má vlastní kalendář.",
+          "oldValidity": "31. 12. 2026 / 26. 1. / 27. 6. 2027"
+        },
+        {
+          "url": "./presun-2027/bg-ro-pt/rumunsko.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 10:53 · 2 odhadovaných poloh v zobrazené oblasti",
+          "dataNote": "2 033 železničních rozpisů, 1 884 naplánovaných jízd 31. 3. Doložené trasy CFR chybějí, proto jsou vlaky v tabulích zastávek bez odhadovaných teček; mezinárodní FlixBus má společný zdroj.",
+          "oldValidity": "11. 12. 2027 / 27. 6. 2027"
+        },
+        {
+          "url": "./presun-2027/bg-ro-pt/portugalsko.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 08:53 · 393 odhadovaných poloh v zobrazené oblasti",
+          "dataNote": "21 184 rozpisů MHD Porto (STCP, Metro do Porto). Místní výřezy do 31. 12. / 1. 1.; FlixBus má vlastní kalendář. Není kompletní celostátní železnice.",
+          "oldValidity": "31. 12. 2026 / 1. 1. / 27. 6. 2027"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Rusko Transitní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/ru/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "3 odhadovaných spojů · Vlaky: 3",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Belgium Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/be/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "2 394 odhadovaných spojů · Tramvaje: 271 · Autobusy: 1 808 · Vlaky: 273 · Metro: 42",
+          "dataNote": "49 952 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "30. 09. 2027"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Canadian Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./kanada-radar/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Dopravní radar Kanada\n+12 min\n+122 min\n+2 min\n+323 min\n+2 min\n+332 min\n+35 min\n+6 min\n+77 min\n+119 min\n Leaflet | Zdroje a mezery · © OpenStreetMap contributors · data Transitous a oficiální GTFS dopravců",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "BusRadar Plzeňský kraj",
+      "retired": false,
+      "records": [
+        {
+          "url": "./cesko-regionalni-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "3279 spojů podle JŘ · 1646 s odhadem / zastávkou · 09:53 · data 2026-12-31 · v20 · možné překryvy zdrojů",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Riga Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radary-2027/riga/index.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Riga · 31. 12. 10:53 · odhad dle JŘ",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Europe Bus Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./regiojet-flixbus-autobusy.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "RegioJet   FlixBus\nPoloha: GPS tam, kde dostupná · jinak JŘ\nRegioJet: JŘ + rezervace · zpoždění z tabulí 09:39\nFlixBus: GPS Itálie · jinak JŘ · zpoždění EU tam, kde je potvrzeno",
+          "dataNote": "Živá poloha podle zdroje; u evropské komprimované zálohy konec neověřen. FlixBus GB/US snímky do 4. 1.",
+          "oldValidity": "průběžně / neověřeno"
+        },
+        {
+          "url": "./coach-world-radar/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "FlixBus\nNational Express\nRegioJet\nJŘ: 2026-12-29\nOdhad podle JŘ · 🟣 kroužek: rezervační odjezdy · zdroje",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Balkan Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./bosna-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Poloha dle jízdního řádu · GPS nedostupné | Sarajevo MHD: načteno · Centrotrans: bez aktivních spojů dnes · Mostar Bus: načteno · Tuzla MHD: načteno · Banja Luka MHD: načteno · Brčko: načteno · Li-Bus Livno: načteno · ŽFBiH + ŽRS: načteno",
+          "dataNote": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+          "oldValidity": "konec neověřen"
+        },
+        {
+          "url": "./chorvatsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 308 spojů | 17/18 zdrojů načteno · Odhad JŘ, nikoli GPS",
+          "dataNote": "Lokální GTFS soubory; rozsah jednotlivých kalendářů zatím neověřen.",
+          "oldValidity": "neověřeno"
+        },
+        {
+          "url": "./slovinsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 436 položek | 4/4 zdrojů načteno · DUJPP / IJPP – celostátní vlaky a autobusy: Připravená data: 254 spojů · GTFS-RT záloha: 437 čerstvých hlášení · LPP – Lublaň: Připravená data: 63 spojů · GTFS-RT: 161 čerstvých hlášení · FlixBus – evropské jízdní řády: Připravená data: 122 spojů · GTFS-RT: 1286 čerstvých hlášení · ShowMeBus – mezistátní autobusy: Připravená data: 0 spojů",
+          "dataNote": "IJPP, LPP, FlixBus a další zálohy; dlouhodobý rozsah neověřen.",
+          "oldValidity": "neověřeno"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Radar España",
+      "retired": false,
+      "records": [
+        {
+          "url": "./spanelsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "GPS: 19 · živé aktualizace: 36 · JŘ: odhadované polohy",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Bolivijský Dopravní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/bo/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Dnes jen intervalové rozpisy bez přesných jízdních časů.",
+          "dataNote": "44 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "31. 12. 2026"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Georgia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/ge/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1 179 odhadovaných spojů · Vlaky: 8 · Lanovky: 8 · Metro: 22 · Autobusy: 1 141",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Bosnia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./bosna-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Poloha dle jízdního řádu · GPS nedostupné | Sarajevo MHD: načteno · Centrotrans: bez aktivních spojů dnes · Mostar Bus: načteno · Tuzla MHD: načteno · Banja Luka MHD: načteno · Brčko: načteno · Li-Bus Livno: načteno · ŽFBiH + ŽRS: načteno",
+          "dataNote": "Uložené pravidelné autobusové jízdní řády ze dne 25. 12. 2026; konkrétní březnové rezervace zatím neověřeny.",
+          "oldValidity": "konec neověřen"
+        },
+        {
+          "url": "./presun-2027/bosna-dalkove.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 09:53 · 3 odhadovaných poloh · 7 jízd v tento den",
+          "dataNote": "78 rozpisů Li-Bus a FlixBus; 31. 3. čtyři datované jízdy. Samostatný doplněk původní mapy, nikoli celý radar.",
+          "oldValidity": "11. 2. / 26. 6. 2027"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Busboard Route Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./cerny-most-liberec-odjezdy.html",
+          "http": 200,
+          "map": false,
+          "technical": true,
+          "status": "Jízdní řády: 31. 12. 2026 5:30:03 · 24 h · Živá hlášení: flix, pid · Zdroje s chybějícími spoji: DPMLJ – MHD Liberec",
+          "dataNote": "Uložené odjezdy do 1. 1.; živé doplňky samostatně.",
+          "oldValidity": "1. 1. 2027"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Vlakový Radar Česko",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Oběhy: 913 zobrazených spojů · odhady, nikoli GPS · 10:07",
+          "dataNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "oldValidity": "17. 12. 2026 – stará záloha"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Armenia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/am/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1 odhadovaných spojů · Vlaky: 1",
+          "dataNote": "14 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "13. 06. 2027"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Ukraine Transit Map",
+      "retired": false,
+      "records": [
+        {
+          "url": "./polsko-ukrajina-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "7192 spojů | 142/148 zdrojů zpracováno · 09:52 PL · Odhad JŘ · 16 / 93 zdrojů s čerstvým hlášením",
+          "dataNote": "142 zdrojů v posledním snímku; dlouhodobá platnost zatím neověřena.",
+          "oldValidity": "29. 12. 2026 (hodinový výřez)"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Italy Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./italie-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Bez čerstvých skutečných poloh · JŘ: odhad po ověřené trase nebo poslední plánovaná zastávka",
+          "dataNote": "471 dálkových záznamů: 464 do 7. 1., 3 do 31. 1., 4 do 31. 12.; Bogotá a Ibagué mají vlastní GTFS. Import Bogotá rozšířen na 100 dní; skutečné datum závisí na zveřejněném kalendáři.Rozšířený import požádán do 31. 3. 2027; výsledek se doplní až po skutečném načtení.",
+          "oldValidity": "7. 1. / 31. 1. 2027"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Cyprus Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./presun-2027/kypr.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 10:53 · 201 odhadovaných poloh · 5 615 jízd v tento den",
+          "dataNote": "7 zdrojů, 53 371 rozpisů; 15. 3. 5 587 skutečně kalendářovaných jízd, 31. 3. zatím žádné. Odhad poloh, nikoli GPS.",
+          "oldValidity": "28. 3. 2027 / Pame 29. 1. 2027"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Liechtenstein Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./presun-2027/lichtenstejnsko.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 09:53 · 28 odhadovaných poloh · 1 828 jízd v tento den",
+          "dataNote": "8 410 rozpisů z oficiálního švýcarského GTFS, 31. 3. 2 136 jízd. Uložený výřez 28. 12. 2026; pravidelná obnova zatím nepřipojená.",
+          "oldValidity": "11. 12. 2027"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Plzen Prague Rail Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Oběhy: 913 zobrazených spojů · odhady, nikoli GPS · 10:07",
+          "dataNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "oldValidity": "17. 12. 2026 – stará záloha"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Dopravní radar Německo",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nemecko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Živé polohy: připojeno (dle pokrytí) · Jízdní řády: připojeny · Přibliž mapu pro místní dopravu.",
+          "dataNote": "Datované doplňky do 5. 1.; živé GTFS a další dynamické zdroje podle dostupnosti.",
+          "oldValidity": "5. 1. 2027 + průběžně"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Dopravní Radar Norsko",
+      "retired": false,
+      "records": [
+        {
+          "url": "./norsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Živé polohy Entur · Jízdní řády Entur",
+          "dataNote": "Doplňkový kalendář Špicberk do 17. 1.; národní komprimovaný GTFS konec neověřen. Živé zdroje samostatně.",
+          "oldValidity": "17. 1. 2027 (Špicberky)"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "FlixBus Radar Česko",
+      "retired": false,
+      "records": [
+        {
+          "url": "./flixbus-national-express-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "FlixBus   National Express\nPlná tečka: GPS · dutá: JŘ · šedá: poloha neznámá\nFlixBus: GPS Británie · GPS Itálie · jinak JŘ · zpoždění EU tam, kde je potvrzeno\nNational Express: GPS + jízdní řády",
+          "dataNote": "GTFS feed_info GB FlixBus; živé vrstvy podle dostupnosti, úplný konec National Express neověřen.",
+          "oldValidity": "27. 6. 2027 (GB FlixBus)"
+        },
+        {
+          "url": "./regiojet-flixbus-cz-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "JŘ / GPS · 09:53 · Modrá: vlak RJ · Žlutá: bus RJ · Zelená: FlixBus",
+          "dataNote": "Pohyblivý hodinový výřez 28.–29. 12.; delší platnost neověřena.",
+          "oldValidity": "29. 12. 2026"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Taiwan Railway Arrival Board",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/tw-board/",
+          "http": 200,
+          "map": false,
+          "technical": true,
+          "status": "Scheduled times only · Taiwan local time",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Dopravni Radar Andorra",
+      "retired": false,
+      "records": [
+        {
+          "url": "./andorra-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Busy 278 · MHD 15 · Andorra vnitrostátní 34 · Vlaky 21 · Mezinárodní busy (katalog) 18 · Noční busy 15 · Datované nabídky 0 · 443 dálkových/železničních + 2508 obecních vzorů JŘ\n10:08 CET/CEST · 214 po trase · 85 přímý odhad · Nejde o GPS. · GTFS 7/10 · Některé GTFS zdroje nedostupné",
+          "dataNote": "4 784 autobusových, 406 železničních a 1 022 dálkových záznamů v indexu; konec jednotlivých kalendářů neověřen.",
+          "oldValidity": "neověřeno"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Chile Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./chile-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Celý radar nyní (JŘ): 0 | 🚌 0 · 🚆 0\nNoční 0 · mezinárodní 0 · cama/lůžkové 0\nDnes plán: 68 | 🚌 25 · 🚆 43\nNoční 3 · mezinárodní 3 · cama/lůžkové 22\nZáznamů: 319 · odhady, nikoli GPS.",
+          "dataNote": "176 záznamů: 45 do 31. 1., 27 do 30. 4. 2027; 104 datovaných nejpozději 28. 12. 2026. Další GTFS vrstvy zvlášť.",
+          "oldValidity": "28. 12. / 31. 1. / 30. 4."
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Slovinsko Dopravní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./slovinsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 436 položek | 4/4 zdrojů načteno · DUJPP / IJPP – celostátní vlaky a autobusy: Připravená data: 254 spojů · GTFS-RT záloha: 437 čerstvých hlášení · LPP – Lublaň: Připravená data: 63 spojů · GTFS-RT: 161 čerstvých hlášení · FlixBus – evropské jízdní řády: Připravená data: 122 spojů · GTFS-RT: 1286 čerstvých hlášení · ShowMeBus – mezistátní autobusy: Připravená data: 0 spojů",
+          "dataNote": "IJPP, LPP, FlixBus a další zálohy; dlouhodobý rozsah neověřen.",
+          "oldValidity": "neověřeno"
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Dopravní radar Česko",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Oběhy: 913 zobrazených spojů · odhady, nikoli GPS · 10:07",
+          "dataNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "oldValidity": "17. 12. 2026 – stará záloha"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "China Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/cn/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "3 864 odhadovaných spojů · Vlaky: 3 864",
+          "dataNote": "13 048 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "17. 03. 2027"
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Radar Dopravy Dánsko",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/dk/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1 084 odhadovaných spojů · Vlaky: 153 · Metro: 41 · Autobusy: 851 · Lodě: 6 · Tramvaje: 33",
+          "dataNote": "124 877 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "24. 03. 2027"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "name": "Vietnam Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./vietnam-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "564 záznamů dle JŘ | Busy celkem 535 · Vlaky 29 · Mezinárodní 330 · Datované rezervace 70 · Databáze 14 758 doložených časových záznamů | 16:08:37 ICT · Odhady, ne GPS · pohyb dle JŘ · 124 po silnici · 26 po kolejích · 411 přibližně mezi zastávkami · 3 na plánovaném bodě · Nejde o unikátní počet vozidel. · Modelové MHD a metro skryty; zobrazují se jen doložené časy.",
+          "dataNote": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "oldValidity": "část do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "name": "Sri Lanka Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./presun-2027/sri-lanka/index.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 14:23 · 33 odhadovaných poloh · 4/4 zdrojů načteno",
+          "dataNote": "494 vlakových rozpisů do konce prosince; 6 031 autobusových záznamů Colombo má již skončenou platnost k 25. 11. 2026. Potřebná nová vydání, nikoli umělé prodloužení.",
+          "oldValidity": "31. 12. 2026"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "name": "Southeast Asia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./vietnam-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "564 záznamů dle JŘ | Busy celkem 535 · Vlaky 29 · Mezinárodní 330 · Datované rezervace 70 · Databáze 14 758 doložených časových záznamů | 16:08:37 ICT · Odhady, ne GPS · pohyb dle JŘ · 124 po silnici · 26 po kolejích · 411 přibližně mezi zastávkami · 3 na plánovaném bodě · Nejde o unikátní počet vozidel. · Modelové MHD a metro skryty; zobrazují se jen doložené časy.",
+          "dataNote": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "oldValidity": "část do 31. 3. 2027"
+        },
+        {
+          "url": "./cambodia-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1 589 záznamů dle JŘ | Busy celkem 1 587 · Vlaky 2 · Mezinárodní 517 · Datované rezervace 58 · Databáze 7 106 doložených časových záznamů | 15:53:42 ICT · Odhady, ne GPS · pohyb dle JŘ · 264 po silnici · 2 po kolejích · 1 323 přibližně mezi zastávkami · 0 na plánovaném bodě · Nejde o unikátní počet vozidel. · MHD: 13 linek – odhad mezi koncovými body, bez GPS · Lůžkové vlaky: bez doloženého provozu",
+          "dataNote": "2 118 datovaných položek; 30 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "oldValidity": "část do 31. 3. 2027"
+        },
+        {
+          "url": "./thajsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 6484 odhadů | 15:53:51 ICT · Odhady, ne GPS · pohyb dle JŘ · Mezinárodní 4 · Po tvaru trasy 0 · Databáze 2061 linek / 124 ID dopravců · Doplňkové vlaky 37 · Rezervační nabídky 215 aktivních / 834 v databázi (146 datovaných) · Pozastaveno 62 Kambodža · Zpoždění neznámé",
+          "dataNote": "Základní OTP/Namtang GTFS a 37 vybraných hlavních vlakových jízdních řádů; konec celého GTFS neověřen.",
+          "oldValidity": "31. 12. 2026 (rezervační vrstva)"
+        },
+        {
+          "url": "./laos-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "617 záznamů dle JŘ | Busy celkem 609 · Vlaky 8 · Mezinárodní 324 · Datované rezervace 4 · Databáze 1 435 doložených časových záznamů | 16:08:44 ICT · Odhady, ne GPS · pohyb dle JŘ · 61 po silnici · 3 po kolejích · 551 přibližně mezi zastávkami · 2 na plánovaném bodě · Nejde o unikátní počet vozidel. · Modelové odjezdy skryty; pouze doložené časy.",
+          "dataNote": "180 datovaných položek; 14 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "oldValidity": "část do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "name": "RegioJet Vlakový Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./regiojet-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "RegioJet\n🚌 33/173 · 🚆 47/504\nPrávě / dnes · odhad JŘ, bez GPS",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Ománský Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/om/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "22 odhadovaných spojů · Autobusy: 22",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 57,
+      "name": "Uruguay Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./uruguay-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Celý radar nyní (JŘ): 151 | 🚌 151 · 🚆 0\nNoční 91 · mezinárodní 17 · cama/lůžkové 0\nDnes plán: 1015 | 🚌 1015 · 🚆 0\nNoční 184 · mezinárodní 15 · cama/lůžkové 0\nZáznamů: 1245 · odhady, nikoli GPS.",
+          "dataNote": "1223 záznamů; doplněno 27 rozpisů přeshraničních trajektů Colonia Express (1056 datovaných odjezdů) do 31. 5.; národní autobusy do 28. 2.",
+          "oldValidity": "28. 2. / část do 31. 5. 2027"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "name": "Kazakhstan Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/kz/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "6 odhadovaných spojů · Vlaky: 6",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "name": "Jordan Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/jo/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Jízdní řád na dnešek načten · právě žádný aktivní spoj.",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "name": "Egypt Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./egypt-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Radar nyní (JŘ): 138 | 🚌 83 · 🚆 54 · ⛴ 1\nNoční 30 · mezinárodní 2 · lůžkové 2\nDnes plán (JŘ): 709 | 🚌 464 · 🚆 241 · ⛴ 4\nNoční 227 · mezinárodní 6 · lůžkové 10\nZáznamů: 903 · odhady, nikoli GPS.",
+          "dataNote": "243 železničních rozpisů včetně lůžkových do 31. 3. podle pravidelného JŘ jako odhad pokračování; konkrétní datum není potvrzené. Vybraný Blue Bus již do 31. 3.",
+          "oldValidity": "část / odhad do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 61,
+      "name": "Mexico Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/mx/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Jízdní řád na dnešek načten · právě žádný aktivní spoj.",
+          "dataNote": "130 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "01. 01. 2028"
+        }
+      ]
+    },
+    {
+      "id": 62,
+      "name": "Radar Pobaltí",
+      "retired": false,
+      "records": [
+        {
+          "url": "./pobalti-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1837 odhadů na mapě · 70 aktivních spojů bez trasy · GPS není připojena · data 31. 12. 2026 5:09:56",
+          "dataNote": "4 ze 6 GTFS zdrojů zpracovány, 2 nedostupné; kalendářový konec neověřen.",
+          "oldValidity": "neověřeno"
+        }
+      ]
+    },
+    {
+      "id": 63,
+      "name": "Azerbaijan Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/az/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1 202 odhadovaných spojů · Vlaky: 7 · Lanovky: 6 · Metro: 24 · Autobusy: 1 165",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 64,
+      "name": "Vlakoměr Česko",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radar-cesko-praha-jedna-mapa.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Oběhy: 913 zobrazených spojů · odhady, nikoli GPS · 10:07",
+          "dataNote": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
+          "oldValidity": "17. 12. 2026 – stará záloha"
+        }
+      ]
+    },
+    {
+      "id": 65,
+      "name": "South Africa Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./jihoafricka-republika-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 0 položek | 0/2 zdrojů načteno · Algoa Bus (komunitní GTFS): Chyba: Zdroj nedostupný. Ve Zdroje lze ručně importovat ZIP. · Stellenbosch Taxi Association (archiv): Chyba: Zdroj nedostupný. Ve Zdroje lze ručně importovat ZIP.",
+          "dataNote": "636 záznamů, hlavní skupiny končí v prosinci a začátkem ledna; vybrané samostatné luxusní vlaky až 16. 12. 2027.",
+          "oldValidity": "8.–9. 1. / 31. 1. 2027"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "name": "Britain And Dublin Transit Map",
+      "retired": false,
+      "records": [
+        {
+          "url": "./britanie-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "FlixBus: 141 GPS · National Express: 157 GPS · Luton doprava · GPS: 41 · RegioJet: JŘ (bez GPS)",
+          "dataNote": null,
+          "oldValidity": null
+        },
+        {
+          "url": "./dublin-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "641 spojů podle JŘ · po trase 637 · verze 4 · 08:53 IE · Městské a regionální busy: 560 · Dálkové a letištní busy: 36 · Luas: 20 · Vlaky: 15 · DART: 10",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "name": "Etiopie v Pohybu",
+      "retired": false,
+      "records": [
+        {
+          "url": "./etiopie-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 2313 položek | 1/1 zdrojů načteno · AddisMapTransit / OpenStreetMap: Zastávky a linky načteny – nejde o vozidla",
+          "dataNote": "EDR: zveřejněný rozpis 6. 9. 2026 bez ověřeného konce; městské linky z AddisMap/OSM bez ověřených jízdních časů.",
+          "oldValidity": "konec neověřen"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name": "Rakouský Dopravní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./viden-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Pohyblivý odhad, ne GPS · MHD a vlaky: data připojena · FlixBus: JŘ 2027-01-12 · zpoždění: aktualizace · RegioJet: JŘ + dostupné nabídky · záložní GTFS VOR, železnice, Wiener Linien, Bratislava MHD, IDS BK, IDS JMK, České vlaky, hu-mav, hu-gysev, hu-bus",
+          "dataNote": "Doplňkový výpočet pravidelných spojů do 31. 12. 2027 (některé surové kalendáře delší); dynamické zdroje zvlášť.",
+          "oldValidity": "část do 31. 12. 2027"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "Transit Atlas",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/atlas/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "+\n−\n Leaflet | © OpenStreetMap contributors\nTransit Atlas – světové dopravní radary\nBody otevírají samostatné radary. Nejde o polohu vozidel.\nVšechny radary · Stav nových map",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name": "Hungary Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/hu/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "2 162 odhadovaných spojů · Metro: 32 · Tramvaje: 172 · Autobusy: 1 943 · Vlaky: 15",
+          "dataNote": "0 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "Import se opravuje"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name": "Qatar Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/qa/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "20 odhadovaných spojů · Autobusy: 20",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "Albania Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/al/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "186 odhadovaných spojů · Autobusy: 186",
+          "dataNote": "24 631 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "31. 12. 2027"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "Vánoční Noční Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nocni-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Noční spoje v Evropě ·\nFlixBus\nNational Express\nRegioJet\nNoční vlaky\nNoční autobusy · JŘ: 2026-12-29\nOdhad podle JŘ · 🟣 kroužek: rezervační odjezdy · zdroje\nNoční vlaky: načítám Transitous…",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "name": "North Macedonia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/mk/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1 odhadovaných spojů · Vlaky: 1",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "name": "Kosovo Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/xk/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Jízdní řád na dnešek načten · právě žádný aktivní spoj.",
+          "dataNote": "6 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "15. 04. 2027"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "name": "Korea Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/kr/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "151 odhadovaných spojů · Vlaky: 151",
+          "dataNote": "1 069 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "01. 11. 2027"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "name": "Dopravní Radar Francie",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/fr/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "2 902 odhadovaných spojů · Autobusy: 1 897 · Lodě: 6 · Tramvaje: 267 · Metro: 140 · Lanovky: 16 · Vlaky: 576",
+          "dataNote": "210 816 záznamů · dílčí pokrytí, podrobnosti a průběžný stav v novém přehledu",
+          "oldValidity": "31. 08. 2027"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "name": "Britain Transport Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./britanie-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "FlixBus: 141 GPS · National Express: 157 GPS · Luton doprava · GPS: 41 · RegioJet: JŘ (bez GPS)",
+          "dataNote": null,
+          "oldValidity": null
+        },
+        {
+          "url": "./london-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "5149 spojů podle JŘ · po trase 409 · bez trasy 4740 · verze 10 · 08:53 UK · Autobusy: 4384 · Metro: 347 · Tramvaje: 24 · Lanovka: 2 · Vlaky: 251 · Overground: 57 · Elizabeth line: 23 · Dálkové busy: 61",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "name": "Ireland Transit Radar (08)",
+      "retired": false,
+      "records": [
+        {
+          "url": "./irsko-radar.html",
+          "http": 200,
+          "map": false,
+          "technical": true,
+          "status": "Dublin a okolí: autobusy, DART, Luas a vlaky podle skutečných jízdních řádů TFI. Tečky jsou odhady, nikoli GPS. Mapový podklad OpenStreetMap. Pro větší mapu použij tlačítko níže.",
+          "dataNote": "Připojené externí mapy, datum konce JŘ zde není.",
+          "oldValidity": "průběžně / neověřeno"
+        },
+        {
+          "url": "./dublin-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "641 spojů podle JŘ · po trase 637 · verze 4 · 08:53 IE · Městské a regionální busy: 560 · Dálkové a letištní busy: 36 · Luas: 20 · Vlaky: 15 · DART: 10",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "name": "Nordic Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./norsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Živé polohy Entur · Jízdní řády Entur",
+          "dataNote": "Doplňkový kalendář Špicberk do 17. 1.; národní komprimovaný GTFS konec neověřen. Živé zdroje samostatně.",
+          "oldValidity": "17. 1. 2027 (Špicberky)"
+        },
+        {
+          "url": "./finsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 898 | Vlaky: online · Helsinki: data · regiony: čekám",
+          "dataNote": "Přímé dynamické zdroje, bez ověřeného konce všech kalendářů.",
+          "oldValidity": "průběžně / neověřeno"
+        },
+        {
+          "url": "./stockholm-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Stockholm & okolí\nBarevné tečky = odhad podle JŘ · odjezdy SL živě po klepnutí · data 2026-12-29",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 81,
+      "name": "Slovak Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./slovensko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "575 spojů | 22/28 zdrojů zpracováno · 09:53 · JŘ / GPS · 0 / 1 zdrojů s čerstvým hlášením · GPS: 0/1 zdrojů s čerstvými daty",
+          "dataNote": "21 zdrojů v posledním snímku; průběžná aktualizace, neověřený konec celého JŘ.",
+          "oldValidity": "29. 12. 2026 (hodinový výřez)"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "name": "Southern Cross Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./australie/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "● GPS + odhad",
+          "dataNote": "Místní výřezy 27.–29. 12.; samostatné dálkové a lůžkové vlaky mají vlastní termíny, vybrané až do 31. 12. 2027.",
+          "oldValidity": "29. 12. / část 2027"
+        },
+        {
+          "url": "./novy-zeland/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "21:54 NZ · odhad",
+          "dataNote": "Vybrané dálkové vlaky včetně TranzAlpine mají kalendář do 31. 12.; místní zdroje samostatně.",
+          "oldValidity": "část do 31. 12. 2027"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "name": "Dopravní Radar USA",
+      "retired": false,
+      "records": [
+        {
+          "url": "./usa-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "GPS: 58 vozidel · živé aktualizace: 386 · JŘ: 293 odhadů · 26 zdrojů",
+          "dataNote": "19 z 140 metadatových skupin má rozsah přes 31. 3. (ne záruka konkrétního odjezdu). Ontario Northland, Maritime Bus a vybrané další meziměstské zdroje; TTC a Yellowknife mají kratší výřez.",
+          "oldValidity": "část nejméně do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 84,
+      "name": "Laos Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./laos-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "617 záznamů dle JŘ | Busy celkem 609 · Vlaky 8 · Mezinárodní 324 · Datované rezervace 4 · Databáze 1 435 doložených časových záznamů | 16:08:44 ICT · Odhady, ne GPS · pohyb dle JŘ · 61 po silnici · 3 po kolejích · 551 přibližně mezi zastávkami · 2 na plánovaném bodě · Nejde o unikátní počet vozidel. · Modelové odjezdy skryty; pouze doložené časy.",
+          "dataNote": "180 datovaných položek; 14 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "oldValidity": "část do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "name": "Croatia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./chorvatsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "· 308 spojů | 17/18 zdrojů načteno · Odhad JŘ, nikoli GPS",
+          "dataNote": "Lokální GTFS soubory; rozsah jednotlivých kalendářů zatím neověřen.",
+          "oldValidity": "neověřeno"
+        },
+        {
+          "url": "./chorvatsko-lodni-radar.html",
+          "http": 200,
+          "map": false,
+          "technical": true,
+          "status": "⚓ Chorvatsko – radar lodí\nSkutečné hlášené polohy AIS • trajekty, katamarány a další plavidla\nCelé Chorvatsko\nIstrie / Rijeka\nKvarner\nZadar\nŠibenik\nSplit\nDubrovnik\nCelý Jadran\n\nMapa AIS: klepni na symbol lodi pro dostupné údaje. Některé lodě nemusí být zachyceny; poloha může být opožděná. Tato mapa zobrazuje i jiné typy lodí. Žádné simulované tečky",
+          "dataNote": "AIS lodní mapa; nezávisí na jízdním řádu.",
+          "oldValidity": "průběžně"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "name": "Radar Indie 2027",
+      "retired": false,
+      "records": [
+        {
+          "url": "./presun-2027/indie/index.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "31. 12. 2026 14:24 · 521 odhadovaných poloh · 22/27 zdrojů načteno",
+          "dataNote": "26 z 27 zdrojů, 185 704 rozpisů a 552 intervalů. Na 31. 3. 2027 má 67 488 záznamů aktivní kalendář (bez rozvinutí intervalů). Část zdrojů končí v únoru; chybí velký feed Bengaluru bus. GPS nepřenesena.",
+          "oldValidity": "různé kalendáře, část do 1. 2. 2031"
+        }
+      ]
+    },
+    {
+      "id": 87,
+      "name": "Czech Coach Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./regiojet-flixbus-cz-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "JŘ / GPS · 09:53 · Modrá: vlak RJ · Žlutá: bus RJ · Zelená: FlixBus",
+          "dataNote": "Pohyblivý hodinový výřez 28.–29. 12.; delší platnost neověřena.",
+          "oldValidity": "29. 12. 2026"
+        }
+      ]
+    },
+    {
+      "id": 88,
+      "name": "Dopravní Radar Nizozemsko",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nizozemsko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "4 074 spojů | ● Vlaky 409\n● Busy 3 319\n● Tram/métro 323\n● Lodě 23 | 0 GPS · 0 zpožděných · 4 zdroje JŘ · 09:53 · GPS zdroj není dostupný",
+          "dataNote": "Kompresní GTFS kalendář se nepodařilo rozbalit; průběžné zdroje podle dostupnosti. Platí také pro Amsterdam a Rotterdam.",
+          "oldValidity": "neověřeno / živě"
+        }
+      ]
+    },
+    {
+      "id": 89,
+      "name": "Turecký Dopravní Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./turecko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Jízdní řády: odjezdy a konečné příjezdy na následující 2 h · Rezervační jízdní řády: výběr na dalších 7 dní · ESHOT: přiblížit İzmir · Zpoždění: zdroj momentálně nedostupný",
+          "dataNote": "Pohyblivý hodinový výřez i rezervace zatím 28.–29. 12.; datum kompletního ročního JŘ neověřeno.",
+          "oldValidity": "29. 12. 2026"
+        },
+        {
+          "url": "./radary-2027/turecko/index.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Turecko · 31. 12. 11:54 · odhad dle JŘ · MHD po přiblížení",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 90,
+      "name": "Kuwait Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./radary-2027/kuvajt/index.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "Kuvajt · 31. 12. 12:09 · MHD: bez doložených časů · trajekty dle JŘ: 0 na trase / 2 dnes (bez AIS) · BUS: 56 tras / 23 linek (intervaly) · bez osobní železnice",
+          "dataNote": "50 datovaných jízd trajektů za prosinec; lednový rozpis zatím nezveřejněn. 23 autobusových linek uvádí orientační provozní intervaly, ne jednotlivé spoje ani GPS. Bez doložené osobní železnice.",
+          "oldValidity": "Trajekty do 31. 12. 2026"
+        }
+      ]
+    },
+    {
+      "id": 91,
+      "name": "Vietnam Cambodia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./vietnam-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "564 záznamů dle JŘ | Busy celkem 535 · Vlaky 29 · Mezinárodní 330 · Datované rezervace 70 · Databáze 14 758 doložených časových záznamů | 16:08:37 ICT · Odhady, ne GPS · pohyb dle JŘ · 124 po silnici · 26 po kolejích · 411 přibližně mezi zastávkami · 3 na plánovaném bodě · Nejde o unikátní počet vozidel. · Modelové MHD a metro skryty; zobrazují se jen doložené časy.",
+          "dataNote": "3 275 datovaných položek; 243 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "oldValidity": "část do 31. 3. 2027"
+        },
+        {
+          "url": "./cambodia-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "1 589 záznamů dle JŘ | Busy celkem 1 587 · Vlaky 2 · Mezinárodní 517 · Datované rezervace 58 · Databáze 7 106 doložených časových záznamů | 15:53:42 ICT · Odhady, ne GPS · pohyb dle JŘ · 264 po silnici · 2 po kolejích · 1 323 přibližně mezi zastávkami · 0 na plánovaném bodě · Nejde o unikátní počet vozidel. · MHD: 13 linek – odhad mezi koncovými body, bez GPS · Lůžkové vlaky: bez doloženého provozu",
+          "dataNote": "2 118 datovaných položek; 30 konkrétních zveřejněných odjezdů dne 31. 3. 2027. Neznamená úplný březnový kalendář.",
+          "oldValidity": "část do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "name": "Tunisia Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./tunisko-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "🇹🇳 Tunisko · dopravní radar\nVlaky\nMetro / MHD\nDálkové busy\nTrajekty\nNoční / pozdní\nOdhad příjezdu\nTabule bez potvrzeného dne\nPohyb dle jízdních řádů a orientačních tras · Bez GPS · Po příjezdu tečka zmizí · Pouze zveřejněné jízdní řády.\n Leaflet | © OpenStreetMap contributors\nČas Tunisko 09:54 · Základní zveřejněné jízdní řády · Doplňkové datové ",
+          "dataNote": "39 dálkových vlakových rozpisů doplněno do 30. 6. 2027 mimo ramadán; od 13. 3. je návrat standardního režimu předpoklad. Ostatní zdroje mají své vlastní termíny.",
+          "oldValidity": "část do 30. 6. 2027"
+        }
+      ]
+    },
+    {
+      "id": 93,
+      "name": "Peru Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./peru-radar.html",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "166 spojů právě podle JŘ · 306 plánovaných odjezdů dnes · 522 záznamů celkem. GPS a živé zpoždění nejsou dostupné.",
+          "dataNote": "29 pravidelných vlakových rozpisů PeruRail na trase Ollantaytambo–Machu Picchu na základě sezónního rozpisu 2026/27 do 31. 3.; 10 rozpisů Inca Rail podle nabídky cest do 20. 3. 2027; další vlaky a autobusy mají kratší termíny.",
+          "oldValidity": "část do 31. 3. 2027"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "name": "UAE Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/ae/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "118 odhadovaných spojů · Autobusy: 60 · Vlaky: 1 · Metro: 52 · Tramvaje: 5",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 95,
+      "name": "Argentina Transit Radar",
+      "retired": false,
+      "records": [
+        {
+          "url": "./nove-radary/ar/",
+          "http": 200,
+          "map": true,
+          "technical": true,
+          "status": "3 odhadovaných spojů · Vlaky: 3",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "name": "Britský Taxi Radar",
+      "retired": true,
+      "records": []
+    },
+    {
+      "id": 97,
+      "name": "Taipei Flight Board",
+      "retired": false,
+      "records": [
+        {
+          "url": "./taiwan-flight-board.html",
+          "http": 200,
+          "map": false,
+          "technical": true,
+          "status": "Načítám údaje letiště…",
+          "dataNote": null,
+          "oldValidity": null
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "name": "Letiště Tel Aviv Live",
+      "retired": false,
+      "records": [
+        {
+          "url": "./tel-aviv-odlety.html",
+          "http": 200,
+          "map": false,
+          "technical": true,
+          "status": "Načteno 31. 12. 10:54 · veřejná letištní data\n309 odletů | Načteno 31. 12. 10:54 · veřejná letištní data | 309 odletů | ODLETOVÁ BRÁNA · GATE—Čekám na údaje…",
+          "dataNote": "Živá odletová tabule; dostupnost gate závisí na zdroji.",
+          "oldValidity": "průběžně"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "Taxi Evropa",
+      "retired": true,
+      "records": []
+    }
+  ]
+}

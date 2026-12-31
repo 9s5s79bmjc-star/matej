@@ -1,0 +1,91 @@
+{
+  "pt": {
+    "title": "Portugalsko – dodatečné GTFS",
+    "zone": "Europe/Lisbon",
+    "sources": [
+      [
+        "cp",
+        "Comboios de Portugal – celostátní železnice",
+        "https://publico.cp.pt/gtfs/gtfs.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-2057",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ],
+      [
+        "carris",
+        "CARRIS Lisabon",
+        "https://gateway.carris.pt/gateway/gtfs/api/v2.11/GTFS",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-2929",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ],
+      [
+        "carris-metropolitana",
+        "Carris Metropolitana – region Lisabon",
+        "https://api.carrismetropolitana.pt/gtfs",
+        "https://carrismetropolitana.pt/open-data",
+        "CC BY 4.0"
+      ],
+      [
+        "madeira",
+        "Rede SIGA – Madeira",
+        "https://gtfs.tiim.pt/rede-siga/rede-siga-gtfs.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-3705",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ]
+    ],
+    "sourceOptions": {
+      "carris-metropolitana": {
+        "exclusive": true,
+        "maxZip": 200000000,
+        "maxExtract": 1800000000,
+        "windowDays": 92
+      }
+    }
+  },
+  "bg": {
+    "title": "Bulharsko – Sofie",
+    "zone": "Europe/Sofia",
+    "sources": [
+      [
+        "sofia",
+        "Centrum městské mobility Sofie – MHD",
+        "https://gtfs.sofiatraffic.bg/api/v1/static",
+        "https://sofiatraffic.bg/en/info-center/gtfs-danni",
+        "Veřejná otevřená data Sofia Traffic"
+      ]
+    ]
+  },
+  "ro": {
+    "title": "Rumunsko – městská a regionální doprava",
+    "zone": "Europe/Bucharest",
+    "sources": [
+      [
+        "bucharest",
+        "TPBI – Bukurešť a Ilfov",
+        "https://gtfs.tpbi.ro/regional/BUCHAREST-REGION.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-2098",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ],
+      [
+        "oradea",
+        "Oradea Transport Local",
+        "https://external.gtfs.ro/oradea/ORADEA.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-2101",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ],
+      [
+        "timisoara",
+        "SMTT Timișoara",
+        "https://smtt.ro/transit/gtfs/maps/smtt-timisoara-ro.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-2868",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ],
+      [
+        "cluj",
+        "CTP Cluj-Napoca",
+        "https://external.gtfs.ro/cluj/CLUJ.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-2121",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ]
+    ]
+  }
+}

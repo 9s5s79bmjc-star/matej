@@ -104,7 +104,7 @@ def main():
     def priority(item):
         url=item['url'];last=checks.get(url,{}).get('checked','')
         return (0 if item.get('added') and not last else 1,last or seen.get(url,''),url)
-    chosen=core+sorted(extra,key=priority)[:32]
+    chosen=core+sorted(extra,key=priority)[:48]
     fresh=[];wait=max(2,rp.crawl_delay(UA) or rp.crawl_delay('*') or 0)
     if wait>60:print('crawl delay too high for batch');return
     for item in chosen:
