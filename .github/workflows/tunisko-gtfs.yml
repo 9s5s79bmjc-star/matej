@@ -23,7 +23,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --reinstall ca-certificates
           sudo update-ca-certificates
-          python3 -m pip install --upgrade certifi
+          python3 -m pip install --upgrade certifi openpyxl
       - name: Validate saved radar fallback and dated services
         shell: bash
         run: |
@@ -132,7 +132,7 @@ jobs:
                       if kind=='zip':
                           items=[r for r in resources if str(r.get('format','')).upper()=='ZIP' or str(r.get('url','')).lower().split('?')[0].endswith('.zip')]
                       else:
-                          items=sorted([r for r in resources if r.get('datastore_active') or str(r.get('format','')).upper()=='CSV'],key=lambda r:(not bool(r.get('datastore_active')),str(r.get('format','')).upper()!='CSV'))
+                          items=sorted([r for r in resources if r.get('datastore_active') or str(r.get('format','')).upper() in ('CSV','XLSX')],key=lambda r:(not bool(r.get('datastore_active')),str(r.get('format','')).upper()!='CSV'))
                       if items: return host,items[0]
                   except Exception as e:
                       # A catalog outage or TLS error affects all its datasets. Avoid repeated slow requests during this run; never disable TLS verification.
@@ -211,6 +211,24 @@ jobs:
               records=[r for r in reader if any(str(v or '').strip() for v in r.values())]
               if not records: raise ValueError('no public rows')
               return records[:10000]
+          def parse_xlsx(raw):
+              from openpyxl import load_workbook
+              book=load_workbook(io.BytesIO(raw),read_only=True,data_only=True)
+              try:
+                  records=[]
+                  for sheet in book:
+                      rows=sheet.iter_rows(values_only=True)
+                      header=next(rows,())
+                      if sum(v is not None for v in header)<2: continue
+                      keys=[str(v).strip() if v is not None else 'column_'+str(i) for i,v in enumerate(header)]
+                      if len(set(keys))!=len(keys): continue
+                      for row in rows:
+                          if any(v is not None for v in row):
+                              records.append({k:str(v) if v is not None else '' for k,v in zip(keys,row)})
+                          if len(records)>=10000: return records
+                  if not records: raise ValueError('no spreadsheet rows')
+                  return records
+              finally: book.close()
           def refresh_table(item):
               name,slug=item
               try:
@@ -231,6 +249,9 @@ jobs:
                               records=[]
                       if not records and str(r.get('format','')).upper()=='CSV':
                           records=parse_csv(fetch(r['url'],15000000))
+                          source=r['url']
+                      if not records and str(r.get('format','')).upper()=='XLSX':
+                          records=parse_xlsx(fetch(r['url'],15000000))
                           source=r['url']
                       if not records: raise ValueError('no public rows')
                   except Exception:
