@@ -1,0 +1,100 @@
+name: Renew expiring public radar calendars
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/renew-expiring-sources.yml'
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: renew-expiring-public-calendars
+  cancel-in-progress: false
+jobs:
+  renew:
+    name: ${{ matrix.group }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - group: 'Italy'
+            workflows: 'italie-data.yml milan-data.yml milan-nap.yml mestske-gtfs.yml rim-data.yml'
+          - group: 'Spain and USA'
+            workflows: 'spain-data.yml usa-data.yml'
+          - group: 'Central Europe'
+            workflows: 'rumunsko-snapshot.yml turecko-svycarsko-snapshot.yml'
+          - group: 'Asia'
+            workflows: 'japonsko-snapshot.yml taiwan-bus-gtfs.yml taiwan-highway-board.yml taipei-public-bus.yml'
+          - group: 'Regional schedules'
+            workflows: 'radar-supplements.yml refresh-south-america.yml kolumbie-data.yml'
+          - group: 'Caucasus and Gulf'
+            workflows: 'azerbaijan-refresh.yml georgia-refresh.yml georgia-citybus-refresh.yml qatar-ghana-refresh.yml kuwait-ferry-refresh.yml'
+          - group: 'Additional schedules'
+            workflows: 'nove-radary.yml thajsko-compact.yml indochina-refresh.yml tunisko-gtfs.yml'
+          - group: 'Reservations'
+            workflows: 'booking-world-connect.yml coach-world-refresh.yml usa-bookings.yml'
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WORKFLOWS: ${{ matrix.workflows }}
+    steps:
+      - name: Refresh verified source calendars and report each child run
+        shell: bash
+        run: |
+          set -uo pipefail
+          failed=0
+          echo 'Workflow success means an import finished, not that every operator has published future service.' >> "$GITHUB_STEP_SUMMARY"
+          for wf in $WORKFLOWS; do
+            echo "::group::$wf"
+            if ! runs=$(gh run list -R "$GITHUB_REPOSITORY" -w "$wf" --branch main -L 20 --json databaseId,status,createdAt,conclusion); then
+              echo "- $wf: could not read run list" >> "$GITHUB_STEP_SUMMARY"
+              failed=1
+              echo "::endgroup::"
+              continue
+            fi
+            id=$(jq -r '[.[] | select(.status != "completed")][0].databaseId // empty' <<< "$runs")
+            if [ -z "$id" ]; then
+              # Reuse a very recent successful check, especially when source files triggered it.
+              recent=$(jq -r '[.[] | select(.status == "completed" and .conclusion == "success")][0] // {} | .createdAt // empty' <<< "$runs")
+              if [ -n "$recent" ] && [ "$(date -u +%s)" -le "$(( $(date -u -d "$recent" +%s) + 600 ))" ]; then
+                id=$(jq -r '[.[] | select(.status == "completed" and .conclusion == "success")][0].databaseId' <<< "$runs")
+              fi
+            fi
+            if [ -z "$id" ]; then
+              before=$(jq -c '[.[].databaseId]' <<< "$runs")
+              if ! gh workflow run "$wf" -R "$GITHUB_REPOSITORY" --ref main; then
+                echo "- $wf: dispatch failed" >> "$GITHUB_STEP_SUMMARY"
+                failed=1
+                echo "::endgroup::"
+                continue
+              fi
+              for attempt in {1..24}; do
+                sleep 5
+                id=$(gh run list -R "$GITHUB_REPOSITORY" -w "$wf" --branch main --event workflow_dispatch -L 20 --json databaseId | jq -r --argjson before "$before" '[.[] | .databaseId as $id | select(($before | index($id)) == null)][0].databaseId // empty')
+                [ -n "$id" ] && break
+              done
+            fi
+            if [ -z "$id" ]; then
+              echo "- $wf: dispatched but run ID not yet visible" >> "$GITHUB_STEP_SUMMARY"
+              failed=1
+              echo "::endgroup::"
+              continue
+            fi
+            echo "$wf: https://github.com/$GITHUB_REPOSITORY/actions/runs/$id"
+            conclusion=unknown
+            for poll in {1..250}; do
+              if run=$(gh run view "$id" -R "$GITHUB_REPOSITORY" --json status,conclusion); then
+                if [ "$(jq -r .status <<< "$run")" = completed ]; then
+                  conclusion=$(jq -r .conclusion <<< "$run")
+                  break
+                fi
+              fi
+              sleep 20
+            done
+            echo "- [$wf](https://github.com/$GITHUB_REPOSITORY/actions/runs/$id): $conclusion" >> "$GITHUB_STEP_SUMMARY"
+            [ "$conclusion" = success ] || failed=1
+            echo "::endgroup::"
+          done
+          exit "$failed"

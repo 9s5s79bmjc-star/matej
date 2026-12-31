@@ -30,6 +30,20 @@
         "https://gtfs.tiim.pt/rede-siga/rede-siga-gtfs.zip",
         "https://mobilitydatabase.org/feeds/gtfs/mdb-3705",
         "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ],
+      [
+        "stcp-porto",
+        "STCP Porto – autobusy",
+        "https://opendata.porto.digital/dataset/5275c986-592c-43f5-8f87-aabbd4e4f3a4/resource/3c88db83-09be-46a4-a22d-07d45f999757/download/gtfs_feed.zip",
+        "https://opendata.porto.digital/",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
+      ],
+      [
+        "metro-porto",
+        "Metro do Porto",
+        "https://opendata.porto.digital/dataset/15f22603-a216-492a-ab1c-40b1d8aa2f08/resource/dc78a9c2-e3e3-4e8d-823d-08ae99666682/download/horarios_gtfs_mdp_02_04_2026.zip",
+        "https://opendata.porto.digital/",
+        "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
       ]
     ],
     "sourceOptions": {
@@ -38,11 +52,19 @@
         "maxZip": 200000000,
         "maxExtract": 1800000000,
         "windowDays": 92
+      },
+      "stcp-porto": {
+        "windowDays": 94,
+        "notBefore": "2027-01-02"
+      },
+      "metro-porto": {
+        "windowDays": 94,
+        "notBefore": "2027-01-01"
       }
     }
   },
   "bg": {
-    "title": "Bulharsko – Sofie",
+    "title": "Bulharsko – Sofie, Plovdiv a Varna",
     "zone": "Europe/Sofia",
     "sources": [
       [
@@ -51,8 +73,32 @@
         "https://gtfs.sofiatraffic.bg/api/v1/static",
         "https://sofiatraffic.bg/en/info-center/gtfs-danni",
         "Veřejná otevřená data Sofia Traffic"
+      ],
+      [
+        "plovdiv",
+        "Plovdiv – veřejná městská doprava",
+        "https://gtfs.livetransport.eu/gtfs/plovdiv.zip",
+        "https://gtfs.livetransport.eu/",
+        "CC BY 4.0"
+      ],
+      [
+        "varna",
+        "Varna – veřejná městská doprava",
+        "https://gtfs.livetransport.eu/gtfs/varna.zip",
+        "https://gtfs.livetransport.eu/",
+        "CC BY 4.0"
       ]
-    ]
+    ],
+    "sourceOptions": {
+      "plovdiv": {
+        "windowDays": 94,
+        "notBefore": "2027-01-01"
+      },
+      "varna": {
+        "windowDays": 94,
+        "notBefore": "2027-01-01"
+      }
+    }
   },
   "ro": {
     "title": "Rumunsko – městská a regionální doprava",

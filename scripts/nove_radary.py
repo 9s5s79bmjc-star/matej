@@ -22,6 +22,8 @@ def import_one(code,cfg,source):
     file=dst/(sid+".json.gz");meta=dst/(sid+".meta.json")
     today=dt.datetime.now(ZoneInfo(cfg["zone"])).date()
     cutoff=today-dt.timedelta(days=2)
+    if opts.get("notBefore"):
+        cutoff=max(cutoff,dt.date.fromisoformat(opts["notBefore"]))
     first,latest=None,None
     try:
         limit=opts.get("maxZip",cfg.get("maxZip",110_000_000))
@@ -105,9 +107,9 @@ def import_one(code,cfg,source):
                 if b<a:continue
                 first=min(first,a) if first else a;latest=max(latest,b) if latest else b
                 if b>=cutoff:
-                    if opts.get("windowDays"):
+                    if opts.get("windowDays") or opts.get("notBefore"):
                         # Bound only our cached slice, never extend the published service.
-                        low=max(a,cutoff);high=min(b,today+dt.timedelta(days=opts["windowDays"]-1))
+                        low=max(a,cutoff);high=min(b,today+dt.timedelta(days=opts["windowDays"]-1)) if opts.get("windowDays") else b
                         lo_key=int(low.strftime("%Y%m%d"));hi_key=int(high.strftime("%Y%m%d"))
                         if low>high:continue
                         reg_lo=max(s[0],lo_key);reg_hi=min(s[1],hi_key)
