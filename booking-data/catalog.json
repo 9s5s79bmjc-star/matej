@@ -3297,5 +3297,55 @@
     "tz": "Africa/Johannesburg",
     "arrivalTz": "Africa/Johannesburg",
     "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-la-paz-copacabana/r/6mpd1k-6mnu5b",
+    "area": "bo",
+    "a": "6mpd1k",
+    "b": "6mnu5b",
+    "countries": [
+      "BO"
+    ],
+    "tz": "America/La_Paz",
+    "arrivalTz": "America/La_Paz",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-copacabana-la-paz/r/6mnu5b-6mpd1k",
+    "area": "bo",
+    "a": "6mnu5b",
+    "b": "6mpd1k",
+    "countries": [
+      "BO"
+    ],
+    "tz": "America/La_Paz",
+    "arrivalTz": "America/La_Paz",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-mostar-split/r/srswt6-srexw0",
+    "area": "ba",
+    "a": "srswt6",
+    "b": "srexw0",
+    "countries": [
+      "BA",
+      "HR"
+    ],
+    "tz": "Europe/Sarajevo",
+    "arrivalTz": "Europe/Zagreb",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.busbud.com/en-ca/bus-la-paz-puno/r/6mpd1k-6mnjym",
+    "area": "bo",
+    "a": "6mpd1k",
+    "b": "6mnjym",
+    "countries": [
+      "BO",
+      "PE"
+    ],
+    "tz": "America/La_Paz",
+    "arrivalTz": "America/Lima",
+    "added": "2026-12-31"
   }
 ]
