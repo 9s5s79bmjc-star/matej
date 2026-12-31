@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T09:10:13.362294+00:00",
+  "checked": "2026-12-31T14:48:31.537658+00:00",
   "dates": [
     "20261230",
     "20261231",
@@ -246,21 +246,6 @@
       }
     },
     {
-      "asset": 131716,
-      "provider": "LECCOTRASP",
-      "status": "ok",
-      "trips": 3083,
-      "imported_trips": 0,
-      "error": null,
-      "last_service": "20270331",
-      "endpoint_counts": {
-        "20270101": 0,
-        "20270131": 195,
-        "20270228": 173,
-        "20270331": 504
-      }
-    },
-    {
       "asset": 131753,
       "provider": "FORTI",
       "status": "ok",
@@ -471,21 +456,6 @@
       }
     },
     {
-      "asset": 131531,
-      "provider": "BGTRASP-SUD",
-      "status": "ok",
-      "trips": 1384,
-      "imported_trips": 0,
-      "error": null,
-      "last_service": "20270331",
-      "endpoint_counts": {
-        "20270101": 0,
-        "20270131": 0,
-        "20270228": 0,
-        "20270331": 136
-      }
-    },
-    {
       "asset": 131568,
       "provider": "BGTRASP-OV",
       "status": "ok",
@@ -551,7 +521,7 @@
       "status": "unavailable",
       "trips": 0,
       "imported_trips": 0,
-      "error": "no date-valid service calendars",
+      "error": "no date-valid service calendars; latest import: no date-valid service calendars",
       "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
@@ -771,6 +741,36 @@
       }
     },
     {
+      "asset": 131716,
+      "provider": "LECCOTRASP",
+      "status": "ok",
+      "trips": 3083,
+      "imported_trips": 0,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 195,
+        "20270228": 173,
+        "20270331": 504
+      }
+    },
+    {
+      "asset": 131531,
+      "provider": "BGTRASP-SUD",
+      "status": "ok",
+      "trips": 1384,
+      "imported_trips": 0,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 136
+      }
+    },
+    {
       "asset": 132312,
       "provider": "BRESCIATRASP",
       "status": "ok",
@@ -788,16 +788,16 @@
     {
       "asset": 132349,
       "provider": "STAR-MOB",
-      "status": "unavailable",
-      "trips": 0,
+      "status": "ok",
+      "trips": 12799,
       "imported_trips": 0,
-      "error": "XML too large",
-      "last_service": null,
+      "error": null,
+      "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 0,
-        "20270131": 0,
-        "20270228": 0,
-        "20270331": 0
+        "20270131": 86,
+        "20270228": 86,
+        "20270331": 1704
       }
     },
     {
@@ -818,11 +818,11 @@
     {
       "asset": 191301,
       "provider": "ATM",
-      "status": "unavailable",
-      "trips": 0,
+      "status": "ok",
+      "trips": 20390,
       "imported_trips": 0,
-      "error": "XML too large",
-      "last_service": null,
+      "error": null,
+      "last_service": "20261231",
       "endpoint_counts": {
         "20270101": 0,
         "20270131": 0,
@@ -833,16 +833,16 @@
     {
       "asset": 686247,
       "provider": "AUTOGUIDOVIE",
-      "status": "unavailable",
-      "trips": 0,
+      "status": "ok",
+      "trips": 15946,
       "imported_trips": 0,
-      "error": "XML too large",
-      "last_service": null,
+      "error": null,
+      "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 0,
-        "20270131": 0,
-        "20270228": 0,
-        "20270331": 0
+        "20270131": 476,
+        "20270228": 476,
+        "20270331": 5516
       }
     }
   ]
