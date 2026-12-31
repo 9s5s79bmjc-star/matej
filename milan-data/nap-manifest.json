@@ -1,10 +1,98 @@
 {
-  "checked": "2026-12-31T04:29:45.671146+00:00",
+  "checked": "2026-12-31T08:46:07.487584+00:00",
   "dates": [
     "20261230",
     "20261231",
     "20270101",
-    "20270102"
+    "20270102",
+    "20270103",
+    "20270104",
+    "20270105",
+    "20270106",
+    "20270107",
+    "20270108",
+    "20270109",
+    "20270110",
+    "20270111",
+    "20270112",
+    "20270113",
+    "20270114",
+    "20270115",
+    "20270116",
+    "20270117",
+    "20270118",
+    "20270119",
+    "20270120",
+    "20270121",
+    "20270122",
+    "20270123",
+    "20270124",
+    "20270125",
+    "20270126",
+    "20270127",
+    "20270128",
+    "20270129",
+    "20270130",
+    "20270131",
+    "20270201",
+    "20270202",
+    "20270203",
+    "20270204",
+    "20270205",
+    "20270206",
+    "20270207",
+    "20270208",
+    "20270209",
+    "20270210",
+    "20270211",
+    "20270212",
+    "20270213",
+    "20270214",
+    "20270215",
+    "20270216",
+    "20270217",
+    "20270218",
+    "20270219",
+    "20270220",
+    "20270221",
+    "20270222",
+    "20270223",
+    "20270224",
+    "20270225",
+    "20270226",
+    "20270227",
+    "20270228",
+    "20270301",
+    "20270302",
+    "20270303",
+    "20270304",
+    "20270305",
+    "20270306",
+    "20270307",
+    "20270308",
+    "20270309",
+    "20270310",
+    "20270311",
+    "20270312",
+    "20270313",
+    "20270314",
+    "20270315",
+    "20270316",
+    "20270317",
+    "20270318",
+    "20270319",
+    "20270320",
+    "20270321",
+    "20270322",
+    "20270323",
+    "20270324",
+    "20270325",
+    "20270326",
+    "20270327",
+    "20270328",
+    "20270329",
+    "20270330",
+    "20270331"
   ],
   "sources": [
     {
@@ -12,350 +100,700 @@
       "provider": "AMSC",
       "status": "ok",
       "trips": 106,
-      "error": null
+      "error": null,
+      "last_service": "20261231",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 131873,
       "provider": "GELMI",
       "status": "ok",
-      "trips": 18,
-      "error": null
+      "trips": 51,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 14
+      }
     },
     {
       "asset": 131910,
       "provider": "BONOMI",
       "status": "ok",
-      "trips": 115,
-      "error": null
+      "trips": 237,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 6,
+        "20270131": 42,
+        "20270228": 42,
+        "20270331": 59
+      }
     },
     {
       "asset": 131947,
       "provider": "GIANOLINI",
       "status": "ok",
-      "trips": 160,
-      "error": null
-    },
-    {
-      "asset": 131984,
-      "provider": "STECAV",
-      "status": "ok",
-      "trips": 1328,
-      "error": null
+      "trips": 323,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 8,
+        "20270131": 8,
+        "20270228": 8,
+        "20270331": 80
+      }
     },
     {
       "asset": 132021,
       "provider": "STIE",
       "status": "ok",
-      "trips": 566,
-      "error": null
+      "trips": 1876,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 77,
+        "20270228": 77,
+        "20270331": 1175
+      }
     },
     {
       "asset": 132058,
       "provider": "TRASPBS-SUD",
       "status": "ok",
       "trips": 625,
-      "error": null
+      "error": null,
+      "last_service": "20261231",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 132275,
       "provider": "CTB",
       "status": "ok",
-      "trips": 206,
-      "error": null
+      "trips": 281,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 206,
+        "20270131": 206,
+        "20270228": 206,
+        "20270331": 139
+      }
     },
     {
       "asset": 132386,
       "provider": "STPS",
       "status": "ok",
-      "trips": 698,
-      "error": null
+      "trips": 1776,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 64,
+        "20270131": 64,
+        "20270228": 64,
+        "20270331": 544
+      }
     },
     {
       "asset": 131679,
       "provider": "CAL",
       "status": "ok",
       "trips": 1260,
-      "error": null
+      "error": null,
+      "last_service": "20261231",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 131716,
       "provider": "LECCOTRASP",
       "status": "ok",
-      "trips": 1061,
-      "error": null
+      "trips": 3083,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 195,
+        "20270228": 173,
+        "20270331": 504
+      }
     },
     {
       "asset": 131753,
       "provider": "FORTI",
       "status": "ok",
       "trips": 24,
-      "error": null
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 24
+      }
     },
     {
       "asset": 131790,
       "provider": "BGTRASP-EST",
       "status": "ok",
-      "trips": 1133,
-      "error": null
+      "trips": 2896,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 100,
+        "20270131": 100,
+        "20270228": 0,
+        "20270331": 58
+      }
     },
     {
       "asset": 132121,
       "provider": "PEREGO",
       "status": "ok",
-      "trips": 526,
-      "error": null
+      "trips": 1121,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 131,
+        "20270131": 138,
+        "20270228": 138,
+        "20270331": 324
+      }
     },
     {
       "asset": 132158,
       "provider": "SABBA",
       "status": "ok",
-      "trips": 54,
-      "error": null
+      "trips": 144,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 12,
+        "20270228": 12,
+        "20270331": 43
+      }
     },
     {
       "asset": 132195,
       "provider": "MOVIBUS",
       "status": "ok",
-      "trips": 395,
-      "error": null
+      "trips": 481,
+      "error": null,
+      "last_service": "20270106",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 132232,
       "provider": "APAM",
       "status": "ok",
-      "trips": 2183,
-      "error": null
+      "trips": 11373,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 252,
+        "20270131": 379,
+        "20270228": 379,
+        "20270331": 1421
+      }
     },
     {
       "asset": 131161,
       "provider": "FNMA",
       "status": "ok",
-      "trips": 928,
-      "error": null
+      "trips": 2416,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 41,
+        "20270228": 41,
+        "20270331": 879
+      }
     },
     {
       "asset": 131198,
       "provider": "RAINOLDI",
       "status": "ok",
-      "trips": 4,
-      "error": null
+      "trips": 104,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 4,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 45
+      }
     },
     {
       "asset": 131272,
       "provider": "NET",
       "status": "ok",
       "trips": 1194,
-      "error": null
+      "error": null,
+      "last_service": "20261231",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 131346,
       "provider": "COMO-FUNBUS",
       "status": "ok",
-      "trips": 756,
-      "error": null
+      "trips": 1943,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 87,
+        "20270131": 372,
+        "20270228": 372,
+        "20270331": 669
+      }
     },
     {
       "asset": 131383,
       "provider": "ARRIVA-ITA",
       "status": "ok",
-      "trips": 546,
-      "error": null
+      "trips": 878,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 43,
+        "20270228": 43,
+        "20270331": 631
+      }
     },
     {
       "asset": 131420,
       "provider": "SAV",
       "status": "ok",
-      "trips": 42,
-      "error": null
+      "trips": 158,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 54
+      }
     },
     {
       "asset": 131457,
       "provider": "LAVALLE",
       "status": "ok",
-      "trips": 37,
-      "error": null
+      "trips": 91,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 30
+      }
     },
     {
       "asset": 131494,
       "provider": "TRENORD",
       "status": "ok",
-      "trips": 2632,
-      "error": null
+      "trips": 3775,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 2119,
+        "20270131": 2161,
+        "20270228": 2161,
+        "20270331": 2835
+      }
     },
     {
       "asset": 131531,
       "provider": "BGTRASP-SUD",
       "status": "ok",
-      "trips": 314,
-      "error": null
+      "trips": 1384,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 136
+      }
     },
     {
       "asset": 131568,
       "provider": "BGTRASP-OV",
       "status": "ok",
-      "trips": 949,
-      "error": null
+      "trips": 2236,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 89,
+        "20270131": 89,
+        "20270228": 0,
+        "20270331": 13
+      }
     },
     {
       "asset": 131605,
       "provider": "TRASPBS-NORD",
       "status": "ok",
       "trips": 842,
-      "error": null
+      "error": null,
+      "last_service": "20261231",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 131642,
       "provider": "NLI",
       "status": "ok",
-      "trips": 291,
-      "error": null
+      "trips": 315,
+      "error": null,
+      "last_service": "20270321",
+      "endpoint_counts": {
+        "20270101": 270,
+        "20270131": 270,
+        "20270228": 270,
+        "20270331": 0
+      }
     },
     {
       "asset": 310527,
       "provider": "TRENITALIA",
       "status": "ok",
-      "trips": 396,
-      "error": null
+      "trips": 830,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 257,
+        "20270131": 260,
+        "20270228": 261,
+        "20270331": 306
+      }
     },
     {
       "asset": 310444,
       "provider": "SAI",
       "status": "unavailable",
       "trips": 0,
-      "error": "no date-valid service calendars"
+      "error": "no date-valid service calendars",
+      "last_service": null,
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 502800,
       "provider": "FOGLIANI",
       "status": "ok",
       "trips": 19,
-      "error": null
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 16
+      }
     },
     {
       "asset": 663958,
       "provider": "TEB",
       "status": "ok",
       "trips": 130,
-      "error": null
+      "error": null,
+      "last_service": "20261231",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 1251813,
       "provider": "VARESINE",
       "status": "ok",
-      "trips": 1276,
-      "error": null
+      "trips": 4345,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 393,
+        "20270228": 393,
+        "20270331": 1427
+      }
     },
     {
       "asset": 1999843,
       "provider": "CALDANA",
       "status": "ok",
       "trips": 5,
-      "error": null
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 5
+      }
     },
     {
       "asset": 1999880,
       "provider": "COMINARDISRL",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "no date-valid service calendars"
+      "status": "ok",
+      "trips": 3,
+      "error": null,
+      "last_service": "20270330",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 2000073,
       "provider": "CASARGO",
       "status": "ok",
-      "trips": 5,
-      "error": null
+      "trips": 20,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 16
+      }
     },
     {
       "asset": 2000110,
       "provider": "VERTICAB",
       "status": "ok",
       "trips": 594,
-      "error": null
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 324,
+        "20270131": 82,
+        "20270228": 82,
+        "20270331": 66
+      }
     },
     {
       "asset": 2000147,
       "provider": "ADDABUS",
       "status": "ok",
-      "trips": 23,
-      "error": null
+      "trips": 74,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 2,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 52
+      }
     },
     {
       "asset": 2000209,
       "provider": "SACO",
       "status": "ok",
-      "trips": 115,
-      "error": null
+      "trips": 180,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 1,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 45
+      }
     },
     {
       "asset": 2000246,
       "provider": "SKIVALCH",
-      "status": "unavailable",
-      "trips": 0,
-      "error": "no date-valid service calendars"
+      "status": "ok",
+      "trips": 39,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 21,
+        "20270228": 21,
+        "20270331": 18
+      }
     },
     {
       "asset": 2000308,
       "provider": "GORGONZOLA",
       "status": "ok",
       "trips": 7,
-      "error": null
+      "error": null,
+      "last_service": "20270107",
+      "endpoint_counts": {
+        "20270101": 7,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 1999687,
       "provider": "SILVESTRI",
       "status": "ok",
-      "trips": 250,
-      "error": null
+      "trips": 254,
+      "error": null,
+      "last_service": "20270228",
+      "endpoint_counts": {
+        "20270101": 250,
+        "20270131": 250,
+        "20270228": 250,
+        "20270331": 0
+      }
     },
     {
       "asset": 1999724,
       "provider": "STAV",
       "status": "ok",
-      "trips": 7,
-      "error": null
+      "trips": 17,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 10
+      }
     },
     {
       "asset": 1999910,
       "provider": "MONTEISOLA",
       "status": "ok",
-      "trips": 123,
-      "error": null
+      "trips": 232,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 120,
+        "20270131": 120,
+        "20270228": 120,
+        "20270331": 111
+      }
+    },
+    {
+      "asset": 131984,
+      "provider": "STECAV",
+      "status": "ok",
+      "trips": 2735,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 262,
+        "20270228": 262,
+        "20270331": 1321
+      }
     },
     {
       "asset": 132312,
       "provider": "BRESCIATRASP",
       "status": "ok",
-      "trips": 6297,
-      "error": null
+      "trips": 10858,
+      "error": null,
+      "last_service": "20270228",
+      "endpoint_counts": {
+        "20270101": 1029,
+        "20270131": 1049,
+        "20270228": 1049,
+        "20270331": 0
+      }
     },
     {
       "asset": 132349,
       "provider": "STAR-MOB",
       "status": "unavailable",
       "trips": 0,
-      "error": "XML too large"
+      "error": "XML too large",
+      "last_service": null,
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 131309,
       "provider": "ATB",
       "status": "ok",
-      "trips": 6342,
-      "error": null
+      "trips": 23102,
+      "error": null,
+      "last_service": "20270131",
+      "endpoint_counts": {
+        "20270101": 1202,
+        "20270131": 1202,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 191301,
       "provider": "ATM",
       "status": "unavailable",
       "trips": 0,
-      "error": "XML too large"
+      "error": "XML too large",
+      "last_service": null,
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "asset": 686247,
       "provider": "AUTOGUIDOVIE",
       "status": "unavailable",
       "trips": 0,
-      "error": "XML too large"
+      "error": "XML too large",
+      "last_service": null,
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     }
   ]
 }
