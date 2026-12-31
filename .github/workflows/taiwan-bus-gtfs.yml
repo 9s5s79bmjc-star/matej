@@ -2,7 +2,7 @@ name: Taiwan public bus GTFS
 on:
   workflow_dispatch:
   schedule:
-    - cron: '35 4 * * 2,5'
+    - cron: '35 4 * * *'
   push:
     paths:
       - 'scripts/taiwan_bus_gtfs.py'

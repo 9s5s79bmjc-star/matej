@@ -4,12 +4,12 @@ import csv, io, json, zipfile, urllib.request, tempfile, pathlib, hashlib, shuti
 import nove_radary as nr
 URL="https://gtfs-source-feeds.transit.land/taiwan-tdx.zip"
 FALLBACK="https://github.com/jcanizalez/tdx-gtfs-mirror/releases/download/latest/tw-gtfs.zip"
-INFO="https://www.transit.land/feeds/f-taiwan~tdx"
+INFO="https://www.transit.land/data/feeds/f-tdx~tw"
 LIC="Taiwan Open Government Data License 1.0"
 ROOT=pathlib.Path("nove-radary/tw")
 N=6
 def rail(t): return t in (0,1,2) or 100<=t<200 or 300<=t<500 or 900<=t<1000
-def accepted(t): return not rail(t) and not 1100<=t<1200
+def accepted(t): return not rail(t) and not 1100<=t<1200 and not 1500<=t<1600
 def group(k): return int(hashlib.sha256(k.encode()).hexdigest()[:8],16)%N
 def main():
     ROOT.mkdir(parents=True,exist_ok=True)
@@ -45,7 +45,7 @@ def main():
                 return csv.DictReader(stack.enter_context(io.TextIOWrapper(z.open(names[name]),encoding="utf-8-sig",errors="replace",newline="")))
             dirs=[tmp/str(i) for i in range(N)]
             for d in dirs:d.mkdir()
-            route_map={};trip_map={};used=[set() for _ in dirs]
+            route_map={};trip_map={};service_ids=set();used=[set() for _ in dirs]
             def writers(name,r):
                 ws=[]
                 for d in dirs:
@@ -62,9 +62,25 @@ def main():
             for x in r:
                 i=route_map.get(x["route_id"])
                 if i is None:continue
-                trip_map[x["trip_id"]]=i;ws[i].writerow(x)
+                trip_map[x["trip_id"]]=i;service_ids.add(x["service_id"]);ws[i].writerow(x)
             print("Non-rail routes",len(route_map),"trips",len(trip_map),flush=True)
             if not trip_map:raise ValueError("No non-rail trips in source")
+            # Show validity of BUS services, not the unrelated rail calendar.
+            today=dt.date.today().strftime("%Y%m%d")
+            active_candidates=set();last=[]
+            if "calendar.txt" in names:
+                for x in reader("calendar.txt"):
+                    if x.get("service_id") not in service_ids:continue
+                    end=x.get("end_date","")
+                    if end:last.append(end)
+                    if end>=today:active_candidates.add(x["service_id"])
+            if "calendar_dates.txt" in names:
+                for x in reader("calendar_dates.txt"):
+                    if x.get("service_id") not in service_ids or x.get("exception_type")!="1":continue
+                    day=x.get("date","")
+                    if day:last.append(day)
+                    if day>=today:active_candidates.add(x["service_id"])
+            print("Non-rail services",len(service_ids),"future calendar candidates",len(active_candidates),"last bus service date",max(last,default="unknown"),flush=True)
             r=reader("stop_times.txt");ws=writers("stop_times.txt",r)
             for x in r:
                 i=trip_map.get(x["trip_id"])

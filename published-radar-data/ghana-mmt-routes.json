@@ -1,0 +1,566 @@
+{
+  "source": "https://mmt.gov.gh/operations/",
+  "operator": "Metro Mass Transit Limited",
+  "checked": "2026-12-31",
+  "note": "Oficiální zveřejněný přehled tras. Konkrétní datum provozu ani četnost nejsou potvrzeny. Časy jsou podle zdroje, nikoli rezervace nebo poloha.",
+  "routes": [
+    {
+      "route": 1,
+      "from": "ACCRA",
+      "to": "NKWANTA",
+      "depart": "10:00 AM",
+      "arrive": "5:00 PM",
+      "reverseDepart": "2:00 PM",
+      "reverseArrive": "8:00 PM"
+    },
+    {
+      "route": 2,
+      "from": "AKIM ODA",
+      "to": "KUMASI",
+      "depart": "5:00 AM",
+      "arrive": "10:00 AM",
+      "reverseDepart": "12:30 PM",
+      "reverseArrive": "6:00 PM"
+    },
+    {
+      "route": 3,
+      "from": "AKIM ODA",
+      "to": "ACCRA",
+      "depart": "5:00 AM",
+      "arrive": "9:00 AM",
+      "reverseDepart": "1:00 PM",
+      "reverseArrive": "5:00 PM"
+    },
+    {
+      "route": 4,
+      "from": "ASHAIMAN",
+      "to": "KETA",
+      "depart": "6:00 AM",
+      "arrive": "11.00 AM",
+      "reverseDepart": "1:00 PM",
+      "reverseArrive": "5:00 PM"
+    },
+    {
+      "route": 5,
+      "from": "BOLGA",
+      "to": "WA",
+      "depart": "7:00 AM",
+      "arrive": "3:30 PM",
+      "reverseDepart": "6:30 AM",
+      "reverseArrive": "3:30 PM"
+    },
+    {
+      "route": 6,
+      "from": "BOLGA",
+      "to": "SUNYANI",
+      "depart": "8:00 AM",
+      "arrive": "6:30 PM",
+      "reverseDepart": "7:00 AM",
+      "reverseArrive": "5:30 PM"
+    },
+    {
+      "route": 7,
+      "from": "CAPE COAST",
+      "to": "KUMASI",
+      "depart": "4:00 AM",
+      "arrive": "10:00 PM",
+      "reverseDepart": "6:30 AM",
+      "reverseArrive": "12:30 PM"
+    },
+    {
+      "route": 8,
+      "from": "CAPE COAST",
+      "to": "ACCRA",
+      "depart": "5:30 AM",
+      "arrive": "8:00 AM",
+      "reverseDepart": "7:30 AM",
+      "reverseArrive": "10:00 AM"
+    },
+    {
+      "route": 9,
+      "from": "DORMAA",
+      "to": "KUMASI",
+      "depart": "4.00 AM",
+      "arrive": "9.00 AM",
+      "reverseDepart": "12.30 PM",
+      "reverseArrive": "5.00 PM"
+    },
+    {
+      "route": 10,
+      "from": "HO",
+      "to": "ACCRA",
+      "depart": "6:00 AM",
+      "arrive": "10:30 AM",
+      "reverseDepart": "12:30 PM",
+      "reverseArrive": "5:00 PM"
+    },
+    {
+      "route": 11,
+      "from": "HO",
+      "to": "DAMBAI",
+      "depart": "12:30 PM",
+      "arrive": "6:30 PM",
+      "reverseDepart": "12:30 PM",
+      "reverseArrive": "6:00 PM"
+    },
+    {
+      "route": 12,
+      "from": "HO",
+      "to": "NKWANTA",
+      "depart": "12:30 PM",
+      "arrive": "6:30 PM",
+      "reverseDepart": "12:30 PM",
+      "reverseArrive": "8:30 PM"
+    },
+    {
+      "route": 13,
+      "from": "HO",
+      "to": "ADIDOME JUAPONG",
+      "depart": "6:45 AM",
+      "arrive": "10:45 AM",
+      "reverseDepart": "12:30 PM",
+      "reverseArrive": "4:00 PM"
+    },
+    {
+      "route": 14,
+      "from": "HO",
+      "to": "KUMASI",
+      "depart": "7:00 AM",
+      "arrive": "4:00 PM",
+      "reverseDepart": "7:00 AM",
+      "reverseArrive": "4:00 PM"
+    },
+    {
+      "route": 15,
+      "from": "HO",
+      "to": "DODO AMANFROM",
+      "depart": "1:30 PM",
+      "arrive": "7:30 PM",
+      "reverseDepart": "7:00 AM",
+      "reverseArrive": "3:30 PM"
+    },
+    {
+      "route": 16,
+      "from": "KANESHIE",
+      "to": "DIASO",
+      "depart": "8:00 AM",
+      "arrive": "6:00 PM",
+      "reverseDepart": "4:00 AM",
+      "reverseArrive": "2:00 PM"
+    },
+    {
+      "route": 17,
+      "from": "KIMBU",
+      "to": "ASHAIMAN",
+      "depart": "6:00 AM",
+      "arrive": "45mins- 1hr",
+      "reverseDepart": "9:00 AM",
+      "reverseArrive": "45 - 1hr"
+    },
+    {
+      "route": 18,
+      "from": "KOFORIDUA",
+      "to": "ASUOM",
+      "depart": "2:00 PM",
+      "arrive": "3.30 PM",
+      "reverseDepart": "4:00 AM",
+      "reverseArrive": "6.30 AM"
+    },
+    {
+      "route": 19,
+      "from": "KOFORIDUA",
+      "to": "ACCRA",
+      "depart": "5:00 AM",
+      "arrive": "8:00 AM",
+      "reverseDepart": "12:00 PM",
+      "reverseArrive": "3:00 PM"
+    },
+    {
+      "route": 20,
+      "from": "KOFORIDUA",
+      "to": "KUMASI",
+      "depart": "5:00 AM",
+      "arrive": "9:00 AM",
+      "reverseDepart": "12:00 PM",
+      "reverseArrive": "4:00 PM"
+    },
+    {
+      "route": 21,
+      "from": "KOFORIDUA",
+      "to": "AFLAO",
+      "depart": "5:00 AM",
+      "arrive": "12:00 PM",
+      "reverseDepart": "2:00 PM",
+      "reverseArrive": "9:00 PM"
+    },
+    {
+      "route": 22,
+      "from": "KOFORIDUA",
+      "to": "ASESEWA",
+      "depart": "6:00 AM",
+      "arrive": "7.30 AM",
+      "reverseDepart": "1:00 PM",
+      "reverseArrive": "2.30 PM"
+    },
+    {
+      "route": 23,
+      "from": "KUMASI",
+      "to": "NSAWORA",
+      "depart": "2:00 PM",
+      "arrive": "7:00 PM",
+      "reverseDepart": "4:00 AM",
+      "reverseArrive": "12:00 PM"
+    },
+    {
+      "route": 24,
+      "from": "KUMASI",
+      "to": "DADIESOABA",
+      "depart": "2:00 PM",
+      "arrive": "6:00 PM",
+      "reverseDepart": "6:00 AM",
+      "reverseArrive": "11:00 AM"
+    },
+    {
+      "route": 25,
+      "from": "KUMASI",
+      "to": "WIAWSO",
+      "depart": "6:00 AM",
+      "arrive": "10:00 AM",
+      "reverseDepart": "12:00 PM",
+      "reverseArrive": "4:00 PM"
+    },
+    {
+      "route": 26,
+      "from": "KUMASI",
+      "to": "DUNKWA",
+      "depart": "6:00 AM",
+      "arrive": "9:00 AM",
+      "reverseDepart": "10:00 AM",
+      "reverseArrive": "3:00 PM"
+    },
+    {
+      "route": 27,
+      "from": "KUMASI",
+      "to": "HOHOE",
+      "depart": "7:00 AM",
+      "arrive": "5:00 PM",
+      "reverseDepart": "10:00 PM",
+      "reverseArrive": "9:00 PM"
+    },
+    {
+      "route": 28,
+      "from": "KUMASI",
+      "to": "YEJI",
+      "depart": "9:00 AM",
+      "arrive": "3:00 PM",
+      "reverseDepart": "10:00 PM",
+      "reverseArrive": "5:00 AM"
+    },
+    {
+      "route": 29,
+      "from": "KUMASI",
+      "to": "WA",
+      "depart": "",
+      "arrive": "",
+      "reverseDepart": "",
+      "reverseArrive": ""
+    },
+    {
+      "route": 30,
+      "from": "LIBERTY",
+      "to": "BEGORO",
+      "depart": "2:00 PM",
+      "arrive": "6:30 PM",
+      "reverseDepart": "3:00 AM",
+      "reverseArrive": "6:00 AM"
+    },
+    {
+      "route": 31,
+      "from": "LIBERTY",
+      "to": "BOMSO",
+      "depart": "2:00 PM",
+      "arrive": "7:00 PM",
+      "reverseDepart": "2:00 AM",
+      "reverseArrive": "6:00 AM"
+    },
+    {
+      "route": 32,
+      "from": "MANKESSIM",
+      "to": "KUMASI",
+      "depart": "8:00 AM",
+      "arrive": "2:00 PM",
+      "reverseDepart": "6:30 AM",
+      "reverseArrive": "12:30 PM"
+    },
+    {
+      "route": 33,
+      "from": "NEW ABIREM",
+      "to": "ACCRA",
+      "depart": "4:00 AM",
+      "arrive": "9:00 AM",
+      "reverseDepart": "1:00 PM",
+      "reverseArrive": "6:00 PM"
+    },
+    {
+      "route": 34,
+      "from": "NKAWKAW",
+      "to": "DONKORKROM",
+      "depart": "1:00 PM",
+      "arrive": "6:00 AM",
+      "reverseDepart": "4:00 AM",
+      "reverseArrive": "11:00 AM"
+    },
+    {
+      "route": 35,
+      "from": "NTRONANG",
+      "to": "ACCRA",
+      "depart": "3:00 AM",
+      "arrive": "10:00 AM",
+      "reverseDepart": "1:00 PM",
+      "reverseArrive": "8:00 PM"
+    },
+    {
+      "route": 36,
+      "from": "OPERA",
+      "to": "DAMBAI",
+      "depart": "7:00 AM",
+      "arrive": "2:00 PM",
+      "reverseDepart": "4:00 PM",
+      "reverseArrive": "5:00 AM"
+    },
+    {
+      "route": 37,
+      "from": "OPERA",
+      "to": "CHINDIRI",
+      "depart": "8:00 AM",
+      "arrive": "6:00 AM",
+      "reverseDepart": "2:00 AM",
+      "reverseArrive": "5:00 PM"
+    },
+    {
+      "route": 38,
+      "from": "OPERA",
+      "to": "KETEKRACHI",
+      "depart": "8:30 AM",
+      "arrive": "7:00 PM",
+      "reverseDepart": "2:00 AM",
+      "reverseArrive": "5:00 PM"
+    },
+    {
+      "route": 39,
+      "from": "PEPEASE",
+      "to": "ACCRA",
+      "depart": "4:00 AM",
+      "arrive": "9:00 AM",
+      "reverseDepart": "1:00 PM",
+      "reverseArrive": "5:00 PM"
+    },
+    {
+      "route": 40,
+      "from": "SUNYANI",
+      "to": "DERMA",
+      "depart": "4.30 PM",
+      "arrive": "7.00 PM",
+      "reverseDepart": "6.30 AM",
+      "reverseArrive": "9.00 AM"
+    },
+    {
+      "route": 41,
+      "from": "SUNYANI",
+      "to": "TAMALE",
+      "depart": "5.30 AM",
+      "arrive": "11.00 AM",
+      "reverseDepart": "12.00 PM",
+      "reverseArrive": "6.00 PM"
+    },
+    {
+      "route": 42,
+      "from": "SUNYANI",
+      "to": "HAMILE",
+      "depart": "7.00 AM",
+      "arrive": "6.00 PM",
+      "reverseDepart": "2.00 AM",
+      "reverseArrive": "4.30 PM"
+    },
+    {
+      "route": 43,
+      "from": "SUNYANI",
+      "to": "KUMASI",
+      "depart": "7.00 AM-TILL 5.00 PM",
+      "arrive": "9.00 AM-TILL 7.00 PM",
+      "reverseDepart": "5.00 AM - TILL 5.00 PM",
+      "reverseArrive": "8.00AM - TILL 8.00 PM"
+    },
+    {
+      "route": 44,
+      "from": "SWEDRU",
+      "to": "ACCRA",
+      "depart": "4:00 AM",
+      "arrive": "6:00 AM",
+      "reverseDepart": "8:30 AM",
+      "reverseArrive": "10:30 AM"
+    },
+    {
+      "route": 45,
+      "from": "SWEDRU",
+      "to": "KUMASI(via Fosu)",
+      "depart": "6:00 AM",
+      "arrive": "1:00 PM",
+      "reverseDepart": "8:30 AM",
+      "reverseArrive": "3:00 PM"
+    },
+    {
+      "route": 46,
+      "from": "SWEDRU",
+      "to": "KUMASI (via ASAMAN)",
+      "depart": "4:30 AM",
+      "arrive": "11:00 AM",
+      "reverseDepart": "2:00 PM",
+      "reverseArrive": "08:30 PM"
+    },
+    {
+      "route": 47,
+      "from": "TAKORADI",
+      "to": "BOLGA",
+      "depart": "10:00 PM",
+      "arrive": "4:00 PM",
+      "reverseDepart": "8:00 AM",
+      "reverseArrive": ""
+    },
+    {
+      "route": 48,
+      "from": "TAKORADI",
+      "to": "JUABOSO",
+      "depart": "8:00 PM",
+      "arrive": "6:00 PM",
+      "reverseDepart": "7:30 AM",
+      "reverseArrive": "4:30 PM"
+    },
+    {
+      "route": 49,
+      "from": "TAMALE",
+      "to": "TATALE",
+      "depart": "1:00 PM",
+      "arrive": "4:00 PM",
+      "reverseDepart": "5:00 AM",
+      "reverseArrive": "9:00 AM"
+    },
+    {
+      "route": 50,
+      "from": "TAMALE",
+      "to": "DAMONGO",
+      "depart": "12:00 PM",
+      "arrive": "3:00 PM",
+      "reverseDepart": "5:00 AM",
+      "reverseArrive": "8:00 AM"
+    },
+    {
+      "route": 51,
+      "from": "TAMALE",
+      "to": "BUNKPURUGU",
+      "depart": "2:00 PM",
+      "arrive": "8:00 PM",
+      "reverseDepart": "3:00 AM",
+      "reverseArrive": "9:00 AM"
+    },
+    {
+      "route": 52,
+      "from": "TAMALE",
+      "to": "KPANDAI",
+      "depart": "3:00 PM",
+      "arrive": "7:00 PM",
+      "reverseDepart": "2:30 AM",
+      "reverseArrive": "6:30 AM"
+    },
+    {
+      "route": 53,
+      "from": "TAMALE",
+      "to": "MAKANGO",
+      "depart": "6:00 AM",
+      "arrive": "10:00 AM",
+      "reverseDepart": "11:00 AM",
+      "reverseArrive": "3:00 PM"
+    },
+    {
+      "route": 54,
+      "from": "TAMALE",
+      "to": "KUMASI",
+      "depart": "9:00 AM",
+      "arrive": "4:00 PM",
+      "reverseDepart": "9:00 AM",
+      "reverseArrive": "4:00 PM"
+    },
+    {
+      "route": 55,
+      "from": "TARKWA",
+      "to": "KUMASI",
+      "depart": "6:30 AM",
+      "arrive": "12:30 PM",
+      "reverseDepart": "7:30 AM",
+      "reverseArrive": "1:30 PM"
+    },
+    {
+      "route": 56,
+      "from": "TWIFO-HEMANG",
+      "to": "ACCRA",
+      "depart": "11:00 PM",
+      "arrive": "4:00 AM",
+      "reverseDepart": "12:00 PM",
+      "reverseArrive": "5:00 PM"
+    },
+    {
+      "route": 57,
+      "from": "TWIFO-PRASO",
+      "to": "ACCRA",
+      "depart": "11:00 PM",
+      "arrive": "4:00 AM",
+      "reverseDepart": "10:00 AM",
+      "reverseArrive": "3:00 PM"
+    },
+    {
+      "route": 58,
+      "from": "WA",
+      "to": "BOLGA",
+      "depart": "6:30 AM",
+      "arrive": "3:00 PM",
+      "reverseDepart": "6 :30 AM",
+      "reverseArrive": "3:00 PM"
+    },
+    {
+      "route": 59,
+      "from": "WA",
+      "to": "FUNSI/KUNDUGU",
+      "depart": "3:00 PM",
+      "arrive": "7:30 PM",
+      "reverseDepart": "4:00 AM",
+      "reverseArrive": "8:30 AM"
+    },
+    {
+      "route": 60,
+      "from": "WA",
+      "to": "TAMALE",
+      "depart": "6:30 AM",
+      "arrive": "12:30 PM",
+      "reverseDepart": "6:30 AM",
+      "reverseArrive": "12:30 PM"
+    },
+    {
+      "route": 61,
+      "from": "WA",
+      "to": "KUMASI",
+      "depart": "7:30 AM",
+      "arrive": "4:30 PM",
+      "reverseDepart": "7:30 AM",
+      "reverseArrive": "4:30 PM"
+    },
+    {
+      "route": 62,
+      "from": "WINNEBA",
+      "to": "ACCRA",
+      "depart": "5:00 AM",
+      "arrive": "7:00 AM",
+      "reverseDepart": "10:00 AM",
+      "reverseArrive": "11:30 AM"
+    }
+  ]
+}

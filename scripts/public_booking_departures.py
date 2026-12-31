@@ -85,6 +85,11 @@ def main():
     catalog=json.loads((ROOT/'catalog.json').read_text())
     output=ROOT/'rows.json'
     old=json.loads(output.read_text()) if output.exists() else {'rows':[]}
+    blocked=old.get('blocked_until','')
+    now_utc=dt.datetime.now(dt.timezone.utc)
+    if blocked and blocked>now_utc.isoformat():
+        print('Provider cooldown until',blocked);return
+    blocked=''
     rp=urllib.robotparser.RobotFileParser('https://'+HOST+'/robots.txt')
     try:rp.parse(fetch(rp.url,500000).splitlines())
     except urllib.error.HTTPError as e:
@@ -121,7 +126,10 @@ def main():
         except urllib.error.HTTPError as e:
             checks[url]={'checked':attempt,'status':'http-error','http':e.code,'count':0}
             print(url,e,flush=True)
-            if e.code in (401,403,429):break
+            if e.code in (401,403,429):
+                blocked=(dt.datetime.now(dt.timezone.utc)+dt.timedelta(hours=24)).isoformat()
+                print('Provider blocks requests; pausing this host for 24 hours',flush=True)
+                break
         except Exception as e:
             checks[url]={'checked':attempt,'status':'source-error','count':0}
             print(url,str(e)[:160],flush=True)
@@ -132,8 +140,8 @@ def main():
     retained=[r for r in old.get('rows',[]) if r.get('manualOnly') or (r.get('a'),r.get('b'),r.get('date')) not in refreshed]
     merged=list({key(r):r for r in retained+fresh if lo<=r.get('date','')<=hi}.values())
     now=dt.datetime.now(dt.timezone.utc).isoformat()
-    if fresh or len(merged)!=len(old.get('rows',[])) or checks!=old.get('checks',{}):
+    if fresh or len(merged)!=len(old.get('rows',[])) or checks!=old.get('checks',{}) or blocked!=old.get('blocked_until',''):
         updated=now if fresh else old.get('updated',now)
-        tmp=output.with_suffix('.tmp');tmp.write_text(json.dumps({'updated':updated,'checked':now,'checks':checks,'rows':merged},ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(output)
+        tmp=output.with_suffix('.tmp');tmp.write_text(json.dumps({'updated':updated,'checked':now,'checks':checks,'blocked_until':blocked,'rows':merged},ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(output)
     print('Fresh:',len(fresh),'Retained:',len(merged))
 if __name__=='__main__':main()
