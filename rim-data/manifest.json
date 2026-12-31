@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-31T04:08:42.023271+00:00",
+  "generated": "2026-12-31T14:37:58.571778+00:00",
   "sources": [
     {
       "id": "rome",
@@ -7,7 +7,7 @@
       "source": "https://romamobilita.it/sistemi-e-tecnologie/open-data/",
       "license": "CC BY 3.0; pouze pro podporu cestování",
       "status": "error",
-      "error": "compressed result exceeds 12 MB"
+      "error": "HTTP Error 477: "
     }
   ]
 }
