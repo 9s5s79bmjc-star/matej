@@ -283,6 +283,14 @@ SOURCES = [
     "bologna"
   ],
   [
+    "city-pisa-regional",
+    "Autolinee Toscane – regionální otevřená data (výřez Pisa; Regione Toscana)",
+    "https://regionetoscana.smartregion.toscana.it/mobility/artifacts/gtfs",
+    "https://www.transit.land/data/feeds/f-s-lineeregionali",
+    "Regione Toscana OpenData – https://dati.toscana.it/",
+    "pisa"
+  ],
+  [
     "city-pisa-urban",
     "Autolinee Toscane – Pisa Urbano",
     "https://dati.toscana.it/dataset/8bb8f8fe-fe7d-41d0-90dc-49f2456180d1/resource/e12be15e-5cd2-48d7-84c7-dcfa2976103c/download/44-urbanopisa.gtfs",
@@ -331,6 +339,7 @@ def task(row):
     # The French NAP download path redirects to the current resource; use the established beta host as fallback.
     candidates=[url]
     if fid=='city-delfi-rail':candidates.append('https://files.mobilitydatabase.org/mdb-768/latest.zip')
+    if fid=='city-pisa-regional':candidates.append('https://files.mobilitydatabase.org/mdb-3563/latest.zip')
     if fid=='city-pisa-urban':candidates.append('https://files.mobilitydatabase.org/tld-6970/latest.zip')
     if fid=='city-pisa-extra':candidates.append('https://files.mobilitydatabase.org/tld-6967/latest.zip')
     if 'transport.data.gouv.fr/resources/' in url:candidates.append(url.replace('transport.data.gouv.fr','transport.beta.gouv.fr'))

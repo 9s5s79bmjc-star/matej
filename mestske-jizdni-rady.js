@@ -38,14 +38,16 @@ async function get(name){
   const city=window.CITY.key,cityDate=clock('Europe/Rome').d;
   // STA republishes the same Bologna/Brenner regional services already provided by Trenitalia. Keep it as a fallback on days with no primary rail coverage.
   const primaryRailAvailable=(national.feeds||[]).some(f=>['it-trenitalia','mdb-3718'].includes(f.id)&&f.status==='ok'&&f.active_dates?.includes(cityDate));
-  const feeds=(supp.feeds||[]).filter(f=>f.city===city&&!(f.id==='city-sta-rail'&&primaryRailAvailable));
+  const regionalPisa=(supp.feeds||[]).find(f=>f.id==='city-pisa-regional'&&f.status==='ok'&&f.active_dates?.includes(cityDate));
+  const feeds=(supp.feeds||[]).filter(f=>f.city===city&&!(f.id==='city-sta-rail'&&primaryRailAvailable)&&!(regionalPisa&&['city-pisa-urban','city-pisa-extra'].includes(f.id)));
+
   // Do not display the standard Nightjet seed alongside a fresh dated feed: coupled train portions share the same physical train through Bologna.
   const cityToday=clock('Europe/Rome').d;
   if(city==='bologna'&&!feeds.some(f=>['city-oebb','city-delfi-rail'].includes(f.id)&&f.status==='ok'&&f.active_dates?.includes(cityToday)))feeds.push({id:'city-nightjet-seed',name:'ÖBB Nightjet · standardní JŘ (TrainVenture, CC BY 4.0; kontrolní výřez)',provider:'ÖBB Nightjet',status:'ok',bounds:[41.9,11.3,48.3,16.5],bytes:4000,active_through:'2027-01-03'});
   if(city==='monaco'&&!feeds.some(f=>f.id==='city-sncf'&&f.status==='ok'))feeds.push({id:'city-sncf-cache',name:'SNCF Voyageurs (francouzský import)',provider:'SNCF',status:'ok',bounds:[43.5,6.8,44.1,8.2],bytes:1782355,active_through:'2027-06-25'});
   const el=document.getElementById('coverage');if(el)el.textContent=feeds.filter(f=>f.status==='ok').length+' doplňkových zdrojů · '+(feeds.some(f=>f.status!=='ok')?'další zdroje čekají / nedostupné':'úplnost není zaručena');
   // Prefer official fresh regional feeds over corresponding mirrors.
-  const replace=new Set();for(const f of feeds)if(f.status==='ok'){if(f.id==='city-pisa-urban')replace.add('tld-6970');if(f.id==='city-pisa-extra')replace.add('tld-6967')}
+  const replace=new Set();for(const f of feeds)if(f.status==='ok'&&f.active_dates?.includes(cityDate)){if(['city-pisa-urban','city-pisa-regional'].includes(f.id))replace.add('tld-6970');if(['city-pisa-extra','city-pisa-regional'].includes(f.id))replace.add('tld-6967')}
   return {...national,updated:national.updated+'|'+supp.updated,feeds:[...feeds,...national.feeds.filter(f=>!replace.has(f.id))]};
  }
  const folder=name.startsWith('city-')?'mestske-data':'italie-data';
@@ -68,13 +70,19 @@ async function load(force=false){
  // Disable only known mirrored feeds when the primary dataset has exactly the same timetable dimensions and extent.
  const mirror={'mdb-2666':'it-atm','mdb-895':'it-arst','mdb-2373':'it-palermo','mdb-2008':'it-aspo','mdb-855':'it-trenord','mdb-1294':'it-roma','mdb-3718':'it-trenitalia','mdb-3719':'it-italo','mdb-1047':'it-sard-mare','mdb-3779':'it-messina','mdb-3791':'it-catania','tld-47':'mdb-893','mdb-3740':'mdb-893'};
  wanted=candidate.filter(f=>{let p=candidate.find(x=>x.id===mirror[f.id]);return !p||p.trips!==f.trips||p.routes!==f.routes||p.stops!==f.stops||JSON.stringify(p.bounds)!==JSON.stringify(f.bounds)});
+ // The compact official Pisa subset covers every trip touching its extraction box.
+ // Keep the full regional mirror when panning outside the box or when local coverage is older.
+ if(window.CITY.key==='pisa'&&b.getSouth()>=43.15&&b.getWest()>=10.15&&b.getNorth()<=44.0&&b.getEast()<=11.1){
+  const local=wanted.find(f=>f.id==='city-pisa-regional'&&f.active_dates?.includes(clock('Europe/Rome').d)),full=wanted.find(f=>f.id==='mdb-3563');
+  if(local&&full&&!failed.has(local.id)&&local.active_through>=full.active_through)wanted=wanted.filter(f=>f!==full);
+ }
  const ids=new Set(wanted.map(f=>f.id));
  for(const k of cache.keys())if(!ids.has(k))cache.delete(k);
  requestPaint();pump();
 }
 function pump(){
  while(pending.size<4){const f=wanted.find(f=>!cache.has(f.id)&&!pending.has(f.id)&&(!failed.has(f.id)||Date.now()-failed.get(f.id)>180000));if(!f)break;
- const version=index.updated;pending.add(f.id);get(f.id+'.json').then(d=>{if(index.updated===version&&wanted.some(x=>x.id===f.id)&&d.dates&&d.departures&&d.stops&&d.patterns&&d.routes){if(f.id==='city-cam')for(const r of d.routes)if(r[0]==='BB')r[2]='ferry';cache.set(f.id,d);}failed.delete(f.id)}).catch(()=>failed.set(f.id,Date.now())).finally(()=>{pending.delete(f.id);requestPaint();pump()})}
+ const version=index.updated;pending.add(f.id);get(f.id+'.json').then(d=>{if(index.updated===version&&wanted.some(x=>x.id===f.id)&&d.dates&&d.departures&&d.stops&&d.patterns&&d.routes){if(f.id==='city-cam')for(const r of d.routes)if(r[0]==='BB')r[2]='ferry';cache.set(f.id,d);}failed.delete(f.id)}).catch(()=>{failed.set(f.id,Date.now());if(f.id==='city-pisa-regional')queueMicrotask(()=>load())}).finally(()=>{pending.delete(f.id);requestPaint();pump()})}
 }
 // Backward compatible with old short numeric masks and long hexadecimal calendar masks.
 const calendarMasks=new Map();
