@@ -85,6 +85,8 @@ def main():
     except Exception as e:print('robots unavailable:',e);return
     # Visit newly registered routes first, then the least recently attempted routes.
     # Keep the existing per-run request bound; record failed attempts so one bad route cannot starve the rest.
+    # Other operators' hand-verified snapshots expire naturally. This importer is for Busbud only.
+    catalog=[x for x in catalog if not x.get('manualOnly') and urllib.parse.urlsplit(x.get('url','')).hostname==HOST]
     core=[x for x in catalog if x['area'] in ('coach','uk','pl')]
     extra=[x for x in catalog if x['area'] not in ('coach','uk','pl')]
     checks=dict(old.get('checks',{}))
@@ -119,7 +121,7 @@ def main():
     lo=(TODAY-dt.timedelta(days=2)).isoformat();hi=(TODAY+dt.timedelta(days=8)).isoformat()
     key=lambda r:tuple(r.get(k,'') for k in ('a','b','date','operator','dep','arr','from','to'))
     refreshed={(r['a'],r['b'],r['date']) for r in fresh}
-    retained=[r for r in old.get('rows',[]) if (r.get('a'),r.get('b'),r.get('date')) not in refreshed]
+    retained=[r for r in old.get('rows',[]) if r.get('manualOnly') or (r.get('a'),r.get('b'),r.get('date')) not in refreshed]
     merged=list({key(r):r for r in retained+fresh if lo<=r.get('date','')<=hi}.values())
     now=dt.datetime.now(dt.timezone.utc).isoformat()
     if fresh or len(merged)!=len(old.get('rows',[])) or checks!=old.get('checks',{}):
