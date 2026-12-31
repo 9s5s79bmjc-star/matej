@@ -3426,5 +3426,79 @@
     "provider": "12Go",
     "manualOnly": true,
     "evidence": "dated-schedule"
+  },
+  {
+    "url": "https://www.busbud.com/en-ca/bus-agadir-marrakesh/r/ev3jj9-evd7cy",
+    "area": "ma",
+    "a": "ev3jj9",
+    "b": "evd7cy",
+    "countries": [
+      "MA"
+    ],
+    "tz": "Africa/Casablanca",
+    "arrivalTz": "Africa/Casablanca",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.rome2rio.com/Bus/Gda%C5%84sk/Warsaw",
+    "area": "pl",
+    "a": "u3tjw3",
+    "b": "u3qcnh",
+    "countries": [
+      "PL"
+    ],
+    "tz": "Europe/Warsaw",
+    "arrivalTz": "Europe/Warsaw",
+    "added": "2026-12-31",
+    "provider": "Rome2Rio / FlixBus",
+    "manualOnly": true,
+    "evidence": "dated-schedule",
+    "bookingUrl": "https://www.flixbus.com/"
+  },
+  {
+    "url": "https://www.rome2rio.com/Bus/Tirana/Sarand%C3%AB",
+    "area": "al",
+    "a": "srq54g",
+    "b": "srn4z8",
+    "countries": [
+      "AL"
+    ],
+    "tz": "Europe/Tirane",
+    "arrivalTz": "Europe/Tirane",
+    "added": "2026-12-31",
+    "provider": "Rome2Rio",
+    "manualOnly": true,
+    "evidence": "dated-schedule",
+    "bookingUrl": "https://travel.gjirafa.com/en/bus-companies/tisa-travel"
+  },
+  {
+    "url": "https://12go.asia/en/bus/bangkok/chiang-mai-bus-terminal-3",
+    "area": "th",
+    "a": "w4rqpz",
+    "b": "w5q6us",
+    "countries": [
+      "TH"
+    ],
+    "tz": "Asia/Bangkok",
+    "arrivalTz": "Asia/Bangkok",
+    "added": "2026-12-31",
+    "provider": "12Go",
+    "manualOnly": true,
+    "evidence": "dated-schedule"
+  },
+  {
+    "url": "https://12go.asia/en/bus/vientiane/luang-namtha",
+    "area": "la",
+    "a": "w70yx0",
+    "b": "w78p5m",
+    "countries": [
+      "LA"
+    ],
+    "tz": "Asia/Vientiane",
+    "arrivalTz": "Asia/Vientiane",
+    "added": "2026-12-31",
+    "provider": "12Go",
+    "manualOnly": true,
+    "evidence": "dated-schedule"
   }
 ]
