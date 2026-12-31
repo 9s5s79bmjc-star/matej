@@ -3,6 +3,8 @@ import csv, io, json, os, sys, zipfile, urllib.request, collections, datetime as
 from pathlib import Path
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from gtfs_calendar_audit import calendar_audit,NoCurrentTrips
 
 FEEDS = [
 ("Auckland Transport","https://gtfs.at.govt.nz/gtfs.zip","https://at.govt.nz/"),
@@ -73,8 +75,9 @@ def load(feed):
     routes={}
     for r in rows("routes.txt"):
         routes[r["route_id"]]=[mode(r.get("route_type")), agency.get(r.get("agency_id",""),next(iter(agency.values()),name)),r.get("route_short_name") or r.get("route_long_name") or r["route_id"]]
+    calendar=calendar_audit(rows,set(routes),TODAY)
     trips={t["trip_id"]:t for t in rows("trips.txt") if service.get(t["service_id"]) and t["route_id"] in routes}
-    if not trips: raise ValueError("no valid services for current dates")
+    if not trips: raise NoCurrentTrips("no valid services for current dates",calendar)
     seq=collections.defaultdict(list)
     for s in rows("stop_times.txt"):
         tid=s["trip_id"]; sid=s["stop_id"]
@@ -113,9 +116,9 @@ def load(feed):
                     lo=slot*STEP-3600; hi=(slot+1)*STEP+5400
                     if start+shift>hi or end+shift<lo: continue
                     out[(wd,slot)].append([tid+":"+str(off)+":"+date.isoformat(),*r,t.get("trip_headsign") or stops[ss[-1][1]][0],[[sid,a+shift,d+shift] for _,sid,a,d in ss]])
-    if not out: raise ValueError("no timed trips in output windows")
+    if not out: raise NoCurrentTrips("no timed trips in output windows",calendar)
     print(name, "trips by window",sum(map(len,out.values())),flush=True)
-    return stops,out
+    return stops,out,calendar
 
 def main():
     dst=Path(sys.argv[1] if len(sys.argv)>1 else "novy-zeland/data")
@@ -127,9 +130,9 @@ def main():
         futures=[ex.submit(load,f) for f in FEEDS]
         for (name,url,web),future in zip(FEEDS,futures):
             try:
-                stops,windows=future.result()
+                stops,windows,calendar=future.result()
                 idx=len(statuses)
-                statuses.append({"name":name,"url":url,"website":web,"ok":True})
+                statuses.append({"name":name,"url":url,"website":web,"ok":True,"source_calendar":calendar})
                 for w,raw in windows.items():
                     target=combined[w]; si={}
                     for row in raw:
@@ -141,7 +144,7 @@ def main():
                         target["trips"].append([str(idx)+":"+row[0],*row[1:-1],idx,ss])
             except Exception as e:
                 print(name,type(e).__name__,str(e)[:150],flush=True)
-                statuses.append({"name":name,"url":url,"website":web,"ok":False})
+                statuses.append({"name":name,"url":url,"website":web,"ok":False,"error":str(e)[:150],**({"source_calendar":e.calendar} if isinstance(e,NoCurrentTrips) else {})})
     if not any(s["ok"] for s in statuses): raise SystemExit("No usable source; retaining previous snapshots")
     manifest={"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":statuses,"days":[d.isoformat() for d in DATES[1:]],"windowHours":4}
     keep=set()

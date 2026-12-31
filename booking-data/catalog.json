@@ -3347,5 +3347,84 @@
     "tz": "America/La_Paz",
     "arrivalTz": "America/Lima",
     "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.busbud.com/en-ie/bus-durban-cape-town/r/kdwn4h-k3vngp",
+    "area": "za",
+    "a": "kdwn4h",
+    "b": "k3vngp",
+    "countries": [
+      "ZA"
+    ],
+    "tz": "Africa/Johannesburg",
+    "arrivalTz": "Africa/Johannesburg",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.busbud.com/en-za/bus-pretoria-bloemfontein/r/kekjd2-kdfdkd",
+    "area": "za",
+    "a": "kekjd2",
+    "b": "kdfdkd",
+    "countries": [
+      "ZA"
+    ],
+    "tz": "Africa/Johannesburg",
+    "arrivalTz": "Africa/Johannesburg",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-brisbane-gold-coast/r/r7hgdp-r7j0de",
+    "area": "au",
+    "a": "r7hgdp",
+    "b": "r7j0de",
+    "countries": [
+      "AU"
+    ],
+    "tz": "Australia/Brisbane",
+    "arrivalTz": "Australia/Brisbane",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.busbud.com/en/bus-brisbane-sydney/r/r7hgdp-r3gx2f",
+    "area": "au",
+    "a": "r7hgdp",
+    "b": "r3gx2f",
+    "countries": [
+      "AU"
+    ],
+    "tz": "Australia/Brisbane",
+    "arrivalTz": "Australia/Sydney",
+    "added": "2026-12-31"
+  },
+  {
+    "url": "https://www.rome2rio.com/Bus/Auckland/Wellington-Central-Station-New-Zealand",
+    "area": "nz",
+    "a": "rckq2g",
+    "b": "rbsm1j",
+    "countries": [
+      "NZ"
+    ],
+    "tz": "Pacific/Auckland",
+    "arrivalTz": "Pacific/Auckland",
+    "added": "2026-12-31",
+    "provider": "Rome2Rio / InterCity",
+    "manualOnly": true,
+    "evidence": "dated-schedule",
+    "bookingUrl": "https://www.intercity.co.nz/north-island-buses/bus-auckland-to-wellington"
+  },
+  {
+    "url": "https://12go.asia/en/bus/osaka-umeda/tokyo",
+    "area": "jp",
+    "a": "xn0m7m",
+    "b": "xn76ut",
+    "countries": [
+      "JP"
+    ],
+    "tz": "Asia/Tokyo",
+    "arrivalTz": "Asia/Tokyo",
+    "added": "2026-12-31",
+    "provider": "12Go",
+    "manualOnly": true,
+    "evidence": "dated-schedule"
   }
 ]

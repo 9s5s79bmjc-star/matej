@@ -6,6 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
 import hashlib, re
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
+from gtfs_calendar_audit import calendar_audit,combine_audits,NoCurrentTrips
 DAY=86400
 STEP=4*3600
 UTC=dt.timezone.utc
@@ -16,10 +18,10 @@ WINDOWS=[(d,s,int(dt.datetime.combine(d,dt.time(),UTC).timestamp())+s*STEP) for 
 WD="monday tuesday wednesday thursday friday saturday sunday".split()
 FEEDS=[
 ("qld-seq","Queensland – South East","https://gtfsrt.api.translink.com.au/GTFS/SEQ_GTFS.zip","https://translink.com.au/about-translink/open-data","Australia/Brisbane"),
-("sa-adelaide","Adelaide Metro","https://gtfs.adelaidemetro.com.au/static/latest/google_transit.zip","https://gtfs.adelaidemetro.com.au/","Australia/Adelaide"),
+("sa-adelaide","Adelaide Metro","https://gtfs.adelaidemetro.com.au/v1/static/latest/google_transit.zip","https://gtfs.adelaidemetro.com.au/","Australia/Adelaide"),
 ("wa-pta","PTA Western Australia","https://www.transperth.wa.gov.au/TimetablePDFs/GoogleTransit/Production/google_transit.zip","https://www.transperth.wa.gov.au/About/Spatial-Data-Access","Australia/Perth"),
 ("tas","Transport Tasmania","https://www.transport.tas.gov.au/__data/assets/file/0011/557615/tas_gtfs.zip","https://www.transport.tas.gov.au/public_transport/gtfs-data","Australia/Hobart"),
-("act-bus","Transport Canberra – bus and light rail","https://transport.api.act.gov.au/gtfs/data/gtfs/v2/gtfs.zip","https://www.transport.act.gov.au/","Australia/Sydney"),
+("act-bus","Transport Canberra – bus and light rail","https://transport.api.act.gov.au/gtfs/data/gtfs/v2/google_transit.zip","https://www.transport.act.gov.au/","Australia/Sydney"),
 ("nt-darwin","Darwin","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-darwin.zip?v=0.39.1","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
 ("nt-alice","Alice Springs","https://dli.nt.gov.au/data-feeds/bus-gtfs/google-transit-alice.zip?v=0.14.1","https://dli.nt.gov.au/data/bus-timetable-data-and-geographic-information","Australia/Darwin"),
 ("vic","Transport Victoria","https://opendata.transport.vic.gov.au/dataset/3f4e292e-7f8a-4ffe-831f-1953be0fe448/resource/8af7737c-5c9e-4022-aa98-911aa04370a7/download/gtfs.zip","https://opendata.transport.vic.gov.au/dataset/gtfs-schedule","Australia/Melbourne"),
@@ -98,7 +100,7 @@ def mode(t):
     if t==4 or 1000<=t<1200:return "ferry"
     if t==3 or 200<=t<300 or 700<=t<900:return "bus"
     return "other"
-def parse(z,feed,sub,output):
+def parse(z,feed,sub,output,calendar_reports):
     code,name,url,website,default_tz=feed
     files={f.filename.rsplit("/",1)[-1]: f for f in z.infolist() if not f.is_dir()}
     if not {"stops.txt","trips.txt","routes.txt","stop_times.txt"}<=files.keys():return 0
@@ -128,6 +130,7 @@ def parse(z,feed,sub,output):
         try:ZoneInfo(tz)
         except Exception:tz=default_tz
         routes[r["route_id"]]=[mode(r.get("route_type")),op,r.get("route_short_name") or r.get("route_long_name") or r["route_id"],tz]
+    calendar_reports.append(calendar_audit(rows,set(routes),NOW.astimezone(ZoneInfo(default_tz)).date()))
     stops={}
     for s in rows("stops.txt"):
         try:
@@ -204,14 +207,15 @@ def load(feed,dst):
         tmp.seek(0)
         with zipfile.ZipFile(tmp) as z:
             children=[f for f in z.infolist() if f.filename.lower().endswith(".zip") and not f.is_dir()]
-            count=0
+            count=0;calendar_reports=[]
             if children:
                 for f in children:
                     if f.file_size>450_000_000:continue
-                    with zipfile.ZipFile(io.BytesIO(z.read(f))) as zz:count+=parse(zz,feed,f.filename,windows)
-            else:count=parse(z,feed,"",windows)
-            if not count:raise ValueError("No current timed trips")
-    source={"id":code,"name":name,"url":url,"website":website,"ok":True,"timezone":tz}
+                    with zipfile.ZipFile(io.BytesIO(z.read(f))) as zz:count+=parse(zz,feed,f.filename,windows,calendar_reports)
+            else:count=parse(z,feed,"",windows,calendar_reports)
+            calendar=combine_audits(calendar_reports)
+            if not count:raise NoCurrentTrips("No current timed trips",calendar)
+    source={"id":code,"name":name,"url":url,"website":website,"ok":True,"timezone":tz,"source_calendar":calendar}
     # Each source/day/slot separate, so one national view can load only the available subsets.
     prefix=dst/code;prefix.mkdir(parents=True,exist_ok=True)
     keep=set()
@@ -235,14 +239,14 @@ def main():
             try:status.append(job.result())
             except Exception as e:
                 print(f[1],type(e).__name__,str(e)[:180],flush=True)
-                status.append({"id":f[0],"name":f[1],"url":f[2],"website":f[3],"ok":False,"timezone":f[4]})
+                status.append({"id":f[0],"name":f[1],"url":f[2],"website":f[3],"ok":False,"timezone":f[4],"error":str(e)[:180],**({"source_calendar":e.calendar} if isinstance(e,NoCurrentTrips) else {})})
     extra=transitous_feeds(status)
     with ThreadPoolExecutor(max_workers=2) as ex:
         for feed,job in zip(extra,[ex.submit(load,f,dst) for f in extra]):
             try:status.append(job.result())
             except Exception as e:
                 print(feed[1],type(e).__name__,str(e)[:180],flush=True)
-                status.append({"id":feed[0],"name":feed[1],"url":feed[2],"website":feed[3],"ok":False,"timezone":feed[4]})
+                status.append({"id":feed[0],"name":feed[1],"url":feed[2],"website":feed[3],"ok":False,"timezone":feed[4],"error":str(e)[:180],**({"source_calendar":e.calendar} if isinstance(e,NoCurrentTrips) else {})})
     if not any(x["ok"] for x in status):raise SystemExit("No usable source; retaining previous snapshots")
     manifest={"generated":NOW.isoformat(),"sources":status,"days":[d.isoformat() for d in DATES[1:4]],"windowHours":4}
     (dst/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
