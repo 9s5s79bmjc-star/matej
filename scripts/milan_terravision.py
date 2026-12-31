@@ -48,10 +48,19 @@ def parse(html):
     if not start or not end or start.end() >= end.start():
         raise ValueError("No bounded current public departure section")
     previous = txt[start.end():end.start()]
-    nights = list(re.finditer(r"\b(?:Night|Notte)\b", previous, re.I))
-    if len(nights) < 2:
+    # Each direction has Morning/Afternoon/Evening; Night may be absent.
+    marker = re.search(r"Show all departures|Mostra tutte le partenze|Mostra tutti gli orari", previous, re.I)
+    if marker:
+        previous = previous[marker.end():]
+    mornings = list(re.finditer(r"\b(?:Morning|Mattina)\b", previous, re.I))
+    if len(mornings) != 2:
         raise ValueError("Two direction lists not found")
-    blocks = [previous[nights[-2].end():nights[-1].start()], previous[nights[-1].end():]]
+    nights = list(re.finditer(r"\b(?:Night|Notte)\b", previous, re.I))
+    first_nights = [n for n in nights if n.start() < mornings[0].start()]
+    second_nights = [n for n in nights if mornings[0].end() < n.start() < mornings[1].start()]
+    first = first_nights[-1].start() if first_nights else mornings[0].start()
+    second = second_nights[-1].start() if second_nights else mornings[1].start()
+    blocks = [previous[first:second], previous[second:]]
     result = []
     for block in blocks:
         if not all(re.search(r"\b" + day + r"\b", block, re.I) for day in ("(?:Morning|Mattina)","(?:Afternoon|Pomeriggio)","(?:Evening|Sera)")):
