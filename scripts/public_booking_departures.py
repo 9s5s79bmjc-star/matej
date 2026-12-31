@@ -6,7 +6,7 @@ TODAY=dt.date.today()
 UA='PublicTransportRadar/1.0 (+https://github.com/9s5s79bmjc-star/matej/issues)'
 HOST='www.busbud.com'
 MONTHS={m.lower():i for i,m in enumerate(['January','February','March','April','May','June','July','August','September','October','November','December'],1)}
-DATE=re.compile(r'Next departures (?:for|from) .+? on (?:(?P<m1>[A-Za-z]+) (?P<d1>\d{1,2})|(?P<d2>\d{1,2}) (?P<m2>[A-Za-z]+))\b',re.I)
+DATE=re.compile(r'Next (?:bus |train |ferry )?departures (?:for|from) .+? on (?:(?P<m1>[A-Za-z]+) (?P<d1>\d{1,2})|(?P<d2>\d{1,2}) (?P<m2>[A-Za-z]+))\b',re.I)
 def date_label(s):
     m=DATE.search(s or '')
     if not m:return None
@@ -73,30 +73,47 @@ def main():
         if e.code==404:rp.allow_all=True
         else:print('robots unavailable:',e);return
     except Exception as e:print('robots unavailable:',e);return
-    # Rotate all international routes, including the previous large Italy catalogue.
-    # Limit total requests per run; each verified route remains eligible every rotation.
+    # Visit newly registered routes first, then the least recently attempted routes.
+    # Keep the existing per-run request bound; record failed attempts so one bad route cannot starve the rest.
     core=[x for x in catalog if x['area'] in ('coach','uk','pl')]
     extra=[x for x in catalog if x['area'] not in ('coach','uk','pl')]
-    slot=(dt.datetime.now(dt.timezone.utc).hour//6+TODAY.toordinal()*4)%max(1,(len(extra)+31)//32)
-    chosen=core+extra[slot*32:(slot+1)*32]
-    fresh=[];good=set();wait=max(2,rp.crawl_delay(UA) or rp.crawl_delay('*') or 0)
+    checks=dict(old.get('checks',{}))
+    seen={}
+    for r in old.get('rows',[]):
+        url=r.get('url','');seen[url]=max(seen.get(url,''),r.get('seen',''))
+    def priority(item):
+        url=item['url'];last=checks.get(url,{}).get('checked','')
+        return (0 if item.get('added') and not last else 1,last or seen.get(url,''),url)
+    chosen=core+sorted(extra,key=priority)[:32]
+    fresh=[];wait=max(2,rp.crawl_delay(UA) or rp.crawl_delay('*') or 0)
     if wait>60:print('crawl delay too high for batch');return
     for item in chosen:
         url=item['url']
-        if not rp.can_fetch(UA,url):print('robots disallows',url);continue
+        attempt=dt.datetime.now(dt.timezone.utc).isoformat()
+        if not rp.can_fetch(UA,url):
+            checks[url]={'checked':attempt,'status':'robots-disallowed','count':0}
+            print('robots disallows',url);continue
         try:
             found=parse(fetch(url),item)
-            if found:good.add(url);fresh.extend(found)
+            fresh.extend(found)
+            checks[url]={'checked':attempt,'status':'ok' if found else 'no-dated-offers','count':len(found)}
             print(url,len(found),'dated departures',flush=True)
         except urllib.error.HTTPError as e:
+            checks[url]={'checked':attempt,'status':'http-error','http':e.code,'count':0}
             print(url,e,flush=True)
             if e.code in (401,403,429):break
-        except Exception as e:print(url,str(e)[:160],flush=True)
+        except Exception as e:
+            checks[url]={'checked':attempt,'status':'source-error','count':0}
+            print(url,str(e)[:160],flush=True)
         time.sleep(wait)
     lo=(TODAY-dt.timedelta(days=2)).isoformat();hi=(TODAY+dt.timedelta(days=8)).isoformat()
     key=lambda r:tuple(r.get(k,'') for k in ('a','b','date','operator','dep','arr','from','to'))
-    merged=list({key(r):r for r in old.get('rows',[])+fresh if lo<=r.get('date','')<=hi}.values())
-    if fresh or len(merged)!=len(old.get('rows',[])):
-        tmp=output.with_suffix('.tmp');tmp.write_text(json.dumps({'updated':dt.datetime.now(dt.timezone.utc).isoformat(),'rows':merged},ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(output)
+    refreshed={(r['url'],r['date']) for r in fresh}
+    retained=[r for r in old.get('rows',[]) if (r.get('url'),r.get('date')) not in refreshed]
+    merged=list({key(r):r for r in retained+fresh if lo<=r.get('date','')<=hi}.values())
+    now=dt.datetime.now(dt.timezone.utc).isoformat()
+    if fresh or len(merged)!=len(old.get('rows',[])) or checks!=old.get('checks',{}):
+        updated=now if fresh else old.get('updated',now)
+        tmp=output.with_suffix('.tmp');tmp.write_text(json.dumps({'updated':updated,'checked':now,'checks':checks,'rows':merged},ensure_ascii=False,separators=(',',':'))+'\n');tmp.replace(output)
     print('Fresh:',len(fresh),'Retained:',len(merged))
 if __name__=='__main__':main()

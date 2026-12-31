@@ -86,7 +86,8 @@ def parse_page(html, day):
     updated = re.search(r"Updated:\s*(\d{2}\.\d{2}\.\d{4})", text, re.I)
     if not updated or not day-timedelta(days=2) <= datetime.strptime(updated[1], "%d.%m.%Y").date() <= day:
         raise ValueError("Publication date missing or stale")
-    rows = []
+    rows, skipped = [], []
+    suspended = bool(re.search(r'Service to Sumgayit is temporarily suspended', text, re.I))
     group = None
     groups = []
     for typ, value in parser.events:
@@ -98,19 +99,28 @@ def parse_page(html, day):
             continue
         if not group or len(value) < 4 or not re.match(r"\d{2}:\d{2}", value[0]):
             continue
-        f, d = endpoint(value[0], group[0])
-        t, a = endpoint(value[1], group[1])
+        group[3] += 1
+        try:
+            f, d = endpoint(value[0], group[0])
+            t, a = endpoint(value[1], group[1])
+        except ValueError as exc:
+            if str(exc).startswith('Unknown station:'):
+                skipped.append(str(exc));continue
+            raise
         dur = re.fullmatch(r"(\d+)\s+min", value[2], re.I)
         number = re.search(r"№\s*(\d+)", value[3])
         if a < d:
             a += 86400
         if not dur or not number or a-d != int(dur[1])*60 or a <= d:
             raise ValueError(f"Inconsistent published train: {value!r}")
+        if suspended and 'Sumgayit' in (f,t):
+            skipped.append(number[1]+': contradictory service-suspension notice');continue
+        if f != t and a-d < 120:
+            skipped.append(number[1]+': implausible interstation travel time');continue
         rows.append((f,t,d,a,number[1]))
-        group[3] += 1
-    if len(groups) != 2 or any(g[2] != g[3] for g in groups) or len(rows) < 5:
+    if len(groups) != 2 or any(g[2] != g[3] for g in groups) or not rows:
         raise ValueError(f"Incomplete scheduled rows: {groups}")
-    return rows
+    return rows, skipped
 
 def write_json(path, data):
     tmp = path.with_suffix(path.suffix + ".tmp")
@@ -119,14 +129,15 @@ def write_json(path, data):
 
 def main():
     day = datetime.now(ZoneInfo("Asia/Baku")).date()
-    rows = []
+    rows, skipped = [], []
     for url in URLS:
         req = Request(url, headers={"User-Agent": "Matej transit timetable checker/1.0", "Accept-Language": "en"})
         with urlopen(req, timeout=30) as resp:
             body = resp.read(3_000_001)
         if len(body) > 3_000_000:
             raise ValueError("Unexpected response size")
-        rows.extend(parse_page(body.decode("utf-8"),day))
+        verified, omitted = parse_page(body.decode("utf-8"),day)
+        rows.extend(verified);skipped.extend(omitted)
     counts = Counter(r[4] for r in rows)
     if any(n != 1 for n in counts.values()):
         raise ValueError("Duplicate train numbers")
@@ -142,6 +153,10 @@ def main():
             "services":[[0,0,0,[int(day.strftime("%Y%m%d"))],[]]],"trips":trips}
     meta = dict(META, published=date, from_=date, to=date, trips=len(rows), today=len(rows))
     meta["from"] = meta.pop("from_")
+    meta["omitted"] = len(skipped)
+    if skipped:
+        meta["note"] += f" Vynecháno {len(skipped)} nejednoznačných řádků (rozpor s výlukou, neznámá zastávka nebo nepřiměřený čas)."
+        print("OMITTED:", skipped, flush=True)
     legacy = json.loads(LEGACY.read_text(encoding="utf-8"))
     legacy["az"] = [s for s in legacy.get("az",[]) if s["id"] != meta["id"]] + [meta]
     write_json(OUT,data)
