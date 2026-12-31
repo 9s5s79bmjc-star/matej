@@ -7,8 +7,8 @@
     5
   ],
   "slug": "jihoafricka-republika-radar",
-  "summary": "Dálkové autobusy podle konkrétních zveřejněných nabídek. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026, také letní příměstské vlaky PRASA 14.12.–10.1.. Nejde o potvrzená živá vozidla. Doplněny více-denní lůžkové vlaky Rovos Rail a Blue Train s daty v roce 2027, Gautrain a Southern Shuttle. Další regionální, noční a přeshraniční jízdní řády a rezervace; přibližná poloha. Další veřejné dopravní rozpisy a rezervace 28.12.2026. Doplněno 30.12.2026: 15 vybraných svátečních a nedělních vlakových rozpisů PRASA na koridoru Kraaifontein–Bellville–Cape Town pro 1., 3. a 10.1.2027. Nejde o kompletní sváteční provoz. Doplněno 30.12.2026: 80 autobusových spojů z datovaných nabídek na 3.–4.1.2027, bez nereálných jízdních dob a duplicit.",
-  "verified": "2026-12-30",
+  "summary": "Dálkové autobusy podle konkrétních zveřejněných nabídek. Rozšířeno o denní a noční spoje a dostupné mezinárodní jízdní řády / rezervace. Rozšíření 28.12.2026: další regiony a města, denní i noční spoje. Pokrytí zatím neúplné. Doplněny veřejné datované rezervační odjezdy a příjezdy 28.12.2026, také letní příměstské vlaky PRASA 14.12.–10.1.. Nejde o potvrzená živá vozidla. Doplněny více-denní lůžkové vlaky Rovos Rail a Blue Train s daty v roce 2027, Gautrain a Southern Shuttle. Další regionální, noční a přeshraniční jízdní řády a rezervace; přibližná poloha. Další veřejné dopravní rozpisy a rezervace 28.12.2026. Doplněno 30.12.2026: 15 vybraných svátečních a nedělních vlakových rozpisů PRASA na koridoru Kraaifontein–Bellville–Cape Town pro 1., 3. a 10.1.2027. Nejde o kompletní sváteční provoz. Doplněno 30.12.2026: 80 autobusových spojů z datovaných nabídek na 3.–4.1.2027, bez nereálných jízdních dob a duplicit. Doplněno 31.12.2026: 15 svátečních a nedělních vlakových rozpisů na koridoru Cape Town–Bellville–Strand pro 1., 3. a 10.1.2027 podle PDF PRASA; 45 datovaných jízd. Jen doložené hlavní časové body.",
+  "verified": "2026-12-31",
   "services": [
     {
       "id": "jar-0",
@@ -24281,6 +24281,495 @@
         "2027-01-04"
       ],
       "note": "Zveřejněná nabídka na uvedený den, ověřena 30.12.2026. Poloha orientační mezi městy, nikoli GPS. Dostupnost míst a zpoždění se mohou změnit."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3201",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3201 · Bellville → Strand",
+      "stops": [
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          380
+        ],
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          440
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3205",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3205 · Bellville → Strand",
+      "stops": [
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          600
+        ],
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          660
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3207",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3207 · Bellville → Strand",
+      "stops": [
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          740
+        ],
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          800
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3209",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3209 · Cape Town → Strand",
+      "stops": [
+        [
+          "Cape Town",
+          -33.923211,
+          18.427983,
+          750
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          801
+        ],
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          861
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3213",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3213 · Bellville → Strand",
+      "stops": [
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          900
+        ],
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          949
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3215",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3215 · Bellville → Strand",
+      "stops": [
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          970
+        ],
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          1019
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3217",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3217 · Bellville → Strand",
+      "stops": [
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          1050
+        ],
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          1099
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3219",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3219 · Cape Town → Strand",
+      "stops": [
+        [
+          "Cape Town",
+          -33.923211,
+          18.427983,
+          1035
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          1076
+        ],
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          1125
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3200",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3200 · Strand → Bellville",
+      "stops": [
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          310
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          370
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3204",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3204 · Strand → Bellville",
+      "stops": [
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          520
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          580
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3206",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3206 · Strand → Bellville",
+      "stops": [
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          670
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          730
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3210",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3210 · Strand → Bellville",
+      "stops": [
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          895
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          945
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3212",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3212 · Strand → Bellville",
+      "stops": [
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          960
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          1011
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3214",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3214 · Strand → Cape Town",
+      "stops": [
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          1045
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          1097
+        ],
+        [
+          "Cape Town",
+          -33.923211,
+          18.427983,
+          1137
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
+    },
+    {
+      "id": "jar-prasa-festive-holiday-3216",
+      "operator": "PRASA Metrorail",
+      "mode": "rail",
+      "name": "3216 · Strand → Cape Town",
+      "stops": [
+        [
+          "Strand",
+          -34.1149,
+          18.83238,
+          1140
+        ],
+        [
+          "Bellville",
+          -33.906243,
+          18.627342,
+          1192
+        ],
+        [
+          "Cape Town",
+          -33.923211,
+          18.427983,
+          1232
+        ]
+      ],
+      "source": "https://nexttrain.co.za/documents/wc-festive-14-dec-2026-10-jan-2027.pdf#page=4",
+      "booking": "https://www.prasa.com/train-schedules/",
+      "from": "2027-01-01",
+      "to": "2027-01-10",
+      "days": [],
+      "dates": [
+        "2027-01-01",
+        "2027-01-03",
+        "2027-01-10"
+      ],
+      "note": "Vybraný spoj ze svátečního a nedělního jízdního řádu PRASA (14.12.2026–10.1.2027), zveřejněného v originálním PDF. Jen hlavní ověřené časové body; mezilehlé zastávky nejsou všechny vypsané. Odhad polohy, nikoli GPS."
     }
   ]
 }
