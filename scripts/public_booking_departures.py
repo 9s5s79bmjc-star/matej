@@ -119,7 +119,7 @@ def main():
             print(url,str(e)[:160],flush=True)
         time.sleep(wait)
     lo=(TODAY-dt.timedelta(days=2)).isoformat();hi=(TODAY+dt.timedelta(days=8)).isoformat()
-    key=lambda r:tuple(r.get(k,'') for k in ('a','b','date','operator','dep','arr','from','to'))
+    key=lambda r:tuple(r.get(k,'') for k in ('a','b','date','operator','dep','arr','from','to','checkIn'))
     refreshed={(r['a'],r['b'],r['date']) for r in fresh}
     retained=[r for r in old.get('rows',[]) if r.get('manualOnly') or (r.get('a'),r.get('b'),r.get('date')) not in refreshed]
     merged=list({key(r):r for r in retained+fresh if lo<=r.get('date','')<=hi}.values())
