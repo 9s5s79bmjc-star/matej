@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T04:01:56.579570+00:00",
+  "checked": "2026-12-31T08:42:55.755722+00:00",
   "sources": [
     {
       "key": "atm",
@@ -9,7 +9,15 @@
       "urls": [
         "https://dati.comune.milano.it/gtfs.zip",
         "https://dati.comune.milano.it/dataset/ae3f3db9-de61-45b7-94e7-9395c0e3ef53/resource/6251f156-4c74-4a0b-904e-01bcb701a686/download/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 178336,
+      "last_service": "20270203",
+      "endpoint_counts": {
+        "20270101": 14857,
+        "20270131": 15406,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "key": "trenord",
@@ -19,7 +27,15 @@
       "urls": [
         "https://www.dati.lombardia.it/download/3z4k-mxz9/application/zip",
         "https://www.dati.lombardia.it/download/3z4k-mxz9/application%2Fzip"
-      ]
+      ],
+      "trip_templates": 3775,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 2119,
+        "20270131": 2161,
+        "20270228": 2161,
+        "20270331": 2835
+      }
     },
     {
       "key": "trenitalia",
@@ -30,7 +46,15 @@
         "https://proxy.busone.app/trenitalia/gtfs.zip",
         "https://dati.toscana.it/dataset/8bb8f8fe-fe7d-41d0-90dc-49f2456180d1/resource/4f85393b-357d-443d-8378-65de4198505f/download/trenitalia.gtfs",
         "http://www.sardegnamobilita.it/opendata/dati_trenitalia.zip"
-      ]
+      ],
+      "trip_templates": 2280,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 641,
+        "20270131": 677,
+        "20270228": 667,
+        "20270331": 896
+      }
     },
     {
       "key": "italo",
@@ -40,7 +64,15 @@
       "urls": [
         "https://proxy.busone.app/italo/gtfs.zip",
         "https://raw.githubusercontent.com/deryclem/italo-gtfs/main/gtfs-italo.zip"
-      ]
+      ],
+      "trip_templates": 260,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 162,
+        "20270131": 106,
+        "20270228": 143,
+        "20270331": 123
+      }
     },
     {
       "key": "airpullman",
@@ -70,7 +102,15 @@
         "https://proxy.busone.app/starmobility/gtfs.zip",
         "https://usbshare.agenziatpl.it/index.php/s/t8jDLJrcEHxSnJQ/download",
         "https://usbshare.agenziatpl.it/index.php/s/7PrFyAHRrqnxKFj/download/2024-02-14_PMT.zip"
-      ]
+      ],
+      "trip_templates": 12799,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 86,
+        "20270228": 86,
+        "20270331": 1704
+      }
     },
     {
       "key": "stav",
@@ -98,7 +138,15 @@
       "file": "varesine.json.gz",
       "urls": [
         "http://www.ctpi.it/Google_Transit/google_transit.zip"
-      ]
+      ],
+      "trip_templates": 4345,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 393,
+        "20270228": 393,
+        "20270331": 1427
+      }
     },
     {
       "key": "flix",
@@ -108,7 +156,15 @@
       "urls": [
         "https://proxy.busone.app/flixbus/gtfs.zip",
         "https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"
-      ]
+      ],
+      "trip_templates": 1808,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 247,
+        "20270131": 275,
+        "20270228": 281,
+        "20270331": 230
+      }
     },
     {
       "key": "arriva",
@@ -117,7 +173,15 @@
       "file": "arriva.json.gz",
       "urls": [
         "https://proxy.busone.app/arriva/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 2345,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 43,
+        "20270228": 43,
+        "20270331": 631
+      }
     },
     {
       "key": "autoguidovie",
@@ -126,7 +190,15 @@
       "file": "autoguidovie.json.gz",
       "urls": [
         "https://proxy.busone.app/autoguidovie/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 15946,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 476,
+        "20270228": 476,
+        "20270331": 5516
+      }
     },
     {
       "key": "brescia",
@@ -135,7 +207,15 @@
       "file": "brescia.json.gz",
       "urls": [
         "https://proxy.busone.app/brescia/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 10858,
+      "last_service": "20270228",
+      "endpoint_counts": {
+        "20270101": 1029,
+        "20270131": 1049,
+        "20270228": 1049,
+        "20270331": 0
+      }
     },
     {
       "key": "asf",
@@ -144,7 +224,15 @@
       "file": "asf.json.gz",
       "urls": [
         "https://proxy.busone.app/asf/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 4711,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 87,
+        "20270131": 637,
+        "20270228": 637,
+        "20270331": 1991
+      }
     },
     {
       "key": "piemonte",
@@ -153,7 +241,15 @@
       "file": "piemonte.json.gz",
       "urls": [
         "https://proxy.busone.app/piemonte/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 4585,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 340,
+        "20270131": 382,
+        "20270228": 382,
+        "20270331": 406
+      }
     },
     {
       "key": "setapc",
@@ -162,7 +258,15 @@
       "file": "setapc.json.gz",
       "urls": [
         "https://proxy.busone.app/seta-pc/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 2245,
+      "last_service": "20270106",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "key": "blabla",
@@ -172,7 +276,15 @@
       "urls": [
         "https://drive.google.com/uc?export=download&id=1VXd01yQl2Mb67C9bkrx0P8sqNIL532_o",
         "https://bus-api.blablacar.com/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 38,
+      "last_service": "20270104",
+      "endpoint_counts": {
+        "20270101": 14,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "key": "sncf",
@@ -181,18 +293,34 @@
       "file": "sncf.json.gz",
       "urls": [
         "https://eu.ftp.opendatasoft.com/sncf/plandata/Export_OpenData_SNCF_GTFS_NewTripId.zip"
-      ]
+      ],
+      "trip_templates": 30,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 6,
+        "20270131": 6,
+        "20270228": 6,
+        "20270331": 6
+      }
     },
     {
       "key": "thello",
       "source": "Trenitalia France · Licence Ouverte",
-      "status": "unavailable",
+      "status": "ok",
       "file": "thello.json.gz",
       "urls": [
         "https://thello.axelor.com/public/gtfs/gtfs.zip",
         "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81653/81653.20261222.182039.715042.zip",
         "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81653/81653.20261220.181121.492090.zip"
-      ]
+      ],
+      "trip_templates": 114,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 0,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 2
+      }
     },
     {
       "key": "swiss",
@@ -202,7 +330,15 @@
       "urls": [
         "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink",
         "https://data.opentransportdata.swiss/dataset/10155d9d-5625-43a4-988c-88a69b3874ac/resource/2804b0d3-76d4-4533-bee9-5d8259c5cafd/download/gtfs_fp2027_20261219.zip"
-      ]
+      ],
+      "trip_templates": 93753,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 6992,
+        "20270131": 6769,
+        "20270228": 6781,
+        "20270331": 8739
+      }
     },
     {
       "key": "tep",
@@ -211,7 +347,15 @@
       "file": "tep.json.gz",
       "urls": [
         "https://proxy.busone.app/tep/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 7093,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 531,
+        "20270131": 815,
+        "20270228": 965,
+        "20270331": 2505
+      }
     },
     {
       "key": "atv",
@@ -220,7 +364,15 @@
       "file": "atv.json.gz",
       "urls": [
         "https://proxy.busone.app/atv/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 5706,
+      "last_service": "20270121",
+      "endpoint_counts": {
+        "20270101": 54,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 0
+      }
     },
     {
       "key": "db",
@@ -229,7 +381,15 @@
       "file": "db.json.gz",
       "urls": [
         "https://proxy.busone.app/deutschebahn/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 77,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 14,
+        "20270131": 14,
+        "20270228": 14,
+        "20270331": 14
+      }
     },
     {
       "key": "trentino",
@@ -238,7 +398,15 @@
       "file": "trentino.json.gz",
       "urls": [
         "https://proxy.busone.app/trentino/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 2433,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 371,
+        "20270131": 370,
+        "20270228": 370,
+        "20270331": 1140
+      }
     },
     {
       "key": "sta",
@@ -247,13 +415,109 @@
       "file": "sta.json.gz",
       "urls": [
         "https://proxy.busone.app/sta/gtfs.zip"
-      ]
+      ],
+      "trip_templates": 743,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 384,
+        "20270131": 383,
+        "20270228": 383,
+        "20270331": 545
+      }
     }
   ],
   "dates": [
     "20261230",
     "20261231",
     "20270101",
-    "20270102"
+    "20270102",
+    "20270103",
+    "20270104",
+    "20270105",
+    "20270106",
+    "20270107",
+    "20270108",
+    "20270109",
+    "20270110",
+    "20270111",
+    "20270112",
+    "20270113",
+    "20270114",
+    "20270115",
+    "20270116",
+    "20270117",
+    "20270118",
+    "20270119",
+    "20270120",
+    "20270121",
+    "20270122",
+    "20270123",
+    "20270124",
+    "20270125",
+    "20270126",
+    "20270127",
+    "20270128",
+    "20270129",
+    "20270130",
+    "20270131",
+    "20270201",
+    "20270202",
+    "20270203",
+    "20270204",
+    "20270205",
+    "20270206",
+    "20270207",
+    "20270208",
+    "20270209",
+    "20270210",
+    "20270211",
+    "20270212",
+    "20270213",
+    "20270214",
+    "20270215",
+    "20270216",
+    "20270217",
+    "20270218",
+    "20270219",
+    "20270220",
+    "20270221",
+    "20270222",
+    "20270223",
+    "20270224",
+    "20270225",
+    "20270226",
+    "20270227",
+    "20270228",
+    "20270301",
+    "20270302",
+    "20270303",
+    "20270304",
+    "20270305",
+    "20270306",
+    "20270307",
+    "20270308",
+    "20270309",
+    "20270310",
+    "20270311",
+    "20270312",
+    "20270313",
+    "20270314",
+    "20270315",
+    "20270316",
+    "20270317",
+    "20270318",
+    "20270319",
+    "20270320",
+    "20270321",
+    "20270322",
+    "20270323",
+    "20270324",
+    "20270325",
+    "20270326",
+    "20270327",
+    "20270328",
+    "20270329",
+    "20270330",
+    "20270331"
   ]
 }
