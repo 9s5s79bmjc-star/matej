@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T03:43:42.502225+00:00",
+  "checked": "2027-01-01T04:37:26.170175+00:00",
   "dates": [
     "20261231",
     "20270101",
@@ -665,6 +665,21 @@
       }
     },
     {
+      "asset": 2000147,
+      "provider": "ADDABUS",
+      "status": "ok",
+      "trips": 74,
+      "imported_trips": 0,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 2,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 52
+      }
+    },
+    {
       "asset": 2000209,
       "provider": "SACO",
       "status": "ok",
@@ -755,21 +770,6 @@
       }
     },
     {
-      "asset": 2000147,
-      "provider": "ADDABUS",
-      "status": "ok",
-      "trips": 74,
-      "imported_trips": 0,
-      "error": null,
-      "last_service": "20270331",
-      "endpoint_counts": {
-        "20270101": 2,
-        "20270131": 0,
-        "20270228": 0,
-        "20270331": 52
-      }
-    },
-    {
       "asset": 132312,
       "provider": "BRESCIATRASP",
       "status": "ok",
@@ -789,7 +789,7 @@
       "provider": "STAR-MOB",
       "status": "ok",
       "trips": 11681,
-      "imported_trips": 11681,
+      "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -820,7 +820,7 @@
       "status": "unavailable",
       "trips": 0,
       "imported_trips": 0,
-      "error": "no date-valid local trips; latest import: no date-valid local trips",
+      "error": "IncompleteRead(18774807 bytes read); latest import: no date-valid local trips",
       "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
