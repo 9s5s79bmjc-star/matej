@@ -160,7 +160,7 @@ def import_one(code,cfg,source):
             for r in rows("trips"):
                 if r.get("route_id") not in routeids:continue
                 total+=1
-                if r.get("service_id") not in servids:continue
+                if r.get("service_id") not in servids or r.get("service_id") in opts.get("excludeServiceIds",[]):continue
                 trips[r["trip_id"]]=[routeids[r["route_id"]],servids[r["service_id"]],r.get("trip_headsign",""),r.get("trip_short_name",""),[],[]]
             if len(trips)>opts.get("maxTrips",600000):raise ValueError("Překročen bezpečný limit počtu rozpisů; nutné rozdělení zdroje")
             for r in rows("frequencies"):
@@ -207,6 +207,8 @@ def import_one(code,cfg,source):
                 "checked_date":today.isoformat(),"sha256":sha,"status":"ok" if result else "expired-or-empty","source_from":str(first or ""),"source_to":str(latest or ""),"from":str(start or ""),"to":str(end or ""),"total":total,"trips":len(result),"today":active_today,"march31":march_count,"endpoint_counts":endpoint_counts,"source_march31_for_cached_templates":original_march_count,"frequency_templates":freqcount,"nonexact_intervals":interval,"invalid":bad}
             if opts.get("windowDays"):
                 record["note"]="Klouzavý uložený výřez do "+str(end or "bez dat")+"; konec zdrojového kalendáře "+str(latest or "neověřen")+". Časy vycházejí výhradně z původního GTFS."
+            if opts.get("note"):
+                record["note"]=(record.get("note","")+" "+opts["note"]).strip()
             if result:
                 # Deduplicate sequences using relative arrival/departure times.
                 # This avoids hundreds of MB of repeated city bus patterns.

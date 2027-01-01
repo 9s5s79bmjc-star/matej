@@ -1,0 +1,11 @@
+KRL Commuter Line Jabodetabek – adapted transit schedule dataset
+Source: ModaHub by PetakPeta and © OpenStreetMap contributors
+https://modahub.petakpeta.com/gtfs/krl-jabodetabek.zip
+https://www.openstreetmap.org/copyright
+Source feed version: modahub-20261222-2eab93de
+Original GTFS is not an official operator feed; based on the GAPEKA 2026 railway schedule (effective 1 December 2026). Intermediate times with timepoint=0 were estimated by the publisher. This adapted dataset excludes facultative S_WEEKDAY trips and retains the original service calendar through 31 December 2027. Not GPS, not a guarantee of actual deployment.
+Original and adapted database: Open Database License (ODbL) v1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+Individual contents: Database Contents License (DbCL) v1.0:
+https://opendatacommons.org/licenses/dbcl/1-0/
+Download adapted machine-readable database: krl.json.gz (same directory).

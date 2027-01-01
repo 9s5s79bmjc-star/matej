@@ -812,10 +812,10 @@
       ],
       [
         "krl",
-        "KRL Commuter – Open KRL (neoficiální GTFS)",
-        "https://github.com/open-krl/pipeline/releases/latest/download/krl_gtfs_v1.zip",
-        "https://github.com/open-krl/pipeline",
-        "Podmínky vydavatele"
+        "KRL Commuter – ModaHub / PetakPeta (neoficiální GTFS; odhady mezilehlých časů)",
+        "https://modahub.petakpeta.com/gtfs/krl-jabodetabek.zip",
+        "https://modahub.petakpeta.com/",
+        "ODbL-1.0 / DbCL-1.0 · ModaHub by PetakPeta, © OpenStreetMap contributors"
       ],
       [
         "transjakarta-archive",
@@ -825,7 +825,7 @@
         "CC BY 4.0 – PT Transportasi Jakarta, archivovaný a upravený soubor; jen platné jízdy"
       ]
     ],
-    "note": "Sedm GTFS zdrojů včetně archivní zálohy Transjakarta; první import doložil platné kalendáře MRT Jakarta a tří LRT. Oficiální Transjakarta: intervalové autobusové rozpisy s publikovaným kalendářem do 31.12.2027, nikoli jízdní polohy; starý zdroj KRL skončil 31.12.2026. Ruční výřez 197 datovaných vlaků, autobusů a lodí (také nočních a lůžkových) a 96 pravidelných regionálních a letištních vlaků, včetně Sulawesi. U pravidelných rozpisů je 31.3.2027 technický horizont, nikoli dopravcem potvrzený konec. Samostatný import GAPEKA 2026 probíhá; načtou se pouze ověřené tabulky s dohledanými souřadnicemi. Nikoli GPS, celostátní úplnost nepotvrzena.",
+    "note": "Sedm GTFS zdrojů včetně archivní zálohy Transjakarta; první import doložil platné kalendáře MRT Jakarta a tří LRT. Oficiální Transjakarta: intervalové autobusové rozpisy s publikovaným kalendářem do 31.12.2027, nikoli jízdní polohy; KRL – neoficiální datový přepis schváleného jízdního řádu GAPEKA od 1.12.2026 do 31.12.2027, některé mezilehlé časy dopočtené vydavatelem, volitelné vlaky vynechány. Nejde o GPS ani potvrzení každé jízdy. Ruční výřez 197 datovaných vlaků, autobusů a lodí (také nočních a lůžkových) a 96 pravidelných regionálních a letištních vlaků, včetně Sulawesi. U pravidelných rozpisů je 31.3.2027 technický horizont, nikoli dopravcem potvrzený konec. Samostatný import GAPEKA 2026 probíhá; načtou se pouze ověřené tabulky s dohledanými souřadnicemi. Nikoli GPS, celostátní úplnost nepotvrzena.",
     "refs": [
       [
         "KAI – rezervace vlaků",
@@ -863,6 +863,14 @@
         "GAPEKA 2026 – neoficiální přepis",
         "https://168railway.com/gapeka-2026"
       ]
-    ]
+    ],
+    "sourceOptions": {
+      "krl": {
+        "excludeServiceIds": [
+          "S_WEEKDAY"
+        ],
+        "note": "Neoficiální GTFS; mezilehlé časy s timepoint=0 vydavatel dopočítal, 24 fakultativních vlaků S_WEEKDAY vynecháno. KRL data: ModaHub by PetakPeta, © OpenStreetMap contributors; ODbL 1.0 / DbCL 1.0."
+      }
+    }
   }
 }
