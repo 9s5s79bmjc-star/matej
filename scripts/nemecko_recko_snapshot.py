@@ -13,7 +13,7 @@ def get(url,limit=150_000_000):
         raw=r.read(limit+1)
         if len(raw)>limit:raise ValueError('file too large')
         return raw
-sources=json.loads("[{\"id\":\"de-fv\",\"name\":\"DELFI / GTFS.de – dálkové vlaky\",\"url\":\"https://download.gtfs.de/germany/fv_free/latest.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"CC-BY-4.0\",\"large\":true},{\"id\":\"de-rv\",\"name\":\"DELFI / GTFS.de – regionální vlaky\",\"url\":\"https://download.gtfs.de/germany/rv_free/latest.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"CC-BY-4.0\",\"large\":true},{\"id\":\"de-nv\",\"name\":\"DELFI / GTFS.de – místní doprava\",\"url\":\"https://download.gtfs.de/germany/nv_free/latest.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"CC-BY-4.0\",\"large\":true},{\"id\":\"gr-athens-bus\",\"name\":\"Athens-Bus\",\"url\":\"https://data.gov.gr/api/3/action/package_show?id=dromologia-odikon-sygkoinonion-leoforeia-trolei\",\"zone\":\"Europe/Athens\",\"license\":\"CC-BY-4.0\",\"ckan\":true},{\"id\":\"gr-athens-rail\",\"name\":\"Athens-Rail\",\"url\":\"https://gtfs.sorunome.de/athensmetro.zip\",\"zone\":\"Europe/Athens\",\"license\":\"CC-BY-4.0\"},{\"id\":\"gr-thessaloniki-oseth\",\"name\":\"Thessaloniki-OSETH\",\"url\":\"https://data.gov.gr/api/3/action/package_show?id=dedomena-astikon-sygkoinonion-p-e-thessalonikis\",\"zone\":\"Europe/Athens\",\"license\":\"CC-BY-4.0\",\"ckan\":true,\"large\":true},{\"id\":\"gr-thessaloniki-metro\",\"name\":\"Thessaloniki-Metro\",\"url\":\"https://gtfs.sorunome.de/thessmetro.zip\",\"zone\":\"Europe/Athens\",\"license\":\"Veřejný zdroj; podmínky vydavatele\"},{\"id\":\"gr-hellenic-train\",\"name\":\"Hellenic-Train\",\"url\":\"https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip\",\"zone\":\"Europe/Athens\",\"license\":\"Veřejný zdroj; podmínky vydavatele\"},{\"id\":\"de-gr-flix\",\"name\":\"FlixBus / FlixTrain – Německo a Řecko\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_eu.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"ODbL-1.0\",\"large\":true},{\"id\":\"de-vbb\",\"name\":\"VBB – Berlín a Braniborsko (záložní zdroj)\",\"url\":\"https://www.vbb.de/vbbgtfs\",\"zone\":\"Europe/Berlin\",\"license\":\"CC-BY-4.0\",\"large\":true,\"fallback\":\"de-nv\"}]")
+sources=json.loads("[{\"id\":\"de-fv\",\"name\":\"DELFI / GTFS.de – dálkové vlaky\",\"url\":\"https://download.gtfs.de/germany/fv_free/latest.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"CC-BY-4.0\",\"large\":true},{\"id\":\"de-rv\",\"name\":\"DELFI / GTFS.de – regionální vlaky\",\"url\":\"https://download.gtfs.de/germany/rv_free/latest.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"CC-BY-4.0\",\"large\":true},{\"id\":\"de-nv\",\"name\":\"DELFI / GTFS.de – místní doprava\",\"url\":\"https://download.gtfs.de/germany/nv_free/latest.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"CC-BY-4.0\",\"large\":true},{\"id\":\"gr-athens-bus\",\"name\":\"Athens-Bus\",\"url\":\"https://data.gov.gr/api/3/action/package_show?id=dromologia-odikon-sygkoinonion-leoforeia-trolei\",\"zone\":\"Europe/Athens\",\"license\":\"CC-BY-4.0\",\"ckan\":true},{\"id\":\"gr-athens-rail\",\"name\":\"Athens-Rail\",\"url\":\"https://gtfs.sorunome.de/athensmetro.zip\",\"zone\":\"Europe/Athens\",\"license\":\"CC-BY-4.0\"},{\"id\":\"gr-thessaloniki-oseth\",\"name\":\"Thessaloniki-OSETH\",\"url\":\"https://data.gov.gr/api/3/action/package_show?id=dedomena-astikon-sygkoinonion-p-e-thessalonikis\",\"zone\":\"Europe/Athens\",\"license\":\"CC-BY-4.0\",\"ckan\":true,\"large\":true},{\"id\":\"gr-thessaloniki-metro\",\"name\":\"Thessaloniki-Metro\",\"url\":\"https://gtfs.sorunome.de/thessmetro.zip\",\"zone\":\"Europe/Athens\",\"license\":\"Veřejný zdroj; podmínky vydavatele\"},{\"id\":\"gr-hellenic-train\",\"name\":\"Hellenic-Train\",\"url\":\"https://jbb.ghsq.de/gtfs/gr-hellenic-train.gtfs.zip\",\"zone\":\"Europe/Athens\",\"license\":\"Veřejný zdroj; podmínky vydavatele\"},{\"id\":\"de-gr-flix\",\"name\":\"FlixBus / FlixTrain – Německo a Řecko\",\"url\":\"https://gtfs.gis.flix.tech/gtfs_generic_eu.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"ODbL-1.0\",\"large\":true},{\"id\":\"de-vbb\",\"name\":\"VBB – Berlín a Braniborsko (záložní zdroj)\",\"url\":\"https://unternehmen.vbb.de/fileadmin/user_upload/VBB/Dokumente/API-Datensaetze/gtfs-mastscharf/GTFS.zip\",\"zone\":\"Europe/Berlin\",\"license\":\"CC-BY-4.0\",\"large\":true,\"fallback\":\"de-nv\"}]")
 sources.append({'id':'cz-rail','name':'České železniční jízdní řády – přeshraniční spoje (JrUtil / CIS JŘ)','url':'https://data.jr.ggu.cz/results/latest/CZPTT_GTFS.zip','license':'CC0-1.0','zone':'Europe/Prague'})
 from shapely.geometry import shape, Point, LineString
 from shapely.ops import unary_union
@@ -33,7 +33,7 @@ def sec(s):
     except:return None
 def mode(t):
     return 'tram' if t==0 or 900<=t<1000 else 'monorail' if t==12 or t==405 else 'metro' if t==1 or 400<=t<500 else 'rail' if t==2 or 100<=t<200 else 'trolley' if t==11 or 800<=t<900 else 'bus' if t==3 or 200<=t<300 or 700<=t<800 else None
-def process(src):
+def process(src, audit_only=False):
     src=dict(src)
     if src.get('ckan'):
         package=json.loads(get(src['url'],10_000_000))
@@ -99,6 +99,10 @@ def process(src):
     except Exception as e:
         audit=None
         print(src['id'],'calendar audit unavailable:',str(e)[:160],flush=True)
+    if audit_only:
+        z.close()
+        if src.get('large'):archive.close()
+        return [],audit
     dates=[d.strftime('%Y%m%d') for d in days]
     services={}
     for r in rows('calendar'):
@@ -213,8 +217,16 @@ def run():
                 except Exception as e:bad.append({'id':s['id'],'name':s['name'],'error':str(e)[:160]});print(s['id'],str(e)[:120],flush=True)
         for s in sources:
             if not s.get('fallback'):continue
-            if any(x['id']==s['fallback'] for x in ok):
-                bad.append({'id':s['id'],'name':s['name'],'error':'Záloha není potřebná'});continue
+            primary=next((x for x in ok if x['id']==s['fallback']),None)
+            if primary:
+                # Preserve the nonduplicating backup calendar when the national feed horizon is shorter.
+                if primary.get('source_calendar',{}).get('daily_trip_templates',{}).get('2027-03-31',0)>0:
+                    continue
+                try:
+                    _,audit=process(s,audit_only=True)
+                    if audit is not None:no_current.append(dict(s,source_calendar=audit,status='calendar-only',reason='VBB backup audited; no duplicate current vehicle markers.'))
+                except Exception as e:bad.append({'id':s['id'],'name':s['name'],'error':str(e)[:160]})
+                continue
             try:
                 data,audit=process(s)
                 audited=dict(s,source_calendar=audit) if audit is not None else s

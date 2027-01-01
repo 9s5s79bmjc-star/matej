@@ -14,14 +14,14 @@ const iso=v=>typeof v==='string'&&/^\d{8}$/.test(v)?v.slice(0,4)+'-'+v.slice(4,6
 const manifests=new Map();
 function readManifest(path){if(!manifests.has(path)){manifests.set(path,(async()=>{try{const res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(12000)});return res.ok?await res.json():null}catch(e){return null}})())}return manifests.get(path)}
 function calendarEvidence(m,e,record){
-  if(!m)return null;
+  if(!m)return null;if(/^presun-2027\/data\/cy-.*\.json$/.test(e.path)&&Array.isArray(m.services)&&Array.isArray(m.trips)){let counts={};for(const d of dates){let k=d.replaceAll('-',''),wd=(new Date(d+'T00:00:00Z').getUTCDay()+6)%7;const active=m.services.map(s=>{if(k<m.from||k>m.to)return false;if(s.bits!==undefined){const f=s.from.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1-$2-$3');return s.bits[Math.round((Date.parse(d)-Date.parse(f))/86400000)]==="1"}return !s.rem?.includes(k)&&(s.add?.includes(k)||(s.from<=k&&k<=s.to&&s.days?.[wd]==="1"))});counts[d]=m.trips.filter(t=>active[t[1]]).reduce((n,t)=>n+(t[5]?Math.max(0,Math.ceil((t[4]-t[2])/t[5])):1),0)}return {...e,total:1,audited:1,counts,last:iso(m.to),note:'Aktuální oficiální GTFS Kypru s konkrétním kalendářem; počet plánovaných spojů, nikoli místa ani GPS.',refreshStamp:'2027-01-01'}}
   if(e.path==='nove-radary/coverage.json'||e.path==='nove-radary/legacy-coverage.json'){
     const country=record.path.match(/^nove-radary\/([a-z]{2})(?:-board)?\/?$/)?.[1];
     if(!country)return null;
     const all=(m[country]||[]).filter(x=>!x.shared);
     const rows=all.filter(x=>x.status==='ok'&&x.to&&Number(x.trips)>0);
-    const counts=Object.fromEntries(dates.map(d=>[d,rows.filter(x=>Number(x.endpoint_counts?.[d]??(d==='2027-03-31'?x.march31:0))>0).length]));
-    return {...e,total:all.length,audited:rows.length,counts,last:rows.map(x=>x.to).sort().at(-1)||null,refreshStamp:rows.map(x=>x.downloaded||x.checked||x.published||'').sort().at(-1)||null,note:'Vlastní zdroje země; kladné záznamy jen z explicitních počtů. Rozpis není potvrzením volných míst.'};
+    const counts=Object.fromEntries(dates.map(d=>[d,rows.filter(x=>Number(x.endpoint_counts?.[d]??(d==='2027-03-31'?x.march31:0))>0||(d==='2027-03-31'&&x.source_to>=d&&Number(x.source_march31_for_cached_templates)>0)).length]));
+    return {...e,total:all.length,audited:rows.length,counts,last:rows.map(x=>x.source_march31_for_cached_templates>0&&x.source_to?x.source_to:x.to).sort().at(-1)||null,refreshStamp:rows.map(x=>x.downloaded||x.checked||x.published||'').sort().at(-1)||null,note:'Vlastní zdroje země; kladné záznamy zahrnují doložený původní kalendář i klouzavý výřez. Zdrojový kalendář může být delší než aktuální cache; nikoli volná místa.'};
   }
   if(e.path==='kanada-radar/data/static-gtfs.json'){
     const feeds=(m.feeds||[]).filter(f=>['on','mb','oe'].includes(f.id)), runs=(m.trips||[]), base=Date.parse(m.base);
@@ -83,7 +83,7 @@ async function refreshCalendars(r){
     const extra=verifiedExtra?.records?.[record.path];if(extra&&!record.evidence.some(e=>e.path==="audit-20270101-source-evidence.json"))record.evidence.push({...extra,path:"audit-20270101-source-evidence.json",refreshStamp:verifiedExtra.checked});
     if(record.path==='irsko-radar.html'&&!record.evidence.some(e=>e.path==='dublin-data/index.json'))record.evidence.push({label:'Irsko – vložená vlastní mapa TFI',path:'dublin-data/index.json',total:1,audited:0,counts:{},note:'Kalendář vložené vlastní mapy, nikoli všech externích vrstev.'});
     record.evidence=await Promise.all(record.evidence.map(async e=>{
-      if(!calendarPaths.has(e.path))return e;
+      if(!calendarPaths.has(e.path)&&!/^presun-2027\/data\/cy-.*\.json$/.test(e.path))return e;
       const m=await readManifest(e.path);const updated=calendarEvidence(m,e,record);
       if(updated)return updated;
       return {...e,note:e.note+(m?' Poslední načtený manifest zatím neposkytl nový doložený kalendář.':' Aktuální manifest se nepodařilo načíst; zobrazen uložený výsledek.')};
@@ -107,7 +107,7 @@ async function refreshCalendars(r){
     }
   }
   // Explicit dated schedules displayed by booking pins are supplementary, not entire route coverage.
-  const scopes={"vietnam-radar.html":"VN","cambodia-radar.html":"KH","thajsko-radar.html":"TH","laos-radar.html":"LA","presun-2027/sri-lanka/index.html":"LK","etiopie-radar.html":"ET","nove-radary/atlas/":"WORLD"};
+  const scopes={"brazilie-radar.html":"BR","kena-radar.html":"KE","ghana-radar.html":"GH","paraguay-radar.html":"PY","nove-radary/il/":"IL","nove-radary/ru/":"RU","nove-radary/bo/":"BO","presun-2027/kypr.html":"CY","nemecko-radar.html":"DE","chile-radar.html":"CL","nove-radary/cn/":"CN","nove-radary/dk/":"DK","nove-radary/om/":"OM","nove-radary/kz/":"KZ","nove-radary/jo/":"JO","egypt-radar.html":"EG","nove-radary/az/":"AZ","jihoafricka-republika-radar.html":"ZA","nove-radary/hu/":"HU","nove-radary/qa/":"QA","radary-2027/kuvajt/index.html":"KW","peru-radar.html":"PE","nove-radary/ae/":"AE","vietnam-radar.html":"VN","cambodia-radar.html":"KH","thajsko-radar.html":"TH","laos-radar.html":"LA","presun-2027/sri-lanka/index.html":"LK","etiopie-radar.html":"ET","nove-radary/atlas/":"WORLD"};
   for(const record of records){const country=scopes[record.path];if(!country||!serviceCalendar?.services)continue;const rows=serviceCalendar.services.filter(r=>r.calendarSource===true&&r.evidence==="dated-schedule"&&(country==="WORLD"||r.countries?.includes(country)));if(!rows.length)continue;const datesAll=rows.flatMap(r=>r.dates||[]),counts=Object.fromEntries(dates.map(d=>[d,rows.filter(r=>r.dates?.includes(d)).length]));record.evidence=record.evidence.filter(e=>e.path!=="booking-data/calendar-rows.json");record.evidence.push({label:country==="WORLD"?"Světový přehled – datované pakety odjezdů":"Doplňkové výslovně datované jízdní řády",path:"booking-data/calendar-rows.json",audited:rows.length,total:rows.length,counts,last:datesAll.sort().at(-1)||null,note:country==="WORLD"?"Atlas je rozcestník map a doplňkových nabídek, ne úplný světový jízdní řád ani GPS.":"Vybrané doložené dny, odjezdové body a případné odhady; nikoli kompletní kalendář ani volná místa."});record.status=classify(record)}
   const counts={'partially-confirmed':0,'date-limited':0,'not-verified':0,'live-board':0,'retired':0};
   for(const p of r.projects){
