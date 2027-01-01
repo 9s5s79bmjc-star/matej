@@ -22,6 +22,11 @@ for f in cat['feeds']:
     lic=f.get('license',{})
     if f.get('spec')=='gtfs' and f.get('urls',{}).get('static_current') and lic.get('redistribution_allowed')=='yes' and lic.get('create_derived_product')=='yes' and lic.get('spdx_identifier') in ('CC0-1.0','CC-BY-4.0'):
         sources.append({'id':f['id'],'name':f.get('name',f['id']),'url':f['urls']['static_current'],'license':lic['spdx_identifier']})
+# The current feed normally changes automatically on the effective date, but the
+# documented next endpoint supplies already published upcoming airport schedules.
+for source in sources:
+    if source['id']=='f-towadakankodentetsu~toutetsu~airport~line':
+        source['next_url']=source['url']+'?rid=next'
 def sec(s):
     try:
         h,m,z=map(int,s.split(':'))
@@ -30,7 +35,7 @@ def sec(s):
     except:return None
 def mode(t):
     return 'tram' if t==0 or 900<=t<1000 else 'monorail' if t==12 or t==405 else 'metro' if t==1 or 400<=t<500 else 'rail' if t==2 or 100<=t<200 else 'bus' if t in (3,11) or 200<=t<300 or 700<=t<900 else None
-def process(src):
+def process_version(src):
     z=zipfile.ZipFile(io.BytesIO(get(src['url'])))
     if sum(f.file_size for f in z.infolist())>650_000_000:raise ValueError('expanded feed too large')
     def rows(name):
@@ -150,6 +155,32 @@ def process(src):
         if gg:item['shapes']=gg
         result.append((h,item))
     return result,audit
+def process(src):
+    """Keep the live timetable and append only dates beyond its verified end."""
+    current,audit=process_version(src)
+    next_url=src.get('next_url')
+    if not next_url:return current,audit
+    try:
+        extra,next_audit=process_version(dict(src,url=next_url))
+    except Exception as e:
+        print(src['id'],'next version unavailable:',str(e)[:120],flush=True)
+        return current,audit
+    cutoff=audit.get('active_through') or '0000-00-00'
+    new_days={d:n for d,n in next_audit['daily_trip_templates'].items() if d>cutoff and n>0}
+    if not new_days:return current,audit
+    eligible={d.replace('-','') for d in new_days}
+    for hour,item in extra:
+        # Keep each version's own stop and route tables; no overlap or duplicate vehicles.
+        item['trips']=[trip for trip in item['trips'] if trip[4] in eligible]
+        if item['trips']:current.append((hour,item))
+    merged=dict(audit)
+    merged['daily_trip_templates']={**audit['daily_trip_templates'],**new_days}
+    merged['active_through']=max(new_days)
+    merged['horizon']=max(audit['horizon'],next_audit['horizon'])
+    merged['templates']=audit['templates']+next_audit['templates']
+    merged['scope']='published service dates for eligible current and next GTFS version templates; no extrapolation or bookings'
+    merged['next_version']={'source':next_url,'from':min(new_days),'through':max(new_days)}
+    return current,merged
 def run():
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
     handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
