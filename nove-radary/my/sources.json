@@ -1,0 +1,167 @@
+[
+  {
+    "id": "ktmb",
+    "name": "KTMB – ETS, Intercity, Komuter a Shuttle",
+    "url": "https://api.data.gov.my/gtfs-static/ktmb",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/ktmb",
+    "mode": "rail",
+    "booking": "https://online.ktmb.com.my/Home/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "rapid-bus-kl",
+    "name": "Rapid KL – autobusy",
+    "url": "https://api.data.gov.my/gtfs-static/prasarana?category=rapid-bus-kl",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/prasarana?category=rapid-bus-kl",
+    "mode": "bus",
+    "booking": "https://myrapid.com.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "rapid-bus-mrtfeeder",
+    "name": "Rapid KL – přípojné autobusy MRT",
+    "url": "https://api.data.gov.my/gtfs-static/prasarana?category=rapid-bus-mrtfeeder",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/prasarana?category=rapid-bus-mrtfeeder",
+    "mode": "bus",
+    "booking": "https://myrapid.com.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "rapid-bus-penang",
+    "name": "Rapid Penang",
+    "url": "https://api.data.gov.my/gtfs-static/prasarana?category=rapid-bus-penang",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/prasarana?category=rapid-bus-penang",
+    "mode": "bus",
+    "booking": "https://myrapid.com.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "rapid-rail-kl",
+    "name": "Rapid KL – MRT, LRT, monorail",
+    "url": "https://api.data.gov.my/gtfs-static/prasarana?category=rapid-rail-kl",
+    "gps": null,
+    "mode": "metro",
+    "booking": "https://myrapid.com.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-kangar",
+    "name": "BAS.MY – kangar",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-kangar",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-kangar",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-alor-setar",
+    "name": "BAS.MY – alor setar",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-alor-setar",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-alor-setar",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-kota-bharu",
+    "name": "BAS.MY – kota bharu",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-kota-bharu",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-kota-bharu",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-kuala-terengganu",
+    "name": "BAS.MY – kuala terengganu",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-kuala-terengganu",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-kuala-terengganu",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-ipoh",
+    "name": "BAS.MY – ipoh",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-ipoh",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-ipoh",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-seremban-a",
+    "name": "BAS.MY – seremban a",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-seremban-a",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-seremban-a",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-seremban-b",
+    "name": "BAS.MY – seremban b",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-seremban-b",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-seremban-b",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-melaka",
+    "name": "BAS.MY – melaka",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-melaka",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-melaka",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-johor",
+    "name": "BAS.MY – johor",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-johor",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-johor",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  },
+  {
+    "id": "mybas-kuching",
+    "name": "BAS.MY – kuching",
+    "url": "https://api.data.gov.my/gtfs-static/mybas-kuching",
+    "gps": "https://api.data.gov.my/gtfs-realtime/vehicle-position/mybas-kuching",
+    "mode": "bus",
+    "booking": "https://bas.my/",
+    "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
+    "license": "CC BY 4.0 · data.gov.my",
+    "zone": "Asia/Kuala_Lumpur"
+  }
+]
