@@ -220,7 +220,9 @@
     "tourNote": "https://cubasbest.com/day-trips-from-trinidad-cuba/",
     "ferry": "https://guiacubana.com/guias/guia-isla-de-la-juventud.html",
     "ferryBreak": "https://www.14ymedio.com/cuba/ferry-isla-juventud-vuelve-averiarse_1_1132462.html",
-    "santiago": "https://www.directoriocubano.info/santiago-de-cuba/transporte-santiago-cuba-prioridad-hospitales/"
+    "santiago": "https://www.directoriocubano.info/santiago-de-cuba/transporte-santiago-cuba-prioridad-hospitales/",
+    "railJan": "https://telemetr.me/content/EmpresaViajero",
+    "railJanOfficial": "https://t.me/EmpresaViajero"
   },
   "trips": [
     {
@@ -831,6 +833,454 @@
       "durationSource": "granmaDuration",
       "arrivalEstimated": true,
       "note": "16 mezilehlých zastávek bez zveřejněných časů; příjezd je odvozen z přibližné doby 2 h 40 min. Provoz závisí na palivu."
+    },
+    {
+      "id": "N04",
+      "source": "railJan",
+      "durationSource": "rail",
+      "mode": "rail",
+      "operator": "UFC / Viajero – dálkový vlak",
+      "dates": [
+        "2027-01-02"
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "guantanamo",
+          "minute": 700
+        },
+        {
+          "station": "caco",
+          "minute": 980
+        },
+        {
+          "station": "tunas",
+          "minute": 1070
+        },
+        {
+          "station": "camaguey",
+          "minute": 1230
+        },
+        {
+          "station": "ciego",
+          "minute": 1376
+        },
+        {
+          "station": "santaclara",
+          "minute": 1560
+        },
+        {
+          "station": "matanzas",
+          "minute": 1755
+        },
+        {
+          "station": "havrail",
+          "minute": 1865
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "night": true,
+      "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Jízda ani volná místa nejsou potvrzeny."
+    },
+    {
+      "id": "N03",
+      "source": "railJan",
+      "durationSource": "rail",
+      "mode": "rail",
+      "operator": "UFC / Viajero – dálkový vlak",
+      "dates": [
+        "2027-01-04"
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havrail",
+          "minute": 1140
+        },
+        {
+          "station": "matanzas",
+          "minute": 1255
+        },
+        {
+          "station": "santaclara",
+          "minute": 1453
+        },
+        {
+          "station": "ciego",
+          "minute": 1638
+        },
+        {
+          "station": "camaguey",
+          "minute": 1792
+        },
+        {
+          "station": "tunas",
+          "minute": 1943
+        },
+        {
+          "station": "caco",
+          "minute": 2031
+        },
+        {
+          "station": "guantanamo",
+          "minute": 2295
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "night": true,
+      "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Jízda ani volná místa nejsou potvrzeny."
+    },
+    {
+      "id": "N08",
+      "source": "railJan",
+      "durationSource": "rail",
+      "mode": "rail",
+      "operator": "UFC / Viajero – dálkový vlak",
+      "dates": [
+        "2027-01-07"
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "manzanillo",
+          "minute": 845
+        },
+        {
+          "station": "bayamo",
+          "minute": 1020
+        },
+        {
+          "station": "camaguey",
+          "minute": 1358
+        },
+        {
+          "station": "ciego",
+          "minute": 1506
+        },
+        {
+          "station": "santaclara",
+          "minute": 1751
+        },
+        {
+          "station": "matanzas",
+          "minute": 1952
+        },
+        {
+          "station": "havrail",
+          "minute": 2060
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "night": true,
+      "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Oznámení uvádí Bayamo/Manzanillo; počáteční bod v Manzanillu je orientační dle starší trasy. Jízda ani volná místa nejsou potvrzeny."
+    },
+    {
+      "id": "N02",
+      "source": "railJan",
+      "durationSource": "rail",
+      "mode": "rail",
+      "operator": "UFC / Viajero – dálkový vlak",
+      "dates": [
+        "2027-01-07"
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "santiago",
+          "minute": 670
+        },
+        {
+          "station": "caco",
+          "minute": 820
+        },
+        {
+          "station": "tunas",
+          "minute": 911
+        },
+        {
+          "station": "camaguey",
+          "minute": 1073
+        },
+        {
+          "station": "ciego",
+          "minute": 1214
+        },
+        {
+          "station": "santaclara",
+          "minute": 1410
+        },
+        {
+          "station": "matanzas",
+          "minute": 1545
+        },
+        {
+          "station": "havrail",
+          "minute": 1715
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "night": true,
+      "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Jízda ani volná místa nejsou potvrzeny."
+    },
+    {
+      "id": "N01",
+      "source": "railJan",
+      "durationSource": "rail",
+      "mode": "rail",
+      "operator": "UFC / Viajero – dálkový vlak",
+      "dates": [
+        "2027-01-09"
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havrail",
+          "minute": 1160
+        },
+        {
+          "station": "matanzas",
+          "minute": 1275
+        },
+        {
+          "station": "santaclara",
+          "minute": 1473
+        },
+        {
+          "station": "ciego",
+          "minute": 1657
+        },
+        {
+          "station": "camaguey",
+          "minute": 1808
+        },
+        {
+          "station": "tunas",
+          "minute": 1960
+        },
+        {
+          "station": "caco",
+          "minute": 2043
+        },
+        {
+          "station": "santiago",
+          "minute": 2190
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "night": true,
+      "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Jízda ani volná místa nejsou potvrzeny."
+    },
+    {
+      "id": "N07",
+      "source": "railJan",
+      "durationSource": "rail",
+      "mode": "rail",
+      "operator": "UFC / Viajero – dálkový vlak",
+      "dates": [
+        "2027-01-10"
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havrail",
+          "minute": 620
+        },
+        {
+          "station": "matanzas",
+          "minute": 734
+        },
+        {
+          "station": "santaclara",
+          "minute": 938
+        },
+        {
+          "station": "ciego",
+          "minute": 1131
+        },
+        {
+          "station": "camaguey",
+          "minute": 1287
+        },
+        {
+          "station": "bayamo",
+          "minute": 1610
+        },
+        {
+          "station": "manzanillo",
+          "minute": 1750
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "night": true,
+      "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Oznámení uvádí Bayamo/Manzanillo; konečný bod v Manzanillu je orientační dle starší trasy. Jízda ani volná místa nejsou potvrzeny."
+    },
+    {
+      "id": "N05",
+      "source": "railJan",
+      "durationSource": "rail",
+      "mode": "rail",
+      "operator": "UFC / Viajero – dálkový vlak",
+      "dates": [
+        "2027-01-11"
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havrail",
+          "minute": 1155
+        },
+        {
+          "station": "matanzas",
+          "minute": 1270
+        },
+        {
+          "station": "santaclara",
+          "minute": 1475
+        },
+        {
+          "station": "ciego",
+          "minute": 1680
+        },
+        {
+          "station": "camaguey",
+          "minute": 1836
+        },
+        {
+          "station": "tunas",
+          "minute": 1986
+        },
+        {
+          "station": "caco",
+          "minute": 2082
+        },
+        {
+          "station": "holguin",
+          "minute": 2120
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "night": true,
+      "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Jízda ani volná místa nejsou potvrzeny."
+    },
+    {
+      "id": "N06",
+      "source": "railJan",
+      "durationSource": "rail",
+      "mode": "rail",
+      "operator": "UFC / Viajero – dálkový vlak",
+      "dates": [
+        "2027-01-13"
+      ],
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "holguin",
+          "minute": 925
+        },
+        {
+          "station": "caco",
+          "minute": 967
+        },
+        {
+          "station": "tunas",
+          "minute": 1067
+        },
+        {
+          "station": "camaguey",
+          "minute": 1229
+        },
+        {
+          "station": "ciego",
+          "minute": 1379
+        },
+        {
+          "station": "santaclara",
+          "minute": 1589
+        },
+        {
+          "station": "matanzas",
+          "minute": 1788
+        },
+        {
+          "station": "havrail",
+          "minute": 1895
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "night": true,
+      "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Jízda ani volná místa nejsou potvrzeny."
     }
   ],
   "refs": [
@@ -850,10 +1300,11 @@
         "caco"
       ],
       "title": "Dálkové i noční vlaky (UFC)",
-      "note": "Vlaky 1/2 Havana–Santiago, 3/4 Havana–Guantánamo, 5/6 Havana–Holguín, 7/8 Havana–Manzanillo: historické časy jsou v Seat61. V listopadu 2026 byla oznámena základní četnost jednou za 16 dní a mimořádné spoje s krátkým předstihem. Konkrétní datum není potvrzeno, proto žádná pohyblivá tečka. Vozy k sezení; lůžka nejsou doložena.",
+      "note": "Viajero 29. 12. oznámil osm konkrétních odjezdů 2.–13. ledna 2027. Jejich pohyblivé tečky se zobrazují pouze v den plánované jízdy; další časy jsou orientační odhady ze staršího jízdního řádu. Druhá polovina ledna zatím nedoložena. Vozy k sezení; lůžka nejsou doložena.",
       "sources": [
+        "railJanOfficial",
+        "railJan",
         "rail",
-        "railCurrent",
         "booking"
       ]
     },
