@@ -1,0 +1,992 @@
+{
+  "checked": "2027-01-01",
+  "from": "2026-12-31",
+  "technicalTo": "2027-03-31",
+  "timeZone": "America/Havana",
+  "dateValidityConfirmed": false,
+  "gps": "unavailable",
+  "coords": {
+    "havana": [
+      "Havana · terminal dálkových autobusů (orientační)",
+      23.126,
+      -82.382
+    ],
+    "havrail": [
+      "Havana · Le Coubre / železnice (orientační)",
+      23.131,
+      -82.358
+    ],
+    "havapt": [
+      "Havana · letiště José Martí T3",
+      22.989,
+      -82.409
+    ],
+    "matanzas": [
+      "Matanzas",
+      23.044,
+      -81.575
+    ],
+    "varapt": [
+      "Varadero · letiště Juan Gualberto Gómez",
+      23.034,
+      -81.435
+    ],
+    "varadero": [
+      "Varadero",
+      23.143,
+      -81.257
+    ],
+    "pinar": [
+      "Pinar del Río",
+      22.417,
+      -83.696
+    ],
+    "vinales": [
+      "Viñales",
+      22.615,
+      -83.707
+    ],
+    "terrazas": [
+      "Las Terrazas",
+      22.845,
+      -82.945
+    ],
+    "soroa": [
+      "Soroa",
+      22.796,
+      -83.016
+    ],
+    "larga": [
+      "Playa Larga",
+      22.281,
+      -81.204
+    ],
+    "giron": [
+      "Playa Girón",
+      22.063,
+      -81.029
+    ],
+    "cienfuegos": [
+      "Cienfuegos",
+      22.149,
+      -80.453
+    ],
+    "trinidad": [
+      "Trinidad",
+      21.802,
+      -79.984
+    ],
+    "santaclara": [
+      "Santa Clara",
+      22.407,
+      -79.966
+    ],
+    "spiritus": [
+      "Sancti Spíritus",
+      21.93,
+      -79.443
+    ],
+    "ciego": [
+      "Ciego de Ávila",
+      21.84,
+      -78.76
+    ],
+    "camaguey": [
+      "Camagüey",
+      21.386,
+      -77.92
+    ],
+    "tunas": [
+      "Las Tunas",
+      20.961,
+      -76.954
+    ],
+    "holguin": [
+      "Holguín",
+      20.886,
+      -76.259
+    ],
+    "holapt": [
+      "Holguín · letiště Frank País",
+      20.786,
+      -76.315
+    ],
+    "bayamo": [
+      "Bayamo",
+      20.378,
+      -76.643
+    ],
+    "manzanillo": [
+      "Manzanillo",
+      20.343,
+      -77.116
+    ],
+    "santiago": [
+      "Santiago de Cuba",
+      20.024,
+      -75.826
+    ],
+    "guantanamo": [
+      "Guantánamo",
+      20.144,
+      -75.21
+    ],
+    "moron": [
+      "Morón",
+      22.107,
+      -78.628
+    ],
+    "caco": [
+      "Cacocum",
+      20.735,
+      -76.326
+    ],
+    "batabano": [
+      "Surgidero de Batabanó · přístav (orientační)",
+      22.713,
+      -82.291
+    ],
+    "gerona": [
+      "Nueva Gerona · přístav (orientační)",
+      21.884,
+      -82.801
+    ],
+    "regla": [
+      "Regla",
+      23.126,
+      -82.333
+    ],
+    "casablanca": [
+      "Casablanca",
+      23.143,
+      -82.349
+    ],
+    "iznaga": [
+      "Manaca Iznaga",
+      21.847,
+      -79.864
+    ],
+    "caimanera": [
+      "Caimanera",
+      19.996,
+      -75.157
+    ],
+    "boqueron": [
+      "Boquerón",
+      20.013,
+      -75.25
+    ],
+    "artemisa": [
+      "Artemisa",
+      22.813,
+      -82.762
+    ],
+    "hershey": [
+      "Camilo Cienfuegos (Hershey)",
+      23.139,
+      -81.921
+    ],
+    "baracoa": [
+      "Baracoa",
+      20.348,
+      -74.497
+    ]
+  },
+  "links": {
+    "v1": "https://holiplus.com/en/tour/522mE/viazul-cuba-havana-matanzas-varadero-airport-varadero-collective-transfer-services",
+    "v2": "https://holiplus.com/en/tour/522mI/viazul-cuba-varadero-varadero-airport-matanzas-havana-collective-transfer-services",
+    "v3": "https://holiplus.com/en/tour/522me/viazul-cuba-havana-las-terrazas-soroa-pinar-del-rio-vinales-collective-transfer-services",
+    "v4": "https://holiplus.com/en/tour/522m7/viazul-cuba-vinales-pinar-del-rio-soroa-las-terrazas-havana-collective-transfer-services",
+    "v5": "https://holiplus.com/en/tour/522mc/viazul-cuba-havana-playa-larga-playa-giron-cienfuegos-trinidad-collective-transfer-services",
+    "v6": "https://holiplus.com/en/tour/522mC/viazul-cuba-trinidad-cienfuegos-playa-giron-playa-larga-havana-collective-transfer-services",
+    "v7": "https://holiplus.com/en/tour/522mY/viazul-cuba-havana-camaguey-bayamo-santiago-de-cuba-collective-transfer-services",
+    "v8": "https://holiplus.com/en/tour/522mK/viazul-cuba-havana-santa-clara-sancti-spiritus-ciego-de-avila-camaguey-las-tunas-bayamo-santiago-de-cuba-collective-transfer-services",
+    "v9": "https://holiplus.com/en/tour/522ml/viazul-cuba-havana-matanzas-varadero-airport-varadero-santa-clara-sancti-spiritus-ciego-de-avila-camaguey-las-tunas-holguin-holguin-airport-bayamo-santiago-de-cuba-collective-transfer-services",
+    "v10": "https://holiplus.com/en/tour/522md/viazul-cuba-santiago-de-cuba-bayamo-holguin-airport-holguin-camaguey-ciego-de-avila-havana-airport-havana-collective-transfer-services",
+    "v11": "https://holiplus.com/en/tour/522mN/viazul-cuba-santiago-de-cuba-bayamo-holguin-airport-holguin-las-tunas-sancti-spiritus-santa-clara-havana-airport-havana-collective-transfer-services",
+    "v12": "https://holiplus.com/en/tour/522mO/viazul-cuba-santiago-de-cuba-bayamo-camaguey-ciego-de-avila-havana-airport-havana-collective-transfer-services",
+    "granma": "https://www.directoriocubano.info/noticias/tren-bayamo-manzanillo-amplia-salidas/",
+    "granmaDuration": "https://www.directoriocubano.info/servicios/tren-bayamo-manzanillo-horarios-precio/",
+    "rail": "https://www.seat61.com/Cuba.htm",
+    "railCurrent": "https://www.directoriocubano.info/noticias/comprar-pasaje-tren-cuba-reventa-aplicacion-viajando-diciembre/",
+    "guantanamo": "https://www.directoriocubano.info/servicios/precios-tren-guantanamo/",
+    "ministry": "https://www.mitrans.gob.cu/",
+    "viazul": "https://viazul.wetransp.com/",
+    "viazulNetwork": "https://www.directoriocubano.info/actualidad/reservas-viazul-exterior-rutas-pagos/",
+    "booking": "https://www.directoriocubano.info/cuba/informacion-oficial-sobre-importantes-cambios-en-la-transportacion-en-cuba/",
+    "havana": "https://www.cuba.travel/en/wheretogo/havana/usefulinformation/howtoget",
+    "urban": "https://ipsnoticias.net/2025/10/crisis-del-transporte-en-cuba-resiliencia-con-apoyo-de-las-redes/",
+    "tour": "https://www.cuba.travel/destinos/trinidad/transporte",
+    "tourNote": "https://cubasbest.com/day-trips-from-trinidad-cuba/",
+    "ferry": "https://guiacubana.com/guias/guia-isla-de-la-juventud.html",
+    "ferryBreak": "https://www.14ymedio.com/cuba/ferry-isla-juventud-vuelve-averiarse_1_1132462.html",
+    "santiago": "https://www.directoriocubano.info/santiago-de-cuba/transporte-santiago-cuba-prioridad-hospitales/"
+  },
+  "trips": [
+    {
+      "id": "V01",
+      "source": "v1",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havana",
+          "minute": 490
+        },
+        {
+          "station": "matanzas",
+          "minute": 615
+        },
+        {
+          "station": "varapt",
+          "minute": 650
+        },
+        {
+          "station": "varadero",
+          "minute": 675
+        }
+      ]
+    },
+    {
+      "id": "V02",
+      "source": "v2",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "varadero",
+          "minute": 530
+        },
+        {
+          "station": "varapt",
+          "minute": 550
+        },
+        {
+          "station": "matanzas",
+          "minute": 580
+        },
+        {
+          "station": "havana",
+          "minute": 700
+        }
+      ]
+    },
+    {
+      "id": "V03",
+      "source": "v2",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "varadero",
+          "minute": 990
+        },
+        {
+          "station": "varapt",
+          "minute": 1010
+        },
+        {
+          "station": "matanzas",
+          "minute": 1040
+        },
+        {
+          "station": "havana",
+          "minute": 1160
+        }
+      ]
+    },
+    {
+      "id": "V04",
+      "source": "v3",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havana",
+          "minute": 450
+        },
+        {
+          "station": "havapt",
+          "minute": 490
+        },
+        {
+          "station": "terrazas",
+          "minute": 575
+        },
+        {
+          "station": "soroa",
+          "minute": 610
+        },
+        {
+          "station": "pinar",
+          "minute": 700
+        },
+        {
+          "station": "vinales",
+          "minute": 755
+        }
+      ]
+    },
+    {
+      "id": "V05",
+      "source": "v4",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "vinales",
+          "minute": 1020
+        },
+        {
+          "station": "pinar",
+          "minute": 1065
+        },
+        {
+          "station": "soroa",
+          "minute": 1145
+        },
+        {
+          "station": "terrazas",
+          "minute": 1180
+        },
+        {
+          "station": "havapt",
+          "minute": 1265
+        },
+        {
+          "station": "havana",
+          "minute": 1310
+        }
+      ]
+    },
+    {
+      "id": "V06",
+      "source": "v5",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havana",
+          "minute": 900
+        },
+        {
+          "station": "larga",
+          "minute": 1090
+        },
+        {
+          "station": "giron",
+          "minute": 1130
+        },
+        {
+          "station": "cienfuegos",
+          "minute": 1220
+        },
+        {
+          "station": "trinidad",
+          "minute": 1325
+        }
+      ]
+    },
+    {
+      "id": "V07",
+      "source": "v6",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "trinidad",
+          "minute": 360
+        },
+        {
+          "station": "cienfuegos",
+          "minute": 455
+        },
+        {
+          "station": "giron",
+          "minute": 545
+        },
+        {
+          "station": "larga",
+          "minute": 585
+        },
+        {
+          "station": "havapt",
+          "minute": 770
+        },
+        {
+          "station": "havana",
+          "minute": 820
+        }
+      ]
+    },
+    {
+      "id": "V08",
+      "source": "v7",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havana",
+          "minute": 1435
+        },
+        {
+          "station": "camaguey",
+          "minute": 1895
+        },
+        {
+          "station": "bayamo",
+          "minute": 2110
+        },
+        {
+          "station": "santiago",
+          "minute": 2250
+        }
+      ]
+    },
+    {
+      "id": "V09",
+      "source": "v8",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havana",
+          "minute": 970
+        },
+        {
+          "station": "santaclara",
+          "minute": 1245
+        },
+        {
+          "station": "spiritus",
+          "minute": 1345
+        },
+        {
+          "station": "ciego",
+          "minute": 1430
+        },
+        {
+          "station": "camaguey",
+          "minute": 1550
+        },
+        {
+          "station": "tunas",
+          "minute": 1675
+        },
+        {
+          "station": "bayamo",
+          "minute": 1760
+        },
+        {
+          "station": "santiago",
+          "minute": 1900
+        }
+      ]
+    },
+    {
+      "id": "V10",
+      "source": "v9",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "havana",
+          "minute": 985
+        },
+        {
+          "station": "matanzas",
+          "minute": 1095
+        },
+        {
+          "station": "varapt",
+          "minute": 1130
+        },
+        {
+          "station": "varadero",
+          "minute": 1155
+        },
+        {
+          "station": "santaclara",
+          "minute": 1405
+        },
+        {
+          "station": "spiritus",
+          "minute": 1505
+        },
+        {
+          "station": "ciego",
+          "minute": 1590
+        },
+        {
+          "station": "camaguey",
+          "minute": 1710
+        },
+        {
+          "station": "tunas",
+          "minute": 1835
+        },
+        {
+          "station": "holguin",
+          "minute": 1920
+        },
+        {
+          "station": "holapt",
+          "minute": 1950
+        },
+        {
+          "station": "bayamo",
+          "minute": 2030
+        },
+        {
+          "station": "santiago",
+          "minute": 2170
+        }
+      ]
+    },
+    {
+      "id": "V11",
+      "source": "v10",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "santiago",
+          "minute": 900
+        },
+        {
+          "station": "bayamo",
+          "minute": 1030
+        },
+        {
+          "station": "holapt",
+          "minute": 1100
+        },
+        {
+          "station": "holguin",
+          "minute": 1165
+        },
+        {
+          "station": "camaguey",
+          "minute": 1370
+        },
+        {
+          "station": "ciego",
+          "minute": 1490
+        },
+        {
+          "station": "havapt",
+          "minute": 1895
+        },
+        {
+          "station": "havana",
+          "minute": 1945
+        }
+      ]
+    },
+    {
+      "id": "V12",
+      "source": "v11",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "santiago",
+          "minute": 1225
+        },
+        {
+          "station": "bayamo",
+          "minute": 1355
+        },
+        {
+          "station": "holapt",
+          "minute": 1425
+        },
+        {
+          "station": "holguin",
+          "minute": 1445
+        },
+        {
+          "station": "tunas",
+          "minute": 1530
+        },
+        {
+          "station": "spiritus",
+          "minute": 1840
+        },
+        {
+          "station": "santaclara",
+          "minute": 1940
+        },
+        {
+          "station": "havapt",
+          "minute": 2200
+        },
+        {
+          "station": "havana",
+          "minute": 2250
+        }
+      ]
+    },
+    {
+      "id": "V13",
+      "source": "v12",
+      "mode": "bus",
+      "operator": "Viazul (nabídka Holiplus)",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "santiago",
+          "minute": 455
+        },
+        {
+          "station": "bayamo",
+          "minute": 585
+        },
+        {
+          "station": "camaguey",
+          "minute": 795
+        },
+        {
+          "station": "ciego",
+          "minute": 930
+        },
+        {
+          "station": "havapt",
+          "minute": 1320
+        },
+        {
+          "station": "havana",
+          "minute": 1370
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "source": "granma",
+      "mode": "rail",
+      "operator": "Unión de Ferrocarriles de Cuba",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "stops": [
+        {
+          "station": "bayamo",
+          "minute": 1035
+        },
+        {
+          "station": "manzanillo",
+          "minute": 1195
+        }
+      ],
+      "price": "400 CUP (hlášeno 18. 10. 2026)",
+      "durationSource": "granmaDuration",
+      "arrivalEstimated": true,
+      "note": "16 mezilehlých zastávek bez zveřejněných časů; příjezd je odvozen z přibližné doby 2 h 40 min. Provoz závisí na palivu."
+    },
+    {
+      "id": "R02",
+      "source": "granma",
+      "mode": "rail",
+      "operator": "Unión de Ferrocarriles de Cuba",
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "manzanillo",
+          "minute": 300
+        },
+        {
+          "station": "bayamo",
+          "minute": 460
+        }
+      ],
+      "price": "400 CUP (hlášeno 18. 10. 2026)",
+      "durationSource": "granmaDuration",
+      "arrivalEstimated": true,
+      "note": "16 mezilehlých zastávek bez zveřejněných časů; příjezd je odvozen z přibližné doby 2 h 40 min. Provoz závisí na palivu."
+    }
+  ],
+  "refs": [
+    {
+      "stations": [
+        "havrail",
+        "santaclara",
+        "camaguey",
+        "tunas",
+        "holguin",
+        "santiago",
+        "guantanamo",
+        "bayamo",
+        "manzanillo",
+        "matanzas",
+        "ciego",
+        "caco"
+      ],
+      "title": "Dálkové i noční vlaky (UFC)",
+      "note": "Vlaky 1/2 Havana–Santiago, 3/4 Havana–Guantánamo, 5/6 Havana–Holguín, 7/8 Havana–Manzanillo: historické časy jsou v Seat61. V listopadu 2026 byla oznámena základní četnost jednou za 16 dní a mimořádné spoje s krátkým předstihem. Konkrétní datum není potvrzeno, proto žádná pohyblivá tečka. Vozy k sezení; lůžka nejsou doložena.",
+      "sources": [
+        "rail",
+        "railCurrent",
+        "booking"
+      ]
+    },
+    {
+      "stations": [
+        "guantanamo",
+        "holguin",
+        "santiago",
+        "caimanera",
+        "boqueron"
+      ],
+      "title": "Regionální železnice Guantánamo",
+      "note": "Podle zprávy 9. 10. 2026: do Holguínu úterý a sobota (800 CUP), do Santiaga pondělí a pátek (600 CUP); Caimanera a Boquerón dvakrát denně. Časy chybějí; jízdné i provoz ověř před cestou.",
+      "sources": [
+        "guantanamo",
+        "booking"
+      ]
+    },
+    {
+      "stations": [
+        "ciego",
+        "moron"
+      ],
+      "title": "Ciego de Ávila – Morón",
+      "note": "Regionální železniční spojení podle přehledu Seat61; současné časy a provoz nepotvrzeny.",
+      "sources": [
+        "rail",
+        "ministry"
+      ]
+    },
+    {
+      "stations": [
+        "havrail",
+        "hershey",
+        "matanzas",
+        "casablanca"
+      ],
+      "title": "Hershey – místní železnice",
+      "note": "Historická elektrická železniční trať; současný rozpis a provoz neověřeny.",
+      "sources": [
+        "rail",
+        "ministry"
+      ]
+    },
+    {
+      "stations": [
+        "trinidad",
+        "iznaga"
+      ],
+      "title": "Turistický vlak Valle de los Ingenios",
+      "note": "Výletní vlak podle oficiálního turistického portálu, provoz a denní termíny nutno potvrdit na místě.",
+      "sources": [
+        "tour",
+        "tourNote"
+      ]
+    },
+    {
+      "stations": [
+        "havana",
+        "santiago"
+      ],
+      "title": "Městská doprava",
+      "note": "Havana má aplikaci MW Urbanos s GPS pro část autobusů; veřejné autorizované rozhraní pro připojení do této mapy se nepodařilo najít. Pro Santiago existují městské a regionální autobusové spoje s omezenou nabídkou.",
+      "sources": [
+        "urban",
+        "santiago",
+        "ministry"
+      ]
+    },
+    {
+      "stations": [
+        "batabano",
+        "gerona"
+      ],
+      "title": "Lodní spojení Isla de la Juventud",
+      "note": "Trajekt Perseverancia měl poruchu v říjnu 2026; náhradní katamarán V2V Empress a jednotlivé termíny oznamované dle provozu. Jízdní řád pro leden 2027 nebyl potvrzen. Rezervace přes agentury Viajero.",
+      "sources": [
+        "ferry",
+        "ferryBreak",
+        "booking"
+      ]
+    },
+    {
+      "stations": [
+        "havana",
+        "regla",
+        "casablanca"
+      ],
+      "title": "Přívozy v zálivu Havana",
+      "note": "Přívozy do Regla a Casablanca podle turistického portálu. Aktuální časy a frekvence nejsou potvrzeny.",
+      "sources": [
+        "havana"
+      ]
+    },
+    {
+      "stations": [
+        "havana",
+        "havapt",
+        "pinar",
+        "vinales",
+        "cienfuegos",
+        "trinidad",
+        "santaclara",
+        "spiritus",
+        "camaguey",
+        "holguin",
+        "bayamo",
+        "santiago",
+        "varadero",
+        "larga",
+        "giron"
+      ],
+      "title": "Dálkové autobusy Viazul",
+      "note": "Síť uváděná dopravcem v listopadu 2026. Aktuální dostupnost přímé rezervace zkontroluj na oficiálním webu; zveřejněný rozpis Holiplus není potvrzením provozu.",
+      "sources": [
+        "viazul",
+        "viazulNetwork",
+        "havana"
+      ]
+    },
+    {
+      "stations": [
+        "santiago",
+        "artemisa",
+        "matanzas",
+        "havrail"
+      ],
+      "title": "Ómnibus Nacionales",
+      "note": "Zpráva z října 2026 uvádí nepravidelné regionální autobusy mezi Santiagem a dalšími provinciemi. Přesný jízdní řád není potvrzen; jízdenky v agenturách Viajero.",
+      "sources": [
+        "santiago",
+        "booking"
+      ]
+    }
+  ]
+}

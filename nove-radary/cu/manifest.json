@@ -1,0 +1,52 @@
+{
+  "checked": "2027-01-01",
+  "calendar_confirmed_to": null,
+  "technical_to": "2027-03-31",
+  "timezone": "America/Havana",
+  "mode": "recurring-published-schedule-estimates",
+  "gps_feeds": 0,
+  "station_reference_points": 36,
+  "schedule_templates": {
+    "total": 15,
+    "bus": 13,
+    "rail": 2,
+    "night": 5
+  },
+  "data": "timetable.json",
+  "sources": {
+    "v1": "https://holiplus.com/en/tour/522mE/viazul-cuba-havana-matanzas-varadero-airport-varadero-collective-transfer-services",
+    "v2": "https://holiplus.com/en/tour/522mI/viazul-cuba-varadero-varadero-airport-matanzas-havana-collective-transfer-services",
+    "v3": "https://holiplus.com/en/tour/522me/viazul-cuba-havana-las-terrazas-soroa-pinar-del-rio-vinales-collective-transfer-services",
+    "v4": "https://holiplus.com/en/tour/522m7/viazul-cuba-vinales-pinar-del-rio-soroa-las-terrazas-havana-collective-transfer-services",
+    "v5": "https://holiplus.com/en/tour/522mc/viazul-cuba-havana-playa-larga-playa-giron-cienfuegos-trinidad-collective-transfer-services",
+    "v6": "https://holiplus.com/en/tour/522mC/viazul-cuba-trinidad-cienfuegos-playa-giron-playa-larga-havana-collective-transfer-services",
+    "v7": "https://holiplus.com/en/tour/522mY/viazul-cuba-havana-camaguey-bayamo-santiago-de-cuba-collective-transfer-services",
+    "v8": "https://holiplus.com/en/tour/522mK/viazul-cuba-havana-santa-clara-sancti-spiritus-ciego-de-avila-camaguey-las-tunas-bayamo-santiago-de-cuba-collective-transfer-services",
+    "v9": "https://holiplus.com/en/tour/522ml/viazul-cuba-havana-matanzas-varadero-airport-varadero-santa-clara-sancti-spiritus-ciego-de-avila-camaguey-las-tunas-holguin-holguin-airport-bayamo-santiago-de-cuba-collective-transfer-services",
+    "v10": "https://holiplus.com/en/tour/522md/viazul-cuba-santiago-de-cuba-bayamo-holguin-airport-holguin-camaguey-ciego-de-avila-havana-airport-havana-collective-transfer-services",
+    "v11": "https://holiplus.com/en/tour/522mN/viazul-cuba-santiago-de-cuba-bayamo-holguin-airport-holguin-las-tunas-sancti-spiritus-santa-clara-havana-airport-havana-collective-transfer-services",
+    "v12": "https://holiplus.com/en/tour/522mO/viazul-cuba-santiago-de-cuba-bayamo-camaguey-ciego-de-avila-havana-airport-havana-collective-transfer-services",
+    "granma": "https://www.directoriocubano.info/noticias/tren-bayamo-manzanillo-amplia-salidas/",
+    "granmaDuration": "https://www.directoriocubano.info/servicios/tren-bayamo-manzanillo-horarios-precio/",
+    "rail": "https://www.seat61.com/Cuba.htm",
+    "railCurrent": "https://www.directoriocubano.info/noticias/comprar-pasaje-tren-cuba-reventa-aplicacion-viajando-diciembre/",
+    "guantanamo": "https://www.directoriocubano.info/servicios/precios-tren-guantanamo/",
+    "ministry": "https://www.mitrans.gob.cu/",
+    "viazul": "https://viazul.wetransp.com/",
+    "viazulNetwork": "https://www.directoriocubano.info/actualidad/reservas-viazul-exterior-rutas-pagos/",
+    "booking": "https://www.directoriocubano.info/cuba/informacion-oficial-sobre-importantes-cambios-en-la-transportacion-en-cuba/",
+    "havana": "https://www.cuba.travel/en/wheretogo/havana/usefulinformation/howtoget",
+    "urban": "https://ipsnoticias.net/2025/10/crisis-del-transporte-en-cuba-resiliencia-con-apoyo-de-las-redes/",
+    "tour": "https://www.cuba.travel/destinos/trinidad/transporte",
+    "tourNote": "https://cubasbest.com/day-trips-from-trinidad-cuba/",
+    "ferry": "https://guiacubana.com/guias/guia-isla-de-la-juventud.html",
+    "ferryBreak": "https://www.14ymedio.com/cuba/ferry-isla-juventud-vuelve-averiarse_1_1132462.html",
+    "santiago": "https://www.directoriocubano.info/santiago-de-cuba/transporte-santiago-cuba-prioridad-hospitales/"
+  },
+  "notes": [
+    "Nabídky Holiplus/Viazul nejsou potvrzením provozu konkrétního dne.",
+    "Regionální vlaky Bayamo–Manzanillo mají publikované dny a časy odjezdu, příjezd je odhad z doby jízdy.",
+    "Dálkové a turistické vlaky, MHD a lodě bez potvrzených rozpisů jsou jen referenční body.",
+    "31. 3. 2027 je technická hranice zobrazení a nikoli potvrzená platnost jízdního řádu. Po ní se rozpisy nepoužijí bez aktualizace."
+  ]
+}
