@@ -1,0 +1,72 @@
+name: Check Netherlands public sources
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/qa-netherlands-radar.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Validate the published current-hour timetable
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime as dt, gzip, json, re, urllib.request, time
+          base = 'https://9s5s79bmjc-star.github.io/matej/'
+          def fetch(path):
+              req = urllib.request.Request(base + path, headers={'User-Agent':'Matej radar source check','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  assert response.status == 200, (path, response.status)
+                  return response.read()
+          html = fetch('nizozemsko-radar.html').decode()
+          assert 'nizozemsko-novy-worker.js' in html, 'Published Netherlands page is not using the current worker'
+          worker = fetch('nizozemsko-novy-worker.js')
+          assert len(worker) > 100, 'Worker unavailable'
+          manifest = json.loads(fetch('nizozemsko-data/manifest.json'))
+          key = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H')
+          file = manifest['hours'].get(key)
+          assert isinstance(file,str) and re.fullmatch(r'\d{8}-\d{2}\.jsonl\.gz',file), f'No published hourly timetable for {key}'
+          packed = fetch('nizozemsko-data/' + file)
+          records = [json.loads(line) for line in gzip.decompress(packed).splitlines() if line.strip()]
+          assert records and all(isinstance(r,dict) and all(isinstance(r.get(k),list) for k in ('stops','routes','trips')) for r in records), 'Invalid current hour packet'
+          assert sum(len(r['trips']) for r in records)>0, 'No timetable trips in current hour'
+          print('Current hour:', key, 'sources:', [r.get('source') for r in records], 'trip templates:', sum(len(r['trips']) for r in records))
+          print('Publication:', manifest.get('generated'), 'Unavailable catalog sources:', len(manifest.get('failed',[])))
+          PY
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Open current map and check scheduled markers
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              const page=await browser.newPage({viewport:{width:430,height:932}});
+              const errors=[];
+              page.on('pageerror',e=>errors.push(e.message));
+              await page.goto('https://9s5s79bmjc-star.github.io/matej/nizozemsko-radar.html',{waitUntil:'domcontentloaded',timeout:60000});
+              await page.waitForFunction(()=>typeof rows!=='undefined'&&typeof loaded!=='undefined'&&loaded,{},{timeout:180000});
+              const state=await page.evaluate(()=>({rows:rows.length,markers:markers.size,gps:rows.filter(r=>r.gps).length,error,scheduled:rows.find(r=>!r.gps&&markers.has(r.id))?.id??null}));
+              console.log(JSON.stringify(state));
+              if(errors.length)throw Error('Map script errors: '+errors.join('; '));
+              if(state.error)throw Error('Schedule loader: '+state.error);
+              if(state.rows>0&&state.markers===0)throw Error('No visible markers on initial map');
+              if(state.scheduled!==null){
+                await page.evaluate(id=>markers.get(id).fire('click'),state.scheduled);
+                await page.locator('.leaflet-popup-content').waitFor({timeout:30000});
+                const text=await page.locator('.leaflet-popup-content').innerText();
+                if(!/jízdenky/i.test(text)||!/jízdní řád/i.test(text)||!(await page.locator('.leaflet-popup-content .stop-list').count()))throw Error('Scheduled marker has no itinerary details');
+                console.log('Scheduled marker and itinerary details verified.');
+              }else console.log('No visible scheduled trip at this time; popup check not applicable.');
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
