@@ -57,6 +57,20 @@
       "total": 5230,
       "last": "2027-06-27",
       "note": "Existující public-extra-gtfs/chile-flixbus.zip je totožný s aktuálním oficiálním zdrojem (SHA256 35be6c2bf22d3cb6fef608dd7f265d80d7dfb2b0c197f27fe33fd2d0ce22067c). 31 linek, 79 zastávek; kalendář od 27.12.2026 do 27.6.2027, všechny šablony mají alespoň dva časované body. Žádné duplicitní importy; odhad, ne GPS."
+    },
+    "toledo-radar.html": {
+      "label": "ALSA – meziměstské autobusy Toledo–Madrid",
+      "source": "https://www.alsa.es/ruta/toledo-madrid",
+      "counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 4
+      },
+      "audited": 4,
+      "total": 4,
+      "last": "2027-03-31",
+      "note": "Oficiální datované vyhledávání 31.3.2027 nabízí otevřenou denní jízdenku na trase Toledo–Madrid Plaza Elíptica a platný pracovní jízdní řád; 4 ranní spoje doložené, bez rezervace času nebo místa. Městská MHD Unauto zůstává samostatně doložena jen do 30.3.2027."
     }
   },
   "additional": {
