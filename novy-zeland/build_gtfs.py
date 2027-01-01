@@ -17,7 +17,13 @@ FEEDS = [
 ("Nelson eBus","https://data.trilliumtransit.com/gtfs/nsn-nz/nsn-nz.zip","https://ebus.nz/"),
 ("Taranaki","https://data.trilliumtransit.com/gtfs/trc-nz/trc-nz.zip","https://www.trc.govt.nz/"),
 ("Horizons Connect","https://www.horizons.govt.nz/HRC/media/Data/files/tranzit/HRC_GTFS_Production.zip","https://www.horizons.govt.nz/"),
+# Public MobilityData archive of the licensed Environment Canterbury feed.
+("Metro Canterbury – Christchurch","https://files.mobilitydatabase.org/mdb-1313/latest.zip","https://www.metroinfo.co.nz/about/developer-resources/"),
 ]
+ALTERNATES = {
+    "Metro Canterbury – Christchurch": ("https://files.mobilitydatabase.org/mdb-1313/mdb-1313-202701010002/mdb-1313-202701010002.zip",),
+}
+ATTRIBUTION = {"Metro Canterbury – Christchurch": "Environment Canterbury / Metro Canterbury, CC BY 4.0; GTFS converted to dated map snapshots. Archive: https://mobilitydatabase.org/feeds/gtfs/mdb-1313"}
 DAY=86400
 STEP=4*3600
 TZ=ZoneInfo("Pacific/Auckland")
@@ -38,7 +44,7 @@ def mode(t):
     if t==4 or 1000<=t<1200: return "ferry"
     if t==3 or 200<=t<300 or 700<=t<900: return "bus"
     return "other"
-def load(feed):
+def load_from(feed):
     name,url,web=feed
     print("Loading",name,flush=True)
     req=urllib.request.Request(url,headers={"User-Agent":"Matej-NZ-Radar/1.0 (public timetable map; github.com/9s5s79bmjc-star/matej)"})
@@ -120,6 +126,18 @@ def load(feed):
     print(name, "trips by window",sum(map(len,out.values())),flush=True)
     return stops,out,calendar
 
+def load(feed):
+    name,url,web=feed
+    errors=[]
+    for candidate in (url,*ALTERNATES.get(name,())):
+        try:
+            stops,windows,calendar=load_from((name,candidate,web))
+            return stops,windows,calendar,candidate
+        except Exception as e:
+            errors.append(e)
+    # Preserve the last structured calendar failure instead of disguising expired data.
+    raise next((e for e in reversed(errors) if isinstance(e,NoCurrentTrips)),errors[-1])
+
 def main():
     dst=Path(sys.argv[1] if len(sys.argv)>1 else "novy-zeland/data")
     dst.mkdir(parents=True,exist_ok=True)
@@ -130,9 +148,9 @@ def main():
         futures=[ex.submit(load,f) for f in FEEDS]
         for (name,url,web),future in zip(FEEDS,futures):
             try:
-                stops,windows,calendar=future.result()
+                stops,windows,calendar,used_url=future.result()
                 idx=len(statuses)
-                statuses.append({"name":name,"url":url,"website":web,"ok":True,"source_calendar":calendar})
+                statuses.append({"name":name,"url":used_url,"website":web,"ok":True,"source_calendar":calendar,**({"attribution":ATTRIBUTION[name],"license":"https://creativecommons.org/licenses/by/4.0/"} if name in ATTRIBUTION else {})})
                 for w,raw in windows.items():
                     target=combined[w]; si={}
                     for row in raw:
