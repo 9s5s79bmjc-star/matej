@@ -1,33 +1,15 @@
 {
   "agencies": {
     "21": {
-      "observed": "2027-01-01T15:16:49.631448+00:00",
+      "observed": "2027-01-01T15:58:40.154831+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "OUARGLA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "8 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:45",
-          "destination": "FERDJIOUA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "13 / 15",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:00",
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "20 / 47",
+          "seats": "14 / 47",
           "status": "Ouvert"
         },
         {
@@ -45,7 +27,16 @@
           "destination": "CONSTANTINE",
           "carrier": "",
           "zone": "1",
-          "seats": "8 / 10",
+          "seats": "5 / 10",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:31",
+          "destination": "OUARGLA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "10 / 15",
           "status": "Ouvert"
         },
         {
@@ -81,7 +72,7 @@
           "destination": "ORAN",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 47",
+          "seats": "0 / 48",
           "status": "Ouvert"
         },
         {
@@ -99,7 +90,7 @@
           "destination": "TIPAZA",
           "carrier": "",
           "zone": "1",
-          "seats": "33 / 47",
+          "seats": "31 / 47",
           "status": "Ouvert"
         },
         {
@@ -117,7 +108,7 @@
           "destination": "BOUMERDES",
           "carrier": "",
           "zone": "1",
-          "seats": "22 / 47",
+          "seats": "21 / 47",
           "status": "Ouvert"
         },
         {
@@ -126,7 +117,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "GAGUI OKBA (GL)",
           "zone": "1",
-          "seats": "45 / 47",
+          "seats": "44 / 47",
           "status": "Ouvert"
         },
         {
@@ -135,7 +126,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "31 / 47",
+          "seats": "22 / 47",
           "status": "Ouvert"
         },
         {
@@ -599,6 +590,24 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "OUARGLA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "4 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:45",
+          "destination": "FERDJIOUA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "9 / 15",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "19:40",
           "destination": "ALGER",
           "carrier": "",
@@ -618,35 +627,8 @@
       ]
     },
     "10": {
-      "observed": "2027-01-01T15:16:17.084103+00:00",
+      "observed": "2027-01-01T15:57:53.798291+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "TLEMCEN",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 42",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "ORAN",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 45",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "TAMANGHASSET",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 46",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:00",
@@ -671,7 +653,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 35",
+          "seats": "0 / 40",
           "status": "Ouvert"
         },
         {
@@ -689,7 +671,7 @@
           "destination": "CHLEF",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 25",
+          "seats": "2 / 27",
           "status": "Ouvert"
         },
         {
@@ -698,7 +680,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 35",
+          "seats": "1 / 35",
           "status": "Ouvert"
         },
         {
@@ -716,7 +698,7 @@
           "destination": "CHLEF",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 40",
+          "seats": "2 / 42",
           "status": "Ouvert"
         },
         {
@@ -743,7 +725,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "40 / 45",
+          "seats": "39 / 45",
           "status": "Ouvert"
         },
         {
@@ -752,7 +734,7 @@
           "destination": "GHARDAIA",
           "carrier": "",
           "zone": "1",
-          "seats": "15 / 25",
+          "seats": "13 / 25",
           "status": "Ouvert"
         },
         {
@@ -770,7 +752,7 @@
           "destination": "GHARDAIA",
           "carrier": "",
           "zone": "1",
-          "seats": "4 / 25",
+          "seats": "1 / 25",
           "status": "Ouvert"
         },
         {
@@ -806,7 +788,7 @@
           "destination": "GHARDAIA",
           "carrier": "",
           "zone": "1",
-          "seats": "33 / 45",
+          "seats": "35 / 45",
           "status": "Assuré"
         },
         {
@@ -995,7 +977,7 @@
           "destination": "MOSTAGANEM",
           "carrier": "",
           "zone": "1",
-          "seats": "6 / 39",
+          "seats": "7 / 39",
           "status": "Assuré"
         },
         {
@@ -1004,7 +986,7 @@
           "destination": "TAMANGHASSET",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 45",
+          "seats": "1 / 45",
           "status": "Assuré"
         },
         {
@@ -1078,30 +1060,39 @@
           "zone": "1",
           "seats": "0 / 42",
           "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "TLEMCEN",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 42",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "ORAN",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 45",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "TAMANGHASSET",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 46",
+          "status": "Assuré"
         }
       ]
     },
     "25": {
-      "observed": "2027-01-01T15:16:21.591761+00:00",
+      "observed": "2027-01-01T15:58:00.173556+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:45",
-          "destination": "DJELFA",
-          "carrier": "",
-          "zone": "2",
-          "seats": "16 / 31",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "BLIDA",
-          "carrier": "",
-          "zone": "2",
-          "seats": "0 / 28",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:15",
@@ -1308,28 +1299,37 @@
           "zone": "2",
           "seats": "1 / 28",
           "status": "Assuré"
-        }
-      ]
-    },
-    "26": {
-      "observed": "2027-01-01T15:16:23.818712+00:00",
-      "rows": [
+        },
         {
           "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "TIZI OUZOU",
+          "time": "16:45",
+          "destination": "DJELFA",
           "carrier": "",
-          "zone": "1",
-          "seats": "5 / 5",
-          "status": "Ouvert"
+          "zone": "2",
+          "seats": "12 / 31",
+          "status": "Assuré"
         },
         {
           "date": "2027-01-01",
           "time": "17:00",
-          "destination": "TLEMCEN",
+          "destination": "BLIDA",
+          "carrier": "",
+          "zone": "2",
+          "seats": "0 / 28",
+          "status": "Assuré"
+        }
+      ]
+    },
+    "26": {
+      "observed": "2027-01-01T15:58:03.007422+00:00",
+      "rows": [
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "TIPAZA",
           "carrier": "",
           "zone": "1",
-          "seats": "5 / 5",
+          "seats": "9 / 10",
           "status": "Ouvert"
         },
         {
@@ -1384,6 +1384,15 @@
           "carrier": "",
           "zone": "1",
           "seats": "0 / 39",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "21:00",
+          "destination": "ALGER",
+          "carrier": "",
+          "zone": "1",
+          "seats": "10 / 10",
           "status": "Ouvert"
         },
         {
@@ -1685,6 +1694,24 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "TIZI OUZOU",
+          "carrier": "",
+          "zone": "1",
+          "seats": "5 / 5",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "TLEMCEN",
+          "carrier": "",
+          "zone": "1",
+          "seats": "3 / 5",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "19:00",
           "destination": "MOSTAGANEM",
           "carrier": "",
@@ -1713,7 +1740,7 @@
       ]
     },
     "77": {
-      "observed": "2027-01-01T15:16:27.927956+00:00",
+      "observed": "2027-01-01T15:58:09.079121+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -1970,114 +1997,15 @@
       ]
     },
     "1": {
-      "observed": "2027-01-01T15:16:31.206829+00:00",
+      "observed": "2027-01-01T15:58:13.493490+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "IMSOUHAL",
-          "carrier": "",
-          "zone": "5",
-          "seats": "33 / 49",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "BECHAR",
-          "carrier": "",
-          "zone": "3",
-          "seats": "0 / 45",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "BATNA",
-          "carrier": "",
-          "zone": "4",
-          "seats": "9 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "OUENZA",
-          "carrier": "",
-          "zone": "4",
-          "seats": "0 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "BEJAIA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "39 / 51",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "BISKRA",
-          "carrier": "MENANI YOUCEF",
-          "zone": "2",
-          "seats": "0 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "EL OUED",
-          "carrier": "SOTRAV OUADI SOUF",
-          "zone": "2",
-          "seats": "1 / 49",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "OUARGLA",
-          "carrier": "SOUIGAT ABOUTALEB",
-          "zone": "2",
-          "seats": "0 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "SKIKDA",
-          "carrier": "",
-          "zone": "4",
-          "seats": "13 / 56",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "SIDI BEL ABBES",
-          "carrier": "",
-          "zone": "3",
-          "seats": "1 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:45",
-          "destination": "CHLEF",
-          "carrier": "",
-          "zone": "3",
-          "seats": "7 / 45",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:00",
           "destination": "SKIKDA",
           "carrier": "",
           "zone": "4",
-          "seats": "46 / 47",
+          "seats": "23 / 47",
           "status": "Ouvert"
         },
         {
@@ -2086,7 +2014,7 @@
           "destination": "AIN SALAH",
           "carrier": "",
           "zone": "2",
-          "seats": "12 / 45",
+          "seats": "2 / 45",
           "status": "Ouvert"
         },
         {
@@ -2096,6 +2024,15 @@
           "carrier": "",
           "zone": "3",
           "seats": "0 / 45",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "TIZI OUZOU",
+          "carrier": "",
+          "zone": "5",
+          "seats": "31 / 47",
           "status": "Ouvert"
         },
         {
@@ -2113,7 +2050,7 @@
           "destination": "BISKRA",
           "carrier": "",
           "zone": "2",
-          "seats": "18 / 47",
+          "seats": "8 / 47",
           "status": "Ouvert"
         },
         {
@@ -2122,7 +2059,7 @@
           "destination": "EL ANCER",
           "carrier": "",
           "zone": "4",
-          "seats": "39 / 47",
+          "seats": "35 / 47",
           "status": "Ouvert"
         },
         {
@@ -2131,7 +2068,7 @@
           "destination": "CHERCHAR",
           "carrier": "",
           "zone": "4",
-          "seats": "4 / 47",
+          "seats": "0 / 47",
           "status": "Ouvert"
         },
         {
@@ -2140,7 +2077,7 @@
           "destination": "GUELMA",
           "carrier": "",
           "zone": "4",
-          "seats": "38 / 47",
+          "seats": "25 / 47",
           "status": "Ouvert"
         },
         {
@@ -2149,7 +2086,7 @@
           "destination": "BOUIRA",
           "carrier": "",
           "zone": "1",
-          "seats": "47 / 47",
+          "seats": "37 / 47",
           "status": "Ouvert"
         },
         {
@@ -2158,7 +2095,7 @@
           "destination": "DELLYS",
           "carrier": "",
           "zone": "5",
-          "seats": "38 / 50",
+          "seats": "34 / 50",
           "status": "Ouvert"
         },
         {
@@ -2167,7 +2104,7 @@
           "destination": "EL OUED",
           "carrier": "",
           "zone": "2",
-          "seats": "41 / 49",
+          "seats": "35 / 49",
           "status": "Ouvert"
         },
         {
@@ -2176,7 +2113,7 @@
           "destination": "EL KALA",
           "carrier": "",
           "zone": "4",
-          "seats": "0 / 47",
+          "seats": "0 / 51",
           "status": "Ouvert"
         },
         {
@@ -2185,7 +2122,7 @@
           "destination": "AIN BEIDA",
           "carrier": "",
           "zone": "4",
-          "seats": "42 / 47",
+          "seats": "28 / 47",
           "status": "Ouvert"
         },
         {
@@ -2194,7 +2131,7 @@
           "destination": "HADDADA",
           "carrier": "",
           "zone": "4",
-          "seats": "29 / 47",
+          "seats": "22 / 47",
           "status": "Ouvert"
         },
         {
@@ -2203,7 +2140,7 @@
           "destination": "SIDI OKBA",
           "carrier": "GUERFA AHMED",
           "zone": "2",
-          "seats": "46 / 47",
+          "seats": "36 / 47",
           "status": "Ouvert"
         },
         {
@@ -2212,7 +2149,7 @@
           "destination": "DREAN",
           "carrier": "",
           "zone": "4",
-          "seats": "46 / 47",
+          "seats": "44 / 47",
           "status": "Ouvert"
         },
         {
@@ -2221,7 +2158,7 @@
           "destination": "ORAN",
           "carrier": "",
           "zone": "3",
-          "seats": "25 / 47",
+          "seats": "14 / 47",
           "status": "Ouvert"
         },
         {
@@ -2230,7 +2167,7 @@
           "destination": "TÉBESSA",
           "carrier": "",
           "zone": "4",
-          "seats": "8 / 46",
+          "seats": "6 / 46",
           "status": "Ouvert"
         },
         {
@@ -2239,7 +2176,7 @@
           "destination": "BECHAR",
           "carrier": "",
           "zone": "3",
-          "seats": "11 / 45",
+          "seats": "7 / 45",
           "status": "Ouvert"
         },
         {
@@ -2248,7 +2185,7 @@
           "destination": "NGAOUS",
           "carrier": "",
           "zone": "4",
-          "seats": "37 / 47",
+          "seats": "27 / 47",
           "status": "Ouvert"
         },
         {
@@ -2266,7 +2203,7 @@
           "destination": "JIJEL",
           "carrier": "",
           "zone": "1",
-          "seats": "9 / 47",
+          "seats": "0 / 47",
           "status": "Ouvert"
         },
         {
@@ -2275,7 +2212,7 @@
           "destination": "METLILI",
           "carrier": "SARL EL DJAMEL",
           "zone": "2",
-          "seats": "23 / 45",
+          "seats": "0 / 45",
           "status": "Ouvert"
         },
         {
@@ -2284,7 +2221,7 @@
           "destination": "COLLO",
           "carrier": "",
           "zone": "4",
-          "seats": "20 / 47",
+          "seats": "15 / 47",
           "status": "Ouvert"
         },
         {
@@ -2293,7 +2230,7 @@
           "destination": "SKIKDA",
           "carrier": "",
           "zone": "4",
-          "seats": "42 / 47",
+          "seats": "37 / 47",
           "status": "Ouvert"
         },
         {
@@ -2302,7 +2239,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "2",
-          "seats": "22 / 45",
+          "seats": "10 / 45",
           "status": "Ouvert"
         },
         {
@@ -2320,7 +2257,7 @@
           "destination": "OULED RECHACHE",
           "carrier": "",
           "zone": "4",
-          "seats": "23 / 47",
+          "seats": "10 / 47",
           "status": "Ouvert"
         },
         {
@@ -2329,7 +2266,7 @@
           "destination": "BORDJ-BOU-ARRERIDJ",
           "carrier": "",
           "zone": "4",
-          "seats": "47 / 47",
+          "seats": "42 / 47",
           "status": "Ouvert"
         },
         {
@@ -2356,7 +2293,7 @@
           "destination": "JIJEL",
           "carrier": "",
           "zone": "1",
-          "seats": "47 / 47",
+          "seats": "39 / 47",
           "status": "Ouvert"
         },
         {
@@ -2365,7 +2302,7 @@
           "destination": "JIJEL",
           "carrier": "",
           "zone": "1",
-          "seats": "43 / 47",
+          "seats": "42 / 47",
           "status": "Ouvert"
         },
         {
@@ -2374,7 +2311,7 @@
           "destination": "MDAOUROUCHE",
           "carrier": "",
           "zone": "4",
-          "seats": "35 / 47",
+          "seats": "28 / 47",
           "status": "Ouvert"
         },
         {
@@ -2392,7 +2329,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "SAF NACER",
           "zone": "2",
-          "seats": "45 / 47",
+          "seats": "39 / 45",
           "status": "Ouvert"
         },
         {
@@ -2401,7 +2338,7 @@
           "destination": "EL KALA",
           "carrier": "",
           "zone": "4",
-          "seats": "33 / 47",
+          "seats": "19 / 47",
           "status": "Ouvert"
         },
         {
@@ -2410,7 +2347,7 @@
           "destination": "COLLO",
           "carrier": "AHFAIDIA ABDELWAHEB",
           "zone": "4",
-          "seats": "43 / 47",
+          "seats": "40 / 47",
           "status": "Ouvert"
         },
         {
@@ -2419,7 +2356,7 @@
           "destination": "OUENZA",
           "carrier": "",
           "zone": "4",
-          "seats": "25 / 47",
+          "seats": "23 / 47",
           "status": "Ouvert"
         },
         {
@@ -2428,7 +2365,7 @@
           "destination": "JIJEL",
           "carrier": "",
           "zone": "1",
-          "seats": "44 / 47",
+          "seats": "43 / 47",
           "status": "Ouvert"
         },
         {
@@ -2437,7 +2374,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "2",
-          "seats": "35 / 47",
+          "seats": "30 / 47",
           "status": "Ouvert"
         },
         {
@@ -2446,7 +2383,7 @@
           "destination": "EL KOUIF",
           "carrier": "",
           "zone": "4",
-          "seats": "10 / 47",
+          "seats": "8 / 47",
           "status": "Ouvert"
         },
         {
@@ -2455,7 +2392,7 @@
           "destination": "EL GUERRARA",
           "carrier": "",
           "zone": "2",
-          "seats": "44 / 47",
+          "seats": "42 / 47",
           "status": "Ouvert"
         },
         {
@@ -2491,7 +2428,7 @@
           "destination": "DREAN",
           "carrier": "",
           "zone": "4",
-          "seats": "33 / 47",
+          "seats": "31 / 47",
           "status": "Ouvert"
         },
         {
@@ -2500,7 +2437,7 @@
           "destination": "BISKRA",
           "carrier": "GUERFA AHMED",
           "zone": "2",
-          "seats": "39 / 47",
+          "seats": "38 / 46",
           "status": "Ouvert"
         },
         {
@@ -2509,7 +2446,7 @@
           "destination": "ADRAR",
           "carrier": "SARL EL DJAMEL",
           "zone": "2",
-          "seats": "12 / 45",
+          "seats": "9 / 45",
           "status": "Ouvert"
         },
         {
@@ -2518,7 +2455,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "SOUIGAT ABOUTALEB",
           "zone": "2",
-          "seats": "1 / 47",
+          "seats": "0 / 47",
           "status": "Ouvert"
         },
         {
@@ -2527,7 +2464,7 @@
           "destination": "BECHAR",
           "carrier": "",
           "zone": "3",
-          "seats": "27 / 45",
+          "seats": "26 / 45",
           "status": "Ouvert"
         },
         {
@@ -2545,7 +2482,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "2",
-          "seats": "36 / 45",
+          "seats": "33 / 45",
           "status": "Ouvert"
         },
         {
@@ -2554,7 +2491,7 @@
           "destination": "TAMANGHASSET",
           "carrier": "",
           "zone": "2",
-          "seats": "33 / 45",
+          "seats": "14 / 45",
           "status": "Ouvert"
         },
         {
@@ -2563,7 +2500,7 @@
           "destination": "MEROUANA",
           "carrier": "",
           "zone": "4",
-          "seats": "37 / 45",
+          "seats": "34 / 45",
           "status": "Ouvert"
         },
         {
@@ -2590,7 +2527,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "2",
-          "seats": "12 / 45",
+          "seats": "9 / 45",
           "status": "Ouvert"
         },
         {
@@ -2599,7 +2536,7 @@
           "destination": "TÉBESSA",
           "carrier": "",
           "zone": "4",
-          "seats": "23 / 47",
+          "seats": "15 / 47",
           "status": "Ouvert"
         },
         {
@@ -2608,7 +2545,7 @@
           "destination": "MAGHNIA",
           "carrier": "SNC IRISLIMANE TRANS ET CIE",
           "zone": "3",
-          "seats": "7 / 47",
+          "seats": "6 / 47",
           "status": "Ouvert"
         },
         {
@@ -2617,7 +2554,7 @@
           "destination": "BISKRA",
           "carrier": "MENANI YOUCEF",
           "zone": "2",
-          "seats": "47 / 47",
+          "seats": "46 / 47",
           "status": "Ouvert"
         },
         {
@@ -2626,7 +2563,7 @@
           "destination": "EL BAYADH",
           "carrier": "",
           "zone": "3",
-          "seats": "23 / 45",
+          "seats": "16 / 45",
           "status": "Ouvert"
         },
         {
@@ -2644,7 +2581,7 @@
           "destination": "EL OUED",
           "carrier": "",
           "zone": "2",
-          "seats": "40 / 49",
+          "seats": "37 / 49",
           "status": "Ouvert"
         },
         {
@@ -2662,7 +2599,7 @@
           "destination": "SKIKDA",
           "carrier": "AHFAIDIA ABDELWAHEB",
           "zone": "4",
-          "seats": "43 / 47",
+          "seats": "38 / 47",
           "status": "Ouvert"
         },
         {
@@ -2707,7 +2644,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "2",
-          "seats": "16 / 47",
+          "seats": "15 / 47",
           "status": "Ouvert"
         },
         {
@@ -2716,7 +2653,7 @@
           "destination": "SIDI OKBA",
           "carrier": "GUERFA AHMED",
           "zone": "2",
-          "seats": "46 / 47",
+          "seats": "44 / 47",
           "status": "Ouvert"
         },
         {
@@ -2734,7 +2671,7 @@
           "destination": "EL OUED",
           "carrier": "SOTRAV OUADI SOUF",
           "zone": "2",
-          "seats": "10 / 51",
+          "seats": "8 / 51",
           "status": "Ouvert"
         },
         {
@@ -2752,7 +2689,7 @@
           "destination": "ZELFANA",
           "carrier": "",
           "zone": "2",
-          "seats": "26 / 45",
+          "seats": "24 / 45",
           "status": "Ouvert"
         },
         {
@@ -2770,7 +2707,7 @@
           "destination": "TLEMCEN",
           "carrier": "",
           "zone": "3",
-          "seats": "27 / 47",
+          "seats": "16 / 47",
           "status": "Ouvert"
         },
         {
@@ -2797,7 +2734,7 @@
           "destination": "BECHAR",
           "carrier": "",
           "zone": "3",
-          "seats": "13 / 45",
+          "seats": "12 / 45",
           "status": "Ouvert"
         },
         {
@@ -2824,7 +2761,7 @@
           "destination": "EL OUED",
           "carrier": "",
           "zone": "2",
-          "seats": "41 / 47",
+          "seats": "37 / 47",
           "status": "Ouvert"
         },
         {
@@ -2842,7 +2779,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "2",
-          "seats": "25 / 45",
+          "seats": "20 / 45",
           "status": "Ouvert"
         },
         {
@@ -2851,7 +2788,7 @@
           "destination": "COLLO",
           "carrier": "",
           "zone": "4",
-          "seats": "47 / 47",
+          "seats": "41 / 47",
           "status": "Ouvert"
         },
         {
@@ -2869,7 +2806,7 @@
           "destination": "TÉBESSA",
           "carrier": "",
           "zone": "4",
-          "seats": "31 / 47",
+          "seats": "28 / 47",
           "status": "Ouvert"
         },
         {
@@ -2878,7 +2815,7 @@
           "destination": "ANNABA",
           "carrier": "",
           "zone": "4",
-          "seats": "38 / 47",
+          "seats": "36 / 47",
           "status": "Ouvert"
         },
         {
@@ -2905,7 +2842,7 @@
           "destination": "EL OUED",
           "carrier": "BOUZENNA  MOHAMMED ALI",
           "zone": "2",
-          "seats": "2 / 45",
+          "seats": "0 / 45",
           "status": "Ouvert"
         },
         {
@@ -2932,7 +2869,7 @@
           "destination": "GHARDAIA",
           "carrier": "",
           "zone": "2",
-          "seats": "4 / 45",
+          "seats": "2 / 45",
           "status": "Ouvert"
         },
         {
@@ -2941,7 +2878,7 @@
           "destination": "EL BAYADH",
           "carrier": "",
           "zone": "3",
-          "seats": "33 / 47",
+          "seats": "30 / 47",
           "status": "Ouvert"
         },
         {
@@ -2950,7 +2887,7 @@
           "destination": "BISKRA",
           "carrier": "SEBBOUBA CHAABANE",
           "zone": "2",
-          "seats": "35 / 47",
+          "seats": "34 / 47",
           "status": "Ouvert"
         },
         {
@@ -2968,7 +2905,7 @@
           "destination": "MAGHNIA",
           "carrier": "",
           "zone": "3",
-          "seats": "33 / 47",
+          "seats": "28 / 47",
           "status": "Ouvert"
         },
         {
@@ -3004,7 +2941,7 @@
           "destination": "MECHRIA",
           "carrier": "",
           "zone": "3",
-          "seats": "30 / 45",
+          "seats": "29 / 45",
           "status": "Ouvert"
         },
         {
@@ -3013,7 +2950,7 @@
           "destination": "BECHAR",
           "carrier": "",
           "zone": "3",
-          "seats": "42 / 45",
+          "seats": "41 / 45",
           "status": "Ouvert"
         },
         {
@@ -3022,7 +2959,7 @@
           "destination": "BISKRA",
           "carrier": "MENANI YOUCEF",
           "zone": "2",
-          "seats": "5 / 47",
+          "seats": "3 / 47",
           "status": "Ouvert"
         },
         {
@@ -3040,7 +2977,7 @@
           "destination": "JIJEL",
           "carrier": "",
           "zone": "1",
-          "seats": "40 / 47",
+          "seats": "39 / 47",
           "status": "Ouvert"
         },
         {
@@ -3049,7 +2986,7 @@
           "destination": "TÉBESSA",
           "carrier": "",
           "zone": "4",
-          "seats": "5 / 47",
+          "seats": "4 / 47",
           "status": "Ouvert"
         },
         {
@@ -3058,7 +2995,7 @@
           "destination": "KHENCHELA",
           "carrier": "",
           "zone": "4",
-          "seats": "32 / 47",
+          "seats": "31 / 47",
           "status": "Ouvert"
         },
         {
@@ -3067,7 +3004,7 @@
           "destination": "MAGHNIA",
           "carrier": "SNC IRISLIMANE TRANS ET CIE",
           "zone": "3",
-          "seats": "18 / 38",
+          "seats": "18 / 39",
           "status": "Ouvert"
         },
         {
@@ -3076,7 +3013,7 @@
           "destination": "COLLO",
           "carrier": "",
           "zone": "4",
-          "seats": "46 / 47",
+          "seats": "44 / 47",
           "status": "Ouvert"
         },
         {
@@ -3112,7 +3049,7 @@
           "destination": "JIJEL",
           "carrier": "",
           "zone": "1",
-          "seats": "44 / 47",
+          "seats": "42 / 47",
           "status": "Ouvert"
         },
         {
@@ -3121,7 +3058,7 @@
           "destination": "AIN TEMOUCHENT",
           "carrier": "",
           "zone": "3",
-          "seats": "16 / 47",
+          "seats": "11 / 47",
           "status": "Ouvert"
         },
         {
@@ -3130,7 +3067,7 @@
           "destination": "BESBES",
           "carrier": "",
           "zone": "4",
-          "seats": "37 / 47",
+          "seats": "34 / 47",
           "status": "Ouvert"
         },
         {
@@ -3139,7 +3076,7 @@
           "destination": "BISKRA",
           "carrier": "",
           "zone": "2",
-          "seats": "29 / 45",
+          "seats": "24 / 45",
           "status": "Ouvert"
         },
         {
@@ -3157,7 +3094,7 @@
           "destination": "ANNABA",
           "carrier": "",
           "zone": "4",
-          "seats": "36 / 47",
+          "seats": "35 / 47",
           "status": "Ouvert"
         },
         {
@@ -3166,7 +3103,7 @@
           "destination": "BATNA",
           "carrier": "",
           "zone": "4",
-          "seats": "22 / 45",
+          "seats": "19 / 45",
           "status": "Ouvert"
         },
         {
@@ -3184,7 +3121,7 @@
           "destination": "JIJEL",
           "carrier": "",
           "zone": "1",
-          "seats": "42 / 47",
+          "seats": "39 / 47",
           "status": "Ouvert"
         },
         {
@@ -5551,7 +5488,7 @@
           "destination": "EL ANCER",
           "carrier": "",
           "zone": "4",
-          "seats": "19 / 47",
+          "seats": "22 / 47",
           "status": "Assuré"
         },
         {
@@ -5835,6 +5772,105 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "IMSOUHAL",
+          "carrier": "",
+          "zone": "5",
+          "seats": "26 / 49",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "BECHAR",
+          "carrier": "",
+          "zone": "3",
+          "seats": "0 / 45",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "BATNA",
+          "carrier": "",
+          "zone": "4",
+          "seats": "5 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "OUENZA",
+          "carrier": "",
+          "zone": "4",
+          "seats": "5 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "BEJAIA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "27 / 51",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "BISKRA",
+          "carrier": "MENANI YOUCEF",
+          "zone": "2",
+          "seats": "0 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "EL OUED",
+          "carrier": "SOTRAV OUADI SOUF",
+          "zone": "2",
+          "seats": "0 / 49",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "OUARGLA",
+          "carrier": "SOUIGAT ABOUTALEB",
+          "zone": "2",
+          "seats": "1 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "SKIKDA",
+          "carrier": "",
+          "zone": "4",
+          "seats": "8 / 55",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "SIDI BEL ABBES",
+          "carrier": "",
+          "zone": "3",
+          "seats": "1 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:45",
+          "destination": "CHLEF",
+          "carrier": "",
+          "zone": "3",
+          "seats": "0 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "01:00",
           "destination": "AIN BEIDA",
           "carrier": "",
@@ -6001,7 +6037,7 @@
           "destination": "JIJEL",
           "carrier": "",
           "zone": "1",
-          "seats": "50 / 51",
+          "seats": "51 / 51",
           "status": "Annulé"
         },
         {
@@ -6010,7 +6046,7 @@
           "destination": "SOUK AHRAS",
           "carrier": "",
           "zone": "4",
-          "seats": "46 / 47",
+          "seats": "47 / 47",
           "status": "Annulé"
         },
         {
@@ -6070,7 +6106,7 @@
       ]
     },
     "9": {
-      "observed": "2027-01-01T15:16:33.797868+00:00",
+      "observed": "2027-01-01T15:58:16.777952+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -6471,7 +6507,7 @@
       ]
     },
     "27": {
-      "observed": "2027-01-01T15:16:35.796612+00:00",
+      "observed": "2027-01-01T15:58:20.070814+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -6488,7 +6524,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "6 / 10",
+          "seats": "5 / 10",
           "status": "Ouvert"
         },
         {
@@ -6512,7 +6548,7 @@
       ]
     },
     "29": {
-      "observed": "2027-01-01T15:16:38.347058+00:00",
+      "observed": "2027-01-01T15:58:23.612692+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -6520,7 +6556,7 @@
           "destination": "AIN MLILA",
           "carrier": "",
           "zone": "2",
-          "seats": "28 / 28",
+          "seats": "24 / 28",
           "status": "Ouvert"
         },
         {
@@ -6529,7 +6565,7 @@
           "destination": "RAS EL MA",
           "carrier": "",
           "zone": "1",
-          "seats": "14 / 23",
+          "seats": "12 / 23",
           "status": "Ouvert"
         },
         {
@@ -6547,7 +6583,7 @@
           "destination": "MOSTAGANEM",
           "carrier": "",
           "zone": "1",
-          "seats": "14 / 23",
+          "seats": "13 / 23",
           "status": "Ouvert"
         },
         {
@@ -6565,7 +6601,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 23",
+          "seats": "1 / 23",
           "status": "Ouvert"
         },
         {
@@ -6592,7 +6628,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "45 / 90",
+          "seats": "42 / 90",
           "status": "Ouvert"
         },
         {
@@ -6601,7 +6637,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "53 / 70",
+          "seats": "48 / 70",
           "status": "Ouvert"
         },
         {
@@ -6787,7 +6823,7 @@
       ]
     },
     "30": {
-      "observed": "2027-01-01T15:16:40.344555+00:00",
+      "observed": "2027-01-01T15:58:26.226538+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -6972,26 +7008,8 @@
       ]
     },
     "17": {
-      "observed": "2027-01-01T15:16:42.665120+00:00",
+      "observed": "2027-01-01T15:58:29.654476+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "SIDI BEL ABBES",
-          "carrier": "",
-          "zone": "1",
-          "seats": "26 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "ALGER",
-          "carrier": "",
-          "zone": "1",
-          "seats": "27 / 46",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "18:00",
@@ -7007,7 +7025,7 @@
           "destination": "ORAN",
           "carrier": "",
           "zone": "1",
-          "seats": "5 / 41",
+          "seats": "2 / 41",
           "status": "Ouvert"
         },
         {
@@ -7034,7 +7052,7 @@
           "destination": "MOSTAGANEM",
           "carrier": "",
           "zone": "1",
-          "seats": "26 / 47",
+          "seats": "25 / 47",
           "status": "Ouvert"
         },
         {
@@ -7052,7 +7070,7 @@
           "destination": "AIN TEMOUCHENT",
           "carrier": "",
           "zone": "1",
-          "seats": "17 / 44",
+          "seats": "13 / 44",
           "status": "Ouvert"
         },
         {
@@ -7061,7 +7079,7 @@
           "destination": "TIARET",
           "carrier": "",
           "zone": "1",
-          "seats": "25 / 47",
+          "seats": "23 / 47",
           "status": "Ouvert"
         },
         {
@@ -7070,7 +7088,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "33 / 47",
+          "seats": "32 / 47",
           "status": "Ouvert"
         },
         {
@@ -7088,7 +7106,7 @@
           "destination": "ADRAR",
           "carrier": "",
           "zone": "1",
-          "seats": "1 / 43",
+          "seats": "2 / 43",
           "status": "Ouvert"
         },
         {
@@ -7124,7 +7142,7 @@
           "destination": "MOSTAGANEM",
           "carrier": "",
           "zone": "1",
-          "seats": "24 / 47",
+          "seats": "23 / 47",
           "status": "Ouvert"
         },
         {
@@ -7151,7 +7169,7 @@
           "destination": "ADRAR",
           "carrier": "",
           "zone": "1",
-          "seats": "3 / 37",
+          "seats": "2 / 37",
           "status": "Ouvert"
         },
         {
@@ -7187,7 +7205,7 @@
           "destination": "TIARET",
           "carrier": "",
           "zone": "1",
-          "seats": "27 / 45",
+          "seats": "24 / 45",
           "status": "Ouvert"
         },
         {
@@ -7205,7 +7223,7 @@
           "destination": "ADRAR",
           "carrier": "",
           "zone": "1",
-          "seats": "36 / 47",
+          "seats": "35 / 47",
           "status": "Ouvert"
         },
         {
@@ -7354,6 +7372,24 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "SIDI BEL ABBES",
+          "carrier": "",
+          "zone": "1",
+          "seats": "25 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "ALGER",
+          "carrier": "",
+          "zone": "1",
+          "seats": "21 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "12:00",
           "destination": "EL OUED",
           "carrier": "",
@@ -7373,7 +7409,7 @@
       ]
     },
     "13": {
-      "observed": "2027-01-01T15:16:44.870445+00:00",
+      "observed": "2027-01-01T15:58:33.471437+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -7747,24 +7783,24 @@
       ]
     },
     "31": {
-      "observed": "2027-01-01T15:16:46.852825+00:00",
+      "observed": "2027-01-01T15:58:36.165965+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "EL OUED",
-          "carrier": "",
-          "zone": "1",
-          "seats": "4 / 5",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:00",
           "destination": "TLEMCEN",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 45",
+          "seats": "0 / 47",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:30",
+          "destination": "EL OUED",
+          "carrier": "",
+          "zone": "1",
+          "seats": "4 / 5",
           "status": "Ouvert"
         },
         {
@@ -7814,6 +7850,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "EL OUED",
+          "carrier": "",
+          "zone": "1",
+          "seats": "4 / 5",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "03:00",
           "destination": "ANNABA",
           "carrier": "",
@@ -7824,24 +7869,15 @@
       ]
     },
     "32": {
-      "observed": "2027-01-01T15:16:52.689229+00:00",
+      "observed": "2027-01-01T15:58:44.976274+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "AIN OUSSERA",
-          "carrier": "",
-          "zone": "2",
-          "seats": "19 / 28",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "18:30",
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "2",
-          "seats": "3 / 15",
+          "seats": "0 / 15",
           "status": "Ouvert"
         },
         {
@@ -7905,6 +7941,15 @@
           "carrier": "",
           "zone": "2",
           "seats": "22 / 28",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "07:40",
+          "destination": "AIN DEFLA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "28 / 28",
           "status": "Assuré"
         },
         {
@@ -8926,6 +8971,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "14:30",
+          "destination": "KHEMIS MILIANA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 28",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "14:40",
           "destination": "AIN DEFLA",
           "carrier": "",
@@ -9062,6 +9116,15 @@
         {
           "date": "2027-01-01",
           "time": "16:30",
+          "destination": "AIN OUSSERA",
+          "carrier": "",
+          "zone": "2",
+          "seats": "17 / 28",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
           "destination": "AIN DEFLA",
           "carrier": "",
           "zone": "1",
@@ -9107,7 +9170,7 @@
       ]
     },
     "34": {
-      "observed": "2027-01-01T15:16:55.022014+00:00",
+      "observed": "2027-01-01T15:58:47.598803+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -9121,7 +9184,7 @@
       ]
     },
     "35": {
-      "observed": "2027-01-01T15:16:56.996907+00:00",
+      "observed": "2027-01-01T15:58:50.596493+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -9180,7 +9243,7 @@
       ]
     },
     "5": {
-      "observed": "2027-01-01T15:16:59.558028+00:00",
+      "observed": "2027-01-01T15:58:54.301642+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -9464,7 +9527,7 @@
       ]
     },
     "3": {
-      "observed": "2027-01-01T15:17:04.090454+00:00",
+      "observed": "2027-01-01T15:59:00.934686+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -9874,7 +9937,7 @@
       ]
     },
     "38": {
-      "observed": "2027-01-01T15:17:06.443478+00:00",
+      "observed": "2027-01-01T15:59:04.385791+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -9909,7 +9972,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "1 / 47",
+          "seats": "2 / 49",
           "status": "Ouvert"
         },
         {
@@ -9918,7 +9981,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "11 / 47",
+          "seats": "9 / 47",
           "status": "Ouvert"
         },
         {
@@ -9945,7 +10008,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 46",
+          "seats": "0 / 48",
           "status": "Ouvert"
         },
         {
@@ -9987,17 +10050,8 @@
       ]
     },
     "40": {
-      "observed": "2027-01-01T15:17:08.431215+00:00",
+      "observed": "2027-01-01T15:59:07.787704+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "BECHAR",
-          "carrier": "",
-          "zone": "3",
-          "seats": "27 / 47",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:00",
@@ -10013,7 +10067,7 @@
           "destination": "MECHRIA",
           "carrier": "",
           "zone": "3",
-          "seats": "22 / 47",
+          "seats": "13 / 47",
           "status": "Ouvert"
         },
         {
@@ -10022,7 +10076,7 @@
           "destination": "MECHRIA",
           "carrier": "",
           "zone": "3",
-          "seats": "39 / 47",
+          "seats": "40 / 47",
           "status": "Ouvert"
         },
         {
@@ -10031,7 +10085,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "2",
-          "seats": "4 / 42",
+          "seats": "3 / 42",
           "status": "Ouvert"
         },
         {
@@ -10040,7 +10094,7 @@
           "destination": "MOSTAGANEM",
           "carrier": "",
           "zone": "3",
-          "seats": "7 / 47",
+          "seats": "6 / 47",
           "status": "Ouvert"
         },
         {
@@ -10058,7 +10112,7 @@
           "destination": "SIDI BEL ABBES",
           "carrier": "",
           "zone": "3",
-          "seats": "2 / 47",
+          "seats": "1 / 47",
           "status": "Ouvert"
         },
         {
@@ -10067,7 +10121,7 @@
           "destination": "TLEMCEN",
           "carrier": "",
           "zone": "3",
-          "seats": "13 / 46",
+          "seats": "11 / 46",
           "status": "Ouvert"
         },
         {
@@ -10090,6 +10144,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "BECHAR",
+          "carrier": "",
+          "zone": "3",
+          "seats": "26 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "17:00",
           "destination": "SIDI BEL ABBES",
           "carrier": "",
@@ -10100,7 +10163,7 @@
       ]
     },
     "22": {
-      "observed": "2027-01-01T15:17:12.401829+00:00",
+      "observed": "2027-01-01T15:59:12.801246+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -10132,17 +10195,8 @@
       ]
     },
     "41": {
-      "observed": "2027-01-01T15:17:14.569832+00:00",
+      "observed": "2027-01-01T15:59:16.405076+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "HASSI MESSAOUD",
-          "carrier": "",
-          "zone": "1",
-          "seats": "10 / 10",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:59",
@@ -10168,6 +10222,15 @@
           "carrier": "",
           "zone": "1",
           "seats": "7 / 17",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "19:37",
+          "destination": "SKIKDA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "9 / 10",
           "status": "Ouvert"
         },
         {
@@ -10239,7 +10302,7 @@
           "destination": "BORDJ-BOU-ARRERIDJ",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 5",
+          "seats": "0 / 6",
           "status": "Ouvert"
         },
         {
@@ -10248,7 +10311,7 @@
           "destination": "BOUIRA",
           "carrier": "",
           "zone": "1",
-          "seats": "8 / 10",
+          "seats": "5 / 10",
           "status": "Ouvert"
         },
         {
@@ -10266,7 +10329,7 @@
           "destination": "CHERIA",
           "carrier": "",
           "zone": "1",
-          "seats": "7 / 10",
+          "seats": "5 / 10",
           "status": "Ouvert"
         },
         {
@@ -10397,6 +10460,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "HASSI MESSAOUD",
+          "carrier": "",
+          "zone": "1",
+          "seats": "10 / 10",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "17:22",
           "destination": "ADRAR",
           "carrier": "",
@@ -10425,7 +10497,7 @@
       ]
     },
     "87": {
-      "observed": "2027-01-01T15:17:16.579790+00:00",
+      "observed": "2027-01-01T15:59:19.169277+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -10457,7 +10529,7 @@
       ]
     },
     "11": {
-      "observed": "2027-01-01T15:17:18.808159+00:00",
+      "observed": "2027-01-01T15:59:23.051272+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -10813,7 +10885,7 @@
       ]
     },
     "42": {
-      "observed": "2027-01-01T15:17:20.794877+00:00",
+      "observed": "2027-01-01T15:59:25.884519+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -10854,15 +10926,15 @@
       ]
     },
     "43": {
-      "observed": "2027-01-01T15:17:23.025252+00:00",
+      "observed": "2027-01-01T15:59:29.909814+00:00",
       "rows": [
         {
           "date": "2027-01-01",
-          "time": "17:15",
+          "time": "17:40",
           "destination": "BOUGTOUB",
-          "carrier": "CHERFAOUI MED AMINE",
+          "carrier": "BENDJRAD  MAMMAR",
           "zone": "1",
-          "seats": "6 / 28",
+          "seats": "28 / 28",
           "status": "Ouvert"
         },
         {
@@ -10880,7 +10952,7 @@
           "destination": "ADRAR",
           "carrier": "",
           "zone": "1",
-          "seats": "12 / 47",
+          "seats": "9 / 47",
           "status": "Ouvert"
         },
         {
@@ -10898,7 +10970,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "11 / 47",
+          "seats": "9 / 47",
           "status": "Ouvert"
         },
         {
@@ -10916,7 +10988,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 5",
+          "seats": "3 / 10",
           "status": "Ouvert"
         },
         {
@@ -10934,7 +11006,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 40",
+          "seats": "0 / 46",
           "status": "Ouvert"
         },
         {
@@ -10943,7 +11015,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 11",
+          "seats": "1 / 13",
           "status": "Ouvert"
         },
         {
@@ -10952,7 +11024,7 @@
           "destination": "BECHAR",
           "carrier": "MENAD MENAD",
           "zone": "1",
-          "seats": "14 / 39",
+          "seats": "10 / 39",
           "status": "Ouvert"
         },
         {
@@ -11263,6 +11335,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "17:15",
+          "destination": "BOUGTOUB",
+          "carrier": "CHERFAOUI MED AMINE",
+          "zone": "1",
+          "seats": "6 / 28",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "20:15",
           "destination": "TIPAZA",
           "carrier": "",
@@ -11417,7 +11498,7 @@
       ]
     },
     "46": {
-      "observed": "2027-01-01T15:17:25.208439+00:00",
+      "observed": "2027-01-01T15:59:33.302267+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -11719,42 +11800,15 @@
       ]
     },
     "47": {
-      "observed": "2027-01-01T15:17:27.832311+00:00",
+      "observed": "2027-01-01T15:59:37.637452+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "OUARGLA",
-          "carrier": "",
-          "zone": "2",
-          "seats": "18 / 28",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "ADRAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 43",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "ANNABA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 45",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:45",
           "destination": "CHLEF",
           "carrier": "",
           "zone": "1",
-          "seats": "5 / 5",
+          "seats": "2 / 5",
           "status": "Ouvert"
         },
         {
@@ -11781,7 +11835,16 @@
           "destination": "MILA",
           "carrier": "",
           "zone": "1",
-          "seats": "17 / 44",
+          "seats": "0 / 30",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "19:00",
+          "destination": "ALGER",
+          "carrier": "",
+          "zone": "1",
+          "seats": "2 / 11",
           "status": "Ouvert"
         },
         {
@@ -11808,7 +11871,7 @@
           "destination": "BATNA",
           "carrier": "",
           "zone": "1",
-          "seats": "36 / 47",
+          "seats": "35 / 47",
           "status": "Ouvert"
         },
         {
@@ -11853,7 +11916,7 @@
           "destination": "AIN SALAH",
           "carrier": "",
           "zone": "1",
-          "seats": "9 / 10",
+          "seats": "7 / 10",
           "status": "Ouvert"
         },
         {
@@ -12362,6 +12425,42 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "OUARGLA",
+          "carrier": "",
+          "zone": "2",
+          "seats": "16 / 28",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:45",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "10 / 10",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "ANNABA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 45",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "18:35",
           "destination": "TLEMCEN",
           "carrier": "",
@@ -12399,7 +12498,7 @@
       ]
     },
     "85": {
-      "observed": "2027-01-01T15:17:30.022728+00:00",
+      "observed": "2027-01-01T15:59:41.432096+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -12407,7 +12506,7 @@
           "destination": "TIARET",
           "carrier": "",
           "zone": "1",
-          "seats": "40 / 47",
+          "seats": "37 / 47",
           "status": "Ouvert"
         },
         {
@@ -12416,7 +12515,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "34 / 47",
+          "seats": "33 / 47",
           "status": "Ouvert"
         },
         {
@@ -12425,7 +12524,7 @@
           "destination": "SIDI BEL ABBES",
           "carrier": "",
           "zone": "1",
-          "seats": "17 / 46",
+          "seats": "16 / 46",
           "status": "Ouvert"
         },
         {
@@ -12488,7 +12587,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 9",
+          "seats": "3 / 10",
           "status": "Ouvert"
         },
         {
@@ -12497,7 +12596,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 43",
+          "seats": "0 / 43",
           "status": "Ouvert"
         },
         {
@@ -12773,7 +12872,7 @@
       ]
     },
     "84": {
-      "observed": "2027-01-01T15:17:34.357474+00:00",
+      "observed": "2027-01-01T15:59:50.394042+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -12781,7 +12880,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "16 / 35",
+          "seats": "8 / 43",
           "status": "Ouvert"
         },
         {
@@ -12862,21 +12961,21 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "35 / 45",
+          "seats": "36 / 45",
           "status": "Assuré"
         }
       ]
     },
     "50": {
-      "observed": "2027-01-01T15:17:36.546968+00:00",
+      "observed": "2027-01-01T15:59:53.582708+00:00",
       "rows": [
         {
           "date": "2027-01-01",
-          "time": "16:31",
+          "time": "17:01",
           "destination": "EL OUED",
           "carrier": "",
           "zone": "1",
-          "seats": "18 / 20",
+          "seats": "15 / 20",
           "status": "Ouvert"
         },
         {
@@ -12894,7 +12993,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "41 / 45",
+          "seats": "40 / 45",
           "status": "Ouvert"
         },
         {
@@ -12903,7 +13002,7 @@
           "destination": "ILLIZI",
           "carrier": "",
           "zone": "1",
-          "seats": "11 / 15",
+          "seats": "9 / 15",
           "status": "Ouvert"
         },
         {
@@ -13034,6 +13133,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:31",
+          "destination": "EL OUED",
+          "carrier": "",
+          "zone": "1",
+          "seats": "17 / 20",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "07:00",
           "destination": "ILLIZI",
           "carrier": "",
@@ -13044,7 +13152,7 @@
       ]
     },
     "8": {
-      "observed": "2027-01-01T15:17:38.764500+00:00",
+      "observed": "2027-01-01T15:59:57.965889+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -13553,26 +13661,8 @@
       ]
     },
     "37": {
-      "observed": "2027-01-01T15:17:40.760762+00:00",
+      "observed": "2027-01-01T16:00:01.536673+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "TLEMCEN",
-          "carrier": "",
-          "zone": "1",
-          "seats": "26 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "MOSTAGANEM",
-          "carrier": "",
-          "zone": "1",
-          "seats": "26 / 46",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:30",
@@ -13588,7 +13678,7 @@
           "destination": "SIDI BEL ABBES",
           "carrier": "",
           "zone": "1",
-          "seats": "30 / 47",
+          "seats": "27 / 47",
           "status": "Ouvert"
         },
         {
@@ -13597,7 +13687,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "44 / 47",
+          "seats": "43 / 47",
           "status": "Ouvert"
         },
         {
@@ -13624,7 +13714,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "16 / 47",
+          "seats": "15 / 47",
           "status": "Ouvert"
         },
         {
@@ -13633,7 +13723,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "3 / 47",
+          "seats": "1 / 47",
           "status": "Ouvert"
         },
         {
@@ -13692,6 +13782,24 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "TLEMCEN",
+          "carrier": "",
+          "zone": "1",
+          "seats": "23 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "MOSTAGANEM",
+          "carrier": "",
+          "zone": "1",
+          "seats": "26 / 46",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "20:00",
           "destination": "BLIDA",
           "carrier": "",
@@ -13702,7 +13810,7 @@
       ]
     },
     "54": {
-      "observed": "2027-01-01T15:17:43.480112+00:00",
+      "observed": "2027-01-01T16:00:05.729965+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -13710,7 +13818,7 @@
           "destination": "SOUK AHRAS",
           "carrier": "",
           "zone": "1",
-          "seats": "35 / 49",
+          "seats": "34 / 49",
           "status": "Ouvert"
         },
         {
@@ -13719,7 +13827,7 @@
           "destination": "GUELMA",
           "carrier": "",
           "zone": "1",
-          "seats": "37 / 45",
+          "seats": "35 / 45",
           "status": "Ouvert"
         },
         {
@@ -13728,7 +13836,7 @@
           "destination": "TÉBESSA",
           "carrier": "",
           "zone": "1",
-          "seats": "24 / 45",
+          "seats": "23 / 45",
           "status": "Ouvert"
         },
         {
@@ -13737,7 +13845,7 @@
           "destination": "MILA",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 7",
+          "seats": "0 / 6",
           "status": "Ouvert"
         },
         {
@@ -14034,7 +14142,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 6",
+          "seats": "1 / 6",
           "status": "Assuré"
         },
         {
@@ -14053,6 +14161,15 @@
           "carrier": "",
           "zone": "1",
           "seats": "14 / 15",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "18:30",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 5",
           "status": "Assuré"
         },
         {
@@ -14310,7 +14427,7 @@
       ]
     },
     "58": {
-      "observed": "2027-01-01T15:17:47.816440+00:00",
+      "observed": "2027-01-01T16:00:13.885356+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -14318,7 +14435,7 @@
           "destination": "TLEMCEN",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 20",
+          "seats": "1 / 20",
           "status": "Ouvert"
         },
         {
@@ -14360,7 +14477,7 @@
       ]
     },
     "81": {
-      "observed": "2027-01-01T15:17:50.187393+00:00",
+      "observed": "2027-01-01T16:00:17.295226+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -14368,7 +14485,7 @@
           "destination": "SETIF",
           "carrier": "",
           "zone": "1",
-          "seats": "3 / 44",
+          "seats": "0 / 43",
           "status": "Ouvert"
         },
         {
@@ -14395,13 +14512,13 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "38 / 49",
+          "seats": "34 / 49",
           "status": "Ouvert"
         }
       ]
     },
     "80": {
-      "observed": "2027-01-01T15:17:54.545215+00:00",
+      "observed": "2027-01-01T16:00:24.026025+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -14445,7 +14562,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "12 / 25",
+          "seats": "8 / 25",
           "status": "Ouvert"
         },
         {
@@ -14463,7 +14580,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "8 / 40",
+          "seats": "1 / 37",
           "status": "Ouvert"
         },
         {
@@ -14505,44 +14622,8 @@
       ]
     },
     "56": {
-      "observed": "2027-01-01T15:17:56.769397+00:00",
+      "observed": "2027-01-01T16:00:27.776105+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:20",
-          "destination": "EL OUED",
-          "carrier": "",
-          "zone": "1",
-          "seats": "6 / 15",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "CONSTANTINE",
-          "carrier": "",
-          "zone": "1",
-          "seats": "41 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "JIJEL",
-          "carrier": "",
-          "zone": "1",
-          "seats": "39 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "CONSTANTINE",
-          "carrier": "",
-          "zone": "1",
-          "seats": "43 / 47",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:30",
@@ -14586,6 +14667,15 @@
           "carrier": "",
           "zone": "1",
           "seats": "2 / 10",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "21:00",
+          "destination": "AIN SEFRA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "20 / 20",
           "status": "Ouvert"
         },
         {
@@ -14806,6 +14896,51 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:20",
+          "destination": "EL OUED",
+          "carrier": "",
+          "zone": "1",
+          "seats": "7 / 15",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "CONSTANTINE",
+          "carrier": "",
+          "zone": "1",
+          "seats": "40 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "JIJEL",
+          "carrier": "",
+          "zone": "1",
+          "seats": "39 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "AIN SEFRA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "20 / 20",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "CONSTANTINE",
+          "carrier": "",
+          "zone": "1",
+          "seats": "39 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "08:25",
           "destination": "TLEMCEN",
           "carrier": "",
@@ -14834,7 +14969,7 @@
       ]
     },
     "14": {
-      "observed": "2027-01-01T15:18:04.243680+00:00",
+      "observed": "2027-01-01T16:00:38.582718+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -15370,7 +15505,7 @@
       ]
     },
     "4": {
-      "observed": "2027-01-01T15:18:08.670575+00:00",
+      "observed": "2027-01-01T16:00:47.064926+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -16194,35 +16329,8 @@
       ]
     },
     "78": {
-      "observed": "2027-01-01T15:18:11.048904+00:00",
+      "observed": "2027-01-01T16:00:50.503813+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "DJELFA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "20 / 35",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "HASSI MESSAOUD",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 45",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "SIDI BEL ABBES",
-          "carrier": "",
-          "zone": "1",
-          "seats": "23 / 47",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "20:00",
@@ -16274,7 +16382,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "1 / 44",
+          "seats": "3 / 47",
           "status": "Ouvert"
         },
         {
@@ -16285,11 +16393,38 @@
           "zone": "1",
           "seats": "18 / 47",
           "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "DJELFA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "20 / 35",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "HASSI MESSAOUD",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 45",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "SIDI BEL ABBES",
+          "carrier": "",
+          "zone": "1",
+          "seats": "22 / 47",
+          "status": "Assuré"
         }
       ]
     },
     "62": {
-      "observed": "2027-01-01T15:18:15.201193+00:00",
+      "observed": "2027-01-01T16:00:57.077269+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -16582,7 +16717,7 @@
       ]
     },
     "61": {
-      "observed": "2027-01-01T15:18:17.175787+00:00",
+      "observed": "2027-01-01T16:01:00.493975+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -16608,7 +16743,7 @@
           "destination": "CHLEF",
           "carrier": "",
           "zone": "1",
-          "seats": "44 / 47",
+          "seats": "42 / 47",
           "status": "Ouvert"
         },
         {
@@ -16622,11 +16757,20 @@
         },
         {
           "date": "2027-01-01",
+          "time": "21:30",
+          "destination": "OUARGLA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "5 / 5",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
           "time": "22:30",
           "destination": "ALGER",
           "carrier": "MAKRI HACHANI",
           "zone": "1",
-          "seats": "21 / 47",
+          "seats": "0 / 40",
           "status": "Ouvert"
         },
         {
@@ -16641,62 +16785,8 @@
       ]
     },
     "64": {
-      "observed": "2027-01-01T15:18:21.948047+00:00",
+      "observed": "2027-01-01T16:01:08.383334+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:20",
-          "destination": "MASCARA",
-          "carrier": "",
-          "zone": "2",
-          "seats": "30 / 30",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "MOSTAGANEM",
-          "carrier": "",
-          "zone": "2",
-          "seats": "50 / 50",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "ADRAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "1 / 10",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "HASSI MESSAOUD",
-          "carrier": "",
-          "zone": "1",
-          "seats": "7 / 50",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "TINDOUF",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 10",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "IN SALAH",
-          "carrier": "",
-          "zone": "1",
-          "seats": "7 / 10",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:20",
@@ -16838,7 +16928,7 @@
           "destination": "SETIF",
           "carrier": "",
           "zone": "1",
-          "seats": "11 / 30",
+          "seats": "10 / 30",
           "status": "Ouvert"
         },
         {
@@ -17419,15 +17509,6 @@
         },
         {
           "date": "2027-01-01",
-          "time": "15:30",
-          "destination": "MOHAMMADIA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "27 / 30",
-          "status": "Assuré"
-        },
-        {
-          "date": "2027-01-01",
           "time": "15:33",
           "destination": "ORAN",
           "carrier": "",
@@ -17460,6 +17541,60 @@
           "carrier": "",
           "zone": "1",
           "seats": "8 / 10",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:20",
+          "destination": "MASCARA",
+          "carrier": "",
+          "zone": "2",
+          "seats": "30 / 30",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "MOSTAGANEM",
+          "carrier": "",
+          "zone": "2",
+          "seats": "50 / 50",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "1 / 10",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "HASSI MESSAOUD",
+          "carrier": "",
+          "zone": "1",
+          "seats": "7 / 50",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "TINDOUF",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 10",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "IN SALAH",
+          "carrier": "",
+          "zone": "1",
+          "seats": "7 / 10",
           "status": "Assuré"
         },
         {
@@ -17515,30 +17650,21 @@
           "zone": "2",
           "seats": "30 / 30",
           "status": "Annulé"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "15:30",
+          "destination": "MOHAMMADIA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "30 / 30",
+          "status": "Annulé"
         }
       ]
     },
     "65": {
-      "observed": "2027-01-01T15:18:24.524248+00:00",
+      "observed": "2027-01-01T16:01:12.581324+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "HASSI MESSAOUD",
-          "carrier": "",
-          "zone": "1",
-          "seats": "20 / 40",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "CONSTANTINE",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 40",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:55",
@@ -17590,7 +17716,7 @@
           "destination": "BOUGTOUB",
           "carrier": "",
           "zone": "1",
-          "seats": "19 / 28",
+          "seats": "0 / 14",
           "status": "Ouvert"
         },
         {
@@ -17599,7 +17725,7 @@
           "destination": "CONSTANTINE",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 2",
+          "seats": "1 / 2",
           "status": "Ouvert"
         },
         {
@@ -17955,6 +18081,24 @@
         },
         {
           "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "HASSI MESSAOUD",
+          "carrier": "",
+          "zone": "1",
+          "seats": "17 / 40",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "CONSTANTINE",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 40",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "21:35",
           "destination": "HASSI MESSAOUD",
           "carrier": "",
@@ -17965,7 +18109,7 @@
       ]
     },
     "19": {
-      "observed": "2027-01-01T15:18:29.251844+00:00",
+      "observed": "2027-01-01T16:01:18.417287+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -17979,53 +18123,8 @@
       ]
     },
     "20": {
-      "observed": "2027-01-01T15:18:31.455693+00:00",
+      "observed": "2027-01-01T16:01:22.472122+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "BATNA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "47 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "BEJAIA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "41 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "SOUK AHRAS",
-          "carrier": "",
-          "zone": "1",
-          "seats": "37 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "HASSI MESSAOUD",
-          "carrier": "",
-          "zone": "1",
-          "seats": "46 / 47",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "BATNA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "41 / 47",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:15",
@@ -18047,10 +18146,19 @@
         {
           "date": "2027-01-01",
           "time": "17:30",
+          "destination": "JIJEL",
+          "carrier": "",
+          "zone": "1",
+          "seats": "10 / 15",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:30",
           "destination": "BATNA",
           "carrier": "",
           "zone": "1",
-          "seats": "28 / 44",
+          "seats": "27 / 44",
           "status": "Ouvert"
         },
         {
@@ -18059,7 +18167,7 @@
           "destination": "BISKRA",
           "carrier": "GAGUI OKBA",
           "zone": "1",
-          "seats": "8 / 45",
+          "seats": "7 / 45",
           "status": "Ouvert"
         },
         {
@@ -18077,7 +18185,7 @@
           "destination": "SOUK AHRAS",
           "carrier": "",
           "zone": "1",
-          "seats": "21 / 41",
+          "seats": "18 / 41",
           "status": "Ouvert"
         },
         {
@@ -18086,7 +18194,7 @@
           "destination": "GUELMA",
           "carrier": "",
           "zone": "1",
-          "seats": "31 / 47",
+          "seats": "25 / 47",
           "status": "Ouvert"
         },
         {
@@ -18104,7 +18212,7 @@
           "destination": "CONSTANTINE",
           "carrier": "",
           "zone": "1",
-          "seats": "28 / 47",
+          "seats": "27 / 47",
           "status": "Ouvert"
         },
         {
@@ -18122,7 +18230,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "10 / 41",
+          "seats": "9 / 41",
           "status": "Ouvert"
         },
         {
@@ -18176,7 +18284,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "27 / 47",
+          "seats": "26 / 47",
           "status": "Ouvert"
         },
         {
@@ -18203,7 +18311,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "5 / 47",
+          "seats": "1 / 47",
           "status": "Ouvert"
         },
         {
@@ -18361,6 +18469,60 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "BATNA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "47 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "BEJAIA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "41 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "SOUK AHRAS",
+          "carrier": "",
+          "zone": "1",
+          "seats": "37 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "HASSI MESSAOUD",
+          "carrier": "",
+          "zone": "1",
+          "seats": "44 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "GRAREM GOUGA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "15 / 15",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "BATNA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "38 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "08:00",
           "destination": "TAMANGHASSET",
           "carrier": "",
@@ -18371,7 +18533,7 @@
       ]
     },
     "15": {
-      "observed": "2027-01-01T15:18:38.479096+00:00",
+      "observed": "2027-01-01T16:01:32.021588+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -18502,7 +18664,7 @@
       ]
     },
     "70": {
-      "observed": "2027-01-01T15:18:40.478991+00:00",
+      "observed": "2027-01-01T16:01:35.409173+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -18579,44 +18741,8 @@
       ]
     },
     "12": {
-      "observed": "2027-01-01T15:18:42.851405+00:00",
+      "observed": "2027-01-01T16:01:38.485070+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "EL OUED",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 44",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "ADRAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "15 / 45",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "GHARDAIA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "40 / 45",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "ADRAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "38 / 45",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "18:30",
@@ -18754,6 +18880,42 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "EL OUED",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 44",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "15 / 45",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "GHARDAIA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "37 / 45",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "34 / 45",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "13:30",
           "destination": "CONSTANTINE",
           "carrier": "",
@@ -18773,24 +18935,15 @@
       ]
     },
     "16": {
-      "observed": "2027-01-01T15:18:45.019393+00:00",
+      "observed": "2027-01-01T16:01:42.444117+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "ORAN",
-          "carrier": "SARL RABIE ESSABAH",
-          "zone": "1",
-          "seats": "5 / 47",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:15",
           "destination": "CHLEF",
           "carrier": "",
           "zone": "1",
-          "seats": "9 / 38",
+          "seats": "5 / 38",
           "status": "Ouvert"
         },
         {
@@ -18808,7 +18961,7 @@
           "destination": "TLEMCEN",
           "carrier": "ALLOUANI ABDELALI",
           "zone": "1",
-          "seats": "0 / 49",
+          "seats": "1 / 49",
           "status": "Ouvert"
         },
         {
@@ -18817,7 +18970,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 45",
+          "seats": "0 / 45",
           "status": "Ouvert"
         },
         {
@@ -18826,7 +18979,7 @@
           "destination": "ALGER",
           "carrier": "ALLOUANI ABDELALI",
           "zone": "1",
-          "seats": "20 / 49",
+          "seats": "14 / 49",
           "status": "Ouvert"
         },
         {
@@ -18925,7 +19078,7 @@
           "destination": "ALGER",
           "carrier": "ALLOUANI ABDELALI",
           "zone": "1",
-          "seats": "1 / 49",
+          "seats": "0 / 49",
           "status": "Ouvert"
         },
         {
@@ -19038,6 +19191,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "ORAN",
+          "carrier": "SARL RABIE ESSABAH",
+          "zone": "1",
+          "seats": "3 / 47",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "18:00",
           "destination": "GHARDAIA",
           "carrier": "",
@@ -19048,42 +19210,15 @@
       ]
     },
     "71": {
-      "observed": "2027-01-01T15:18:47.571666+00:00",
+      "observed": "2027-01-01T16:01:46.368117+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "GUELMA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "27 / 40",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "CONSTANTINE",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 29",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "BECHAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "8 / 45",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:30",
           "destination": "ADRAR",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 24",
+          "seats": "0 / 25",
           "status": "Ouvert"
         },
         {
@@ -19155,7 +19290,7 @@
           "destination": "BATNA",
           "carrier": "",
           "zone": "1",
-          "seats": "14 / 30",
+          "seats": "12 / 30",
           "status": "Ouvert"
         },
         {
@@ -19164,7 +19299,7 @@
           "destination": "BISKRA",
           "carrier": "",
           "zone": "1",
-          "seats": "6 / 10",
+          "seats": "5 / 10",
           "status": "Ouvert"
         },
         {
@@ -19268,6 +19403,33 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "GUELMA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "27 / 40",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "CONSTANTINE",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 29",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "BECHAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "7 / 45",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "19:30",
           "destination": "AIN SALAH",
           "carrier": "",
@@ -19296,42 +19458,15 @@
       ]
     },
     "72": {
-      "observed": "2027-01-01T15:18:49.928982+00:00",
+      "observed": "2027-01-01T16:01:50.910753+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "TISSEMSILT",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 16",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "BISKRA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "14 / 20",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "ALGER",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 10",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:30",
           "destination": "TIZI OUZOU",
           "carrier": "",
           "zone": "1",
-          "seats": "5 / 21",
+          "seats": "1 / 21",
           "status": "Ouvert"
         },
         {
@@ -19340,7 +19475,7 @@
           "destination": "TLEMCEN",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 21",
+          "seats": "0 / 28",
           "status": "Ouvert"
         },
         {
@@ -19349,7 +19484,7 @@
           "destination": "EL OUED",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 9",
+          "seats": "0 / 10",
           "status": "Ouvert"
         },
         {
@@ -19367,7 +19502,7 @@
           "destination": "ADRAR",
           "carrier": "",
           "zone": "1",
-          "seats": "4 / 18",
+          "seats": "2 / 20",
           "status": "Ouvert"
         },
         {
@@ -19421,7 +19556,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 10",
+          "seats": "0 / 10",
           "status": "Ouvert"
         },
         {
@@ -19439,7 +19574,7 @@
           "destination": "OUARGLA",
           "carrier": "",
           "zone": "1",
-          "seats": "9 / 10",
+          "seats": "7 / 10",
           "status": "Ouvert"
         },
         {
@@ -19804,6 +19939,42 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "TISSEMSILT",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 16",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "MOSTAGANEM",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 7",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "BISKRA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "10 / 20",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "ALGER",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 10",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "17:30",
           "destination": "EL OUED",
           "carrier": "",
@@ -19877,24 +20048,15 @@
       ]
     },
     "23": {
-      "observed": "2027-01-01T15:18:52.478474+00:00",
+      "observed": "2027-01-01T16:01:54.081289+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "ADRAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 44",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:30",
           "destination": "CHLEF",
           "carrier": "",
           "zone": "1",
-          "seats": "33 / 40",
+          "seats": "28 / 40",
           "status": "Ouvert"
         },
         {
@@ -19912,7 +20074,7 @@
           "destination": "TLEMCEN",
           "carrier": "",
           "zone": "1",
-          "seats": "5 / 40",
+          "seats": "3 / 40",
           "status": "Ouvert"
         },
         {
@@ -19921,7 +20083,7 @@
           "destination": "CHLEF",
           "carrier": "",
           "zone": "1",
-          "seats": "34 / 40",
+          "seats": "33 / 40",
           "status": "Ouvert"
         },
         {
@@ -19975,7 +20137,7 @@
           "destination": "BECHAR",
           "carrier": "",
           "zone": "1",
-          "seats": "36 / 37",
+          "seats": "34 / 37",
           "status": "Ouvert"
         },
         {
@@ -20079,6 +20241,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 44",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "09:30",
           "destination": "RELIZANE",
           "carrier": "",
@@ -20125,7 +20296,7 @@
       ]
     },
     "73": {
-      "observed": "2027-01-01T15:18:54.474434+00:00",
+      "observed": "2027-01-01T16:01:57.139755+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -20184,17 +20355,8 @@
       ]
     },
     "74": {
-      "observed": "2027-01-01T15:18:56.458432+00:00",
+      "observed": "2027-01-01T16:02:00.327226+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "ADRAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 20",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "18:00",
@@ -20219,7 +20381,7 @@
           "destination": "HASSI MESSAOUD",
           "carrier": "",
           "zone": "1",
-          "seats": "2 / 30",
+          "seats": "1 / 30",
           "status": "Ouvert"
         },
         {
@@ -20323,6 +20485,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 20",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "18:00",
           "destination": "HASSI MESSAOUD",
           "carrier": "OULD MOkHTAR MOHAMED",
@@ -20333,7 +20504,7 @@
       ]
     },
     "7": {
-      "observed": "2027-01-01T15:18:59.011446+00:00",
+      "observed": "2027-01-01T16:02:04.046138+00:00",
       "rows": [
         {
           "date": "2027-01-01",
@@ -20572,24 +20743,15 @@
       ]
     },
     "75": {
-      "observed": "2027-01-01T15:19:01.392653+00:00",
+      "observed": "2027-01-01T16:02:07.934300+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:45",
-          "destination": "SIDI BEL ABBES",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 10",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:45",
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 26",
+          "seats": "0 / 28",
           "status": "Ouvert"
         },
         {
@@ -20625,7 +20787,7 @@
           "destination": "TIPAZA",
           "carrier": "",
           "zone": "1",
-          "seats": "0 / 11",
+          "seats": "0 / 15",
           "status": "Ouvert"
         },
         {
@@ -20738,6 +20900,15 @@
         },
         {
           "date": "2027-01-01",
+          "time": "16:45",
+          "destination": "SIDI BEL ABBES",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 10",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
           "time": "22:45",
           "destination": "BLIDA",
           "carrier": "",
@@ -20748,80 +20919,8 @@
       ]
     },
     "86": {
-      "observed": "2027-01-01T15:19:05.567875+00:00",
+      "observed": "2027-01-01T16:02:12.730231+00:00",
       "rows": [
-        {
-          "date": "2027-01-01",
-          "time": "16:30",
-          "destination": "ADRAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 5",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:45",
-          "destination": "JIJEL",
-          "carrier": "",
-          "zone": "1",
-          "seats": "6 / 20",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "16:48",
-          "destination": "OUARGLA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "22 / 24",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "EL OUED",
-          "carrier": "",
-          "zone": "1",
-          "seats": "24 / 49",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "BATNA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "12 / 20",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "SKIKDA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "12 / 24",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:00",
-          "destination": "HASSI MESSAOUD",
-          "carrier": "",
-          "zone": "1",
-          "seats": "0 / 15",
-          "status": "Ouvert"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "17:24",
-          "destination": "OUARGLA",
-          "carrier": "",
-          "zone": "1",
-          "seats": "24 / 24",
-          "status": "Ouvert"
-        },
         {
           "date": "2027-01-01",
           "time": "17:30",
@@ -20829,6 +20928,15 @@
           "carrier": "",
           "zone": "1",
           "seats": "0 / 10",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:36",
+          "destination": "OUARGLA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "16 / 24",
           "status": "Ouvert"
         },
         {
@@ -20855,7 +20963,7 @@
           "destination": "TIZI OUZOU",
           "carrier": "",
           "zone": "1",
-          "seats": "3 / 5",
+          "seats": "4 / 8",
           "status": "Ouvert"
         },
         {
@@ -20864,7 +20972,7 @@
           "destination": "AIN SALAH",
           "carrier": "",
           "zone": "1",
-          "seats": "10 / 10",
+          "seats": "9 / 10",
           "status": "Ouvert"
         },
         {
@@ -20909,7 +21017,7 @@
           "destination": "ALGER",
           "carrier": "",
           "zone": "1",
-          "seats": "9 / 20",
+          "seats": "1 / 20",
           "status": "Ouvert"
         },
         {
@@ -20918,7 +21026,7 @@
           "destination": "BORDJ-BOU-ARRERIDJ",
           "carrier": "",
           "zone": "1",
-          "seats": "3 / 10",
+          "seats": "1 / 10",
           "status": "Ouvert"
         },
         {
@@ -20928,6 +21036,15 @@
           "carrier": "",
           "zone": "1",
           "seats": "0 / 44",
+          "status": "Ouvert"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "21:00",
+          "destination": "SETIF",
+          "carrier": "",
+          "zone": "1",
+          "seats": "14 / 15",
           "status": "Ouvert"
         },
         {
@@ -20981,7 +21098,7 @@
           "destination": "SETIF",
           "carrier": "",
           "zone": "1",
-          "seats": "8 / 10",
+          "seats": "0 / 2",
           "status": "Ouvert"
         },
         {
@@ -21017,7 +21134,7 @@
           "destination": "OULED RECHACHE",
           "carrier": "",
           "zone": "1",
-          "seats": "5 / 5",
+          "seats": "2 / 5",
           "status": "Ouvert"
         },
         {
@@ -21284,15 +21401,6 @@
         {
           "date": "2027-01-01",
           "time": "15:00",
-          "destination": "ADRAR",
-          "carrier": "",
-          "zone": "1",
-          "seats": "8 / 10",
-          "status": "Assuré"
-        },
-        {
-          "date": "2027-01-01",
-          "time": "15:00",
           "destination": "BECHAR",
           "carrier": "",
           "zone": "1",
@@ -21333,6 +21441,87 @@
           "carrier": "",
           "zone": "1",
           "seats": "18 / 24",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:30",
+          "destination": "ADRAR",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 5",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:45",
+          "destination": "JIJEL",
+          "carrier": "",
+          "zone": "1",
+          "seats": "5 / 20",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "16:48",
+          "destination": "OUARGLA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "2 / 20",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "EL OUED",
+          "carrier": "",
+          "zone": "1",
+          "seats": "19 / 49",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "BATNA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "8 / 20",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "SKIKDA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "7 / 24",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "CHLEF",
+          "carrier": "",
+          "zone": "1",
+          "seats": "2 / 6",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:00",
+          "destination": "HASSI MESSAOUD",
+          "carrier": "",
+          "zone": "1",
+          "seats": "0 / 15",
+          "status": "Assuré"
+        },
+        {
+          "date": "2027-01-01",
+          "time": "17:24",
+          "destination": "OUARGLA",
+          "carrier": "",
+          "zone": "1",
+          "seats": "24 / 24",
           "status": "Assuré"
         },
         {
@@ -21400,12 +21589,12 @@
         },
         {
           "date": "2027-01-01",
-          "time": "21:00",
-          "destination": "SETIF",
+          "time": "15:00",
+          "destination": "ADRAR",
           "carrier": "",
           "zone": "1",
-          "seats": "10 / 10",
-          "status": "Assuré"
+          "seats": "8 / 10",
+          "status": "Annulé"
         }
       ]
     }
