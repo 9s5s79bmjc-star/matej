@@ -101,7 +101,7 @@ async function refreshCalendars(r){
     if(serviceCalendar?.services){
       record.booking=c.countries.filter(x=>x!=='WORLD').map(country=>{
         const ss=serviceCalendar.services.filter(x=>(x.countries||[]).includes(country));
-        const values=ss.flatMap(x=>Array.isArray(x.dates)?x.dates:[]).filter(d=>d>='2027-01-01'&&d<='2027-03-31');
+        const values=ss.filter(x=>x.evidence!=='published-recurring').flatMap(x=>Array.isArray(x.dates)?x.dates:[]).filter(d=>d>='2027-01-01'&&d<='2027-03-31');
         return {country,calendar:values.length,march:values.filter(d=>d.startsWith('2027-03')).length};
       });
     }
