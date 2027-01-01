@@ -39,7 +39,7 @@ def mode(t):
     if n==0 or 900<=n<1000:return 'tram'
     if n==1 or 400<=n<500:return 'metro'
     if n in (5,6,7) or 1300<=n<1500:return 'cable'
-    if n==2 or 100<=n<200 or 300<=n<400:return 'rail'
+    if n in (2,12) or 100<=n<200 or 300<=n<400:return 'rail'
     if n==4 or 1000<=n<1100 or 1200<=n<1300:return 'ferry'
     if n==11 or 800<=n<900:return 'trolley'
     if 200<=n<300:return 'coach'
@@ -74,7 +74,7 @@ for fid,name,url,license in extra:
 feeds.sort(key=priority)
 core_mode=os.environ.get('ITALY_CORE')=='1'
 if core_mode:feeds=[f for f in feeds if f['id'] in ('it-trenitalia','it-italo','it-flixbus','it-roma','it-atm','it-trenord','it-bla','it-palermo','it-arst','it-messina')]
-ALTERNATES={'it-bla':['https://transport.beta.gouv.fr/resources/52605/download'],'it-flixbus':['https://transport.beta.gouv.fr/resources/11681/download'],'it-sard-mare':['https://www.sardegnamobilita.it/opendata/R_SARDEGTRASP_00006_1_dati_mare.zip']}
+ALTERNATES={'mdb-3041':['https://solweb.tper.it/web/tools/open-data/open-data-download.aspx?source=solweb.tper.it&filename=gtfsmex&version=20261231&format=zip'],'it-bla':['https://transport.beta.gouv.fr/resources/52605/download'],'it-flixbus':['https://transport.beta.gouv.fr/resources/11681/download'],'it-sard-mare':['https://www.sardegnamobilita.it/opendata/R_SARDEGTRASP_00006_1_dati_mare.zip']}
 def convert(f):
     # Spool large archives to disk instead of keeping the compressed archive in RAM.
     with tempfile.TemporaryFile() as tmp:

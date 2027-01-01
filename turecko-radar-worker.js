@@ -273,45 +273,62 @@ function eshotCSV(text){
   if(field||row.length){row.push(field.replace(/\r$/,''));rows.push(row)}
   const keys=(rows.shift()||[]).map(x=>x.trim().toUpperCase());return rows.map(r=>Object.fromEntries(keys.map((k,i)=>[k,(r[i]||'').trim()])));
 }
-async function eshotText(url){const r=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);return r.text()}
+async function eshotText(name){const r=await get(name);return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()}
 const eshotNum=v=>v==null||String(v).trim()===''?NaN:Number(String(v).replace(',','.'));
 async function eshotLoadCatalog(){
-  const prefix='https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-';
-  const [lines,stops]=await Promise.all([eshotText(prefix+'hatlari.csv'),eshotText(prefix+'duraklari.csv')]);
+  const [lines,stops]=await Promise.all([eshotText('eshot-lines.csv.gz'),eshotText('eshot-stops.csv.gz')]);
   const names=new Map(eshotCSV(lines).filter(r=>/^\d+$/.test(r.HAT_NO||'')).map(r=>[String(Number(r.HAT_NO)),r.HAT_ADI||r.HAT_NO]));
   const list=[];for(const r of eshotCSV(stops)){const lat=eshotNum(r.ENLEM),lon=eshotNum(r.BOYLAM);if(!(lat>37&&lat<40&&lon>26&&lon<29))continue;const ids=(r.DURAKTAN_GECEN_HATLAR||'').match(/\d+/g)||[];const routes=[...new Set(ids.map(x=>String(Number(x))).filter(x=>names.has(x)))];if(routes.length)list.push({lat,lon,routes})}
   if(!names.size||!list.length)throw Error('formát seznamu linek nebo zastávek');
   return {names,list};
 }
+let eshotCalls=[],eshotCatalogAt=0; const ESHOT_WINDOW=90000,ESHOT_MAX=12,ESHOT_TTL=120,ESHOT_CONCURRENCY=3;
+const eshotIn=(p,v)=>!!v&&p.lat>=v.s&&p.lat<=v.n&&p.lon>=v.w&&p.lon<=v.e;
+const eshotActive=v=>!!v&&v.zoom>=9&&v.n>=37&&v.s<=40&&v.e>=26&&v.w<=29;
+function eshotVisible(v){const ids=new Set();for(const s of eshotCatalog?.list||[])if(eshotIn(s,v))for(const id of s.routes)ids.add(id);return ids}
 async function eshotRefresh(){
-  const v=eshotView;if(!v||v.zoom<9||v.n<37||v.s>40||v.e<26||v.w>29){eshotState='ESHOT: přiblížit İzmir';eshotPositions.clear();emitLive();return}
-  if(eshotBusy||Date.now()-eshotLast<45000)return;eshotBusy=true;eshotLast=Date.now();
-  try{
-    if(!eshotCatalog)eshotCatalog=await eshotLoadCatalog();
-    const routes=new Set();for(const s of eshotCatalog.list)if(s.lat>=v.s&&s.lat<=v.n&&s.lon>=v.w&&s.lon<=v.e)for(const id of s.routes)routes.add(id);
-    const all=[...routes].sort((a,b)=>Number(a)-Number(b));if(!all.length){eshotState='ESHOT: žádná linka v zobrazení';eshotPositions.clear();return}
-    const batch=[];for(let i=0;i<Math.min(12,all.length);i++)batch.push(all[(eshotCursor+i)%all.length]);eshotCursor=(eshotCursor+batch.length)%all.length;
-    let ok=0;
-    for(let i=0;i<batch.length;i+=3)await Promise.all(batch.slice(i,i+3).map(async id=>{
-      try{
-        const r=await fetch('https://openapi.izmir.bel.tr/api/iztek/hatotobuskonumlari/'+encodeURIComponent(id),{cache:'no-store',signal:AbortSignal.timeout(10000)});
-        if(r.status===204){ok++;for(const [k,p] of eshotPositions)if(p.line===id)eshotPositions.delete(k);return}
-        if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();if((data.HataMesaj||data.HataMesajı)||!Array.isArray(data.HatOtobusKonumlari))throw Error('neplatná odpověď');
-        ok++;const read=Date.now()/1000;
-        for(const [k,p] of eshotPositions)if(p.line===id)eshotPositions.delete(k);
-        for(const b of data.HatOtobusKonumlari){const lat=eshotNum(b.KoorX),lon=eshotNum(b.KoorY),vehicle=String(b.OtobusId??'');if(!vehicle||!(/^[\w-]{1,60}$/.test(vehicle))||!(lat>37&&lat<40&&lon>26&&lon<29))continue;
-          eshotPositions.set(vehicle,{id:'eshot-live|'+vehicle,line:id,lat,lon,read,cat:'bus',source:'eshot-live',delay:null,next:'neznámá',quality:'Poloha vozidla vrácená oficiálním API; čas měření zdroj neuvádí',name:eshotCatalog.names.get(id)||id});
-        }
-      }catch(e){}
-    }));
-    eshotState='ESHOT: '+ok+'/'+batch.length+' dotázaných linek; výřez z '+all.length;
-  }catch(e){eshotState='ESHOT API nedostupné: '+String(e.message||e).slice(0,90)}
-  finally{eshotBusy=false;emitLive()}
+ const v=eshotView;
+ if(!eshotActive(v)){eshotState='ESHOT: přiblížit İzmir';eshotPositions.clear();emitLive();return}
+ if(eshotBusy||Date.now()-eshotLast<ESHOT_WINDOW){emitLive();return}
+ eshotBusy=true;eshotLast=Date.now();
+ try{
+  if(!eshotCatalog||Date.now()-eshotCatalogAt>86400000){eshotCatalog=await eshotLoadCatalog();eshotCatalogAt=Date.now()}
+  if(!eshotActive(eshotView))return;
+  const all=[...eshotVisible(eshotView)].sort((a,b)=>Number(a)-Number(b));
+  if(!all.length){eshotState='ESHOT: žádná linka v zobrazení';eshotPositions.clear();return}
+  eshotCalls=eshotCalls.filter(t=>Date.now()-t<ESHOT_WINDOW);
+  const batch=[];for(let i=0;i<Math.min(ESHOT_MAX-eshotCalls.length,all.length);i++)batch.push(all[(eshotCursor+i)%all.length]);eshotCursor=(eshotCursor+batch.length)%all.length;
+  let ok=0,attempted=0;
+  for(let i=0;i<batch.length;i+=ESHOT_CONCURRENCY){
+   if(!eshotActive(eshotView))break;
+   const visible=eshotVisible(eshotView);
+   await Promise.all(batch.slice(i,i+ESHOT_CONCURRENCY).filter(id=>visible.has(id)).map(async id=>{
+    eshotCalls=eshotCalls.filter(t=>Date.now()-t<ESHOT_WINDOW);
+    if(eshotCalls.length>=ESHOT_MAX)return;
+    eshotCalls.push(Date.now());attempted++;
+    try{
+     const r=await fetch('https://openapi.izmir.bel.tr/api/iztek/hatotobuskonumlari/'+encodeURIComponent(id),{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});
+     if(!r.ok)throw Error('HTTP '+r.status);
+     const data=r.status===204?{HatOtobusKonumlari:[]}:await r.json();
+     if(data.HataVarMi===true||String(data.HataMesaj||data.HataMesajı||'').trim()||!Array.isArray(data.HatOtobusKonumlari))throw Error('neplatná odpověď');
+     ok++;const read=Date.now()/1000;
+     for(const [k,p] of eshotPositions)if(p.line===id)eshotPositions.delete(k);
+     if(!eshotActive(eshotView))return;
+     for(const b of data.HatOtobusKonumlari){
+      const lat=eshotNum(b.KoorX),lon=eshotNum(b.KoorY),vehicle=String(b.OtobusId??'');
+      if(!/^[\w-]{1,60}$/.test(vehicle)||!(lat>37&&lat<40&&lon>26&&lon<29)||!eshotIn({lat,lon},eshotView))continue;
+      eshotPositions.set(vehicle,{id:'eshot-live|'+vehicle,line:id,lat,lon,read,cat:'bus',source:'eshot-live',delay:null,next:'neznámá',quality:'Poloha vozidla vrácená oficiálním API; čas měření zdroj neuvádí',name:eshotCatalog.names.get(id)||id});
+     }
+    }catch(e){}
+   }));
+  }
+  eshotState=eshotActive(eshotView)?'ESHOT: '+ok+'/'+attempted+' dotázaných linek; výřez z '+all.length:'ESHOT: přiblížit İzmir';
+ }catch(e){eshotState='ESHOT API nedostupné: '+String(e.message||e).slice(0,90)}
+ finally{eshotBusy=false;emitLive()}
 }
 function eshotRows(){
-  const now=Date.now()/1000,out=[];for(const [k,p] of eshotPositions){if(now-p.read>90){eshotPositions.delete(k);continue}if(!eshotView||eshotView.zoom<9)continue;out.push(p)}return out;
+ const now=Date.now()/1000,out=[];for(const [k,p] of eshotPositions){if(now-p.read>ESHOT_TTL||!eshotActive(eshotView)){eshotPositions.delete(k);continue}if(eshotIn(p,eshotView))out.push(p)}return out;
 }
-
 
 
 function emitLive(){postMessage({type:'live',points:eshotRows(),status:eshotState})}

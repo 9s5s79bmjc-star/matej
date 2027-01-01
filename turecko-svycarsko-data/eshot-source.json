@@ -1,0 +1,20 @@
+{
+  "checked": "2027-01-01",
+  "provider": "İzmir Metropolitan Municipality / ESHOT",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://acikveri.bizizmir.com/en/license",
+  "source": "https://acikveri.bizizmir.com/en/dataset/hatta-ait-otobuslerin-anlik-konum-bilgileri",
+  "catalog": [
+    {
+      "file": "eshot-lines.csv.gz",
+      "upstream": "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-hatlari.csv",
+      "rows": 448
+    },
+    {
+      "file": "eshot-stops.csv.gz",
+      "upstream": "https://openfiles.izmir.bel.tr/211488/docs/eshot-otobus-duraklari.csv",
+      "rows": 12029
+    }
+  ],
+  "note": "Původní veřejná data beze změny, pouze gzip pro stejný původ. GPS vrací veřejné API; čas měření neznámý, čas přijetí uváděn. Kalendář GTFS se tímto neprodlužuje."
+}

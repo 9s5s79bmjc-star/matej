@@ -34,7 +34,7 @@ def process(src):
     z=zipfile.ZipFile(io.BytesIO(get(src['url'])))
     if sum(f.file_size for f in z.infolist())>650_000_000:raise ValueError('expanded feed too large')
     def rows(name):
-        p=next((x for x in z.namelist() if x.rsplit('/',1)[-1]==name+'.txt'),None)
+        p=next((x for ext in ('.txt','.csv') for x in z.namelist() if x.rsplit('/',1)[-1].lower()==name.lower()+ext),None)
         if p:
             with z.open(p) as f:yield from csv.DictReader(io.TextIOWrapper(f,encoding='utf-8-sig',errors='replace',newline=''))
     stops={}
