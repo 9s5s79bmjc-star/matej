@@ -101,6 +101,13 @@ def import_one(code,cfg,source):
                 ends=[date(str(x)) for x in s[3]]+([hi] if hi else [])
                 if not starts:continue
                 a,b=min(starts),max(ends)
+                # TransJakarta uses historical service start dates (2004) with a genuine
+                # published end date. Bound the scan/cache to current data, never extend it.
+                if (b-a).days>3660 and code=="id" and sid=="transjakarta":
+                    if b<cutoff:continue
+                    a=max(a,cutoff)
+                    start_key=int(a.strftime("%Y%m%d"))
+                    s=[max(s[0],start_key) if s[0] else 0,s[1],s[2],[x for x in s[3] if x>=start_key],[x for x in s[4] if x>=start_key]]
                 if (b-a).days>3660:continue
                 while a<=b and not active(s,a):a+=dt.timedelta(days=1)
                 while b>=a and not active(s,b):b-=dt.timedelta(days=1)

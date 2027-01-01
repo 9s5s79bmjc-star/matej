@@ -825,7 +825,7 @@
         "CC BY 4.0 – PT Transportasi Jakarta, archivovaný a upravený soubor; jen platné jízdy"
       ]
     ],
-    "note": "Sedm GTFS zdrojů včetně archivní zálohy Transjakarta; první import doložil platné kalendáře MRT Jakarta a tří LRT. Oficiální aktuální Transjakarta a KRL zatím bez ověřených aktivních jízd v roce 2027. Ruční výřez 197 datovaných vlaků, autobusů a lodí (také nočních a lůžkových) a 96 pravidelných regionálních a letištních vlaků, včetně Sulawesi. U pravidelných rozpisů je 31.3.2027 technický horizont, nikoli dopravcem potvrzený konec. Samostatný import GAPEKA 2026 probíhá; načtou se pouze ověřené tabulky s dohledanými souřadnicemi. Nikoli GPS, celostátní úplnost nepotvrzena.",
+    "note": "Sedm GTFS zdrojů včetně archivní zálohy Transjakarta; první import doložil platné kalendáře MRT Jakarta a tří LRT. Oficiální Transjakarta: intervalové autobusové rozpisy s publikovaným kalendářem do 31.12.2027, nikoli jízdní polohy; starý zdroj KRL skončil 31.12.2026. Ruční výřez 197 datovaných vlaků, autobusů a lodí (také nočních a lůžkových) a 96 pravidelných regionálních a letištních vlaků, včetně Sulawesi. U pravidelných rozpisů je 31.3.2027 technický horizont, nikoli dopravcem potvrzený konec. Samostatný import GAPEKA 2026 probíhá; načtou se pouze ověřené tabulky s dohledanými souřadnicemi. Nikoli GPS, celostátní úplnost nepotvrzena.",
     "refs": [
       [
         "KAI – rezervace vlaků",
