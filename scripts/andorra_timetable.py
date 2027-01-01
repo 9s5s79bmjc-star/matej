@@ -10,7 +10,12 @@ feeds=[("Andorra Bus","https://hoermalmeister.github.io/andorra_gtfs/andorra_gtf
 def rows(z,n):
     name=next((x for x in z.namelist() if x.rsplit("/",1)[-1].lower()==n),None)
     if name is None:return
-    with z.open(name) as f: yield from csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
+    with z.open(name) as f:
+        reader=csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
+        if reader.fieldnames is not None:
+            reader.fieldnames=[k.strip() for k in reader.fieldnames]
+        for row in reader:
+            yield {k:(v.strip() if isinstance(v,str) else v) for k,v in row.items() if k is not None}
 def secs(t):
     try:
         h,m,s=map(int,t.split(":"));return h*3600+m*60+s
