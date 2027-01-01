@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote
-import hashlib, re
+import hashlib, re, gzip
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from gtfs_calendar_audit import calendar_audit,combine_audits,NoCurrentTrips
 DAY=86400
@@ -253,6 +253,57 @@ def load(feed,dst):
         if p.name not in keep:p.unlink()
     print(name,count,"window trip instances",flush=True)
     return source
+def load_canberra_january(dst):
+    """Official ordinary timetable timing points, retained only for January 2027.
+    Geometry is from the ACT Government KML published 6 Nov 2026. Timing points
+    not safely matched to an official stop are omitted; positions are estimates.
+    """
+    code="act-published-202701";name="Transport Canberra – regular Christmas/summer bus timetable (56 lines)";tz="Australia/Sydney"
+    path=Path(__file__).with_name("canberra-january-regular.json.gz")
+    with gzip.open(path,"rt",encoding="utf-8") as fp:raw=json.load(fp)
+    stops=raw["stops"]
+    first,last=dt.date.fromisoformat(raw["valid_from"]),dt.date.fromisoformat(raw["valid_through"])
+    def daytype(d):
+        return "Sunday" if d.weekday()==6 or d.day in (1,26) else "Saturday" if d.weekday()==5 else "Weekday"
+    byday=collections.defaultdict(list)
+    for i,(line,day,seq) in enumerate(raw["trips"]):
+        if len(seq)<2 or seq[-1][1]<=seq[0][1] or any(a[1]>b[1] for a,b in zip(seq,seq[1:])):continue
+        byday[day].append((i,line,seq))
+    daily={};date=first
+    while date<=last:
+        daily[date.isoformat()]=len(byday[daytype(date)]);date+=dt.timedelta(days=1)
+    calendar={"scope":"Published regular summer timetable timing points, January 2027; positions estimated, no GPS or reservations","horizon":last.isoformat(),"active_through":last.isoformat(),"daily_trip_templates":daily,"templates":sum(map(len,byday.values()))}
+    source={"id":code,"name":name,"url":raw["source"],"website":raw["source"],"ok":True,"timezone":tz,"source_calendar":calendar,"attribution":raw["attribution"],"license":"https://creativecommons.org/licenses/by/4.0/","coordinate_source":raw["coordinates"]}
+    if NOW.astimezone(ZoneInfo(tz)).date()>last:return {**source,"ok":False,"error":"Published January timetable ended; refresh required"}
+    windows={(d,s):{"stops":[],"trips":[],"lookup":{}} for d,s,_ in WINDOWS}
+    count=0
+    for date in DATES:
+        if not first<=date<=last:continue
+        base=int(dt.datetime.combine(date,dt.time(12),ZoneInfo(tz)).timestamp())-43200
+        for i,line,seq in byday[daytype(date)]:
+            # Published specific temporary stop closures: leave these points out, not the whole bus.
+            if line=="18" and 7<=date.day<=10:seq=[(sid,t) for sid,t in seq if "BIMBERI" not in stops[sid][0]]
+            if line in ("74","75") and 4<=date.day<=22:seq=[(sid,t) for sid,t in seq if "LAURENS" not in stops[sid][0]]
+            if len(seq)<2:continue
+            start,end=base+seq[0][1],base+seq[-1][1]
+            for day,slot,ts in WINDOWS:
+                if start>ts+STEP+3600 or end<ts-1800:continue
+                target=windows[(day,slot)];idx=target["lookup"];st=[]
+                for sid,t in seq:
+                    if sid not in idx:idx[sid]=len(target["stops"]);target["stops"].append(stops[sid])
+                    st.append([idx[sid],base+t-ts,base+t-ts])
+                tid=f"{code}:{line}:{i}:{date.isoformat()}"
+                target["trips"].append([tid,"bus","Transport Canberra",line,stops[seq[-1][0]][0],tid,line,st]);count+=1
+    if not count:return {**source,"ok":False,"error":"No January departures in current map windows"}
+    prefix=dst/code;prefix.mkdir(parents=True,exist_ok=True);keep=set()
+    for day,slot,ts in WINDOWS:
+        target=windows[(day,slot)];target.pop("lookup");target.update({"start":ts,"source":source})
+        p=prefix/f"{day.isoformat()}-{slot}.json";p.write_text(json.dumps(target,separators=(",",":"),ensure_ascii=False),encoding="utf-8");keep.add(p.name)
+    for p in prefix.glob("20??-??-??-?.json"):
+        if p.name not in keep:p.unlink()
+    print(name,count,"window trip instances",flush=True)
+    return source
+
 def main():
     dst=Path(sys.argv[1] if len(sys.argv)>1 else "australie/data");dst.mkdir(parents=True,exist_ok=True)
     feeds=FEEDS+qld_regions();seen=set();feeds=[f for f in feeds if not(f[2] in seen or seen.add(f[2]))]
@@ -272,6 +323,10 @@ def main():
             except Exception as e:
                 print(feed[1],type(e).__name__,str(e)[:180],flush=True)
                 status.append({"id":feed[0],"name":feed[1],"url":feed[2],"website":feed[3],"ok":False,"timezone":feed[4],"error":str(e)[:180],**({"source_calendar":e.calendar} if isinstance(e,NoCurrentTrips) else {})})
+    # Keep the primary authenticated feed distinct from the January public-table fallback.
+    if not any(x["id"]=="act-bus" and x["ok"] for x in status):
+        try:status.append(load_canberra_january(dst))
+        except Exception as e:print("Canberra January public timetables",type(e).__name__,str(e)[:180],flush=True)
     if not any(x["ok"] for x in status):raise SystemExit("No usable source; retaining previous snapshots")
     manifest={"generated":NOW.isoformat(),"sources":status,"days":[d.isoformat() for d in DATES[1:4]],"windowHours":4}
     (dst/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
