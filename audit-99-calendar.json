@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31",
+  "checked": "2027-01-01",
   "target": "2027-03-31",
   "technicalRun": 52937940002,
   "summary": {
@@ -9,15 +9,15 @@
     "pages": 124,
     "technicalPassed": 124,
     "projectStatuses": {
-      "date-limited": 23,
-      "partially-confirmed": 28,
-      "not-verified": 44,
+      "date-limited": 24,
+      "partially-confirmed": 40,
+      "not-verified": 31,
       "retired": 2,
       "live-board": 2
     },
     "records": 122
   },
-  "method": "Kontrola existujících zdrojových kalendářů a výslovně datovaných rozpisů v repozitáři. Výsledky nejsou důkazem úplnosti ani volných míst. Technický test je samostatný; data z mapového výřezu se nezaměňují za konec celého jízdního řádu. Nula znamená, že v kontrolovaném souboru nebyl nalezen kladný záznam pro daný den, nikoli že v zemi nejede žádná doprava. Přítomnost dne 31. 3. pouze potvrzuje část zdrojů; chybění tohoto dne může být běžným dnem bez provozu.",
+  "method": "Kontrola existujících zdrojových kalendářů a výslovně datovaných rozpisů v repozitáři. Výsledky nejsou důkazem úplnosti ani volných míst. Technický test je samostatný; data z mapového výřezu se nezaměňují za konec celého jízdního řádu. Nula znamená, že v kontrolovaném souboru nebyl nalezen kladný záznam pro daný den, nikoli že v zemi nejede žádná doprava. Přítomnost dne 31. 3. pouze potvrzuje část zdrojů; chybění tohoto dne může být běžným dnem bez provozu. Aktualizace 1. 1. přepočítává načtené kalendáře; nezveřejněné dny ani dostupnost rezervací nejsou domýšleny. U zdrojů bez nového importu zůstává dříve doložený výřez.",
   "projects": [
     {
       "id": 1,
@@ -35,8 +35,8 @@
             {
               "label": "GTFS a uložené rozpisy – TW",
               "path": "nove-radary/coverage.json",
-              "total": 4,
-              "audited": 4,
+              "total": 1,
+              "audited": 1,
               "counts": {
                 "2027-01-01": 1,
                 "2027-01-31": 0,
@@ -44,7 +44,8 @@
                 "2027-03-31": 0
               },
               "last": "2027-01-11",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:05:06.473692+00:00"
             },
             {
               "label": "TRA – oficiální datumové kalendáře",
@@ -73,6 +74,21 @@
               },
               "last": "2027-01-11",
               "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 3,
+              "audited": 3,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": "2026-12-31",
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-27"
             }
           ],
           "booking": [],
@@ -222,7 +238,7 @@
       "id": 5,
       "name": "Poland Transit Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "polsko-ukrajina-radar.html",
@@ -234,21 +250,22 @@
             {
               "label": "Polsko – vlastní zdroje jízdních řádů",
               "path": "polsko-ukrajina-data/manifest.json",
-              "total": 142,
-              "audited": 0,
+              "total": 139,
+              "audited": 138,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 96,
+                "2027-01-31": 60,
+                "2027-02-28": 46,
+                "2027-03-31": 36
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:19:45.556597+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified",
+          "status": "partially-confirmed",
           "auditScope": "pl"
         }
       ]
@@ -265,7 +282,22 @@
           "technical": true,
           "priorValidity": "17. 12. 2026 – stará záloha",
           "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "PID – zdrojový kalendář záložních spojů",
+              "path": "cz-radar-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -308,7 +340,7 @@
       "id": 8,
       "name": "Baltic Transit Pulse",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "pobalti-radar.html",
@@ -320,21 +352,22 @@
             {
               "label": "Pobaltí – aktuální GTFS",
               "path": "pobalti-data/manifest.json",
-              "total": 6,
-              "audited": 0,
+              "total": 5,
+              "audited": 5,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 5,
+                "2027-01-31": 5,
+                "2027-02-28": 5,
+                "2027-03-31": 5
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": null
+              "last": "2027-04-03",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": null,
+              "refreshStamp": "2026-12-31T14:50:13.015221+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -416,7 +449,22 @@
           "technical": true,
           "priorValidity": null,
           "priorData": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Unauto – zdrojový kalendář",
+              "path": "toledo-data/calendar.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -462,7 +510,7 @@
       "id": 14,
       "name": "Gdańsk Transit Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "radary-2027/gdansk/index.html",
@@ -484,21 +532,22 @@
             {
               "label": "Gdaňsk a okolí – vlastní zdroje jízdních řádů",
               "path": "polsko-ukrajina-data/manifest.json",
-              "total": 142,
-              "audited": 0,
+              "total": 4,
+              "audited": 4,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 2,
+                "2027-01-31": 2,
+                "2027-02-28": 3,
+                "2027-03-31": 2
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:19:45.556597+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified",
+          "status": "partially-confirmed",
           "auditScope": "gdansk"
         }
       ]
@@ -570,16 +619,32 @@
             {
               "label": "GTFS a uložené rozpisy – IL",
               "path": "nove-radary/coverage.json",
-              "total": 2,
-              "audited": 2,
+              "total": 1,
+              "audited": 1,
               "counts": {
                 "2027-01-01": 1,
+                "2027-01-31": 1,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": "2027-01-31",
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:05:52.038392+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 1,
+              "audited": 1,
+              "counts": {
+                "2027-01-01": 0,
                 "2027-01-31": 0,
                 "2027-02-28": 0,
                 "2027-03-31": 0
               },
-              "last": "2027-01-30",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "last": "2027-01-27",
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-28T12:00Z"
             }
           ],
           "booking": [],
@@ -591,7 +656,7 @@
       "id": 18,
       "name": "Central Europe Rail Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "radar-cesko-praha-jedna-mapa.html",
@@ -599,7 +664,22 @@
           "technical": true,
           "priorValidity": "17. 12. 2026 – stará záloha",
           "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "PID – zdrojový kalendář záložních spojů",
+              "path": "cz-radar-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         },
@@ -613,21 +693,22 @@
             {
               "label": "Slovensko – aktuální mapový výřez",
               "path": "slovensko-data/manifest.json",
-              "total": 22,
-              "audited": 0,
+              "total": 28,
+              "audited": 25,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 20,
+                "2027-01-31": 24,
+                "2027-02-28": 24,
+                "2027-03-31": 24
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:14:30.286328+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         },
         {
           "path": "nemecko-radar.html",
@@ -640,20 +721,21 @@
               "label": "Německo – domácí GTFS (dálkové, regionální a místní)",
               "path": "nemecko-recko-data/manifest.json",
               "total": 4,
-              "audited": 0,
+              "audited": 3,
               "counts": {
-                "2027-01-01": 0,
+                "2027-01-01": 3,
                 "2027-01-31": 0,
                 "2027-02-28": 0,
                 "2027-03-31": 0
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-01-25",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:27:13.416336+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified",
+          "status": "date-limited",
           "auditScope": "de"
         }
       ]
@@ -662,7 +744,7 @@
       "id": 19,
       "name": "Řecký Dopravní Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "radary-2027/recko/index.html",
@@ -684,21 +766,22 @@
             {
               "label": "Řecko – vlastní zdroje jízdních řádů",
               "path": "nemecko-recko-data/manifest.json",
-              "total": 8,
-              "audited": 0,
+              "total": 5,
+              "audited": 3,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 3,
+                "2027-01-31": 3,
+                "2027-02-28": 2,
+                "2027-03-31": 2
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:27:13.416336+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified",
+          "status": "partially-confirmed",
           "auditScope": "gr"
         }
       ]
@@ -764,7 +847,7 @@
       "id": 21,
       "name": "Swiss Transit Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "svycarsko-radar.html",
@@ -776,21 +859,22 @@
             {
               "label": "Švýcarsko – GTFS",
               "path": "turecko-svycarsko-data/manifest.json",
-              "total": 3,
-              "audited": 0,
+              "total": 4,
+              "audited": 4,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 4,
+                "2027-01-31": 3,
+                "2027-02-28": 3,
+                "2027-03-31": 3
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:35:43.186394+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -908,6 +992,21 @@
             {
               "label": "GTFS a uložené rozpisy – RU",
               "path": "nove-radary/coverage.json",
+              "total": 1,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
               "total": 4,
               "audited": 4,
               "counts": {
@@ -917,7 +1016,8 @@
                 "2027-03-31": 0
               },
               "last": "2027-01-05",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-30"
             }
           ],
           "booking": [],
@@ -950,7 +1050,23 @@
                 "2027-03-31": 1
               },
               "last": "2027-09-30",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:08:00.747528+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -988,7 +1104,22 @@
           "technical": true,
           "priorValidity": null,
           "priorData": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Česko – regionální GTFS včetně Plzně",
+              "path": "cz-radar-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -1062,7 +1193,22 @@
           "technical": true,
           "priorValidity": "neověřeno",
           "priorData": "Lokální GTFS soubory; rozsah jednotlivých kalendářů zatím neověřen.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Chorvatsko – zdrojové kalendáře vlaků, autobusů a lodí",
+              "path": "chorvatsko-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         },
@@ -1072,7 +1218,22 @@
           "technical": true,
           "priorValidity": "neověřeno",
           "priorData": "IJPP, LPP, FlixBus a další zálohy; dlouhodobý rozsah neověřen.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Slovinsko – zdrojové kalendáře vlaků a autobusů",
+              "path": "slovinsko-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -1127,7 +1288,7 @@
             {
               "label": "GTFS a uložené rozpisy – BO",
               "path": "nove-radary/coverage.json",
-              "total": 1,
+              "total": 2,
               "audited": 1,
               "counts": {
                 "2027-01-01": 0,
@@ -1136,7 +1297,23 @@
                 "2027-03-31": 0
               },
               "last": "2026-12-31",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-31T08:38:50.813162+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -1160,16 +1337,32 @@
             {
               "label": "GTFS a uložené rozpisy – GE",
               "path": "nove-radary/coverage.json",
-              "total": 7,
-              "audited": 7,
+              "total": 2,
+              "audited": 2,
+              "counts": {
+                "2027-01-01": 2,
+                "2027-01-31": 1,
+                "2027-02-28": 1,
+                "2027-03-31": 1
+              },
+              "last": "2027-06-28",
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:01:39.798754+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 5,
+              "audited": 5,
               "counts": {
                 "2027-01-01": 0,
                 "2027-01-31": 0,
                 "2027-02-28": 0,
-                "2027-03-31": 1
+                "2027-03-31": 0
               },
-              "last": "2027-06-28",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "last": "2027-01-05",
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01"
             }
           ],
           "booking": [],
@@ -1264,7 +1457,22 @@
           "technical": true,
           "priorValidity": "17. 12. 2026 – stará záloha",
           "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "PID – zdrojový kalendář záložních spojů",
+              "path": "cz-radar-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -1294,8 +1502,24 @@
                 "2027-02-28": 1,
                 "2027-03-31": 1
               },
-              "last": "2027-06-13",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "last": "2027-09-26",
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:03:50.885921+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -1307,7 +1531,7 @@
       "id": 37,
       "name": "Ukraine Transit Map",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "polsko-ukrajina-radar.html",
@@ -1319,21 +1543,22 @@
             {
               "label": "Ukrajina – vlastní zdroje jízdních řádů",
               "path": "polsko-ukrajina-data/manifest.json",
-              "total": 142,
-              "audited": 0,
+              "total": 7,
+              "audited": 7,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 6,
+                "2027-01-31": 4,
+                "2027-02-28": 4,
+                "2027-03-31": 4
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:19:45.556597+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified",
+          "status": "partially-confirmed",
           "auditScope": "ua"
         }
       ]
@@ -1533,7 +1758,22 @@
           "technical": true,
           "priorValidity": "17. 12. 2026 – stará záloha",
           "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "PID – zdrojový kalendář záložních spojů",
+              "path": "cz-radar-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -1543,7 +1783,7 @@
       "id": 42,
       "name": "Dopravní radar Německo",
       "retired": false,
-      "status": "not-verified",
+      "status": "date-limited",
       "records": [
         {
           "path": "nemecko-radar.html",
@@ -1556,20 +1796,21 @@
               "label": "Německo – domácí GTFS (dálkové, regionální a místní)",
               "path": "nemecko-recko-data/manifest.json",
               "total": 4,
-              "audited": 0,
+              "audited": 3,
               "counts": {
-                "2027-01-01": 0,
+                "2027-01-01": 3,
                 "2027-01-31": 0,
                 "2027-02-28": 0,
                 "2027-03-31": 0
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-01-25",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:27:13.416336+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified",
+          "status": "date-limited",
           "auditScope": "de"
         }
       ]
@@ -1611,7 +1852,7 @@
       "id": 44,
       "name": "FlixBus Radar Česko",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "flixbus-national-express-radar.html",
@@ -1633,21 +1874,22 @@
             {
               "label": "RegioJet a FlixBus – GTFS",
               "path": "regiojet-flixbus-cz-data/manifest.json",
-              "total": 7,
-              "audited": 0,
+              "total": 10,
+              "audited": 7,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 6,
+                "2027-01-31": 6,
+                "2027-02-28": 6,
+                "2027-03-31": 6
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:55:57.634436+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -1667,8 +1909,8 @@
             {
               "label": "GTFS a uložené rozpisy – TW",
               "path": "nove-radary/coverage.json",
-              "total": 4,
-              "audited": 4,
+              "total": 1,
+              "audited": 1,
               "counts": {
                 "2027-01-01": 1,
                 "2027-01-31": 0,
@@ -1676,7 +1918,8 @@
                 "2027-03-31": 0
               },
               "last": "2027-01-11",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:05:06.473692+00:00"
             },
             {
               "label": "TRA – oficiální datumové kalendáře",
@@ -1705,6 +1948,21 @@
               },
               "last": "2027-01-11",
               "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 3,
+              "audited": 3,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": "2026-12-31",
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-27"
             }
           ],
           "booking": [],
@@ -1724,7 +1982,22 @@
           "technical": true,
           "priorValidity": "neověřeno",
           "priorData": "4 784 autobusových, 406 železničních a 1 022 dálkových záznamů v indexu; konec jednotlivých kalendářů neověřen.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Andorra – místní a přeshraniční zdroje, geografický výřez",
+              "path": "andorra-data/index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -1775,7 +2048,22 @@
           "technical": true,
           "priorValidity": "neověřeno",
           "priorData": "IJPP, LPP, FlixBus a další zálohy; dlouhodobý rozsah neověřen.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Slovinsko – zdrojové kalendáře vlaků a autobusů",
+              "path": "slovinsko-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -1793,7 +2081,22 @@
           "technical": true,
           "priorValidity": "17. 12. 2026 – stará záloha",
           "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "PID – zdrojový kalendář záložních spojů",
+              "path": "cz-radar-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -1824,7 +2127,23 @@
                 "2027-03-31": 0
               },
               "last": "2027-03-22",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:03:46.111520+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -1857,7 +2176,23 @@
                 "2027-03-31": 0
               },
               "last": "2027-03-24",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:03:40.991438+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -1983,6 +2318,21 @@
             {
               "label": "GTFS a uložené rozpisy – OM",
               "path": "nove-radary/coverage.json",
+              "total": 1,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
               "total": 10,
               "audited": 10,
               "counts": {
@@ -1992,7 +2342,8 @@
                 "2027-03-31": 0
               },
               "last": "2027-02-15",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-31"
             }
           ],
           "booking": [],
@@ -2049,6 +2400,21 @@
             {
               "label": "GTFS a uložené rozpisy – KZ",
               "path": "nove-radary/coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
               "total": 3,
               "audited": 3,
               "counts": {
@@ -2058,7 +2424,8 @@
                 "2027-03-31": 0
               },
               "last": "2027-01-11",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-30"
             }
           ],
           "booking": [],
@@ -2082,6 +2449,21 @@
             {
               "label": "GTFS a uložené rozpisy – JO",
               "path": "nove-radary/coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
               "total": 3,
               "audited": 3,
               "counts": {
@@ -2091,7 +2473,8 @@
                 "2027-03-31": 0
               },
               "last": "2027-01-03",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-29"
             }
           ],
           "booking": [],
@@ -2148,7 +2531,7 @@
             {
               "label": "GTFS a uložené rozpisy – MX",
               "path": "nove-radary/coverage.json",
-              "total": 6,
+              "total": 7,
               "audited": 6,
               "counts": {
                 "2027-01-01": 6,
@@ -2157,7 +2540,23 @@
                 "2027-03-31": 6
               },
               "last": "2028-01-01",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-31T08:39:00.924616+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -2169,7 +2568,7 @@
       "id": 62,
       "name": "Radar Pobaltí",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "pobalti-radar.html",
@@ -2181,21 +2580,22 @@
             {
               "label": "Pobaltí – aktuální GTFS",
               "path": "pobalti-data/manifest.json",
-              "total": 6,
-              "audited": 0,
+              "total": 5,
+              "audited": 5,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 5,
+                "2027-01-31": 5,
+                "2027-02-28": 5,
+                "2027-03-31": 5
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": null
+              "last": "2027-04-03",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": null,
+              "refreshStamp": "2026-12-31T14:50:13.015221+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -2215,6 +2615,21 @@
             {
               "label": "GTFS a uložené rozpisy – AZ",
               "path": "nove-radary/coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
               "total": 1,
               "audited": 1,
               "counts": {
@@ -2224,7 +2639,8 @@
                 "2027-03-31": 0
               },
               "last": "2026-12-31",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-31"
             }
           ],
           "booking": [],
@@ -2244,7 +2660,22 @@
           "technical": true,
           "priorValidity": "17. 12. 2026 – stará záloha",
           "priorData": "PID záložní soubor již skončil; radar má i průběžné externí zdroje Obehy/MOTIS/PID.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "PID – zdrojový kalendář záložních spojů",
+              "path": "cz-radar-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -2413,7 +2844,23 @@
                 "2027-03-31": 0
               },
               "last": "2027-02-01",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:07:07.459892+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -2437,6 +2884,21 @@
             {
               "label": "GTFS a uložené rozpisy – QA",
               "path": "nove-radary/coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
               "total": 10,
               "audited": 10,
               "counts": {
@@ -2446,7 +2908,8 @@
                 "2027-03-31": 0
               },
               "last": "2026-12-31",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-30"
             }
           ],
           "booking": [],
@@ -2479,7 +2942,23 @@
                 "2027-03-31": 2
               },
               "last": "2027-12-31",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:03:49.975698+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -2524,13 +3003,29 @@
               "total": 3,
               "audited": 3,
               "counts": {
-                "2027-01-01": 2,
+                "2027-01-01": 3,
                 "2027-01-31": 2,
                 "2027-02-28": 2,
                 "2027-03-31": 2
               },
               "last": "2027-12-11",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:05:59.113854+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -2563,7 +3058,23 @@
                 "2027-03-31": 1
               },
               "last": "2027-04-15",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:03:50.186192+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -2596,7 +3107,23 @@
                 "2027-03-31": 1
               },
               "last": "2027-11-01",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-31T15:01:02.978793+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -2626,10 +3153,26 @@
                 "2027-01-01": 13,
                 "2027-01-31": 11,
                 "2027-02-28": 9,
-                "2027-03-31": 7
+                "2027-03-31": 8
               },
               "last": "2027-08-31",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2027-01-01T03:03:43.964660+00:00"
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
             }
           ],
           "booking": [],
@@ -2797,7 +3340,7 @@
       "id": 81,
       "name": "Slovak Transit Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "slovensko-radar.html",
@@ -2809,21 +3352,22 @@
             {
               "label": "Slovensko – aktuální mapový výřez",
               "path": "slovensko-data/manifest.json",
-              "total": 22,
-              "audited": 0,
+              "total": 28,
+              "audited": 25,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 20,
+                "2027-01-31": 24,
+                "2027-02-28": 24,
+                "2027-03-31": 24
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:14:30.286328+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -2962,7 +3506,22 @@
           "technical": true,
           "priorValidity": "neověřeno",
           "priorData": "Lokální GTFS soubory; rozsah jednotlivých kalendářů zatím neověřen.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Chorvatsko – zdrojové kalendáře vlaků, autobusů a lodí",
+              "path": "chorvatsko-data/calendar-index.json",
+              "total": 0,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Čeká na ověřený zdrojový kalendář při importu."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         },
@@ -3015,7 +3574,7 @@
       "id": 87,
       "name": "Czech Coach Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "regiojet-flixbus-cz-radar.html",
@@ -3027,21 +3586,22 @@
             {
               "label": "RegioJet a FlixBus – GTFS",
               "path": "regiojet-flixbus-cz-data/manifest.json",
-              "total": 7,
-              "audited": 0,
+              "total": 10,
+              "audited": 7,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 6,
+                "2027-01-31": 6,
+                "2027-02-28": 6,
+                "2027-03-31": 6
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:55:57.634436+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -3082,7 +3642,7 @@
       "id": 89,
       "name": "Turecký Dopravní Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "turecko-radar.html",
@@ -3094,21 +3654,22 @@
             {
               "label": "Turecko – GTFS",
               "path": "turecko-svycarsko-data/manifest.json",
-              "total": 29,
-              "audited": 0,
+              "total": 33,
+              "audited": 29,
               "counts": {
-                "2027-01-01": 0,
-                "2027-01-31": 0,
-                "2027-02-28": 0,
-                "2027-03-31": 0
+                "2027-01-01": 10,
+                "2027-01-31": 9,
+                "2027-02-28": 9,
+                "2027-03-31": 9
               },
-              "last": null,
-              "note": "Zdrojový kalendář pro celý kvartál dosud v manifestu není; uveden může být jen poslední uložený mapový výřez.",
-              "cacheThrough": "2027-01-01"
+              "last": "2027-04-04",
+              "note": "Aktuálně doložené zdrojové kalendáře, nikoli délka mapového výřezu ani rezervace.",
+              "cacheThrough": "2027-01-01",
+              "refreshStamp": "2027-01-01T02:35:43.186394+00:00"
             }
           ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         },
         {
           "path": "radary-2027/turecko/index.html",
@@ -3265,6 +3826,21 @@
             {
               "label": "GTFS a uložené rozpisy – AE",
               "path": "nove-radary/coverage.json",
+              "total": 1,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
               "total": 7,
               "audited": 7,
               "counts": {
@@ -3274,7 +3850,8 @@
                 "2027-03-31": 0
               },
               "last": "2027-01-05",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-12-31"
             }
           ],
           "booking": [],
@@ -3299,6 +3876,21 @@
               "label": "GTFS a uložené rozpisy – AR",
               "path": "nove-radary/coverage.json",
               "total": 1,
+              "audited": 0,
+              "counts": {
+                "2027-01-01": 0,
+                "2027-01-31": 0,
+                "2027-02-28": 0,
+                "2027-03-31": 0
+              },
+              "last": null,
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": null
+            },
+            {
+              "label": "Zachované datované zdroje (omezené výřezy)",
+              "path": "nove-radary/legacy-coverage.json",
+              "total": 1,
               "audited": 1,
               "counts": {
                 "2027-01-01": 0,
@@ -3307,7 +3899,8 @@
                 "2027-03-31": 1
               },
               "last": "2027-04-04",
-              "note": "Počítá pouze doložené dny jednotlivých zdrojů. Může obsahovat překryvy a neověřené úplné pokrytí."
+              "note": "Výhradně zdroje pro danou zemi. Kladné záznamy jen z explicitních počtů, nezahrnují překryvy a nepotvrzují volná místa.",
+              "refreshStamp": "2026-11-19"
             }
           ],
           "booking": [

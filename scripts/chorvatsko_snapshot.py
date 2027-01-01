@@ -1,5 +1,6 @@
 import csv, io, json, zipfile, urllib.request, datetime, pathlib, collections
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit, write_calendar_index
 BASE=pathlib.Path('chorvatsko-data')
 BASE.mkdir(exist_ok=True)
 feeds=[["feed0","https://www.hzpp.hr/GTFS_files.zip"],["feed1","https://www.zet.hr/gtfs-scheduled/latest"],["feed2","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/split-gtfs/latest/split_gtfs.zip"],["feed3","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/libertas-gtfs/latest/libertas_gtfs.zip"],["feed4","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/rijeka-gtfs/latest/autotrolej_gtfs.zip"],["feed5","https://hoermalmeister.github.io/gtfs-rehost/slavonski_brod/slavonski_brod.zip"],["feed6","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/karlovac-gtfs/latest/karlovac_gtfs.zip"],["feed7","https://hoermalmeister.github.io/gtfs-rehost/opatija/opatija.zip"],["feed8","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/sisak-gtfs/latest/ap_sisak_gtfs.zip"],["feed9","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/zadar-gtfs/latest/zadar_gtfs.zip"],["feed10","https://hoermalmeister.github.io/gtfs-rehost/sveta_nedelja/sveta_nedelja.zip"],["feed11","https://www.gradski-parking.hr/upload/stranice/2022/08/2022-08-30/89/gtfs.zip"],["feed12","https://jbb.ghsq.de/gtfs/hr-osijekgpp.gtfs.zip"],["feed13","https://gitlab.com/api/v4/projects/vekejsn%2Fgtfs-generators/packages/generic/pula-gtfs/latest/pulapromet_gtfs.zip"],["feed14","https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"],["feed15","https://jbb.ghsq.de/gtfs/hr-jl.gtfs.zip"],["feed16","https://hoermalmeister.github.io/gtfs-rehost/rapska_plovidba/rapska_plovidba.zip"],["feed17","https://www.tp-line.hr/gtfs/tp-line-gtfs.zip"]]
@@ -60,11 +61,12 @@ def process(key,url):
         for r in rows('calendar_dates'):
             if r['date'] in dates: service.setdefault(r['service_id'],[0]*len(days))[dates.index(r['date'])]=int(r['exception_type']=='1')
         trips={r['trip_id']:[r['route_id'],r.get('trip_headsign',''),r.get('trip_short_name',''),service[r['service_id']]] for r in rows('trips') if r['route_id'] in routes and any(service.get(r['service_id'],[]))}
+        touched=None
         if key=='feed14':
             if boundary is None: raise ValueError('Country boundary unavailable; refusing unfiltered European trips')
             near={k for k,s in stops.items() if in_hr(s[1],s[2]) is True}
-            keep={r['trip_id'] for r in rows('stop_times') if r['stop_id'] in near and r['trip_id'] in trips}
-            trips={k:v for k,v in trips.items() if k in keep}
+            touched={r['trip_id'] for r in rows('stop_times') if r['stop_id'] in near}
+            trips={k:v for k,v in trips.items() if k in touched}
         times=collections.defaultdict(list)
         for r in rows('stop_times'):
             k=r['trip_id'];s=r['stop_id']
@@ -97,11 +99,18 @@ def process(key,url):
         target=BASE/(key+'.json');tmp=target.with_suffix('.tmp')
         tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
         if tmp.stat().st_size>95_000_000:tmp.unlink();raise ValueError('snapshot too large')
-        tmp.replace(target);print(key,len(tt),target.stat().st_size,flush=True)
+        tmp.replace(target)
+        audit=calendar_audit(lambda n: rows(n.removesuffix('.txt')), {k for k,v in routes.items() if v[3] in ('rail','bus','tram','ferry')},today,touched)
+        side=BASE/(key+'-calendar.json');temp=side.with_suffix('.tmp')
+        temp.write_text(json.dumps({'generated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[{'id':key,'url':url,'status':'ok','source_calendar':audit}]},separators=(',',':')),encoding='utf-8');temp.replace(side)
+        print(key,len(tt),target.stat().st_size,flush=True)
+refreshed=set()
 for key,url in feeds:
-    try:process(key,url)
+    try:process(key,url);refreshed.add(key)
     except Exception as e:
         print(key,str(e),flush=True)
         if key=='feed15':
-            try:process(key,'https://b2b.promet-info.hr/dc/b2b.gtfs.jl')
+            try:process(key,'https://b2b.promet-info.hr/dc/b2b.gtfs.jl');refreshed.add(key)
             except Exception as e2:print(key,'fallback',str(e2),flush=True)
+
+write_calendar_index(BASE,refreshed)

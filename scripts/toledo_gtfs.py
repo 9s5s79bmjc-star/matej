@@ -1,5 +1,6 @@
 import csv, io, json, zipfile, urllib.request, datetime, collections, pathlib
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit
 today=datetime.datetime.now(ZoneInfo("Europe/Madrid")).date()
 # Public Mobility Database mirror, discovered from its published catalog.
 from urllib.parse import urlparse
@@ -82,6 +83,7 @@ shapes={k:[x[1:] for x in sorted(v)] for k,v in shapes.items()}
 dest=pathlib.Path("toledo-data");dest.mkdir(exist_ok=True)
 def write(name,obj):
     (dest/name).write_text(json.dumps(obj,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+write("calendar.json",{"generated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"sources":[{"id":"unauto","name":"Unauto Toledo","url":url,"status":"ok","source_calendar":calendar_audit(rows,routes,today)}]})
 write("network.json",{"stops":stops,"routes":routes,"shapes":shapes,"source":url,"updated":datetime.datetime.now(datetime.timezone.utc).isoformat(),"dates":[d.isoformat() for d in dates]})
 for d in dates:
     out=[]

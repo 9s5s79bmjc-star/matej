@@ -1,6 +1,7 @@
 import csv, datetime as dt, json, math, os, re, tempfile, urllib.request, zipfile, io, sys
 from collections import defaultdict
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit, write_calendar_index
 SOURCES={
  "pid":("https://data.pid.cz/PID_GTFS.zip","PID / ROPID a IDSK – CC BY, upravený výřez"),
  "jmk":("https://kordis-jmk.cz/gtfs/gtfs.zip","KORDIS JMK / otevřená data IDS JMK – upravený výřez"),
@@ -75,10 +76,13 @@ def prepare(key):
             if key in BOUNDS:
                 a,b,c,d=BOUNDS[key]
                 region={k for k,s in stops.items() if a<=s[1]<=b and c<=s[2]<=d}
+            touched=None
             if key in ("duk","plzen","jih"):
-                hit=set()
+                hit=set();touched=set()
                 for r in rows(z,"stop_times.txt"):
-                    if r["stop_id"] in region and r["trip_id"] in trips: hit.add(r["trip_id"])
+                    if r["stop_id"] in region:
+                        touched.add(r["trip_id"])
+                        if r["trip_id"] in trips: hit.add(r["trip_id"])
                 trips={k:v for k,v in trips.items() if k in hit}
             times=defaultdict(list)
             for r in rows(z,"stop_times.txt"):
@@ -142,11 +146,18 @@ def prepare(key):
             with open(dest+".tmp","w",encoding="utf-8") as o:json.dump(out,o,ensure_ascii=False,separators=(",",":"))
             if os.path.getsize(dest+".tmp")>90_000_000:raise ValueError("Too large")
             os.replace(dest+".tmp",dest)
+            # Calendar proof covers the same regional stop scope, not only the short map cache.
+            audit=calendar_audit(lambda n: rows(z,n), routes, today, touched)
+            side=f"cz-radar-data/{key}-calendar.json"
+            with open(side+".tmp","w",encoding="utf-8") as o:
+                json.dump({"generated":out["generated"],"sources":[{"id":key,"name":label,"url":url,"status":"ok","source_calendar":audit}]},o,ensure_ascii=False,separators=(",",":"))
+            os.replace(side+".tmp",side)
             print(key,len(out["trips"]),"trips",len(out["patterns"]),"patterns",sum(bool(p[4]) for p in out["patterns"]),"with shapes",flush=True)
 if __name__=="__main__":
     fail=[]
     for key in sys.argv[1:] or SOURCES:
         try:prepare(key)
         except Exception as e: print(key,repr(e),flush=True);fail.append(key)
+    write_calendar_index('cz-radar-data',set(sys.argv[1:] or SOURCES)-set(fail))
     if fail: print("Failed sources:",fail)
     if len(fail)==len(sys.argv[1:] or SOURCES):sys.exit(1)

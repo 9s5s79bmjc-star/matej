@@ -1,6 +1,7 @@
 import gzip
 import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, collections, re, tempfile
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit
 OUT=pathlib.Path("andorra-data")
 OUT.mkdir(exist_ok=True)
 today=dt.datetime.now(ZoneInfo("Europe/Andorra")).date()
@@ -39,7 +40,7 @@ def canonical(agency,feed):
     return a.strip() or feed.lower()
 def coords_key(st,stops):
     return tuple((round(stops[s][1],3),round(stops[s][2],3),a,d) for s,a,d in st)
-shards=collections.defaultdict(list);counts=collections.Counter();operator_counts=collections.Counter();errors=[];success=[]
+shards=collections.defaultdict(list);counts=collections.Counter();operator_counts=collections.Counter();errors=[];success=[];calendar_sources=[]
 for feed,url in feeds:
     try:
         print("Downloading",feed,flush=True)
@@ -73,10 +74,11 @@ for feed,url in feeds:
                     return e=="1" or (e!="2" and c.get("start_date","")<=ds<=c.get("end_date","") and c.get(d.strftime("%A").lower())=="1")
                 svc={s:[d for d in dates if active(s,d)] for s in set(cal)|set(ex)}
                 trips={r["trip_id"]:(routes[r["route_id"]],svc[r["service_id"]],r.get("shape_id","")) for r in rows(z,"trips.txt") if r.get("route_id") in routes and svc.get(r.get("service_id"))}
-                localtrips=set()
+                localtrips=set();calendar_touches=set()
                 hife_trips={k for k,((name,m,agency),days,shape) in trips.items() if feed=="Catalunya" and canonical(agency,feed)=="hife"}
                 for r in rows(z,"stop_times.txt"):
                     k=r["trip_id"];sid=r["stop_id"]
+                    if sid in local:calendar_touches.add(k)
                     if k in trips and (sid in local or (k in hife_trips and sid in near_hife)):localtrips.add(k)
                 seq=collections.defaultdict(list)
                 for r in rows(z,"stop_times.txt"):
@@ -129,6 +131,8 @@ for feed,url in feeds:
                             shards[key].append((day.isoformat(),record,stops,feed,shapes))
                     counts[m]+=1;operator_counts[canonical(agency,feed)]+=1;usable+=1
                 if not usable: raise ValueError('No active trips in regional extract')
+                audit=calendar_audit(lambda n: rows(z,n),routes,today,calendar_touches)
+                calendar_sources.append({"id":feed,"name":feed,"url":url,"status":"ok","source_calendar":audit})
                 success.append(feed)
                 print(feed,"done",len(seq),flush=True)
     except Exception as e:
@@ -154,7 +158,7 @@ for (date,w),trips in shards.items():
     with gzip.open(OUT/filename,"wt",encoding="utf-8",compresslevel=5) as f:
         json.dump({"stops":stations,"trips":items,"shapes":geometries},f,ensure_ascii=False,separators=(",",":"))
     files.append(filename)
-(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"errors":errors,"counts":dict(counts),"operator_counts":dict(operator_counts),"files":files,"geometry_version":1,"licences":{"Andorra Bus":"Petr Novak, CC BY-NC-SA 4.0, https://github.com/hoermalmeister/andorra_gtfs","SNCF":"SNCF Voyageurs, ODbL 1.0, https://transport.data.gouv.fr/datasets/horaires-sncf","liO":"Région Occitanie, ODbL 1.0, https://transport.data.gouv.fr/datasets/reseau-lio-occitanie","Catalunya":"Generalitat de Catalunya, https://analisi.transparenciacatalunya.cat/ca/Transport/Xarxa-de-transport-per-carretera-parades-l-nies-i-/bca2-b4i3","Renfe Cercanías":"Renfe, CC BY 4.0, https://datos.gob.es/es/catalogo/ea0003337-horarios-de-cercanias","Renfe MD/LD":"Renfe, CC BY 4.0, https://datos.gob.es/es/catalogo/ea0003337-horarios-de-alta-velocidad-larga-distancia-y-media-distancia1","FGC":"Ferrocarrils de la Generalitat de Catalunya, https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/","ALSA":"Powered by MITRAMS, https://www.transportes.gob.es/ ; https://nap.transportes.gob.es/licencia-datos","FlixBus":"FlixBus France, ODbL 1.0, https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1","BlaBlaCar Bus":"BlaBlaCar Bus, ODbL 1.0, https://transport.data.gouv.fr/datasets/blablacar-bus-horaires-theoriques-et-temps-reel-du-reseau-europeen"}}),encoding="utf-8")
+(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"calendar_sources":calendar_sources,"errors":errors,"counts":dict(counts),"operator_counts":dict(operator_counts),"files":files,"geometry_version":1,"licences":{"Andorra Bus":"Petr Novak, CC BY-NC-SA 4.0, https://github.com/hoermalmeister/andorra_gtfs","SNCF":"SNCF Voyageurs, ODbL 1.0, https://transport.data.gouv.fr/datasets/horaires-sncf","liO":"Région Occitanie, ODbL 1.0, https://transport.data.gouv.fr/datasets/reseau-lio-occitanie","Catalunya":"Generalitat de Catalunya, https://analisi.transparenciacatalunya.cat/ca/Transport/Xarxa-de-transport-per-carretera-parades-l-nies-i-/bca2-b4i3","Renfe Cercanías":"Renfe, CC BY 4.0, https://datos.gob.es/es/catalogo/ea0003337-horarios-de-cercanias","Renfe MD/LD":"Renfe, CC BY 4.0, https://datos.gob.es/es/catalogo/ea0003337-horarios-de-alta-velocidad-larga-distancia-y-media-distancia1","FGC":"Ferrocarrils de la Generalitat de Catalunya, https://administraciodigital.gencat.cat/ca/dades/dades-obertes/informacio-practica/llicencies/","ALSA":"Powered by MITRAMS, https://www.transportes.gob.es/ ; https://nap.transportes.gob.es/licencia-datos","FlixBus":"FlixBus France, ODbL 1.0, https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1","BlaBlaCar Bus":"BlaBlaCar Bus, ODbL 1.0, https://transport.data.gouv.fr/datasets/blablacar-bus-horaires-theoriques-et-temps-reel-du-reseau-europeen"}}),encoding="utf-8")
 for pattern in ("????-??-??-?.json","????-??-??-?.json.gz"):
     for p in OUT.glob(pattern):
         if p.name not in files:p.unlink()

@@ -1,6 +1,7 @@
 import gzip
 import csv, io, json, zipfile, urllib.request, datetime as dt, pathlib, collections, re, tempfile
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit
 OUT=pathlib.Path("dublin-data")
 OUT.mkdir(exist_ok=True)
 today=dt.datetime.now(ZoneInfo("Europe/Dublin")).date()
@@ -25,7 +26,7 @@ def mode(t,agency,feed):
     if t==3 or t==11 or 200<=t<300 or 700<=t<800:return "coach" if t==200 or 200<t<300 or any(x in agency.lower() for x in ("aircoach","dublin express","citylink","expressway","airport hopper","wexford bus","go bus")) else "bus"
     return None
 def inside(p):return 51<=p[0]<=56 and -11<=p[1]<=-5
-shards=collections.defaultdict(list);counts=collections.Counter();errors=[];success=[]
+shards=collections.defaultdict(list);counts=collections.Counter();errors=[];success=[];calendar_sources=[]
 for feed,url in feeds:
     try:
         print("Downloading",feed,flush=True)
@@ -56,9 +57,11 @@ for feed,url in feeds:
                     return e=="1" or (e!="2" and c.get("start_date","")<=ds<=c.get("end_date","") and c.get(d.strftime("%A").lower())=="1")
                 svc={s:[d for d in dates if active(s,d)] for s in set(cal)|set(ex)}
                 trips={r["trip_id"]:(routes[r["route_id"]],svc[r["service_id"]],r.get("shape_id","")) for r in rows(z,"trips.txt") if r.get("route_id") in routes and svc.get(r.get("service_id"))}
-                localtrips=set()
+                localtrips=set();calendar_touches=set()
                 for r in rows(z,"stop_times.txt"):
-                    if r["trip_id"] in trips and r["stop_id"] in local:localtrips.add(r["trip_id"])
+                    if r["stop_id"] in local:
+                        calendar_touches.add(r["trip_id"])
+                        if r["trip_id"] in trips:localtrips.add(r["trip_id"])
                 seq=collections.defaultdict(list)
                 for r in rows(z,"stop_times.txt"):
                     k=r["trip_id"]
@@ -109,6 +112,8 @@ for feed,url in feeds:
                             shards[key].append((day.isoformat(),record,stops,feed,shapes))
                     counts[m]+=1
                 if not seq: raise ValueError('No usable Irish trips in feed')
+                audit=calendar_audit(lambda n: rows(z,n),routes,today,calendar_touches)
+                calendar_sources.append({"id":feed,"name":feed,"url":url,"status":"ok","source_calendar":audit})
                 success.append(feed)
                 print(feed,"done",len(seq),flush=True)
     except Exception as e:
@@ -131,7 +136,7 @@ for (date,w),trips in shards.items():
     with gzip.open(OUT/filename,"wt",encoding="utf-8",compresslevel=5) as f:
         json.dump({"stops":stations,"trips":items,"shapes":geometries},f,ensure_ascii=False,separators=(",",":"))
     files.append(filename)
-(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"errors":errors,"counts":dict(counts),"files":files,"geometry_version":1,"coverage":"tfi_ireland"}),encoding="utf-8")
+(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"calendar_sources":calendar_sources,"errors":errors,"counts":dict(counts),"files":files,"geometry_version":1,"coverage":"tfi_ireland"}),encoding="utf-8")
 for pattern in ("????-??-??-?.json","????-??-??-?.json.gz"):
     for p in OUT.glob(pattern):
         if p.name not in files:p.unlink()

@@ -4,7 +4,7 @@ import datetime as dt
 from bisect import bisect_left, bisect_right
 
 WEEKDAYS=("monday","tuesday","wednesday","thursday","friday","saturday","sunday")
-def calendar_audit(rows, route_ids, today):
+def calendar_audit(rows, route_ids, today, trip_ids=None):
     horizon=max(today+dt.timedelta(days=93),dt.date(2027,3,31))
     days=[today+dt.timedelta(days=i) for i in range((horizon-today).days+1)]
     keys=[d.strftime("%Y%m%d") for d in days]
@@ -30,7 +30,7 @@ def calendar_audit(rows, route_ids, today):
     templates=collections.Counter()
     for r in rows("trips.txt"):
         sid=r.get("service_id")
-        if r.get("route_id") in route_ids and service.get(sid,0):templates[sid]+=1
+        if r.get("route_id") in route_ids and (trip_ids is None or r.get("trip_id") in trip_ids) and service.get(sid,0):templates[sid]+=1
     counts=[0]*len(days)
     for sid,n in templates.items():
         mask=service[sid]
@@ -54,3 +54,23 @@ class NoCurrentTrips(ValueError):
     def __init__(self,message,calendar):
         super().__init__(message)
         self.calendar=calendar
+
+def write_calendar_index(base, refreshed_ids):
+    """Combine small per-source reports; failed imports retain the previous proof, explicitly labelled."""
+    import json
+    from pathlib import Path
+    base=Path(base)
+    reports=[]
+    for p in sorted(base.glob("*-calendar.json")):
+        try:
+            data=json.loads(p.read_text(encoding="utf-8"))
+            for entry in data.get("sources", []):
+                entry=dict(entry)
+                entry["checked"]=data.get("generated")
+                if entry.get("id") not in refreshed_ids:entry["status"]="retained"
+                reports.append(entry)
+        except (ValueError,OSError) as exc:print("Calendar report skipped",p,exc,flush=True)
+    target=base/"calendar-index.json"
+    tmp=target.with_suffix(".tmp")
+    tmp.write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":reports},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+    tmp.replace(target)

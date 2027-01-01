@@ -3,17 +3,27 @@ const labels={'partially-confirmed':'Část zdrojů má doložený 31. 3.','date
 const $=id=>document.getElementById(id);
 function el(parent,tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=text;parent.append(n);return n}
 function link(parent,label,url){const a=el(parent,'a',label);a.href=url;return a}
-function showRecord(parent,r){const b=el(parent,'div');b.className='evidence';link(b,r.path,r.url);el(b,'small',labels[r.status]);if(r.priorValidity)el(b,'small','Předchozí kontrola: '+r.priorValidity);for(const e of r.evidence){const line=el(b,'div');link(line,e.label,e.path);if(e.audited){el(line,'small','Poslední uložený doložený den: '+(e.last||'—')+' · kladné záznamy: 1. 1. '+e.counts['2027-01-01']+', 31. 1. '+e.counts['2027-01-31']+', 28. 2. '+e.counts['2027-02-28']+', 31. 3. '+e.counts['2027-03-31']+' · kontrolováno '+e.audited+' z '+e.total+' položek.');}else el(line,'small',e.cacheThrough?'Poslední mapový výřez: '+e.cacheThrough:'Zdrojový kalendář zatím nezaznamenán.');if(e.refreshStamp)el(line,'small','Verze zdroje: '+e.refreshStamp);el(line,'small',e.note)}for(const b0 of r.booking||[])el(b,'small','Samostatná rezervační vrstva '+b0.country+': '+b0.calendar+' datovaných rozpisů, z toho '+b0.march+' v březnu; volná místa nepotvrzena.');if(r.priorData)el(b,'small','Dřívější poznámka: '+r.priorData);}
+function showRecord(parent,r){const b=el(parent,'div');b.className='evidence';link(b,r.path,r.url);el(b,'small',labels[r.status]);if(r.priorValidity)el(b,'small','Předchozí kontrola: '+r.priorValidity);for(const e of r.evidence){const line=el(b,'div');link(line,e.label,e.path);if(e.audited){el(line,'small','Poslední uložený doložený den: '+(e.last||'—')+' · kladné záznamy: 1. 1. '+e.counts['2027-01-01']+', 31. 1. '+e.counts['2027-01-31']+', 28. 2. '+e.counts['2027-02-28']+', 31. 3. '+e.counts['2027-03-31']+' · kontrolováno '+e.audited+' z '+e.total+' položek.');}else el(line,'small',e.cacheThrough?'Poslední mapový výřez: '+e.cacheThrough:'Zdrojový kalendář zatím nezaznamenán.');if(e.refreshStamp)el(line,'small','Verze zdroje: '+e.refreshStamp);el(line,'small',e.note)}for(const b0 of r.booking||[])el(b,'small','Samostatná rezervační vrstva '+b0.country+': '+b0.calendar+' datovaných rozpisů, z toho '+b0.march+' v březnu; volná místa nepotvrzena.');if(r.bookingStatus)el(b,'small',r.bookingStatus);if(r.priorData)el(b,'small','Dřívější poznámka: '+r.priorData);}
 function badge(p,status){const b=el(p,'span',labels[status]);b.className='badge '+status}
 
 const calendarPaths=new Set(['polsko-ukrajina-data/manifest.json','slovensko-data/manifest.json','nemecko-recko-data/manifest.json','rumunsko-data/manifest.json','turecko-svycarsko-data/manifest.json','regiojet-flixbus-cz-data/manifest.json','japonsko-data/manifest.json','australie/data/manifest.json','novy-zeland/data/manifest.json','milan-data/manifest.json','milan-data/nap-manifest.json','rim-data/manifest.json','italie-data/index.json','spain-data/index.json','pobalti-data/manifest.json']);
+for(const p of ['cz-radar-data/calendar-index.json','slovinsko-data/calendar-index.json','chorvatsko-data/calendar-index.json','toledo-data/calendar.json','andorra-data/index.json','nove-radary/coverage.json','nove-radary/legacy-coverage.json'])calendarPaths.add(p);
 const dates=['2027-01-01','2027-01-31','2027-02-28','2027-03-31'];
 const iso=v=>typeof v==='string'&&/^\d{8}$/.test(v)?v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6):typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
 const manifests=new Map();
 function readManifest(path){if(!manifests.has(path)){manifests.set(path,(async()=>{try{const res=await fetch(path,{cache:'no-store',signal:AbortSignal.timeout(12000)});return res.ok?await res.json():null}catch(e){return null}})())}return manifests.get(path)}
 function calendarEvidence(m,e,record){
   if(!m)return null;
-  let rows=[...(m.sources||m.feeds||[]),...(m.no_current||[]),...(m.failed||[])];
+  if(e.path==='nove-radary/coverage.json'||e.path==='nove-radary/legacy-coverage.json'){
+    const country=record.path.match(/^nove-radary\/([a-z]{2})(?:-board)?\/?$/)?.[1];
+    if(!country)return null;
+    const all=(m[country]||[]).filter(x=>!x.shared);
+    const rows=all.filter(x=>x.status==='ok'&&x.to&&Number(x.trips)>0);
+    const counts=Object.fromEntries(dates.map(d=>[d,rows.filter(x=>Number(x.endpoint_counts?.[d]??(d==='2027-03-31'?x.march31:0))>0).length]));
+    return {...e,total:all.length,audited:rows.length,counts,last:rows.map(x=>x.to).sort().at(-1)||null,refreshStamp:rows.map(x=>x.downloaded||x.checked||x.published||'').sort().at(-1)||null,note:'Vlastní zdroje země; kladné záznamy jen z explicitních počtů. Rozpis není potvrzením volných míst.'};
+  }
+  let rows=[...(m.calendar_sources||m.sources||m.feeds||[]),...(m.no_current||[]),...(m.failed||[])].filter(x=>x&&typeof x==='object');
+  if(e.path==='cz-radar-data/calendar-index.json'&&record.path==='radar-cesko-praha-jedna-mapa.html')rows=rows.filter(x=>x.id==='pid');
   if(e.path==='turecko-svycarsko-data/manifest.json'){const prefix=record.path==='svycarsko-radar.html'?'ch-':'tr-';rows=rows.filter(x=>String(x.id||'').startsWith(prefix))}
   if(e.path==='pobalti-data/manifest.json')rows=rows.filter(x=>x.id!=='flix');
   if(e.path==='polsko-ukrajina-data/manifest.json'){
@@ -64,6 +74,22 @@ async function refreshCalendars(r){
     }));
     record.status=classify(record);
   }));
+  // Booking integration and explicitly dated services are separate from transport calendars.
+  const [bookings,serviceCalendar]=await Promise.all([readManifest('booking-data/connections.json'),readManifest('booking-data/calendar-rows.json')]);
+  const connections=new Map((bookings?.maps||[]).map(x=>[x.path,x]));
+  for(const record of records){
+    const path=record.path.endsWith('/')?record.path+'index.html':record.path.split('?')[0];
+    const c=connections.get(path);if(!c)continue;
+    const states={'connected':'Napojení veřejných rezervačních nabídek','redirect-connected':'Rezervace v cílové mapě','existing-booking-integration':'Vlastní rezervační odkazy','embedded-partial':'Částečná rezervační integrace'};
+    record.bookingStatus=(states[c.status]||'Napojení rezervací nepotvrzeno')+' – '+c.countries.join(', ')+'. Dostupnost míst ověřuje dopravce.';
+    if(serviceCalendar?.services){
+      record.booking=c.countries.filter(x=>x!=='WORLD').map(country=>{
+        const ss=serviceCalendar.services.filter(x=>(x.countries||[]).includes(country));
+        const values=ss.flatMap(x=>Array.isArray(x.dates)?x.dates:[]).filter(d=>d>='2027-01-01'&&d<='2027-03-31');
+        return {country,calendar:values.length,march:values.filter(d=>d.startsWith('2027-03')).length};
+      });
+    }
+  }
   const counts={'partially-confirmed':0,'date-limited':0,'not-verified':0,'live-board':0,'retired':0};
   for(const p of r.projects){
     if(p.retired)p.status='retired';

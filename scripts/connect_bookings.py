@@ -15,6 +15,9 @@ def main():
     for project in spec['projects']:
         for m in project['maps']:
             if m['countries']:scope.setdefault(file_for(m['path']),set()).update(m['countries'])
+    # Two new maps have their own carrier-specific reservation links; keep the original 99-project scope unchanged.
+    extras={pathlib.Path('nove-radary/id/index.html'):('ID','ticket.kcic.co.id','booking.kai.id'),pathlib.Path('saudska-arabie-radar.html'):('SA','tickets.sar.com.sa','booking.satrans.com.sa')}
+    for path,(country,*markers) in extras.items():scope.setdefault(path,set()).add(country)
     results=[]
     for path,cc in sorted(scope.items(),key=lambda x:str(x[0])):
         countries=sorted(cc)
@@ -22,7 +25,9 @@ def main():
         if not path.exists():result['status']='page-not-in-checkout'
         else:
             h=path.read_text(encoding='utf-8-sig')
-            if str(path)=='britanie-radar.html' and pathlib.Path('britanie-coach-radar.html').exists() and 'TransportBooking?.attach' in pathlib.Path('britanie-coach-radar.html').read_text(encoding='utf-8-sig'):
+            if path in extras and all(marker in h for marker in extras[path][1:]):
+                result['status']='existing-booking-integration'
+            elif str(path)=='britanie-radar.html' and pathlib.Path('britanie-coach-radar.html').exists() and 'TransportBooking?.attach' in pathlib.Path('britanie-coach-radar.html').read_text(encoding='utf-8-sig'):
                 result['status']='redirect-connected'
             elif str(path)=='irsko-radar.html' and 'public-booking-ie-rows' in h:
                 result['status']='embedded-partial'

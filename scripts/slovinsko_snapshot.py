@@ -1,5 +1,6 @@
 import csv, io, json, zipfile, urllib.request, datetime, pathlib, collections
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit, write_calendar_index
 BASE=pathlib.Path('slovinsko-data')
 BASE.mkdir(exist_ok=True)
 feeds=[
@@ -38,10 +39,11 @@ def process(key,url):
         for r in rows('calendar_dates'):
             if r['date'] in dates: service.setdefault(r['service_id'],[0]*len(days))[dates.index(r['date'])]=int(r['exception_type']=='1')
         trips={r['trip_id']:[r['route_id'],r.get('trip_headsign',''),r.get('trip_short_name',''),service[r['service_id']]] for r in rows('trips') if r['route_id'] in routes and any(service.get(r['service_id'],[]))}
+        touched=None
         if key in ('flix','showmebus'):
             near={k for k,s in stops.items() if 45.4<=s[1]<=46.9 and 13.35<=s[2]<=16.65}
-            keep={r['trip_id'] for r in rows('stop_times') if r['stop_id'] in near and r['trip_id'] in trips}
-            trips={k:v for k,v in trips.items() if k in keep}
+            touched={r['trip_id'] for r in rows('stop_times') if r['stop_id'] in near}
+            trips={k:v for k,v in trips.items() if k in touched}
         times=collections.defaultdict(list)
         for r in rows('stop_times'):
             k=r['trip_id'];s=r['stop_id']
@@ -70,7 +72,14 @@ def process(key,url):
         target=BASE/(key+'.json');tmp=target.with_suffix('.tmp')
         tmp.write_text(json.dumps(data,ensure_ascii=False,separators=(',',':')),encoding='utf-8')
         if tmp.stat().st_size>95_000_000:tmp.unlink();raise ValueError('snapshot too large')
-        tmp.replace(target);print(key,len(tt),target.stat().st_size,flush=True)
+        tmp.replace(target)
+        audit=calendar_audit(lambda n: rows(n.removesuffix('.txt')), {k for k,v in routes.items() if v[3] in ('rail','bus','tram','ferry')},today,touched)
+        side=BASE/(key+'-calendar.json');temp=side.with_suffix('.tmp')
+        temp.write_text(json.dumps({'generated':datetime.datetime.now(datetime.timezone.utc).isoformat(),'sources':[{'id':key,'url':url,'status':'ok','source_calendar':audit}]},separators=(',',':')),encoding='utf-8');temp.replace(side)
+        print(key,len(tt),target.stat().st_size,flush=True)
+refreshed=set()
 for key,url in feeds:
-    try:process(key,url)
+    try:process(key,url);refreshed.add(key)
     except Exception as e:print(key,str(e),flush=True)
+
+write_calendar_index(BASE,refreshed)
