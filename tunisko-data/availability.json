@@ -1,5 +1,5 @@
 {
-  "last_attempt": "2026-12-31T12:16:15.456143+00:00",
+  "last_attempt": "2027-01-01T03:55:49.179336+00:00",
   "files": [],
   "refreshed": [],
   "missing": [
@@ -27,12 +27,12 @@
   "invalid_cached": [],
   "external_status": "unavailable",
   "fallback": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "stored_records": 1826,
-    "dated_records_today": 868,
-    "rail_today": 325,
-    "bus_today": 521,
-    "ferry_today": 22,
+    "dated_records_today": 643,
+    "rail_today": 254,
+    "bus_today": 377,
+    "ferry_today": 12,
     "healthy": true
   }
 }
