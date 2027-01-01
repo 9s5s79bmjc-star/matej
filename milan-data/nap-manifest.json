@@ -1,7 +1,6 @@
 {
-  "checked": "2026-12-31T15:20:12.539523+00:00",
+  "checked": "2027-01-01T03:43:42.502225+00:00",
   "dates": [
-    "20261230",
     "20261231",
     "20270101",
     "20270102",
@@ -98,11 +97,11 @@
     {
       "asset": 131116,
       "provider": "AMSC",
-      "status": "ok",
-      "trips": 106,
+      "status": "unavailable",
+      "trips": 0,
       "imported_trips": 0,
-      "error": null,
-      "last_service": "20261231",
+      "error": "no date-valid local trips",
+      "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
         "20270131": 0,
@@ -144,7 +143,7 @@
       "asset": 131947,
       "provider": "GIANOLINI",
       "status": "ok",
-      "trips": 323,
+      "trips": 305,
       "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
@@ -188,11 +187,11 @@
     {
       "asset": 132058,
       "provider": "TRASPBS-SUD",
-      "status": "ok",
-      "trips": 625,
+      "status": "unavailable",
+      "trips": 0,
       "imported_trips": 0,
-      "error": null,
-      "last_service": "20261231",
+      "error": "no date-valid local trips",
+      "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
         "20270131": 0,
@@ -233,11 +232,11 @@
     {
       "asset": 131679,
       "provider": "CAL",
-      "status": "ok",
-      "trips": 1260,
+      "status": "unavailable",
+      "trips": 0,
       "imported_trips": 0,
-      "error": null,
-      "last_service": "20261231",
+      "error": "no date-valid local trips",
+      "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
         "20270131": 0,
@@ -383,11 +382,11 @@
     {
       "asset": 131272,
       "provider": "NET",
-      "status": "ok",
-      "trips": 1194,
+      "status": "unavailable",
+      "trips": 0,
       "imported_trips": 0,
-      "error": null,
-      "last_service": "20261231",
+      "error": "no date-valid local trips; latest import: no date-valid local trips",
+      "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
         "20270131": 0,
@@ -503,11 +502,11 @@
     {
       "asset": 131605,
       "provider": "TRASPBS-NORD",
-      "status": "ok",
-      "trips": 842,
+      "status": "unavailable",
+      "trips": 0,
       "imported_trips": 0,
-      "error": null,
-      "last_service": "20261231",
+      "error": "no date-valid local trips",
+      "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
         "20270131": 0,
@@ -578,11 +577,11 @@
     {
       "asset": 663958,
       "provider": "TEB",
-      "status": "ok",
-      "trips": 130,
+      "status": "unavailable",
+      "trips": 0,
       "imported_trips": 0,
-      "error": null,
-      "last_service": "20261231",
+      "error": "no date-valid local trips",
+      "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
         "20270131": 0,
@@ -654,7 +653,7 @@
       "asset": 2000110,
       "provider": "VERTICAB",
       "status": "ok",
-      "trips": 594,
+      "trips": 532,
       "imported_trips": 0,
       "error": null,
       "last_service": "20270331",
@@ -663,21 +662,6 @@
         "20270131": 82,
         "20270228": 82,
         "20270331": 66
-      }
-    },
-    {
-      "asset": 2000147,
-      "provider": "ADDABUS",
-      "status": "ok",
-      "trips": 74,
-      "imported_trips": 0,
-      "error": null,
-      "last_service": "20270331",
-      "endpoint_counts": {
-        "20270101": 2,
-        "20270131": 0,
-        "20270228": 0,
-        "20270331": 52
       }
     },
     {
@@ -771,6 +755,21 @@
       }
     },
     {
+      "asset": 2000147,
+      "provider": "ADDABUS",
+      "status": "ok",
+      "trips": 74,
+      "imported_trips": 0,
+      "error": null,
+      "last_service": "20270331",
+      "endpoint_counts": {
+        "20270101": 2,
+        "20270131": 0,
+        "20270228": 0,
+        "20270331": 52
+      }
+    },
+    {
       "asset": 132312,
       "provider": "BRESCIATRASP",
       "status": "ok",
@@ -789,8 +788,8 @@
       "asset": 132349,
       "provider": "STAR-MOB",
       "status": "ok",
-      "trips": 12799,
-      "imported_trips": 0,
+      "trips": 11681,
+      "imported_trips": 11681,
       "error": null,
       "last_service": "20270331",
       "endpoint_counts": {
@@ -804,7 +803,7 @@
       "asset": 131309,
       "provider": "ATB",
       "status": "ok",
-      "trips": 23102,
+      "trips": 21411,
       "imported_trips": 0,
       "error": null,
       "last_service": "20270131",
@@ -818,11 +817,11 @@
     {
       "asset": 191301,
       "provider": "ATM",
-      "status": "ok",
-      "trips": 20390,
+      "status": "unavailable",
+      "trips": 0,
       "imported_trips": 0,
-      "error": null,
-      "last_service": "20261231",
+      "error": "no date-valid local trips; latest import: no date-valid local trips",
+      "last_service": null,
       "endpoint_counts": {
         "20270101": 0,
         "20270131": 0,
