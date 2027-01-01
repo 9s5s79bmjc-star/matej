@@ -61,7 +61,7 @@ jobs:
               if(state.error)throw Error('Schedule loader: '+state.error);
               if(state.rows>0&&state.markers===0)throw Error('No visible markers on initial map');
               if(state.scheduled!==null){
-                await page.evaluate(id=>markers.get(id).fire('click'),state.scheduled);
+                await page.evaluate(id=>{ markers.get(id).fire('click'); },state.scheduled);
                 await page.locator('.leaflet-popup-content').waitFor({timeout:30000});
                 const text=await page.locator('.leaflet-popup-content').innerText();
                 if(!/jízdenky/i.test(text)||!/jízdní řád/i.test(text)||!(await page.locator('.leaflet-popup-content .stop-list').count()))throw Error('Scheduled marker has no itinerary details');
