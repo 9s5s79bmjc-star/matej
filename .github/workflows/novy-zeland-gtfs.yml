@@ -18,25 +18,27 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Queued refreshes must start from the current branch, not the old trigger SHA.
+          ref: ${{ github.ref_name }}
       - name: Fetch and compile dated schedules
         run: python3 novy-zeland/build_gtfs.py novy-zeland/data
       - name: Commit schedule snapshots
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- novy-zeland/data/
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Refresh New Zealand timetable snapshots"
-          published=0
-          for attempt in 1 2 3 4 5 6; do
-            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
-              published=1
-              break
-            fi
-            if test -d .git/rebase-merge || test -d .git/rebase-apply; then
-              git rebase --abort
-              exit 1
-            fi
+          # Snapshots are generated JSON. If another publisher advanced the branch,
+          # rebuild from its newest code and data rather than merging stale JSON.
+          for attempt in 1 2 3 4; do
+            git add -- novy-zeland/data/
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh New Zealand timetable snapshots"
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then exit 0; fi
+            if test "$attempt" = 4; then exit 1; fi
             sleep $((attempt * 3))
+            git fetch --no-tags --depth=1 origin "${GITHUB_REF_NAME}"
+            # Runner-only generated commit; never force-push or overwrite the remote.
+            git reset --hard FETCH_HEAD
+            python3 novy-zeland/build_gtfs.py novy-zeland/data
           done
-          test "$published" = 1
+          exit 1
