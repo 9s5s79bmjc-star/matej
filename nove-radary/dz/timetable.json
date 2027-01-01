@@ -1,0 +1,3437 @@
+{
+  "checked": "2027-01-01",
+  "from": "2026-12-31",
+  "technicalTo": "2027-03-31",
+  "timeZone": "Africa/Algiers",
+  "dateValidityConfirmed": false,
+  "gps": "unavailable",
+  "coords": {
+    "bus10": [
+      "Adrar",
+      27.87,
+      -0.29
+    ],
+    "bus24": [
+      "Aflou",
+      34.11,
+      2.1
+    ],
+    "bus25": [
+      "Aïn Oussera",
+      35.45,
+      2.9
+    ],
+    "bus26": [
+      "Aïn Sefra",
+      32.76,
+      -0.58
+    ],
+    "bus2": [
+      "Aïn Témouchent",
+      35.3,
+      -1.14
+    ],
+    "alger": [
+      "Alger",
+      36.75,
+      3.06
+    ],
+    "annaba": [
+      "Annaba",
+      36.9,
+      7.77
+    ],
+    "bus27": [
+      "Aougrout",
+      29.7,
+      0.31
+    ],
+    "bus29": [
+      "Batna",
+      35.56,
+      6.17
+    ],
+    "bus30": [
+      "Bordj Bou Arréridj",
+      36.07,
+      4.76
+    ],
+    "bechar": [
+      "Béchar",
+      31.62,
+      -2.22
+    ],
+    "bejaia": [
+      "Béjaïa",
+      36.75,
+      5.08
+    ],
+    "bus31": [
+      "Bir El Ater",
+      34.75,
+      8.06
+    ],
+    "biskra": [
+      "Biskra",
+      34.85,
+      5.73
+    ],
+    "bus32": [
+      "Blida",
+      36.47,
+      2.83
+    ],
+    "bus34": [
+      "Bouhadjar",
+      36.5,
+      8.1
+    ],
+    "bus35": [
+      "Bou Hanifia",
+      35.31,
+      0.05
+    ],
+    "bus5": [
+      "Bouira",
+      36.37,
+      3.9
+    ],
+    "bus53": [
+      "Chechar",
+      35.04,
+      7
+    ],
+    "bus3": [
+      "Chlef",
+      36.16,
+      1.33
+    ],
+    "bus38": [
+      "Chréa",
+      36.43,
+      2.88
+    ],
+    "bus40": [
+      "Constantine – Ali Mendjeli",
+      36.24,
+      6.57
+    ],
+    "constantine": [
+      "Constantine",
+      36.36,
+      6.61
+    ],
+    "djamaa": [
+      "Djamaa",
+      33.53,
+      5.99
+    ],
+    "bus87": [
+      "Djanet",
+      24.55,
+      9.48
+    ],
+    "djelfa": [
+      "Djelfa",
+      34.67,
+      3.25
+    ],
+    "bus42": [
+      "Dréan",
+      36.68,
+      7.75
+    ],
+    "bus43": [
+      "El Bayadh",
+      33.68,
+      1.02
+    ],
+    "bus46": [
+      "El Oued",
+      33.37,
+      6.86
+    ],
+    "bus47": [
+      "Ghardaïa",
+      32.49,
+      3.67
+    ],
+    "bus85": [
+      "Guelma",
+      36.46,
+      7.43
+    ],
+    "bus49": [
+      "Hassi Bahbah",
+      35.07,
+      3.03
+    ],
+    "bus84": [
+      "Illizi",
+      26.48,
+      8.47
+    ],
+    "bus50": [
+      "In Amenas",
+      28.04,
+      9.55
+    ],
+    "bus8": [
+      "Jijel",
+      36.82,
+      5.77
+    ],
+    "bus37": [
+      "Khenchela",
+      35.43,
+      7.14
+    ],
+    "laghouat": [
+      "Laghouat",
+      33.8,
+      2.88
+    ],
+    "bus55": [
+      "Larbaa",
+      36.56,
+      3.16
+    ],
+    "bus58": [
+      "M'Sila",
+      35.71,
+      4.54
+    ],
+    "bus81": [
+      "Maghnia",
+      34.86,
+      -1.73
+    ],
+    "bus88": [
+      "Mascara",
+      35.4,
+      0.14
+    ],
+    "bus80": [
+      "M'Daourouch",
+      36.08,
+      7.82
+    ],
+    "bus56": [
+      "Mechria",
+      33.55,
+      -0.28
+    ],
+    "bus57": [
+      "Médéa",
+      36.26,
+      2.75
+    ],
+    "bus82": [
+      "Messaad",
+      34.15,
+      3.5
+    ],
+    "bus14": [
+      "Mostaganem",
+      35.93,
+      0.09
+    ],
+    "bus59": [
+      "Naâma",
+      33.27,
+      -0.31
+    ],
+    "bus4": [
+      "Ouargla",
+      31.95,
+      5.33
+    ],
+    "bus78": [
+      "Ouenza",
+      35.95,
+      8.13
+    ],
+    "bus69": [
+      "Ouled Brahim",
+      34.98,
+      0.47
+    ],
+    "bus62": [
+      "Ouled Djellal",
+      34.43,
+      5.06
+    ],
+    "bus61": [
+      "Oum El Bouaghi",
+      35.87,
+      7.11
+    ],
+    "bus63": [
+      "Reggane",
+      26.72,
+      0.17
+    ],
+    "bus64": [
+      "Relizane",
+      35.74,
+      0.56
+    ],
+    "bus65": [
+      "Saïda",
+      34.83,
+      0.15
+    ],
+    "bus66": [
+      "Sebdou",
+      34.64,
+      -1.33
+    ],
+    "setif": [
+      "Sétif",
+      36.19,
+      5.41
+    ],
+    "sba": [
+      "Sidi Bel Abbès",
+      35.19,
+      -0.64
+    ],
+    "bus68": [
+      "Sidi Boubker",
+      34.79,
+      0.3
+    ],
+    "bus83": [
+      "Sidi Brahim",
+      35.26,
+      -0.57
+    ],
+    "bus15": [
+      "Souk Ahras",
+      36.29,
+      7.95
+    ],
+    "bus70": [
+      "Sour El Ghozlane",
+      36.15,
+      3.69
+    ],
+    "bus12": [
+      "Tamanrasset",
+      22.79,
+      5.53
+    ],
+    "bus16": [
+      "Tébessa",
+      35.4,
+      8.12
+    ],
+    "bus71": [
+      "Tiaret",
+      35.37,
+      1.32
+    ],
+    "bus72": [
+      "Timimoun",
+      29.26,
+      0.23
+    ],
+    "tindouf": [
+      "Tindouf",
+      27.67,
+      -8.15
+    ],
+    "bus73": [
+      "Tipaza",
+      36.59,
+      2.44
+    ],
+    "bus74": [
+      "Tissemsilt",
+      35.61,
+      1.81
+    ],
+    "tlemcen": [
+      "Tlemcen",
+      34.88,
+      -1.32
+    ],
+    "bus75": [
+      "Tolga",
+      34.72,
+      5.38
+    ],
+    "touggourt": [
+      "Touggourt",
+      33.1,
+      6.07
+    ],
+    "agha": [
+      "Alger – Agha",
+      36.761,
+      3.057
+    ],
+    "oran": [
+      "Oran",
+      35.697,
+      -0.635
+    ],
+    "airport": [
+      "Alger – letiště Houari Boumediene",
+      36.695,
+      3.214
+    ],
+    "harrach": [
+      "El Harrach",
+      36.72,
+      3.14
+    ],
+    "babezz": [
+      "Bab Ezzouar",
+      36.73,
+      3.18
+    ],
+    "thenia": [
+      "Thénia",
+      36.725,
+      3.56
+    ],
+    "akbou": [
+      "Akbou",
+      36.46,
+      4.54
+    ],
+    "sidi": [
+      "Sidi Aïch",
+      36.61,
+      4.69
+    ],
+    "arzew": [
+      "Arzew",
+      35.86,
+      -0.31
+    ],
+    "tizi": [
+      "Tizi Ouzou",
+      36.71,
+      4.05
+    ],
+    "uni": [
+      "Oued Aissi – Université",
+      36.68,
+      4.1
+    ],
+    "oued": [
+      "Oued Aissi",
+      36.68,
+      4.14
+    ],
+    "elmegh": [
+      "El Meghaier",
+      33.95,
+      5.92
+    ],
+    "outaya": [
+      "El Outaya",
+      35.03,
+      5.59
+    ],
+    "kantara": [
+      "El Kantara",
+      35.22,
+      5.7
+    ],
+    "barika": [
+      "Barika",
+      35.39,
+      5.37
+    ],
+    "algerport": [
+      "Alger – přístav",
+      36.78,
+      3.07
+    ],
+    "bejaiaport": [
+      "Béjaïa – přístav",
+      36.75,
+      5.09
+    ],
+    "marseille": [
+      "Marseille – přístav",
+      43.3,
+      5.36
+    ],
+    "sete": [
+      "Sète – přístav",
+      43.4,
+      3.71
+    ]
+  },
+  "links": {
+    "sntf": "https://www.sntf.dz/",
+    "book": "https://easyalgerie.com/fr/train/reservation-billet-sntf",
+    "bus": "https://mahatati.sogral.com/",
+    "busapp": "https://play.google.com/store/apps/details?id=com.sogral.mobile",
+    "rail": "https://easyalgerie.com/fr/train",
+    "oran": "https://easyalgerie.com/fr/infos/train-alger-oran",
+    "constantine": "https://easyalgerie.com/fr/train/alger-constantine",
+    "annaba": "https://easyalgerie.com/fr/train/alger-annaba",
+    "annaba2": "https://easyalgerie.com/fr/train/constantine-annaba",
+    "bejaia": "https://easyalgerie.com/fr/train/alger-bejaia",
+    "bechar": "https://easyalgerie.com/fr/train/gares/bechar",
+    "tindouf": "https://easyalgerie.com/fr/train/bechar-tindouf",
+    "touggourt": "https://easyalgerie.com/fr/train/gares/touggourt",
+    "agha": "https://easyalgerie.com/fr/train/gares/alger-agha",
+    "airport": "https://easyalgerie.com/fr/train/gares/aeroport-d-alger",
+    "alger": "https://easyalgerie.com/fr/train/gares/alger",
+    "djelfa": "https://easyalgerie.com/fr/train/djelfa-laghouat",
+    "tlemcen": "https://easyalgerie.com/fr/train/oran-tlemcen",
+    "arzew": "https://easyalgerie.com/fr/train/oran-arzew",
+    "tizi": "https://easyalgerie.com/fr/train/alger-tizi-ouzou",
+    "tiziBack": "https://easyalgerie.com/fr/train/gares/tizi-ouzou",
+    "corsica": "https://www.corsicalinea.com/infos-lignes-horaires/",
+    "ferry": "https://aman-frontiere.com/traversees.html",
+    "ferrybook": "https://www.corsicalinea.com/",
+    "metro": "https://www.metroalger.dz/",
+    "tram": "https://www.transtev.dz/setram",
+    "mhd": "https://www.metroalger.dz/projets_details.php?id=202&titre=Les+Tramways"
+  },
+  "agencies": [
+    {
+      "id": 10,
+      "name": "Adrar",
+      "station": "bus10"
+    },
+    {
+      "id": 24,
+      "name": "Aflou",
+      "station": "bus24"
+    },
+    {
+      "id": 25,
+      "name": "Aïn Oussera",
+      "station": "bus25"
+    },
+    {
+      "id": 26,
+      "name": "Aïn Sefra",
+      "station": "bus26"
+    },
+    {
+      "id": 2,
+      "name": "Aïn Témouchent 01",
+      "station": "bus2"
+    },
+    {
+      "id": 77,
+      "name": "Aïn Témouchent 02",
+      "station": "bus2"
+    },
+    {
+      "id": 1,
+      "name": "Alger",
+      "station": "alger"
+    },
+    {
+      "id": 9,
+      "name": "Annaba",
+      "station": "annaba"
+    },
+    {
+      "id": 27,
+      "name": "Aougrout",
+      "station": "bus27"
+    },
+    {
+      "id": 29,
+      "name": "Batna",
+      "station": "bus29"
+    },
+    {
+      "id": 30,
+      "name": "Bordj Bou Arréridj",
+      "station": "bus30"
+    },
+    {
+      "id": 17,
+      "name": "Béchar",
+      "station": "bechar"
+    },
+    {
+      "id": 13,
+      "name": "Béjaïa",
+      "station": "bejaia"
+    },
+    {
+      "id": 31,
+      "name": "Bir El Ater",
+      "station": "bus31"
+    },
+    {
+      "id": 21,
+      "name": "Biskra",
+      "station": "biskra"
+    },
+    {
+      "id": 32,
+      "name": "Blida",
+      "station": "bus32"
+    },
+    {
+      "id": 34,
+      "name": "Bouhadjar",
+      "station": "bus34"
+    },
+    {
+      "id": 35,
+      "name": "Bou Hanifia",
+      "station": "bus35"
+    },
+    {
+      "id": 5,
+      "name": "Bouira",
+      "station": "bus5"
+    },
+    {
+      "id": 53,
+      "name": "Chechar",
+      "station": "bus53"
+    },
+    {
+      "id": 3,
+      "name": "Chlef",
+      "station": "bus3"
+    },
+    {
+      "id": 38,
+      "name": "Chréa",
+      "station": "bus38"
+    },
+    {
+      "id": 40,
+      "name": "Constantine – Ali Mendjeli",
+      "station": "bus40"
+    },
+    {
+      "id": 39,
+      "name": "Constantine – Pôle d'échange",
+      "station": "constantine"
+    },
+    {
+      "id": 22,
+      "name": "Constantine – Sahraoui Tahar",
+      "station": "constantine"
+    },
+    {
+      "id": 41,
+      "name": "Djamaa",
+      "station": "djamaa"
+    },
+    {
+      "id": 87,
+      "name": "Djanet",
+      "station": "bus87"
+    },
+    {
+      "id": 11,
+      "name": "Djelfa",
+      "station": "djelfa"
+    },
+    {
+      "id": 42,
+      "name": "Dréan",
+      "station": "bus42"
+    },
+    {
+      "id": 43,
+      "name": "El Bayadh",
+      "station": "bus43"
+    },
+    {
+      "id": 46,
+      "name": "El Oued",
+      "station": "bus46"
+    },
+    {
+      "id": 47,
+      "name": "Ghardaïa",
+      "station": "bus47"
+    },
+    {
+      "id": 85,
+      "name": "Guelma",
+      "station": "bus85"
+    },
+    {
+      "id": 49,
+      "name": "Hassi Bahbah",
+      "station": "bus49"
+    },
+    {
+      "id": 84,
+      "name": "Illizi",
+      "station": "bus84"
+    },
+    {
+      "id": 50,
+      "name": "In Amenas",
+      "station": "bus50"
+    },
+    {
+      "id": 8,
+      "name": "Jijel",
+      "station": "bus8"
+    },
+    {
+      "id": 37,
+      "name": "Khenchela",
+      "station": "bus37"
+    },
+    {
+      "id": 54,
+      "name": "Laghouat",
+      "station": "laghouat"
+    },
+    {
+      "id": 55,
+      "name": "Larbaa",
+      "station": "bus55"
+    },
+    {
+      "id": 58,
+      "name": "M'Sila",
+      "station": "bus58"
+    },
+    {
+      "id": 81,
+      "name": "Maghnia",
+      "station": "bus81"
+    },
+    {
+      "id": 88,
+      "name": "Mascara",
+      "station": "bus88"
+    },
+    {
+      "id": 80,
+      "name": "M'Daourouch",
+      "station": "bus80"
+    },
+    {
+      "id": 56,
+      "name": "Mechria",
+      "station": "bus56"
+    },
+    {
+      "id": 57,
+      "name": "Médéa",
+      "station": "bus57"
+    },
+    {
+      "id": 82,
+      "name": "Messaad",
+      "station": "bus82"
+    },
+    {
+      "id": 14,
+      "name": "Mostaganem",
+      "station": "bus14"
+    },
+    {
+      "id": 59,
+      "name": "Naâma",
+      "station": "bus59"
+    },
+    {
+      "id": 4,
+      "name": "Ouargla",
+      "station": "bus4"
+    },
+    {
+      "id": 78,
+      "name": "Ouenza",
+      "station": "bus78"
+    },
+    {
+      "id": 69,
+      "name": "Ouled Brahim",
+      "station": "bus69"
+    },
+    {
+      "id": 62,
+      "name": "Ouled Djellal",
+      "station": "bus62"
+    },
+    {
+      "id": 61,
+      "name": "Oum El Bouaghi",
+      "station": "bus61"
+    },
+    {
+      "id": 63,
+      "name": "Reggane",
+      "station": "bus63"
+    },
+    {
+      "id": 64,
+      "name": "Relizane",
+      "station": "bus64"
+    },
+    {
+      "id": 65,
+      "name": "Saïda",
+      "station": "bus65"
+    },
+    {
+      "id": 66,
+      "name": "Sebdou",
+      "station": "bus66"
+    },
+    {
+      "id": 19,
+      "name": "Sétif",
+      "station": "setif"
+    },
+    {
+      "id": 20,
+      "name": "Sidi Bel Abbès",
+      "station": "sba"
+    },
+    {
+      "id": 68,
+      "name": "Sidi Boubker",
+      "station": "bus68"
+    },
+    {
+      "id": 83,
+      "name": "Sidi Brahim",
+      "station": "bus83"
+    },
+    {
+      "id": 15,
+      "name": "Souk Ahras",
+      "station": "bus15"
+    },
+    {
+      "id": 70,
+      "name": "Sour El Ghozlane",
+      "station": "bus70"
+    },
+    {
+      "id": 12,
+      "name": "Tamanrasset",
+      "station": "bus12"
+    },
+    {
+      "id": 16,
+      "name": "Tébessa",
+      "station": "bus16"
+    },
+    {
+      "id": 71,
+      "name": "Tiaret",
+      "station": "bus71"
+    },
+    {
+      "id": 72,
+      "name": "Timimoun",
+      "station": "bus72"
+    },
+    {
+      "id": 23,
+      "name": "Tindouf",
+      "station": "tindouf"
+    },
+    {
+      "id": 73,
+      "name": "Tipaza",
+      "station": "bus73"
+    },
+    {
+      "id": 74,
+      "name": "Tissemsilt",
+      "station": "bus74"
+    },
+    {
+      "id": 7,
+      "name": "Tlemcen",
+      "station": "tlemcen"
+    },
+    {
+      "id": 75,
+      "name": "Tolga",
+      "station": "bus75"
+    },
+    {
+      "id": 86,
+      "name": "Touggourt",
+      "station": "touggourt"
+    }
+  ],
+  "refs": [
+    {
+      "stations": [
+        "alger",
+        "agha"
+      ],
+      "title": "Metro, tramvaj a městské autobusy",
+      "note": "MHD v Algeru. Doložené odkazy na síť; GPS ani individuální časy všech vozidel nejsou k dispozici.",
+      "sources": [
+        "metro",
+        "tram",
+        "mhd"
+      ]
+    },
+    {
+      "stations": [
+        "oran",
+        "constantine",
+        "sba",
+        "bus4",
+        "bus14",
+        "setif"
+      ],
+      "title": "Městská tramvaj SETRAM",
+      "note": "Informace o síti a provozu; bez doložených jednotlivých časů nevykresluji vozidla.",
+      "sources": [
+        "tram",
+        "mhd"
+      ]
+    },
+    {
+      "stations": [
+        "algerport",
+        "bejaiaport",
+        "marseille",
+        "sete",
+        "oran",
+        "annaba"
+      ],
+      "title": "Trajekty a rezervace",
+      "note": "Další termíny, dostupnost a ceny ověř u dopravce.",
+      "sources": [
+        "corsica",
+        "ferrybook"
+      ]
+    },
+    {
+      "stations": [
+        "agha",
+        "oran",
+        "annaba",
+        "constantine",
+        "bejaia",
+        "bechar",
+        "tindouf",
+        "touggourt"
+      ],
+      "title": "SNTF – další vlaky a rezervace",
+      "note": "Nabídka rezervačních služeb závisí na spoji; jízdenky v pokladně, případně online, pokud to dopravce umožní.",
+      "sources": [
+        "sntf",
+        "book",
+        "rail"
+      ]
+    }
+  ],
+  "trips": [
+    {
+      "id": "1001",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · 1001",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 350
+        },
+        {
+          "station": "oran",
+          "minute": 725
+        }
+      ]
+    },
+    {
+      "id": "AM",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · AM",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 480
+        },
+        {
+          "station": "oran",
+          "minute": 758
+        }
+      ]
+    },
+    {
+      "id": "AO",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · AO",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 585
+        },
+        {
+          "station": "oran",
+          "minute": 934
+        }
+      ]
+    },
+    {
+      "id": "1003",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · 1003",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 840
+        },
+        {
+          "station": "oran",
+          "minute": 1201
+        }
+      ]
+    },
+    {
+      "id": "1005",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · 1005",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 1020
+        },
+        {
+          "station": "oran",
+          "minute": 1309
+        }
+      ]
+    },
+    {
+      "id": "1002",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · 1002",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 360
+        },
+        {
+          "station": "agha",
+          "minute": 705
+        }
+      ]
+    },
+    {
+      "id": "MA",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · MA",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 480
+        },
+        {
+          "station": "agha",
+          "minute": 758
+        }
+      ]
+    },
+    {
+      "id": "1004",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · 1004",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 840
+        },
+        {
+          "station": "agha",
+          "minute": 1201
+        }
+      ]
+    },
+    {
+      "id": "1006",
+      "source": "oran",
+      "mode": "rail",
+      "operator": "SNTF · 1006",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 1020
+        },
+        {
+          "station": "agha",
+          "minute": 1313
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "source": "constantine",
+      "mode": "rail",
+      "operator": "SNTF · B3",
+      "days": [
+        1,
+        3,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 390
+        },
+        {
+          "station": "constantine",
+          "minute": 794
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "source": "constantine",
+      "mode": "rail",
+      "operator": "SNTF · B4",
+      "days": [
+        0,
+        2,
+        4
+      ],
+      "stops": [
+        {
+          "station": "constantine",
+          "minute": 400
+        },
+        {
+          "station": "agha",
+          "minute": 832
+        }
+      ]
+    },
+    {
+      "id": "B1/2",
+      "source": "annaba",
+      "mode": "rail",
+      "operator": "SNTF · B1/2",
+      "days": [
+        0,
+        2,
+        4
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 1123
+        },
+        {
+          "station": "constantine",
+          "minute": 1588
+        },
+        {
+          "station": "annaba",
+          "minute": 1768
+        }
+      ],
+      "note": "Noční vlak; sedadla a lehátka. Rozpis se může měnit; použity jen doložené dny."
+    },
+    {
+      "id": "B35",
+      "source": "annaba",
+      "mode": "rail",
+      "operator": "SNTF · B35",
+      "days": [
+        1,
+        3,
+        5
+      ],
+      "stops": [
+        {
+          "station": "annaba",
+          "minute": 1260
+        },
+        {
+          "station": "constantine",
+          "minute": 1414
+        },
+        {
+          "station": "setif",
+          "minute": 1557
+        },
+        {
+          "station": "agha",
+          "minute": 1859
+        }
+      ],
+      "note": "Noční vlak; sedadla/lehátka podle dostupnosti. Rozpis se může měnit."
+    },
+    {
+      "id": "13",
+      "source": "bejaia",
+      "mode": "rail",
+      "operator": "SNTF · 13",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 873
+        },
+        {
+          "station": "akbou",
+          "minute": 1053
+        },
+        {
+          "station": "sidi",
+          "minute": 1076
+        },
+        {
+          "station": "bejaia",
+          "minute": 1118
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "source": "bejaia",
+      "mode": "rail",
+      "operator": "SNTF · 14",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "bejaia",
+          "minute": 390
+        },
+        {
+          "station": "sidi",
+          "minute": 431
+        },
+        {
+          "station": "akbou",
+          "minute": 455
+        },
+        {
+          "station": "agha",
+          "minute": 640
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "14 Coradia",
+      "source": "bejaia",
+      "mode": "rail",
+      "operator": "SNTF · 14 Coradia",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "bejaia",
+          "minute": 885
+        },
+        {
+          "station": "agha",
+          "minute": 1170
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "source": "bejaia",
+      "mode": "rail",
+      "operator": "SNTF · 16",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "bejaia",
+          "minute": 900
+        },
+        {
+          "station": "agha",
+          "minute": 1160
+        }
+      ]
+    },
+    {
+      "id": "B282",
+      "source": "bechar",
+      "mode": "rail",
+      "operator": "SNTF · B282",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "bechar",
+          "minute": 1260
+        },
+        {
+          "station": "sba",
+          "minute": 1803
+        },
+        {
+          "station": "oran",
+          "minute": 1871
+        }
+      ],
+      "note": "Noční vlak, sedadla/lehátka."
+    },
+    {
+      "id": "B280/281",
+      "source": "bechar",
+      "mode": "rail",
+      "operator": "SNTF · B280/281",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 1170
+        },
+        {
+          "station": "bechar",
+          "minute": 1790
+        }
+      ],
+      "note": "Noční vlak, sedadla/lehátka."
+    },
+    {
+      "id": "B245",
+      "source": "tindouf",
+      "mode": "rail",
+      "operator": "SNTF · B245",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "bechar",
+          "minute": 510
+        },
+        {
+          "station": "tindouf",
+          "minute": 1064
+        }
+      ]
+    },
+    {
+      "id": "B235",
+      "source": "tindouf",
+      "mode": "rail",
+      "operator": "SNTF · B235",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "bechar",
+          "minute": 1140
+        },
+        {
+          "station": "tindouf",
+          "minute": 1820
+        }
+      ],
+      "note": "Noční vlak, lehátka dle dostupnosti."
+    },
+    {
+      "id": "B246",
+      "source": "tindouf",
+      "mode": "rail",
+      "operator": "SNTF · B246",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tindouf",
+          "minute": 555
+        },
+        {
+          "station": "bechar",
+          "minute": 1109
+        }
+      ]
+    },
+    {
+      "id": "B236",
+      "source": "tindouf",
+      "mode": "rail",
+      "operator": "SNTF · B236",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tindouf",
+          "minute": 1200
+        },
+        {
+          "station": "bechar",
+          "minute": 1895
+        }
+      ],
+      "note": "Noční vlak, lehátka dle dostupnosti."
+    },
+    {
+      "id": "B28/29/30",
+      "source": "touggourt",
+      "mode": "rail",
+      "operator": "SNTF · B28/29/30",
+      "days": [
+        0,
+        2,
+        4
+      ],
+      "stops": [
+        {
+          "station": "touggourt",
+          "minute": 1050
+        },
+        {
+          "station": "djamaa",
+          "minute": 1078
+        },
+        {
+          "station": "elmegh",
+          "minute": 1105
+        },
+        {
+          "station": "biskra",
+          "minute": 1165
+        },
+        {
+          "station": "outaya",
+          "minute": 1200
+        },
+        {
+          "station": "kantara",
+          "minute": 1229
+        },
+        {
+          "station": "barika",
+          "minute": 1310
+        },
+        {
+          "station": "agha",
+          "minute": 1734
+        }
+      ],
+      "note": "Publikovaný rozpis pro 3. 1. 2027, neděle/úterý/čtvrtek. Noční vlak se sedadly a lehátky; zdroj uvádí bez rezervace."
+    },
+    {
+      "id": "B609",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B609",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 280
+        },
+        {
+          "station": "airport",
+          "minute": 300
+        }
+      ]
+    },
+    {
+      "id": "B611",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B611",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 360
+        },
+        {
+          "station": "airport",
+          "minute": 380
+        }
+      ]
+    },
+    {
+      "id": "B613",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B613",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 440
+        },
+        {
+          "station": "airport",
+          "minute": 460
+        }
+      ]
+    },
+    {
+      "id": "B615",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B615",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 515
+        },
+        {
+          "station": "airport",
+          "minute": 535
+        }
+      ]
+    },
+    {
+      "id": "B617",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B617",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 595
+        },
+        {
+          "station": "airport",
+          "minute": 615
+        }
+      ]
+    },
+    {
+      "id": "B619",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B619",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 680
+        },
+        {
+          "station": "airport",
+          "minute": 700
+        }
+      ]
+    },
+    {
+      "id": "B621",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B621",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 760
+        },
+        {
+          "station": "airport",
+          "minute": 780
+        }
+      ]
+    },
+    {
+      "id": "B623",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B623",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 840
+        },
+        {
+          "station": "airport",
+          "minute": 860
+        }
+      ]
+    },
+    {
+      "id": "B625",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B625",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 925
+        },
+        {
+          "station": "airport",
+          "minute": 945
+        }
+      ]
+    },
+    {
+      "id": "B627",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B627",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 1005
+        },
+        {
+          "station": "airport",
+          "minute": 1025
+        }
+      ]
+    },
+    {
+      "id": "B629",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B629",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 1090
+        },
+        {
+          "station": "airport",
+          "minute": 1110
+        }
+      ]
+    },
+    {
+      "id": "B631",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B631",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 1170
+        },
+        {
+          "station": "airport",
+          "minute": 1190
+        }
+      ]
+    },
+    {
+      "id": "B633",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B633",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 1240
+        },
+        {
+          "station": "airport",
+          "minute": 1260
+        }
+      ]
+    },
+    {
+      "id": "B635",
+      "source": "agha",
+      "mode": "rail",
+      "operator": "SNTF · B635",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 1310
+        },
+        {
+          "station": "airport",
+          "minute": 1330
+        }
+      ]
+    },
+    {
+      "id": "B610",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B610",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 320
+        },
+        {
+          "station": "babezz",
+          "minute": 324
+        },
+        {
+          "station": "harrach",
+          "minute": 331
+        },
+        {
+          "station": "agha",
+          "minute": 340
+        }
+      ]
+    },
+    {
+      "id": "B612",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B612",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 395
+        },
+        {
+          "station": "babezz",
+          "minute": 399
+        },
+        {
+          "station": "harrach",
+          "minute": 406
+        },
+        {
+          "station": "agha",
+          "minute": 415
+        }
+      ]
+    },
+    {
+      "id": "B614",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B614",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 485
+        },
+        {
+          "station": "babezz",
+          "minute": 489
+        },
+        {
+          "station": "harrach",
+          "minute": 496
+        },
+        {
+          "station": "agha",
+          "minute": 505
+        }
+      ]
+    },
+    {
+      "id": "B616",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B616",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 555
+        },
+        {
+          "station": "babezz",
+          "minute": 559
+        },
+        {
+          "station": "harrach",
+          "minute": 566
+        },
+        {
+          "station": "agha",
+          "minute": 575
+        }
+      ]
+    },
+    {
+      "id": "B618",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B618",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 630
+        },
+        {
+          "station": "babezz",
+          "minute": 634
+        },
+        {
+          "station": "harrach",
+          "minute": 641
+        },
+        {
+          "station": "agha",
+          "minute": 650
+        }
+      ]
+    },
+    {
+      "id": "B620",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B620",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 720
+        },
+        {
+          "station": "babezz",
+          "minute": 724
+        },
+        {
+          "station": "harrach",
+          "minute": 731
+        },
+        {
+          "station": "agha",
+          "minute": 740
+        }
+      ]
+    },
+    {
+      "id": "B622",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B622",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 800
+        },
+        {
+          "station": "babezz",
+          "minute": 804
+        },
+        {
+          "station": "harrach",
+          "minute": 811
+        },
+        {
+          "station": "agha",
+          "minute": 820
+        }
+      ]
+    },
+    {
+      "id": "B624",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B624",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 885
+        },
+        {
+          "station": "babezz",
+          "minute": 889
+        },
+        {
+          "station": "harrach",
+          "minute": 896
+        },
+        {
+          "station": "agha",
+          "minute": 905
+        }
+      ]
+    },
+    {
+      "id": "B626",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B626",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 970
+        },
+        {
+          "station": "babezz",
+          "minute": 974
+        },
+        {
+          "station": "harrach",
+          "minute": 981
+        },
+        {
+          "station": "agha",
+          "minute": 990
+        }
+      ]
+    },
+    {
+      "id": "B608",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B608",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 1045
+        },
+        {
+          "station": "babezz",
+          "minute": 1049
+        },
+        {
+          "station": "harrach",
+          "minute": 1056
+        },
+        {
+          "station": "agha",
+          "minute": 1065
+        }
+      ]
+    },
+    {
+      "id": "B630",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B630",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 1135
+        },
+        {
+          "station": "babezz",
+          "minute": 1139
+        },
+        {
+          "station": "harrach",
+          "minute": 1146
+        },
+        {
+          "station": "agha",
+          "minute": 1155
+        }
+      ]
+    },
+    {
+      "id": "B632",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B632",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 1205
+        },
+        {
+          "station": "babezz",
+          "minute": 1209
+        },
+        {
+          "station": "harrach",
+          "minute": 1216
+        },
+        {
+          "station": "agha",
+          "minute": 1225
+        }
+      ]
+    },
+    {
+      "id": "B634",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B634",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 1275
+        },
+        {
+          "station": "babezz",
+          "minute": 1279
+        },
+        {
+          "station": "harrach",
+          "minute": 1286
+        },
+        {
+          "station": "agha",
+          "minute": 1295
+        }
+      ]
+    },
+    {
+      "id": "B636",
+      "source": "airport",
+      "mode": "rail",
+      "operator": "SNTF · B636",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "airport",
+          "minute": 1345
+        },
+        {
+          "station": "babezz",
+          "minute": 1349
+        },
+        {
+          "station": "harrach",
+          "minute": 1356
+        },
+        {
+          "station": "agha",
+          "minute": 1365
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 27",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 380
+        },
+        {
+          "station": "thenia",
+          "minute": 439
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "33",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 33",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 450
+        },
+        {
+          "station": "thenia",
+          "minute": 509
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 35",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 510
+        },
+        {
+          "station": "thenia",
+          "minute": 569
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 41",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 585
+        },
+        {
+          "station": "thenia",
+          "minute": 644
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 47",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 680
+        },
+        {
+          "station": "thenia",
+          "minute": 739
+        }
+      ]
+    },
+    {
+      "id": "51",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 51",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 755
+        },
+        {
+          "station": "thenia",
+          "minute": 817
+        }
+      ]
+    },
+    {
+      "id": "57",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 57",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 840
+        },
+        {
+          "station": "thenia",
+          "minute": 899
+        }
+      ]
+    },
+    {
+      "id": "61",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 61",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 905
+        },
+        {
+          "station": "thenia",
+          "minute": 967
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "67",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 67",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 965
+        },
+        {
+          "station": "thenia",
+          "minute": 1024
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 15",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 1005
+        },
+        {
+          "station": "thenia",
+          "minute": 1063
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "71",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 71",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 1025
+        },
+        {
+          "station": "thenia",
+          "minute": 1087
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "75",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 75",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 1085
+        },
+        {
+          "station": "thenia",
+          "minute": 1147
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "79",
+      "source": "alger",
+      "mode": "rail",
+      "operator": "SNTF · 79",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "alger",
+          "minute": 1140
+        },
+        {
+          "station": "thenia",
+          "minute": 1202
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "B193",
+      "source": "djelfa",
+      "mode": "rail",
+      "operator": "SNTF · B193",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "djelfa",
+          "minute": 399
+        },
+        {
+          "station": "laghouat",
+          "minute": 465
+        }
+      ]
+    },
+    {
+      "id": "B195",
+      "source": "djelfa",
+      "mode": "rail",
+      "operator": "SNTF · B195",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "djelfa",
+          "minute": 660
+        },
+        {
+          "station": "laghouat",
+          "minute": 713
+        }
+      ]
+    },
+    {
+      "id": "B197",
+      "source": "djelfa",
+      "mode": "rail",
+      "operator": "SNTF · B197",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "djelfa",
+          "minute": 870
+        },
+        {
+          "station": "laghouat",
+          "minute": 923
+        }
+      ]
+    },
+    {
+      "id": "B194",
+      "source": "djelfa",
+      "mode": "rail",
+      "operator": "SNTF · B194",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "laghouat",
+          "minute": 540
+        },
+        {
+          "station": "djelfa",
+          "minute": 603
+        }
+      ]
+    },
+    {
+      "id": "B196",
+      "source": "djelfa",
+      "mode": "rail",
+      "operator": "SNTF · B196",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "laghouat",
+          "minute": 765
+        },
+        {
+          "station": "djelfa",
+          "minute": 828
+        }
+      ]
+    },
+    {
+      "id": "B198",
+      "source": "djelfa",
+      "mode": "rail",
+      "operator": "SNTF · B198",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "laghouat",
+          "minute": 970
+        },
+        {
+          "station": "djelfa",
+          "minute": 1033
+        }
+      ]
+    },
+    {
+      "id": "1114/15",
+      "source": "tlemcen",
+      "mode": "rail",
+      "operator": "SNTF · 1114/15",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 770
+        },
+        {
+          "station": "tlemcen",
+          "minute": 912
+        }
+      ]
+    },
+    {
+      "id": "B206/07",
+      "source": "tlemcen",
+      "mode": "rail",
+      "operator": "SNTF · B206/07",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 950
+        },
+        {
+          "station": "tlemcen",
+          "minute": 1106
+        }
+      ]
+    },
+    {
+      "id": "B202/03",
+      "source": "tlemcen",
+      "mode": "rail",
+      "operator": "SNTF · B202/03",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tlemcen",
+          "minute": 350
+        },
+        {
+          "station": "oran",
+          "minute": 489
+        }
+      ]
+    },
+    {
+      "id": "1102",
+      "source": "tlemcen",
+      "mode": "rail",
+      "operator": "SNTF · 1102",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tlemcen",
+          "minute": 366
+        },
+        {
+          "station": "oran",
+          "minute": 504
+        }
+      ]
+    },
+    {
+      "id": "B208/09",
+      "source": "tlemcen",
+      "mode": "rail",
+      "operator": "SNTF · B208/09",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tlemcen",
+          "minute": 480
+        },
+        {
+          "station": "oran",
+          "minute": 624
+        }
+      ]
+    },
+    {
+      "id": "1104/05",
+      "source": "tlemcen",
+      "mode": "rail",
+      "operator": "SNTF · 1104/05",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tlemcen",
+          "minute": 600
+        },
+        {
+          "station": "oran",
+          "minute": 742
+        }
+      ]
+    },
+    {
+      "id": "1751",
+      "source": "arzew",
+      "mode": "rail",
+      "operator": "SNTF · 1751",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 300
+        },
+        {
+          "station": "arzew",
+          "minute": 348
+        }
+      ]
+    },
+    {
+      "id": "1757",
+      "source": "arzew",
+      "mode": "rail",
+      "operator": "SNTF · 1757",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "oran",
+          "minute": 1025
+        },
+        {
+          "station": "arzew",
+          "minute": 1073
+        }
+      ]
+    },
+    {
+      "id": "1750",
+      "source": "arzew",
+      "mode": "rail",
+      "operator": "SNTF · 1750",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "arzew",
+          "minute": 390
+        },
+        {
+          "station": "oran",
+          "minute": 439
+        }
+      ]
+    },
+    {
+      "id": "1756",
+      "source": "arzew",
+      "mode": "rail",
+      "operator": "SNTF · 1756",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "arzew",
+          "minute": 1110
+        },
+        {
+          "station": "oran",
+          "minute": 1158
+        }
+      ]
+    },
+    {
+      "id": "105",
+      "source": "tizi",
+      "mode": "rail",
+      "operator": "SNTF · 105",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 405
+        },
+        {
+          "station": "tizi",
+          "minute": 491
+        },
+        {
+          "station": "uni",
+          "minute": 500
+        },
+        {
+          "station": "oued",
+          "minute": 503
+        }
+      ]
+    },
+    {
+      "id": "119",
+      "source": "tizi",
+      "mode": "rail",
+      "operator": "SNTF · 119",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 984
+        },
+        {
+          "station": "tizi",
+          "minute": 1071
+        },
+        {
+          "station": "uni",
+          "minute": 1080
+        },
+        {
+          "station": "oued",
+          "minute": 1083
+        }
+      ]
+    },
+    {
+      "id": "121",
+      "source": "tizi",
+      "mode": "rail",
+      "operator": "SNTF · 121",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "agha",
+          "minute": 1055
+        },
+        {
+          "station": "tizi",
+          "minute": 1141
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "B114",
+      "source": "tiziBack",
+      "mode": "rail",
+      "operator": "SNTF · B114",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tizi",
+          "minute": 341
+        },
+        {
+          "station": "agha",
+          "minute": 430
+        }
+      ],
+      "excludeDates": [
+        "2027-01-01",
+        "2027-01-12"
+      ],
+      "note": "Mimo pátky a svátky; další svátky neověřeny."
+    },
+    {
+      "id": "104",
+      "source": "tiziBack",
+      "mode": "rail",
+      "operator": "SNTF · 104",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tizi",
+          "minute": 411
+        },
+        {
+          "station": "agha",
+          "minute": 500
+        }
+      ]
+    },
+    {
+      "id": "118",
+      "source": "tiziBack",
+      "mode": "rail",
+      "operator": "SNTF · 118",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "stops": [
+        {
+          "station": "tizi",
+          "minute": 991
+        },
+        {
+          "station": "agha",
+          "minute": 1078
+        }
+      ]
+    },
+    {
+      "id": "DZ-F1",
+      "source": "ferry",
+      "mode": "ferry",
+      "operator": "Corsica Linea",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [
+        "2027-01-01"
+      ],
+      "stops": [
+        {
+          "station": "bejaiaport",
+          "minute": 720
+        },
+        {
+          "station": "marseille",
+          "minute": 2160
+        }
+      ],
+      "note": "Jednorázový zveřejněný termín; ověř plavbu, příjezd a dostupnost u dopravce."
+    },
+    {
+      "id": "DZ-F2",
+      "source": "ferry",
+      "mode": "ferry",
+      "operator": "Corsica Linea",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [
+        "2027-01-06"
+      ],
+      "stops": [
+        {
+          "station": "algerport",
+          "minute": 600
+        },
+        {
+          "station": "marseille",
+          "minute": 2400
+        }
+      ],
+      "note": "Jednorázový zveřejněný termín; ověř plavbu, příjezd a dostupnost u dopravce."
+    },
+    {
+      "id": "DZ-F3",
+      "source": "ferry",
+      "mode": "ferry",
+      "operator": "Corsica Linea",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [
+        "2027-01-13"
+      ],
+      "stops": [
+        {
+          "station": "algerport",
+          "minute": 600
+        },
+        {
+          "station": "sete",
+          "minute": 1980
+        }
+      ],
+      "note": "Jednorázový zveřejněný termín; ověř plavbu, příjezd a dostupnost u dopravce."
+    },
+    {
+      "id": "DZ-F4",
+      "source": "ferry",
+      "mode": "ferry",
+      "operator": "Corsica Linea",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "dates": [
+        "2027-01-20"
+      ],
+      "stops": [
+        {
+          "station": "algerport",
+          "minute": 600
+        },
+        {
+          "station": "marseille",
+          "minute": 2400
+        }
+      ],
+      "note": "Jednorázový zveřejněný termín; ověř plavbu, příjezd a dostupnost u dopravce."
+    }
+  ]
+}
