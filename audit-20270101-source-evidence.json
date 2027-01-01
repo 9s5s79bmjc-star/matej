@@ -43,6 +43,20 @@
       "total": 27,
       "last": "2027-03-31",
       "note": "Přímo přepočítáno 26 nativních zdrojů a Bengaluru BMTC (76 675 uložených šablon). Každý lednový den kladný. Na 31.1. 244 010 aktivních šablon z toho Bengaluru 69 913, na 31.3. celkem 139 305 z toho Bengaluru 71 817; předchozí 67 488 bylo bez Bengaluru. Intervalové GTFS služby nerozvinuty, překryvy možné, nikoli počet GPS vozidel nebo celostátní pokrytí."
+    },
+    "chile-radar.html": {
+      "label": "FlixBus Chile – ověřený statický GTFS",
+      "source": "https://gtfs.gis.flix.tech/gtfs_generic_chile.zip",
+      "counts": {
+        "2027-01-01": 438,
+        "2027-01-31": 594,
+        "2027-02-28": 594,
+        "2027-03-31": 398
+      },
+      "audited": 5230,
+      "total": 5230,
+      "last": "2027-06-27",
+      "note": "Existující public-extra-gtfs/chile-flixbus.zip je totožný s aktuálním oficiálním zdrojem (SHA256 35be6c2bf22d3cb6fef608dd7f265d80d7dfb2b0c197f27fe33fd2d0ce22067c). 31 linek, 79 zastávek; kalendář od 27.12.2026 do 27.6.2027, všechny šablony mají alespoň dva časované body. Žádné duplicitní importy; odhad, ne GPS."
     }
   },
   "additional": {
