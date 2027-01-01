@@ -6,7 +6,7 @@ OUT=pathlib.Path("dublin-data")
 OUT.mkdir(exist_ok=True)
 today=dt.datetime.now(ZoneInfo("Europe/Dublin")).date()
 dates=[today+dt.timedelta(days=i) for i in range(-1,3)]
-feeds=[("TFI","https://www.transportforireland.ie/transitData/Data/GTFS_All.zip")]
+feeds=[("TFI","https://www.transportforireland.ie/transitData/Data/GTFS_All.zip"),("TFI-NI","https://www.transportforireland.ie/transitData/Data/GTFS_NI.zip")]
 def rows(z,n):
     if n not in z.namelist(): return
     with z.open(n) as f: yield from csv.DictReader(io.TextIOWrapper(f,encoding="utf-8-sig"))
@@ -118,7 +118,7 @@ for feed,url in feeds:
                 print(feed,"done",len(seq),flush=True)
     except Exception as e:
         errors.append(feed+": "+str(e));print(errors[-1],flush=True)
-if not success or not shards:raise SystemExit("No usable source")
+if set(success)!={name for name,_ in feeds} or not shards:raise SystemExit("Incomplete Irish island source set; retain the previous published snapshot")
 files=[]
 for (date,w),trips in shards.items():
     stations={};items=[];seen=set();geometries={}
@@ -136,7 +136,7 @@ for (date,w),trips in shards.items():
     with gzip.open(OUT/filename,"wt",encoding="utf-8",compresslevel=5) as f:
         json.dump({"stops":stations,"trips":items,"shapes":geometries},f,ensure_ascii=False,separators=(",",":"))
     files.append(filename)
-(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"calendar_sources":calendar_sources,"errors":errors,"counts":dict(counts),"files":files,"geometry_version":1,"coverage":"tfi_ireland"}),encoding="utf-8")
+(OUT/"index.json").write_text(json.dumps({"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"sources":success,"calendar_sources":calendar_sources,"errors":errors,"counts":dict(counts),"files":files,"geometry_version":1,"coverage":"tfi_ireland_ni"}),encoding="utf-8")
 for pattern in ("????-??-??-?.json","????-??-??-?.json.gz"):
     for p in OUT.glob(pattern):
         if p.name not in files:p.unlink()

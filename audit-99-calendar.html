@@ -8,7 +8,7 @@ function badge(p,status){const b=el(p,'span',labels[status]);b.className='badge 
 
 const calendarPaths=new Set(['polsko-ukrajina-data/manifest.json','slovensko-data/manifest.json','nemecko-recko-data/manifest.json','rumunsko-data/manifest.json','turecko-svycarsko-data/manifest.json','regiojet-flixbus-cz-data/manifest.json','japonsko-data/manifest.json','australie/data/manifest.json','novy-zeland/data/manifest.json','milan-data/manifest.json','milan-data/nap-manifest.json','rim-data/manifest.json','italie-data/index.json','spain-data/index.json','pobalti-data/manifest.json']);
 for(const p of ['cz-radar-data/calendar-index.json','slovinsko-data/calendar-index.json','chorvatsko-data/calendar-index.json','toledo-data/calendar.json','andorra-data/index.json','nove-radary/coverage.json','nove-radary/legacy-coverage.json'])calendarPaths.add(p);
-for(const p of ['regiojet-bus/calendar.json','regiojet-rail/calendar.json','coach-world-radar/data/meta.json','viden-data/calendar-index.json','kanada-radar/data/static-gtfs.json'])calendarPaths.add(p);
+for(const p of ['regiojet-bus/calendar.json','regiojet-rail/calendar.json','coach-world-radar/data/meta.json','viden-data/calendar-index.json','kanada-radar/data/static-gtfs.json','dublin-data/index.json','london-data/index.json'])calendarPaths.add(p);
 const dates=['2027-01-01','2027-01-31','2027-02-28','2027-03-31'];
 const iso=v=>typeof v==='string'&&/^\d{8}$/.test(v)?v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6):typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
 const manifests=new Map();
@@ -79,6 +79,7 @@ async function refreshCalendars(r){
   }
   const records=[...r.projects.flatMap(p=>p.records),...r.additionalPages];
   await Promise.all(records.map(async record=>{
+    if(record.path==='irsko-radar.html'&&!record.evidence.some(e=>e.path==='dublin-data/index.json'))record.evidence.push({label:'Irsko – vložená vlastní mapa TFI',path:'dublin-data/index.json',total:1,audited:0,counts:{},note:'Kalendář vložené vlastní mapy, nikoli všech externích vrstev.'});
     record.evidence=await Promise.all(record.evidence.map(async e=>{
       if(!calendarPaths.has(e.path))return e;
       const m=await readManifest(e.path);const updated=calendarEvidence(m,e,record);
