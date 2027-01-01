@@ -129,6 +129,8 @@ for f in feeds:
         f['alternates']=list(dict.fromkeys([f['url']]+f['alternates']));f['url']='https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip';f['overview']=True
 # Known current publisher URLs, checked against Transitland's active feed directory.
 SOURCE_REPAIRS={
+    'mdb-3178':'https://www.cecilcountymd.gov/DocumentCenter/View/5246/Cecil-County-MD---GTFS',
+    'ntd-40055':'https://www.bristoltn.org/DocumentCenter/View/10245/btt-bristol-tn-us',
     'mdb-340':'https://gopasco.rideralerts.com/InfoPoint/gtfs-zip.ashx',
     'mdb-3434':'https://maxtransit.org/wp-content/uploads/2026/11/Nov-2026.zip',
     'ntd-90217':'https://s3.amazonaws.com/etatransit.gtfs/mantecatransit.etaspot.net/gtfs.zip',
@@ -333,13 +335,20 @@ def alaska_published_winter(f):
     return blob,dict(f,url=schedule,source_type='official published timetable fallback',schema=3,bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)],stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
 
 def task(f):
-    errors=[]
+    errors=[];stale=None
     for url in list(dict.fromkeys([f['url']]+f['alternates'])):
-        try:return f,convert(dict(f,url=url)),None
+        try:
+            candidate=convert(dict(f,url=url))
+            if candidate[1].get('active_through','')<today.isoformat():
+                errors.append('calendar ended '+candidate[1].get('active_through',''))
+                if stale is None or candidate[1].get('active_through','')>stale[1].get('active_through',''):stale=candidate
+                continue
+            return f,candidate,None
         except Exception as e:errors.append(str(e));print(f['id'],str(e)[:120],flush=True)
     if f['id']=='us-alaska-rail':
         try:return f,alaska_published_winter(f),None
         except Exception as e:errors.append(str(e))
+    if stale is not None:return f,stale,None
     return f,None,' / '.join(errors)[:180]
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
