@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-31T15:12:48.433031+00:00",
+  "checked": "2027-01-01T03:22:38.209064+00:00",
   "sources": [
     {
       "key": "atm",
@@ -10,7 +10,7 @@
         "https://dati.comune.milano.it/gtfs.zip",
         "https://dati.comune.milano.it/dataset/ae3f3db9-de61-45b7-94e7-9395c0e3ef53/resource/6251f156-4c74-4a0b-904e-01bcb701a686/download/gtfs.zip"
       ],
-      "trip_templates": 178336,
+      "trip_templates": 169277,
       "last_service": "20270203",
       "endpoint_counts": {
         "20270101": 14857,
@@ -103,7 +103,7 @@
         "https://usbshare.agenziatpl.it/index.php/s/t8jDLJrcEHxSnJQ/download",
         "https://usbshare.agenziatpl.it/index.php/s/7PrFyAHRrqnxKFj/download/2024-02-14_PMT.zip"
       ],
-      "trip_templates": 12799,
+      "trip_templates": 11681,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 0,
@@ -157,7 +157,7 @@
         "https://proxy.busone.app/flixbus/gtfs.zip",
         "https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"
       ],
-      "trip_templates": 1808,
+      "trip_templates": 1788,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 247,
@@ -174,7 +174,7 @@
       "urls": [
         "https://proxy.busone.app/arriva/gtfs.zip"
       ],
-      "trip_templates": 2345,
+      "trip_templates": 2343,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 0,
@@ -242,11 +242,11 @@
       "urls": [
         "https://proxy.busone.app/piemonte/gtfs.zip"
       ],
-      "trip_templates": 4585,
+      "trip_templates": 4596,
       "last_service": "20270331",
       "endpoint_counts": {
-        "20270101": 340,
-        "20270131": 382,
+        "20270101": 580,
+        "20270131": 431,
         "20270228": 382,
         "20270331": 406
       }
@@ -313,7 +313,7 @@
         "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81653/81653.20261222.182039.715042.zip",
         "https://transport-data-gouv-fr-resource-history-prod.cellar-c2.services.clever-cloud.com/81653/81653.20261220.181121.492090.zip"
       ],
-      "trip_templates": 114,
+      "trip_templates": 118,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 0,
@@ -331,7 +331,7 @@
         "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink",
         "https://data.opentransportdata.swiss/dataset/10155d9d-5625-43a4-988c-88a69b3874ac/resource/2804b0d3-76d4-4533-bee9-5d8259c5cafd/download/gtfs_fp2027_20261219.zip"
       ],
-      "trip_templates": 93753,
+      "trip_templates": 93737,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 6992,
@@ -427,7 +427,6 @@
     }
   ],
   "dates": [
-    "20261230",
     "20261231",
     "20270101",
     "20270102",
