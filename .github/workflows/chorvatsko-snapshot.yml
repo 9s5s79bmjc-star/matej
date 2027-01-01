@@ -18,6 +18,8 @@ jobs:
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - run: python3 -m pip install shapely
       - run: python3 scripts/chorvatsko_snapshot.py
       - run: |
@@ -28,7 +30,7 @@ jobs:
           git commit -m "Update Croatia timetable snapshots"
           published=0
           for attempt in 1 2 3 4 5 6; do
-            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
+            if git pull --rebase -X theirs --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
               published=1
               break
             fi
