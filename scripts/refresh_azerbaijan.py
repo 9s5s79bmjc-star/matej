@@ -26,7 +26,51 @@ COORDS.update({
     "Novkhani": [40.55623, 49.77803],
     "Bilajari": [40.43596, 49.80602],
 })
-META = {"id":"ady-suburban","name":"ADY – příměstské vlaky Baku / Sumgayit / Khirdalan","info":"https://rail.day.az/en/route/baku-sumqayit","license":"Jednotlivé zveřejněné časy ADY (Day.Az); souřadnice © OpenStreetMap contributors, ODbL 1.0; upravené.","status":"ok","published":"2026-12-29","from":"2026-12-29","to":"2026-12-29","trips":116,"today":116,"march31":0,"file":"ady-suburban.json","format":"json","snapshot":True,"note":"Druhý zdroj: https://rail.day.az/en/route/baku-xirdalan. Jen potvrzený den, bez domýšlení dalších dat.","detailNote":"Jen zveřejněné koncové časy. Mezilehlé časy nejsou doložené; poloha je přímkový odhad, nikoli GPS."}
+META = {"id":"ady-suburban","name":"ADY – příměstské vlaky Baku / Sumgayit / Khirdalan","info":"https://rail.day.az/en/route/baku-sumqayit","license":"Jednotlivé zveřejněné časy ADY (Day.Az); souřadnice © OpenStreetMap contributors, ODbL 1.0; upravené.","status":"ok","published":"2026-12-29","from":"2026-12-29","to":"2026-12-29","trips":116,"today":116,"march31":0,"file":"ady-suburban.json","format":"json","snapshot":True,"note":"Druhý zdroj: https://rail.day.az/en/route/baku-xirdalan. Jen potvrzený den. Obnovení Xırdalan–Sumqayıt od 28.12.2026 ověřeno v oznámení ADY a zveřejněných tabulkách; historická výluková hláška v Day.Az je u přesně shodných řádků překonaná.","detailNote":"Jen zveřejněné koncové časy. Mezilehlé časy nejsou doložené; poloha je přímkový odhad, nikoli GPS."}
+# Timetable effective 28 Dec 2026: operator announcement and the operator tables republished by Sumqayit24.
+# https://apa.az/infrastruktur/xirdalan-sumqayit-xetti-uzre-qatarlarin-hereketi-berpa-olunur-reyslerin-sayi-47-faiz-artirilir-foto-1025973
+# https://sumqayit24.az/butun-xeberler/baki-xirdalan-sumqayit-baki-qatarinin-hereket-cedveli-aciqlanib
+# The Day.Az page still contains a stale closure banner. Only accept matching reopened table rows.
+REOPENED_ROWS = {
+    ('Baku', 'Sumgayit', 22200, 24900, '6001'),
+    ('Baku', 'Sumgayit', 25200, 27900, '6005'),
+    ('Baku', 'Sumgayit', 25800, 28500, '6003'),
+    ('Baku', 'Sumgayit', 26400, 29100, '6007'),
+    ('Baku', 'Sumgayit', 30300, 33000, '6007'),
+    ('Baku', 'Sumgayit', 32100, 34800, '6009'),
+    ('Baku', 'Sumgayit', 33600, 36300, '6015'),
+    ('Baku', 'Sumgayit', 35100, 37800, '6017'),
+    ('Baku', 'Sumgayit', 57600, 60960, '6089'),
+    ('Baku', 'Sumgayit', 60000, 62700, '6011'),
+    ('Baku', 'Sumgayit', 61200, 63900, '6029'),
+    ('Baku', 'Sumgayit', 66300, 69660, '6091'),
+    ('Baku', 'Sumgayit', 66600, 69300, '6015'),
+    ('Baku', 'Sumgayit', 66900, 70260, '6093'),
+    ('Baku', 'Sumgayit', 70200, 72900, '6037'),
+    ('Baku', 'Sumgayit', 72600, 75300, '6019'),
+    ('Baku', 'Sumgayit', 73200, 75900, '6039'),
+    ('Baku', 'Sumgayit', 74100, 76800, '6021'),
+    ('Baku', 'Sumgayit', 75300, 78000, '6041'),
+    ('Khirdalan', 'Sumgayit', 24600, 25680, '6001'),
+    ('Khirdalan', 'Sumgayit', 25200, 26280, '6003'),
+    ('Sumgayit', 'Baku', 24600, 27300, '6004'),
+    ('Sumgayit', 'Baku', 24900, 27600, '6004'),
+    ('Sumgayit', 'Baku', 27000, 29700, '6006'),
+    ('Sumgayit', 'Baku', 27000, 30360, '6092'),
+    ('Sumgayit', 'Baku', 30900, 34260, '6094'),
+    ('Sumgayit', 'Baku', 33300, 36000, '6010'),
+    ('Sumgayit', 'Baku', 36120, 38820, '6012'),
+    ('Sumgayit', 'Baku', 59220, 61920, '6022'),
+    ('Sumgayit', 'Baku', 61380, 64080, '6026'),
+    ('Sumgayit', 'Baku', 63180, 65880, '6012'),
+    ('Sumgayit', 'Baku', 64680, 67380, '6030'),
+    ('Sumgayit', 'Baku', 67920, 70620, '6034'),
+    ('Sumgayit', 'Baku', 70020, 72720, '6038'),
+    ('Sumgayit', 'Baku', 70320, 73020, '6018'),
+    ('Sumgayit', 'Baku', 73020, 75720, '6040'),
+    ('Sumgayit', 'Khirdalan', 22800, 23880, '6002'),
+    ('Sumgayit', 'Khirdalan', 23400, 24480, '6002'),
+}
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "nove-radary" / "az" / "ady-suburban.json"
 LEGACY = ROOT / "nove-radary" / "legacy-coverage.json"
@@ -113,7 +157,7 @@ def parse_page(html, day):
             a += 86400
         if not dur or not number or a-d != int(dur[1])*60 or a <= d:
             raise ValueError(f"Inconsistent published train: {value!r}")
-        if suspended and 'Sumgayit' in (f,t):
+        if suspended and 'Sumgayit' in (f,t) and (f,t,d,a,number[1]) not in REOPENED_ROWS:
             skipped.append(number[1]+': contradictory service-suspension notice');continue
         if f != t and a-d < 120:
             skipped.append(number[1]+': implausible interstation travel time');continue
