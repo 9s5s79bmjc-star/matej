@@ -765,5 +765,89 @@
         -58.25
       ]
     ]
+  },
+  "id": {
+    "title": "Indonésie – dopravní radar",
+    "center": [
+      -2.8,
+      118
+    ],
+    "zoom": 5,
+    "zone": "Asia/Jakarta",
+    "sources": [
+      [
+        "transjakarta",
+        "PT Transportasi Jakarta – Transjakarta BRT a autobusy",
+        "https://gtfs.transjakarta.co.id/files/file_gtfs.zip",
+        "https://ppid.transjakarta.co.id/informasi/berkala",
+        "CC BY 4.0 – PT Transportasi Jakarta, upravená data"
+      ],
+      [
+        "lrtjabodebek",
+        "LRT Jabodebek – ModaHub / PetakPeta (neoficiální GTFS)",
+        "https://modahub.petakpeta.com/gtfs/lrt-jabodebek.zip",
+        "https://modahub.petakpeta.com/",
+        "Veřejný zdroj; licence neuvedena"
+      ],
+      [
+        "lrtjakarta",
+        "LRT Jakarta – ModaHub / PetakPeta (neoficiální GTFS)",
+        "https://modahub.petakpeta.com/gtfs/lrt-jakarta.zip",
+        "https://modahub.petakpeta.com/",
+        "Veřejný zdroj; licence neuvedena"
+      ],
+      [
+        "mrtjakarta",
+        "MRT Jakarta – ModaHub / PetakPeta (neoficiální GTFS)",
+        "https://modahub.petakpeta.com/gtfs/mrt-jakarta.zip",
+        "https://modahub.petakpeta.com/",
+        "Veřejný zdroj; licence neuvedena"
+      ],
+      [
+        "lrtpalembang",
+        "LRT Palembang – ModaHub / PetakPeta (neoficiální GTFS)",
+        "https://modahub.petakpeta.com/gtfs/lrt-palembang.zip",
+        "https://modahub.petakpeta.com/",
+        "Veřejný zdroj; licence neuvedena"
+      ],
+      [
+        "krl",
+        "KRL Commuter – Open KRL (neoficiální GTFS)",
+        "https://github.com/open-krl/pipeline/releases/latest/download/krl_gtfs_v1.zip",
+        "https://github.com/open-krl/pipeline",
+        "Podmínky vydavatele"
+      ]
+    ],
+    "note": "Šest napojených zdrojů GTFS, z nich pět má katalogové kalendáře zasahující do roku 2027, čeká se na výsledek prvního importu. KRL: poslední dohledaný kalendář končil 31.12.2026. Dílčí ruční výřez 125 doložených spojů KAI, Whoosh, autobusů a lodí PELNI i Bali/Lombok od 31.12.2026 do 27.1.2027, nevytváří pravidelné opakování. Živé GPS a úplné národní pokrytí nejsou potvrzeny. Cíl ověřovat kalendáře do 31.3.2027.",
+    "refs": [
+      [
+        "KAI – rezervace vlaků",
+        "https://booking.kai.id/"
+      ],
+      [
+        "KCIC Whoosh – rezervace",
+        "https://ticket.kcic.co.id/"
+      ],
+      [
+        "PELNI – rezervace lodí",
+        "https://pelni.co.id/reservasi-tiket"
+      ],
+      [
+        "ASDP Ferizy – rezervace trajektů",
+        "https://ferizy.com/"
+      ],
+      [
+        "DAMRI – jízdenky",
+        "https://damri.co.id/"
+      ],
+      [
+        "redBus – nabídka autobusů",
+        "https://www.redbus.id/"
+      ],
+      [
+        "Ministerstvo dopravy – jízdenky",
+        "https://nusantara.kemenhub.go.id/v2/layanan/tiket"
+      ]
+    ]
   }
 }
