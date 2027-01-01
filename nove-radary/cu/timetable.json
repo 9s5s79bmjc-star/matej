@@ -190,6 +190,21 @@
       "Baracoa",
       20.348,
       -74.497
+    ],
+    "santacruz": [
+      "Santa Cruz del Sur · město (orientační)",
+      20.71549,
+      -77.99551
+    ],
+    "sanjose": [
+      "San José de las Lajas · město (orientační)",
+      22.96121,
+      -82.15151
+    ],
+    "moa": [
+      "Moa · město (orientační)",
+      20.6578,
+      -74.9508
     ]
   },
   "links": {
@@ -222,7 +237,12 @@
     "ferryBreak": "https://www.14ymedio.com/cuba/ferry-isla-juventud-vuelve-averiarse_1_1132462.html",
     "santiago": "https://www.directoriocubano.info/santiago-de-cuba/transporte-santiago-cuba-prioridad-hospitales/",
     "railJan": "https://telemetr.me/content/EmpresaViajero",
-    "railJanOfficial": "https://t.me/EmpresaViajero"
+    "railJanOfficial": "https://t.me/EmpresaViajero",
+    "camagueyRail": "https://www.directoriocubano.info/servicios/tren-camaguey-santa-cruz-sur-horarios-precio/",
+    "camagueyCurrent": "https://guiacubana.com/guias/guia-camaguey.html",
+    "officialBooking": "https://www.granma.cu/cuba/2026-08-10/informan-sobre-adecuaciones-en-las-reservas-de-capacidades-para-los-servicios-de-transportacion-nacional-de-pasajeros-10-08-2026-15-08-12",
+    "cubaSales": "https://telemetr.me/content/EmpresaViajero",
+    "santiagoManzanillo": "https://www.granma.cu/cuba/2026-12-11/restablecidos-dos-trenes-con-salida-desde-santiago-de-cuba"
   },
   "trips": [
     {
@@ -1281,6 +1301,56 @@
       "estimatedAfterDeparture": true,
       "night": true,
       "note": "Odjezd zveřejněn Viajero 29. 12. 2026 pro první polovinu ledna. Veškeré další časy a pohyb jsou odhady podle staršího rozpisu Seat61, aktualizované příjezdy nejsou zveřejněny. Jízda ani volná místa nejsou potvrzeny."
+    },
+    {
+      "id": "R03",
+      "source": "camagueyRail",
+      "mode": "rail",
+      "operator": "Ferrocarriles Centro Este",
+      "days": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "validTo": "2027-01-31",
+      "stops": [
+        {
+          "station": "camaguey",
+          "minute": 245
+        },
+        {
+          "station": "santacruz",
+          "minute": 695
+        }
+      ],
+      "price": "až 718 CUP (oznámeno 26. 9. 2026)",
+      "note": "Pravidelný rozpis zveřejněný 26. 9. 2026, tedy i pro pátek 1. 1. pouze jako orientační předpoklad. Sváteční provoz a palivo nebyly potvrzeny. Jde o časový odhad, ne skutečnou polohu nebo volná místa."
+    },
+    {
+      "id": "R04",
+      "source": "camagueyRail",
+      "mode": "rail",
+      "operator": "Ferrocarriles Centro Este",
+      "days": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "validTo": "2027-01-31",
+      "stops": [
+        {
+          "station": "santacruz",
+          "minute": 830
+        },
+        {
+          "station": "camaguey",
+          "minute": 1140
+        }
+      ],
+      "price": "až 718 CUP (oznámeno 26. 9. 2026)",
+      "note": "Pravidelný rozpis zveřejněný 26. 9. 2026, tedy i pro pátek 1. 1. pouze jako orientační předpoklad. Sváteční provoz a palivo nebyly potvrzeny. Jde o časový odhad, ne skutečnou polohu nebo volná místa."
     }
   ],
   "refs": [
@@ -1380,11 +1450,10 @@
         "gerona"
       ],
       "title": "Lodní spojení Isla de la Juventud",
-      "note": "Trajekt Perseverancia měl poruchu v říjnu 2026; náhradní katamarán V2V Empress a jednotlivé termíny oznamované dle provozu. Jízdní řád pro leden 2027 nebyl potvrzen. Rezervace přes agentury Viajero.",
+      "note": "Viajero 29.12. oznámil v lednu catamarán V2V v pondělí, trajekt Perseverancia ve středu a sobotu. Ohlášené rezervace 6. a 9. 1.; přesné hodiny plavby a volná místa neověřeny.",
       "sources": [
-        "ferry",
-        "ferryBreak",
-        "booking"
+        "cubaSales",
+        "officialBooking"
       ]
     },
     {
@@ -1438,6 +1507,651 @@
         "santiago",
         "booking"
       ]
+    },
+    {
+      "stations": [
+        "camaguey",
+        "santacruz"
+      ],
+      "title": "Regionální vlak Camagüey – Santa Cruz del Sur",
+      "note": "Pravidelný rozpis 4:05–11:35 a 13:50–19:00 v pondělí, středu, pátek a neděli; časy předpokládané i dnes, sváteční provoz nepotvrzen. Jízdenka až 718 CUP dle zářijového oznámení.",
+      "sources": [
+        "camagueyRail",
+        "camagueyCurrent"
+      ]
+    },
+    {
+      "stations": [
+        "santiago",
+        "manzanillo"
+      ],
+      "title": "Obnovený vlak Santiago – Manzanillo",
+      "note": "Ferrocarriles de Oriente oznámily první cestu 12. 12. 2026, odjezd 5:10, zpět 14:00, 800 CUP. Opakování v lednu není potvrzeno.",
+      "sources": [
+        "santiagoManzanillo"
+      ]
+    }
+  ],
+  "reservations": [
+    {
+      "date": "2027-01-01",
+      "from": "havana",
+      "to": "matanzas",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "matanzas",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "havana",
+      "to": "cienfuegos",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "havana",
+      "to": "spiritus",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "spiritus",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "havana",
+      "to": "ciego",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "camaguey",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "havana",
+      "to": "tunas",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "holguin",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "bayamo",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "havana",
+      "to": "santiago",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "santiago",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "havana",
+      "to": "guantanamo",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "guantanamo",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "sanjose",
+      "to": "santiago",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "spiritus",
+      "to": "santiago",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-01",
+      "from": "guantanamo",
+      "to": "santaclara",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "havana",
+      "to": "pinar",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "pinar",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "havana",
+      "to": "santaclara",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "santaclara",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "havana",
+      "to": "camaguey",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "havana",
+      "to": "holguin",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "moa",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "havana",
+      "to": "bayamo",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "santiago",
+      "to": "spiritus",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-03",
+      "from": "cienfuegos",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-03",
+      "from": "ciego",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-03",
+      "from": "tunas",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-03",
+      "from": "havana",
+      "to": "santiago",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-03",
+      "from": "havana",
+      "to": "guantanamo",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "havana",
+      "to": "matanzas",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "matanzas",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "havana",
+      "to": "cienfuegos",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "havana",
+      "to": "spiritus",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "spiritus",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "havana",
+      "to": "ciego",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "camaguey",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "havana",
+      "to": "tunas",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "holguin",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "bayamo",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "santiago",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "guantanamo",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "santiago",
+      "to": "artemisa",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "havana",
+      "to": "pinar",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "pinar",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "havana",
+      "to": "santaclara",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "santaclara",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "cienfuegos",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "ciego",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "havana",
+      "to": "camaguey",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "tunas",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "havana",
+      "to": "holguin",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "havana",
+      "to": "bayamo",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "manzanillo",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "artemisa",
+      "to": "santiago",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "matanzas",
+      "to": "santiago",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-05",
+      "from": "baracoa",
+      "to": "havana",
+      "mode": "bus",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Trasa v oznámení prodeje Empresa Viajero. Odjezdový čas nebyl zveřejněn; nejde o potvrzení volného místa."
+    },
+    {
+      "date": "2027-01-02",
+      "from": "guantanamo",
+      "to": "havrail",
+      "mode": "rail",
+      "source": "railJan",
+      "minute": 700,
+      "status": "announced",
+      "note": "Prodej konkrétního termínu oznámen Viajero; dostupnost neověřena."
+    },
+    {
+      "date": "2027-01-04",
+      "from": "havrail",
+      "to": "guantanamo",
+      "mode": "rail",
+      "source": "railJan",
+      "minute": 1140,
+      "status": "announced",
+      "note": "Prodej konkrétního termínu oznámen Viajero; dostupnost neověřena."
+    },
+    {
+      "date": "2027-01-07",
+      "from": "manzanillo",
+      "to": "havrail",
+      "mode": "rail",
+      "source": "railJan",
+      "minute": 845,
+      "status": "planned",
+      "note": "Ohlášený odjezd Viajero; prodej obvykle tři dny před cestou, pouze v agentuře. Dostupnost neověřena."
+    },
+    {
+      "date": "2027-01-07",
+      "from": "santiago",
+      "to": "havrail",
+      "mode": "rail",
+      "source": "railJan",
+      "minute": 670,
+      "status": "planned",
+      "note": "Ohlášený odjezd Viajero; prodej obvykle tři dny před cestou, pouze v agentuře. Dostupnost neověřena."
+    },
+    {
+      "date": "2027-01-09",
+      "from": "havrail",
+      "to": "santiago",
+      "mode": "rail",
+      "source": "railJan",
+      "minute": 1160,
+      "status": "planned",
+      "note": "Ohlášený odjezd Viajero; prodej obvykle tři dny před cestou, pouze v agentuře. Dostupnost neověřena."
+    },
+    {
+      "date": "2027-01-10",
+      "from": "havrail",
+      "to": "manzanillo",
+      "mode": "rail",
+      "source": "railJan",
+      "minute": 620,
+      "status": "planned",
+      "note": "Ohlášený odjezd Viajero; prodej obvykle tři dny před cestou, pouze v agentuře. Dostupnost neověřena."
+    },
+    {
+      "date": "2027-01-11",
+      "from": "havrail",
+      "to": "holguin",
+      "mode": "rail",
+      "source": "railJan",
+      "minute": 1155,
+      "status": "planned",
+      "note": "Ohlášený odjezd Viajero; prodej obvykle tři dny před cestou, pouze v agentuře. Dostupnost neověřena."
+    },
+    {
+      "date": "2027-01-13",
+      "from": "holguin",
+      "to": "havrail",
+      "mode": "rail",
+      "source": "railJan",
+      "minute": 925,
+      "status": "planned",
+      "note": "Ohlášený odjezd Viajero; prodej obvykle tři dny před cestou, pouze v agentuře. Dostupnost neověřena."
+    },
+    {
+      "date": "2027-01-06",
+      "from": "gerona",
+      "to": "batabano",
+      "mode": "ferry",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Perseverancia, oznámený termín prodeje; čas plavby a volná místa nepotvrzeny."
+    },
+    {
+      "date": "2027-01-09",
+      "from": "gerona",
+      "to": "batabano",
+      "mode": "ferry",
+      "source": "cubaSales",
+      "status": "announced",
+      "note": "Perseverancia, oznámený termín prodeje; čas plavby a volná místa nepotvrzeny."
     }
   ]
 }
