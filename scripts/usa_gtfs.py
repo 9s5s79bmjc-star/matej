@@ -38,7 +38,7 @@ def mode(t):
     if n==0 or 900<=n<1000:return 'tram'
     if n==1 or 400<=n<500:return 'metro'
     if n in (5,6,7) or 1300<=n<1500:return 'cable'
-    if n==2 or 100<=n<200 or 300<=n<400:return 'rail'
+    if n in (2,12) or 100<=n<200 or 300<=n<400:return 'rail'  # GTFS 12: monorail
     if n==4 or 1000<=n<1100 or 1200<=n<1300:return 'ferry'
     if n==11 or n==800:return 'trolley'
     if n==3 or 200<=n<300 or 700<=n<800:return 'bus'
