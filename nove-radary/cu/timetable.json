@@ -265,7 +265,10 @@
     "moronCurrent": "https://www.directoriocubano.info/servicios/tren-moron-camaguey-pasaje-1500-pesos/",
     "tunasSuspended": "https://www.directoriocubano.info/las-tunas/trenes-locales-las-tunas-suspension-combustible/",
     "tourSchedule": "https://holiadventure.com/es/tour/522oA/paseo-en-tren-por-el-valle-de-los-ingenios",
-    "hersheySuspended": "https://guiacubana.com/guias/guia-mayabeque.html"
+    "hersheySuspended": "https://guiacubana.com/guias/guia-mayabeque.html",
+    "ferrySaleDates": "https://telemetr.io/es/channels/2686442785-empresaviajero",
+    "havanaFerryStatus": "https://havanasights.com/es/guide/barrios-para-explorar/regla/",
+    "ferryRotation": "https://telemetr.me/content/EmpresaViajero"
   },
   "trips": [
     {
@@ -1532,9 +1535,10 @@
         "gerona"
       ],
       "title": "Lodní spojení Isla de la Juventud",
-      "note": "Viajero 29.12. oznámil v lednu catamarán V2V v pondělí, trajekt Perseverancia ve středu a sobotu. Ohlášené rezervace 6. a 9. 1.; přesné hodiny plavby a volná místa neověřeny.",
+      "note": "Oznámení Viajero z 29.12. podle naviera Viamar: katamarán V2V vždy v pondělí 4., 11., 18., 25. 1.; trajekt Perseverancia ve středu a sobotu 2., 6., 9., 13., 16., 20., 23., 27., 30. 1. (zpáteční okruhy Gerona–Batabanó–Gerona). Prodej výslovně oznámen pro 2., 4., 6. a 9. 1. V časech odbavení nehledej hodinu vyplutí; ta není oznámena. Všechny plavby závisí na podmínkách a palivu, bez polohové tečky.",
       "sources": [
-        "cubaSales",
+        "ferryRotation",
+        "ferrySaleDates",
         "officialBooking"
       ]
     },
@@ -1545,8 +1549,9 @@
         "casablanca"
       ],
       "title": "Přívozy v zálivu Havana",
-      "note": "Přívozy do Regla a Casablanca podle turistického portálu. Aktuální časy a frekvence nejsou potvrzeny.",
+      "note": "Podle přehledu aktualizovaného v prosinci 2026 byl přívoz Muelle de Luz do Regla a Casablanca přerušen 4. 11. do odvolání. Aktuální obnovení ani jízdní řád se nepodařilo potvrdit; bez pohyblivých teček.",
       "sources": [
+        "havanaFerryStatus",
         "havana"
       ]
     },
@@ -2244,22 +2249,238 @@
       "note": "Ohlášený odjezd Viajero; prodej obvykle tři dny před cestou, pouze v agentuře. Dostupnost neověřena."
     },
     {
-      "date": "2027-01-06",
+      "date": "2027-01-02",
+      "mode": "ferry",
       "from": "gerona",
       "to": "batabano",
-      "mode": "ferry",
-      "source": "cubaSales",
+      "source": "ferrySaleDates",
       "status": "announced",
-      "note": "Perseverancia, oznámený termín prodeje; čas plavby a volná místa nepotvrzeny."
+      "note": "Trajekt Perseverancia – prodej na tento den ohlášen Viajero. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-02",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferrySaleDates",
+      "status": "announced",
+      "note": "Trajekt Perseverancia – prodej na tento den ohlášen Viajero. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-04",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferrySaleDates",
+      "status": "announced",
+      "note": "Katamarán V2V – prodej na tento den ohlášen Viajero. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-04",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferrySaleDates",
+      "status": "announced",
+      "note": "Katamarán V2V – prodej na tento den ohlášen Viajero. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-06",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferrySaleDates",
+      "status": "announced",
+      "note": "Trajekt Perseverancia – prodej na tento den ohlášen Viajero. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-06",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferrySaleDates",
+      "status": "announced",
+      "note": "Trajekt Perseverancia – prodej na tento den ohlášen Viajero. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
     },
     {
       "date": "2027-01-09",
+      "mode": "ferry",
       "from": "gerona",
       "to": "batabano",
-      "mode": "ferry",
-      "source": "cubaSales",
+      "source": "ferrySaleDates",
       "status": "announced",
-      "note": "Perseverancia, oznámený termín prodeje; čas plavby a volná místa nepotvrzeny."
+      "note": "Trajekt Perseverancia – prodej na tento den ohlášen Viajero. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-09",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferrySaleDates",
+      "status": "announced",
+      "note": "Trajekt Perseverancia – prodej na tento den ohlášen Viajero. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-11",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Katamarán V2V – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-11",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Katamarán V2V – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-13",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-13",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-16",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-16",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-18",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Katamarán V2V – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-18",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Katamarán V2V – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-20",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-20",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-23",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-23",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-25",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Katamarán V2V – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-25",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Katamarán V2V – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-27",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-27",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-30",
+      "mode": "ferry",
+      "from": "gerona",
+      "to": "batabano",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
+    },
+    {
+      "date": "2027-01-30",
+      "mode": "ferry",
+      "from": "batabano",
+      "to": "gerona",
+      "source": "ferryRotation",
+      "status": "rotation",
+      "note": "Trajekt Perseverancia – termín podle zveřejněné lednové rotace Viamar, prodej tohoto termínu zatím nepotvrzen. Přesný čas vyplutí a dostupnost míst neověřeny; nejde o polohu lodi."
     }
   ]
 }
