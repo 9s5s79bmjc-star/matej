@@ -12,7 +12,7 @@
     await new Promise(resolve => {
       const script = document.createElement('script');
       const finish = () => {clearTimeout(timer);script.onload = script.onerror = null;resolve();};
-      const timer = setTimeout(() => {script.remove();finish();},4000);
+      const timer = setTimeout(() => {script.remove();finish();},12000);
       script.src = url + '.js';
       script.onload = finish;
       script.onerror = finish;
