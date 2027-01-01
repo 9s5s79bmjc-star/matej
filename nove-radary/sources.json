@@ -816,9 +816,16 @@
         "https://github.com/open-krl/pipeline/releases/latest/download/krl_gtfs_v1.zip",
         "https://github.com/open-krl/pipeline",
         "Podmínky vydavatele"
+      ],
+      [
+        "transjakarta-archive",
+        "Transjakarta – archiv MobilityData (27.7.2026)",
+        "https://files.mobilitydatabase.org/mdb-1909/mdb-1909-202607280154/mdb-1909-202607280154.zip",
+        "https://mobilitydatabase.org/feeds/gtfs/mdb-1909",
+        "CC BY 4.0 – PT Transportasi Jakarta, archivovaný a upravený soubor; jen platné jízdy"
       ]
     ],
-    "note": "Šest napojených zdrojů GTFS, z nich pět má katalogové kalendáře zasahující do roku 2027, čeká se na výsledek prvního importu. KRL: poslední dohledaný kalendář končil 31.12.2026. Dílčí ruční výřez 197 doložených spojů KAI, Whoosh, nočních vlaků, autobusů včetně lůžkových a lodí PELNI i Bali/Lombok od 31.12.2026 do 27.1.2027, nevytváří pravidelné opakování. Živé GPS a úplné národní pokrytí nejsou potvrzeny. Cíl ověřovat kalendáře do 31.3.2027.",
+    "note": "Sedm GTFS zdrojů včetně archivní zálohy Transjakarta; první import doložil platné kalendáře MRT Jakarta a tří LRT. Oficiální aktuální Transjakarta a KRL zatím bez ověřených aktivních jízd v roce 2027. Ruční výřez 197 datovaných vlaků, autobusů a lodí (také nočních a lůžkových) a 96 pravidelných regionálních a letištních vlaků, včetně Sulawesi. U pravidelných rozpisů je 31.3.2027 technický horizont, nikoli dopravcem potvrzený konec. Samostatný import GAPEKA 2026 probíhá; načtou se pouze ověřené tabulky s dohledanými souřadnicemi. Nikoli GPS, celostátní úplnost nepotvrzena.",
     "refs": [
       [
         "KAI – rezervace vlaků",
@@ -847,6 +854,14 @@
       [
         "Ministerstvo dopravy – jízdenky",
         "https://nusantara.kemenhub.go.id/v2/layanan/tiket"
+      ],
+      [
+        "KAI Bandara – rezervace",
+        "https://reservation.railink.co.id/"
+      ],
+      [
+        "GAPEKA 2026 – neoficiální přepis",
+        "https://168railway.com/gapeka-2026"
       ]
     ]
   }
