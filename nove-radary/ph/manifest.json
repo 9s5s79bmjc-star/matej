@@ -1,0 +1,206 @@
+{
+  "title": "Filipíny – dopravní radar",
+  "checked": "2027-01-01",
+  "timezone": "Asia/Manila",
+  "technical_to": "2027-03-31",
+  "calendar_confirmed_to": null,
+  "gps_feeds": 0,
+  "station_reference_points": 93,
+  "schedule_templates": {
+    "total": 292,
+    "rail": 10,
+    "bus": 157,
+    "ferry": 125,
+    "night": 83
+  },
+  "interval_templates": 28,
+  "data": "timetable.json",
+  "sources": {
+    "pnr": {
+      "name": "PNR – zveřejněný rozpis přes TrainsPh",
+      "url": "https://trains.ph/pnr/",
+      "book": "https://www.facebook.com/officialpnrpage",
+      "note": "Říjen 2026; stav tratí ověřen proti BicolTrainInfo 28.12.2026. PNR potvrzuje jednotlivé dny na své stránce; jízdenky v pokladně."
+    },
+    "bicol": {
+      "name": "PNR Bicol – provozní informace",
+      "url": "https://www.bicoltraininfo.com/",
+      "book": "https://www.facebook.com/officialpnrpage",
+      "note": "Stav 28.12.2026: Naga–Lupi Viejo a Calamba/Lucena v provozu, Naga–Legazpi pozastaveno."
+    },
+    "victory": {
+      "name": "Victory Liner – lednový rozpis",
+      "url": "https://philippinestransport.com/manila-to-baguio/",
+      "book": "https://tickets.victoryliner.com/",
+      "note": "Leden 2027, doby jízdy přibližné; sváteční změny možné."
+    },
+    "rural": {
+      "name": "Rural Transit – Davao/CDO",
+      "url": "https://pamasahe.com/routes/davao-cagayan-de-oro-rural-transit-schedule-fares",
+      "book": "https://pamasahe.com/routes/davao-cagayan-de-oro-rural-transit-schedule-fares",
+      "note": "Aktualizováno v lednu 2027; pravidelný rozpis, příjezdy orientační."
+    },
+    "ruralwest": {
+      "name": "Rural Transit – Zamboanga/CDO",
+      "url": "https://pamasahe.com/routes/zamboanga-cagayan-de-oro-rural-transit-schedule-fares",
+      "book": "https://pamasahe.com/routes/zamboanga-cagayan-de-oro-rural-transit-schedule-fares",
+      "note": "Prosinec 2026, denní rozpis. Svátky a změny nutno ověřit."
+    },
+    "partas": {
+      "name": "Partas – Alisna",
+      "url": "https://alisna.ph/routes/partas-bus-pasay-city-vigan-city?date=2026-12-29",
+      "book": "https://12go.asia/en/travel/manila/vigan",
+      "note": "Datovaný rozpis 1.1.2027, dostupnost se může měnit."
+    },
+    "isarog": {
+      "name": "Bicol Isarog – Alisna",
+      "url": "https://alisna.ph/routes/isarog-line-cubao-naga-city",
+      "book": "https://12go.asia/en/travel/manila/naga",
+      "note": "Datovaný rozpis 1.1.2027."
+    },
+    "alps": {
+      "name": "ALPS – Alisna",
+      "url": "https://alisna.ph/routes/alps-the-bus-cubao-naga-city",
+      "book": "https://12go.asia/en/travel/manila/naga",
+      "note": "Datovaný rozpis 1.1.2027, příjezdy ověř u dopravce."
+    },
+    "ceres": {
+      "name": "Ceres Liner – Alisna",
+      "url": "https://alisna.ph/routes/ceres-liner-cebu-city-bacolod-city-via-mabinay?date=2026-12-31",
+      "book": "https://12go.asia/en/travel/cebu/bacolod",
+      "note": "Datovaný rozpis 1.1.2027, přes Mabinay."
+    },
+    "oceanHoliday": {
+      "name": "OceanJet – oficiální sváteční jízdní řád",
+      "url": "https://www.oceanjet.net/travel-advisories/holiday-travel-advisory-%7C-limited-trips-on-december-25-january-1-%F0%9F%9A%A2",
+      "book": "https://www.oceanjet.net/",
+      "note": "Doložený 1.1.2027; skutečné vyplutí neověřeno."
+    },
+    "oceanRegular": {
+      "name": "OceanJet – pravidelný rozpis Cebu/Bohol",
+      "url": "https://twomonkeystravelgroup.com/cebu-to-bohol-ferry/",
+      "book": "https://www.oceanjet.net/",
+      "note": "Prosinec 2026, běžné časy po sváteční výjimce; zrušení možná."
+    },
+    "2go": {
+      "name": "2GO – plavební kalendář",
+      "url": "https://www.ferryservices.info/routes/manila-to-cebu",
+      "book": "https://travel.2go.com.ph/schedules",
+      "note": "Porovnáno s rezervacemi 19.12.2026; svátky odlišné, od 5.1. pravidelný rozpis, úterní výluka do 16.3."
+    },
+    "2goInfo": {
+      "name": "2GO – oficiální nabídka plaveb",
+      "url": "https://2go.com.ph/travel/book/sailing-schedule/",
+      "book": "https://travel.2go.com.ph/schedules",
+      "note": "Oficiální rozpis aktualizovaný leden 2026; pouze odkaz, staré termíny nepoužity k pohybu."
+    },
+    "palawan": {
+      "name": "Jomalia / Montenegro – leden 2027",
+      "url": "https://elnidomap.com/en/guides/coron-to-el-nido-ferry/",
+      "book": "https://www.philippineferries.com/coron-el-nido/",
+      "note": "Dle stránky turistických informací, 29.12.2026; dny podle místního oznámení, plavbu ověř."
+    },
+    "palawanDate": {
+      "name": "Jomalia – datovaná nabídka",
+      "url": "https://www.philippineferries.com/coron-el-nido/",
+      "book": "https://www.philippineferries.com/coron-el-nido/",
+      "note": "Datováno 2.1.2027."
+    },
+    "lrt1": {
+      "name": "LRMC – LRT-1 provozní doba",
+      "url": "https://lrmc.ph/2026/12/18/lrt-1-to-implement-shortened-train-operating-hours-on-december-24-and-31-2026/amp/",
+      "book": "https://lrmc.ph/",
+      "note": "První a poslední vlak oficiálně; interval 5 min jen sekundární odhad, délka jízdy cca 51 min."
+    },
+    "lrt1freq": {
+      "name": "LRT-1 – sekundární intervalový zdroj",
+      "url": "https://manilametroroute.com/routes/dr-santos-to-fernando-poe-jr",
+      "book": "https://lrmc.ph/",
+      "note": "Interval 5 minut je orientační a není potvrzen jednotlivý odjezd."
+    },
+    "lrt1run": {
+      "name": "LRT-1 – pozorovaná délka jízdy",
+      "url": "https://www.youtube.com/watch?v=4Ajw_Lt-9Y0",
+      "book": "https://lrmc.ph/",
+      "note": "Zaznamenaná jízda 18.4.2026 cca 51 min; není oficiálním jízdním řádem."
+    },
+    "lrt2": {
+      "name": "LRTA – LRT-2",
+      "url": "https://www.lrta.gov.ph/lrta-maintains-normal-lrt-2-operations-for-undas-2026/",
+      "book": "https://www.lrta.gov.ph/train-operating-schedule/",
+      "note": "Zveřejněná provozní doba, interval pouze modelový."
+    },
+    "lrt2freq": {
+      "name": "LRTA – interval LRT-2",
+      "url": "https://www.lrta.gov.ph/procurement-of-new-trainsets-to-improve-lrt-line-2-system-capacity-and-service-reliability/",
+      "book": "https://www.lrta.gov.ph/train-operating-schedule/",
+      "note": "12–14 minut ve špičce; mimo špičku neověřeno."
+    },
+    "lrt2run": {
+      "name": "LRT-2 – cílová doba jízdy",
+      "url": "https://mirror.pco.gov.ph/wp-content/uploads/2021/07/20220701-Speech-of-President-Rodrigo-Roa-Duterte-during-the-Inauguration-of-the-Light-Rail-Transit-Line-2-East-Extension-Project.pdf",
+      "book": "https://www.lrta.gov.ph/",
+      "note": "Přibližně 40 minut, skutečná doba se mění."
+    },
+    "mrt3": {
+      "name": "DOTr – MRT-3 intervaly",
+      "url": "https://www.dotrmrt3.gov.ph/about-us",
+      "book": "https://www.dotrmrt3.gov.ph/",
+      "note": "Oficiální intervaly dle denní doby, průjezd cca 30 min; konkrétní odjezdy nejsou publikovány."
+    },
+    "gtfs": {
+      "name": "Archiv Manila GTFS – vyřazen",
+      "url": "https://sites.gtfs.zone/countries/ph/",
+      "book": "https://sakay.ph/",
+      "note": "Veřejné známé GTFS vypršely nejpozději 30.6.2020. Nepoužívají se pro aktivní spoje."
+    },
+    "bookbus": {
+      "name": "Autobusové rezervace / jízdní řády",
+      "url": "https://12go.asia/en/philippines",
+      "book": "https://12go.asia/en/philippines",
+      "note": "Dostupnost a jednotlivé spoje potvrzuje provozovatel. Pouze odkaz, ne GPS."
+    },
+    "oceanRoutes": {
+      "name": "OceanJet – pravidelné linky",
+      "url": "https://philippinesferries.com/oceanjet/",
+      "book": "https://www.oceanjet.net/",
+      "note": "Rozpis po svátcích; omezená platnost, jednotlivé dny neověřeny."
+    },
+    "palawanNew": {
+      "name": "Jomalia / Montenegro – aktualizace 1.1.2027",
+      "url": "https://philippinestransport.com/el-nido-to-coron/",
+      "book": "https://www.jomaliashipping.com/",
+      "note": "Jomalia oznámila denní spoje od 1.1., ale lednová místa nejsou online potvrzena. Montenegro má nabídku v jednotlivých dnech."
+    },
+    "cherry": {
+      "name": "Cherry Bus – Palawan",
+      "url": "https://philippinestransport.com/puerto-princesa-to-el-nido/",
+      "book": "https://12go.asia/en/travel/puerto-princesa/el-nido",
+      "note": "Prosincový rozpis s případným pokračováním; pro leden až březen není doložena platnost."
+    },
+    "banaue": {
+      "name": "Ohayami – prosincový rozpis",
+      "url": "https://philippinestransport.com/banaue/",
+      "book": "https://12go.asia/en/travel/baguio/banaue",
+      "note": "Zkontrolováno 23.12.2026; další den se může změnit."
+    },
+    "siargao": {
+      "name": "Lodní rozpis Surigao–Siargao",
+      "url": "https://philippinestransport.com/surigao-to-siargao/",
+      "book": "https://12go.asia/en/travel/surigao/siargao",
+      "note": "Časy se mění týdně, zatím pouze odkaz."
+    },
+    "cebusouth": {
+      "name": "Ceres – Cebu South Bus Terminal",
+      "url": "https://philippinestransport.com/cebu-to-moalboal/",
+      "book": "https://philippinestransport.com/cebu-to-moalboal/",
+      "note": "Provozní okno, nikoli odjezdy jednotlivých spojů."
+    }
+  },
+  "notes": [
+    "Doložené jízdní řády, pravidelné rozpisy s technickým horizontem, intervalové modely a datované sváteční nabídky jsou rozlišeny.",
+    "31.3.2027 není potvrzená platnost všech spojů. Historický GTFS z Manily nepoužit pro aktivní spoje.",
+    "Poloha vypočtená mezi orientačními body, nikoli GPS. Naga–Legazpi a původní příměstská železnice Manily bez aktivních PNR vlaků. Metro a LRT modelované z intervalů, LRT-2 pouze špička.",
+    "Mapová data OpenStreetMap. Skutečné časy, ceny a volná místa potvrzují dopravci."
+  ]
+}
