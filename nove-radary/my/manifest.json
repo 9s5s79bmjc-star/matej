@@ -1,5 +1,6 @@
 {
   "title": "Malaysia – official GTFS",
+  "checked": "2027-01-01T14:33:29.839946+00:00",
   "sources": [
     {
       "id": "ktmb",
@@ -11,7 +12,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "ktmb.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2026-08-18",
+      "to": "2027-01-05",
+      "trips": 734,
+      "today": 267,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 267,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "rapid-bus-kl",
@@ -23,7 +40,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "rapid-bus-kl.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2020-04-01",
+      "to": "2027-03-31",
+      "trips": 2087,
+      "today": 1177,
+      "march31": 1177,
+      "endpoint_counts": {
+        "2027-01-01": 1177,
+        "2027-01-31": 910,
+        "2027-02-28": 910,
+        "2027-03-31": 1177
+      },
+      "invalid": 3
     },
     {
       "id": "rapid-bus-mrtfeeder",
@@ -35,7 +68,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "rapid-bus-mrtfeeder.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2027-01-01",
+      "to": "2027-02-05",
+      "trips": 6291,
+      "today": 2848,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 2848,
+        "2027-01-31": 2848,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "rapid-bus-penang",
@@ -47,7 +96,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "rapid-bus-penang.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2027-01-01",
+      "to": "2027-02-07",
+      "trips": 7866,
+      "today": 1878,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 1878,
+        "2027-01-31": 1878,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "rapid-rail-kl",
@@ -59,7 +124,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "rapid-rail-kl.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2019-01-01",
+      "to": "2026-12-31",
+      "trips": 48,
+      "today": 0,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "mybas-kangar",
@@ -71,7 +152,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-kangar.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2025-06-01",
+      "to": "2026-12-31",
+      "trips": 256,
+      "today": 0,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 40
     },
     {
       "id": "mybas-alor-setar",
@@ -83,7 +180,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-alor-setar.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2025-06-01",
+      "to": "2026-12-31",
+      "trips": 804,
+      "today": 0,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "mybas-kota-bharu",
@@ -95,7 +208,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-kota-bharu.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2025-06-01",
+      "to": "2026-12-31",
+      "trips": 746,
+      "today": 0,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 6
     },
     {
       "id": "mybas-kuala-terengganu",
@@ -107,7 +236,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-kuala-terengganu.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2025-06-01",
+      "to": "2026-12-31",
+      "trips": 384,
+      "today": 0,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "mybas-ipoh",
@@ -119,7 +264,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-ipoh.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "trips": 369,
+      "today": 369,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 369,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "mybas-seremban-a",
@@ -131,7 +292,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-seremban-a.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "trips": 429,
+      "today": 429,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 429,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "mybas-seremban-b",
@@ -143,7 +320,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-seremban-b.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2027-01-01",
+      "to": "2027-01-01",
+      "trips": 340,
+      "today": 340,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 340,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "mybas-melaka",
@@ -155,7 +348,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-melaka.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2026-10-04",
+      "to": "2027-02-01",
+      "trips": 601,
+      "today": 529,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 529,
+        "2027-01-31": 529,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 0
     },
     {
       "id": "mybas-johor",
@@ -167,7 +376,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-johor.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2026-12-02",
+      "to": "2027-04-01",
+      "trips": 1659,
+      "today": 1659,
+      "march31": 1659,
+      "endpoint_counts": {
+        "2027-01-01": 1659,
+        "2027-01-31": 1659,
+        "2027-02-28": 1659,
+        "2027-03-31": 1659
+      },
+      "invalid": 0
     },
     {
       "id": "mybas-kuching",
@@ -179,7 +404,23 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "status": "pending"
+      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "file": "mybas-kuching.json.gz",
+      "format": "gzip",
+      "status": "ok",
+      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "from": "2025-06-01",
+      "to": "2026-12-31",
+      "trips": 340,
+      "today": 0,
+      "march31": 0,
+      "endpoint_counts": {
+        "2027-01-01": 0,
+        "2027-01-31": 0,
+        "2027-02-28": 0,
+        "2027-03-31": 0
+      },
+      "invalid": 280
     }
   ]
 }
