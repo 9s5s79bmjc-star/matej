@@ -38,6 +38,11 @@ def select(entries):
             continue
         if e.get("mode")=="120000":
             raise RuntimeError(f"Unexpected symlink in public source: {p}")
+        # Atomic feed downloads can leave tracked temporary files. They are
+        # not deployable assets, and Jekyll filters them out of branch builds.
+        # Leave them in the source repository; never stage or serve them.
+        if p.lower().endswith(".tmp"):
+            continue
         if DATA.search(p) and e["size"]>MAX_DATA and not p.startswith("nove-radary/"):
             omitted.append(e); continue
         selected.append(e)
@@ -118,7 +123,7 @@ def write_legacy_plan(selected,omitted,dest):
         if len(members)<2:continue
         if not any(p.startswith(folder+"/") and p.lower().endswith(suffix) for p in kept):
             excluded.add(folder+"/*"+suffix)
-    config={"include":included,"exclude":["scripts",".github","node_modules",*sorted(excluded)],"markdown":"kramdown"}
+    config={"include":included,"exclude":["scripts",".github","node_modules","**/*.tmp",*sorted(excluded)],"markdown":"kramdown"}
     plan={"config":config,"selected":[e["path"] for e in selected],
           "omitted":[e["path"] for e in omitted]}
     dest.write_text(json.dumps(plan,ensure_ascii=False),encoding="utf-8")
