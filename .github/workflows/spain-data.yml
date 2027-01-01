@@ -23,6 +23,7 @@ jobs:
             spain-data
             scripts/spain_gtfs.py
           sparse-checkout-cone-mode: false
+      # Refresh from the current branch before importing dated timetables.
       - name: Import and publish against current main
         shell: bash
         env:
