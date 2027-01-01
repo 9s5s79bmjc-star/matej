@@ -2,6 +2,7 @@ name: Indonesia GAPEKA import
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
       - scripts/indonesia_gapeka.py
       - .github/workflows/indonesia-gapeka.yml
@@ -15,8 +16,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   import:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: Parse published GAPEKA and validate coordinates
@@ -31,8 +33,25 @@ jobs:
           git add nove-radary/id/gapeka-2026.json nove-radary/id/gapeka-seed.json nove-radary/id/gapeka-meta.json
           git diff --cached --quiet && exit 0
           git commit -m "Indonesia: refresh validated GAPEKA trains"
-          git pull --rebase
-          git push
+          # Other radar jobs may update main while the import is running.
+          # Push first; on rejection fetch only main, rebase, and retry.
+          # Never force-push or overwrite another radar's changes.
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:refs/heads/main; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "::error::Could not publish GAPEKA after five attempts."
+              exit 1
+            fi
+            sleep "$((attempt * 3))"
+            git fetch --no-tags --no-recurse-submodules origin +refs/heads/main:refs/remotes/origin/main
+            if ! git rebase refs/remotes/origin/main; then
+              git rebase --abort || true
+              echo "::error::GAPEKA data conflicts with a newer change; retaining published data."
+              exit 1
+            fi
+          done
       - name: Request Pages rebuild
         env:
           GH_TOKEN: ${{ github.token }}
