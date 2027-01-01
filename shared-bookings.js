@@ -31,7 +31,7 @@ async function data(){if(loading)return loading;if(Date.now()-last<300000&&last)
 function night(r){if(r.nightService===true)return true;const a=minutes(r.dep),t=r.duration;if(!Number.isFinite(a)||!Number.isFinite(t))return false;for(const offset of [-1440,0,1440])if(Math.min(a+t,1440+300+offset)-Math.max(a,1380+offset)>=120)return true;return false}
 function link(target,label,url){if(!url)return;const a=document.createElement('a');a.textContent=label;a.href=url;a.rel='noopener noreferrer';a.target='_blank';a.style.display='inline-block';a.style.margin='3px 8px 3px 0';target.append(a)}
 function nearby(a,b){if(!a||!b)return false;return Math.hypot((a[0]-b[0])*111,(a[1]-b[1])*111*Math.cos(a[0]*Math.PI/180))<15}
-function linksFor(op,from,to){let out=[];const key=carrier(op);if(official[key])out.push(official[key]);for(const x of catalog){if(nearby(from,hashPoint(x.a))&&nearby(to,hashPoint(x.b)))out.push([(x.provider||'Busbud')+' – spojení mezi okolními městy (vyber datum)',x.url]);if(out.length>=4)break}return [...new Map(out.map(x=>[x[1],x])).values()]}
+function linksFor(op,from,to){return []}
 function linksHTML(op,from,to){return '<p>Rezervace a datované odjezdy jsou zobrazené jako samostatné tečky v mapě. Volná místa nejsou potvrzená.</p>'}
 function attach(map,{scope='coach',countries=[],estimated=false,nightOnly=false,onClick}={}){
  if(map._matejBookingAttached)return;map._matejBookingAttached=true;
