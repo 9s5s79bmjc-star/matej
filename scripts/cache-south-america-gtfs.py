@@ -25,6 +25,9 @@ feeds={
   "brazil-curitiba.zip": [
     "https://github.com/benaytms/urbs-gtfs/releases/download/latest/gtfs_curitiba.zip"
   ],
+  "brazil-porto-alegre.zip": [
+    "https://dadosabertos.poa.br/dataset/1fe9c2c1-9fbe-48ea-841b-61e30597ecd6/resource/b3bce61f-78ee-49eb-be57-6236d82bd5e0/download/arquivo-gtfs.zip"
+  ],
   "brazil-rio.zip": [
     "https://dados.mobilidade.rio/gtfs/schedule"
   ],
@@ -75,7 +78,7 @@ for filename,urls in feeds.items():
                 if not {"calendar.txt","calendar_dates.txt"} & names.keys():raise ValueError("missing dates")
                 if sum(i.file_size for i in z.infolist())>650_000_000:raise ValueError("uncompressed feed too large")
                 if any(z.getinfo(names[n]).file_size<10 for n in ("stops.txt","routes.txt","trips.txt","stop_times.txt")):raise ValueError("empty feed")
-                if filename in {"brazil-curitiba.zip","brazil-rio.zip"} and not has_current_service(z,names):raise ValueError("no valid service on current local date")
+                if filename in {"brazil-curitiba.zip","brazil-rio.zip","brazil-porto-alegre.zip"} and not has_current_service(z,names):raise ValueError("no valid service on current local date")
             if len(data)>85_000_000:raise ValueError("cache exceeds limit")
             path=P/filename
             if not path.exists() or path.read_bytes()!=data:path.write_bytes(data)
