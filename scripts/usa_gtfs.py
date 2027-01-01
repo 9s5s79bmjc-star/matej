@@ -129,6 +129,14 @@ for f in feeds:
         f['alternates']=list(dict.fromkeys([f['url']]+f['alternates']));f['url']='https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip';f['overview']=True
 # Known current publisher URLs, checked against Transitland's active feed directory.
 SOURCE_REPAIRS={
+    'mdb-68':'https://gtfs.remix.com/lake_transit_authority_ca.zip',
+    'mdb-106':'https://gtfs.remix.com/beaumont_transit.zip',
+    'mdb-107':'https://gtfs.remix.com/mountain_transit_ca.zip',
+    'mdb-571':'https://passio3.com/macog/passioTransit/gtfs/google_transit.zip',
+    'tld-5873':'https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/14960/MAXGTFS.zip',
+    'tld-7036':'https://api.us.sparelabs.com/v1/fixedRoute/public/513eeac6-e9a6-41b2-8ebe-ecc614b4f96e/gtfs.zip',
+    'ntd-60099':'https://cityofmcallen.ridesystems.net/Secure/Admin/Reports/GTFSDownload.aspx',
+    'ntd-70016':'https://s3.amazonaws.com/etatransit.gtfs/gocomotransit.etaspot.net/gtfs.zip',
     'mdb-79':'https://passio3.com/yubasutter/passioTransit/gtfs/google_transit.zip',
     'mdb-17':'https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11462/ycatfeed1.zip',
     'mdb-97':'https://www.omnitrans.org/google/google_transit.zip',
@@ -152,6 +160,9 @@ for f in feeds:
         f['url']=u
         if f['id']=='ntd-90217' and not f['license']:
             f['license']='https://www.manteca.gov/384/GTFS-Data'
+        renew_refs={"mdb-68":"https://laketransit.org/","mdb-106":"https://www.beaumontca.gov/90/Transit","mdb-107":"https://www.mountaintransit.org/developers-gtfs-data/","mdb-571":"https://gtfs.macog.com/","tld-5873":"https://catchamax.org/routes-schedules/","tld-7036":"https://www.decaturil.gov/256/Routes-Schedules","ntd-60099":"https://www.mcallen.net/metro/","ntd-70016":"https://www.gocomotransit.com/regular-service/"}
+        if f['id'] in renew_refs:f['source_page']=renew_refs[f['id']]
+        if f['id'] in ('mdb-107','mdb-571','tld-5873') and not f['license']:f['license']=renew_refs[f['id']]
         if f['id']=='mdb-79' and not f['license']:
             f['license']='https://www.yubasuttertransit.com/general-transit-feed-specification-gtfs'
         if f['id']=='mdb-17' and not f['license']:
@@ -219,7 +230,7 @@ def convert_zip(f,z):
         value=(info.get(key) or '').replace('-','')
         return value[:4]+'-'+value[4:6]+'-'+value[6:] if re.fullmatch(r'\d{8}',value) else None
     info_from,info_through=iso_date('feed_start_date'),iso_date('feed_end_date')
-    if f['id']=='mdb-79' and 'passio3.com/yubasutter/' in f['url'] and info_from and info_through:
+    if f['id'] in ('mdb-79','mdb-571') and 'passio3.com/' in f['url'] and info_from and info_through:
         # The operator's rolling Passio feed explicitly promises this range.
         published=sum(1<<i for i,d in enumerate(days) if info_from<=d.isoformat()<=info_through)
         for sid in masks:masks[sid]&=published
@@ -228,11 +239,26 @@ def convert_zip(f,z):
     az={a.get('agency_id',''):canonical_tz(a.get('agency_timezone') or tz) for a in agencies}
     au={a.get('agency_id',''):useful_url(a.get('agency_url','')) for a in agencies}
     af={a.get('agency_id',''):useful_url(a.get('agency_fare_url','')) for a in agencies}
-    rr={};routes=[]
+    rr={};routes=[];route_days={}
     for r in rows('routes.txt'):
         m=mode(r.get('route_type'))
         if not m:continue
-        rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider']),r['route_id'],az.get(r.get('agency_id',''),tz),au.get(r.get('agency_id',''),''),af.get(r.get('agency_id',''),'')])
+        label=r.get('route_short_name') or r['route_id'];long=r.get('route_long_name','')
+        date_mask=None
+        if f['id']=='ntd-60099' and ('ridesystems.net/' in f['url'] or 'transloc.com/' in f['url']):
+            # City currently confirms Routes 1–12. Alternative Sunday's variants
+            # overlap weekday IDs; only supported weekday/Saturday variants imported.
+            mt=re.fullmatch(r'Route ([1-9]|1[0-2])( Extension)?',long)
+            if not mt:continue
+            label=mt.group(1)+(' Ext' if mt.group(2) else '')
+            date_mask=sum(1<<i for i,d in enumerate(days) if d.isoformat()>='2027-01-02' and d.weekday()< (5 if mt.group(1) in ('9','10') else 6) and d.isoformat() not in ('2027-05-31','2027-07-04','2027-09-06','2027-11-25','2027-12-25'))
+        if f['id']=='ntd-70016' and 'etatransit.gtfs/' in f['url']:
+            # Go COMO publishes six regular city routes, with Jan 2 Saturday
+            # resumption. University/special-event routes are separate services.
+            if label not in ('1S','2W','3W','4N','5E','6E'):continue
+            date_mask=sum(1<<i for i,d in enumerate(days) if d.isoformat()>='2027-01-02' and d.weekday()<6 and d.isoformat() not in ('2027-01-18','2027-05-31','2027-07-04','2027-09-06','2027-11-25','2027-12-25'))
+        if date_mask is not None:route_days[r['route_id']]=date_mask
+        rr[r['route_id']]=len(routes);routes.append([label,long,m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider']),r['route_id'],az.get(r.get('agency_id',''),tz),au.get(r.get('agency_id',''),''),af.get(r.get('agency_id',''),'')])
     # Retain North American cross-border stops, including Canada and Mexico.
     international=False
     ss={};stops=[];local_stops=set()
@@ -247,6 +273,7 @@ def convert_zip(f,z):
     trips={}
     for t in rows('trips.txt'):
         mask=masks[t['service_id'].strip()]
+        if t['route_id'] in route_days:mask &= route_days[t['route_id']]
         if mask and t['route_id'] in rr:trips[t['trip_id']]=[rr[t['route_id']],mask,t.get('trip_headsign',''),[],t.get('trip_short_name','')]
     for s in rows('stop_times.txt'):
         t=trips.get(s['trip_id'])
@@ -288,7 +315,10 @@ def convert_zip(f,z):
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
     packed=gzip.compress(blob,compresslevel=5,mtime=0)
     active_dates=[d.isoformat() for i,d in enumerate(days) if active_mask & (1<<i)]
-    return packed,dict(f,schema=3,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok',feed_info_from=info_from,feed_info_through=info_through)
+    meta=dict(f,schema=3,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok',feed_info_from=info_from,feed_info_through=info_through)
+    if f['id']=='ntd-60099' and route_days:meta['source_note']='Selected regular fixed routes only, from Jan 2; Sundays/special routes omitted; Jan 1 closed. https://www.mcallen.net/metro/'
+    if f['id']=='ntd-70016' and route_days:meta['source_note']='Six regular routes only, from Jan 2; Jan 1 and Jan 18 closed. https://www.gocomotransit.com/regular-service/'
+    return packed,meta
 
 def alaska_published_winter(f):
     """Official 2026/27 Alaska Railroad winter timetable; use only if GTFS fails.
@@ -471,6 +501,10 @@ def apply(f,result,error):
     global total
     if result:
         blob,meta=result
+        cached=data[f['id']]
+        if cached.get('status')=='ok' and meta.get('url')!=cached.get('url') and (cached.get('active_through') or cached.get('through') or '')>(meta.get('active_through') or meta.get('through') or ''):
+            cached['lastAttempt']=now.isoformat();cached['lastRefreshError']='older candidate calendar ignored'
+            return
         oldsize=data[f['id']].get('bytes',0)
         if total-oldsize+len(blob)<=250000000:
             (root/(f['id']+'.json.gz')).write_bytes(blob)
