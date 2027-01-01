@@ -1,1 +1,64 @@
-{"checked":"2027-01-01","target":"2027-03-31","records":{"britanie-radar.html":{"label":"National Express – aktuální veřejný kalendář","source":"https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/national-express-data.json","counts":{"2027-01-01":1,"2027-01-31":1,"2027-02-28":0,"2027-03-31":1},"audited":1,"total":1,"last":"2027-06-29","note":"Raw data 1.1. 04:19 UTC: 1592 jízd 1.1., 1795 31.1., 1587 31.3. Flix platí do 31.1.; existující rail-core výřez do 9.2. Nový GB rail zdroj ověřen do 31.3., import samostatně."},"cerny-most-liberec-odjezdy.html":{"label":"JDF + CZPTT – zdrojové kalendáře odjezdové tabule","source":"https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip","counts":{"2027-01-01":2,"2027-01-31":0,"2027-02-28":0,"2027-03-31":2},"audited":2,"total":2,"last":"2027-03-31","note":"Doloženy zdrojové jízdní řády 31.3.: JDF Černý Most 1858, Liberec autobus 270, Fügnerova 1975; CZPTT Liberec vlak 131. Nepočítat překryvy. Tabule sama průběžně stahuje 6denní výřez; snapshot 1.1. 3960 šablon, 5.1. 5967. DPMLJ GTFS do 1.1.; PID výřez do 5.1."}},"additional":{"gbRail":{"url":"https://github.com/planarnetwork/gb-transit/releases/latest/download/gtfs-national-rail-only.zip","source":"https://planarnetwork.github.io/gb-transit/feeds/","from":"2026-12-31","to":"2027-03-31","routes":325100,"dates":{"2027-01-01":16392,"2027-01-05":23183,"2027-01-31":16006,"2027-03-31":22616},"note":"Ověřen originální ZIP, zdrojový kalendář; nelze zaměnit za počet teček. Import navazuje bez zdvojení od 10.2."}}}
+{
+  "checked": "2027-01-01",
+  "target": "2027-03-31",
+  "records": {
+    "britanie-radar.html": {
+      "label": "National Express – aktuální veřejný kalendář",
+      "source": "https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/national-express-data.json",
+      "counts": {
+        "2027-01-01": 1,
+        "2027-01-31": 1,
+        "2027-02-28": 0,
+        "2027-03-31": 1
+      },
+      "audited": 1,
+      "total": 1,
+      "last": "2027-06-29",
+      "note": "Raw data 1.1. 04:19 UTC: 1592 jízd 1.1., 1795 31.1., 1587 31.3. Flix platí do 31.1.; existující rail-core výřez do 9.2. Nový GB rail zdroj ověřen do 31.3., import samostatně."
+    },
+    "cerny-most-liberec-odjezdy.html": {
+      "label": "JDF + CZPTT – zdrojové kalendáře odjezdové tabule",
+      "source": "https://data.jr.ggu.cz/results/latest/JDF_merged_GTFS.zip",
+      "counts": {
+        "2027-01-01": 2,
+        "2027-01-31": 2,
+        "2027-02-28": null,
+        "2027-03-31": 2
+      },
+      "audited": 2,
+      "total": 2,
+      "last": "2027-03-31",
+      "note": "Přepočet kalendářů 1.–31.1. pro aktuální JDF a CZPTT; oba zdroje kladné každý den. Dne 31.1.: Černý Most 1421 odjezdů, Liberec autobus 142, Fügnerova MHD 1157, Fügnerova dálkové 31, Liberec vlak 101. Dne 31.3. odpovídající počty 2646,268,1943,32,131. Nepočítat překryvy; tabule stahuje klouzavý šestidenní výřez. 28.2. nebyl v tomto testu přepočten."
+    },
+    "presun-2027/indie/index.html": {
+      "label": "Indie – všech 27 uložených GTFS kalendářů včetně Bengaluru",
+      "source": "https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/presun-2027/indie/sources.json",
+      "counts": {
+        "2027-01-01": 247099,
+        "2027-01-31": 244010,
+        "2027-02-28": 136278,
+        "2027-03-31": 139305
+      },
+      "audited": 27,
+      "total": 27,
+      "last": "2027-03-31",
+      "note": "Přímo přepočítáno 26 nativních zdrojů a Bengaluru BMTC (76 675 uložených šablon). Každý lednový den kladný. Na 31.1. 244 010 aktivních šablon z toho Bengaluru 69 913, na 31.3. celkem 139 305 z toho Bengaluru 71 817; předchozí 67 488 bylo bez Bengaluru. Intervalové GTFS služby nerozvinuty, překryvy možné, nikoli počet GPS vozidel nebo celostátní pokrytí."
+    }
+  },
+  "additional": {
+    "gbRail": {
+      "url": "https://github.com/planarnetwork/gb-transit/releases/latest/download/gtfs-national-rail-only.zip",
+      "source": "https://planarnetwork.github.io/gb-transit/feeds/",
+      "from": "2026-12-31",
+      "to": "2027-03-31",
+      "routes": 325100,
+      "dates": {
+        "2027-01-01": 16392,
+        "2027-01-05": 23183,
+        "2027-01-31": 16006,
+        "2027-03-31": 22616
+      },
+      "note": "Ověřen originální ZIP, zdrojový kalendář; nelze zaměnit za počet teček. Import navazuje bez zdvojení od 10.2."
+    }
+  }
+}
