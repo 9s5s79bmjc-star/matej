@@ -1,11 +1,12 @@
 {
   "source": "https://www.joanalkuwait.com/en/ferry-schedule",
-  "checked": "2026-12-30",
+  "checked": "2027-01-01",
   "months": [
     "2026-12"
   ],
   "unpublished": [
-    "2027-01"
+    "2027-01",
+    "2027-02"
   ],
   "trips": [
     {
