@@ -1,6 +1,6 @@
 <!doctype html><html lang="cs"><head><script src="/matej/_radar-data-bridge.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>🇦🇺 Austrálie – dopravní radar</title><meta name="radar-version" content="2026-12-31-popup-layout-v2">
+<title>🇦🇺 Austrálie – dopravní radar</title><meta name="radar-version" content="2027-01-01-touch-v3">
 <link rel="stylesheet" href="/matej/vendor/leaflet-1.9.4/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 *{box-sizing:border-box}html,body,#map{height:100%;height:100dvh;width:100%;margin:0}body{font:14px system-ui,-apple-system,sans-serif;color:#142336;background:#b8d7e3}#map{position:fixed;inset:0}.floating{position:fixed;z-index:1000;left:12px;right:12px;background:rgba(255,255,255,.97);border:1px solid #e1e9ed;border-radius:14px;box-shadow:0 2px 8px #183e5020;padding:12px 14px}header{top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:8px}header strong{font-size:20px;white-space:nowrap}#status{font-size:12px;color:#516477;text-align:right}#notice{top:calc(max(12px,env(safe-area-inset-top)) + 58px);background:#fff8df;border-color:#e9d8a1;font-size:12px;padding:9px 12px;line-height:1.35}footer{bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;font-size:12px;padding:10px 12px}i.dot{width:12px;height:12px;border:3px solid;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:3px;background:#fff}.caption{font-size:11px;color:#667686}.leaflet-popup-content{max-height:min(65vh,460px);overflow:auto;margin:15px 16px;min-width:190px;color:#25364a}.leaflet-popup-content strong{font-size:15px}.table .clock{white-space:nowrap;font-variant-numeric:tabular-nums}.table .date{display:block;color:#617283;font-size:10px;font-weight:400}.table td:nth-child(2),.table td:nth-child(3){width:25%;text-align:right}.table th:nth-child(2),.table th:nth-child(3){text-align:right}.table td:first-child{overflow-wrap:anywhere}.trip-progress{margin-top:8px;padding:7px 8px;border-radius:7px;background:#eef4fa;font-size:12px}.table-note{font-size:10px;color:#617283}.popup-inner{padding-bottom:4px}@media(max-width:500px){.leaflet-popup-content{max-height:min(53dvh,420px);margin:13px 12px;min-width:0}.table{font-size:11px}.table td,.table th{padding:4px 3px}footer{gap:4px 9px;padding:7px 10px}#notice{font-size:11px;padding:6px 10px}}.leaflet-popup-content a{color:#1767bd}.details{margin-top:7px;font-size:12px;color:#597080}.table{width:100%;border-collapse:collapse;font-size:12px;margin:9px 0}.table th,.table td{padding:5px 4px;border-bottom:1px solid #e9edf0;text-align:left}.table th{color:#5d7186;font-weight:600}.table td:first-child{max-width:170px}.table .next{font-weight:bold;background:#eaf3ff}.legend-link{color:#5e7386;text-decoration:underline;cursor:pointer}#sources{display:none;position:fixed;z-index:1200;left:12px;right:12px;top:80px;bottom:80px;border-radius:14px;background:white;box-shadow:0 10px 30px #132f4d45;padding:20px;overflow:auto;line-height:1.5}#sources h2{margin:0 0 8px}#sources .close{float:right;border:0;background:#eef3f8;border-radius:8px;padding:8px 13px;font-size:15px}.leaflet-control-attribution{font-size:10px!important}@media(min-width:700px){header,#notice,footer{max-width:620px}#sources{max-width:550px;bottom:auto;max-height:80vh}}
@@ -15,7 +15,56 @@ header.floating{padding:7px 10px}header strong{font-size:17px}#notice{top:calc(m
 'use strict';
 const map=L.map('map',{zoomControl:false,preferCanvas:true,touchZoom:true,minZoom:3,worldCopyJump:true}).fitBounds([[-44.2,112.6],[-10,154.6]],{paddingTopLeft:[16,92],paddingBottomRight:[16,80]});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-const vehicleLayer=L.layerGroup().addTo(map),stationLayer=L.layerGroup().addTo(map),renderer=L.canvas({padding:.15,tolerance:12});
+const renderer=L.canvas({padding:.15,tolerance:12});map.options.renderer=renderer;
+const vehicleLayer=L.layerGroup().addTo(map),stationLayer=L.layerGroup().addTo(map);
+/* Enlarged hit targets for touch and mouse without changing marker sizes. */
+function installAustralianTap(map){
+ const el=map.getContainer();let touch=null,pointer=null,last=null,pointers=new Set();
+ const panel=t=>!!t?.closest?.('.leaflet-popup,.leaflet-tooltip,.leaflet-control,.floating,#sources');
+ const point=e=>{const r=el.getBoundingClientRect();return L.point(e.clientX-r.left-el.clientLeft,e.clientY-r.top-el.clientTop)};
+ const begin=(e,t)=>panel(t)?null:{x:e.clientX,y:e.clientY,id:e.identifier??e.pointerId,at:Date.now()};
+ const drift=(a,e)=>Math.hypot(a.x-e.clientX,a.y-e.clientY);
+ function hit(e){
+  const p=point(e);let picked=null,best=Infinity;
+  map.eachLayer(m=>{
+   if(!(m instanceof L.CircleMarker)||m.options.interactive===false||(!m.getPopup?.()&&!m.listens?.('click')))return;
+   const q=map.latLngToContainerPoint(m.getLatLng());
+   if(q.x<0||q.y<0||q.x>el.clientWidth||q.y>el.clientHeight)return;
+   const d=Math.hypot(q.x-p.x,q.y-p.y);
+   if(d>Math.max(20,(m.getRadius()||5)+12))return;
+   const priority=m.__trip?0.25:0;
+   if(d-priority<best){picked=m;best=d-priority}
+  });return picked;
+ }
+ function open(m,e){if(!map.hasLayer(m))return;if(m.getPopup?.())m.openPopup();else m.fire('click',{latlng:m.getLatLng(),containerPoint:point(e),originalEvent:e});}
+ const recent=e=>last&&Date.now()-last.at<650&&Math.hypot(e.clientX-last.x,e.clientY-last.y)<25;
+ function finish(a,t,e){
+  if(!a||panel(e.target)||(t.identifier??t.pointerId)!==a.id||Date.now()-a.at>800||drift(a,t)>12)return;
+  // Touch and Pointer Events can both represent one physical gesture.
+  if(recent(t))return;
+  const m=hit(t);if(!m)return;
+  last={x:t.clientX,y:t.clientY,at:Date.now()};
+  if(e.cancelable)e.preventDefault();
+  setTimeout(()=>open(m,t),0);
+ }
+ el.addEventListener('touchstart',e=>{touch=e.touches.length===1?begin(e.touches[0],e.target):null;if(e.touches.length!==1)pointer=null},{capture:true,passive:true});
+ el.addEventListener('touchmove',e=>{if(e.touches.length!==1||touch&&drift(touch,e.touches[0])>12)touch=null},{capture:true,passive:true});
+ el.addEventListener('touchcancel',()=>{touch=null;pointer=null},{capture:true,passive:true});
+ el.addEventListener('touchend',e=>{const a=touch;touch=null;if(!e.touches.length&&e.changedTouches.length===1)finish(a,e.changedTouches[0],e)},{capture:true,passive:false});
+ el.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;pointers.add(e.pointerId);pointer=pointers.size===1&&e.isPrimary?begin(e,e.target):null;if(pointers.size>1)touch=null},true);
+ el.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&pointer&&drift(pointer,e)>12)pointer=null},true);
+ el.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);pointer=null},true);
+ el.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')return;const a=pointer;pointer=null;pointers.delete(e.pointerId);if(!pointers.size&&!touch)finish(a,e,e)},true);
+ el.addEventListener('click',e=>{
+  if(panel(e.target))return;
+  if(recent(e)){e.preventDefault();e.stopImmediatePropagation();return}
+  // SVG markers already have their own native click handlers; handle canvas and map hits.
+  if(e.target?.closest?.('.leaflet-interactive,.leaflet-marker-icon')||map.dragging?.moved?.())return;
+  const m=hit(e);if(!m)return;
+  e.preventDefault();e.stopImmediatePropagation();open(m,e);
+ },true);
+}
+installAustralianTap(map);
 const colors={rail:'#2467d0',bus:'#15955a',sleeper:'#9841b5',railbed:'#b263d9',nighttrain:'#263e8c',nightbus:'#185a43',charter:'#c45c19',tourmodel:'#7d6341',railmodel:'#a62e84',specialrail:'#087eaa',tram:'#d54483',metro:'#e99a19',ferry:'#148f91',other:'#44586d'};
 const modes={rail:'Vlak',bus:'Autobus',tram:'Tramvaj / lehká železnice',metro:'Metro',ferry:'Trajekt',other:'Jiný spoj',sleeper:'Lůžkový vlak',railbed:'Vlak s RailBed (rozkládací sedadlo)',nighttrain:'Noční / večerní vlak · sedadla',nightbus:'Noční autobus · sedadla',charter:'Soukromý lůžkový autobus · MODEL',tourmodel:'Zájezdový autobus · MODEL',railmodel:'Speciální / historický vlak · MODEL',specialrail:'Speciální / historický vlak'};
 const status=document.getElementById('status'),notice=document.getElementById('notice');
