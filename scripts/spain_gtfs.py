@@ -78,6 +78,18 @@ for fid,name,url,license in extra:
     if fid not in seen:feeds.append({'id':fid,'name':name,'provider':name,'url':url,'license':license,'region':'Spain','city':''})
 feeds.sort(key=priority)
 ALTERNATES={
+ # Official regional GTFS index: https://opendata.euskadi.eus/transport/moveuskadi/data-index-gtfs.json
+ 'mdb-2725':['https://opendata.euskadi.eus/transport/moveuskadi/oiartzun/gtfs_xorrola_oiartzun.zip'],
+ 'mdb-2728':['https://opendata.euskadi.eus/transport/moveuskadi/zarauzko_hiribusa/gtfs_zarauzko_hiribusa.zip'],
+ 'mdb-2733':['https://opendata.euskadi.eus/transport/moveuskadi/arrasate/gtfs_arrasate.zip'],
+ 'mdb-2734':['https://opendata.euskadi.eus/transport/moveuskadi/hernaniko_hiribusa/gtfs_hernaniko_hiribusa.zip'],
+ 'mdb-2735':['https://opendata.euskadi.eus/transport/moveuskadi/eibar/gtfs_udalbus_eibar.zip'],
+ 'mdb-2758':['https://opendata.euskadi.eus/transport/moveuskadi/lurraldebus/tolosa/gtfs_tolosa.zip'],
+ 'mdb-2759':['https://opendata.euskadi.eus/transport/moveuskadi/errenteria/gtfs_errenteriako_urbanoa.zip'],
+ 'mdb-2788':['https://opendata.euskadi.eus/transport/moveuskadi/kbus/gtfs_kbus.zip'],
+ 'mdb-2791':['https://opendata.euskadi.eus/transport/moveuskadi/lejoan_busa/gtfs_lejoan_busa.zip'],
+ 'mdb-2793':['https://opendata.euskadi.eus/transport/moveuskadi/erandio_busa/gtfs_erandio_busa.zip'],
+ 'mdb-2799':['https://opendata.euskadi.eus/transport/moveuskadi/bermibusa/gtfs_bermibusa.zip'],
  'es-metro-madrid':['https://crtm.maps.arcgis.com/sharing/rest/content/items/5c7f2951962540d69ffe8f640d94c246/data','https://files.mobilitydatabase.org/mdb-794/latest.zip','https://gtfs-source-feeds.transit.land/es-nap-1134.zip'],
  'es-renfe-ld':['https://gtfs-source-feeds.transit.land/es-nap-1098.zip'],
  'es-flixbus':['https://transport.beta.gouv.fr/resources/11681/download'],
@@ -94,6 +106,32 @@ ALTERNATES={
 # has configured a key. Never publish credentials or forward them on redirects.
 NAP_API_KEY=os.environ.get('SPAIN_NAP_API_KEY','').strip()
 NAP_FALLBACK_IDS={
+ # Exact source IDs from Mobility Database's current official-direct-download catalog.
+ 'mdb-2725':('1232',),
+ 'mdb-2728':('1237',),
+ 'mdb-2733':('1198',),
+ 'mdb-2734':('1230',),
+ 'mdb-2735':('1200',),
+ 'mdb-2758':('2067',),
+ 'mdb-2759':('1234',),
+ 'mdb-2763':('1363',),
+ 'mdb-2764':('1576',),
+ 'mdb-2772':('1170',),
+ 'mdb-2774':('1169',),
+ 'mdb-2777':('1694',),
+ 'mdb-2778':('2074',),
+ 'mdb-2779':('1171',),
+ 'mdb-2782':('1495',),
+ 'mdb-2786':('2073',),
+ 'mdb-2787':('2070',),
+ 'mdb-2788':('2068',),
+ 'mdb-2791':('2061',),
+ 'mdb-2793':('2066',),
+ 'mdb-2797':('1273',),
+ 'mdb-2799':('2063',),
+ 'mdb-2806':('1969',),
+ 'mdb-2818':('1174',),
+ 'mdb-2829':('1167',),
  'es-metro-madrid':('1134',),
  'es-ouigo':('1766',),
  'mdb-2785':('1766',),
@@ -219,12 +257,30 @@ def task(f):
         # try the public mirrors; all sources still require valid dated calendars.
         nap_urls=['https://nap.transportes.gob.es/api/Fichero/download/'+i for i in NAP_FALLBACK_IDS.get(f['id'],())] if NAP_API_KEY else []
         urls=nap_urls+ALTERNATES.get(f['id'],[])+[f['url']]
+        # A ZIP may be readable yet cover only yesterday or the next few days.
+        # Compare actual converted calendars of the interchangeable sources before
+        # giving up. Never add or extend dates that are absent from the source.
+        best=None
+        cutoff=(today+datetime.timedelta(days=7)).isoformat()
+        def coverage(result):
+            meta=result[1]
+            return (meta['active_through'],meta['active_days'],meta['trips'])
         for url in list(dict.fromkeys(urls)):
             try:
                 item=dict(f,url=url)
-                return f,convert(item),None
+                if urlparse(url).hostname=='opendata.euskadi.eus':
+                    item.update(license='https://opendata.euskadi.eus/general/-/informacion-legal-opendata/',
+                                attribution='Moveuskadi – Eusko Jaurlaritza / Gobierno Vasco',
+                                source_catalog='https://opendata.euskadi.eus/transport/moveuskadi/data-index-gtfs.json')
+                result=convert(item)
+                if best is None or coverage(result)>coverage(best):
+                    best=result
+                if best[1]['active_through']>cutoff:
+                    return f,best,None
             except Exception as e:
                 errors.append(str(e));print(f['id'],url,str(e),flush=True)
+        if best is not None:
+            return f,best,None
         if f['id'] in NAP_FALLBACK_IDS and not NAP_API_KEY:errors.append('official NAP API key not configured')
         raise ValueError(' / '.join(errors))
     except Exception as e:return f,None,str(e)[:160]
@@ -235,7 +291,7 @@ except Exception:old={}
 # Retry expiring sources even on the same calendar day. A short cooldown prevents
 # the core/full stages of a single run from downloading the same feed twice.
 def refresh_due(item):
-    if (item.get('active_through') or '')>(today+datetime.timedelta(days=2)).isoformat():
+    if (item.get('active_through') or '')>(today+datetime.timedelta(days=7)).isoformat():
         return False
     try:
         last=datetime.datetime.fromisoformat(item.get('last_checked_at',''))
