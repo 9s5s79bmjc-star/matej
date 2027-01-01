@@ -115,6 +115,71 @@ def select_gzm_sources(catalog):
         print('ZTM official catalogue fallback to existing mirror:',str(e)[:160],flush=True)
         GZM_ARCHIVES.clear()
         return catalog
+# ZTM Poznań's generic "latest" link may already point to a future
+# period. Keep each official dated ZIP covering the map window, rather
+# than accidentally dropping today's service when tomorrow is published.
+POZ_CATALOG='https://www.ztm.poznan.pl/otwarte-dane/gtfsfiles/'
+POZ_ARCHIVES={}
+def select_poznan_sources(catalog):
+    import re, html
+    official=[]
+    claimed=set()
+    covered=set()
+    try:
+        page=get(POZ_CATALOG,6_000_000).decode('utf-8-sig',errors='replace')
+        links=re.findall(r"""href=["']([^"']+)["']""",page,re.I)
+        candidates={}
+        for link in links:
+            url=html.unescape(link)
+            m=re.fullmatch(r'https://www\.ztm\.poznan\.pl/pl/dla-deweloperow/getGTFSFile/\?file=(\d{8})_(\d{8})\.zip',url)
+            if not m:continue
+            first,last=(dt.datetime.strptime(d,'%Y%m%d').date() for d in m.groups())
+            if last<today-dt.timedelta(days=2) or first>today+dt.timedelta(days=93) or not 0<=(last-first).days<=93:continue
+            candidates.setdefault(url,(first,last))
+        if not candidates or len(candidates)>20:raise ValueError('official dated files unavailable')
+        expected=set()
+        window={d.isoformat() for d in days}
+        for url,(first,last) in candidates.items():
+            dates={(first+dt.timedelta(days=i)).isoformat() for i in range((last-first).days+1)}
+            expected.update(dates&window&{d.isoformat() for d in days if d>=today})
+            if dates&claimed:continue # catalogue newest first
+            try:
+                raw=get(url,30_000_000)
+                with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                    if sum(f.file_size for f in z.infolist())>650_000_000:raise ValueError('expanded feed too large')
+                    names={n.rsplit('/',1)[-1]:n for n in z.namelist()}
+                    if not {'feed_info.txt','routes.txt','trips.txt','stop_times.txt','stops.txt'}.issubset(names):raise ValueError('incomplete GTFS')
+                    def rows(f):
+                        if f in names:
+                            with z.open(names[f]) as stream:
+                                yield from csv.DictReader(io.TextIOWrapper(stream,encoding='utf-8-sig',errors='replace',newline=''))
+                    info=next(rows('feed_info.txt'))
+                    if info.get('feed_start_date')!=first.strftime('%Y%m%d') or info.get('feed_end_date')!=last.strftime('%Y%m%d'):
+                        raise ValueError('file calendar does not match official catalogue dates')
+                    route_ids=set()
+                    for route in rows('routes.txt'):
+                        try:
+                            if mode(int(route['route_type'])):route_ids.add(route['route_id'])
+                        except (ValueError,TypeError,KeyError):pass
+                    audit=calendar_audit(rows,route_ids,today)
+                    positive={d for d,n in audit['daily_trip_templates'].items() if n>0}
+                    if not positive.issubset(dates):raise ValueError('service calendar outside packet period')
+                sid='pl-poz-'+first.strftime('%Y%m%d')
+                rec={'id':sid,'name':'ZTM Poznań – oficiální jízdní řády','url':url,
+                     'license':'Veřejné JŘ ZTM Poznań (oficiální katalog)',
+                     'zone':'Europe/Warsaw','source_period_from':first.isoformat(),'source_period_to':last.isoformat()}
+                official.append((rec,raw))
+                claimed.update(dates);covered.update(positive)
+            except Exception as e:print('ZTM Poznań official packet skipped:',str(e)[:160],flush=True)
+        if today.isoformat() not in covered or not expected.issubset(covered):
+            raise ValueError('official dossiers do not cover the published current dates')
+        POZ_ARCHIVES.update((rec['id'],raw) for rec,raw in official)
+        print('ZTM Poznań official:',len(official),'disjoint packets; date coverage through',max(covered),flush=True)
+        return [s for s in catalog if s['id']!='poz']+[rec for rec,raw in official]
+    except Exception as e:
+        print('ZTM Poznań fallback to existing latest file:',str(e)[:160],flush=True)
+        POZ_ARCHIVES.clear()
+        return catalog
 def process(src):
     # Large nationwide train feeds must be downloaded to a temporary disk file.
     # CSV members are streamed, not extracted or loaded into RAM.
@@ -149,6 +214,7 @@ def process(src):
             else:raise ValueError('; '.join(errors))
         else:
             raw=GZM_ARCHIVES.pop(src['id'],None)
+            if raw is None:raw=POZ_ARCHIVES.pop(src['id'],None)
             z=zipfile.ZipFile(io.BytesIO(raw if raw is not None else get(src['url'])))
         if sum(f.file_size for f in z.infolist())>650_000_000:raise ValueError('expanded feed too large')
     def rows(name):
@@ -290,7 +356,7 @@ def process(src):
     return result,audit
 def run():
     global sources
-    sources=select_gzm_sources(sources)
+    sources=select_poznan_sources(select_gzm_sources(sources))
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
     handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
     ok=[];bad=[];no_current=[]
