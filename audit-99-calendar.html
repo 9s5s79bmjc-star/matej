@@ -8,6 +8,7 @@ function badge(p,status){const b=el(p,'span',labels[status]);b.className='badge 
 
 const calendarPaths=new Set(['polsko-ukrajina-data/manifest.json','slovensko-data/manifest.json','nemecko-recko-data/manifest.json','rumunsko-data/manifest.json','turecko-svycarsko-data/manifest.json','regiojet-flixbus-cz-data/manifest.json','japonsko-data/manifest.json','australie/data/manifest.json','novy-zeland/data/manifest.json','milan-data/manifest.json','milan-data/nap-manifest.json','rim-data/manifest.json','italie-data/index.json','spain-data/index.json','pobalti-data/manifest.json']);
 for(const p of ['cz-radar-data/calendar-index.json','slovinsko-data/calendar-index.json','chorvatsko-data/calendar-index.json','toledo-data/calendar.json','andorra-data/index.json','nove-radary/coverage.json','nove-radary/legacy-coverage.json'])calendarPaths.add(p);
+for(const p of ['regiojet-bus/calendar.json','regiojet-rail/calendar.json','coach-world-radar/data/meta.json','viden-data/calendar-index.json','kanada-radar/data/static-gtfs.json'])calendarPaths.add(p);
 const dates=['2027-01-01','2027-01-31','2027-02-28','2027-03-31'];
 const iso=v=>typeof v==='string'&&/^\d{8}$/.test(v)?v.slice(0,4)+'-'+v.slice(4,6)+'-'+v.slice(6):typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
 const manifests=new Map();
@@ -22,10 +23,22 @@ function calendarEvidence(m,e,record){
     const counts=Object.fromEntries(dates.map(d=>[d,rows.filter(x=>Number(x.endpoint_counts?.[d]??(d==='2027-03-31'?x.march31:0))>0).length]));
     return {...e,total:all.length,audited:rows.length,counts,last:rows.map(x=>x.to).sort().at(-1)||null,refreshStamp:rows.map(x=>x.downloaded||x.checked||x.published||'').sort().at(-1)||null,note:'Vlastní zdroje země; kladné záznamy jen z explicitních počtů. Rozpis není potvrzením volných míst.'};
   }
+  if(e.path==='kanada-radar/data/static-gtfs.json'){
+    const feeds=(m.feeds||[]).filter(f=>['on','mb','oe'].includes(f.id)), runs=(m.trips||[]), base=Date.parse(m.base);
+    if(!feeds.length||!m.services||!Number.isFinite(base))return null;
+    const counts=Object.fromEntries(dates.map(d=>[d,0]));let last=null,march=0;
+    for(const f of feeds){
+      const ts=runs.filter(t=>t.f===f.id), active=(t,time)=>{const s=m.services[t.sv],i=Math.round((time-base)/86400000);return s&&!s.x?.includes(i)&&(s.a?.includes(i)||(i>=s.s&&i<=s.e&&s.d?.[new Date(time).getUTCDay()]==='1'))};
+      for(const d of dates){const n=ts.filter(t=>active(t,Date.parse(d))).length;if(n)counts[d]++;if(d==='2027-03-31')march+=n}
+      for(let time=Date.parse(iso(f.end)),i=0;Number.isFinite(time)&&time>=base&&i<3660;time-=86400000,i++){if(ts.some(t=>active(t,time))){const day=new Date(time).toISOString().slice(0,10);if(!last||day>last)last=day;break}}
+    }
+    return {...e,total:feeds.length,audited:feeds.length,counts,last,refreshStamp:m.baked||null,note:'Nativní GTFS, '+march+' záznamů spojů dne 31. 3.; bez ručně extrapolovaných spojů. Nejde o potvrzení volných míst.'};
+  }
   let rows=[...(m.calendar_sources||m.sources||m.feeds||[]),...(m.no_current||[]),...(m.failed||[])].filter(x=>x&&typeof x==='object');
   if(e.path==='cz-radar-data/calendar-index.json'&&record.path==='radar-cesko-praha-jedna-mapa.html')rows=rows.filter(x=>x.id==='pid');
   if(e.path==='turecko-svycarsko-data/manifest.json'){const prefix=record.path==='svycarsko-radar.html'?'ch-':'tr-';rows=rows.filter(x=>String(x.id||'').startsWith(prefix))}
-  if(e.path==='pobalti-data/manifest.json')rows=rows.filter(x=>x.id!=='flix');
+  if(e.path==='coach-world-radar/data/meta.json'&&record.path==='nocni-radar.html')rows=rows.filter(x=>x.night_calendar).map(x=>({...x,source_calendar:x.night_calendar}));
+  if(e.path==='pobalti-data/manifest.json')rows=rows.filter(x=>record.auditScope==='riga'?['lv','riga','vivi'].includes(x.id):x.id!=='flix');
   if(e.path==='polsko-ukrajina-data/manifest.json'){
     if(record.auditScope==='ua')rows=rows.filter(x=>String(x.id||'').startsWith('ua-'));
     if(record.auditScope==='pl')rows=rows.filter(x=>String(x.id||'').startsWith('pl-')||['polish-trains','krakow-tram','krakow-bus','poz','szczecin'].includes(x.id));
@@ -57,7 +70,7 @@ function calendarEvidence(m,e,record){
     if(through&&(!last||through>last))last=through;
   }
   if(!audited)return null;
-  return {...e,total:unique.size,audited,counts,last,refreshStamp:m.generated||m.checked||m.updated||null,note:'Aktuálně načtený zdrojový kalendář: počet zdrojů s kladnými záznamy, nikoli počet spojů. Může obsahovat překryvy a nepotvrzuje GPS ani rezervace.'+(retained?' '+retained+' zdrojů používá zachovaná data z předchozího importu.':'')};
+  return {...e,total:unique.size,audited,counts,last,refreshStamp:m.generated||m.generatedAt||m.checked||m.updated||null,note:'Aktuálně načtený zdrojový kalendář: počet zdrojů s kladnými záznamy, nikoli počet spojů. Může obsahovat překryvy a nepotvrzuje GPS ani rezervace.'+(retained?' '+retained+' zdrojů používá zachovaná data z předchozího importu.':'')};
 }
 function classify(r){if(['live-board','retired'].includes(r.status))return r.status;if(r.evidence.some(e=>e.audited&&e.counts?.['2027-03-31']>0))return 'partially-confirmed';return r.evidence.some(e=>e.audited)?'date-limited':'not-verified'}
 async function refreshCalendars(r){

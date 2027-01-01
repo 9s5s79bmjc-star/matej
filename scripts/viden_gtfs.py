@@ -1,6 +1,8 @@
 """Build a three-service-day Vienna regional GTFS fallback; no synthetic trips."""
 import collections, csv, datetime as dt, gzip, html.parser, io, json, math, pathlib, re, shutil, tempfile, urllib.request, urllib.parse, zipfile
 from zoneinfo import ZoneInfo
+from gtfs_calendar_audit import calendar_audit, write_calendar_index
+CALENDAR_REFRESHED=set()
 BASE=pathlib.Path(__file__).resolve().parents[1]
 OUT=BASE/"viden-data"
 LIST="https://api.transitous.org/source-data/processed/"
@@ -91,9 +93,10 @@ def extract(z,key,source):
         if days and route:trips[r["trip_id"]]=[route,sorted(days),r.get("shape_id",""),r.get("trip_headsign",""),r.get("trip_short_name","")]
     if not trips or not local:raise ValueError(f"{key}: no valid schedules in {DATES}")
     times=collections.defaultdict(list)
-    touches=set()
+    touches=set();calendar_touches=set()
     for r in rows(z,"stop_times.txt"):
         tid,sid=r.get("trip_id"),r.get("stop_id")
+        if sid in local:calendar_touches.add(tid)
         if tid not in trips or sid not in allstops:continue
         a,d=sec(r.get("arrival_time")),sec(r.get("departure_time"))
         if a is None and d is None:continue
@@ -141,7 +144,8 @@ def extract(z,key,source):
             step=max(1,len(pts)//700)
             shapes[sid]=[p[1:] for p in pts[::step]]+([pts[-1][1:]] if (len(pts)-1)%step else [])
     if not result:raise ValueError(f"{key}: no Vienna-area trips")
-    return {"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"key":key,"source":source,"dates":DATES,"starts":EPOCH,"stops":stop_list,"trips":result,"shapes":shapes}
+    audit=calendar_audit(lambda n: rows(z,n), routes, TODAY, calendar_touches)
+    return {"source_calendar":audit,"generated":dt.datetime.now(dt.timezone.utc).isoformat(),"key":key,"source":source,"dates":DATES,"starts":EPOCH,"stops":stop_list,"trips":result,"shapes":shapes}
 def build(key,urls,source):
     for url in urls:
         try:
@@ -151,10 +155,14 @@ def build(key,urls,source):
                 with get(url) as f,p.open("wb") as w:shutil.copyfileobj(f,w)
                 with zipfile.ZipFile(p) as z:data=extract(z,key,source)
                 OUT.mkdir(exist_ok=True)
+                report=data.pop("source_calendar")
                 target=OUT/(key+".json.gz");temp=OUT/(key+".tmp.gz")
                 with gzip.open(temp,"wt",encoding="utf8",compresslevel=6) as f:json.dump(data,f,ensure_ascii=False,separators=(",",":"))
                 if temp.stat().st_size>40_000_000:temp.unlink();raise ValueError("fallback exceeds reasonable size")
                 temp.replace(target)
+                side=OUT/(key+"-calendar.json");tmp=side.with_suffix(".tmp")
+                tmp.write_text(json.dumps({"generated":data["generated"],"sources":[{"id":key,"name":source,"url":url,"status":"ok","source_calendar":report}]},ensure_ascii=False,separators=(",",":")),encoding="utf-8");tmp.replace(side)
+                CALENDAR_REFRESHED.add(key)
                 print(key,len(data["stops"]),len(data["trips"]),len(data["shapes"]),"stops/trips/shapes",flush=True)
                 return True
         except Exception as e:print("Failed",key,type(e).__name__,str(e)[:250],flush=True)
@@ -190,8 +198,11 @@ def main():
       ("hu-moson","https://jbb.ghsq.de/gtfs/hu-m%C3%A1v_szem%C3%A9lysz%C3%A1ll%C3%ADt%C3%A1si_zrt._-_mosonmagyar%C3%B3v%C3%A1r.gtfs.zip"),
     ]
     if hu:
-        for key,_ in split:(OUT/(key+".json.gz")).unlink(missing_ok=True)
+        for key,_ in split:
+            (OUT/(key+".json.gz")).unlink(missing_ok=True)
+            (OUT/(key+"-calendar.json")).unlink(missing_ok=True)
     else:
         completed.extend(build(key,[url],"MÁV bus timetables via public Transitous/JBB source · https://www.mavcsoport.hu/") for key,url in split)
+    write_calendar_index(OUT,CALENDAR_REFRESHED)
     if not (east or rail or wl or any(completed)):raise SystemExit("No up-to-date GTFS source was obtained; existing files retained")
 if __name__=="__main__":main()

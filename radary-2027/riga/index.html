@@ -15,8 +15,57 @@ const modes=new Set(['HIGHSPEED_RAIL','LONG_DISTANCE','NIGHT_RAIL','REGIONAL_FAS
 async function api(path){const r=await fetch('https://api.transitous.org/api/v6/'+path,{signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('Zdroj HTTP '+r.status);return r.json()}
 function decode(s){let i=0,a=0,b=0,out=[];while(i<s.length){let d=[];for(let k=0;k<2;k++){let n=0,v=0,z;do{if(i>=s.length)throw Error('Trasa');z=s.charCodeAt(i++)-63;n|=(z&31)<<v;v+=5;if(v>35)throw Error('Trasa')}while(z>=32);d.push(n&1?~(n>>1):n>>1)}a+=d[0];b+=d[1];out.push([a/1e5,b/1e5])}return out}
 function position(points,f){let lengths=[],total=0;for(let i=1;i<points.length;i++){const n=map.distance(points[i-1],points[i]);lengths.push(n);total+=n}let at=total*f;for(let i=0;i<lengths.length;i++){if(at<=lengths[i]){const k=lengths[i]?at/lengths[i]:0;return [points[i][0]+k*(points[i+1][0]-points[i][0]),points[i][1]+k*(points[i+1][1]-points[i][1])]}at-=lengths[i]}return points.at(-1)}
-function draw(){layer.clearLayers();if(Date.now()-loaded>360000)return;const now=clock(),seen=new Set();for(const s of segments){const a=Date.parse(s.departure),b=Date.parse(s.arrival);if(!(a<=now&&now<=b&&b>a))continue;for(const t of s.trips||[]){if(!t.tripId||seen.has(t.tripId))continue;seen.add(t.tripId);try{const p=decode(s.polyline||'');if(p.length<2)continue;const color=s.mode==='FERRY'?'#0284c7':s.mode==='BUS'||s.mode==='COACH'?'#16a34a':s.mode==='TRAM'?'#ea580c':'#7c3aed';L.circleMarker(position(p,(now-a)/(b-a)),{radius:7,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).addTo(layer).on('click',()=>showTrip(t.tripId))}catch{}}}}
-async function load(){if(busy||document.hidden)return;busy=true;status.textContent=cfg.name+' · načítání '+fmt(clock());try{const b=map.getBounds(),p=new URLSearchParams({min:b.getSouth()+','+b.getWest(),max:b.getNorth()+','+b.getEast(),zoom:map.getZoom()>=11?'12':'8',precision:'5',startTime:new Date(clock()-60000).toISOString(),endTime:new Date(clock()+300000).toISOString()});const d=await api('map/trips?'+p);if(!Array.isArray(d))throw Error('Neplatná data');segments=d.filter(s=>modes.has(s.mode)&&s.polyline);loaded=Date.now();draw();status.textContent=cfg.name+' · '+fmt(clock())+' · odhad dle JŘ'+(segments.length?'':' · zdroj pro tento čas nemá spoje')+(map.getZoom()<11?' · MHD po přiblížení':'')}catch(e){segments=[];layer.clearLayers();status.textContent=cfg.name+' · '+e.message+' · zkuste přiblížit mapu'}finally{busy=false}}
+let cachedFeeds=[],cachedMode=false,cachedStamp='',cachedLoaded=0;
+function cachedPosition(f,t,now){const v=t[3],rel=now-t[2],shape=f.shapes[t[4]],ix=t[5];if(!shape||!Array.isArray(ix)||!ix.length||rel<v[0][2]||rel>v.at(-1)[1])return null;for(let i=0;i<v.length;i++){if(rel>=v[i][1]&&rel<=v[i][2])return shape[ix[i]];if(i+1<v.length&&rel>=v[i][2]&&rel<=v[i+1][1]){const a=ix[i],b=ix[i+1],fraction=(rel-v[i][2])/Math.max(1,v[i+1][1]-v[i][2]);if(a===b)return shape[a];let lengths=[],total=0;for(let j=a;j<b;j++){total+=Math.hypot(shape[j+1][0]-shape[j][0],(shape[j+1][1]-shape[j][1])*Math.cos(shape[j][0]*Math.PI/180));lengths.push(total)}if(!total)return shape[a];const target=total*fraction;let j=lengths.findIndex(x=>x>=target);if(j<0)j=lengths.length-1;const last=j?lengths[j-1]:0,k=(target-last)/Math.max(1e-12,lengths[j]-last),p=shape[a+j],q=shape[a+j+1];return [p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k]}}return null}
+const cacheIds=new Set(['lv','riga','vivi']);
+async function cachedFetch(path,timeout=30000){
+  let err;
+  for(const base of ['../../pobalti-data/','https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/pobalti-data/']){
+    try{const res=await fetch(base+path,{cache:'no-store',signal:AbortSignal.timeout(timeout)});if(!res.ok)throw Error('HTTP '+res.status);return res}catch(e){err=e}
+  }throw err||Error('Záložní JŘ nedostupný');
+}
+async function loadCached(){
+  if(cachedFeeds.length&&Date.now()-cachedLoaded<300000)return cachedFeeds.length;
+  const m=await (await cachedFetch('manifest.json')).json();
+  const age=Date.now()-Date.parse(m.generated);
+  if(!Number.isFinite(age)||age>72*3600000||age< -300000)throw Error('Záložní JŘ je příliš starý');
+  const results=await Promise.allSettled((m.sources||[]).filter(s=>cacheIds.has(s.id)&&s.status==='ok').map(async source=>{
+    const files=source.files||[source.file];const feeds=[];
+    for(const file of files){if(!/^[a-z0-9-]+\.json\.gz$/.test(file))continue;
+      const res=await cachedFetch(file+'?v='+encodeURIComponent(m.generated),90000);
+      const data=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).json();
+      if(Array.isArray(data.trips)&&data.routes&&data.stops&&data.shapes)feeds.push({...data,source});
+    }return feeds;
+  }));
+  const next=results.filter(x=>x.status==='fulfilled').flatMap(x=>x.value);
+  if(!next.length)throw Error('Záložní zdroje nedostupné');
+  cachedFeeds=next;cachedStamp=m.generated;cachedLoaded=Date.now();return next.length;
+}
+function showCached(f,t){
+  detail.hidden=false;const r=f.routes[t[0]],source=f.source;
+  const modes={rail:'Vlak',bus:'Autobus',coach:'Dálkový autobus',tram:'Tramvaj',trolley:'Trolejbus',ferry:'Loď'};
+  const rows=t[3].map(([id,a,d])=>{const x=f.stops[id]||[];return '<tr><td>'+esc(x[0]||id)+(x[3]?' · '+esc(x[3]):'')+'</td><td>'+esc(fmt((t[2]+a)*1000))+' / '+esc(fmt((t[2]+d)*1000))+'</td></tr>'}).join('');
+  const link=source.id==='vivi'?'<a href="https://www.vivi.lv/" target="_blank" rel="noopener">ViVi – jízdenky</a>':source.id==='riga'?'<a href="https://www.rigassatiksme.lv/en/" target="_blank" rel="noopener">Rīgas satiksme – jízdné</a>':'<a href="https://www.atd.lv/en" target="_blank" rel="noopener">ATD – informace o dopravcích</a>';
+  content.innerHTML='<h3>'+esc(modes[r[1]]||'Spoj')+' · '+esc(r[0])+' · '+esc(r[2])+'</h3><p>'+esc(t[1]||'')+' · plán dle '+esc(source.name)+', nikoli GPS</p><p>'+link+' · Cena a dostupnost u dopravce.</p><table>'+rows+'</table>';
+}
+function drawCached(){
+  const now=clock()/1000,b=map.getBounds().pad(.1),seen=new Set();let count=0;
+  // City and rail dedicated feeds first; matching duplicate journeys from national ATD are skipped.
+  const sorted=[...cachedFeeds].sort((a,b)=>(a.source.id==='lv')-(b.source.id==='lv'));
+  for(const f of sorted)for(const t of f.trips){
+    const r=f.routes[t[0]],first=t[3]?.[0],last=t[3]?.at(-1);if(!r||!first||!last||now<t[2]+first[2]||now>t[2]+last[1]||!t[4])continue;
+    const k=[r[1],String(r[0]).trim().toLowerCase(),f.stops[first[0]]?.[0],f.stops[last[0]]?.[0],t[2]+first[2]].join('|');
+    if(seen.has(k))continue;seen.add(k);
+    let p;try{p=cachedPosition(f,t,now)}catch{continue}
+    if(!p||!p.every(Number.isFinite)||!b.contains(p))continue;
+    const color=r[1]==='tram'?'#ea580c':r[1]==='trolley'||r[1]==='bus'||r[1]==='coach'?'#16a34a':r[1]==='ferry'?'#0284c7':'#7c3aed';
+    L.circleMarker(p,{radius:7,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).addTo(layer).on('click',()=>showCached(f,t));count++;
+  }
+  status.textContent='Riga · '+count+' odhadů ze záložních jízdních řádů · '+fmt(cachedStamp)+' · nikoli GPS';
+}
+function draw(){layer.clearLayers();if(cachedMode){if(Date.now()-Date.parse(cachedStamp)<=72*3600000)drawCached();return;}
+if(Date.now()-loaded>360000)return;const now=clock(),seen=new Set();for(const s of segments){const a=Date.parse(s.departure),b=Date.parse(s.arrival);if(!(a<=now&&now<=b&&b>a))continue;for(const t of s.trips||[]){if(!t.tripId||seen.has(t.tripId))continue;seen.add(t.tripId);try{const p=decode(s.polyline||'');if(p.length<2)continue;const color=s.mode==='FERRY'?'#0284c7':s.mode==='BUS'||s.mode==='COACH'?'#16a34a':s.mode==='TRAM'?'#ea580c':'#7c3aed';L.circleMarker(position(p,(now-a)/(b-a)),{radius:7,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).addTo(layer).on('click',()=>showTrip(t.tripId))}catch{}}}}
+async function load(){if(busy||document.hidden)return;busy=true;status.textContent=cfg.name+' · načítání '+fmt(clock());try{const b=map.getBounds(),p=new URLSearchParams({min:b.getSouth()+','+b.getWest(),max:b.getNorth()+','+b.getEast(),zoom:map.getZoom()>=11?'12':'8',precision:'5',startTime:new Date(clock()-60000).toISOString(),endTime:new Date(clock()+300000).toISOString()});const d=await api('map/trips?'+p);if(!Array.isArray(d))throw Error('Neplatná data');segments=d.filter(s=>modes.has(s.mode)&&s.polyline);loaded=Date.now();cachedMode=false;if(!segments.length){try{await loadCached();cachedMode=true;draw();return}catch{}}draw();status.textContent=cfg.name+' · '+fmt(clock())+' · odhad dle JŘ'+(segments.length?'':' · zdroj pro tento čas nemá spoje')+(map.getZoom()<11?' · MHD po přiblížení':'')}catch(e){segments=[];layer.clearLayers();try{await loadCached();cachedMode=true;draw()}catch{cachedMode=false;status.textContent=cfg.name+' · '+e.message+' · zdroje nedostupné'}}finally{busy=false}}
 async function showTrip(id){detail.hidden=false;content.textContent='Načítání spoje…';try{const d=await api('trip?tripId='+encodeURIComponent(id)),l=d.legs?.[0];if(!l)throw Error('Detail nedostupný');const stops=[l.from,...(l.intermediateStops||[]),l.to].filter(Boolean);content.innerHTML='<h3>'+esc(l.displayName||l.routeShortName)+' '+esc(l.headsign||l.to?.name)+'</h3><p>'+esc(l.agencyName)+' · Poloha: odhad po trase dle jízdního řádu</p><table>'+stops.map((s,i)=>'<tr><td><button data-stop="'+i+'">'+esc(s.name)+'</button></td><td>'+esc(fmt(s.departure||s.arrival,s.tz||cfg.tz))+'</td></tr>').join('')+'</table>';content.querySelectorAll('[data-stop]').forEach(x=>x.onclick=()=>{const s=stops[+x.dataset.stop];if(s.stopId)showBoard(s);else x.textContent=s.name+' · tabule nedostupná'})}catch(e){content.textContent=e.message}}
 async function showBoard(s){content.textContent='Načítání odjezdů…';try{const d=await api('stoptimes?'+new URLSearchParams({stopId:s.stopId,time:new Date(clock()).toISOString(),n:'30'}));content.innerHTML='<h3>'+esc(s.name)+'</h3><table>'+(d.stopTimes||[]).map(r=>'<tr><td>'+esc(fmt(r.place?.departure||r.place?.scheduledDeparture,s.tz||cfg.tz))+'</td><td>'+esc(r.displayName||r.routeShortName)+'</td><td>'+esc(r.headsign||r.tripTo?.name)+'</td></tr>').join('')+'</table>';if(!d.stopTimes?.length)content.append('Žádné doložené odjezdy pro vybraný čas.')}catch(e){content.textContent=e.message}}
 map.on('moveend',()=>{clearTimeout(timer);timer=setTimeout(load,1500)});setInterval(()=>{if(!document.hidden)draw()},5000);setInterval(load,300000);load();

@@ -211,6 +211,15 @@ def main():
         else:compact[key]=t
     dataset["trips"]=list(compact.values())
     for t in dataset["trips"]:t["days"]=sorted(set(t["days"]))
+    # Counts of actual date-indexed records for this specific mode and source.
+    from collections import Counter
+    counters=defaultdict(Counter)
+    for trip in dataset["trips"]:
+        if trip.get("type")!="train" or len(trip.get("stops",[]))<2:continue
+        for day in set(trip["days"]):
+            if 0<=day<len(dataset["dates"]):counters[trip["source"]][dataset["dates"][day]]+=1
+    calendar={"generated":dataset["generated"],"sources":[{"id":key,"status":"ok","source_calendar":{"scope":"dated imported train records, not confirmed seat availability","active_through":max(counter),"daily_trip_templates":dict(sorted(counter.items()))}} for key,counter in sorted(counters.items()) if counter]}
+    (BASE/"calendar.json").write_text(json.dumps(calendar,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     content=base64.b64encode(gzip.compress(json.dumps(dataset,ensure_ascii=False,separators=(",",":")).encode(),mtime=0)).decode()
     (BASE/"data.js").write_text("window.RJ_RAIL_DATA_GZ="+json.dumps(content)+";\n")
     print("Compressed data",len(content),len(dataset["trips"]),flush=True)

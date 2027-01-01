@@ -9,11 +9,11 @@
     "pages": 124,
     "technicalPassed": 124,
     "projectStatuses": {
+      "partially-confirmed": 45,
       "date-limited": 24,
-      "partially-confirmed": 40,
-      "not-verified": 31,
-      "retired": 2,
-      "live-board": 2
+      "not-verified": 26,
+      "live-board": 2,
+      "retired": 2
     },
     "records": 122
   },
@@ -474,7 +474,7 @@
       "id": 12,
       "name": "RegioJet Bus Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "regiojet-autobusy-v2.html",
@@ -482,9 +482,25 @@
           "technical": true,
           "priorValidity": "neověřeno",
           "priorData": "Přiložená komprimovaná záloha RegioJet, plus průběžný zdroj; konec zálohy neověřen.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "RegioJet – autobusové zdrojové kalendáře",
+              "path": "regiojet-bus/calendar.json",
+              "total": 4,
+              "audited": 4,
+              "counts": {
+                "2027-01-01": 3,
+                "2027-01-31": 3,
+                "2027-02-28": 3,
+                "2027-03-31": 2
+              },
+              "last": "2027-12-31",
+              "refreshStamp": "2026-12-31T04:20:46.353457+01:00",
+              "note": "Počet zdrojů s doloženým dnem v importovaném kalendáři, nikoli počet spojů ani volná místa."
+            }
+          ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -1078,7 +1094,7 @@
       "id": 25,
       "name": "Canadian Transit Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "kanada-radar/",
@@ -1086,9 +1102,25 @@
           "technical": true,
           "priorValidity": null,
           "priorData": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Kanada – Ontario Northland, Maritime Bus, Keolis (GTFS)",
+              "path": "kanada-radar/data/static-gtfs.json",
+              "total": 3,
+              "audited": 3,
+              "counts": {
+                "2027-01-01": 3,
+                "2027-01-31": 2,
+                "2027-02-28": 2,
+                "2027-03-31": 2
+              },
+              "last": "2027-12-31",
+              "refreshStamp": "2026-12-28",
+              "note": "Nativní GTFS: 66 autobusových záznamů dne 31. 3. 2027, bez ručně extrapolovaných spojů; nikoli kompletní Kanada ani volná místa."
+            }
+          ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -1129,7 +1161,7 @@
       "id": 27,
       "name": "Riga Transit Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "radary-2027/riga/index.html",
@@ -1137,9 +1169,26 @@
           "technical": true,
           "priorValidity": null,
           "priorData": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "Riga – lotyšské GTFS a městská doprava",
+              "path": "pobalti-data/manifest.json",
+              "total": 3,
+              "audited": 3,
+              "counts": {
+                "2027-01-01": 3,
+                "2027-01-31": 3,
+                "2027-02-28": 3,
+                "2027-03-31": 3
+              },
+              "last": "2027-04-03",
+              "refreshStamp": "2026-12-31T14:50:13.015221+00:00",
+              "note": "Počet zdrojů s doloženým dnem v importovaném kalendáři, nikoli počet spojů ani volná místa."
+            }
+          ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed",
+          "auditScope": "riga"
         }
       ]
     },
@@ -1147,7 +1196,7 @@
       "id": 28,
       "name": "Europe Bus Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "regiojet-flixbus-autobusy.html",
@@ -1155,9 +1204,25 @@
           "technical": true,
           "priorValidity": "průběžně / neověřeno",
           "priorData": "Živá poloha podle zdroje; u evropské komprimované zálohy konec neověřen. FlixBus GB/US snímky do 4. 1.",
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "RegioJet – autobusové zdrojové kalendáře",
+              "path": "regiojet-bus/calendar.json",
+              "total": 4,
+              "audited": 4,
+              "counts": {
+                "2027-01-01": 3,
+                "2027-01-31": 3,
+                "2027-02-28": 3,
+                "2027-03-31": 2
+              },
+              "last": "2027-12-31",
+              "refreshStamp": "2026-12-31T04:20:46.353457+01:00",
+              "note": "Počet zdrojů s doloženým dnem v importovaném kalendáři, nikoli počet spojů ani volná místa."
+            }
+          ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         },
         {
           "path": "coach-world-radar/",
@@ -1165,7 +1230,17 @@
           "technical": true,
           "priorValidity": null,
           "priorData": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "path": "coach-world-radar/data/meta.json",
+              "label": "Autobusové GTFS – rozšířený kalendář",
+              "total": 0,
+              "audited": 0,
+              "counts": {},
+              "last": null,
+              "note": "Čeká na první import zdrojového kalendáře."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -2288,7 +2363,7 @@
       "id": 55,
       "name": "RegioJet Vlakový Radar",
       "retired": false,
-      "status": "not-verified",
+      "status": "partially-confirmed",
       "records": [
         {
           "path": "regiojet-radar.html",
@@ -2296,9 +2371,40 @@
           "technical": true,
           "priorValidity": null,
           "priorData": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "label": "RegioJet – vlakové zdrojové kalendáře",
+              "path": "regiojet-rail/calendar.json",
+              "total": 6,
+              "audited": 6,
+              "counts": {
+                "2027-01-01": 5,
+                "2027-01-31": 3,
+                "2027-02-28": 3,
+                "2027-03-31": 3
+              },
+              "last": "2027-12-11",
+              "refreshStamp": "2026-12-31T05:00:21.125739+01:00",
+              "note": "Počet zdrojů s doloženým dnem v importovaném kalendáři, nikoli počet spojů ani volná místa."
+            },
+            {
+              "label": "RegioJet – autobusové zdrojové kalendáře",
+              "path": "regiojet-bus/calendar.json",
+              "total": 4,
+              "audited": 4,
+              "counts": {
+                "2027-01-01": 3,
+                "2027-01-31": 3,
+                "2027-02-28": 3,
+                "2027-03-31": 2
+              },
+              "last": "2027-12-31",
+              "refreshStamp": "2026-12-31T04:20:46.353457+01:00",
+              "note": "Počet zdrojů s doloženým dnem v importovaném kalendáři, nikoli počet spojů ani volná místa."
+            }
+          ],
           "booking": [],
-          "status": "not-verified"
+          "status": "partially-confirmed"
         }
       ]
     },
@@ -2795,7 +2901,17 @@
           "technical": true,
           "priorValidity": "část do 31. 12. 2027",
           "priorData": "Doplňkový výpočet pravidelných spojů do 31. 12. 2027 (některé surové kalendáře delší); dynamické zdroje zvlášť.",
-          "evidence": [],
+          "evidence": [
+            {
+              "path": "viden-data/calendar-index.json",
+              "label": "Vídeň – vlastní regionální GTFS",
+              "total": 0,
+              "audited": 0,
+              "counts": {},
+              "last": null,
+              "note": "Čeká na první import zdrojového kalendáře."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }
@@ -2978,7 +3094,17 @@
           "technical": true,
           "priorValidity": null,
           "priorData": null,
-          "evidence": [],
+          "evidence": [
+            {
+              "path": "coach-world-radar/data/meta.json",
+              "label": "Noční autobusy – zdrojové kalendáře",
+              "total": 0,
+              "audited": 0,
+              "counts": {},
+              "last": null,
+              "note": "Čeká na první import zdrojového kalendáře."
+            }
+          ],
           "booking": [],
           "status": "not-verified"
         }

@@ -1,6 +1,12 @@
 name: Refresh coach radar timetables
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'coach-world-radar/scripts/build_data.py'
+      - 'coach-world-radar/scripts/refresh.py'
+      - '.github/workflows/coach-world-refresh.yml'
   schedule:
     - cron: '38 4 * * 2'
 permissions:

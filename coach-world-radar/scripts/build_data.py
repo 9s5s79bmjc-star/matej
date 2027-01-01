@@ -14,9 +14,10 @@ import numpy as np
 csv.field_size_limit(10**9)
 FEEDS_DIR = os.environ.get("FEEDS_DIR", "/tmp/feeds")
 OUT = os.environ.get("RADAR_OUT", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))
-WINDOW_DAYS = int(os.environ.get("WINDOW_DAYS", "60"))
 TODAY = dt.datetime.now(dt.timezone.utc).date()
 START = TODAY - dt.timedelta(days=2)
+# Only expand the extraction window; each date is still checked against the actual GTFS calendar.
+WINDOW_DAYS = max(int(os.environ.get("WINDOW_DAYS", "94")), (dt.date(2027,3,31)-START).days+1)
 
 FLIX_LICENSE = "ODbL 1.0, © FlixMobility Tech GmbH"
 
@@ -323,6 +324,35 @@ def build(feed):
             geo[f"{a}-{b}"] = line
         json.dump(cache, open(OSRM_CACHE, "w"), separators=(",", ":"))
     valid_to = min(x for x in [pdate(info["feed_end_date"]) if info and info.get("feed_end_date") else None, last_cal, START + dt.timedelta(days=WINDOW_DAYS - 1)] if x)
+    # Count materialized, date-specific trips rather than assuming service on the feed end date.
+    from zoneinfo import ZoneInfo
+    counts=collections.Counter();night_counts=collections.Counter()
+    feed_zone=ZoneInfo(feed['tz']);bases={}
+    for t in tlist:
+        bits=int(t[4],16)
+        pattern=patterns[t[1]];zone_idx=stops[pattern[0][0]][3]
+        try:trip_zone=ZoneInfo(tzs[zone_idx]) if 0<=zone_idx<len(tzs) else feed_zone
+        except Exception:trip_zone=feed_zone
+        while bits:
+            bit=bits&-bits; day=START+dt.timedelta(days=t[3]+bit.bit_length()-1)
+            if day<=valid_to:
+                stamp=day.isoformat();counts[stamp]+=1
+                if day not in bases:bases[day]=dt.datetime.combine(day,dt.time(12),feed_zone).timestamp()-43200
+                start=dt.datetime.fromtimestamp(bases[day]+t[2]*60,trip_zone).replace(tzinfo=None)
+                end=dt.datetime.fromtimestamp(bases[day]+(t[2]+pattern[1][-1])*60,trip_zone).replace(tzinfo=None)
+                night=dt.datetime.combine(start.date()-dt.timedelta(days=1),dt.time(23))
+                while night<end:
+                    if (min(end,night+dt.timedelta(hours=6))-max(start,night)).total_seconds()>=7200:
+                        night_counts[stamp]+=1;break
+                    night+=dt.timedelta(days=1)
+            bits^=bit
+    if not counts:raise ValueError("No trips within the published calendar")
+    actual_end=max(counts)
+    valid_to=dt.date.fromisoformat(actual_end)
+    source_calendar={"scope":"actual dated compact trip records, not seat availability",
+        "active_through":actual_end,"horizon":(START+dt.timedelta(days=WINDOW_DAYS-1)).isoformat(),
+        "daily_trip_templates":dict(sorted(counts.items()))}
+    night_calendar={"scope":"actual dated coach trips with at least two hours during 23:00–05:00 in departure time zone","active_through":max(night_counts,default=None),"horizon":source_calendar["horizon"],"daily_trip_templates":dict(sorted(night_counts.items()))}
     main = dict(id=feed["id"], carrier=feed["carrier"], tz=feed["tz"], start=START.isoformat(), days=WINDOW_DAYS,
                 agency=[a["agency_name"] for a in agencies.values()][0] if agencies else "", tzs=tzs,
                 stops=stops, routes=rlist, patterns=patterns, trips=tlist)
@@ -340,7 +370,7 @@ def build(feed):
                 agency=main["agency"], feedStart=info.get("feed_start_date") if info else None, feedEnd=info.get("feed_end_date") if info else None,
                 builtAt=TODAY.isoformat(), validFrom=START.isoformat(), validTo=valid_to.isoformat(), routes=len({t[0] for t in tlist}), trips=len(tlist),
                 patterns=len(patterns), stops=len(stops), stopsNoCoords=sum(1 for s in stops if s[1] is None), stopsMatched=matched,
-                calendarExceptions=exc, stopPairs=len(sched), stopPairsWithGeometry=len(geo), geometry=geo_src,
+                source_calendar=source_calendar, night_calendar=night_calendar, calendarExceptions=exc, stopPairs=len(sched), stopPairsWithGeometry=len(geo), geometry=geo_src,
                 movingShare=round(100 * cov / tot) if tot else 0, tripsWithoutTimes=no_times, duplicatesSkipped=duplicates, routesRejected=rejected)
     print(json.dumps(stat, ensure_ascii=False))
     return stat
