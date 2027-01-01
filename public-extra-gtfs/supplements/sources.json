@@ -133,5 +133,28 @@
         "Veřejný GTFS – podmínky původního zdroje, uvedeno s atribucí"
       ]
     ]
+  },
+  "gb": {
+    "title": "Velká Británie – železnice po skončení stávajícího výřezu",
+    "zone": "Europe/London",
+    "sources": [
+      [
+        "national-rail-2027",
+        "National Rail – Planar Network / RDG",
+        "https://github.com/planarnetwork/gb-transit/releases/latest/download/gtfs-national-rail-only.zip",
+        "https://planarnetwork.github.io/gb-transit/feeds/",
+        "Rail Delivery Group / Rail Settlement Plan, podmínky původních zdrojů; OGL dle katalogu"
+      ]
+    ],
+    "sourceOptions": {
+      "national-rail-2027": {
+        "notBefore": "2027-02-10",
+        "notAfter": "2027-03-31",
+        "windowDays": 92,
+        "maxTrips": 600000,
+        "maxZip": 100000000,
+        "maxExtract": 1000000000
+      }
+    }
   }
 }

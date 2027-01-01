@@ -78,7 +78,9 @@ async function refreshCalendars(r){
     r.additionalPages.push({path:'rim-mhd-radar.html',url:'./rim-mhd-radar.html',status:'not-verified',priorData:'Samostatný Řím: datum národní zálohy nezaručuje dostupnost samostatného mapového importu.',evidence:[{label:'Řím – vlastní import',path:'rim-data/manifest.json',total:1,audited:0,counts:{},note:'Kalendář samostatného importu zatím nedoložen.'},{label:'Řím – oficiální zdroj v národním GTFS katalogu (MDB 1294)',path:'italie-data/index.json',total:1,audited:0,counts:{},note:'Záložní kalendář stejného zdroje, nikoli důkaz vykreslení v samostatné mapě.'}],booking:[]});
   }
   const records=[...r.projects.flatMap(p=>p.records),...r.additionalPages];
+  const verifiedExtra=await readManifest("audit-20270101-source-evidence.json");
   await Promise.all(records.map(async record=>{
+    const extra=verifiedExtra?.records?.[record.path];if(extra&&!record.evidence.some(e=>e.path==="audit-20270101-source-evidence.json"))record.evidence.push({...extra,path:"audit-20270101-source-evidence.json",refreshStamp:verifiedExtra.checked});
     if(record.path==='irsko-radar.html'&&!record.evidence.some(e=>e.path==='dublin-data/index.json'))record.evidence.push({label:'Irsko – vložená vlastní mapa TFI',path:'dublin-data/index.json',total:1,audited:0,counts:{},note:'Kalendář vložené vlastní mapy, nikoli všech externích vrstev.'});
     record.evidence=await Promise.all(record.evidence.map(async e=>{
       if(!calendarPaths.has(e.path))return e;
@@ -104,6 +106,9 @@ async function refreshCalendars(r){
       });
     }
   }
+  // Explicit dated schedules displayed by booking pins are supplementary, not entire route coverage.
+  const scopes={"vietnam-radar.html":"VN","cambodia-radar.html":"KH","thajsko-radar.html":"TH","laos-radar.html":"LA","presun-2027/sri-lanka/index.html":"LK","etiopie-radar.html":"ET","nove-radary/atlas/":"WORLD"};
+  for(const record of records){const country=scopes[record.path];if(!country||!serviceCalendar?.services)continue;const rows=serviceCalendar.services.filter(r=>r.calendarSource===true&&r.evidence==="dated-schedule"&&(country==="WORLD"||r.countries?.includes(country)));if(!rows.length)continue;const datesAll=rows.flatMap(r=>r.dates||[]),counts=Object.fromEntries(dates.map(d=>[d,rows.filter(r=>r.dates?.includes(d)).length]));record.evidence=record.evidence.filter(e=>e.path!=="booking-data/calendar-rows.json");record.evidence.push({label:country==="WORLD"?"Světový přehled – datované pakety odjezdů":"Doplňkové výslovně datované jízdní řády",path:"booking-data/calendar-rows.json",audited:rows.length,total:rows.length,counts,last:datesAll.sort().at(-1)||null,note:country==="WORLD"?"Atlas je rozcestník map a doplňkových nabídek, ne úplný světový jízdní řád ani GPS.":"Vybrané doložené dny, odjezdové body a případné odhady; nikoli kompletní kalendář ani volná místa."});record.status=classify(record)}
   const counts={'partially-confirmed':0,'date-limited':0,'not-verified':0,'live-board':0,'retired':0};
   for(const p of r.projects){
     if(p.retired)p.status='retired';

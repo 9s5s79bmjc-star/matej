@@ -108,6 +108,14 @@ def import_one(code,cfg,source):
                     a=max(a,cutoff)
                     start_key=int(a.strftime("%Y%m%d"))
                     s=[max(s[0],start_key) if s[0] else 0,s[1],s[2],[x for x in s[3] if x>=start_key],[x for x in s[4] if x>=start_key]]
+                # Explicit source-declared horizon, never expand service dates.
+                if opts.get("notAfter"):
+                    cap=dt.date.fromisoformat(opts["notAfter"])
+                    if b<cutoff or a>cap:continue
+                    a=max(a,cutoff);b=min(b,cap)
+                    if a>b:continue
+                    lo_key=int(a.strftime("%Y%m%d"));hi_key=int(b.strftime("%Y%m%d"))
+                    s=[max(s[0],lo_key) if s[0] else 0,min(s[1],hi_key) if s[1] else 0,s[2],[x for x in s[3] if lo_key<=x<=hi_key],[x for x in s[4] if lo_key<=x<=hi_key]]
                 if (b-a).days>3660:continue
                 while a<=b and not active(s,a):a+=dt.timedelta(days=1)
                 while b>=a and not active(s,b):b-=dt.timedelta(days=1)
