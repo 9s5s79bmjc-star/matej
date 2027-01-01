@@ -78,7 +78,7 @@ for fid,name,url,license in extra:
     if fid not in seen:feeds.append({'id':fid,'name':name,'provider':name,'url':url,'license':license,'region':'Spain','city':''})
 feeds.sort(key=priority)
 ALTERNATES={
- 'es-metro-madrid':['https://crtm.maps.arcgis.com/sharing/rest/content/items/5c7f2951962540d69ffe8f640d94c246/data','https://gtfs-source-feeds.transit.land/es-nap-1134.zip'],
+ 'es-metro-madrid':['https://crtm.maps.arcgis.com/sharing/rest/content/items/5c7f2951962540d69ffe8f640d94c246/data','https://files.mobilitydatabase.org/mdb-794/latest.zip','https://gtfs-source-feeds.transit.land/es-nap-1134.zip'],
  'es-renfe-ld':['https://gtfs-source-feeds.transit.land/es-nap-1098.zip'],
  'es-flixbus':['https://transport.beta.gouv.fr/resources/11681/download'],
  'mdb-2825':['https://gtfs-source-feeds.transit.land/es-nap-1133.zip'],
@@ -86,14 +86,28 @@ ALTERNATES={
  'mdb-3455':['https://api.arroyobus.net/riobus-4d55e050cef1/gtfs.zip'],
  'mdb-2779':['https://gtfs-source-feeds.transit.land/es-nap-2160.zip'],
  'mdb-3081':['https://api.sparelabs.com/v1/gtfs/generate/organization/78112279-c065-4987-be69-bc18ab604142'],
- 'mdb-2807':['https://gtfs-source-feeds.transit.land/es-nap-2554.zip'],
+ 'mdb-2795':['https://gtfs-source-feeds.transit.land/es-nap-2071.zip'],
+ 'mdb-2807':['https://gtfs-source-feeds.transit.land/es-nap-1913.zip','https://gtfs-source-feeds.transit.land/es-nap-2554.zip'],
  'mdb-2785':['https://gtfs-source-feeds.transit.land/es-nap-1766.zip'],
+}
+# Official NAP sources. Use the documented ApiKey header only when the repository owner
+# has configured a key. Never publish credentials or forward them on redirects.
+NAP_API_KEY=os.environ.get('SPAIN_NAP_API_KEY','').strip()
+NAP_FALLBACK_IDS={
+ 'es-metro-madrid':('1134',),
+ 'es-ouigo':('1766',),
+ 'mdb-2785':('1766',),
+ 'mdb-2795':('2071',),
+ 'mdb-2807':('1913','2554'),
+ 'mdb-2814':('1527',),
 }
 RT_TRIPS={'es-renfe-ld','mdb-2653','mdb-2720','es-ouigo','es-flixbus','tdg-82386','mdb-2212','mdb-2400','mdb-3508','mdb-3052','mdb-2681','mdb-2713','mdb-892','mdb-2682','mdb-797','mdb-2715','mdb-2732','mdb-2731','mdb-2736','mdb-2776'}
 def convert(f):
     # Spool large archives to disk instead of keeping the compressed archive in RAM.
     with tempfile.TemporaryFile() as tmp:
         req=urllib.request.Request(f['url'],headers={'User-Agent':'Spain public transport timetable importer/1.0'})
+        if NAP_API_KEY and urlparse(f['url']).scheme=='https' and urlparse(f['url']).netloc=='nap.transportes.gob.es':
+            req.add_unredirected_header('ApiKey',NAP_API_KEY)
         with urllib.request.urlopen(req,timeout=90) as r:
             total=0
             while True:
@@ -139,7 +153,12 @@ def convert_zip(f,z):
     for r in rows('routes.txt'):
         m=mode(r.get('route_type'))
         if not m:continue
-        rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider'])])
+        operator=an.get(r.get('agency_id','')) or (agencies[0].get('agency_name','') if agencies else f['provider'])
+        # Aragón-wide fallback is accepted only for the Albarracín/T10 operator.
+        if f['id']=='mdb-2807' and ('2554' in f['url']) and not re.search(r'albarrac[ií]n|serran[ií]a de albarrac|\bT10\b',operator,re.I):continue
+        if f['id']=='es-metro-madrid' and m!='metro':continue
+        if f['id']=='mdb-2814' and m!='ferry':continue
+        rr[r['route_id']]=len(routes);routes.append([r.get('route_short_name') or r['route_id'],r.get('route_long_name',''),m,operator])
     # Retain foreign stops of Spain-touching international journeys. For the
     # pan-European feed first identify trips with at least one Iberian stop.
     international=f['id'] in ('es-flixbus','es-renfe-ld','tdg-82386')
@@ -196,12 +215,17 @@ def task(f):
     try:
         if 'AECFA' in f['provider']:raise ValueError('air transport excluded from ground transport radar')
         errors=[]
-        for url in list(dict.fromkeys(ALTERNATES.get(f['id'],[])+[f['url']])):
+        # Prefer dedicated government data when credentials are available, otherwise
+        # try the public mirrors; all sources still require valid dated calendars.
+        nap_urls=['https://nap.transportes.gob.es/api/Fichero/download/'+i for i in NAP_FALLBACK_IDS.get(f['id'],())] if NAP_API_KEY else []
+        urls=nap_urls+ALTERNATES.get(f['id'],[])+[f['url']]
+        for url in list(dict.fromkeys(urls)):
             try:
                 item=dict(f,url=url)
                 return f,convert(item),None
             except Exception as e:
                 errors.append(str(e));print(f['id'],url,str(e),flush=True)
+        if f['id'] in NAP_FALLBACK_IDS and not NAP_API_KEY:errors.append('official NAP API key not configured')
         raise ValueError(' / '.join(errors))
     except Exception as e:return f,None,str(e)[:160]
 index=[];total=0
@@ -243,7 +267,7 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
 ok=[x for x in index if x['status']=='ok']
 if not ok:raise RuntimeError('No verified feed imported')
 # Verify whether individual operators are already present in regional combined datasets.
-targets={'mdb-2779':r'autocorb','mdb-3081':r'reus transport|transport.*reus','mdb-2807':r'albarrac[ií]n|serran[ií]a de albarrac','mdb-2785':r'ouigo','mdb-2765':r'iberconsa|\baisa\b','mdb-2814':r'bale[aàá]ria'}
+targets={'es-ouigo':r'ouigo','es-metro-madrid':r'metro de madrid','mdb-2795':r'ancebus','mdb-2779':r'autocorb','mdb-3081':r'reus transport|transport.*reus','mdb-2807':r'albarrac[ií]n|serran[ií]a de albarrac','mdb-2785':r'ouigo','mdb-2765':r'iberconsa|\baisa\b','mdb-2814':r'bale[aàá]ria'}
 for f in index:
     if f.get('status')!='ok' and f['id'] in targets:
         matches=[]
@@ -251,6 +275,7 @@ for f in index:
             p=root/(item['id']+'.json')
             data=json.loads(p.read_text())
             routeids={i for i,r in enumerate(data['routes']) if re.search(targets[f['id']],r[3],re.I)}
+            if f['id']=='es-metro-madrid':routeids={i for i in routeids if data['routes'][i][2]=='metro'}
             if f['id']=='mdb-2765':
                 # AISA elsewhere does not establish Ciudad Real urban coverage.
                 routeids={i for i in routeids if re.search(r'ciudad real|seseña|sesena',data['routes'][i][1],re.I)}
