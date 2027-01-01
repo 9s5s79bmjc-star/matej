@@ -39,6 +39,82 @@ def sec(s):
     except:return None
 def mode(t):
     return 'tram' if t==0 or 900<=t<1000 else 'monorail' if t==12 or t==405 else 'metro' if t==1 or 400<=t<500 else 'rail' if t==2 or 100<=t<200 else 'trolleybus' if t==11 or 800<=t<900 else 'bus' if t==3 or 200<=t<300 or 700<=t<900 else None
+# ZTM's official CC-BY catalogue publishes one disjoint GTFS packet per
+# service period. The older mirror normally gives only three days.
+# Discover the primary packets each run; on incomplete/failed discovery
+# preserve the old mirror rather than creating duplicate or invented trips.
+GZM_CATALOG='https://otwartedane.metropoliagzm.pl/api/3/action/package_show?id=rozklady-jazdy-i-lokalizacja-przystankow-gtfs-wersja-rozszerzona'
+GZM_ARCHIVES={}
+def select_gzm_sources(catalog):
+    official=[]
+    claimed=set()
+    covered=set()
+    try:
+        package=json.loads(get(GZM_CATALOG,2_000_000))
+        if not package.get('success') or package['result'].get('license_id')!='cc-by':
+            raise ValueError('official CC-BY catalogue unavailable')
+        resources=[r for r in package['result']['resources'] if
+            str(r.get('url','')).startswith('https://otwartedane.metropoliagzm.pl/dataset/') and
+            str(r.get('url','')).lower().endswith('.zip')]
+        if len(resources)>20:
+            raise ValueError('unexpected number of official packets')
+        def read_resource(r):
+            raw=get(r['url'],30_000_000)
+            with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                if sum(f.file_size for f in z.infolist())>650_000_000:
+                    raise ValueError('expanded feed too large')
+                names={n.rsplit('/',1)[-1]:n for n in z.namelist()}
+                if not {'feed_info.txt','routes.txt','trips.txt','stop_times.txt','stops.txt'}.issubset(names):
+                    raise ValueError('incomplete GTFS packet')
+                def rows(f):
+                    if f in names:
+                        with z.open(names[f]) as stream:
+                            yield from csv.DictReader(io.TextIOWrapper(stream,encoding='utf-8-sig',errors='replace',newline=''))
+                info=next(rows('feed_info.txt'))
+                first=dt.datetime.strptime(info['feed_start_date'],'%Y%m%d').date()
+                last=dt.datetime.strptime(info['feed_end_date'],'%Y%m%d').date()
+                if not 0<=(last-first).days<=31 or not first<=today+dt.timedelta(days=93):
+                    raise ValueError('unexpected packet period')
+                dates={(first+dt.timedelta(days=i)).isoformat() for i in range((last-first).days+1)}
+                route_ids=set()
+                for route in rows('routes.txt'):
+                    try:
+                        if mode(int(route['route_type'])):route_ids.add(route['route_id'])
+                    except (ValueError,TypeError,KeyError):pass
+                report=calendar_audit(rows,route_ids,today)
+                positive={d for d,n in report['daily_trip_templates'].items() if n>0}
+                if not positive.issubset(dates):
+                    raise ValueError('service calendar outside packet period')
+                return r,raw,first,last,dates,positive
+        # The publisher updates one complete packet at a time. If versions
+        # ever overlap, use the most recently published complete packet.
+        resources.sort(key=lambda r:r.get('last_modified') or r.get('metadata_modified') or '',reverse=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            jobs=[pool.submit(read_resource,r) for r in resources]
+            for f in jobs:
+                try:
+                    r,raw,first,last,dates,positive=f.result()
+                except Exception as e:
+                    print('ZTM official packet skipped:',str(e)[:160],flush=True)
+                    continue
+                if dates&claimed or not positive:continue
+                sid='pl-gzm-'+first.strftime('%Y%m%d')
+                rec={'id':sid,'name':'Transport GZM – oficiální jízdní řády ZTM',
+                     'url':r['url'],'license':'CC BY – GZM ZTM (otwartedane.metropoliagzm.pl)',
+                     'zone':'Europe/Warsaw','source_period_from':first.isoformat(),'source_period_to':last.isoformat()}
+                official.append((rec,raw))
+                claimed.update(dates)
+                covered.update(positive)
+        required={(today+dt.timedelta(days=i)).isoformat() for i in range(3)}
+        if not required.issubset(covered):
+            raise ValueError('official packets do not cover the current 48-hour map window')
+        GZM_ARCHIVES.update((rec['id'],raw) for rec,raw in official)
+        print('ZTM official:',len(official),'disjoint packets; date coverage through',max(covered),flush=True)
+        return [s for s in catalog if s['id']!='pl-15']+[rec for rec,raw in official]
+    except Exception as e:
+        print('ZTM official catalogue fallback to existing mirror:',str(e)[:160],flush=True)
+        GZM_ARCHIVES.clear()
+        return catalog
 def process(src):
     # Large nationwide train feeds must be downloaded to a temporary disk file.
     # CSV members are streamed, not extracted or loaded into RAM.
@@ -72,7 +148,8 @@ def process(src):
                 except Exception as e:errors.append(str(e))
             else:raise ValueError('; '.join(errors))
         else:
-            z=zipfile.ZipFile(io.BytesIO(get(src['url'])))
+            raw=GZM_ARCHIVES.pop(src['id'],None)
+            z=zipfile.ZipFile(io.BytesIO(raw if raw is not None else get(src['url'])))
         if sum(f.file_size for f in z.infolist())>650_000_000:raise ValueError('expanded feed too large')
     def rows(name):
         p=next((x for x in z.namelist() if x.rsplit('/',1)[-1]==name+'.txt'),None)
@@ -212,6 +289,8 @@ def process(src):
     if src['id'] in ('polish-trains','cz-rail'):archive.close()
     return result,audit
 def run():
+    global sources
+    sources=select_gzm_sources(sources)
     work=pathlib.Path(tempfile.mkdtemp(dir='.'))
     handles=[gzip.open(work/('%02d.jsonl.gz'%h),'wt',encoding='utf-8',compresslevel=5) for h in range(48)]
     ok=[];bad=[];no_current=[]
