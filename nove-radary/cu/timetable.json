@@ -205,6 +205,21 @@
       "Moa · město (orientační)",
       20.6578,
       -74.9508
+    ],
+    "angosta": [
+      "Angosta (ZED Mariel) · orientační nádraží",
+      22.98766,
+      -82.79153
+    ],
+    "tulipan": [
+      "Havana · 19 de Noviembre (Tulipán)",
+      23.11561,
+      -82.39231
+    ],
+    "artemisarail": [
+      "Artemisa · železniční stanice",
+      22.80815,
+      -82.75946
     ]
   },
   "links": {
@@ -242,7 +257,15 @@
     "camagueyCurrent": "https://guiacubana.com/guias/guia-camaguey.html",
     "officialBooking": "https://www.granma.cu/cuba/2026-08-10/informan-sobre-adecuaciones-en-las-reservas-de-capacidades-para-los-servicios-de-transportacion-nacional-de-pasajeros-10-08-2026-15-08-12",
     "cubaSales": "https://telemetr.me/content/EmpresaViajero",
-    "santiagoManzanillo": "https://www.granma.cu/cuba/2026-12-11/restablecidos-dos-trenes-con-salida-desde-santiago-de-cuba"
+    "santiagoManzanillo": "https://www.granma.cu/cuba/2026-12-11/restablecidos-dos-trenes-con-salida-desde-santiago-de-cuba",
+    "ferromar": "https://artemisaradio.wordpress.com/2026/08/02/retomara-recorrido-tren-viajero-desde-artemisa-a-la-habana/",
+    "ferromarCurrent": "https://guiacubana.com/guias/guia-artemisa.html",
+    "ferromarReturn": "https://www.cibercuba.com/noticias/2026-07-31-u1-e208574-s27061-nid336721-reanuda-tren-artemisa-habana-cubanos-preguntan",
+    "ferromarDuration": "https://www.directoriocubano.info/panorama/cambios-en-la-programacion-e-itinerario-del-tren-artemisa-la-habana/",
+    "moronCurrent": "https://www.directoriocubano.info/servicios/tren-moron-camaguey-pasaje-1500-pesos/",
+    "tunasSuspended": "https://www.directoriocubano.info/las-tunas/trenes-locales-las-tunas-suspension-combustible/",
+    "tourSchedule": "https://holiadventure.com/es/tour/522oA/paseo-en-tren-por-el-valle-de-los-ingenios",
+    "hersheySuspended": "https://guiacubana.com/guias/guia-mayabeque.html"
   },
   "trips": [
     {
@@ -1351,6 +1374,64 @@
       ],
       "price": "až 718 CUP (oznámeno 26. 9. 2026)",
       "note": "Pravidelný rozpis zveřejněný 26. 9. 2026, tedy i pro pátek 1. 1. pouze jako orientační předpoklad. Sváteční provoz a palivo nebyly potvrzeny. Jde o časový odhad, ne skutečnou polohu nebo volná místa."
+    },
+    {
+      "id": "R05",
+      "source": "ferromar",
+      "mode": "rail",
+      "operator": "Ferromar S.A. / Tren Viajero",
+      "days": [
+        1,
+        5
+      ],
+      "validTo": "2027-01-31",
+      "stops": [
+        {
+          "station": "angosta",
+          "minute": 345
+        },
+        {
+          "station": "artemisarail",
+          "minute": 440
+        },
+        {
+          "station": "tulipan",
+          "minute": 545
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": false,
+      "durationSource": "ferromarDuration",
+      "note": "Oficiální rozpis obnovení 7. 8. 2026: 5:45 z Angosty a odjezd z Artemisy 7:20, včetně neznámé délky stání. Příjezd 9:05 je přibližný podle doby cesty zveřejněné v roce 2024. Lednové termíny jsou předpoklad pravidelného pondělního a pátečního rozpisu, sváteční provoz nepotvrzen. Prosincová zpráva nemohla potvrdit, že vlak nadále jede."
+    },
+    {
+      "id": "R06",
+      "source": "ferromarReturn",
+      "mode": "rail",
+      "operator": "Ferromar S.A. / Tren Viajero",
+      "days": [
+        1,
+        5
+      ],
+      "validTo": "2027-01-31",
+      "stops": [
+        {
+          "station": "tulipan",
+          "minute": 920
+        },
+        {
+          "station": "artemisarail",
+          "minute": 1025
+        },
+        {
+          "station": "angosta",
+          "minute": 1105
+        }
+      ],
+      "arrivalEstimated": true,
+      "estimatedAfterDeparture": true,
+      "durationSource": "ferromarDuration",
+      "note": "Oficiálně ohlášený odjezd z Havany 15:20. Další časy ≈ podle doby jízdy historického rozpisu z července 2024 (včetně možné přestávky v Artemise); příjezd do Angosty nebyl zveřejněn. Lednové termíny jsou předpoklad pravidelného pondělního a pátečního rozpisu, sváteční provoz nepotvrzen."
     }
   ],
   "refs": [
@@ -1399,10 +1480,10 @@
         "moron"
       ],
       "title": "Ciego de Ávila – Morón",
-      "note": "Regionální železniční spojení podle přehledu Seat61; současné časy a provoz nepotvrzeny.",
+      "note": "Stanice Majagua oznámila obnovení Morón–Ciego de Ávila 23. 9. 2026, 4 spoje denně, přes Pina a Ceballos, 300 CUP; dál do Camagüey oznámen první spoj 25. 9. za 1500 CUP. Současné konkrétní časy nezveřejněné, proto bez pohyblivých teček.",
       "sources": [
-        "rail",
-        "ministry"
+        "moronCurrent",
+        "rail"
       ]
     },
     {
@@ -1413,9 +1494,9 @@
         "casablanca"
       ],
       "title": "Hershey – místní železnice",
-      "note": "Historická elektrická železniční trať; současný rozpis a provoz neověřeny.",
+      "note": "Historická celá trať Casablanca–Matanzas mimo provoz od roku 2017, ramal Hershey–Jaruco přerušen od poloviny 2025. Ohlášená rekonstrukce, obnovení provozu nepotvrzeno.",
       "sources": [
-        "rail",
+        "hersheySuspended",
         "ministry"
       ]
     },
@@ -1425,10 +1506,11 @@
         "iznaga"
       ],
       "title": "Turistický vlak Valle de los Ingenios",
-      "note": "Výletní vlak podle oficiálního turistického portálu, provoz a denní termíny nutno potvrdit na místě.",
+      "note": "Nabídka okružního turistického vlaku Trinidad – Manaca Iznaga – Guachinango uvádí 9:30–14:30. Zdroje se rozcházejí, skutečný lednový provoz nelze potvrdit; může jezdit silniční náhrada, proto bez pohyblivé tečky.",
       "sources": [
-        "tour",
-        "tourNote"
+        "tourSchedule",
+        "tourNote",
+        "tour"
       ]
     },
     {
@@ -1529,6 +1611,32 @@
       "note": "Ferrocarriles de Oriente oznámily první cestu 12. 12. 2026, odjezd 5:10, zpět 14:00, 800 CUP. Opakování v lednu není potvrzeno.",
       "sources": [
         "santiagoManzanillo"
+      ]
+    },
+    {
+      "stations": [
+        "angosta",
+        "artemisarail",
+        "tulipan"
+      ],
+      "title": "Ferromar Angosta – Artemisa – Havana",
+      "note": "Pondělí a pátek od 7. 8. 2026: Angosta 5:45, Artemisa odjezd 7:20; zpět Havana Tulipán 15:20. Další časy odhad z historického rozpisu, provoz a svátky nepotvrzeny. Jízdenky na nádraží.",
+      "sources": [
+        "ferromar",
+        "ferromarReturn",
+        "ferromarCurrent",
+        "ferromarDuration"
+      ]
+    },
+    {
+      "stations": [
+        "tunas",
+        "camaguey"
+      ],
+      "title": "Las Tunas – Camagüey",
+      "note": "Regionální vlak pozastaven od 16. 11. 2026 kvůli nedostatku paliva. Nové otevření není doloženo, bez pohyblivé tečky.",
+      "sources": [
+        "tunasSuspended"
       ]
     }
   ],
