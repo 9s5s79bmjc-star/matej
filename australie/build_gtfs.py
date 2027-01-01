@@ -101,6 +101,27 @@ def mode(t):
     if t==4 or 1000<=t<1200:return "ferry"
     if t==3 or 200<=t<300 or 700<=t<900:return "bus"
     return "other"
+SCO_CORRECTION_SOURCE="https://transportnsw.info/documents/timetables/93-SCO-South-Coast-Line-20270110.pdf"
+# TfNSW published these permanent weekend changes from Jan 10, 2027.
+# Only correct a matching stale four-stop GTFS pattern; do not override changed
+# trackwork patterns, weekday services, cancellations, or already updated data.
+SCO_CORRECTIONS=(
+    (("Kiama", "Gerringong", "Berry", "Bomaderry"),
+     ("09:56:00", "10:05:00", "10:14:00", "10:24:00"),
+     ("09:52:00", "10:00:00", "10:09:00", "10:18:00")),
+    (("Bomaderry", "Berry", "Gerringong", "Kiama"),
+     ("10:31:00", "10:41:00", "10:50:00", "10:59:00"),
+     ("10:23:00", "10:33:00", "10:42:00", "10:51:00")),
+)
+def corrected_sco_stops(code,route,date,ss,stops):
+    if code!="nsw-tr-3431f95d3c" or route!="4T.T.SCO" or not dt.date(2027,1,10)<=date<=dt.date(2027,1,31) or date.weekday()<5:return ss
+    names=tuple(stops[x[1]][0].split(" Station",1)[0] for x in ss)
+    old=tuple(x[3] for x in ss)
+    for expected_names,expected_times,new_times in SCO_CORRECTIONS:
+        if names==expected_names and old==tuple(map(seconds,expected_times)):
+            # Published times are timetable values; do not invent dwell seconds.
+            return [(seq,sid,seconds(new),seconds(new)) for (seq,sid,_,_),new in zip(ss,new_times)]
+    return ss
 def parse(z,feed,sub,output,calendar_reports):
     code,name,url,website,default_tz=feed
     files={f.filename.rsplit("/",1)[-1]: f for f in z.infolist() if not f.is_dir()}
@@ -176,12 +197,14 @@ def parse(z,feed,sub,output,calendar_reports):
                 # GTFS day begins at local noon minus 12 hours, robust across DST.
                 tzbase[key]=int(dt.datetime.combine(date,dt.time(12),ZoneInfo(tz)).timestamp())-43200
             base=tzbase[key]
+            actual_ss=corrected_sco_stops(code,t["route_id"],date,ss,stops)
+            actual_start,actual_end=actual_ss[0][3],actual_ss[-1][2]
             for off in offsets:
-                absstart,absend=base+start+off,base+end+off
+                absstart,absend=base+actual_start+off,base+actual_end+off
                 for wd,slot,ts in WINDOWS:
                     if absstart>ts+STEP+3600 or absend<ts-1800:continue
                     target=output[(wd,slot)];idx=target["lookup"];data=target["stops"];st=[]
-                    for _,sid,a,d in ss:
+                    for _,sid,a,d in actual_ss:
                         sk=(sub,sid)
                         if sk not in idx:
                             idx[sk]=len(data)
@@ -217,6 +240,7 @@ def load(feed,dst):
             calendar=combine_audits(calendar_reports)
             if not count:raise NoCurrentTrips("No current timed trips",calendar)
     source={"id":code,"name":name,"url":url,"website":website,"ok":True,"timezone":tz,"source_calendar":calendar}
+    if code=="nsw-tr-3431f95d3c":source["calendar_correction"]={"source":SCO_CORRECTION_SOURCE,"scope":"Jan 10–31, 2027: exact matching two SCO weekend trips only"}
     # Each source/day/slot separate, so one national view can load only the available subsets.
     prefix=dst/code;prefix.mkdir(parents=True,exist_ok=True)
     keep=set()
