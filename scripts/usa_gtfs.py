@@ -129,6 +129,10 @@ for f in feeds:
         f['alternates']=list(dict.fromkeys([f['url']]+f['alternates']));f['url']='https://rrgtfsfeeds.s3.amazonaws.com/gtfs_subway.zip';f['overview']=True
 # Known current publisher URLs, checked against Transitland's active feed directory.
 SOURCE_REPAIRS={
+    'mdb-79':'https://passio3.com/yubasutter/passioTransit/gtfs/google_transit.zip',
+    'mdb-17':'https://rapid.nationalrtap.org/GTFSFileManagement/UserUploadFiles/11462/ycatfeed1.zip',
+    'mdb-97':'https://www.omnitrans.org/google/google_transit.zip',
+    'mdb-994':'https://citycommbus.com/gtfs',
     'mdb-3178':'https://www.cecilcountymd.gov/DocumentCenter/View/5246/Cecil-County-MD---GTFS',
     'ntd-40055':'https://www.bristoltn.org/DocumentCenter/View/10245/btt-bristol-tn-us',
     'mdb-340':'https://gopasco.rideralerts.com/InfoPoint/gtfs-zip.ashx',
@@ -148,6 +152,10 @@ for f in feeds:
         f['url']=u
         if f['id']=='ntd-90217' and not f['license']:
             f['license']='https://www.manteca.gov/384/GTFS-Data'
+        if f['id']=='mdb-79' and not f['license']:
+            f['license']='https://www.yubasuttertransit.com/general-transit-feed-specification-gtfs'
+        if f['id']=='mdb-17' and not f['license']:
+            f['license']='https://www.yumaycat.gov/gtfs'
         if f['id']=='mdb-2608' and not f['license']:
             f['license']='https://www.heleonbus.hawaiicounty.gov/resources/document-library-and-links/general-transit-feed-specifications-gtfs'
 byid={f['id']:f for f in feeds}
@@ -206,6 +214,15 @@ def convert_zip(f,z):
         if i is None:continue
         if (r.get('exception_type') or '').strip()=='1':masks[r['service_id'].strip()]|=1<<i
         elif (r.get('exception_type') or '').strip()=='2':masks[r['service_id'].strip()]&=~(1<<i)
+    info=next(rows('feed_info.txt'),{})
+    def iso_date(key):
+        value=(info.get(key) or '').replace('-','')
+        return value[:4]+'-'+value[4:6]+'-'+value[6:] if re.fullmatch(r'\d{8}',value) else None
+    info_from,info_through=iso_date('feed_start_date'),iso_date('feed_end_date')
+    if f['id']=='mdb-79' and 'passio3.com/yubasutter/' in f['url'] and info_from and info_through:
+        # The operator's rolling Passio feed explicitly promises this range.
+        published=sum(1<<i for i,d in enumerate(days) if info_from<=d.isoformat()<=info_through)
+        for sid in masks:masks[sid]&=published
     if not any(masks.values()):raise ValueError('no valid calendar for '+days[0].isoformat()+' to '+days[-1].isoformat())
     an={a.get('agency_id',''):a.get('agency_name','') for a in agencies}
     az={a.get('agency_id',''):canonical_tz(a.get('agency_timezone') or tz) for a in agencies}
@@ -271,7 +288,7 @@ def convert_zip(f,z):
     bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)]
     packed=gzip.compress(blob,compresslevel=5,mtime=0)
     active_dates=[d.isoformat() for i,d in enumerate(days) if active_mask & (1<<i)]
-    return packed,dict(f,schema=3,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
+    return packed,dict(f,schema=3,bounds=bounds,stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(packed),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok',feed_info_from=info_from,feed_info_through=info_through)
 
 def alaska_published_winter(f):
     """Official 2026/27 Alaska Railroad winter timetable; use only if GTFS fails.
@@ -334,21 +351,76 @@ def alaska_published_winter(f):
     blob=gzip.compress(json.dumps(data,ensure_ascii=False,separators=(',',':')).encode(),compresslevel=5,mtime=0)
     return blob,dict(f,url=schedule,source_type='official published timetable fallback',schema=3,bounds=[min(s[1] for s in stops),min(s[2] for s in stops),max(s[1] for s in stops),max(s[2] for s in stops)],stops=len(stops),routes=len(routes),trips=len(departures),bytes=len(blob),through=active_dates[-1],active_through=active_dates[-1],active_dates=active_dates,requested_through=days[-1].isoformat(),updated=now.isoformat(),status='ok')
 
+def merge_source_cutover(prior,new):
+    """Preserve dated departures before the succeeding publisher calendar begins.
+    Calendars produced by convert_zip share the same date window. Old rows are
+    retained only strictly before the first active date in the new source.
+    """
+    if not prior or not new:return new
+    prior_blob,old_meta=prior;new_blob,new_meta=new
+    cutover=min(new_meta.get('active_dates') or [''])
+    if new_meta.get('feed_info_from'):cutover=min(cutover,new_meta['feed_info_from'])
+    if not cutover or not any(d<cutover for d in old_meta.get('active_dates',[])):return new
+    old=json.loads(gzip.decompress(prior_blob));current=json.loads(gzip.decompress(new_blob))
+    if old.get('schema')!=3 or current.get('schema')!=3 or old['dates']!=current['dates'] or old['tz']!=current['tz']:return new
+    keep=sum(1<<i for i,d in enumerate(old['dates']) if d<cutover)
+    def mask(value):return int(value,16) if isinstance(value,str) else value
+    def remap_rows(target,source):
+        idx={json.dumps(row,ensure_ascii=False,separators=(',',':')):i for i,row in enumerate(target)}
+        remap={}
+        for i,row in enumerate(source):
+            key=json.dumps(row,ensure_ascii=False,separators=(',',':'))
+            if key not in idx:idx[key]=len(target);target.append(row)
+            remap[i]=idx[key]
+        return remap
+    if not any(mask(row[2])&keep for row in old['departures']):return new
+    stops=remap_rows(current['stops'],old['stops']);routes=remap_rows(current['routes'],old['routes'])
+    patterns=remap_rows(current['patterns'],[[routes[r],head,[[stops[stop],a,b] for stop,a,b in seq]] for r,head,seq in old['patterns']])
+    existing={(p,start,t,n,approx):i for i,(p,start,m,t,n,approx) in enumerate(current['departures'])}
+    kept=0
+    for p,start,m,t,n,approx in old['departures']:
+        active=mask(m)&keep
+        if not active:continue
+        p=patterns[p];key=(p,start,t,n,approx)
+        if key in existing:
+            row=current['departures'][existing[key]]
+            row[2]=wire_mask(mask(row[2])|active)
+        else:
+            existing[key]=len(current['departures'])
+            current['departures'].append([p,start,wire_mask(active),t,n,approx])
+        kept|=active
+    blob=json.dumps(current,ensure_ascii=False,separators=(',',':')).encode()
+    if len(blob)>75000000:return new
+    packed=gzip.compress(blob,compresslevel=5,mtime=0)
+    active=sorted(set(new_meta['active_dates'])|{d for i,d in enumerate(old['dates']) if kept&(1<<i)})
+    geometry=[min(x[1] for x in current['stops']),min(x[2] for x in current['stops']),max(x[1] for x in current['stops']),max(x[2] for x in current['stops'])]
+    meta=dict(new_meta,stops=len(current['stops']),routes=len(current['routes']),trips=len(current['departures']),bytes=len(packed),bounds=geometry,active_dates=active,through=active[-1],active_through=active[-1],source_segments=[{'url':old_meta['url'],'active_dates':[d for d in active if d<cutover]},{'url':new_meta['url'],'active_dates':new_meta['active_dates']}],source_date_cutover=cutover)
+    return packed,meta
+
 def task(f):
-    errors=[];stale=None
+    errors=[];best=None;candidates=[]
+    # A stale-but-still-current catalog archive is not the final answer when a
+    # publisher URL is available, particularly around year boundaries.
+    renewal_cutoff=(today+datetime.timedelta(days=7)).isoformat()
     for url in list(dict.fromkeys([f['url']]+f['alternates'])):
         try:
             candidate=convert(dict(f,url=url))
-            if candidate[1].get('active_through','')<today.isoformat():
-                errors.append('calendar ended '+candidate[1].get('active_through',''))
-                if stale is None or candidate[1].get('active_through','')>stale[1].get('active_through',''):stale=candidate
-                continue
-            return f,candidate,None
+            candidates.append(candidate)
+            end=candidate[1].get('active_through','')
+            if end<today.isoformat():errors.append('calendar ended '+end)
+            if best is None or end>best[1].get('active_through',''):best=candidate
+            # If the first validated source extends beyond the urgent window,
+            # preserve normal incremental import behavior and avoid needless pulls.
+            if end>renewal_cutoff and min(candidate[1].get('active_dates') or ['9999-12-31'])<=today.isoformat() and len(candidates)==1:return f,candidate,None
         except Exception as e:errors.append(str(e));print(f['id'],str(e)[:120],flush=True)
-    if f['id']=='us-alaska-rail':
+    if f['id']=='us-alaska-rail' and (best is None or best[1].get('active_through','')<today.isoformat()):
         try:return f,alaska_published_winter(f),None
         except Exception as e:errors.append(str(e))
-    if stale is not None:return f,stale,None
+    if best is not None:
+        start=min(best[1].get('active_dates') or [''])
+        earlier=[c for c in candidates if c is not best and any(d<start for d in c[1].get('active_dates',[]))]
+        if earlier:best=merge_source_cutover(max(earlier,key=lambda c:c[1].get('active_through','')),best)
+        return f,best,None
     return f,None,' / '.join(errors)[:180]
 try:old=json.loads((root/'index.json').read_text())
 except Exception:old={}
@@ -362,14 +434,14 @@ for f in feeds:
     else:data[f['id']]=dict(f,status='pending',lastAttempt=p.get('lastAttempt',''))
 # Start with the nationwide operators, then cycle through states, prioritizing missing
 # feeds so a time-limited run continues with the remaining regions on its next run.
-retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('schema')!=3 or not data[f['id']].get('active_dates') or data[f['id']].get('requested_through','')<(today+datetime.timedelta(days=80)).isoformat() or data[f['id']].get('through','')<=(today+datetime.timedelta(days=3)).isoformat()]
+retry=[f for f in feeds if data[f['id']]['status']!='ok' or data[f['id']].get('schema')!=3 or not data[f['id']].get('active_dates') or data[f['id']].get('requested_through','')<(today+datetime.timedelta(days=80)).isoformat() or data[f['id']].get('through','')<=(today+datetime.timedelta(days=7)).isoformat()]
 if os.environ.get('USA_ONLY_NATIONAL')=='1':retry=[f for f in retry if f['national']]
 def refresh_tier(f):
     # Prevent newly missing sources from starving operators due to expire now.
     # Limit urgency to the last week so long-defunct feeds cannot monopolize it.
     old=previous.get(f['id'],{})
     end=old.get('active_through') or old.get('through') or ''
-    if (today-datetime.timedelta(days=7)).isoformat()<=end<=(today+datetime.timedelta(days=3)).isoformat():
+    if (today-datetime.timedelta(days=7)).isoformat()<=end<=(today+datetime.timedelta(days=7)).isoformat():
         return 0
     return 1 if data[f['id']]['status']!='ok' else 2
 def order(f):
