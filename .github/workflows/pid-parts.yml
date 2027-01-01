@@ -1,37 +1,40 @@
 name: Prepare smaller PID timetable files
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/pid-parts.yml'
 permissions:
   contents: write
 concurrency:
-  group: pid-parts
+  group: cz-region-radar
   cancel-in-progress: false
 jobs:
   split:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - name: Split PID by patterns and simplify published geometries
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 1
+      - name: Build and publish from the latest PID source
         run: |
-          python3 scripts/split_pid_timetable.py
-      - name: Publish split files
-        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A cz-radar-data/pid-index.json cz-radar-data/pid-part-*.json
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Publish smaller PID timetable files"
-          published=0
           for attempt in 1 2 3 4 5 6; do
-            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
-              published=1
-              break
-            fi
-            if test -d .git/rebase-merge || test -d .git/rebase-apply; then
-              git rebase --abort
-              exit 1
-            fi
-            sleep $((attempt * 3))
+            git fetch --no-tags origin "refs/heads/${GITHUB_REF_NAME}:refs/remotes/origin/${GITHUB_REF_NAME}"
+            # This is an isolated CI checkout. Regenerate instead of rebasing derived files.
+            git reset --hard "refs/remotes/origin/${GITHUB_REF_NAME}"
+            python3 scripts/split_pid_timetable.py
+            git add -A -- cz-radar-data/pid-index.json ':(glob)cz-radar-data/pid-part-*.json'
+            git diff --quiet || { git status --short; exit 1; }
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Publish smaller PID timetable files"
+            if git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then exit 0; fi
+            sleep $((attempt * 3 + RANDOM % 7))
           done
-          test "$published" = 1
+          exit 1
