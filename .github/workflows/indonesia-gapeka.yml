@@ -1,0 +1,39 @@
+name: Indonesia GAPEKA import
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - scripts/indonesia_gapeka.py
+      - .github/workflows/indonesia-gapeka.yml
+  schedule:
+    - cron: '15 2 * * 1'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: indonesia-gapeka
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse published GAPEKA and validate coordinates
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils
+          python3 scripts/indonesia_gapeka.py
+      - name: Save validated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nove-radary/id/gapeka-2026.json nove-radary/id/gapeka-seed.json nove-radary/id/gapeka-meta.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Indonesia: refresh validated GAPEKA trains"
+          git pull --rebase
+          git push
+      - name: Request Pages rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds || echo "Pages rebuild request unavailable"
