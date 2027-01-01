@@ -1,16 +1,16 @@
 <!doctype html><html lang="cs"><head><script src="/matej/_radar-data-bridge.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>🇦🇺 Austrálie – dopravní radar</title><meta name="radar-version" content="2027-01-01-touch-v3">
+<title>🇦🇺 Austrálie – dopravní radar</title><meta name="radar-version" content="2027-01-01-smooth-v4">
 <link rel="stylesheet" href="/matej/vendor/leaflet-1.9.4/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 *{box-sizing:border-box}html,body,#map{height:100%;height:100dvh;width:100%;margin:0}body{font:14px system-ui,-apple-system,sans-serif;color:#142336;background:#b8d7e3}#map{position:fixed;inset:0}.floating{position:fixed;z-index:1000;left:12px;right:12px;background:rgba(255,255,255,.97);border:1px solid #e1e9ed;border-radius:14px;box-shadow:0 2px 8px #183e5020;padding:12px 14px}header{top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:8px}header strong{font-size:20px;white-space:nowrap}#status{font-size:12px;color:#516477;text-align:right}#notice{top:calc(max(12px,env(safe-area-inset-top)) + 58px);background:#fff8df;border-color:#e9d8a1;font-size:12px;padding:9px 12px;line-height:1.35}footer{bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;font-size:12px;padding:10px 12px}i.dot{width:12px;height:12px;border:3px solid;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:3px;background:#fff}.caption{font-size:11px;color:#667686}.leaflet-popup-content{max-height:min(65vh,460px);overflow:auto;margin:15px 16px;min-width:190px;color:#25364a}.leaflet-popup-content strong{font-size:15px}.table .clock{white-space:nowrap;font-variant-numeric:tabular-nums}.table .date{display:block;color:#617283;font-size:10px;font-weight:400}.table td:nth-child(2),.table td:nth-child(3){width:25%;text-align:right}.table th:nth-child(2),.table th:nth-child(3){text-align:right}.table td:first-child{overflow-wrap:anywhere}.trip-progress{margin-top:8px;padding:7px 8px;border-radius:7px;background:#eef4fa;font-size:12px}.table-note{font-size:10px;color:#617283}.popup-inner{padding-bottom:4px}@media(max-width:500px){.leaflet-popup-content{max-height:min(53dvh,420px);margin:13px 12px;min-width:0}.table{font-size:11px}.table td,.table th{padding:4px 3px}footer{gap:4px 9px;padding:7px 10px}#notice{font-size:11px;padding:6px 10px}}.leaflet-popup-content a{color:#1767bd}.details{margin-top:7px;font-size:12px;color:#597080}.table{width:100%;border-collapse:collapse;font-size:12px;margin:9px 0}.table th,.table td{padding:5px 4px;border-bottom:1px solid #e9edf0;text-align:left}.table th{color:#5d7186;font-weight:600}.table td:first-child{max-width:170px}.table .next{font-weight:bold;background:#eaf3ff}.legend-link{color:#5e7386;text-decoration:underline;cursor:pointer}#sources{display:none;position:fixed;z-index:1200;left:12px;right:12px;top:80px;bottom:80px;border-radius:14px;background:white;box-shadow:0 10px 30px #132f4d45;padding:20px;overflow:auto;line-height:1.5}#sources h2{margin:0 0 8px}#sources .close{float:right;border:0;background:#eef3f8;border-radius:8px;padding:8px 13px;font-size:15px}.leaflet-control-attribution{font-size:10px!important}@media(min-width:700px){header,#notice,footer{max-width:620px}#sources{max-width:550px;bottom:auto;max-height:80vh}}
-header.floating{padding:7px 10px}header strong{font-size:17px}#notice{top:calc(max(12px,env(safe-area-inset-top)) + 42px)}footer.floating{bottom:calc(18px + env(safe-area-inset-bottom));font-size:11px;gap:3px 7px;padding:6px 9px}.leaflet-popup{z-index:1100}.leaflet-popup-content{overscroll-behavior:contain}.leaflet-popup-pane{z-index:1100}.leaflet-map-pane{z-index:1001}#map{z-index:0}.floating{pointer-events:none}#open-sources{pointer-events:auto}</style></head>
+header.floating{padding:7px 10px}header strong{font-size:17px}#notice{top:calc(max(12px,env(safe-area-inset-top)) + 42px)}footer.floating{bottom:calc(18px + env(safe-area-inset-bottom));font-size:11px;gap:3px 7px;padding:6px 9px}.leaflet-popup{z-index:1100}.leaflet-popup-content{overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}.leaflet-popup-pane{z-index:1100}.leaflet-map-pane{z-index:1001}#map{z-index:0}.floating{pointer-events:none}#open-sources{pointer-events:auto}</style></head>
 <body><main id="map" aria-label="Dopravní mapa Austrálie"></main>
 <header class="floating"><strong>🇦🇺 Austrálie</strong><span id="status">Načítám spoje…</span></header>
 <div id="notice" class="floating">Načítám jízdní řády a živá vozidla.</div>
 <footer class="floating"><span><i class="dot" style="border-color:#2467d0"></i> Vlaky <b id="count-rail">—</b></span><span><i class="dot" style="border-color:#15955a"></i> Busy <b id="count-bus">—</b></span><span><i class="dot" style="border-color:#9841b5"></i> Z toho lůžka <b id="count-sleeper">—</b></span><span><i class="dot" style="border-color:#b263d9"></i> RailBed <b id="count-railbed">—</b></span><span><i class="dot" style="border-color:#263e8c"></i> Noční bez lůžek <b id="count-nighttrain">—</b></span><span><i class="dot" style="border-color:#185a43"></i> Noční busy <b id="count-nightbus">—</b></span><span><i class="dot" style="border-color:#087eaa"></i> Zvláštní vlaky <b id="count-specialrail">—</b></span><span><i class="dot" style="border-color:#d54483"></i> Tramvaje <b id="count-tram">—</b></span><span><i class="dot" style="border-color:#e99a19"></i> Metro <b id="count-metro">—</b></span><span><i class="dot" style="border-color:#148f91"></i> Trajekty <b id="count-ferry">—</b></span><span id="count-other-line" hidden>Ostatní <b id="count-other">—</b></span><span class="caption" id="count-total">Celá Austrálie · načítám</span><span class="caption" id="count-position">● GPS · ○ Odhad</span><span id="open-sources" class="legend-link" tabindex="0" role="button">Zdroje a rezervace</span></footer>
 <section id="sources"><button class="close" id="close-sources">Zavřít</button><h2>Zdroje a rezervace</h2><p>Plné tečky = čerstvá poloha z veřejného GTFS-Realtime. Prázdné tečky = vypočtený odhad z časů. Časy jsou místní pro danou zastávku, včetně nočních přejezdů do dalšího dne a změn časového pásma. Odhad není přesná trasa ani potvrzené zpoždění.</p><div id="feed-status"></div><h3>Dálkové spoje</h3><p>Fialová = typ lůžkového kupé; světle fialová = RailBed; tmavě modrá = dlouhý noční vlak se sedadly; tmavě zelená = dálkový noční autobus. U pravidelných nočních autobusových spojů v mapě nejsou ověřena skutečná lůžka. Základní počty vlaků a autobusů obsahují i podkategorie.</p><div id="manual-status"></div><h3>Nejbližší plánované dálkové vlaky (denní i noční)</h3><div id="night-service-status"></div><h3>Speciální historické vlaky a soukromé zájezdy</h3><p>Na mapě pouze spoje doložené jízdním řádem na konkrétní datum. Neověřené zájezdy a charterové programy nejsou zobrazeny jako vozidla.</p><ul><li><a href="https://puffingbillyrailway.org.au/visit-us/fares-timetables/" target="_blank" rel="noopener">Puffing Billy Railway · Belgrave – Lakeside – Belgrave</a></li><li><a href="https://puffingbillyrailway.org.au/visit-us/fares-timetables/" target="_blank" rel="noopener">Puffing Billy Railway · Belgrave – Gembrook – Belgrave</a></li><li><a href="https://www.gulflander.com.au/planning-and-pricing/departure-times-and-prices" target="_blank" rel="noopener">Gulflander · Normanton → Croydon</a></li><li><a href="https://www.gulflander.com.au/planning-and-pricing/departure-times-and-prices" target="_blank" rel="noopener">Gulflander · Croydon → Normanton</a></li><li><a href="https://wcwr.com.au/plan/journeys/" target="_blank" rel="noopener">West Coast Wilderness Railway · Queenstown – Rinadeena – Queenstown</a></li><li><a href="https://wcwr.com.au/plan/journeys/" target="_blank" rel="noopener">West Coast Wilderness Railway · Queenstown – Lynchford – Queenstown</a></li><li><a href="https://dwellingup.destinationmurray.com.au/activities/hotham-valley-railway-forest-train/" target="_blank" rel="noopener">Hotham Valley Railway · Dwellingup – Etmilyn – Dwellingup</a></li><li><a href="https://dwellingup.destinationmurray.com.au/activities/hotham-valley-railway-forest-train/" target="_blank" rel="noopener">Hotham Valley Railway · Dwellingup – Etmilyn – Dwellingup</a></li><li><a href="https://www.vgr.com.au/goldfields-explorer-2027" target="_blank" rel="noopener">Victorian Goldfields Railway · Maldon – Muckleford – Maldon</a></li><li><a href="https://theqtrain.com.au/timetable-journey/" target="_blank" rel="noopener">The Q Train · Jídelní vlak · Drysdale – Queenscliff – Drysdale</a></li><li><a href="https://theqtrain.com.au/timetable-journey/" target="_blank" rel="noopener">The Q Train · Jídelní vlak · večerní jízda</a></li><li><a href="https://discoverthefleurieu.com.au/events/southern-lights-special-encore-goolwa-to-victor-harbor" target="_blank" rel="noopener">SteamRanger · Southern Lights Special · Goolwa – Victor Harbor</a></li><li><a href="https://www.vintagerailjourneys.com.au/experiences/elvis-special/" target="_blank" rel="noopener">Vintage Rail Journeys · Elvis Rock’n Rail · Sydney – Parkes – Sydney</a></li><li><a href="https://savannahlander.com.au/tour/savannah-rail-runner/" target="_blank" rel="noopener">Savannahlander · Mareeba – Dimbulah – Almaden</a></li><li><a href="https://savannahlander.com.au/tour/savannah-rail-runner/" target="_blank" rel="noopener">Savannahlander · charterový transfer · Cairns → Mareeba</a></li><li><a href="https://tasmaniatours.rezdy.com/118002/port-arthur-day-tour-includes-historic-site-entry" target="_blank" rel="noopener">Pennicott Wilderness Journeys · Hobart – Port Arthur – Hobart</a></li><li><a href="https://coachhire.com.au//barossa-valley-package/taste-of-barossa" target="_blank" rel="noopener">Coach Hire Australia · Adelaide – Barossa Valley – Adelaide (soukromý)</a></li></ul><p><a href="https://transportnsw.info/regional-travel" target="_blank" rel="noopener">NSW TrainLink – XPT a Xplorer, rezervace a výluky</a> (veřejný import Transitous; aktuální výluky a rezervace ověřte u dopravce). Rezervace místa se ověřuje u dopravce.</p><p>Data PTA jsou dostupná bezplatně na <a href="https://www.transperth.wa.gov.au/About/Spatial-Data-Access" target="_blank" rel="noopener">transperth.wa.gov.au</a>. Data GTFS jsou zpracována do časových úseků; další zdroje a jejich licence jsou u příslušného vydavatele. Živý přenos Queenslandu: CC BY 4.0, Department of Transport and Main Roads.</p></section>
-<script src="/matej/vendor/leaflet-1.9.4/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="/matej/flex-world-map.js?v=20261229" data-countries="AU"></script><script src="/matej/shared-bookings.js?v=20261229-world" data-countries="AU"></script>
+<script src="/matej/vendor/leaflet-1.9.4/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="/matej/flex-world-map.js?v=20261229" data-countries="AU"></script><script src="/matej/shared-bookings.js?v=20270101-au4" data-countries="AU" data-compact-country="AU"></script>
 <script>
 'use strict';
 const map=L.map('map',{zoomControl:false,preferCanvas:true,touchZoom:true,minZoom:3,worldCopyJump:true}).fitBounds([[-44.2,112.6],[-10,154.6]],{paddingTopLeft:[16,92],paddingBottomRight:[16,80]});
@@ -146,9 +146,11 @@ async function loadManual(){
   manual=mergeManualRail(data.services);manualLoaded=true;lastManualBuild=0;manualServices();refreshSources();tick();
  }catch(e){manualLoaded=false;refreshSources()}finally{manualPending=false}
 }
-function compileRegional(data){
- const ts=data.start*1000,s=data.source;
- return data.trips.map(t=>{
+async function compileRegional(data){
+ const ts=data.start*1000,s=data.source,result=[];
+ for(let offset=0;offset<data.trips.length;offset+=180){
+ if(offset)await new Promise(resolve=>setTimeout(resolve,0));
+ result.push(...data.trips.slice(offset,offset+180).map(t=>{
   const [id,mode,operator,line,head,tripId,routeId,stopTimes]=t;
   const nsw=/nsw|trainlink/i.test(s.id+' '+operator+' '+s.name);
   const xptCode=String(line).trim().match(/^(?:XPT\s*)?(?:ST|NT)?\s*(31|32|33|34|35|36|427|428|621|622|623|624)$/i)?.[1];
@@ -164,13 +166,14 @@ function compileRegional(data){
   if(mode==='rail'&&/Transwa/i.test(operator)&&/Prospector|Australind|AvonLink|MerredinLink/i.test(line)){a.accommodation='Regionální vlak se sedadly, bez lůžkových kupé.';a.source='https://www.transwa.wa.gov.au/plan-your-journey/train-lines/'+String(line).toLowerCase().match(/prospector|australind|avonlink|merredinlink/)[0];}
   if(s.id==='byron-express'){a.booking='https://byronbayexpress.com.au/timetable/';for(const stop of a.stops)if(/byron bay/i.test(stop.name))stop.tz='Australia/Sydney';}
   return a;
- });
+ }));}
+ return result;
 }
 async function loadSchedules(w){
  if(pending)return;pending=true;if(w.key!==lastSlot){samples=[];loadedFeeds=new Set()}
  try{
   manifest=await fetchJson(RAW+'data/manifest.json');const feeds=manifest.sources.filter(s=>s.ok),result=[],errors=[];
-  let i=0;async function worker(){while(i<feeds.length){let s=feeds[i++];try{const d=await fetchJson(RAW+'data/'+encodeURIComponent(s.id)+'/'+w.key+'.json');if(d.start*1000!==w.base)throw Error('Wrong window');for(const t of compileRegional(d))result.push(t);loadedFeeds.add(s.id);samples=result}catch(e){errors.push(s.name)}}}
+  let i=0;async function worker(){while(i<feeds.length){let s=feeds[i++];try{const d=await fetchJson(RAW+'data/'+encodeURIComponent(s.id)+'/'+w.key+'.json');if(d.start*1000!==w.base)throw Error('Wrong window');for(const t of await compileRegional(d))result.push(t);loadedFeeds.add(s.id);samples=result}catch(e){errors.push(s.name)}}}
   await Promise.all(Array.from({length:Math.min(5,feeds.length)},()=>worker()));
   samples=result;lastSlot=w.key;retry=Date.now()+300000;manifest.loadErrors=errors;
  }catch(e){lastSlot=w.key;retry=Date.now()+120000;samples=[];loadedFeeds=new Set();if(manifest)manifest.loadErrors=['Snímky se nepodařilo načíst']}
@@ -217,6 +220,7 @@ function points(t){
 }
 function pos(t,ms){
  if(t.gps)return t.timestamp>ms-8*60000?t.position:null;
+ const raw=t.stops||[];if(raw.length<2)return null;const first=raw[0].dep??raw[0].arr,last=raw.at(-1).arr??raw.at(-1).dep;if(first!=null&&ms<first||last!=null&&ms>last)return null;
  const a=points(t);if(a.length<2)return null;const start=a[0].dep??a[0].arr,end=a.at(-1).arr??a.at(-1).dep;
  if(ms<start||ms>end)return null;
  for(let i=0;i<a.length-1;i++){const p=a[i],q=a[i+1],depart=p.dep??p.arr,arrive=q.arr??q.dep;if(ms<depart)return [p.lat,p.lon];if(ms<=arrive){const f=Math.max(0,Math.min(1,(ms-depart)/Math.max(1,arrive-depart)));return [p.lat+(q.lat-p.lat)*f,p.lon+(q.lon-p.lon)*f]}}
@@ -298,8 +302,10 @@ function tourModels(now){
  }
  return out;
 }
+let mergedCache=null;
 function merged(){
- const now=Date.now(),unique=new Map();
+ const now=Date.now();if(mergedCache&&mergedCache.samples===samples&&mergedCache.length===samples.length&&mergedCache.manual===manualRuns&&mergedCache.live===live&&mergedCache.manifest===manifest&&mergedCache.feeds===loadedFeeds.size&&now-mergedCache.at<30000)return mergedCache.result;
+ const unique=new Map();
  const primaryId='nsw-tr-3431f95d3c',nswPrimary=manifest?.sources?.find(s=>s.id===primaryId);
  const nswReady=t=>loadedFeeds.has(primaryId)&&Number(nswPrimary?.source_calendar?.daily_trip_templates?.[t.serviceDate])>0;
  const xptNumber=t=>String(t.line).match(/^(?:XPT\s*)?(?:ST|NT)?\s*(31|32|33|34|35|36|621|622|623|624)$/i)?.[1];
@@ -313,20 +319,21 @@ function merged(){
  const list=[...regional,...manualRuns.filter(t=>!(t.operator==='NSW TrainLink'&&(nswReady(t)||codes.has(xptNumber(t)+'|'+t.serviceDate)))&&!(t.line==='The Overland'&&hasOverland))];
  let sched=new Map();for(const t of regional)if(t.tripId)sched.set(tripKey(t),t);
  const gpsKeys=new Set(),g=live.filter(t=>t.timestamp>now-8*60000).map(t=>{const match=sched.get(tripKey(t));if(match&&t.tripId){gpsKeys.add(tripKey(t));return {...match,...t,stops:match.stops,line:match.line,head:match.head,mode:((['rail','bus','other'].includes(t.mode)&&['sleeper','railbed','nighttrain','nightbus'].includes(match.mode))||t.mode==='other')?match.mode:t.mode}}return t});
- return [...list.filter(t=>!t.tripId||!gpsKeys.has(tripKey(t))),...g];
+ const result=[...list.filter(t=>!t.tripId||!gpsKeys.has(tripKey(t))),...g];mergedCache={samples,length:samples.length,manual:manualRuns,live,manifest,feeds:loadedFeeds.size,at:now,result};return result;
 }
+let mapBusy=false,redrawTimer=null,stationTimer=null,lastActiveSize=-1,lastPending=false;
 function tick(){
- if(document.hidden)return;
+ if(document.hidden||mapBusy||map._popup?.isOpen())return;
  const now=Date.now(),w=windowInfo(now);
  if(!pending&&(w.key!==lastSlot||(manifest?.loadErrors?.length&&now>retry)||(!manifest&&now>retry)))loadSchedules(w);
  if(!manualLoaded&&!manualPending&&now-manualAttempt>120000)loadManual();
  if(manual.length&&now-lastManualBuild>90000)manualServices();
  const bounds=map.getBounds().pad(.1),seen=new Set(),counts={rail:0,bus:0,sleeper:0,railbed:0,nighttrain:0,nightbus:0,charter:0,tourmodel:0,railmodel:0,specialrail:0,tram:0,metro:0,ferry:0,other:0};let hasGps=false,hasEstimate=false,gpsCount=0,estimateCount=0;
  for(const t of merged()){if(isModel(t))continue;const p=pos(t,t.modelAt??now);if(!p)continue;const mode=Object.hasOwn(counts,t.mode)?t.mode:'other';counts[mode]++;if(!isModel(t)){if(t.gps){hasGps=true;gpsCount++}else{hasEstimate=true;estimateCount++}}if(!bounds.contains(p)&&!active.get(t.id)?.isPopupOpen())continue;seen.add(t.id);let marker=active.get(t.id);const c=colors[t.mode]||colors.other;
-  if(!marker){marker=L.circleMarker(p,{renderer,radius:isModel(t)?9:['sleeper','railbed','nighttrain'].includes(t.mode)?9:t.gps?6.5:(t.mode==='bus'||t.mode==='nightbus')?5:7,color:c,weight:isModel(t)?3.3:t.gps?1.5:2.7,fillColor:isModel(t)?'#fff5d6':t.gps?c:'#fff',fillOpacity:.94,opacity:1,dashArray:isModel(t)?'4 3':null}).addTo(vehicleLayer);marker.__trip=t;marker.bindPopup(()=>{try{return popup(marker.__trip)}catch(e){return '<strong>'+esc(marker.__trip.line||'Spoj')+'</strong><p>'+esc(marker.__trip.operator||'')+'</p><p>Podrobné časy nejsou dostupné.</p>'}},{maxWidth:Math.min(340,window.innerWidth-52),autoPan:true,autoPanPaddingTopLeft:[16,100],autoPanPaddingBottomRight:[16,150]});active.set(t.id,marker)}else{marker.__trip=t;marker.setLatLng(p);marker.setStyle({color:c,fillColor:isModel(t)?'#fff5d6':t.gps?c:'#fff'})}if(isModel(t))marker.bringToFront()
+  if(!marker){marker=L.circleMarker(p,{renderer,radius:isModel(t)?9:['sleeper','railbed','nighttrain'].includes(t.mode)?9:t.gps?6.5:(t.mode==='bus'||t.mode==='nightbus')?5:7,color:c,weight:isModel(t)?3.3:t.gps?1.5:2.7,fillColor:isModel(t)?'#fff5d6':t.gps?c:'#fff',fillOpacity:.94,opacity:1,dashArray:isModel(t)?'4 3':null}).addTo(vehicleLayer);marker.__trip=t;marker.bindPopup(()=>{try{return popup(marker.__trip)}catch(e){return '<strong>'+esc(marker.__trip.line||'Spoj')+'</strong><p>'+esc(marker.__trip.operator||'')+'</p><p>Podrobné časy nejsou dostupné.</p>'}},{maxWidth:Math.min(340,window.innerWidth-52),autoPan:true,autoPanPaddingTopLeft:[16,100],autoPanPaddingBottomRight:[16,150]});active.set(t.id,marker)}else{marker.__trip=t;const old=marker.getLatLng(),pixel=360/(256*Math.pow(2,map.getZoom()));if(Math.abs(old.lat-p[0])>pixel*.35||Math.abs(old.lng-p[1])>pixel*.5)marker.setLatLng(p);const fill=isModel(t)?'#fff5d6':t.gps?c:'#fff';if(marker.options.color!==c||marker.options.fillColor!==fill)marker.setStyle({color:c,fillColor:fill})}if(isModel(t))marker.bringToFront()
  }
  for(const [id,m] of active)if(!seen.has(id)){vehicleLayer.removeLayer(m);active.delete(id)}
- for(const marker of active.values())if(['sleeper','railbed','nighttrain'].includes(marker.__trip?.mode))marker.bringToFront();
+ if(seen.size!==active.size||pending!==lastPending||active.size!==lastActiveSize){for(const marker of active.values())if(['sleeper','railbed','nighttrain'].includes(marker.__trip?.mode))marker.bringToFront();lastActiveSize=active.size;lastPending=pending;}
  const countsReady=manual.length>0||liveReady||samples.length>0;
  const display=v=>countsReady?String(v):'—';
  for(const key of Object.keys(counts)){let el=document.getElementById('count-'+key);if(el)el.textContent=(['charter','tourmodel','railmodel'].includes(key))?String(counts[key]):display(key==='rail'?counts.rail+counts.sleeper+counts.railbed+counts.nighttrain+counts.specialrail:key==='bus'?counts.bus+counts.nightbus:counts[key])}
@@ -337,6 +344,7 @@ function tick(){
  notice.textContent=pending?'Načítám regionální jízdní řády…':hasGps?'GPS z dostupných zdrojů; ostatní tečky jsou odhady.':hasEstimate?'Plánované polohy; aktuální GPS data nejsou dostupná.':'V dostupných zdrojích nyní není aktivní spoj.';
 }
 function stationsOnMap(){
+ if(mapBusy||map._popup?.isOpen())return;
  stationLayer.clearLayers();if(map.getZoom()<10)return;
  const near=map.getBounds().pad(.05),now=Date.now(),stops=new Map();
  for(const t of merged())for(const st of (t.stops||[])){
@@ -363,15 +371,16 @@ function renderNightCalendar(){
  document.getElementById('night-service-status').innerHTML='<p>Jízdní řády dálkových vlaků, nikoli živá obsazenost nebo potvrzený odjezd. Tečky se zobrazují pouze během plánované jízdy; při dostupném regionálním importu mají přednost jeho konkrétní časy.</p><ul>'+rows.map(({sv,first,last,date,start,end,mode})=>'<li><b>'+esc(sv.name)+'</b> · '+esc(first.name)+' → '+esc(last.name)+(sv.id==='gs-s'?' (zastavuje i u Melbourne)':'')+' · <b style="color:'+colors[mode]+'">'+esc(({sleeper:'Lůžkový',railbed:'RailBed + sedadla',nighttrain:'Noční / večerní · sedadla',rail:'Denní · sedadla'})[mode])+'</b> · '+esc(localDate(start,first.tz))+' '+esc(timeText(start,first.tz))+' → '+esc(localDate(end,last.tz))+' '+esc(timeText(end,last.tz))+' · '+link(sv.booking||operatorUrls[sv.operator]||sv.source,'Rezervace / ověření')+(sv.trackworkNotes?.[date]?' · výluka':'')+'</li>').join('')+'</ul>';
 }
 function refreshSources(){
+ if(document.getElementById('sources').style.display!=='block')return;
  document.getElementById('feed-status').innerHTML='<h3>Regionální GTFS • včetně veřejných dat Transitous</h3>'+(manifest?'<ul>'+manifest.sources.map(s=>'<li>'+link(s.website,s.name)+' – '+(s.ok?(manifest.loadErrors?.includes(s.name)?'snímek nedostupný':'importováno'):'zdroj nedostupný')+(s.source_calendar?.active_through?' · řád do '+esc(s.source_calendar.active_through):'')+'</li>').join('')+'</ul>':'<p>Regionální import zatím není dostupný.</p>')+'<h3>Živá GPS</h3><ul>'+liveSources.map(s=>'<li>'+esc(s.name)+' – '+(s.ok?'čerstvá odpověď':'neaktuální / nedostupné')+'</li>').join('')+'</ul>';
  const ops=[...new Set(manual.map(s=>s.operator))];
  document.getElementById('manual-status').innerHTML=(manualLoaded?'':'<p>Načten ověřený záložní jízdní řád vlaků; další dálkové zdroje se načítají.</p>')+'<ul>'+ops.map(op=>'<li>'+link(operatorUrls[op],op)+'</li>').join('')+'</ul>';
  renderNightCalendar();
 }
-document.getElementById('open-sources').onclick=()=>document.getElementById('sources').style.display='block';
-document.getElementById('open-sources').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.getElementById('sources').style.display='block'}};
+document.getElementById('open-sources').onclick=()=>{document.getElementById('sources').style.display='block';refreshSources()};
+document.getElementById('open-sources').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.getElementById('sources').style.display='block';refreshSources()}};
 document.getElementById('close-sources').onclick=()=>document.getElementById('sources').style.display='none';
-map.on('moveend zoomend',()=>{stationsOnMap();tick()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refreshLive();stationsOnMap()}});
+map.on('movestart zoomstart dragstart',()=>{mapBusy=true;clearTimeout(redrawTimer);clearTimeout(stationTimer)});map.on('moveend zoomend dragend popupclose',()=>{mapBusy=false;clearTimeout(redrawTimer);clearTimeout(stationTimer);redrawTimer=setTimeout(tick,180);stationTimer=setTimeout(stationsOnMap,350)});document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();refreshLive();stationsOnMap()}});
 manual=mergeManualRail();manualServices();refreshSources();tick();loadManual();loadSchedules(windowInfo(Date.now()));refreshLive();
-setInterval(tick,2500);setInterval(refreshLive,60000);setInterval(stationsOnMap,120000);
+setInterval(tick,6000);setInterval(refreshLive,60000);setInterval(stationsOnMap,120000);
 </script></body></html>
