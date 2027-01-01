@@ -11,69 +11,6 @@
   "failedSources": [],
   "trips": [
     {
-      "date": "2027-01-01",
-      "time": "07:00",
-      "from": "Accra",
-      "boarding": "Achimota New Station",
-      "to": "Kumasi",
-      "destination": "Adum",
-      "arrival": null
-    },
-    {
-      "date": "2027-01-01",
-      "time": "07:00",
-      "from": "Kumasi",
-      "boarding": "Asafo",
-      "to": "Accra",
-      "destination": "Circle",
-      "arrival": null
-    },
-    {
-      "date": "2027-01-01",
-      "time": "10:00",
-      "from": "Accra",
-      "boarding": "Achimota New Station",
-      "to": "Kumasi",
-      "destination": "Adum",
-      "arrival": null
-    },
-    {
-      "date": "2027-01-01",
-      "time": "14:00",
-      "from": "Accra",
-      "boarding": "Achimota New Station",
-      "to": "Kumasi",
-      "destination": "Adum",
-      "arrival": null
-    },
-    {
-      "date": "2027-01-01",
-      "time": "14:00",
-      "from": "Kumasi",
-      "boarding": "Asafo",
-      "to": "Accra",
-      "destination": "Circle",
-      "arrival": null
-    },
-    {
-      "date": "2027-01-01",
-      "time": "16:00",
-      "from": "Accra",
-      "boarding": "Achimota New Station",
-      "to": "Kumasi",
-      "destination": "Adum",
-      "arrival": null
-    },
-    {
-      "date": "2027-01-01",
-      "time": "16:00",
-      "from": "Kumasi",
-      "boarding": "Asafo",
-      "to": "Accra",
-      "destination": "Circle",
-      "arrival": null
-    },
-    {
       "date": "2027-01-02",
       "time": "07:00",
       "from": "Accra",
