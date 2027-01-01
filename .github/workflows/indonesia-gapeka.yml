@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Parse published GAPEKA and validate coordinates
         run: |
           sudo apt-get update -qq
@@ -36,15 +38,15 @@ jobs:
           # Other radar jobs may update main while the import is running.
           # Push first; on rejection fetch only main, rebase, and retry.
           # Never force-push or overwrite another radar's changes.
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 12); do
             if git push origin HEAD:refs/heads/main; then
               exit 0
             fi
-            if [ "$attempt" -eq 5 ]; then
-              echo "::error::Could not publish GAPEKA after five attempts."
+            if [ "$attempt" -eq 12 ]; then
+              echo "::error::Could not publish GAPEKA after twelve attempts."
               exit 1
             fi
-            sleep "$((attempt * 3))"
+            sleep "$((attempt * 3 + RANDOM % 10))"
             git fetch --no-tags --no-recurse-submodules origin +refs/heads/main:refs/remotes/origin/main
             if ! git rebase refs/remotes/origin/main; then
               git rebase --abort || true
