@@ -23,23 +23,43 @@ jobs:
             spain-data
             scripts/spain_gtfs.py
           sparse-checkout-cone-mode: false
-      - run: python3 scripts/spain_gtfs.py
-      - run: |
+      - name: Import and publish against current main
+        shell: bash
+        run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add spain-data
-          git diff --cached --quiet && exit 0
-          git commit -m "Update verified Spanish public transport timetables"
-          published=0
-          for attempt in 1 2 3 4 5 6; do
-            if git pull --rebase --no-tags origin "${GITHUB_REF_NAME}" && git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"; then
-              published=1
-              break
+          branch="${GITHUB_REF_NAME}"
+          for refresh in 1 2 3 4; do
+            # Rebuild against the newest cache rather than merging generated JSON.
+            git fetch --no-tags origin "$branch"
+            git reset --hard FETCH_HEAD
+            base=$(git rev-parse HEAD)
+            python3 scripts/spain_gtfs.py
+            git add -A -- spain-data
+            if git diff --cached --quiet; then
+              echo "No timetable changes"
+              exit 0
             fi
-            if test -d .git/rebase-merge || test -d .git/rebase-apply; then
-              git rebase --abort
-              exit 1
-            fi
-            sleep $((attempt * 3))
+            git commit -m "Update verified Spanish public transport timetables"
+            for attempt in 1 2 3 4 5 6 7 8; do
+              git fetch --no-tags origin "$branch"
+              remote=$(git rev-parse FETCH_HEAD)
+              # Do not overwrite another import or an updated importer.
+              # Regenerate from its published cache instead.
+              if ! git diff --quiet "$base" "$remote" -- spain-data scripts/spain_gtfs.py; then
+                echo "Spanish cache changed concurrently; rebuilding from current branch"
+                break
+              fi
+              if ! git rebase "$remote"; then
+                git rebase --abort || true
+                echo "Concurrent change prevented rebase; rebuilding"
+                break
+              fi
+              if git push origin "HEAD:refs/heads/$branch"; then
+                exit 0
+              fi
+              sleep $((attempt * 2))
+            done
           done
-          test "$published" = 1
+          echo "::error::Could not publish Spanish timetables after refreshing against current main"
+          exit 1
