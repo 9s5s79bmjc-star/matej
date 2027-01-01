@@ -16,7 +16,7 @@ FEEDS = [
 ("Hawke’s Bay","https://data.trilliumtransit.com/gtfs/hbrc-nz/hbrc-nz.zip","https://www.hbrc.govt.nz/"),
 ("Nelson eBus","https://data.trilliumtransit.com/gtfs/nsn-nz/nsn-nz.zip","https://ebus.nz/"),
 ("Taranaki","https://data.trilliumtransit.com/gtfs/trc-nz/trc-nz.zip","https://www.trc.govt.nz/"),
-("Horizons Connect","https://www.horizons.govt.nz/HRC/media/Data/files/tranzit/HRC_GTFS_Production.zip","https://www.horizons.govt.nz/"),
+("Horizons Connect","https://www.goconnect.org.nz/media/vpifjqgl/hrc_gtfs_production.zip","https://www.goconnect.org.nz/"),
 # Public MobilityData archive of the licensed Environment Canterbury feed.
 ("Metro Canterbury – Christchurch","https://files.mobilitydatabase.org/mdb-1313/latest.zip","https://www.metroinfo.co.nz/about/developer-resources/"),
 ]
