@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs"><head><script src="/matej/_radar-data-bridge.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>RegioJet + FlixBus – autobusový radar</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/matej/vendor/leaflet-1.9.4/leaflet.css">
 <style>
 *{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{font-family:system-ui,-apple-system,sans-serif;background:#e8e9e3;color:#20241f}
 #map{background:#e8e9e3}.leaflet-container{font-family:inherit}.status{position:absolute;z-index:500;top:max(9px,env(safe-area-inset-top));left:9px;right:9px;max-width:360px;pointer-events:none}
@@ -23,7 +23,7 @@
 #combined-status{position:absolute;z-index:500;top:max(8px,env(safe-area-inset-top));left:8px;max-width:min(340px,calc(100% - 16px));pointer-events:none;background:rgba(255,255,255,.94);border:1px solid #d5dad4;border-radius:9px;padding:7px 10px;box-shadow:0 2px 6px #0001;font:11px/1.35 system-ui;color:#58615b}#combined-status strong{font-size:13px;font-weight:750;color:#202820}.legend-dot{display:inline-block;width:11px;height:11px;border:1px solid #0002;border-radius:50%;vertical-align:-1px;margin-right:4px}.rj-dot{background:#ffcb27}.flix-dot{background:#35a544}.combined-line{display:block;margin-top:3px;overflow-wrap:anywhere}#map{touch-action:none}.leaflet-popup-content{font:13px system-ui,sans-serif}.flix-popup .leaflet-popup-content h3{margin:0 0 5px;color:#18621b;font-size:16px}.flix-popup .leaflet-popup-content p{margin:6px 0}.flix-popup .leaflet-popup-content a{color:#226421}.stops{overflow:auto;list-style:none;padding:0;margin:8px 0;overscroll-behavior:contain;touch-action:pan-y}.stops li{border-top:1px solid #e8eee8}.leaflet-control-attribution{font-size:9px!important}.leaflet-tile-pane{filter:saturate(.62) brightness(1.035)} @media(max-width:500px){#combined-status{max-width:calc(100% - 16px);font-size:10px;padding:5px 8px}#combined-status strong{font-size:12px}}
 </style></head>
 <body><main id="map" aria-label="Celosvětová mapa autobusů RegioJet a FlixBus"></main><aside id="combined-status" role="status"><strong><span class="legend-dot rj-dot"></span>RegioJet &nbsp; <span class="legend-dot flix-dot"></span>FlixBus</strong><span class="combined-line">Poloha: GPS tam, kde dostupná · jinak JŘ</span><span class="combined-line" id="notice">RegioJet: načítám…</span><span class="combined-line" id="flixNotice">FlixBus: načítám…</span></aside>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/matej/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="regiojet-bus/data.js"></script><script src="regiojet-bus-v2-verified.js"></script>
 <script>const sharedMap=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,touchZoom:true,zoomSnap:.25,zoomDelta:.5,minZoom:2,maxZoom:18,inertia:true}).setView([49.7,12.5],5);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(sharedMap);

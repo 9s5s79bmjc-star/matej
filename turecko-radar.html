@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="cs"><head><script src="/matej/_radar-data-bridge.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Turecko · dopravní radar</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/matej/vendor/leaflet-1.9.4/leaflet.css">
 <style>
 *{box-sizing:border-box}html,body,#map{height:100%;height:100dvh;width:100%;margin:0;background:#e6edf2;font:15px system-ui,-apple-system,sans-serif;color:#142738}#map{touch-action:none}.leaflet-container{touch-action:none}.leaflet-control-attribution{font-size:10px!important}
 #info{position:absolute;z-index:600;top:max(8px,env(safe-area-inset-top));left:8px;right:auto;max-width:min(440px,calc(100% - 16px));background:#fffffff5;border:1px solid #d9e3eb;border-radius:12px;padding:8px 11px;box-shadow:0 2px 12px #20304018;pointer-events:none}
@@ -9,7 +9,7 @@
 .leaflet-popup{pointer-events:auto}.leaflet-tile-pane{filter:saturate(.76) brightness(1.03)}.sourcebox{font-size:11px;color:#596b7d}
 </style></head>
 <body><main id="map" aria-label="Dopravní mapa Turecka"></main><aside id="info"><strong>🇹🇷 Turecko · dopravní radar</strong><div id="legend"><span><i class="dot" style="background:#2563eb;border:2px solid #fff;box-shadow:0 0 0 1px #2563eb"></i>hlášená poloha</span><span><i class="dot" style="background:white;border:2px solid #dc2626"></i>vlak</span><span><i class="dot" style="background:white;border:2px solid #2563eb"></i>bus</span><span><i class="dot" style="background:white;border:2px solid #7c3aed"></i>metro / tramvaj</span><span><i class="dot" style="background:white;border:2px solid #0891b2"></i>trajekt</span></div><div id="status" role="status">Načítám veřejné zdroje…</div><div style="font-size:11px;color:#526174;margin-top:3px">Prázdné: odjezdy a rezervace · barevné: odhad podle JŘ nebo hlášená poloha.</div></aside>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="/matej/shared-bookings.js?v=20261229-world" data-countries="TR"></script><script>
+<script src="/matej/vendor/leaflet-1.9.4/leaflet.js"></script><script src="/matej/shared-bookings.js?v=20261229-world" data-countries="TR"></script><script>
 (()=>{'use strict';
 const status=document.getElementById('status');
 if(!window.L){status.textContent='Mapové rozhraní se nepodařilo načíst.';return}

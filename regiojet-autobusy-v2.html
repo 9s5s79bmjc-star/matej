@@ -3,7 +3,7 @@
 <head><script src="/matej/_radar-data-bridge.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RegioJet – kompletní autobusový radar</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="/matej/vendor/leaflet-1.9.4/leaflet.css">
 <style>
 *{box-sizing:border-box}html,body,#map{height:100%;width:100%;margin:0}body{font-family:system-ui,-apple-system,sans-serif;background:#e8e9e3;color:#20241f}
 #map{background:#e8e9e3}.leaflet-container{font-family:inherit}.status{position:absolute;z-index:500;top:max(9px,env(safe-area-inset-top));left:9px;right:9px;max-width:360px;pointer-events:none}
@@ -20,7 +20,7 @@
 <body>
 <div id="map" aria-label="Mapa autobusů RegioJet"></div>
 <div class="status"><div class="status-inner"><span class="brand">RegioJet BUS</span><span id="counts">Načítám…</span><span class="notice" id="notice"></span></div></div>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/matej/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script src="regiojet-bus/data.js"></script>
 <script src="regiojet-bus-v2-verified.js"></script>
 <script>
