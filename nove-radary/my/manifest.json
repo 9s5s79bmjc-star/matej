@@ -1,6 +1,6 @@
 {
   "title": "Malaysia – official GTFS",
-  "checked": "2027-01-01T14:33:29.839946+00:00",
+  "checked": "2027-01-01T20:27:58.488443+00:00",
   "sources": [
     {
       "id": "ktmb",
@@ -12,19 +12,20 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "ktmb.json.gz",
       "format": "gzip",
       "status": "ok",
-      "downloaded": "2027-01-01T14:33:29.839946+00:00",
-      "from": "2026-08-18",
-      "to": "2027-01-05",
-      "trips": 734,
-      "today": 267,
+      "downloaded": "2027-01-01T20:27:58.488443+00:00",
+      "from": "2027-01-01",
+      "to": "2027-01-31",
+      "trips": 359,
+      "today": 265,
       "march31": 0,
       "endpoint_counts": {
-        "2027-01-01": 267,
-        "2027-01-31": 0,
+        "2027-01-02": 265,
+        "2027-01-01": 263,
+        "2027-01-31": 263,
         "2027-02-28": 0,
         "2027-03-31": 0
       },
@@ -40,17 +41,18 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "rapid-bus-kl.json.gz",
       "format": "gzip",
       "status": "ok",
-      "downloaded": "2027-01-01T14:33:29.839946+00:00",
+      "downloaded": "2027-01-01T20:27:58.488443+00:00",
       "from": "2020-04-01",
       "to": "2027-03-31",
       "trips": 2087,
-      "today": 1177,
+      "today": 910,
       "march31": 1177,
       "endpoint_counts": {
+        "2027-01-02": 910,
         "2027-01-01": 1177,
         "2027-01-31": 910,
         "2027-02-28": 910,
@@ -68,18 +70,19 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "rapid-bus-mrtfeeder.json.gz",
       "format": "gzip",
       "status": "ok",
-      "downloaded": "2027-01-01T14:33:29.839946+00:00",
-      "from": "2027-01-01",
+      "downloaded": "2027-01-01T20:27:58.488443+00:00",
+      "from": "2027-01-02",
       "to": "2027-02-05",
       "trips": 6291,
       "today": 2848,
       "march31": 0,
       "endpoint_counts": {
-        "2027-01-01": 2848,
+        "2027-01-02": 2848,
+        "2027-01-01": 0,
         "2027-01-31": 2848,
         "2027-02-28": 0,
         "2027-03-31": 0
@@ -96,18 +99,19 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "rapid-bus-penang.json.gz",
       "format": "gzip",
       "status": "ok",
-      "downloaded": "2027-01-01T14:33:29.839946+00:00",
-      "from": "2027-01-01",
+      "downloaded": "2027-01-01T20:27:58.488443+00:00",
+      "from": "2027-01-02",
       "to": "2027-02-07",
       "trips": 7866,
       "today": 1878,
       "march31": 0,
       "endpoint_counts": {
-        "2027-01-01": 1878,
+        "2027-01-02": 1878,
+        "2027-01-01": 0,
         "2027-01-31": 1878,
         "2027-02-28": 0,
         "2027-03-31": 0
@@ -124,10 +128,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "rapid-rail-kl.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2019-01-01",
       "to": "2026-12-31",
@@ -140,7 +144,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 0
+      "invalid": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-kangar",
@@ -152,10 +157,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-kangar.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2025-06-01",
       "to": "2026-12-31",
@@ -168,7 +173,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 40
+      "invalid": 40,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-alor-setar",
@@ -180,10 +186,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-alor-setar.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2025-06-01",
       "to": "2026-12-31",
@@ -196,7 +202,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 0
+      "invalid": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-kota-bharu",
@@ -208,10 +215,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-kota-bharu.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2025-06-01",
       "to": "2026-12-31",
@@ -224,7 +231,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 6
+      "invalid": 6,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-kuala-terengganu",
@@ -236,10 +244,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-kuala-terengganu.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2025-06-01",
       "to": "2026-12-31",
@@ -252,7 +260,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 0
+      "invalid": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-ipoh",
@@ -264,10 +273,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-ipoh.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2027-01-01",
       "to": "2027-01-01",
@@ -280,7 +289,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 0
+      "invalid": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-seremban-a",
@@ -292,10 +302,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-seremban-a.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2027-01-01",
       "to": "2027-01-01",
@@ -308,7 +318,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 0
+      "invalid": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-seremban-b",
@@ -320,10 +331,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-seremban-b.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2027-01-01",
       "to": "2027-01-01",
@@ -336,7 +347,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 0
+      "invalid": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-melaka",
@@ -348,10 +360,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-melaka.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2026-10-04",
       "to": "2027-02-01",
@@ -364,7 +376,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 0
+      "invalid": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-johor",
@@ -376,10 +389,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-johor.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2026-12-02",
       "to": "2027-04-01",
@@ -392,7 +405,8 @@
         "2027-02-28": 1659,
         "2027-03-31": 1659
       },
-      "invalid": 0
+      "invalid": 0,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "id": "mybas-kuching",
@@ -404,10 +418,10 @@
       "info": "https://developer.data.gov.my/realtime-api/gtfs-static",
       "license": "CC BY 4.0 · data.gov.my",
       "zone": "Asia/Kuala_Lumpur",
-      "checked": "2027-01-01T14:33:29.839946+00:00",
+      "checked": "2027-01-01T20:27:58.488443+00:00",
       "file": "mybas-kuching.json.gz",
       "format": "gzip",
-      "status": "ok",
+      "status": "retained",
       "downloaded": "2027-01-01T14:33:29.839946+00:00",
       "from": "2025-06-01",
       "to": "2026-12-31",
@@ -420,7 +434,8 @@
         "2027-02-28": 0,
         "2027-03-31": 0
       },
-      "invalid": 280
+      "invalid": 280,
+      "error": "HTTP Error 429: Too Many Requests"
     }
   ]
 }
