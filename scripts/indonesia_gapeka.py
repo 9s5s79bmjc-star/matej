@@ -70,7 +70,8 @@ def stationmap():
                         for n in name.split(";"):coords[norm(n)].append((lat,lon))
             if coords:break
         except Exception as exc:print("Station data:",type(exc).__name__,exc)
-    for f in ("seed.json","regular-wib.json"):
+    for f in ("seed.json","regular-wib.json","gapeka-2026.json"):
+        if not (BASE/f).is_file():continue
         for n,lat,lon,*_ in json.loads((BASE/f).read_text())["stops"]:
             if "(" in n or "přístav" in n or "Whoosh" in n:continue
             coords[norm(n)].append((lat,lon))
