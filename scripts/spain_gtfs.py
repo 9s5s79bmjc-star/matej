@@ -73,11 +73,15 @@ extra=[
  ('es-ouigo','OUIGO España','https://gtfs-source-feeds.transit.land/es-nap-1766.zip','https://nap.transportes.gob.es/licencia-datos'),
  ('es-flixbus','FlixBus Europe – services touching Spain','https://gtfs.gis.flix.tech/gtfs_generic_eu.zip','https://transport.data.gouv.fr/datasets/flixbus-horaires-theoriques-du-reseau-europeen-1'),
  ('es-metro-madrid','Metro de Madrid / CRTM','https://gtfs-source-feeds.transit.land/es-nap-1134.zip','https://nap.transportes.gob.es/licencia-datos'),
+ ('mdb-1135','Bizkaibus Bilbao – Diputación Foral de Bizkaia','https://baliabideak.bizkaia.eus/Bizkaibus/GTFS/Bizkaibus.zip','CC BY 4.0 · Data source: www.opendatabizkaia.eus'),
 ]
 for fid,name,url,license in extra:
     if fid not in seen:feeds.append({'id':fid,'name':name,'provider':name,'url':url,'license':license,'region':'Spain','city':''})
 feeds.sort(key=priority)
 ALTERNATES={
+ # Current official producer ZIPs, not the expired regional mirrors.
+ 'mdb-1135':['https://baliabideak.bizkaia.eus/Bizkaibus/GTFS/Bizkaibus.zip'],
+ 'mdb-3052':['https://cms.metrobilbao.eus/es/get/open_data/horarios/es'],
  # Official regional GTFS index: https://opendata.euskadi.eus/transport/moveuskadi/data-index-gtfs.json
  'mdb-2725':['https://opendata.euskadi.eus/transport/moveuskadi/oiartzun/gtfs_xorrola_oiartzun.zip'],
  'mdb-2728':['https://opendata.euskadi.eus/transport/moveuskadi/zarauzko_hiribusa/gtfs_zarauzko_hiribusa.zip'],
@@ -272,6 +276,10 @@ def task(f):
                     item.update(license='https://opendata.euskadi.eus/general/-/informacion-legal-opendata/',
                                 attribution='Moveuskadi – Eusko Jaurlaritza / Gobierno Vasco',
                                 source_catalog='https://opendata.euskadi.eus/transport/moveuskadi/data-index-gtfs.json')
+                if f['id']=='mdb-1135' and urlparse(url).hostname=='baliabideak.bizkaia.eus':
+                    item.update(license='CC BY 4.0 · Data source: www.opendatabizkaia.eus', attribution='Diputación Foral de Bizkaia', source_catalog='https://www.opendatabizkaia.eus/es/catalogo/bizkaibus')
+                if f['id']=='mdb-3052' and urlparse(url).hostname=='cms.metrobilbao.eus':
+                    item.update(license='https://nap.transportes.gob.es/licencia-datos', attribution='Metro Bilbao', source_catalog='https://www.metrobilbao.eus/es/open-data/dataset/horarios')
                 result=convert(item)
                 if best is None or coverage(result)>coverage(best):
                     best=result
@@ -300,7 +308,7 @@ def refresh_due(item):
     except (ValueError,TypeError):
         pass
     return True
-keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and not refresh_due(x) and (x['id'] not in RT_TRIPS or x.get('hasTripIds')) and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
+keep={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok' and not refresh_due(x) and (x['id']!='mdb-3052' or urlparse(x.get('url','')).hostname=='cms.metrobilbao.eus') and (x['id']!='mdb-1135' or urlparse(x.get('url','')).hostname=='baliabideak.bizkaia.eus') and (x['id'] not in RT_TRIPS or x.get('hasTripIds')) and x.get('cache_dates',old.get('dates'))==[d.isoformat() for d in days] and (root/(x['id']+'.json')).exists()}
 old_by_id={x['id']:x for x in old.get('feeds',[]) if x.get('status')=='ok'}
 for f in feeds:
     if f['id'] in keep:
