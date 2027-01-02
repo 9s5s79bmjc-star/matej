@@ -57,6 +57,11 @@ function worldBounds(){const b=map.getBounds();return {w:Math.max(-180,b.getWest
 function wanted(){
  const z=map.getZoom(),b=worldBounds(),c=map.getCenter(),limit=innerWidth<700?4:6;
  const candidates=catalog.filter(s=>overlap(s,b)>0);
+ // The Prague viewport is covered by Czech sources; broad neighboring-country bounding boxes are not geographic ownership.
+ if(z>=10&&b.s>=49.80&&b.n<=50.35&&b.w>=14.0&&b.e<=14.95){
+  const local=['Česko a Praha','České kraje','RegioJet a FlixBus','Mezinárodní autobusy'];
+  return local.map(name=>candidates.find(s=>s.name===name)).filter(Boolean);
+ }
  const score=s=>{
   const dx=Math.max(s.w-c.lng,0,c.lng-s.e),dy=Math.max(s.s-c.lat,0,c.lat-s.n),distance=Math.hypot(dx*Math.cos(c.lat*Math.PI/180),dy);
   const a=Math.max(.02,(s.e-s.w)*(s.n-s.s)),ratio=overlap(s,b)/a;
@@ -90,7 +95,7 @@ function sync(){
   let f=sourceFrames.get(s.id);
   if(!f){
    const frame=document.createElement('iframe');frame.name=(s.global?'matej-flixbus:':'matej-world:')+s.id;frame.title='Datový zdroj '+s.name;frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.loading='eager';
-   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');if(!s.global)u.searchParams.set('v','20270102-fast1');frame.src=u.href;
+   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');if(!s.global)u.searchParams.set('v','20270102-fast2');frame.src=u.href;
    f={source:s,frame,rows:[],loaded:false,status:'Načítám',started:Date.now()};
    sourceFrames.set(s.id,f);frame.addEventListener('load',()=>sendView(f));$('sources').append(frame);
   }else sendView(f);
@@ -116,8 +121,9 @@ window.addEventListener('message',e=>{
 });
 function popup(r,request){
  let title=esc(r.title||labels[r.mode]||'Spoj'),type=esc(labels[r.mode]||labels.other);
- let mode=r.gps?'GPS dle zdrojového radaru':(r.schedule||r.estimated)?'Odhad podle jízdního řádu · nikoli GPS':'Poloha ze zdrojového radaru · GPS nepotvrzena';
- let s='<div class="trip-title">'+title+'</div><div class="trip-kind">'+type+' · '+esc(r.source)+'</div><div class="mode-note">'+esc(mode)+'</div>';
+ let mode=r.gps?'GPS dle zdrojového radaru':r.positionKind||((r.schedule||r.estimated)?'Odhad podle jízdního řádu · nikoli GPS':'Poloha ze zdrojového radaru · GPS nepotvrzena');
+ let s='<div class="trip-title">'+title+'</div><div class="trip-kind">'+type+' · zdroj: '+esc(r.source)+'</div><div class="mode-note">'+esc(mode)+'</div>';
+ if(!r.schedule&&(Number.isFinite(r.delay)||r.platform))s+='<div class="muted">'+(Number.isFinite(r.delay)?'Zpoždění: '+esc(r.delay)+' min<br>':'')+(r.platform?'Nástupiště / kolej: '+esc(r.platform):'')+'</div>';
  if(r.schedule){let t=r.schedule;s+='<div class="muted">'+esc(r.day)+' · zpoždění neznámé</div><table class="times">'+(t.stops||[]).map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+esc(x[4]||fmtTime(x[3]))+'</td></tr>').join('')+'</table>';
   if(t.note)s+='<p class="muted">'+esc(t.note)+'</p>';const url=safeURL(t.source);if(url)s+='<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Zdroj časů / rezervace</a>';
  }else{s+='<div id="remote-detail-'+request+'" class="remote muted">Načítám dostupné podrobnosti spoje…</div>'}
@@ -167,9 +173,9 @@ function render(){
  for(let [key,m] of drawn)if(!keep.has(key)){plotted.removeLayer(m);drawn.delete(key)}
  const gps=list.filter(r=>r.gps).length,frames=[...sourceFrames.values()],regional=frames.filter(f=>!f.source.global),loaded=frames.filter(f=>f.loaded&&Date.now()-f.at<25000).length,withRows=regional.filter(f=>f.loaded&&Date.now()-f.at<25000&&f.rows.length).length,relevant=relevantDirect(),directOK=relevant.filter(m=>direct.get(m[0])?.data).length,flix=sourceFrames.get(globalFlix.id),flixReady=flix?.loaded&&Date.now()-flix.at<25000;
  const loading=frames.some(f=>!f.loaded||/načít|čekám|loading/i.test(f.status))||relevant.some(m=>!direct.get(m[0])?.fetched);
- $('count').textContent=list.length.toLocaleString('cs-CZ')+' poloh';
+ $('count').textContent=list.length.toLocaleString('cs-CZ')+(list.length===1?' poloha':list.length>=2&&list.length<=4?' polohy':' poloh');
  $('status').textContent=(withRows+'/'+regional.length+' oblastních zdrojů s polohami')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+' · '+(flixReady?flix.status||'FlixBus načten':'FlixBus se načítá')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS dle zdrojů':'');
- $('note').textContent=(z<2.8?'Světový přehled – přibližte oblast pro podrobnější pokrytí.':loading?'Načítám další zdroje této oblasti…':'Dostupné polohy; pokrytí není úplné.')+' · '+localTime();
+ $('note').textContent=(z<2.8?'Světový přehled – přibližte oblast pro podrobnější pokrytí.':loading?'Načítám další zdroje této oblasti…':'Počet pouze v zobrazené oblasti · pokrytí není úplné.')+' · '+localTime();
  if(!list.length&&loaded+directOK>0&&!loading)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy.';
 }
 function scheduleDraw(){if(!drawTimer)drawTimer=setTimeout(render,100)}

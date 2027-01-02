@@ -82,7 +82,7 @@ function kind(value){
 function classify(m){
  const opt=m.options||{},radius=Number(opt.radius||0);
  const d=m.record||m.current||m.trip||m.vehicle||m.data||m.row||m.v||m.item||null;
- let title='',mode='',delay=null,speed=null,platform='',gps=opt.pane==='gps';
+ let title='',mode='',delay=null,speed=null,platform='',positionKind='',gps=/^gps(?:Pane)?$/i.test(opt.pane||'');
  if(Array.isArray(d)){if(typeof d[5]==='string'&&typeof d[3]==='number'&&typeof d[4]==='number'){mode=kind(d[5]);title=[plain(d[6]),plain(d[7])].filter(Boolean).join(' · ')}}
  else if(d&&typeof d==='object'){
   title=[plain(d.label||d.name||d.route||d.line||d.number||d.headsign||d.id),plain(d.destination||d.head||d.toName)].filter(Boolean).join(' · ');
@@ -90,7 +90,7 @@ function classify(m){
   gps=gps||d.gps===true||d.isGPS===true;
   if(Number.isFinite(d.delay))delay=d.delay;
   if(Number.isFinite(d.speed))speed=d.speed;
-  platform=plain(d.platform||d.track);
+  platform=plain(d.platform||d.track);positionKind=plain(d.positionKind);
  }
  let tip='';try{let v=m.getTooltip()?.getContent();if(typeof v==='string')tip=new DOMParser().parseFromString(v,'text/html').body.textContent?.trim().slice(0,180)||''}catch{}
  const cls=String(opt.className||opt.icon?.options?.className||'');
@@ -114,7 +114,7 @@ function classify(m){
  if(isMarker&&!d&&!mode&&!gps&&!/vehicle|train|bus|tram|metro|ferry|vlak|moving|coach/i.test(cls))return null;
  if(isCircle&&radius<=3&&!d&&!gps&&!mode)return null;
  if(!gps&&!mode&&/stanice|zastávka|station|stop|terminal/i.test(tip)&&!d)return null;
- return {title:title||tip,mode:mode||'other',gps,delay,speed,platform,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
+ return {title:title||tip,mode:mode||'other',gps,delay,speed,platform,positionKind,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
 }
 function queueSend(){if(!sendTimer)sendTimer=setTimeout(()=>{sendTimer=null;send()},150)}
 function send(){
@@ -144,7 +144,7 @@ function detail(m){
  if(!layer)return;
  const q=++detailSeq,p=points(layer);
  try{map.closePopup();const e={latlng:p,layerPoint:map.latLngToLayerPoint(p),containerPoint:map.latLngToContainerPoint(p),originalEvent:{stopPropagation(){},preventDefault(){}}};
-  if(layer.options?.interactive===false)map.fire('click',e);else{layer.fire('click',e);if(layer.getPopup?.())layer.openPopup?.()}
+  if(typeof layer._worldDetail==='function')layer._worldDetail();else if(layer.options?.interactive===false)map.fire('click',e);else{layer.fire('click',e);if(layer.getPopup?.())layer.openPopup?.()}
  }catch{}
  const reply=()=>{if(q!==detailSeq)return;let node=document.querySelector('.leaflet-popup-content');
   if(!node)node=[...document.querySelectorAll('#detail,#panel,#info,#details,#trip-detail,.detail-panel,.vehicle-detail')].find(x=>!x.hidden&&getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().height>0&&x.innerText?.trim().length>12);

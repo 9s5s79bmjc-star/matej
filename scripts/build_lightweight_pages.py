@@ -77,7 +77,7 @@ def sparse(selected):
         input="\n".join(pattern(p) for p in paths)+"\n",text=True,check=True)
 
 def inject_html(raw):
-    if BRIDGE in raw: return raw
+    if BRIDGE in raw or '<script src="/matej/_radar-data-bridge.js?' in raw: return raw
     # Synchronous and before any application code. Preserve the document doctype.
     m=re.search(r"<head\b[^>]*>",raw,re.I)
     if m: return raw[:m.end()]+BRIDGE+raw[m.end():]
