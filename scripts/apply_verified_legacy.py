@@ -11,7 +11,7 @@ def api(path):
 def code_tree(entries):
     suffixes=(".html",".htm",".js",".mjs",".css",".svg",".wasm",".webmanifest")
     helpers={"scripts/build_lightweight_pages.py","scripts/pages-data-bridge.js",
-             "scripts/legacy_pages_verify.py","scripts/test_lightweight_pages.py"}
+             "scripts/legacy_pages_verify.py","scripts/test_lightweight_pages.py","scripts/world-source-map.json","world-source-map.json"}
     return {e["path"]:e["sha"] for e in entries if e["type"]=="blob" and
             ((e["path"].lower().endswith(suffixes) and not e["path"].startswith((".github/","scripts/"))) or e["path"] in helpers)}
 def verify_source(tested):

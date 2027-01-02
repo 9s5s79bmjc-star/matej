@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="cs">
+<head><script src="/matej/_radar-data-bridge.js"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🇳🇿 Nový Zéland – dopravní radar</title>
+<link rel="stylesheet" href="/matej/vendor/leaflet-1.9.4/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+*{box-sizing:border-box}html,body,#map{height:100%;height:100dvh;width:100%;margin:0}body{font:14px system-ui,-apple-system,sans-serif;color:#142336;background:#b8d7e3}#map{position:fixed;inset:0}.floating{position:fixed;z-index:1000;left:12px;right:12px;background:rgba(255,255,255,.97);border:1px solid #e1e9ed;border-radius:14px;box-shadow:0 2px 8px #183e5020;padding:12px 14px}header{top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:8px}header strong{font-size:19px;white-space:nowrap}#status{font-size:12px;color:#516477;text-align:right}#notice{top:calc(max(12px,env(safe-area-inset-top)) + 58px);background:#fff8df;border-color:#e9d8a1;font-size:13px;padding:10px 12px;line-height:1.35}footer{bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;font-size:12px;padding:10px 12px}i.dot{width:12px;height:12px;border:3px solid;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:3px;background:#fff}.caption{font-size:11px;color:#667686}.leaflet-popup-content{max-height:min(65vh,460px);overflow:auto;margin:15px 16px;min-width:190px;color:#25364a}.leaflet-popup-content strong{font-size:15px}.leaflet-popup-content a{color:#1767bd}.details{margin-top:7px;font-size:12px;color:#597080}.table{width:100%;border-collapse:collapse;font-size:12px;margin:9px 0}.table th,.table td{padding:5px 4px;border-bottom:1px solid #e9edf0;text-align:left}.table th{color:#5d7186;font-weight:600}.table td:first-child{max-width:170px}.table .next{font-weight:bold;background:#eaf3ff}.legend-link{color:#5e7386;text-decoration:underline;cursor:pointer}.swatch{color:#2e6bc8}#sources{display:none;position:fixed;z-index:1200;left:12px;right:12px;top:80px;bottom:80px;border-radius:14px;background:white;box-shadow:0 10px 30px #132f4d45;padding:20px;overflow:auto;line-height:1.5}#sources h2{margin:0 0 8px}#sources .close{float:right;border:0;background:#eef3f8;border-radius:8px;padding:8px 13px;font-size:15px}.leaflet-control-attribution{font-size:10px!important;}
+@media(min-width:700px){header,#notice,footer{max-width:580px}#sources{max-width:550px;bottom:auto;max-height:80vh}}
+</style>
+</head>
+<body>
+<div id="map" aria-label="Mapa dopravy Nového Zélandu"></div>
+<header class="floating"><strong>🇳🇿 Nový Zéland</strong><span id="status">Načítání jízdních řádů…</span></header>
+<div id="notice" class="floating">Pohyblivé tečky se počítají z jízdních řádů. Živé GPS zatím není připojeno.</div>
+<footer class="floating">
+<span><i class="dot" style="border-color:#2467d0"></i> Vlak</span><span><i class="dot" style="border-color:#15955a"></i> Bus</span><span><i class="dot" style="border-color:#d54483"></i> Tramvaj</span><span><i class="dot" style="border-color:#e99a19"></i> Metro</span><span><i class="dot" style="border-color:#7950c3"></i> Trajekt</span><span><i class="dot" style="border-color:#44586d"></i> Ostatní</span><span class="caption">○ Odhad podle časů</span><span id="open-sources" class="legend-link" tabindex="0" role="button">Zdroje a rezervace</span>
+</footer>
+<section id="sources"><button class="close" id="close-sources">Zavřít</button><h2>Zdroje a rezervace</h2><p>Všechna zobrazená vozidla jsou odhadována z plánovaných časů, nikoli sledována přes GPS. Časy jsou místní pro Nový Zéland. Vlaky jedoucí mezi 22:00 a 04:00 označuji jako večerní / noční; nejde o lůžkové vlaky. Zahrnuty jsou i odjezdy a příjezdy GTFS přes půlnoc. Přímá interpolace mezi zastávkami není přesná trasa. Zpoždění a skutečná rychlost nejsou dostupné.</p><div id="feed-status"></div><h3>Dálkové spoje</h3><ul><li><a href="https://www.greatjourneysnz.com/scenic-trains/train-timetables/" target="_blank" rel="noopener">Great Journeys – Northern Explorer, TranzAlpine, Coastal Pacific</a></li><li><a href="https://www.greatjourneysnz.com/capital-connection/" target="_blank" rel="noopener">Capital Connection – jízdní řád, návrat 11. 1. 2027</a></li><li><a href="https://at.govt.nz/bus-train-ferry/bus-services/nightmode" target="_blank" rel="noopener">Auckland Nightmode – večerní a noční příměstské vlaky</a></li><li><a href="https://www.metlink.org.nz/" target="_blank" rel="noopener">Wellington Metlink – pozdní vlaky podle platného jízdního řádu</a></li><li><a href="https://www.tehuiatrain.co.nz/" target="_blank" rel="noopener">Te Huia – v datech BUSIT, návrat 11. 1. 2027</a></li><li><a href="https://www.intercity.co.nz/travel-info/network-status" target="_blank" rel="noopener">InterCity – dálkové i noční autobusy, IC6503 a IC6504</a> (noční spoje mezi Aucklandem a Wellingtonem jsou v mapě; úplná síť zatím ne)</li><li><a href="https://www.intercity.co.nz/" target="_blank" rel="noopener">InterCity – rezervace</a></li><li><a href="https://www.interislander.co.nz/plan/ferry-timetable/" target="_blank" rel="noopener">Interislander – jízdní řád a rezervace</a></li><li><a href="https://www.bluebridge.co.nz/timetable/" target="_blank" rel="noopener">Bluebridge – denní a noční trajekty i kajuty</a></li><li><a href="https://www.metroinfo.co.nz/" target="_blank" rel="noopener">Christchurch Metro – dosud bez importu (vyžaduje API klíč)</a></li></ul></section>
+<script src="/matej/vendor/leaflet-1.9.4/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="/matej/shared-bookings.js?v=20270101-horizons" data-countries="NZ"></script>
+<script>
+'use strict';
+const map=L.map('map',{zoomControl:false,preferCanvas:true,minZoom:4,worldCopyJump:true}).fitBounds([[-47.25,166.1],[-34.35,179]],{paddingTopLeft:[15,110],paddingBottomRight:[15,95]});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const vehicleLayer=L.layerGroup().addTo(map),stationLayer=L.layerGroup().addTo(map),renderer=L.canvas({padding:.15});
+const colors={rail:'#2467d0',bus:'#15955a',tram:'#d54483',metro:'#e99a19',ferry:'#7950c3',other:'#44586d'};
+const modes={rail:'Vlak',bus:'Autobus',tram:'Tramvaj',metro:'Metro',ferry:'Trajekt',other:'Jiný spoj'};
+const status=document.getElementById('status'),notice=document.getElementById('notice');
+const sourceRoot='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/novy-zeland/data/';
+const tz=new Intl.DateTimeFormat('en-CA',{timeZone:'Pacific/Auckland',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function clock(){let p=Object.fromEntries(tz.formatToParts(new Date()).map(x=>[x.type,x.value]));return {day:p.year+'-'+p.month+'-'+p.day,seconds:+p.hour*3600 + +p.minute*60 + +p.second,hh:p.hour+':'+p.minute,slot:Math.floor(+p.hour/4)}}
+function dateOffset(date,n){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function weekday(day){return new Date(day+'T12:00:00Z').getUTCDay()}
+function fmt(s){if(s==null)return '—';const n=((s%86400)+86400)%86400;return String(Math.floor(n/3600)).padStart(2,'0')+':'+String(Math.floor(n%3600/60)).padStart(2,'0')+(s>=86400?' +1':s<0?' −1':'')}
+function sec(t){const [h,m]=t.split(':').map(Number);return h*3600+m*60}
+function esc(s){return String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
+function link(url,label){return typeof url==='string'&&url.startsWith('https://')?'<a target="_blank" rel="noopener" href="'+esc(url)+'">'+esc(label)+'</a>':''}
+let state={stops:[],trips:[],sources:[],generated:null},active=new Map(),windowKey='',pending=false,retryAt=0,loaded=false;
+const manualSources=[
+{name:'Great Journeys New Zealand',website:'https://www.greatjourneysnz.com/scenic-trains/train-timetables/',ok:true},
+{name:'Interislander',website:'https://www.interislander.co.nz/plan/ferry-timetable/',ok:true},
+{name:'Bluebridge',website:'https://www.bluebridge.co.nz/timetable/',ok:true},
+{name:'Capital Connection',website:'https://www.greatjourneysnz.com/capital-connection/',ok:true},
+{name:'InterCity',website:'https://www.intercity.co.nz/north-island-buses/bus-auckland-to-wellington',ok:true},
+{name:'InterCity',website:'https://www.intercity.co.nz/north-island-buses/bus-wellington-to-auckland',ok:true}
+];
+const stations={
+chc:['Christchurch railway station',-43.53992,172.60785,''],rol:['Rolleston',-43.58877,172.38369,''],dar:['Darfield',-43.48823,172.10872,''],spf:['Springfield',-43.3366,171.92782,''],apa:["Arthur’s Pass",-42.94095,171.56284,''],moa:['Moana',-42.57495,171.47768,''],gmn:['Greymouth',-42.44809,171.21518,''],
+akl:['Auckland Strand',-36.84853,174.77934,''],pap:['Papakura',-37.06429,174.9461,''],ham:['Hamilton',-37.79092,175.26523,''],oto:['Ōtorohanga',-38.18604,175.21121,''],tmr:['Taumarunui',-38.88295,175.26246,''],npk:['Waimarino National Park',-39.17561,175.39457,''],ohk:['Ohakune',-39.41695,175.39961,''],pmr:['Palmerston North',-40.34417,175.59429,''],ppm:['Paraparaumu',-40.91665,175.00717,''],wlg:['Wellington railway station',-41.27939,174.77998,''],
+rng:['Rangiora',-43.30317,172.59615,''],kkr:['Kaikōura',-42.4006,173.68114,''],bhe:['Blenheim',-41.51187,173.95459,''],pct:['Picton station',-41.29092,174.00691,''],
+sha:['Shannon',-40.5465,175.4111,''],lev:['Levin',-40.631236,175.277804,''],ota:['Ōtaki',-40.7629,175.1564,''],wai:['Waikanae',-40.87667,175.06611,''],
+abc:['Auckland SkyCity coach terminal',-36.8499,174.7602,''],wbc:['Wellington railway station – coach terminal',-41.27939,174.77998,'10'],man:['Manukau',-36.992,174.879,''],hbc:['Hamilton coach stop area',-37.787,175.282,''],cam:['Cambridge',-37.893,175.471,''],rot:['Rotorua',-38.137,176.249,''],tau:['Taupō',-38.687,176.070,''],bul:['Bulls',-40.174,175.384,''],pbc:['Palmerston North coach stop area',-40.356,175.611,''],lbc:['Levin coach stop area',-40.623,175.286,''],por:['Porirua',-41.134,174.84,''],joh:['Johnsonville',-41.223,174.806,''],
+wf:['Wellington ferry terminal',-41.2628,174.7868,''],pf:['Picton ferry terminal',-41.2863,174.0026,'']
+};
+function manualData(day,base){
+ const sourceIndex=base.sources.push(...manualSources)-manualSources.length;
+ const si={};for(const [k,v] of Object.entries(stations)){si[k]=base.stops.length;base.stops.push(v)}
+ function add(id,mode,provider,line,source,rows,shift=0){
+  const stops=rows.map(([k,a,d])=>[si[k],a==null?null:sec(a)+shift,d==null?(a==null?null:sec(a)+shift):sec(d)+shift]);
+  base.trips.push([id+':'+shift,mode,provider,line,base.stops[stops[stops.length-1][0]][0],sourceIndex+source,stops])
+ }
+ // All manual trains use published operator times; seasonal closures are explicit.
+ for(const shift of [-86400,0]){
+ const d=dateOffset(day,shift/86400),w=weekday(d),month=Number(d.slice(5,7)),md=d.slice(5);
+ const christmas=md==='12-25';
+ if(!christmas&& !((d>='2026-10-24'&&d<='2026-10-26')||(d>='2027-03-26'&&d<='2027-03-29')||(d>='2027-05-22'&&d<='2027-05-28')||(d>='2027-09-25'&&d<='2027-09-28')||(d>='2027-10-23'&&d<='2027-10-26'))&&d<='2027-12-31'){
+ add('ta-east','rail','Great Journeys NZ','TranzAlpine',0,[['chc','08:15'],['rol','08:35'],['dar','08:55'],['spf','09:20'],['apa','10:40','10:50'],['moa','12:15'],['gmn','13:10']],shift);
+ add('ta-west','rail','Great Journeys NZ','TranzAlpine',0,[['gmn','14:15'],['moa','15:10'],['apa','16:30','16:35'],['spf','17:55'],['dar','18:15'],['rol','18:35'],['chc','19:00']],shift);
+ }
+ if(!christmas&&d<='2027-12-31'&&(month>=9||month<=4)){
+ add('cp-n','rail','Great Journeys NZ','Coastal Pacific',0,[['chc','07:00'],['rng','07:30'],['kkr','10:00'],['bhe','12:10'],['pct','12:40']],shift);
+ // Return times from the existing transport project. The train timetable link is available to verify changes.
+ add('cp-s','rail','Great Journeys NZ','Coastal Pacific',0,[['pct','13:40'],['bhe','14:05'],['kkr','16:25'],['rng','18:45'],['chc','19:30']],shift);
+ }
+ if(!(d>='2026-12-25'&&d<='2027-01-11')&&d<='2027-12-31'){
+ if([1,4,6].includes(w))add('ne-s','rail','Great Journeys NZ','Northern Explorer',0,[['akl','07:40'],['pap','08:30'],['ham','10:00'],['oto','10:35'],['tmr','12:15'],['npk','13:10'],['ohk','13:40'],['pmr','16:20'],['ppm','17:30'],['wlg','18:20']],shift);
+ if([0,3,5].includes(w))add('ne-n','rail','Great Journeys NZ','Northern Explorer',0,[['wlg','07:55'],['ppm','08:45'],['pmr','10:00'],['ohk','12:45'],['npk','13:15'],['tmr',null],['oto','15:45'],['ham','16:25'],['pap','18:05'],['akl','19:00']],shift);
+ }
+ // Capital Connection: published weekdays with Christmas closure.
+ // Unconfirmed return intermediate times remain blank rather than being fabricated.
+ if(d>='2027-01-11'&&d<='2027-12-31'&&w>=1&&w<=5&&!['01-25','02-08','03-26','03-29','04-26','06-07','06-25','10-25','12-27','12-28'].includes(md)){
+ const duplicate=base.trips.some(t=>t[5]<sourceIndex&&t[1]==='rail'&&/capital.connection/i.test(t[3]));
+ if(!duplicate){
+ add('cc-s','rail','KiwiRail','Capital Connection',3,[['pmr','06:15'],['sha','06:38'],['lev','06:53'],['ota','07:13'],['wai','07:25'],['ppm','07:32'],['wlg','08:20']],shift);
+ add('cc-n','rail','KiwiRail','Capital Connection',3,[['wlg','17:15'],['ppm','18:03'],['wai',null],['ota',null],['lev',null],['sha',null],['pmr','19:20']],shift);
+ }
+ }
+ // Official daily overnight services; southbound endpoint times also confirmed by public timetable.
+ // Intermediate stop times are intentionally not supplied; position is a coarse distance-based estimate.
+ if(d>='2026-12-27'&&d<='2027-01-29'){
+ add('ic6503','bus','InterCity','IC6503 · Overnight GOLD',4,[['abc','19:00'],['man',null],['hbc',null],['cam',null],['rot',null],['tau',null],['bul',null],['pbc',null],['lbc',null],['por',null],['joh',null],['wbc','30:30']],shift);
+ add('ic6504','bus','InterCity','IC6504 · Overnight GOLD',5,[['wbc','19:00'],['lbc',null],['tau',null],['rot',null],['hbc',null],['abc','30:30']],shift);
+ }
+ // Cook Strait: scheduled sailings; scheduled time does not establish that a ferry actually departed.
+ if(!christmas&&d<='2027-04-30'){
+ for(const [i,t,end,ship] of [[1,'08:30','12:00','Kaitaki'],[2,'15:30','19:00','Kaiārahi'],[3,'20:30','24:00','Kaitaki']])add('il-w'+i,'ferry','Interislander',ship,1,[['wf',t],['pf',end]],shift);
+ for(const [i,t,end,ship] of [[1,'09:30','13:00','Kaiārahi'],[2,'14:00','17:30','Kaitaki'],[3,'21:30','25:00','Kaiārahi']])add('il-p'+i,'ferry','Interislander',ship,1,[['pf',t],['wf',end]],shift);
+ }
+ if(!christmas&&d>='2026-11-01'&&d<='2027-04-30'){
+ if(w!==6)add('bb-w1','ferry','Bluebridge','Livia · night',2,[['wf','02:00'],['pf','05:30']],shift);
+ add('bb-w2','ferry','Bluebridge','Connemara',2,[['wf','08:15'],['pf','11:45']],shift);
+ add('bb-w3','ferry','Bluebridge','Livia',2,[['wf','13:30'],['pf','17:00']],shift);
+ if(w!==6)add('bb-w4','ferry','Bluebridge','Connemara · night',2,[['wf','20:30'],['pf','24:00']],shift);
+ if(w!==0)add('bb-p1','ferry','Bluebridge','Connemara · night',2,[['pf','02:30'],['wf','06:00']],shift);
+ if(w!==6)add('bb-p2','ferry','Bluebridge','Livia',2,[['pf','07:45'],['wf','11:15']],shift);
+ add('bb-p3','ferry','Bluebridge','Connemara',2,[['pf','14:00'],['wf','17:30']],shift);
+ add('bb-p4','ferry','Bluebridge','Livia',2,[['pf','19:15'],['wf','22:45']],shift);
+ }
+ }
+ return base
+}
+const timingCache=new WeakMap();
+function timed(t){
+ if(timingCache.has(t))return timingCache.get(t);
+ const valid=t[6].filter(s=>state.stops[s[0]]),arr=valid.map(s=>s.slice());
+ let last=-1;
+ const dist=(a,b)=>{const p=state.stops[a[0]],q=state.stops[b[0]];return Math.hypot((p[1]-q[1]),(p[2]-q[2])*Math.cos((p[1]+q[1])*Math.PI/360))};
+ for(let i=0;i<arr.length;i++){
+  if(arr[i][1]==null||arr[i][2]==null)continue;
+  if(last>=0&&i>last+1){
+   const lengths=[0];for(let j=last+1;j<=i;j++)lengths.push(lengths[lengths.length-1]+dist(arr[j-1],arr[j]));
+   const total=lengths[lengths.length-1]||1;
+   for(let j=last+1;j<i;j++){const v=arr[last][2]+(arr[i][1]-arr[last][2])*lengths[j-last]/total;arr[j][1]=arr[j][2]=v}
+  }last=i;
+ }
+ const result=arr.filter(s=>s[1]!=null&&s[2]!=null);
+ timingCache.set(t,result);return result;
+}
+function position(t,n){
+ const s=timed(t);if(s.length<2||n<s[0][2]||n>s[s.length-1][1])return null;
+ for(let i=0;i<s.length-1;i++){
+ const a=s[i],b=s[i+1],p=state.stops[a[0]],q=state.stops[b[0]];
+ if(n<a[2])return [p[1],p[2]];
+ if(n<=b[1]){let f=Math.max(0,Math.min(1,(n-a[2])/Math.max(1,b[1]-a[2])));return [p[1]+(q[1]-p[1])*f,p[2]+(q[2]-p[2])*f]}
+ }
+ const p=state.stops[s[s.length-1][0]];return [p[1],p[2]];
+}
+function railNight(t){
+ if(t[1]!=='rail')return false;
+ const s=timed(t);if(s.length<2)return false;
+ const a=s[0][2],b=s[s.length-1][1];
+ for(let d=Math.floor(a/86400)-1;d<=Math.floor(b/86400);d++){
+   const from=d*86400+22*3600,to=(d+1)*86400+4*3600;
+   if(a<to&&b>from)return true;
+ }
+ return false;
+}
+function vehiclePopup(t){
+ const [id,mode,operator,line,head,source,stops]=t,n=clock().seconds;
+ let next=stops.findIndex(s=>s[1]!=null&&s[1]>=n);
+ const src=state.sources[source];
+ return '<strong>'+esc(railNight(t)?'Večerní / noční vlak':modes[mode]||mode)+' · '+esc(line)+'</strong><div>'+esc(operator)+' → '+esc(head)+'</div><div class="details">○ Odhad podle jízdního řádu<br>GPS, skutečná rychlost a zpoždění: nedostupné'+(stops.some(s=>s[1]==null)?'<br>Mezizastávky bez potvrzených časů; poloha přibližná.':'')+'</div><table class="table"><thead><tr><th>Stop</th><th>Příj.</th><th>Odj.</th></tr></thead><tbody>'+stops.map((s,i)=>{const a=state.stops[s[0]];return '<tr class="'+(next===i?'next':'')+'"><td>'+esc(a[0])+(a[3]?'<br><small>Nást. '+esc(a[3])+'</small>':'')+'</td><td>'+fmt(s[1])+'</td><td>'+fmt(s[2])+'</td></tr>'}).join('')+'</tbody></table>'+link(src?.website,operator==='Great Journeys NZ'||operator==='InterCity'||mode==='ferry'?'Jízdní řád a rezervace':'Jízdní řád / dopravce')
+}
+function tick(){
+ if(document.hidden)return;
+ const c=clock(),k=c.day+'-'+c.slot;if(k!==windowKey&& !pending&&Date.now()>retryAt) refresh(c);
+ if(!state.trips.length)return;
+ let seen=new Set(),bounds=map.getBounds().pad(.15);
+ for(const t of state.trips){
+  const p=position(t,c.seconds);
+  if(!p||!bounds.contains(p))continue;
+  const id=t[0];seen.add(id);
+  let marker=active.get(id);
+  if(!marker){
+   const col=colors[t[1]]||colors.other;
+   marker=L.circleMarker(p,{renderer,radius:t[1]==='rail'||t[1]==='ferry'?7:5.5,color:col,weight:3,fillColor:'#ffffff',fillOpacity:.92,opacity:.95}).addTo(vehicleLayer);
+   marker.bindPopup(()=>vehiclePopup(t),{maxWidth:310,autoPanPaddingTopLeft:[10,90],autoPanPaddingBottomRight:[10,85]});active.set(id,marker);
+  }else marker.setLatLng(p);
+ }
+ for(const [id,m] of active)if(!seen.has(id)){vehicleLayer.removeLayer(m);active.delete(id)}
+ status.textContent=c.hh+' NZ · odhad';
+ if(loaded){const any=state.trips.some(t=>position(t,c.seconds));notice.textContent=any?'Odhad podle jízdních řádů. Živé GPS zatím nepřipojeno.':'V dostupných jízdních řádech nyní není aktivní spoj. GPS nepřipojeno.'}
+}
+function stationsOnMap(){
+ stationLayer.clearLayers();if(map.getZoom()<10)return;
+ const near=map.getBounds().pad(.08),c=clock();
+ const departures=new Map();
+ for(const t of state.trips)for(const s of t[6]){
+   const stop=state.stops[s[0]];
+   if(!stop||s[2]==null||s[2]<c.seconds-60||s[2]>c.seconds+7200||!near.contains([stop[1],stop[2]]))continue;
+   if(!departures.has(s[0]))departures.set(s[0],[]);departures.get(s[0]).push([s[2],t]);
+ }
+ for(const [i,ds] of departures){
+   const a=state.stops[i];ds.sort((x,y)=>x[0]-y[0]);
+   const mark=L.circleMarker([a[1],a[2]],{renderer,radius:3,color:'#657a8f',weight:1.2,fillColor:'white',fillOpacity:1}).addTo(stationLayer);
+   mark.bindPopup(()=>'<strong>'+esc(a[0])+'</strong>'+(a[3]?'<div>Nástupiště '+esc(a[3])+'</div>':'')+'<div class="details">Plánované odjezdy – příští 2 hodiny</div><table class="table"><tr><th>Čas</th><th>Spoj</th><th>Směr</th></tr>'+ds.slice(0,30).map(([time,t])=>'<tr><td>'+fmt(time)+'</td><td>'+esc(t[3])+'</td><td>'+esc(t[4])+'</td></tr>').join('')+'</table>',{maxWidth:300})
+ }
+}
+function refreshSources(){
+ document.getElementById('feed-status').innerHTML='<h3>Regionální jízdní řády</h3>'+(state.generated?'<p>Import: '+esc(new Date(state.generated).toLocaleString('cs-CZ',{timeZone:'Pacific/Auckland'}))+' NZ</p>':'<p>Regionální import zatím nemá dostupný datový soubor.</p>')+'<ul>'+state.sources.filter(s=>s.url).map(s=>'<li>'+link(s.website,s.name)+' – '+(s.ok?'načteno':'zdroj momentálně nedostupný')+' · '+link(s.url,'GTFS')+'</li>').join('')+'</ul>'
+}
+async function refresh(c){
+ if(pending)return;pending=true;
+ const key=c.day+'-'+c.slot;
+ try{
+  let res=await fetch(sourceRoot+key+'.json',{cache:'no-cache',signal:AbortSignal.timeout(15000)});
+  if(!res.ok)throw Error('HTTP '+res.status);
+  const base=await res.json();
+  if(base.day!==c.day||base.slot!==c.slot||!Array.isArray(base.trips)||!Array.isArray(base.stops))throw Error('Invalid snapshot');
+  state=manualData(c.day,base);map._matejNativeHorizonsDate=Array.isArray(base.sources)&&base.sources.some(s=>s.name==='Horizons Connect'&&s.ok)?base.day:null;loaded=true;windowKey=key;notice.textContent='Odhad podle jízdních řádů. Živé GPS zatím nepřipojeno.';
+ }catch(e){
+  map._matejNativeHorizonsDate=null;
+  if(windowKey!==key||!state.trips.length){state=manualData(c.day,{stops:[],trips:[],sources:[],generated:null});windowKey=key}
+  loaded=false;retryAt=Date.now()+120000;notice.textContent='Regionální data se připravují nebo nejsou dostupná. Zatím zobrazuji známé dálkové vlaky a trajekty podle jízdního řádu.';
+ }finally{
+  active.clear();vehicleLayer.clearLayers();pending=false;refreshSources();stationsOnMap();tick();
+ }
+}
+document.getElementById('open-sources').onclick=()=>document.getElementById('sources').style.display='block';
+document.getElementById('open-sources').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.getElementById('sources').style.display='block'}};
+document.getElementById('close-sources').onclick=()=>document.getElementById('sources').style.display='none';
+map.on('moveend zoomend',()=>{stationsOnMap();tick()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){tick();stationsOnMap()}});
+refresh(clock());
+setInterval(()=>{tick();if(!document.hidden&&!loaded&&!pending&&Date.now()>retryAt)refresh(clock())},2000);
+</script>
+</body></html>

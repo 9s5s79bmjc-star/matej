@@ -43,7 +43,7 @@ jobs:
           catalog=json.loads(get(raw+"index.json"))
           cities=("monaco","pisa","bologna")
           for city in cities:
-              page=get(root+city+"-radar.html").decode("utf-8")
+              page=get(root+"world-source-"+city+"-radar.html").decode("utf-8")
               if "mestske-jizdni-rady.js" not in page or ('"key":"'+city+'"') not in page:
                   raise RuntimeError("Unexpected public page: "+city)
           feeds=[f for f in catalog["feeds"] if f.get("city") in cities and f.get("status")=="ok"]

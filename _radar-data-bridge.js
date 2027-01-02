@@ -159,3 +159,12 @@ window.addEventListener('message',e=>{
 setInterval(send,1800);
 setTimeout(()=>{if(!map&&window.L?.Map)captureLeaflet(window.L);if(!map)post('waiting',{status:'Čekám na kompatibilní mapu zdroje'})},12000);
 })();
+
+/* Regional source documents are not independent public radars. */
+(function protectInternalWorldSource(){
+  if(typeof window==='undefined'||window!==window.top)return;
+  if(!/\/world-source(?:-[^/]+)?\.html$/.test(location.pathname))return;
+  // Development and scripted source verification are intentional maintenance uses.
+  if(location.hostname==='127.0.0.1'||location.hostname==='localhost'||window.name==='matej-world-audit')return;
+  location.replace('/matej/');
+})();

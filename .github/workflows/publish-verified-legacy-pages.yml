@@ -133,9 +133,14 @@ jobs:
           p=Portal();p.feed(get(ROOT+"presun-lovable.html")[1].decode())
           assert len(p.rows)==99 and sum(not row for row in p.rows)==2
           urls=list(dict.fromkeys(u for row in p.rows for u in row))
+          with urllib.request.urlopen(ROOT+"world-source-map.json",timeout=25) as source_map:world_sources=json.load(source_map)
+          def internal_url(u):
+              url=urllib.parse.urlsplit(u);path=url.path.removeprefix("/matej/")
+              if path.endswith("/"):path+="index.html"
+              return urllib.parse.urlunsplit((url.scheme,url.netloc,"/matej/"+world_sources[path],url.query,url.fragment)) if path in world_sources else u
           def check(u):
               try:
-                  status,body=get(u)
+                  status,body=get(internal_url(u))
                   return u,status,status==200 and b"_radar-data-bridge.js" in body
               except Exception as e:return u,0,str(e)
           with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:

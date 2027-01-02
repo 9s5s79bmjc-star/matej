@@ -1,11 +1,19 @@
 """Verify every unique public project URL in a staged site. No map-tile
 downloads. Verify that a real large data file is fetched from the repository."""
-import asyncio, datetime, json, os, sys, urllib.parse, urllib.request
+import asyncio, datetime, json, os, sys, urllib.parse, urllib.request, urllib.error
 from html.parser import HTMLParser
 from pathlib import Path
 from playwright.async_api import async_playwright
 
 ROOT="http://127.0.0.1:8765/matej/"
+WORLD_SOURCES=json.loads(Path(__file__).with_name("world-source-map.json").read_text(encoding="utf-8"))
+def internal_url(url):
+    u=urllib.parse.urlsplit(url)
+    p=u.path.removeprefix("/matej/")
+    if p.endswith("/"):p+="index.html"
+    if p not in WORLD_SOURCES:return url
+    return urllib.parse.urlunsplit((u.scheme,u.netloc,"/matej/"+WORLD_SOURCES[p],u.query,u.fragment))
+
 class Portal(HTMLParser):
     def __init__(self):
         super().__init__();self.inbody=False;self.row=None;self.projects=[]
@@ -20,6 +28,16 @@ class Portal(HTMLParser):
         if tag=="tbody":self.inbody=False
 
 async def run():
+    # The public site has one map. Canonical source documents must not leak
+    # at their old public addresses; their renamed aliases remain testable.
+    for path in WORLD_SOURCES:
+        try:
+            with urllib.request.urlopen(ROOT+urllib.parse.quote(path,safe="/"),timeout=10) as r:
+                raise RuntimeError("Retired map still public: "+path+" HTTP "+str(r.status))
+        except urllib.error.HTTPError as e:
+            if e.code!=404:raise
+    with urllib.request.urlopen(ROOT,timeout=10) as r:
+        assert b"world-transport.js" in r.read(),"Unified home map missing"
     p=Portal()
     with urllib.request.urlopen(ROOT+"presun-lovable.html",timeout=10) as r:p.feed(r.read().decode())
     # Historical project IDs are retained, but explicitly retired projects must have no active URL.
@@ -91,7 +109,7 @@ async def run():
             page.on("response",response)
             result={"url":url,"errors":errors,"scripts":script_errors,"data_errors":data_errors}
             try:
-                resp=await page.goto(url,wait_until="domcontentloaded",timeout=25000)
+                resp=await page.goto(internal_url(url),wait_until="domcontentloaded",timeout=25000)
                 result["http"]=resp.status if resp else None
                 await page.wait_for_timeout(6500 if any(x in url for x in ("japonsko","pobalti","cesko","slovinsko","ghana","nove-radary/tw")) else 4000)
                 result.update(await page.evaluate("""() => ({

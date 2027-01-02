@@ -1,0 +1,59 @@
+name: Synchronize internal world radar sources
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'scripts/world-source-map.json'
+      - 'scripts/sync_world_sources.py'
+      - '.github/workflows/sync-world-sources.yml'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: internal-world-source-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          sparse-checkout: scripts
+          sparse-checkout-cone-mode: true
+      - name: Keep source copies current and old public addresses excluded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "World Radar source sync"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            python - <<'PY' | git sparse-checkout set --no-cone --stdin
+          import json,re
+          m=json.load(open('scripts/world-source-map.json'))
+          for p in list(m)+list(m.values())+['_config.yml','world-source-map.json','scripts/world-source-map.json','scripts/build_lightweight_pages.py','scripts/sync_world_sources.py']:
+              print('/'+re.sub(r'([\\*?\[\]!# ])',r'\\\1',p))
+          PY
+            python scripts/sync_world_sources.py
+            python - <<'PY'
+          import json,subprocess
+          m=json.load(open('scripts/world-source-map.json'))
+          subprocess.run(['git','add','--sparse','--',*m.values(),'_config.yml','world-source-map.json'],check=True)
+          PY
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Refresh internal source views for the unified world radar"
+            if git push origin HEAD:main; then
+              if [ "$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type)" = legacy ]; then
+                gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"
+              fi
+              exit 0
+            fi
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+            sleep 3
+          done
+          exit 1

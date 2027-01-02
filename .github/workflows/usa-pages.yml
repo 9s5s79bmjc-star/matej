@@ -54,7 +54,7 @@ jobs:
           def verify(name):
               page, path, kind, zone = targets[name]
               day = today(zone)
-              html = get(root + page)
+              html = get(root + ("world-source-"+page if "/" not in page else page))
               if b"_radar-data-bridge.js" not in html:
                   raise ValueError(f"{page}: public data bridge missing")
               if kind == "flix":

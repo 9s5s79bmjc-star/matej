@@ -9,8 +9,23 @@ DATA = re.compile(r"\.(json|jsonl|geojson|gz|zip|csv|tsv|txt|pb|pbf|bin|parquet|
 MAX_DATA = 1_000_000
 MAX_SITE = 850_000_000
 HELPERS = ("scripts/build_lightweight_pages.py", "scripts/pages-data-bridge.js",
-           "scripts/test_lightweight_pages.py", "scripts/legacy_pages_verify.py")
+           "scripts/test_lightweight_pages.py", "scripts/legacy_pages_verify.py", "scripts/world-source-map.json")
 BRIDGE = '<script src="/matej/_radar-data-bridge.js"></script>'
+WORLD_SOURCES = json.loads(Path(__file__).with_name("world-source-map.json").read_text(encoding="utf-8"))
+WORLD_ALIAS_PATHS = set(WORLD_SOURCES.values())
+RETIRED_PORTALS = {"radary-lovable.html", "nove-radary/index.html"}
+
+def public_path(p):
+    return WORLD_SOURCES.get(p, p)
+
+def internalize_source(p, raw):
+    # Preserve the source's directory so relative Worker/GTFS URLs are unchanged.
+    if p == "britanie-radar.html":
+        raw = raw.replace("./britanie-coach-radar.html?", "./world-source-britanie-coach-radar.html?")
+    if p == "nocni-radar.html":
+        raw = raw.replace("./coach-world-radar/?", "./coach-world-radar/world-source.html?")
+    return raw
+
 
 def git(*args):
     return subprocess.check_output(["git", *args], text=True).strip()
@@ -34,6 +49,7 @@ def select(entries):
     for e in entries:
         if e["type"]!="blob": continue
         p=e["path"]
+        if p in WORLD_ALIAS_PATHS or p in RETIRED_PORTALS: continue
         if p.startswith((".github/","scripts/")) or any(x in (".git","node_modules") for x in Path(p).parts):
             continue
         if e.get("mode")=="120000":
@@ -55,7 +71,7 @@ def sparse(selected):
     # Anchor every literal path; escape gitignore pattern metacharacters.
     def pattern(p):
         return "/" + re.sub(r"([\\*?\[\]!# ])", r"\\\1",p)
-    paths=[e["path"] for e in selected]+list(HELPERS)
+    paths=[e["path"] for e in selected]+list(HELPERS)+sorted(WORLD_ALIAS_PATHS)
     subprocess.run(["git","sparse-checkout","set","--no-cone","--stdin"],
         input="\n".join(pattern(p) for p in paths)+"\n",text=True,check=True)
 
@@ -81,11 +97,11 @@ def build(selected,omitted,out,bridge):
     if out.exists(): shutil.rmtree(out)
     out.mkdir(parents=True)
     for e in selected:
-        p=e["path"]; src=Path(p); dest=out/p
+        p=e["path"]; src=Path(p); dest=out/public_path(p)
         if not src.is_file(): raise RuntimeError(f"Missing selected file: {p}")
         dest.parent.mkdir(parents=True,exist_ok=True)
         if p.lower().endswith((".html",".htm")):
-            dest.write_text(inject_html(src.read_text(encoding="utf-8-sig")),encoding="utf-8")
+            dest.write_text(inject_html(internalize_source(p, src.read_text(encoding="utf-8-sig"))),encoding="utf-8")
         elif is_worker(p):
             dest.write_text(inject_worker(src.read_text(encoding="utf-8-sig"),bridge),encoding="utf-8")
         else: shutil.copyfile(src,dest)
@@ -111,8 +127,8 @@ def write_legacy_plan(selected,omitted,dest):
     # Exact exclusions are authoritative in Jekyll 3.x. Broad extension globs
     # cannot be overridden by per-file includes. Use a future-proof directory
     # glob only when it matches no selected local fallback file.
-    excluded={e["path"] for e in omitted}
-    kept=[e["path"] for e in selected]
+    excluded={e["path"] for e in omitted} | set(WORLD_SOURCES) | RETIRED_PORTALS
+    kept=[public_path(e["path"]) for e in selected]
     from collections import defaultdict
     groups=defaultdict(list)
     for e in omitted:
@@ -124,8 +140,8 @@ def write_legacy_plan(selected,omitted,dest):
         if not any(p.startswith(folder+"/") and p.lower().endswith(suffix) for p in kept):
             excluded.add(folder+"/*"+suffix)
     config={"include":included,"exclude":["scripts",".github","node_modules","**/*.tmp",*sorted(excluded)],"markdown":"kramdown"}
-    plan={"config":config,"selected":[e["path"] for e in selected],
-          "omitted":[e["path"] for e in omitted]}
+    plan={"config":config,"selected":kept,
+          "omitted":sorted({e["path"] for e in omitted} | set(WORLD_SOURCES) | RETIRED_PORTALS)}
     dest.write_text(json.dumps(plan,ensure_ascii=False),encoding="utf-8")
 
 if __name__=="__main__":

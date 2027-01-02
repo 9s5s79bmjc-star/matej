@@ -24,7 +24,7 @@ jobs:
               with urllib.request.urlopen(req, timeout=60) as response:
                   assert response.status == 200, (path, response.status)
                   return response.read()
-          html = fetch('nizozemsko-radar.html').decode()
+          html = fetch('world-source-nizozemsko-radar.html').decode()
           assert 'nizozemsko-novy-worker.js' in html, 'Published Netherlands page is not using the current worker'
           worker = fetch('nizozemsko-novy-worker.js')
           assert len(worker) > 100, 'Worker unavailable'
@@ -51,9 +51,10 @@ jobs:
             const browser=await chromium.launch({headless:true});
             try {
               const page=await browser.newPage({viewport:{width:430,height:932}});
+              await page.addInitScript(()=>{window.name='matej-world-audit'});
               const errors=[];
               page.on('pageerror',e=>errors.push(e.message));
-              await page.goto('https://9s5s79bmjc-star.github.io/matej/nizozemsko-radar.html',{waitUntil:'domcontentloaded',timeout:60000});
+              await page.goto('https://9s5s79bmjc-star.github.io/matej/world-source-nizozemsko-radar.html',{waitUntil:'domcontentloaded',timeout:60000});
               await page.waitForFunction(()=>typeof rows!=='undefined'&&typeof loaded!=='undefined'&&loaded,{},{timeout:180000});
               const state=await page.evaluate(()=>({rows:rows.length,markers:markers.size,gps:rows.filter(r=>r.gps).length,error,scheduled:rows.find(r=>!r.gps&&markers.has(r.id))?.id??null}));
               console.log(JSON.stringify(state));
