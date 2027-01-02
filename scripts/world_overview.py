@@ -370,6 +370,72 @@ def ireland_overview(countries,timestamps):
     except Exception as e:print("ireland index unavailable:",e,flush=True)
     if ok:append_country(countries,"ie","Irsko",frames,ok,failed)
 
+
+# The US catalog includes hundreds of actual regional GTFS caches. Use all
+# valid, explicitly timed departures for the overview, not the small subset
+# of feeds selected by the interactive regional radar.
+def usa_overview(countries,timestamps):
+    frames=empty_frames(timestamps);ok=failed=0
+    folder=Path("usa-data")
+    seen_urls=set(); seen_ids=set(); windows_cache={}
+    dedup=[set() for _ in timestamps]
+    try:
+        index=tracked_json(folder/"index.json")
+        for f in index.get("feeds",[]):
+            fid=f.get("id")
+            if f.get("status")!="ok" or not fid or not f.get("bytes") or fid in seen_ids:continue
+            if fid=="flix-existing":continue
+            url=f.get("url")
+            if url and url in seen_urls:continue
+            try:
+                d=tracked_json(folder/(fid+".json.gz"))
+                dates={str(x).replace("-",""):i for i,x in enumerate(d["dates"])}
+                routes,patterns,stops=d["routes"],d["patterns"],d["stops"]
+                route_cache={}
+                for row in d["departures"]:
+                    # Frequency-based approximate departures are not exact trips.
+                    if len(row)<3 or len(row)>5 and row[5]:continue
+                    p=lookup(patterns,row[0])
+                    if not p or len(p)<3 or len(p[2])<2:continue
+                    route_id=p[0]
+                    if route_id not in route_cache:
+                        r=lookup(routes,route_id)
+                        if not r or len(r)<3 or "flixbus" in " ".join(map(str,r)).lower():
+                            route_cache[route_id]=None
+                        else:
+                            zone=r[5] if len(r)>5 and r[5] else d["tz"]
+                            if zone not in windows_cache:windows_cache[zone]=time_windows(zone,timestamps)
+                            w=[(day,clocks,indices,dates[day.strftime("%Y%m%d")]) for day,clocks,indices in windows_cache[zone] if day.strftime("%Y%m%d") in dates]
+                            route_cache[route_id]=(r,label_mode(r[2]),w)
+                    cached=route_cache[route_id]
+                    if cached is None:continue
+                    r,k,windows=cached
+                    if not windows:continue
+                    seq=p[2];start=row[1]
+                    mask=int(row[2],0) if isinstance(row[2],str) else int(row[2])
+                    a,b=start+seq[0][2],start+seq[-1][1]
+                    if a>=b:continue
+                    for day,clocks,indices,di in windows:
+                        if not mask & (1<<di) or b<=clocks[0] or a>clocks[-1]:continue
+                        lo=bisect.bisect_left(clocks,a);hi=bisect.bisect_left(clocks,b)
+                        for j in range(lo,hi):
+                            pos=point(seq,stops,clocks[j]-start)
+                            if pos is None:continue
+                            lat,lon=pos
+                            if not (math.isfinite(lat) and math.isfinite(lon) and -90<=lat<=90 and -180<=lon<=180):continue
+                            i=indices[j]
+                            # Mirrors the US radar's route/headsign/time/position
+                            # deduplication for feeds published by multiple agencies.
+                            key=(k,str(r[0]).casefold(),str(p[1] or r[1]).casefold(),start,day,round(lat,3),round(lon,3))
+                            if key in dedup[i]:continue
+                            dedup[i].add(key);add_pos(frames[i],pos,k)
+                ok+=1;seen_ids.add(fid)
+                if url:seen_urls.add(url)
+            except Exception as e:
+                failed+=1;print("usa",fid,"skipped:",e,flush=True)
+    except Exception as e:print("usa index unavailable:",e,flush=True)
+    if ok:append_country(countries,"us","USA",frames,ok,failed)
+
 def main(out):
     start=int(time.time())//STEP*STEP
     timestamps=[start+i*STEP for i in range(N)]
@@ -412,6 +478,7 @@ def main(out):
     other_formats(countries,timestamps)
     baltic_overview(countries,timestamps)
     ireland_overview(countries,timestamps)
+    usa_overview(countries,timestamps)
     if not countries or not any(c["frames"][0] for c in countries): raise RuntimeError("No current schedule positions")
     payload={"version":1,"generated":int(time.time()),"start":start,"step":STEP,"countries":countries}
     with gzip.open(out,"wt",encoding="utf-8",compresslevel=5) as f: json.dump(payload,f,ensure_ascii=False,separators=(",",":"))
