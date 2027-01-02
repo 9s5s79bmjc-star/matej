@@ -200,7 +200,7 @@ async function fetchOverview(){
   const next=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
   if(next.version!==1||!Number.isFinite(next.start)||next.step!==300||!Array.isArray(next.countries))throw Error('Formát přehledu');
   overview=next;overviewStatus='načten';
- }catch{overviewStatus='zatím nedostupný';if(compactScreen()&&map.getZoom()<2.8&&!gesturing){clearTimeout(viewTimer);viewTimer=setTimeout(sync,350)}}finally{overviewBusy=false;scheduleDraw()}
+ }catch{const firstFailure=overviewStatus!=='zatím nedostupný';overviewStatus='zatím nedostupný';if(firstFailure&&compactScreen()&&map.getZoom()<2.8&&!gesturing){clearTimeout(viewTimer);viewTimer=setTimeout(sync,350)}}finally{overviewBusy=false;scheduleDraw()}
 }
 function overviewRows(){
  if(map.getZoom()>=8||!overview)return [];
