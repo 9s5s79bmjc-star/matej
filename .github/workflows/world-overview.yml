@@ -8,6 +8,12 @@ on:
     paths:
       - 'scripts/world_overview.py'
       - 'kolumbie-data/timetable.json.gz'
+      - 'norsko-data/timetable.json.gz'
+      - 'stockholm-data/timetable.json.gz'
+      - 'cz-radar-data/pid-index.json'
+      - 'cz-radar-data/pid-part-*.json'
+      - 'cz-radar-data/jmk.json'
+      - 'cz-radar-data/pmdp.json'
       - '.github/workflows/world-overview.yml'
 permissions:
   contents: write
@@ -39,6 +45,12 @@ jobs:
             public-extra-gtfs/chile-santiago.zip
             public-extra-gtfs/uruguay-metropolitan.zip
             kolumbie-data/timetable.json.gz
+            norsko-data/timetable.json.gz
+            stockholm-data/timetable.json.gz
+            cz-radar-data/pid-index.json
+            cz-radar-data/pid-part-*.json
+            cz-radar-data/jmk.json
+            cz-radar-data/pmdp.json
             chorvatsko-data
             slovinsko-data
             viden-data

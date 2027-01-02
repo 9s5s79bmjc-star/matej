@@ -14,6 +14,7 @@ on:
       - 'usa-data/mdb-11.json.gz'
       - 'kanada-radar/data/static-gtfs.json'
       - 'national-express-data.json'
+      - 'australie/long-distance.json'
       - '.github/workflows/world-bookings.yml'
 permissions:
   contents: write
@@ -37,6 +38,7 @@ jobs:
             usa-data/mdb-11.json.gz
             kanada-radar/data/static-gtfs.json
             national-express-data.json
+            australie/long-distance.json
           sparse-checkout-cone-mode: false
       - name: Build dated departure index
         run: |

@@ -627,21 +627,20 @@ def south_america_overview(countries,timestamps):
         if ok:append_country(countries,code,name,frames,ok,failed)
 
 
-def colombia_overview(countries,timestamps):
-    # The refreshed TransMilenio feed includes the explicit service dates and
-    # every timed stop. Use the same calendar as the regional radar without
-    # making a phone download and render the full nationwide timetable.
+def dated_stop_overview(countries,timestamps,path,zone,code,name):
+    # Explicit service dates and timed stops from the existing regional cache.
     frames=empty_frames(timestamps)
     try:
-        d=tracked_json(Path("kolumbie-data/timetable.json.gz"))
-        windows=[(day.strftime("%Y%m%d"),clocks,indices) for day,clocks,indices in time_windows("America/Bogota",timestamps)]
+        d=tracked_json(Path(path))
+        windows=[(day.strftime("%Y%m%d"),clocks,indices) for day,clocks,indices in time_windows(zone,timestamps)]
         stops=d["stops"];routes=d["routes"];seen=set()
         for t in d["trips"]:
             if len(t)<6 or len(t[5])<2 or str(t[0]).startswith("res:"):continue
             if not any(date in t[4] for date,_,_ in windows):continue
             r=lookup(routes,t[1])
-            if not r or len(r)<3:continue
-            try:k=mode(int(r[2]))
+            if not r or len(r)<3 or "flixbus" in " ".join(str(x) for x in r).lower():continue
+            try:
+                n=int(r[2]);k="tram" if code=="se" and n==5 else mode(n)
             except (TypeError,ValueError):continue
             seq=[v[:3] for v in t[5]]
             if any(len(v)<3 or not isinstance(v[1],(int,float)) or not isinstance(v[2],(int,float)) for v in seq):continue
@@ -654,8 +653,56 @@ def colombia_overview(countries,timestamps):
                 key=(str(t[0]),date)
                 if key in seen:continue
                 seen.add(key);emit(frames,indices,clocks,seq,stops,k)
-        append_country(countries,"co","Kolumbie",frames,1,0)
-    except Exception as e:print("colombia timetable unavailable:",e,flush=True)
+        append_country(countries,code,name,frames,1,0)
+    except Exception as e:print(code,"dated timetable unavailable:",e,flush=True)
+
+
+def czech_frames(d,timestamps,seen,kind_allowed=None):
+    frames=empty_frames(timestamps)
+    dates={day:i for i,day in enumerate(d["dates"])}
+    windows=[(dates[day.isoformat()],clocks,indices) for day,clocks,indices in time_windows("Europe/Prague",timestamps) if day.isoformat() in dates]
+    stops=d["stops"];patterns=d["patterns"]
+    modes={"vlak":"rail","tram":"tram","bus":"bus","metro":"metro","trolej":"bus","lod":"ferry"}
+    for t in d["trips"]:
+        if len(t)<5:continue
+        p=lookup(patterns,t[0]);ts=t[4]
+        if not p or len(p)<4 or p[1] not in modes or kind_allowed and p[1] not in kind_allowed:continue
+        if "flixbus" in " ".join(str(x) for x in [p[0],p[2],*p[5:7]]).lower():continue
+        ids=p[3]
+        if len(ids)<2 or len(ts)!=len(ids)*2 or not isinstance(t[1],int):continue
+        active=[(i,clocks,indices) for i,clocks,indices in windows if t[1]&(1<<i) and ts[1]<=clocks[-1] and ts[-2]>clocks[0]]
+        if not active:continue
+        seq=[[sid,ts[2*j],ts[2*j+1]] for j,sid in enumerate(ids)]
+        if any(v[2]<v[1] or j and v[1]<seq[j-1][2] or lookup(stops,v[0]) is None for j,v in enumerate(seq)):continue
+        if seq[0][2]>=seq[-1][1]:continue
+        A,B=stops[ids[0]],stops[ids[-1]]
+        # Similar regional data may contain the same service; use matching
+        # mode, route label, complete timed endpoints and service date.
+        for i,clocks,indices in active:
+            key=(d["dates"][i],p[1],str(p[0]),str(t[2]),tuple(A[1:3]),tuple(B[1:3]),ts[1],ts[-2])
+            if key in seen:continue
+            seen.add(key);emit(frames,indices,clocks,seq,stops,modes[p[1]])
+    return frames
+
+def czech_overview(countries,timestamps):
+    frames=empty_frames(timestamps);seen=set();ok=failed=0
+    root=Path("cz-radar-data")
+    # PID, IDS JMK and PMDP are independent regional operators. Do not mix
+    # national CIS geographic cuts (which overlap each other and these feeds).
+    try:
+        index=tracked_json(root/"pid-index.json")
+        names=[x for x in index["files"] if x.startswith("pid-part-") and x.endswith(".json") and "/" not in x]
+        pid=empty_frames(timestamps)
+        for name in names:merge_frames(pid,czech_frames(tracked_json(root/name),timestamps,seen))
+        if names:merge_frames(frames,pid);ok+=1
+    except Exception as e:failed+=1;print("PID unavailable:",e,flush=True)
+    for name in ("jmk","pmdp"):
+        try:
+            merge_frames(frames,czech_frames(tracked_json(root/(name+".json")),timestamps,seen));ok+=1
+        except Exception as e:failed+=1;print(name,"unavailable:",e,flush=True)
+    if ok:
+        append_country(countries,"cz","Česko a Praha",frames,ok,failed)
+        countries[-1]["aliases"]=["České kraje"]
 
 def main(out):
     start=int(time.time())//STEP*STEP
@@ -703,7 +750,10 @@ def main(out):
     uk_rail_overview(countries,timestamps)
     canada_overview(countries,timestamps)
     south_america_overview(countries,timestamps)
-    colombia_overview(countries,timestamps)
+    dated_stop_overview(countries,timestamps,"kolumbie-data/timetable.json.gz","America/Bogota","co","Kolumbie")
+    dated_stop_overview(countries,timestamps,"norsko-data/timetable.json.gz","Europe/Oslo","no","Norsko")
+    dated_stop_overview(countries,timestamps,"stockholm-data/timetable.json.gz","Europe/Stockholm","se","Švédsko a Stockholm")
+    czech_overview(countries,timestamps)
     if not countries or not any(c["frames"][0] for c in countries): raise RuntimeError("No current schedule positions")
     payload={"version":1,"generated":int(time.time()),"start":start,"step":STEP,"countries":countries}
     with gzip.open(out,"wt",encoding="utf-8",compresslevel=5) as f: json.dump(payload,f,ensure_ascii=False,separators=(",",":"))

@@ -41,7 +41,7 @@ function bookingTripRows(now,b){
   }
   const f=Math.max(0,Math.min(1,(t-start)/Math.max(1,end-start))),dx=((B[1]-A[1]+540)%360)-180,lat=A[0]+(B[0]-A[0])*f,lng=((A[1]+dx*f+540)%360)-180;
   if(!visible({lat,lng},b))continue;
-  rows.push({key:'booking-trip:'+x.id,lat,lng,mode:colors[x.mode]?x.mode:'other',gps:false,estimated:true,bookingEstimate:true,title:[x.operator,x.number].filter(Boolean).join(' · '),source:x.network==='national-express'?'National Express – JŘ':'Datovaný rozpis / rezervace',operator:x.operator,from:x.from,to:x.to,dep:x.start*1000,arr:x.end*1000,depZone:x.tz,arrZone:x.arrivalTz,bookingData:x});
+  rows.push({key:'booking-trip:'+x.id,lat,lng,mode:colors[x.mode]?x.mode:'other',gps:false,estimated:true,bookingEstimate:true,title:[x.operator,x.number].filter(Boolean).join(' · '),source:x.network==='national-express'?'National Express – JŘ':x.network==='australian-rail'?'Austrálie – dálkové vlaky':'Datovaný rozpis / rezervace',operator:x.operator,from:x.from,to:x.to,dep:x.start*1000,arr:x.end*1000,depZone:x.tz,arrZone:x.arrivalTz,bookingData:x});
  }
  return rows;
 }
@@ -166,7 +166,7 @@ async function fetchRegionalOverview(){
 }
 function regionalRows(scheduled){
  if(map.getZoom()>=8||!regionalOverview)return [];
- const now=Date.now()/1000,b=worldBounds(),covered=new Set(scheduled.filter(r=>!r.partialMode).map(r=>r.country)),partial=new Map();
+ const now=Date.now()/1000,b=worldBounds(),covered=new Set(scheduled.filter(r=>!r.partialMode).flatMap(r=>[r.country,...(r.aliases||[])])),partial=new Map();
  for(const r of scheduled)if(r.partialMode){if(!partial.has(r.country))partial.set(r.country,new Set());partial.get(r.country).add(r.mode)}
  for(const r of publishedRows)if(visible(r,b))covered.add(r.source);
  const local=new Map();
@@ -209,12 +209,12 @@ function overviewRows(){
   if(!Array.isArray(c.frames?.[i]))continue;
   const total=c.frames[i].reduce((n,r)=>n+(Number.isSafeInteger(r[3])&&visible({lat:r[0],lng:r[1]},b)?r[3]:0),0);
   const partialMode=Array.isArray(c.partialModes)&&c.partialModes.length>0;
-  const localRows=local.get(c.name)||[];
+  const localRows=[...(local.get(c.name)||[]),...(Array.isArray(c.aliases)?c.aliases.flatMap(name=>local.get(name)||[]):[])];
   if((partialMode?localRows.filter(r=>c.partialModes.includes(r.mode)).length:localRows.length)>=total)continue;
   for(let j=0;j<c.frames[i].length;j++){
    const [lat,lng,mode,n]=c.frames[i][j];
    if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isSafeInteger(n)||n<1||Math.abs(lat)>90||Math.abs(lng)>180)continue;
-   result.push({key:'overview:'+c.code+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,partialMode,country:c.name,source:c.name,title:'Souhrn jízdních řádů'});
+   result.push({key:'overview:'+c.code+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,partialMode,country:c.name,aliases:Array.isArray(c.aliases)?c.aliases:[],source:c.name,title:'Souhrn jízdních řádů'});
   }
  }
  return result;
@@ -322,8 +322,8 @@ window.addEventListener('message',e=>{
 function popup(r,request){
  if(r.bookingEstimate){
   const x=r.bookingData,url=safeURL(x.url);
-  const source=x.evidence==='published-recurring'?'Datovaný pravidelný rozpis':x.evidence==='dated-schedule'?'Datovaný jízdní řád':'Datovaná nabídka spoje';
-  return '<div class="trip-title">'+esc(r.title||'Spoj')+'</div><div class="trip-kind">'+esc(labels[r.mode]||'Spoj')+(x.night?' · noční spoj':'')+'</div><div class="mode-note">'+(x.network==='national-express'?'Odhad mezi časovanými zastávkami · nikoli GPS':'Přímkový odhad mezi koncovými zastávkami · nikoli GPS')+'</div><div><strong>'+esc(x.from)+' → '+esc(x.to)+'</strong></div><div>'+esc(x.day)+' · '+esc(x.dep)+' → '+esc(x.arr)+' (místní časy)</div><div class="muted">'+esc(source)+' · zpoždění a dostupnost míst nejsou potvrzeny.</div>'+(url?'<a class="reservation-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Zdroj rozpisu / informace</a>':'');
+  const source=x.evidence==='published-recurring'?'Datovaný pravidelný rozpis (časy mohou být orientační)':x.evidence==='dated-schedule'?'Datovaný jízdní řád':'Datovaná nabídka spoje';
+  return '<div class="trip-title">'+esc(r.title||'Spoj')+'</div><div class="trip-kind">'+esc(labels[r.mode]||'Spoj')+(x.night?' · noční spoj':'')+'</div><div class="mode-note">'+(Array.isArray(x.stops)&&x.stops.length>=2?'Odhad mezi časovanými zastávkami · nikoli GPS':'Přímkový odhad mezi koncovými zastávkami · nikoli GPS')+'</div><div><strong>'+esc(x.from)+' → '+esc(x.to)+'</strong></div><div>'+esc(x.day)+' · '+esc(x.dep)+' → '+esc(x.arr)+' (místní časy)</div><div class="muted">'+esc(source)+' · zpoždění a dostupnost míst nejsou potvrzeny.</div>'+(url?'<a class="reservation-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Zdroj rozpisu / informace</a>':'');
  }
  if(r.bookingPoint)return '<div class="trip-title">Odjezdy a rezervace</div><div class="trip-kind">'+esc(r.source)+'</div><div class="mode-note">Pevné místo odjezdu · nikoli poloha vozidla. Volná místa ověřuje prodejce.</div><div id="remote-detail-'+request+'" class="remote muted">Načítám dostupné odjezdy a odkazy…</div>';
  let title=esc(r.title||labels[r.mode]||'Spoj'),type=esc(labels[r.mode]||labels.other);
@@ -353,7 +353,7 @@ function flixIdentity(r){
  const m=txt(r.title).match(/^cz-flix(?:-gb)?\|(.+)\|(\d+)$/);return m?m[1]+'|'+m[2]:'';
 }
 function rows(){
- const now=Date.now(),b=worldBounds(),scheduled=overviewRows(),snapshots=regionalRows(scheduled),fallback=scheduled.concat(snapshots),suppressed=new Set(fallback.filter(r=>!r.partialMode).flatMap(r=>[r.country,r.parent].filter(Boolean))),all=publishedRows.concat(fallback),partial=new Map();
+ const now=Date.now(),b=worldBounds(),scheduled=overviewRows(),snapshots=regionalRows(scheduled),fallback=scheduled.concat(snapshots),suppressed=new Set(fallback.filter(r=>!r.partialMode).flatMap(r=>[r.country,r.parent,...(r.aliases||[])].filter(Boolean))),all=publishedRows.concat(fallback),partial=new Map();
  for(const r of fallback)if(r.partialMode)for(const name of [r.country,r.parent].filter(Boolean)){if(!partial.has(name))partial.set(name,new Set());partial.get(name).add(r.mode)}
  for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000&&!suppressed.has(f.source.name)){
   const modes=partial.get(f.source.name);

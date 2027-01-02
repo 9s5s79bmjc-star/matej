@@ -24,7 +24,7 @@ www.alsa.es www.ksr.com.au phuonghengbus.com vorestog.dk sa-rail.co.za
 salyvip.com book.perurail.com tren.cl metickets.krc.co.ke rovos.com
 buscps.com wcwr.com.au www.alilauro.it www.klook.com www.trip.com www.etihadrail.ae
 sntri.com.tn www.intercity.co.nz www.nationalexpress.com www.regiojet.cz regiojet.cz
-www.flixbus.com www.flixbus.cz www.flixtrain.de www.amtrak.com
+www.flixbus.com www.flixbus.cz www.flixtrain.de www.amtrak.com www.journeybeyondrail.com.au bellarinerailway.com.au www.vgr.com.au
 www.chilepasajes.cl travel.egotickets.com abctransport.com
 www.ontarionorthland.ca maritimebus.com www.orleansexpress.com www.coldshot.ca
 www.marineatlantic.ca limocar.ca gokasper.com www.krcrail.ca www.tshiuetin.net
@@ -357,6 +357,60 @@ def national_express_trip_cache(path,now):
             except (TypeError,KeyError,ValueError,IndexError,OverflowError):continue
     return list({r["id"]:r for r in result}.values())
 
+
+def australian_rail_cache(path,now,add):
+    """Use only the regional provider's dated long-distance/tourist rail
+    schedules. Coordinates and local stop clocks are retained, not GPS."""
+    if not path.is_file():return []
+    import hashlib
+    d=json.loads(path.read_text(encoding="utf-8"))
+    operators={"Journey Beyond","Queensland Rail Travel","Kuranda Scenic Railway","Bellarine Railway","Victorian Goldfields Railway"}
+    low=int(now.timestamp())-120;high=low+8*3600
+    result={};dated=0
+    today0=now.astimezone(ZoneInfo("Australia/Sydney")).date()
+    def clock(day,st,key):
+        h,m=map(int,st[key].split(":"))
+        if not (0<=h<24 and 0<=m<60):raise ValueError("clock")
+        dd=day+datetime.timedelta(days=int(st["day"]))
+        zone=ZoneInfo(st["tz"])
+        t=datetime.datetime.combine(dd,datetime.time(h,m),zone)
+        e=int(t.timestamp())
+        if datetime.datetime.fromtimestamp(e,zone).replace(tzinfo=None)!=t.replace(tzinfo=None):raise ValueError("clock")
+        return e
+    for s in d.get("services",[]):
+        op=s.get("operator");url=s.get("booking") or s.get("source")
+        if op not in operators or s.get("kind","rail") not in ("rail","train") or not valid_url(url) or s.get("truncate") or s.get("sliceStart"):continue
+        seq=s.get("stops",[])
+        if len(seq)<2 or not seq[0].get("dep") or not seq[-1].get("arr"):continue
+        if any(not x.get("coord") or not (x.get("arr") or x.get("dep")) or x.get("approxArr") or x.get("approxDep") for x in seq):continue
+        for day in sorted({to_date(v) for v in s.get("validDays",[]) if to_date(v) is not None}):
+            if day.isoformat() in s.get("excludedDates",[]) or not today0-datetime.timedelta(days=6)<=day<=today0+datetime.timedelta(days=90):continue
+            try:
+                stops=[]
+                for x in seq:
+                    lat,lon=x["coord"][:2]
+                    if not encode_geo(lat,lon):raise ValueError("coordinate")
+                    a=clock(day,x,"arr" if x.get("arr") else "dep")
+                    dep=clock(day,x,"dep" if x.get("dep") else "arr")
+                    if dep<a or stops and stops[-1][3]>a:raise ValueError("sequence")
+                    stops.append([lat,lon,a,dep])
+                start=stops[0][3];end=stops[-1][2]
+                if not 0<end-start<=6*86400:continue
+                z1=ZoneInfo(seq[0]["tz"]);z2=ZoneInfo(seq[-1]["tz"])
+                a=datetime.datetime.fromtimestamp(start,z1);b=datetime.datetime.fromtimestamp(end,z2)
+                origin=seq[0]["name"];dest=seq[-1]["name"];number=s["name"]
+                evidence="published-recurring" if s.get("indicative") else "dated-schedule"
+                note="Orientační časy dle zveřejněného rozpisu; dostupnost míst není potvrzena." if s.get("indicative") else "Zveřejněné časy; volné místo není potvrzeno."
+                if a.date()>=now.astimezone(z1).date():
+                    add({"a":encode_geo(*stops[0][:2]),"b":encode_geo(*stops[-1][:2]),"from":origin,"to":dest,"operator":op,"number":number,"kind":"sleeper" if s.get("sleeper") else "train","dep":a.strftime("%H:%M"),"arr":b.strftime("%H:%M"),"arrivalDay":(b.date()-a.date()).days,"duration":round((end-start)/60),"tz":seq[0]["tz"],"url":url,"sourceUrl":s.get("source"),"bookingNote":note,"evidence":evidence},[a.date().isoformat()]);dated+=1
+                if end<=low or start>=high:continue
+                ident=(op,number,origin,start)
+                id="au-"+hashlib.sha256(repr(ident).encode()).hexdigest()[:20]
+                result[id]={"id":id,"a":stops[0][:2],"b":stops[-1][:2],"stops":stops,"start":start,"end":end,"mode":"rail","operator":op,"number":number,"from":origin,"to":dest,"day":a.date().isoformat(),"dep":a.strftime("%H:%M"),"arr":b.strftime("%H:%M"),"tz":seq[0]["tz"],"arrivalTz":seq[-1]["tz"],"area":"au","url":url,"sourceUrl":s.get("source"),"evidence":evidence,"network":"australian-rail","night":bool(s.get("sleeper") or a.date()!=b.date())}
+            except (TypeError,KeyError,ValueError,IndexError,OverflowError):continue
+    print("BOOKING_NETWORK Australian rail",dated,"dated departures,",len(result),"window trips",flush=True)
+    return list(result.values())
+
 def build(root,out,now=None):
     now=now or datetime.datetime.now(datetime.timezone.utc)
     get=lambda f:json.loads((root/f).read_text(encoding="utf-8"))
@@ -388,6 +442,9 @@ def build(root,out,now=None):
     for r in rows:add({**pair.get((r.get("a"),r.get("b")),{}),**r},[r.get("date")])
     for r in cal:add(r,r.get("dates",[]))
     add_network_sources(root.parent,add,now)
+    au=[]
+    try:au=australian_rail_cache(root.parent/'australie/long-distance.json',now,add)
+    except Exception as e:print('Australian rail unavailable:',e,flush=True)
     # Add search links even where no current dated offer is available; suppress duplicate exact URLs with dates.
     for r in catalog:
         if not isinstance(r.get("a"),str):continue
@@ -413,6 +470,7 @@ def build(root,out,now=None):
     result={"version":1,"generated":stamp,"places":places,"dated":dated,"searches":searches}
     write(out/"index.json",result)
     moving=booking_trip_cache(rows,cal,catalog,now)
+    moving["rows"].extend(au)
     try:
         nx=national_express_trip_cache(root.parent/"national-express-data.json",now)
         moving["rows"].extend(nx)
