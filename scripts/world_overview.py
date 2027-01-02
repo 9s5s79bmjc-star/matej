@@ -511,6 +511,121 @@ def canada_overview(countries,timestamps):
         except Exception as e:failed+=1;print("canada",name,"skipped:",e,flush=True)
     if ok:append_country(countries,"ca","Kanada",frames,ok,failed)
 
+
+# The South American regional pages already use these publicly cached GTFS
+# archives. Read their dated timetables server-side so coarse zoom doesn't
+# depend on loading multiple browser workers and ZIP files on mobile.
+def gtfs_csv(z,name):
+    import csv
+    entry=next((x for x in z.namelist() if x.rsplit("/",1)[-1]==name+".txt"),None)
+    if entry is None:return
+    with z.open(entry) as raw:
+        yield from csv.DictReader(io.TextIOWrapper(raw,encoding="utf-8-sig",errors="replace"))
+
+def gtfs_seconds(value):
+    try:
+        h,m,s=map(int,str(value).split(":"))
+        return h*3600+m*60+s if 0<=h<168 and 0<=m<60 and 0<=s<60 else None
+    except (ValueError,TypeError):return None
+
+def gtfs_archive(raw,zone,timestamps):
+    import zipfile
+    frames=empty_frames(timestamps)
+    windows=time_windows(zone,timestamps)
+    weekdays=("monday","tuesday","wednesday","thursday","friday","saturday","sunday")
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        calendars={}
+        for r in gtfs_csv(z,"calendar"):
+            sid=r.get("service_id")
+            if not sid:continue
+            calendars[sid]=[bool(r.get("start_date","")<=day.strftime("%Y%m%d")<=r.get("end_date","") and r.get(weekdays[day.weekday()])=="1") for day,_,_ in windows]
+        for r in gtfs_csv(z,"calendar_dates"):
+            sid=r.get("service_id")
+            if not sid or r.get("exception_type") not in ("1","2"):continue
+            flags=calendars.setdefault(sid,[False]*len(windows))
+            for i,(day,_,_) in enumerate(windows):
+                if day.strftime("%Y%m%d")==r.get("date"):flags[i]=r["exception_type"]=="1"
+        active={sid:[w for flag,w in zip(flags,windows) if flag] for sid,flags in calendars.items() if any(flags)}
+        agency={r.get("agency_id",""):r.get("agency_name","") for r in gtfs_csv(z,"agency")}
+        routes={}
+        for r in gtfs_csv(z,"routes"):
+            if "flixbus" in (agency.get(r.get("agency_id",""),"")+" "+r.get("route_long_name","")).lower():continue
+            try:k=mode(int(r["route_type"]))
+            except (ValueError,KeyError):continue
+            if r.get("route_id"):routes[r["route_id"]]=k
+        trips={}
+        for r in gtfs_csv(z,"trips"):
+            if r.get("service_id") in active and r.get("route_id") in routes and r.get("trip_id"):
+                trips[r["trip_id"]]=(r["service_id"],routes[r["route_id"]])
+        if not trips:return frames
+        stops={}
+        for r in gtfs_csv(z,"stops"):
+            try:
+                lat,lon=float(r["stop_lat"]),float(r["stop_lon"])
+                if math.isfinite(lat) and math.isfinite(lon) and -90<=lat<=90 and -180<=lon<=180:
+                    stops[r["stop_id"]]=[r.get("stop_name",""),lat,lon]
+            except (ValueError,KeyError):continue
+        freq=defaultdict(list)
+        for r in gtfs_csv(z,"frequencies"):
+            tid=r.get("trip_id")
+            if tid not in trips:continue
+            values=freq[tid]
+            # Do not invent a departure minute for a headway-only route.
+            if r.get("exact_times")!="1":continue
+            start,end=gtfs_seconds(r.get("start_time")),gtfs_seconds(r.get("end_time"))
+            try:step=int(r["headway_secs"])
+            except (ValueError,KeyError):continue
+            if start is not None and end is not None and 0<step and start<end:values.append((start,end,step))
+        times=defaultdict(list)
+        for r in gtfs_csv(z,"stop_times"):
+            tid=r.get("trip_id");sid=r.get("stop_id")
+            if tid not in trips or sid not in stops:continue
+            a,d=gtfs_seconds(r.get("arrival_time")),gtfs_seconds(r.get("departure_time"))
+            if a is None:a=d
+            if d is None:d=a
+            if a is None or d is None or a>d:continue
+            try:order=int(r["stop_sequence"])
+            except (ValueError,KeyError):continue
+            times[tid].append((order,sid,a,d))
+        for tid,scheduled in times.items():
+            seq=[v[1:] for v in sorted(scheduled)]
+            if len(seq)<2 or any(i and x[1]<seq[i-1][2] for i,x in enumerate(seq)):continue
+            service,k=trips[tid];begin,end=seq[0][2],seq[-1][1]
+            if end<=begin:continue
+            duration=end-begin
+            for day,clocks,indices in active[service]:
+                if tid not in freq:
+                    if end>clocks[0] and begin<=clocks[-1]:emit(frames,indices,clocks,seq,stops,k)
+                    continue
+                shifts=set()
+                for a,b,h in freq[tid]:
+                    first=max(0,(clocks[0]-duration-a)//h+1)
+                    for n in range(a+first*h,min(b,clocks[-1]+1),h):shifts.add(n-begin)
+                for shift in shifts:emit(frames,indices,clocks,seq,stops,k,shift)
+    return frames
+
+def south_america_overview(countries,timestamps):
+    folder=Path("public-extra-gtfs")
+    sources=[
+        ("br","Brazílie",[
+            ("brazil-ceara.zip","America/Fortaleza"),
+            ("brazil-metrofor.zip","America/Fortaleza"),
+            ("brazil-artesp.zip","America/Sao_Paulo"),
+            ("brazil-porto-alegre.zip","America/Sao_Paulo"),
+            ("brazil-recife-compact.zip","America/Recife")]),
+        ("cl","Chile",[("chile-santiago.zip","America/Santiago")]),
+        ("uy","Uruguay",[("uruguay-metropolitan.zip","America/Montevideo")]),
+    ]
+    for code,name,files in sources:
+        frames=empty_frames(timestamps);ok=failed=0
+        for file,zone in files:
+            try:
+                result=gtfs_archive(tracked(folder/file),zone,timestamps)
+                merge_frames(frames,result);ok+=1
+                print("GTFS",file,sum(v[0] for v in result[0].values()),"active positions",flush=True)
+            except Exception as e:failed+=1;print("GTFS",file,"skipped:",e,flush=True)
+        if ok:append_country(countries,code,name,frames,ok,failed)
+
 def main(out):
     start=int(time.time())//STEP*STEP
     timestamps=[start+i*STEP for i in range(N)]
@@ -556,6 +671,7 @@ def main(out):
     usa_overview(countries,timestamps)
     uk_rail_overview(countries,timestamps)
     canada_overview(countries,timestamps)
+    south_america_overview(countries,timestamps)
     if not countries or not any(c["frames"][0] for c in countries): raise RuntimeError("No current schedule positions")
     payload={"version":1,"generated":int(time.time()),"start":start,"step":STEP,"countries":countries}
     with gzip.open(out,"wt",encoding="utf-8",compresslevel=5) as f: json.dump(payload,f,ensure_ascii=False,separators=(",",":"))

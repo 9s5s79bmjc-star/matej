@@ -30,6 +30,13 @@ jobs:
             uk-complete-data
             kanada-radar/data/static-gtfs.json
             kanada-radar/data/static-city.json
+            public-extra-gtfs/brazil-ceara.zip
+            public-extra-gtfs/brazil-metrofor.zip
+            public-extra-gtfs/brazil-artesp.zip
+            public-extra-gtfs/brazil-porto-alegre.zip
+            public-extra-gtfs/brazil-recife-compact.zip
+            public-extra-gtfs/chile-santiago.zip
+            public-extra-gtfs/uruguay-metropolitan.zip
             chorvatsko-data
             slovinsko-data
             viden-data
