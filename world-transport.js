@@ -1,0 +1,163 @@
+
+'use strict';
+const catalog = [["Česko a Praha","radar-cesko-praha-jedna-mapa.html",48.4,12,51.2,19,1],["České kraje","cesko-regionalni-radar.html",48.4,12,51.2,19,4],["Slovensko","slovensko-radar.html",47.6,16.6,49.7,22.7],["Německo","nemecko-radar.html",47,5.5,55.2,15.2],["Rakousko a Vídeň","viden-radar.html",46.3,9.5,49.1,17.2],["Švýcarsko","svycarsko-radar.html",45.7,5.8,48,10.6],["Lichtenštejnsko","presun-2027/lichtenstejnsko.html",47,9.4,47.4,9.8],["Francie","nove-radary/fr/",41,-5.3,51.4,10],["Belgie","nove-radary/be/",49.4,2.4,51.7,6.6],["Nizozemsko","nizozemsko-novy-radar.html",50.7,3.2,53.8,7.3],["Dánsko","nove-radary/dk/",54.4,7.8,58,15.5],["Polsko a Ukrajina","polsko-ukrajina-radar.html",44,14,55.2,40.5],["Gdańsk","radary-2027/gdansk/",54.1,18,54.8,19.1,1],["Pobaltí","pobalti-radar.html",53.8,20.8,59.8,28.5],["Riga","radary-2027/riga/",56.7,23.5,57.4,24.6],["Bělorusko","belorusko-radar.html",51.1,23,56.2,32.9],["Rusko","nove-radary/ru/",41,27,81,180],["Norsko","norsko-radar.html",57.5,4,71.5,32],["Špicberky","norsko-radar.html?view=svalbard",76,10,81,33],["Švédsko a Stockholm","stockholm-radar.html",55,11,69.2,24.5],["Finsko","finsko-radar.html",59.5,19,70.2,32],["Velká Británie","britanie-coach-radar.html?full=1",49.8,-8.8,60.9,2,1],["Londýn","london-radar.html",51.1,-0.8,51.9,0.5],["Irsko","dublin-radar.html",51.3,-10.7,55.5,-5.3],["Itálie","italie-radar.html",35.4,6.5,47.3,18.8],["Milán","milan-radar.html",45,8.2,46,10],["Pisa","pisa-radar.html",43.3,10,44.1,11.3],["Bologna","bologna-radar.html",44,10.7,45,12.1],["Řím","rim-mhd-radar.html",41.5,12,42.2,13],["Monako","monaco-radar.html",43.55,7,44,7.8],["Andorra","andorra-radar.html",42,0.5,43,2.9],["Španělsko","spanelsko-radar.html",27.5,-18.5,44,4.7],["Toledo","toledo-radar.html",39.5,-4.5,40.1,-3.6],["Portugalsko","presun-2027/bg-ro-pt/portugalsko.html",36.8,-9.6,42.3,-6.1],["Maďarsko","nove-radary/hu/",45.7,16,48.7,23],["Slovinsko","slovinsko-radar.html",45.3,13.2,46.9,16.8],["Chorvatsko","chorvatsko-radar.html",42.3,13.4,46.7,19.5],["Bosna a Hercegovina","bosna-radar.html",42.4,15.5,45.4,19.7],["Sarajevo","sarajevo-radar.html",43.6,18,44.2,18.9],["Rumunsko","rumunsko-radar.html",43.5,20,48.4,30],["Bulharsko","presun-2027/bg-ro-pt/bulharsko.html",41.1,22.2,44.4,28.7],["Řecko","radary-2027/recko/",34.7,19.3,42.2,28.5],["Severní Makedonie","nove-radary/mk/",40.8,20.3,42.5,23.1],["Albánie","nove-radary/al/",39.5,19,42.7,21.2],["Kosovo","nove-radary/xk/",41.8,20,43.3,21.9],["Turecko","turecko-radar.html",35.8,25.5,42.3,45],["Kypr","presun-2027/kypr.html",34.3,32,35.8,34.8],["Maroko","maroko-radar.html",27,-13.5,36,-0.9],["Alžírsko","nove-radary/dz/",18.8,-9,37.3,12],["Tunisko","tunisko-radar.html",30,7.3,37.6,12],["Egypt","egypt-radar.html",21.7,24.5,31.8,36.9],["Ghana","ghana-radar.html",4.6,-3.3,11.3,1.3],["Keňa","kena-radar.html",-4.9,33.8,5.5,42.2],["Etiopie","etiopie-radar.html",3.1,32.5,15,48],["Jihoafrická republika","jihoafricka-republika-radar.html",-35,16,-22,33],["Gruzie","nove-radary/ge/",41,39.8,43.8,46.9],["Arménie","nove-radary/am/",38.7,43.4,41.4,46.8],["Ázerbájdžán","nove-radary/az/",38.2,44.6,42,51],["Izrael","nove-radary/il/",29.2,34,33.5,36],["Jordánsko","nove-radary/jo/",29,34.8,33.6,39.5],["Saúdská Arábie","saudska-arabie-radar.html",16,34.4,32.3,56],["Kuvajt","radary-2027/kuvajt/",28.4,46.4,30.2,49],["Katar","nove-radary/qa/",24.3,50.5,26.3,52],["SAE","nove-radary/ae/",22.5,51.4,26.3,56.5],["Omán","nove-radary/om/",16.5,51.6,26.5,60],["Kazachstán","nove-radary/kz/",40,46,55.5,88],["Indie","presun-2027/indie/",6.5,68,35.8,98],["Srí Lanka","presun-2027/sri-lanka/",5.5,79,10.2,82],["Čína","nove-radary/cn/",18,73,54,135],["Japonsko","japonsko-radar.html",24,123,46.5,146,1],["Jižní Korea","nove-radary/kr/",32.8,124.5,39,132],["Tchaj-wan","nove-radary/tw/",21.7,118,25.5,122.4],["Vietnam","vietnam-radar.html",8,102,24,110],["Laos","laos-radar.html",13.8,100,23,108],["Kambodža","cambodia-radar.html",9.5,102,15,108],["Thajsko","thajsko-radar.html",5.5,97,21,106],["Malajsie","nove-radary/my/",0.7,99,7.6,120],["Indonésie","nove-radary/id/",-11,94,6,141,1],["Filipíny","nove-radary/ph/",4.5,116,21.5,127],["Austrálie","australie/",-44,112,-10,154,1],["Austrálie GPS","australie-live/",-44,112,-10,154,3],["Nový Zéland","novy-zeland/",-48,165,-33,179],["Kanada","kanada-radar/",41,-141,83,-52],["USA","usa-radar.html",18,-170,72,-65,1],["Mexiko","nove-radary/mx/",14,-118,33,-86],["Kuba","nove-radary/cu/",19.6,-85.5,23.5,-73.8],["Kolumbie","kolumbie-radar.html",-4.5,-79,13,-66],["Peru","peru-radar.html",-19,-82,0.2,-68],["Bolívie","nove-radary/bo/",-23,-70,-9.5,-57],["Brazílie","brazilie-novy-radar.html",-34,-74,5.5,-34],["Chile","chile-radar.html",-56,-76,-17,-66],["Paraguay","paraguay-radar.html",-28,-63,-19,-54],["Uruguay","uruguay-radar.html",-35.2,-59,-30,-53],["Argentina","nove-radary/ar/",-56,-74,-21,-53],["RegioJet a FlixBus","regiojet-flixbus-cz-radar.html",40,-7,61,34,5],["Mezinárodní autobusy","coach-world-radar/",35,-11,63,41,5],["Noční vlaky a busy","coach-world-radar/?night=1",35,-11,63,41,6],["RegioJet","regiojet-radar.html",42,8,56,25,5],["National Express","national-express-radar-live.html",49.7,-8.5,59,2,5]].map((r,i)=>({id:'s'+i,name:r[0],path:r[1],s:r[2],w:r[3],n:r[4],e:r[5],priority:r[6]||2}));
+const $=id=>document.getElementById(id);
+const tag='matej-world-v1';
+const colors={rail:'#c52d4c',bus:'#1e73c4',tram:'#a05ac9',metro:'#e28b21',ferry:'#058f83',other:'#66788a'};
+const labels={rail:'Vlak',bus:'Autobus',tram:'Tramvaj',metro:'Metro',ferry:'Loď / trajekt',other:'Doprava – typ neurčen'};
+const map=L.map('map',{preferCanvas:true,zoomControl:false,zoomSnap:.25,zoomDelta:.75,minZoom:.25,maxZoom:18,worldCopyJump:false,attributionControl:true,maxBounds:[[-85,-180],[85,180]],maxBoundsViscosity:.7});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,noWrap:true,attribution:'© OpenStreetMap contributors'}).addTo(map);
+map.fitBounds([[-58,-170],[74,175]],{padding:[6,6]});
+const plotted=L.layerGroup().addTo(map),canvas=L.canvas({padding:.15,tolerance:7});
+const sourceFrames=new Map(),drawn=new Map(),direct=new Map(),publishedRows=[];
+const directFiles=[
+ ['brazilie','Brazílie','America/Sao_Paulo'],['chile','Chile','America/Santiago'],['egypt','Egypt','Africa/Cairo'],['jar','Jihoafrická republika','Africa/Johannesburg'],['kena','Keňa','Africa/Nairobi'],['kolumbie','Kolumbie','America/Bogota'],['maroko','Maroko','Africa/Casablanca'],['paraguay','Paraguay','America/Asuncion'],['peru','Peru','America/Lima'],['uruguay','Uruguay','America/Montevideo'],['north-africa-extra-egypt','Egypt – doplněk','Africa/Cairo']
+];
+const txt=v=>String(v??'');
+const esc=v=>txt(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safeURL(s){try{let u=new URL(s);return u.protocol==='https:'?u.href:''}catch{return ''}}
+const fmtTime=n=>Number.isFinite(n)?String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')+(n>=1440?' +'+Math.floor(n/1440)+' d.':''):'—';
+const localTime=()=>new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const dayShift=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
+let selected=null,drawTimer=null,viewTimer=null,serial=0, lastShown=[];
+function clock(zone){
+ const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ return {date:p.year+'-'+p.month+'-'+p.day,minute:+p.hour*60+ +p.minute+ +p.second/60};
+}
+function active(s,day){
+ return typeof s.from==='string'&&typeof s.to==='string'&&day>=s.from&&day<=s.to&&!s.exceptDates?.includes(day)&&(s.dates?.includes(day)||s.days?.includes(new Date(day+'T00:00:00Z').getUTCDay()));
+}
+function serviceRows(cfg,meta,clocks){
+ let out=[];
+ for(const s of cfg.services||[]){
+  if(!Array.isArray(s.stops)||s.stops.length<2)continue;
+  const tz=s.tz||cfg.tz||meta[2];if(!clocks.has(tz)){try{clocks.set(tz,clock(tz))}catch{continue}}
+  const {date,minute}=clocks.get(tz),st=s.stops.filter(x=>Array.isArray(x)&&Number.isFinite(x[1])&&Number.isFinite(x[2])&&Number.isFinite(x[3]));
+  if(st.length<2)continue;const a0=st[0],b0=st.at(-1), maxBack=Math.min(14,Math.max(0,Math.floor((b0[3]-1)/1440)));
+  for(let back=0;back<=maxBack;back++){
+   const day=dayShift(date,-back),t=minute+back*1440;
+   if(!active(s,day)||t<a0[3]||t>=b0[3])continue;
+   let j=st.findIndex(x=>x[3]>t);if(j<1)continue;
+   let a=st[j-1],b=st[j],f=Math.max(0,Math.min(1,(t-a[3])/Math.max(1,b[3]-a[3]))),lat=a[1]+(b[1]-a[1])*f,lng=a[2]+(b[2]-a[2])*f;
+   const mode=['rail','sleeper','nighttrain'].includes(s.mode)?'rail':/bus|coach/.test(s.mode||'')?'bus':/ferry|ship/.test(s.mode||'')?'ferry':colors[s.mode]?s.mode:'other';
+   if(Math.abs(lat)>90||Math.abs(lng)>180)continue;
+   out.push({key:'d:'+meta[0]+':'+s.id+':'+day,lat,lng,mode,gps:false,title:[s.operator,s.name].filter(Boolean).join(' · '),source:meta[1],schedule:s,day});
+  }
+ }
+ return out;
+}
+function tickDirect(){publishedRows.length=0;const clocks=new Map();for(let state of direct.values())if(state.data)publishedRows.push(...serviceRows(state.data,state.meta,clocks));scheduleDraw()}
+async function fetchDirect(meta){let st=direct.get(meta[0])||{meta};direct.set(meta[0],st);try{const r=await fetch('./published-radar-data/'+meta[0]+'.json',{cache:'no-cache',signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!Array.isArray(d.services))throw Error('neznámý formát');st.data=d;st.error=false}catch{st.error=true;st.data=null}tickDirect()}
+async function loadDirect(){for(let i=0;i<directFiles.length;i+=3)await Promise.all(directFiles.slice(i,i+3).map(fetchDirect))}
+function overlap(s,b){const x=Math.max(0,Math.min(s.e,b.e)-Math.max(s.w,b.w)),y=Math.max(0,Math.min(s.n,b.n)-Math.max(s.s,b.s));return x*y}
+function worldBounds(){const b=map.getBounds();return {w:Math.max(-180,b.getWest()),e:Math.min(180,b.getEast()),s:Math.max(-85,b.getSouth()),n:Math.min(85,b.getNorth())}}
+function wanted(){
+ const z=map.getZoom(),b=worldBounds(),c=map.getCenter(),limit=innerWidth<700?4:6;
+ const candidates=catalog.filter(s=>overlap(s,b)>0);
+ const score=s=>{
+  const dx=Math.max(s.w-c.lng,0,c.lng-s.e),dy=Math.max(s.s-c.lat,0,c.lat-s.n),distance=Math.hypot(dx*Math.cos(c.lat*Math.PI/180),dy);
+  const a=Math.max(.02,(s.e-s.w)*(s.n-s.s)),ratio=overlap(s,b)/a;
+  return distance*4+Math.abs(Math.log(a/Math.max(.15,(b.e-b.w)*(b.n-b.s))))*.7+(s.priority-1)*1.8-2*ratio;
+ };
+ if(z<2.8){
+  // At world scale a bounded sample of broad feeds plus the independently loaded
+  // published timetable sets. The overview intentionally never pretends full coverage.
+  let picks=['Česko a Praha','USA','Japonsko','Austrálie','Indonésie','Indie'];
+  const first=picks.map(n=>candidates.find(s=>s.name===n)).filter(Boolean);
+  return [...first,...candidates.filter(s=>!first.includes(s)).sort((a,b)=>score(a)-score(b))].slice(0,limit);
+ }
+ return candidates.sort((a,b)=>score(a)-score(b)).slice(0,limit);
+}
+function sendView(f){
+ if(!f.frame.contentWindow)return;
+ const b=worldBounds(),s=f.source,z=map.getZoom(),c=map.getCenter();
+ let lat=Math.max(s.s,Math.min(s.n,c.lat)),lng=Math.max(s.w,Math.min(s.e,c.lng));
+ // The child starts with its native country view at world scale.
+ f.frame.contentWindow.postMessage({tag,id:s.id,type:'view',center:[lat,lng],zoom:z},location.origin);
+}
+function sync(){
+ const list=wanted(),set=new Set(list.map(s=>s.id));
+ for(const [id,f] of sourceFrames)if(!set.has(id)){f.frame.remove();sourceFrames.delete(id)}
+ for(const s of list){
+  let f=sourceFrames.get(s.id);
+  if(!f){
+   const frame=document.createElement('iframe');frame.name='matej-world:'+s.id;frame.title='Datový zdroj '+s.name;frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
+   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');frame.src=u.href;
+   f={source:s,frame,rows:[],loaded:false,status:'Načítám',started:Date.now()};
+   sourceFrames.set(s.id,f);frame.addEventListener('load',()=>sendView(f));$('sources').append(frame);
+  }else sendView(f);
+ }
+ scheduleDraw();
+}
+window.addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.data?.tag!==tag)return;
+ const m=e.data,f=sourceFrames.get(m.id);if(!f||e.source!==f.frame.contentWindow)return;
+ if(m.type==='ready'){f.ready=true;sendView(f)}
+ if(m.type==='snapshot'&&Array.isArray(m.rows)){
+  f.loaded=true;f.at=Date.now();f.status=txt(m.status).slice(0,240);
+  f.rows=m.rows.filter(r=>Number.isFinite(r.lat)&&Number.isFinite(r.lng)&&Math.abs(r.lat)<=90&&Math.abs(r.lng)<=180).map(r=>({...r,key:f.source.id+':'+r.k,source:f.source.name,sourceId:f.source.id}));
+  scheduleDraw();
+ }
+ if(m.type==='waiting')f.status=m.status;
+ if(m.type==='detail'&&selected?.sourceId===f.source.id&&selected.request===m.request){
+  const node=document.getElementById('remote-detail-'+m.request);if(!node)return;node.replaceChildren();
+  const pre=document.createElement('div');pre.className='remote-text';pre.textContent=txt(m.text).slice(0,3500);node.append(pre);
+  for(const a of m.links||[]){const url=safeURL(a.url);if(!url)continue;const link=document.createElement('a');link.textContent=txt(a.label);link.href=url;link.target='_blank';link.rel='noopener noreferrer';node.append(link,document.createTextNode(' '))}
+  map._popup?.update();
+ }
+});
+function popup(r,request){
+ let title=esc(r.title||labels[r.mode]||'Spoj'),type=esc(labels[r.mode]||labels.other);
+ let mode=r.gps?'GPS dle zdrojového radaru':r.schedule?'Odhad podle jízdního řádu · nikoli GPS':'Poloha ze zdrojového radaru · GPS nepotvrzena';
+ let s='<div class="trip-title">'+title+'</div><div class="trip-kind">'+type+' · '+esc(r.source)+'</div><div class="mode-note">'+esc(mode)+'</div>';
+ if(r.schedule){let t=r.schedule;s+='<div class="muted">'+esc(r.day)+' · zpoždění neznámé</div><table class="times">'+(t.stops||[]).map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+esc(x[4]||fmtTime(x[3]))+'</td></tr>').join('')+'</table>';
+  if(t.note)s+='<p class="muted">'+esc(t.note)+'</p>';const url=safeURL(t.source);if(url)s+='<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Zdroj časů / rezervace</a>';
+ }else{s+='<div id="remote-detail-'+request+'" class="remote muted">Načítám dostupné podrobnosti spoje…</div>'}
+ return s;
+}
+function openTrip(r){
+ const request=++serial;
+ L.popup({maxWidth:330,maxHeight:390,autoPan:true,closeButton:true}).setLatLng([r.lat,r.lng]).setContent(popup(r,request)).openOn(map);selected={...r,request};
+ if(r.sourceId){const f=sourceFrames.get(r.sourceId);f?.frame.contentWindow?.postMessage({tag,id:r.sourceId,type:'detailRequest',request,k:r.k,lat:r.lat,lng:r.lng},location.origin);
+ setTimeout(()=>{let n=$('remote-detail-'+request);if(n&&n.textContent.startsWith('Načítám'))n.textContent='Další údaje, zpoždění nebo rezervace nejsou v tomto výřezu k dispozici.'},4500)}
+}
+function visible(p,b){return p.lat>=b.s&&p.lat<=b.n&&p.lng>=b.w&&p.lng<=b.e}
+function tidy(s){return txt(s).toLowerCase().replace(/[\s·→–—-]+/g,' ').trim()}
+function rows(){
+ const now=Date.now(),b=worldBounds(),all=publishedRows.slice();
+ for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000)all.push(...f.rows);
+ const seen=new Set(),out=[];
+ all.sort((a,b)=>Number(b.gps)-Number(a.gps));
+ for(const r of all){if(!visible(r,b))continue;let key=r.title?Math.round(r.lat*2000)+'|'+Math.round(r.lng*2000)+'|'+tidy(r.title):r.key;if(seen.has(key))continue;seen.add(key);out.push(r)}
+ return out;
+}
+function render(){
+ drawTimer=null;const list=rows(),z=map.getZoom(),buckets=new Map(),keep=new Set(),cluster=z<8||list.length>3500,cell=z<4?30:z<8?20:12;
+ lastShown=list;
+ for(let r of list){
+  let key=r.key;if(cluster){let p=map.project([r.lat,r.lng],z);key='c:'+Math.floor(p.x/cell)+':'+Math.floor(p.y/cell)}
+  let bucket=buckets.get(key);if(!bucket)buckets.set(key,bucket={key,rows:[],lat:0,lng:0});bucket.rows.push(r);bucket.lat+=r.lat;bucket.lng+=r.lng;
+ }
+ for(const v of buckets.values()){
+  const n=v.rows.length,r=v.rows[0],pos=[v.lat/n,v.lng/n],key=v.key;
+  const isCluster=n>1,mode=isCluster?v.rows.every(x=>x.mode===r.mode)?r.mode:'other':r.mode;
+  const radius=isCluster?Math.min(15,6+Math.log2(n)*1.35):z>=12?7:z>=8?5.8:4.7;
+  const col=colors[mode]||colors.other;
+  let m=drawn.get(key);
+  if(!m){m=L.circleMarker(pos,{renderer:canvas,radius,color:'#fff',weight:1.3,fillColor:col,fillOpacity:.9,bubblingMouseEvents:false}).addTo(plotted);m.on('click',()=>{let x=m.bucket;if(x.rows.length>1){map.setView([x.lat/x.rows.length,x.lng/x.rows.length],Math.min(18,map.getZoom()+2),{animate:true})}else openTrip(x.rows[0])});drawn.set(key,m)}
+  m.bucket=v;m.setLatLng(pos);m.setRadius(radius);m.setStyle({fillColor:col,weight:r.gps?2.3:1.1,color:r.gps?'#147650':'#fff',fillOpacity:.92});
+  if(isCluster){if(!m.getTooltip())m.bindTooltip(String(n),{permanent:true,direction:'center',className:'count-label',interactive:false,opacity:1});else m.setTooltipContent(String(n));
+  }else if(m.getTooltip())m.unbindTooltip();
+  keep.add(key);
+ }
+ for(let [key,m] of drawn)if(!keep.has(key)){plotted.removeLayer(m);drawn.delete(key)}
+ const gps=list.filter(r=>r.gps).length,loaded=[...sourceFrames.values()].filter(f=>f.loaded&&Date.now()-f.at<25000).length, directOK=[...direct.values()].filter(d=>d.data).length;
+ $('count').textContent=list.length.toLocaleString('cs-CZ')+' poloh';
+ $('status').textContent=(loaded+'/'+sourceFrames.size+' oblastních radarů · '+directOK+'/'+directFiles.length+' souborů JŘ')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS dle zdrojů':'');
+ $('note').textContent=(z<2.8?'Světový přehled – přibližte oblast pro podrobnější pokrytí.':loaded<sourceFrames.size?'Načítám další zdroje této oblasti…':'Zobrazeny dostupné zdrojové polohy; pokrytí není úplné.')+' · '+localTime();
+ if(!list.length&&loaded+directOK>0)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy nebo se ještě načítají další zdroje.';
+}
+function scheduleDraw(){if(!drawTimer)drawTimer=setTimeout(render,300)}
+map.on('moveend zoomend',()=>{clearTimeout(viewTimer);viewTimer=setTimeout(sync,500);scheduleDraw()});
+map.on('popupclose',()=>{selected=null});
+sync();loadDirect();setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);

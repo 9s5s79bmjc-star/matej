@@ -48,3 +48,114 @@
     return nativeFetch(input,init);
   };
 })();
+
+/* Unified map adapter. Active only in a same-origin frame opened by the world radar. */
+(function worldRadarChild(){
+'use strict';
+if(typeof window==='undefined'||window===parent||!window.name.startsWith('matej-world:'))return;
+try{if(parent.location.origin!==location.origin)return}catch{return}
+const id=window.name.slice('matej-world:'.length),tag='matej-world-v1';
+let Lref,map,frameView,nativeView,marks=new Map(),seq=0,detailSeq=0;
+const plain=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,200):'';
+const post=(type,v={})=>parent.postMessage({tag,id,type,...v},location.origin);
+const points=(m)=>{try{return m.getLatLng()}catch{return null}};
+function captureLeaflet(L){
+ if(!L?.Map||Lref===L)return;
+ Lref=L;
+ // Hidden source maps never need background tiles. The transport data still loads.
+ if(L.TileLayer)L.TileLayer.prototype.getTileUrl=function(){return 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='};
+ L.Map.addInitHook(function(){const m=this;if(map)return;map=m;m.whenReady(()=>{nativeView={center:m.getCenter(),zoom:m.getZoom()};post('ready');setTimeout(applyView,900);setTimeout(send,1400)})});
+}
+if(window.L?.Map)captureLeaflet(window.L);
+else {let value=window.L;try{Object.defineProperty(window,'L',{configurable:true,get(){return value},set(v){value=v;captureLeaflet(v)}})}catch{}}
+function kind(value){
+ let s=String(value??'').toLowerCase();
+ if(/sleeper|nighttrain|railbed|lůžkov/.test(s))return 'rail';
+ if(/train|vlak|rail|železnic|^ice$|^ic$|^ec$/.test(s))return 'rail';
+ if(/tram|streetcar/.test(s))return 'tram';
+ if(/metro|subway|underground/.test(s))return 'metro';
+ if(/ferry|ship|boat|trajekt|loď|lodě/.test(s))return 'ferry';
+ if(/bus|coach|autobus|trolej|trolley/.test(s))return 'bus';
+ if(/cable|lanovk/.test(s))return 'other';
+ return '';
+}
+function classify(m){
+ const opt=m.options||{},radius=Number(opt.radius||0);
+ const d=m.record||m.current||m.trip||m.vehicle||m.data||m.row||m.v||m.item||null;
+ let title='',mode='',delay=null,speed=null,platform='',gps=opt.pane==='gps';
+ if(Array.isArray(d)){if(typeof d[5]==='string'&&typeof d[3]==='number'&&typeof d[4]==='number'){mode=kind(d[5]);title=[plain(d[6]),plain(d[7])].filter(Boolean).join(' · ')}}
+ else if(d&&typeof d==='object'){
+  title=[plain(d.label||d.name||d.route||d.line||d.number||d.headsign||d.id),plain(d.destination||d.head||d.toName)].filter(Boolean).join(' · ');
+  mode=kind(d.mode||d.kind||d.type||d.cat||d.k||d.vehicleType);
+  gps=gps||d.gps===true||d.isGPS===true;
+  if(Number.isFinite(d.delay))delay=d.delay;
+  if(Number.isFinite(d.speed))speed=d.speed;
+  platform=plain(d.platform||d.track);
+ }
+ let tip='';try{let v=m.getTooltip()?.getContent();if(typeof v==='string')tip=new DOMParser().parseFromString(v,'text/html').body.textContent?.trim().slice(0,180)||''}catch{}
+ const cls=String(opt.className||opt.icon?.options?.className||'');
+ const pane=String(opt.pane||'');
+ const color=String(opt.fillColor||opt.color||'').toLowerCase();
+ const border=String(opt.color||'').toLowerCase();
+ if(/station|stop[-_ ]?marker|terminal|parking|airport|reference|depot|stationPane/i.test(cls+' '+pane))return null;
+ if(!mode)mode=kind(title+' '+tip+' '+cls);
+ // The Czech map uses noninteractive canvas dots with a conventional color palette.
+ if(location.pathname.endsWith('radar-cesko-praha-jedna-mapa.html')&&!mode){
+  const c={'#d12d40':'rail','#da790a':'tram','#1478d2':'bus','#7938ba':'metro','#15835a':'bus','#174783':'rail'};
+  mode=c[color]||c[border]||'';
+ }
+ const isCircle=Lref.CircleMarker&&m instanceof Lref.CircleMarker&&!(Lref.Circle&&m instanceof Lref.Circle);
+ const isMarker=Lref.Marker&&m instanceof Lref.Marker;
+ if(!isCircle&&!isMarker)return null;
+ if(!d&&!mode&&!gps){
+  if(!isCircle||radius<4||/^(#fff|white|#ffffff|#aaa|#999|#ccc|#64748b|#657a8f|#6b7280|#888|#94a3b8|#ddd)$/.test(color))return null;
+  if(!m.listens?.('click')&&!m.getTooltip?.()&&!m.getPopup?.()&&opt.interactive!==false)return null;
+ }
+ if(isMarker&&!d&&!mode&&!gps&&!/vehicle|train|bus|tram|metro|ferry|vlak|moving|coach/i.test(cls))return null;
+ if(isCircle&&radius<=3&&!d&&!gps&&!mode)return null;
+ if(!gps&&!mode&&/stanice|zastávka|station|stop|terminal/i.test(tip)&&!d)return null;
+ return {title:title||tip,mode:mode||'other',gps,delay,speed,platform,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
+}
+function send(){
+ if(!map||!map._loaded)return;
+ let rows=[],next=new Map();
+ map.eachLayer(m=>{
+  if(rows.length>=6500)return;
+  const p=points(m);
+  if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lng)||Math.abs(p.lat)>90||Math.abs(p.lng)>180)return;
+  let info;try{info=classify(m)}catch{return}if(!info)return;
+  const k=String(Lref.stamp(m));next.set(k,m);rows.push({k,lat:p.lat,lng:p.lng,...info});
+ });
+ marks=next;
+ const status=document.querySelector('#status,#detailstatus,.status,[role=status]')?.textContent?.trim().slice(0,240)||'';
+ post('snapshot',{rows,status,seq:++seq,at:Date.now()});
+}
+function applyView(){
+ if(!map||!map._loaded||!frameView)return;
+ try{map.invalidateSize({pan:false});if(frameView.zoom>=5)map.setView(frameView.center,Math.min(15,Math.max(5,frameView.zoom)),{animate:false});else if(nativeView)map.setView(nativeView.center,nativeView.zoom,{animate:false});send()}catch{}
+}
+function detail(m){
+ if(!map)return;
+ let layer=marks.get(m.k);
+ if(!layer){
+  let nearest=Infinity;for(let x of marks.values()){let p=points(x);if(!p)continue;let d=Math.hypot(p.lat-m.lat,p.lng-m.lng);if(d<nearest&&d<.025){nearest=d;layer=x}}
+ }
+ if(!layer)return;
+ const q=++detailSeq,p=points(layer);
+ try{map.closePopup();const e={latlng:p,layerPoint:map.latLngToLayerPoint(p),containerPoint:map.latLngToContainerPoint(p),originalEvent:{stopPropagation(){},preventDefault(){}}};
+  if(layer.options?.interactive===false)map.fire('click',e);else{layer.fire('click',e);if(layer.getPopup?.())layer.openPopup?.()}
+ }catch{}
+ const reply=()=>{if(q!==detailSeq)return;let node=document.querySelector('.leaflet-popup-content');
+  if(!node)node=[...document.querySelectorAll('#detail,#panel,#info,#details,#trip-detail,.detail-panel,.vehicle-detail')].find(x=>!x.hidden&&getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().height>0&&x.innerText?.trim().length>12);
+  if(!node)return;let text=(node.innerText||node.textContent||'').trim().slice(0,3500);
+  let links=[...node.querySelectorAll('a[href]')].flatMap(a=>{try{let u=new URL(a.href);return u.protocol==='https:'&&a.textContent.trim()?[{label:a.textContent.trim().slice(0,100),url:u.href}]:[]}catch{return []}}).slice(0,12);
+  if(text)post('detail',{request:m.request,text,links});
+ };setTimeout(reply,350);setTimeout(reply,1500);setTimeout(reply,3400);
+}
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.origin!==location.origin||e.data?.tag!==tag||e.data.id!==id)return;
+ if(e.data.type==='view'){frameView=e.data;applyView()}else if(e.data.type==='detailRequest')detail(e.data);
+});
+setInterval(send,1800);
+setTimeout(()=>{if(!map&&window.L?.Map)captureLeaflet(window.L);if(!map)post('waiting',{status:'Čekám na kompatibilní mapu zdroje'})},12000);
+})();
