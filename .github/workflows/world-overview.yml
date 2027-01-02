@@ -24,6 +24,20 @@ jobs:
           sparse-checkout: |
             nove-radary
             scripts/world_overview.py
+            italie-data
+            spain-data
+            chorvatsko-data
+            slovinsko-data
+            viden-data
+            slovensko-data/manifest.json
+            nemecko-recko-data/manifest.json
+            polsko-ukrajina-data/manifest.json
+            belorusko-data/manifest.json
+            rumunsko-data/manifest.json
+            turecko-svycarsko-data/manifest.json
+            nizozemsko-data/manifest.json
+            japonsko-data/manifest.json
+            regiojet-flixbus-cz-data/manifest.json
           sparse-checkout-cone-mode: false
       - name: Compute two-hour overview from valid source calendars
         run: |

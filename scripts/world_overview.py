@@ -114,6 +114,194 @@ def collect(d, timestamps):
                     g[0]+=1;g[1]+=lat;g[2]+=lon
     return frames
 
+# Other existing radar formats. Read sparse-checkout files or their exact tracked blob.
+import subprocess
+import io
+
+def tracked(path):
+    path=Path(path)
+    if path.is_file(): return path.read_bytes()
+    return subprocess.check_output(["git","show","HEAD:"+path.as_posix()],stderr=subprocess.DEVNULL,timeout=90)
+
+def tracked_json(path):
+    raw=tracked(path)
+    if str(path).endswith(".gz"): raw=gzip.decompress(raw)
+    return json.loads(raw)
+
+def empty_frames(timestamps):
+    return [defaultdict(lambda:[0,0.0,0.0]) for _ in timestamps]
+
+def add_pos(frame, p, k):
+    if p is None: return
+    lat,lon=p
+    if not (math.isfinite(lat) and math.isfinite(lon) and -90<=lat<=90 and -180<=lon<=180): return
+    g=frame[(math.floor(lat/CELL),math.floor(lon/CELL),k)]
+    g[0]+=1;g[1]+=lat;g[2]+=lon
+
+def merge_frames(dst,src):
+    for a,b in zip(dst,src):
+        for key,v in b.items():
+            g=a[key]
+            for i in range(3):g[i]+=v[i]
+
+def label_mode(x):
+    k=str(x).lower()
+    if any(v in k for v in ("rail","train","vlak","sleeper","highspeed","intercity","suburban")) and "bus" not in k: return "rail"
+    if "tram" in k: return "tram"
+    if "metro" in k or "subway" in k: return "metro"
+    if any(v in k for v in ("ferry","ship","boat","lod","loď","trajekt")): return "ferry"
+    if any(v in k for v in ("bus","coach","trolej","trolley","odm")): return "bus"
+    return "other"
+
+def emit(frames,indices,clocks,seq,stops,k,base=0):
+    if len(seq)<2: return
+    lo=bisect.bisect_left(clocks,seq[0][2]+base)
+    hi=bisect.bisect_left(clocks,seq[-1][1]+base)
+    for j in range(lo,hi):
+        add_pos(frames[indices[j]],point(seq,stops,clocks[j]-base),k)
+
+# Hourly files already materialize service dates and absolute UTC trip starts.
+HOURLY=[
+ ("slovensko-data","UTC","sk","Slovensko"),
+ ("nemecko-recko-data","UTC","de","Německo"),
+ ("polsko-ukrajina-data","UTC","plua","Polsko a Ukrajina"),
+ ("belorusko-data","UTC","by","Bělorusko"),
+ ("rumunsko-data","UTC","ro","Rumunsko"),
+ ("turecko-svycarsko-data","UTC","tr","Turecko"),
+ ("nizozemsko-data","UTC","nl","Nizozemsko"),
+ ("japonsko-data","Asia/Tokyo","jp","Japonsko"),
+ ("regiojet-flixbus-cz-data","UTC","rj","RegioJet a FlixBus"),
+]
+def hourly_region(folder,base_code,base_name,source):
+    if folder=="nemecko-recko-data" and source.startswith("gr-"):return "gr","Řecko"
+    if folder=="turecko-svycarsko-data" and source.startswith("ch-"):return "ch","Švýcarsko"
+    if folder=="polsko-ukrajina-data" and source.startswith("cz-"):return None
+    if folder=="regiojet-flixbus-cz-data" and "flix" in source.lower():return None
+    return base_code,base_name
+
+def hourly(countries,timestamps):
+    for folder,zone,code,name in HOURLY:
+        groups={}
+        try:
+            manifest=tracked_json(Path(folder)/"manifest.json")
+            for i,t in enumerate(timestamps):
+                key=dt.datetime.fromtimestamp(t,ZoneInfo(zone)).strftime("%Y%m%d-%H")
+                fn=manifest["hours"].get(key)
+                if fn:groups.setdefault(fn,[]).append((t,i))
+        except Exception as e:
+            print(folder,"manifest unavailable:",e,flush=True);continue
+        output={};counts=defaultdict(set);failed=0
+        for fn,samples in groups.items():
+            clocks=[v[0] for v in samples]; indices=[v[1] for v in samples]
+            try:
+                raw=tracked(Path(folder)/fn)
+                with gzip.GzipFile(fileobj=io.BytesIO(raw)) as f:
+                    for line in f:
+                        if not line.strip():continue
+                        d=json.loads(line)
+                        source=str(d.get("source",""))
+                        region=hourly_region(folder,code,name,source)
+                        if region is None:continue
+                        frames=output.setdefault(region,empty_frames(timestamps))
+                        counts[region].add(source)
+                        routes,stops=d["routes"],d["stops"]
+                        # Skip modelled intervals without a precise published departure.
+                        for t in d["trips"]:
+                            if len(t)<8 or t[6]:continue
+                            r=routes[t[0]]
+                            if "flixbus" in " ".join(str(x) for x in r).lower():continue
+                            emit(frames,indices,clocks,t[7],stops,label_mode(r[3]),t[5])
+            except Exception as e:
+                failed+=1;print(folder,fn,"skipped:",e,flush=True)
+        for (c,n),frames in output.items():
+            append_country(countries,c,n,frames,len(counts[(c,n)]),failed)
+
+def mask_dated(d,timestamps):
+    frames=empty_frames(timestamps)
+    dates={str(x).replace("-",""):i for i,x in enumerate(d["dates"])}
+    windows=time_windows(d["tz"],timestamps)
+    patterns=d["patterns"]; routes=d["routes"];stops=d["stops"]
+    for row in d["departures"]:
+        if len(row)<3:continue
+        p=patterns[row[0]];r=routes[p[0]]
+        if "flixbus" in " ".join(str(x) for x in r).lower():continue
+        mask=int(row[2],0) if isinstance(row[2],str) else int(row[2])
+        for day,clocks,indices in windows:
+            i=dates.get(day.strftime("%Y%m%d"))
+            if i is not None and mask & (1<<i):
+                emit(frames,indices,clocks,p[2],stops,label_mode(r[2]),row[1])
+    return frames
+
+def dated_routes(d,timestamps):
+    frames=empty_frames(timestamps)
+    dates={str(x).replace("-",""):i for i,x in enumerate(d["dates"])}
+    windows=time_windows(d["zone"],timestamps)
+    for t in d["trips"]:
+        if len(t)<6 or t[5]:continue
+        r=d["routes"][t[0]]
+        if "flixbus" in " ".join(str(x) for x in r).lower():continue
+        for day,clocks,indices in windows:
+            i=dates.get(day.strftime("%Y%m%d"))
+            if i is not None and i<len(t[3]) and t[3][i]:
+                emit(frames,indices,clocks,t[4],d["stops"],label_mode(r[3]))
+    return frames
+
+def absolute_dates(d,timestamps):
+    frames=empty_frames(timestamps)
+    for t in d["trips"]:
+        if len(t)<8 or t[7]:continue
+        if "flixbus" in " ".join(str(x) for x in t[:4]).lower():continue
+        for i in t[4]:
+            if 0<=i<len(d["starts"]):
+                emit(frames,list(range(len(timestamps))),timestamps,t[6],d["stops"],label_mode(t[3]),d["starts"][i])
+    return frames
+
+def append_country(countries,code,name,frames,ok,failed):
+    compact=[[[round(v[1]/v[0],3),round(v[2]/v[0],3),k[2],v[0]] for k,v in sorted(f.items())] for f in frames]
+    countries.append({"code":code,"name":name,"sources":ok,"failed":failed,"frames":compact})
+    print(f"{code}: {ok} sources, {sum(x[3] for x in compact[0])} scheduled positions",flush=True)
+
+def other_formats(countries,timestamps):
+    # National Italian and Spanish indexes list the actual cached feeds (not just calendar audit totals).
+    for folder,code,name in [("italie-data","it","Itálie"),("spain-data","es","Španělsko")]:
+        frames=empty_frames(timestamps);ok=failed=0;seen=set()
+        try:
+            index=tracked_json(Path(folder)/"index.json")
+            for f in index.get("feeds",[]):
+                if f.get("status")!="ok" or not f.get("id") or not f.get("bytes"):continue
+                if "flixbus" in (f.get("name","")+f.get("id","")).lower():continue
+                # Avoid duplicate publisher URLs for equivalent cached data.
+                url=f.get("url")
+                if url and url in seen:continue
+                try:
+                    d=tracked_json(Path(folder)/(f["id"]+".json"))
+                    merge_frames(frames,mask_dated(d,timestamps));ok+=1
+                    if url:seen.add(url)
+                except Exception as e:failed+=1;print(folder,f.get("id"),"skipped:",e,flush=True)
+        except Exception as e:print(folder,"index unavailable:",e,flush=True)
+        if ok:append_country(countries,code,name,frames,ok,failed)
+    # Croatia and Slovenia's snapshot includes explicit service-day flags.
+    for folder,code,name in [("chorvatsko-data","hr","Chorvatsko"),("slovinsko-data","si","Slovinsko")]:
+        frames=empty_frames(timestamps);ok=failed=0
+        try:
+            index=tracked_json(Path(folder)/"calendar-index.json")
+            for f in index.get("sources",[]):
+                id=f.get("id","")
+                if not id or "flix" in id.lower():continue
+                try:
+                    d=tracked_json(Path(folder)/(id+".json"))
+                    merge_frames(frames,dated_routes(d,timestamps));ok+=1
+                except Exception as e:failed+=1;print(folder,id,"skipped:",e,flush=True)
+        except Exception as e:print(folder,"index unavailable:",e,flush=True)
+        if ok:append_country(countries,code,name,frames,ok,failed)
+    frames=empty_frames(timestamps);ok=failed=0
+    for id in ["vor","wienerlinien","rail"]:
+        try:
+            d=tracked_json(Path("viden-data")/(id+".json.gz"))
+            merge_frames(frames,absolute_dates(d,timestamps));ok+=1
+        except Exception as e:failed+=1;print("viden",id,"skipped:",e,flush=True)
+    if ok:append_country(countries,"at","Rakousko a Vídeň",frames,ok,failed)
+
 def main(out):
     start=int(time.time())//STEP*STEP
     timestamps=[start+i*STEP for i in range(N)]
@@ -152,6 +340,8 @@ def main(out):
             compact=[[[round(v[1]/v[0],3),round(v[2]/v[0],3),k[2],v[0]] for k,v in sorted(f.items())] for f in frames]
             countries.append({"code":code,"name":name,"sources":ok,"failed":failed,"frames":compact})
             print(f"{code}: {ok} sources, {sum(x[3] for x in compact[0])} scheduled positions")
+    hourly(countries,timestamps)
+    other_formats(countries,timestamps)
     if not countries or not any(c["frames"][0] for c in countries): raise RuntimeError("No current schedule positions")
     payload={"version":1,"generated":int(time.time()),"start":start,"step":STEP,"countries":countries}
     with gzip.open(out,"wt",encoding="utf-8",compresslevel=5) as f: json.dump(payload,f,ensure_ascii=False,separators=(",",":"))
