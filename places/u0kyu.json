@@ -1,0 +1,1 @@
+{"version":1,"id":"u0kyu","rows":[{"operator":"FlixBus","number":"720","dep":"17:55","arr":"20:25","arrivalDay":0,"duration":150,"kind":"bus","tz":"Europe/Paris","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"u0kyun8","b":"u0ts26w","origin":"Belfort","destination":"Strasbourg","url":"https://www.flixbus.cz/","dates":["2027-01-02","2027-01-03"]}]}

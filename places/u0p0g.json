@@ -1,0 +1,1 @@
+{"version":1,"id":"u0p0g","rows":[{"operator":"FlixBus","number":"7480","dep":"08:40","arr":"20:30","arrivalDay":0,"duration":710,"kind":"bus","tz":"Europe/Rome","evidence":"gtfs-schedule","nightService":false,"stopRole":"origin","a":"u0p0gcy","b":"u054s0w","origin":"Cremona","destination":"Saint-Étienne","url":"https://www.flixbus.cz/","dates":["2027-01-14","2027-01-15"]}]}

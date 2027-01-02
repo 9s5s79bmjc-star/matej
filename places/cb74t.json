@@ -1,0 +1,1 @@
+{"version":1,"id":"cb74t","rows":[{"operator":"Amtrak","number":"1007","dep":"06:13","arr":"13:29","arrivalDay":1,"duration":1996,"kind":"train","tz":"America/Chicago","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"cb74tw7","b":"c23nb31","origin":"Fargo Amtrak Station","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-14"]}]}

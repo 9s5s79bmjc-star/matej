@@ -1,0 +1,1 @@
+{"version":1,"id":"ez64g","rows":[{"operator":"FlixBus","number":"1047","dep":"10:50","arr":"11:15","arrivalDay":0,"duration":25,"kind":"bus","tz":"Europe/Lisbon","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"ez64g6x","b":"ez656ux","origin":"Lousada","destination":"Vizela","url":"https://www.flixbus.cz/","dates":["2027-01-02","2027-01-03"]}]}

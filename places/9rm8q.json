@@ -1,0 +1,1 @@
+{"version":1,"id":"9rm8q","rows":[{"operator":"Amtrak","number":"1005","dep":"05:38","arr":"19:14","arrivalDay":0,"duration":816,"kind":"train","tz":"America/Los_Angeles","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"9rm8q41","b":"9q9p30t","origin":"Elko Amtrak","destination":"Emeryville","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

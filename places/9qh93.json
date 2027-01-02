@@ -1,0 +1,1 @@
+{"version":1,"id":"9qh93","rows":[{"operator":"Amtrak","number":"1003","dep":"07:40","arr":"09:27","arrivalDay":0,"duration":107,"kind":"train","tz":"America/Los_Angeles","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"9qh931j","b":"9q5ctrw","origin":"Riverside","destination":"Los Angeles","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

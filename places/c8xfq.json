@@ -1,0 +1,1 @@
+{"version":1,"id":"c8xfq","rows":[{"operator":"Amtrak","number":"1007","dep":"11:51","arr":"13:29","arrivalDay":1,"duration":1658,"kind":"train","tz":"America/Chicago","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"c8xfqvh","b":"c23nb31","origin":"Minot Amtrak Station","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-14"]}]}

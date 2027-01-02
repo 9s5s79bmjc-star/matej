@@ -1,0 +1,1 @@
+{"version":1,"id":"srk2c","rows":[{"operator":"FlixBus","number":"549","dep":"15:41","arr":"17:50","arrivalDay":0,"duration":129,"kind":"bus","tz":"Europe/Rome","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"srk2cqm","b":"srjh0xc","origin":"Monopoli","destination":"Maglie","url":"https://www.flixbus.cz/","dates":["2027-01-02","2027-01-03"]}]}

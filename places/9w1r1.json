@@ -1,0 +1,1 @@
+{"version":1,"id":"9w1r1","rows":[{"operator":"Amtrak","number":"1003","dep":"19:43","arr":"09:27","arrivalDay":1,"duration":824,"kind":"train","tz":"America/Phoenix","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"9w1r1pd","b":"9q5ctrw","origin":"Winslow Amtrak","destination":"Los Angeles","url":"https://www.amtrak.com/","dates":["2027-03-14"]}]}

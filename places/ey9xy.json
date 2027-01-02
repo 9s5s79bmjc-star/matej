@@ -1,0 +1,1 @@
+{"version":1,"id":"ey9xy","rows":[{"operator":"FlixBus","number":"1016","dep":"11:50","arr":"13:50","arrivalDay":0,"duration":120,"kind":"bus","tz":"Europe/Lisbon","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"ey9xymf","b":"ey9sr9m","origin":"Sines","destination":"Aljezur","url":"https://www.flixbus.cz/","dates":["2027-01-02","2027-01-03"]}]}

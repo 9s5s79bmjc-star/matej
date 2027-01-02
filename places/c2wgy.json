@@ -1,0 +1,1 @@
+{"version":1,"id":"c2wgy","rows":[{"operator":"Amtrak","number":"1007","dep":"23:27","arr":"13:29","arrivalDay":1,"duration":902,"kind":"train","tz":"America/Denver","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"c2wgyk6","b":"c23nb31","origin":"West Glacier Amtrak","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-14"]}]}

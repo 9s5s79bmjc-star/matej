@@ -1,0 +1,1 @@
+{"version":1,"id":"c26vp","rows":[{"operator":"Amtrak","number":"1007","dep":"07:28","arr":"13:29","arrivalDay":0,"duration":361,"kind":"train","tz":"America/Los_Angeles","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"c26vpwd","b":"c23nb31","origin":"Ephrata Amtrak","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

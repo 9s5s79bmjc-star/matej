@@ -1,0 +1,1 @@
+{"version":1,"id":"dqcrn","rows":[{"operator":"Amtrak","number":"9688","dep":"16:09","arr":"17:02","arrivalDay":0,"duration":53,"kind":"train","tz":"America/New_York","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"dqcrnyf","b":"dqcxszz","origin":"Halethorpe","destination":"Martin Airport","url":"https://www.amtrak.com/","dates":["2027-01-02"]}]}

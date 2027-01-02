@@ -1,0 +1,1 @@
+{"version":1,"id":"9wctv","rows":[{"operator":"Amtrak","number":"1005","dep":"20:45","arr":"19:14","arrivalDay":1,"duration":1409,"kind":"train","tz":"America/Denver","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"9wctv4k","b":"9q9p30t","origin":"Green River Amtrak","destination":"Emeryville","url":"https://www.amtrak.com/","dates":["2027-03-14"]}]}

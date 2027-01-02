@@ -1,0 +1,1 @@
+{"version":1,"id":"c2x4w","rows":[{"operator":"Amtrak","number":"1007","dep":"22:44","arr":"13:29","arrivalDay":1,"duration":945,"kind":"train","tz":"America/Denver","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"c2x4wsr","b":"c23nb31","origin":"Essex Amtrak","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-14"]}]}

@@ -1,0 +1,1 @@
+{"version":1,"id":"c21gx","rows":[{"operator":"Amtrak","number":"1027","dep":"10:35","arr":"13:17","arrivalDay":0,"duration":162,"kind":"train","tz":"America/Los_Angeles","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"c21gxre","b":"c20g02m","origin":"Wishram Amtrak","destination":"Portland","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

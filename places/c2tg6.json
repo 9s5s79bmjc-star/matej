@@ -1,0 +1,1 @@
+{"version":1,"id":"c2tg6","rows":[{"operator":"Amtrak","number":"1007","dep":"02:05","arr":"13:29","arrivalDay":0,"duration":744,"kind":"train","tz":"America/Denver","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"c2tg6d5","b":"c23nb31","origin":"Libby Amtrak Station","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

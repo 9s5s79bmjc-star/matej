@@ -1,0 +1,1 @@
+{"version":1,"id":"u0fnb","rows":[{"operator":"FlixBus","number":"781","dep":"21:00","arr":"21:40","arrivalDay":0,"duration":40,"kind":"bus","tz":"Europe/Paris","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"u0fnbr0","b":"u140n48","origin":"Lens (Béhal-Jean Zay)","destination":"Lille","url":"https://www.flixbus.cz/","dates":["2027-01-03"]}]}

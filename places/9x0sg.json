@@ -1,0 +1,1 @@
+{"version":1,"id":"9x0sg","rows":[{"operator":"Amtrak","number":"1005","dep":"00:15","arr":"19:14","arrivalDay":0,"duration":1199,"kind":"train","tz":"America/Denver","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"9x0sg4b","b":"9q9p30t","origin":"Provo Amtrak","destination":"Emeryville","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

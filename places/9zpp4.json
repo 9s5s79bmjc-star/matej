@@ -1,0 +1,1 @@
+{"version":1,"id":"9zpp4","rows":[{"operator":"Amtrak","number":"1003","dep":"17:10","arr":"09:27","arrivalDay":2,"duration":2477,"kind":"train","tz":"America/Chicago","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"9zpp4h7","b":"9q5ctrw","origin":"Fort Madison","destination":"Los Angeles","url":"https://www.amtrak.com/","dates":["2027-03-13"]}]}

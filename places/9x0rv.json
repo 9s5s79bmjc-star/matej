@@ -1,0 +1,1 @@
+{"version":1,"id":"9x0rv","rows":[{"operator":"Amtrak","number":"1005","dep":"01:53","arr":"19:14","arrivalDay":0,"duration":1101,"kind":"train","tz":"America/Denver","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"9x0rvkq","b":"9q9p30t","origin":"Salt Lake City","destination":"Emeryville","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

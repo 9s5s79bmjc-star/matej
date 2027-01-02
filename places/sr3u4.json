@@ -1,0 +1,1 @@
+{"version":1,"id":"sr3u4","rows":[{"operator":"FlixBus","number":"1556","dep":"09:00","arr":"14:00","arrivalDay":0,"duration":300,"kind":"bus","tz":"Europe/Rome","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"sr3u4b0","b":"src8570","origin":"Cassino","destination":"Ancona","url":"https://www.flixbus.cz/","dates":["2027-01-02","2027-01-03"]}]}

@@ -1,0 +1,1 @@
+{"version":1,"id":"cb8gh","rows":[{"operator":"Amtrak","number":"1007","dep":"09:53","arr":"13:29","arrivalDay":1,"duration":1776,"kind":"train","tz":"America/Chicago","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"cb8ghmr","b":"c23nb31","origin":"Rugby Amtrak Station","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-14"]}]}

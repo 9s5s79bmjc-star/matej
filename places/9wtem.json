@@ -1,0 +1,1 @@
+{"version":1,"id":"9wtem","rows":[{"operator":"Amtrak","number":"1003","dep":"10:10","arr":"09:27","arrivalDay":1,"duration":1457,"kind":"train","tz":"America/Denver","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"9wtemz5","b":"9q5ctrw","origin":"Trinidad Amtrak","destination":"Los Angeles","url":"https://www.amtrak.com/","dates":["2027-03-14"]}]}

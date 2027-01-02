@@ -1,0 +1,1 @@
+{"version":1,"id":"sr3kz","rows":[{"operator":"FlixBus","number":"518","dep":"09:10","arr":"20:15","arrivalDay":0,"duration":665,"kind":"bus","tz":"Europe/Rome","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"sr3kz62","b":"u0nkw7q","origin":"Frosinone","destination":"Como","url":"https://www.flixbus.cz/","dates":["2027-01-02","2027-01-03"]}]}

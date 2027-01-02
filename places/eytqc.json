@@ -1,0 +1,1 @@
+{"version":1,"id":"eytqc","rows":[{"operator":"FlixBus","number":"N1158","dep":"14:50","arr":"20:15","arrivalDay":0,"duration":325,"kind":"bus","tz":"Europe/Madrid","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"eytqcu4","b":"eykjs08","origin":"Jaen","destination":"Algeciras (Bus Station)","url":"https://www.flixbus.cz/","dates":["2027-01-03"]}]}

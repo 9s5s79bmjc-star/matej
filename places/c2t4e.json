@@ -1,0 +1,1 @@
+{"version":1,"id":"c2t4e","rows":[{"operator":"Amtrak","number":"1007","dep":"02:55","arr":"13:29","arrivalDay":0,"duration":634,"kind":"train","tz":"America/Los_Angeles","evidence":"gtfs-schedule","nightService":true,"stopRole":"intermediate","a":"c2t4euq","b":"c23nb31","origin":"Sandpoint Amtrak","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

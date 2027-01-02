@@ -1,0 +1,1 @@
+{"version":1,"id":"c3jfw","rows":[{"operator":"FlixBus","number":"2721","dep":"10:10","arr":"10:35","arrivalDay":0,"duration":25,"kind":"bus","tz":"America/Edmonton","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"c3jfwvz","b":"c3jg4hk","origin":"Canmore","destination":"Banff","url":"https://www.flixbus.cz/","dates":["2027-01-02","2027-01-03"]}]}

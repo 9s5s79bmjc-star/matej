@@ -1,0 +1,1 @@
+{"version":1,"id":"c26my","rows":[{"operator":"Amtrak","number":"1007","dep":"08:45","arr":"13:29","arrivalDay":0,"duration":284,"kind":"train","tz":"America/Los_Angeles","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"c26my2g","b":"c23nb31","origin":"Wenatchee Amtrak","destination":"Seattle","url":"https://www.amtrak.com/","dates":["2027-03-15"]}]}

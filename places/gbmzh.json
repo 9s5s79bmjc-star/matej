@@ -1,0 +1,1 @@
+{"version":1,"id":"gbmzh","rows":[{"operator":"FlixBus","number":"N702","dep":"05:35","arr":"08:30","arrivalDay":0,"duration":175,"kind":"bus","tz":"Europe/Paris","evidence":"gtfs-schedule","nightService":false,"stopRole":"intermediate","a":"gbmzhv8","b":"gbsg3bw","origin":"Auray - Pluneret","destination":"Brest","url":"https://www.flixbus.cz/","dates":["2027-01-02"]}]}
