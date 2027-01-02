@@ -381,8 +381,10 @@ if(worldMode){
    const v=active.find(x=>x.key===m.k),p=v&&position(v,Date.now()/1000);if(!p)return;
    const doc=new DOMParser().parseFromString(popup(v,p),'text/html');
    doc.querySelectorAll('br,h3,p,li').forEach(el=>el.after(doc.createTextNode('\n')));
-   const detail=doc.body.textContent.trim().slice(0,3500);
-   worldPost('detail',{request:m.request,text:detail,links:[{label:'Oficiální rezervace FlixBus',url:'https://www.flixbus.com/'}]});
+   const pre=doc.querySelector('ul.stops');pre?.remove();const detail=doc.body.textContent.trim().slice(0,3500);
+   const timeCell=(plan,update,quality,zone)=>Number.isFinite(plan)?fmt(plan,zone)+(Number.isFinite(update)&&(quality==='live'||quality==='estimate'&&update!==plan)?' / '+(quality==='live'?'Akt. ':'≈ ')+fmt(update,zone):''):'';
+   const stopRows=v.gpsOnly?[]:v.ss.map((x,i)=>{const a=v.f.stops[x[1]],z=a[4]||v.tz,t=v.times[i];return [String(a[0]),i?timeCell(v.epoch+x[2],t[0],t[3],z):'',i<v.ss.length-1?timeCell(v.epoch+x[3],t[1],t[4],z):'',String(a[3]||''),false]});
+   worldPost('detail',{request:m.request,text:detail,stopRows,links:[{label:'Oficiální rezervace FlixBus',url:'https://www.flixbus.com/'}]});
   }
  });
  worldPost('ready');

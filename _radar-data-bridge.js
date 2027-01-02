@@ -55,7 +55,7 @@
 if(typeof window==='undefined'||window===parent||!window.name.startsWith('matej-world:'))return;
 try{if(parent.location.origin!==location.origin)return}catch{return}
 const id=window.name.slice('matej-world:'.length),tag='matej-world-v1';
-let Lref,map,frameView,nativeView,marks=new Map(),seq=0,detailSeq=0,sendTimer=null,lastSent=0,worldPaused=false;
+let Lref,map,frameView,nativeView,marks=new Map(),previousMarks=new Map(),seq=0,detailSeq=0,sendTimer=null,lastSent=0,worldPaused=false;
 const plain=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,200):'';
 const post=(type,v={})=>parent.postMessage({tag,id,type,...v},location.origin);
 const points=(m)=>{try{return m.getLatLng()}catch{return null}};
@@ -142,7 +142,7 @@ function send(){
   let info;try{info=classify(m)}catch{return}if(!info)return;
   const key=m.worldRadarKey;const k=key!=null?'record:'+String(key):String(Lref.stamp(m));next.set(k,m);rows.push({k,lat:p.lat,lng:p.lng,...info});
  });
- marks=next;
+ previousMarks=marks;marks=next;
  const status=document.querySelector('#status,#detailstatus,.status,[role=status]')?.textContent?.trim().slice(0,240)||'';
  post('snapshot',{rows,bookings,status,seq:++seq,at:Date.now()});
 }
@@ -152,19 +152,22 @@ function applyView(){
 }
 function detail(m){
  if(!map)return;
- let layer=marks.get(m.k);
- if(!layer&&String(m.k).startsWith('booking:'))return;
+ let layer=marks.get(m.k)||previousMarks.get(m.k);
+ if(!layer&&/^(booking:|record:)/.test(String(m.k)))return;
  if(!layer){
   let nearest=Infinity;for(let x of marks.values()){let p=points(x);if(!p)continue;let d=Math.hypot(p.lat-m.lat,p.lng-m.lng);if(d<nearest&&d<.025){nearest=d;layer=x}}
  }
  if(!layer)return;
  const q=++detailSeq,p=points(layer);
+ if(typeof layer._worldDetailData==='function'){
+  Promise.resolve().then(()=>layer._worldDetailData()).then(data=>{if(q!==detailSeq||!data)return;post('detail',{request:m.request,text:String(data.text||'').slice(0,3500),stopRows:(Array.isArray(data.stopRows)?data.stopRows:[]).slice(0,600),links:Array.isArray(data.links)?data.links.slice(0,12):[]})}).catch(()=>{if(q===detailSeq)post('detail',{request:m.request,text:'Jízdní řád se nepodařilo načíst. Zkuste značku otevřít znovu.',links:[]})});return;
+ }
  try{map.closePopup();const e={latlng:p,layerPoint:map.latLngToLayerPoint(p),containerPoint:map.latLngToContainerPoint(p),originalEvent:{stopPropagation(){},preventDefault(){}}};
   if(typeof layer._worldDetail==='function')layer._worldDetail();else if(layer.options?.interactive===false)map.fire('click',e);else{layer.fire('click',e);if(layer.getPopup?.())layer.openPopup?.()}
  }catch{}
  const reply=()=>{if(q!==detailSeq)return;let node=document.querySelector('.leaflet-popup-content');
   if(!node)node=[...document.querySelectorAll('#detail,#panel,#info,#details,#trip-detail,.detail-panel,.vehicle-detail')].find(x=>!x.hidden&&getComputedStyle(x).display!=='none'&&x.getBoundingClientRect().height>0&&x.innerText?.trim().length>12);
-  if(!node)return;let text=(node.innerText||node.textContent||'').trim().slice(0,3500);
+  if(!node)return;let text=(node.innerText||node.textContent||'').trim().slice(0,12000);if(/načítám (zastávky|jízdní řád|odjezdy)/i.test(text)&&!node.querySelector('.stops,table'))return;
   let links=[...node.querySelectorAll('a[href]')].flatMap(a=>{try{let u=new URL(a.href);return u.protocol==='https:'&&a.textContent.trim()?[{label:a.textContent.trim().slice(0,100),url:u.href}]:[]}catch{return []}}).slice(0,12);
   if(text)post('detail',{request:m.request,text,links});
  };setTimeout(reply,350);setTimeout(reply,1500);setTimeout(reply,3400);
