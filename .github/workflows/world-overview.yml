@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/world_overview.py'
+      - 'kolumbie-data/timetable.json.gz'
       - '.github/workflows/world-overview.yml'
 permissions:
   contents: write
@@ -37,6 +38,7 @@ jobs:
             public-extra-gtfs/brazil-recife-compact.zip
             public-extra-gtfs/chile-santiago.zip
             public-extra-gtfs/uruguay-metropolitan.zip
+            kolumbie-data/timetable.json.gz
             chorvatsko-data
             slovinsko-data
             viden-data

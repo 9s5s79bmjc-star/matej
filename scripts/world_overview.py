@@ -626,6 +626,37 @@ def south_america_overview(countries,timestamps):
             except Exception as e:failed+=1;print("GTFS",file,"skipped:",e,flush=True)
         if ok:append_country(countries,code,name,frames,ok,failed)
 
+
+def colombia_overview(countries,timestamps):
+    # The refreshed TransMilenio feed includes the explicit service dates and
+    # every timed stop. Use the same calendar as the regional radar without
+    # making a phone download and render the full nationwide timetable.
+    frames=empty_frames(timestamps)
+    try:
+        d=tracked_json(Path("kolumbie-data/timetable.json.gz"))
+        windows=[(day.strftime("%Y%m%d"),clocks,indices) for day,clocks,indices in time_windows("America/Bogota",timestamps)]
+        stops=d["stops"];routes=d["routes"];seen=set()
+        for t in d["trips"]:
+            if len(t)<6 or len(t[5])<2 or str(t[0]).startswith("res:"):continue
+            if not any(date in t[4] for date,_,_ in windows):continue
+            r=lookup(routes,t[1])
+            if not r or len(r)<3:continue
+            try:k=mode(int(r[2]))
+            except (TypeError,ValueError):continue
+            seq=[v[:3] for v in t[5]]
+            if any(len(v)<3 or not isinstance(v[1],(int,float)) or not isinstance(v[2],(int,float)) for v in seq):continue
+            a,b=seq[0][2],seq[-1][1]
+            if a>=b:continue
+            active=[(date,clocks,indices) for date,clocks,indices in windows if date in t[4] and b>clocks[0] and a<=clocks[-1]]
+            if not active:continue
+            if any(v[2]<v[1] or i and v[1]<seq[i-1][2] or lookup(stops,v[0]) is None for i,v in enumerate(seq)):continue
+            for date,clocks,indices in active:
+                key=(str(t[0]),date)
+                if key in seen:continue
+                seen.add(key);emit(frames,indices,clocks,seq,stops,k)
+        append_country(countries,"co","Kolumbie",frames,1,0)
+    except Exception as e:print("colombia timetable unavailable:",e,flush=True)
+
 def main(out):
     start=int(time.time())//STEP*STEP
     timestamps=[start+i*STEP for i in range(N)]
@@ -672,6 +703,7 @@ def main(out):
     uk_rail_overview(countries,timestamps)
     canada_overview(countries,timestamps)
     south_america_overview(countries,timestamps)
+    colombia_overview(countries,timestamps)
     if not countries or not any(c["frames"][0] for c in countries): raise RuntimeError("No current schedule positions")
     payload={"version":1,"generated":int(time.time()),"start":start,"step":STEP,"countries":countries}
     with gzip.open(out,"wt",encoding="utf-8",compresslevel=5) as f: json.dump(payload,f,ensure_ascii=False,separators=(",",":"))
