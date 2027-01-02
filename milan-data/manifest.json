@@ -1,5 +1,5 @@
 {
-  "checked": "2027-01-01T04:05:30.933611+00:00",
+  "checked": "2027-01-02T04:01:04.405953+00:00",
   "sources": [
     {
       "key": "atm",
@@ -10,7 +10,7 @@
         "https://dati.comune.milano.it/gtfs.zip",
         "https://dati.comune.milano.it/dataset/ae3f3db9-de61-45b7-94e7-9395c0e3ef53/resource/6251f156-4c74-4a0b-904e-01bcb701a686/download/gtfs.zip"
       ],
-      "trip_templates": 169277,
+      "trip_templates": 153347,
       "last_service": "20270203",
       "endpoint_counts": {
         "20270101": 14857,
@@ -65,10 +65,10 @@
         "https://proxy.busone.app/italo/gtfs.zip",
         "https://raw.githubusercontent.com/deryclem/italo-gtfs/main/gtfs-italo.zip"
       ],
-      "trip_templates": 260,
+      "trip_templates": 259,
       "last_service": "20270331",
       "endpoint_counts": {
-        "20270101": 162,
+        "20270101": 136,
         "20270131": 106,
         "20270228": 143,
         "20270331": 123
@@ -157,7 +157,7 @@
         "https://proxy.busone.app/flixbus/gtfs.zip",
         "https://gtfs.gis.flix.tech/gtfs_generic_eu.zip"
       ],
-      "trip_templates": 1788,
+      "trip_templates": 1555,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 247,
@@ -174,7 +174,7 @@
       "urls": [
         "https://proxy.busone.app/arriva/gtfs.zip"
       ],
-      "trip_templates": 2343,
+      "trip_templates": 878,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 0,
@@ -191,7 +191,7 @@
       "urls": [
         "https://proxy.busone.app/autoguidovie/gtfs.zip"
       ],
-      "trip_templates": 15946,
+      "trip_templates": 15863,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 0,
@@ -208,7 +208,7 @@
       "urls": [
         "https://proxy.busone.app/brescia/gtfs.zip"
       ],
-      "trip_templates": 10858,
+      "trip_templates": 9379,
       "last_service": "20270228",
       "endpoint_counts": {
         "20270101": 1029,
@@ -225,13 +225,13 @@
       "urls": [
         "https://proxy.busone.app/asf/gtfs.zip"
       ],
-      "trip_templates": 4737,
+      "trip_templates": 4711,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 87,
         "20270131": 637,
         "20270228": 637,
-        "20270331": 1983
+        "20270331": 1991
       }
     },
     {
@@ -242,10 +242,10 @@
       "urls": [
         "https://proxy.busone.app/piemonte/gtfs.zip"
       ],
-      "trip_templates": 4596,
+      "trip_templates": 5143,
       "last_service": "20270331",
       "endpoint_counts": {
-        "20270101": 580,
+        "20270101": 337,
         "20270131": 431,
         "20270228": 382,
         "20270331": 406
@@ -277,7 +277,7 @@
         "https://drive.google.com/uc?export=download&id=1VXd01yQl2Mb67C9bkrx0P8sqNIL532_o",
         "https://bus-api.blablacar.com/gtfs.zip"
       ],
-      "trip_templates": 38,
+      "trip_templates": 37,
       "last_service": "20270104",
       "endpoint_counts": {
         "20270101": 14,
@@ -331,7 +331,7 @@
         "https://data.opentransportdata.swiss/en/dataset/timetable-2027-gtfs2020/permalink",
         "https://data.opentransportdata.swiss/dataset/10155d9d-5625-43a4-988c-88a69b3874ac/resource/2804b0d3-76d4-4533-bee9-5d8259c5cafd/download/gtfs_fp2027_20261219.zip"
       ],
-      "trip_templates": 93737,
+      "trip_templates": 93120,
       "last_service": "20270331",
       "endpoint_counts": {
         "20270101": 6992,
@@ -427,7 +427,6 @@
     }
   ],
   "dates": [
-    "20261231",
     "20270101",
     "20270102",
     "20270103",
