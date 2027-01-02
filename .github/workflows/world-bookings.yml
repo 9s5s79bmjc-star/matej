@@ -13,6 +13,7 @@ on:
       - 'flixbus/data-*.js'
       - 'usa-data/mdb-11.json.gz'
       - 'kanada-radar/data/static-gtfs.json'
+      - 'national-express-data.json'
       - '.github/workflows/world-bookings.yml'
 permissions:
   contents: write
@@ -35,6 +36,7 @@ jobs:
             flixbus/data-*.js
             usa-data/mdb-11.json.gz
             kanada-radar/data/static-gtfs.json
+            national-express-data.json
           sparse-checkout-cone-mode: false
       - name: Build dated departure index
         run: |

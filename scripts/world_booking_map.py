@@ -218,6 +218,145 @@ def add_network_sources(project,add,now):
             print("BOOKING_NETWORK",path.name,count,"dated timetable records",flush=True)
         except Exception as e:print("BOOKING_NETWORK",path.name,"unavailable:",e,flush=True)
 
+
+# The booking map previously indexed only stationary places. This separate
+# short-lived cache carries validated, dated trip estimates, not reservations
+# confirmed by a seller and never measured GPS.
+def booking_trip_cache(rows,cal,catalog,now):
+    import hashlib,math,unicodedata
+    lower=int(now.timestamp())-120
+    upper=lower+8*3600
+    pair={(x.get("a"),x.get("b")):x for x in catalog}
+    by={}
+    skipped=defaultdict(int)
+    time_re=re.compile(r"^(?:[01]\d|2[0-3]):[0-5]\d$")
+    def norm(x):
+        return re.sub(r"[^a-z0-9]+","",unicodedata.normalize("NFKD",str(x or "").casefold()).encode("ascii","ignore").decode())
+    # Providers with an independent worldwide feed are not added a second time.
+    own=re.compile(r"flix\s*(bus|train|m[eé]xico)|regio\s*jet|national\s*express|amtrak",re.I)
+    # Large city networks already have proper regional GTFS; terminal-only
+    # interpolation is not appropriate for short local trips.
+    urban=re.compile(r"transport canberra|pulapromet|iparbus|cota\b|emt palma|kbus|liburnija|\bstcp\b|transurb|ose(th|ˇ)|\bmetro\b|citybus georgia|horizons connect|darwin public transport",re.I)
+    # National rail carriers already included by the corresponding whole-country
+    # timetable cache. Keep sparse countries and the regional long-distance
+    # providers for which the booked schedule can actually supplement coverage.
+    rail_networks={"cn","tw","kr","jp","dk","es","it","gb","us","au","kz"}
+    def point_dist(a,b):
+        x1,y1=map(math.radians,a);x2,y2=map(math.radians,b)
+        h=math.sin((x2-x1)/2)**2+math.cos(x1)*math.cos(x2)*math.sin((y2-y1)/2)**2
+        return 12742*math.asin(math.sqrt(max(0,min(1,h))))
+    def process(x,dates):
+        if x.get("fixedOnly") or not valid_url(x.get("url")):return
+        operator=str(x.get("operator") or "").strip()
+        if not operator or own.search(operator) or urban.search(operator):return
+        kind=str(x.get("kind") or "").lower()
+        if kind in ("train","rail","sleeper"):mode="rail"
+        elif kind in ("ferry","ship","boat"):mode="ferry"
+        elif kind in ("bus","coach","nightbus"):mode="bus"
+        else:return
+        area=str(x.get("area") or "").lower()
+        if mode=="rail" and area in rail_networks:return
+        if mode=="bus" and area=="us" and "greyhound" in operator.lower():return
+        a,b=x.get("a"),x.get("b")
+        if not isinstance(a,str) or not isinstance(b,str) or min(len(a),len(b))<6:return
+        A,B=geo(a),geo(b)
+        if not A or not B:return
+        duration=x.get("duration")
+        if isinstance(duration,bool) or not isinstance(duration,(int,float)) or not math.isfinite(duration) or not 5<=duration<=4320:return
+        dep,arr=x.get("dep"),x.get("arr")
+        if not time_re.fullmatch(str(dep)) or not time_re.fullmatch(str(arr)):return
+        distance=point_dist(A,B);speed=distance/(duration/60)
+        if distance<(3 if mode=="ferry" else 15) or speed>(350 if mode=="rail" else 100 if mode=="ferry" else 145) or speed<1:return
+        if mode!="ferry" and duration<25:return
+        try:
+            tz=ZoneInfo(x["tz"]);atz=ZoneInfo(x["arrivalTz"])
+            h,m=map(int,dep.split(":"));duration=int(round(duration*60))
+        except (ValueError,TypeError,KeyError):return
+        local_day=now.astimezone(tz).date()
+        start_day=local_day-datetime.timedelta(days=4)
+        end_day=(now+datetime.timedelta(hours=8)).astimezone(tz).date()
+        for raw in dates:
+            day=to_date(raw)
+            if day is None or not start_day<=day<=end_day:continue
+            naive=datetime.datetime.combine(day,datetime.time(h,m))
+            candidates=set()
+            for fold in (0,1):
+                start=int(naive.replace(tzinfo=tz,fold=fold).timestamp())
+                if datetime.datetime.fromtimestamp(start,tz).replace(tzinfo=None)!=naive:continue
+                end=start+duration
+                arrive=datetime.datetime.fromtimestamp(end,atz)
+                if arrive.strftime("%H:%M")!=arr:continue
+                if x.get("arrivalDay") is not None:
+                    try:
+                        if int(x["arrivalDay"])!=(arrive.date()-day).days:continue
+                    except (ValueError,TypeError):continue
+                candidates.add((start,end))
+            if len(candidates)!=1:continue
+            start,end=candidates.pop()
+            if end<=lower or start>=upper:continue
+            # A carrier may sell several onward segments of the same departure.
+            # Prefer the longer extent; do not inflate vehicle counts by ticket.
+            number=str(x.get("number") or "")
+            ident=(norm(operator),a[:5],start,norm(number))
+            stable=hashlib.sha256(repr(ident).encode()).hexdigest()[:20]
+            rec={"id":stable,"a":A,"b":B,"start":start,"end":end,"mode":mode,"operator":operator,"number":number,"from":x.get("from") or "Výchozí místo","to":x.get("to") or "Cílové místo","day":day.isoformat(),"dep":dep,"arr":arr,"tz":x["tz"],"arrivalTz":x["arrivalTz"],"area":area,"url":x["url"],"evidence":x.get("evidence") or "dated-listing","night":bool(x.get("nightService")),"seen":str(x.get("seen") or "")}
+            old=by.get(ident)
+            if old is None or old["end"]<end:by[ident]=rec
+    for r in rows:process({**pair.get((r.get("a"),r.get("b")),{}),**r},[r.get("date")])
+    for r in cal:process(r,r.get("dates",[]))
+    result=sorted(by.values(),key=lambda x:(x["start"],x["id"]))
+    return {"version":1,"generated":int(now.timestamp()),"through":upper,"rows":result}
+
+
+def national_express_trip_cache(path,now):
+    if not path.is_file():return []
+    d=json.loads(path.read_text(encoding="utf-8"))
+    low=int(now.timestamp())-120;high=low+8*3600
+    result=[]
+    import hashlib
+    for model in d.get("models",[]):
+        source=str(model.get("key","")).casefold()
+        if "flix" in source:continue
+        zone=model.get("zone") or "Europe/London"
+        try:
+            tz=ZoneInfo(zone)
+        except Exception:continue
+        days=[now.astimezone(tz).date()+datetime.timedelta(days=i) for i in range(-3,3)]
+        bases={day:service_epoch(day,zone) for day in days}
+        cals=model.get("cal",{});exceptions=model.get("ex",{})
+        weekday=("monday","tuesday","wednesday","thursday","friday","saturday","sunday")
+        calendar={}
+        for t in model.get("trips",[]):
+            service=t.get("service");seq=t.get("st",[])
+            if len(seq)<2 or service is None:continue
+            if service not in calendar:
+                c=cals.get(service) or {};ex=exceptions.get(service) or {};eligible=[]
+                for day in days:
+                    ds=day.strftime("%Y%m%d")
+                    if str(ex.get(ds))=="2":continue
+                    if str(ex.get(ds))=="1" or c.get("start_date","")<=ds<=c.get("end_date","") and str(c.get(weekday[day.weekday()]))=="1":eligible.append(day)
+                calendar[service]=eligible
+            eligible=calendar[service]
+            if not eligible:continue
+            try:
+                first=seq[0]["d"];last=seq[-1]["a"]
+                if not isinstance(first,(int,float)) or not isinstance(last,(int,float)) or last<=first:continue
+                active=[day for day in eligible if bases[day]+last>low and bases[day]+first<high]
+                if not active:continue
+                stops=[];invalid=False
+                for x in seq:
+                    st=model["stops"][x["sid"]];p=st["p"];a=x["a"];dep=x["d"]
+                    if len(p)!=2 or not encode_geo(p[0],p[1]) or not isinstance(a,(int,float)) or not isinstance(dep,(int,float)) or a>dep or stops and stops[-1][3]>a:
+                        invalid=True;break
+                    stops.append([p[0],p[1],a,dep,st.get("n","")])
+                if invalid or len(stops)<2:continue
+                for day in active:
+                    base=bases[day];start=base+first;end=base+last
+                    id="nx-"+hashlib.sha256((str(t.get("id"))+"|"+day.isoformat()).encode()).hexdigest()[:20]
+                    result.append({"id":id,"a":stops[0][:2],"b":stops[-1][:2],"stops":[[a,b,base+c,base+e] for a,b,c,e,_ in stops],"start":start,"end":end,"mode":"bus","operator":"National Express","number":str(t.get("route","")),"from":stops[0][4],"to":stops[-1][4],"day":day.isoformat(),"dep":datetime.datetime.fromtimestamp(start,tz).strftime("%H:%M"),"arr":datetime.datetime.fromtimestamp(end,tz).strftime("%H:%M"),"tz":zone,"arrivalTz":zone,"area":"gb","url":"https://www.nationalexpress.com/","evidence":"dated-schedule","network":"national-express","night":datetime.datetime.fromtimestamp(start,tz).hour>=22 or datetime.datetime.fromtimestamp(start,tz).hour<5})
+            except (TypeError,KeyError,ValueError,IndexError,OverflowError):continue
+    return list({r["id"]:r for r in result}.values())
+
 def build(root,out,now=None):
     now=now or datetime.datetime.now(datetime.timezone.utc)
     get=lambda f:json.loads((root/f).read_text(encoding="utf-8"))
@@ -273,6 +412,14 @@ def build(root,out,now=None):
     stamp=int(now.timestamp())
     result={"version":1,"generated":stamp,"places":places,"dated":dated,"searches":searches}
     write(out/"index.json",result)
+    moving=booking_trip_cache(rows,cal,catalog,now)
+    try:
+        nx=national_express_trip_cache(root.parent/"national-express-data.json",now)
+        moving["rows"].extend(nx)
+        print("BOOKING_NETWORK National Express",len(nx),"dated trips",flush=True)
+    except Exception as e:print("BOOKING_NETWORK National Express unavailable:",e,flush=True)
+    write(out/"moving.json",moving)
+    print("BOOKING_MOVING_SUMMARY",json.dumps({"window_trips":len(moving["rows"]),"active":sum(r["start"]<=stamp<r["end"] for r in moving["rows"]),"areas":len({r["area"] for r in moving["rows"]})}),flush=True)
     print("BOOKING_WORLD_SUMMARY",json.dumps({"places":len(places),"dated":dated,"searches":searches}),flush=True)
     return result
 if __name__=="__main__":build(Path("booking-data"),Path(sys.argv[1]))
