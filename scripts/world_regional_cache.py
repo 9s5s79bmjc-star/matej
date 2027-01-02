@@ -98,9 +98,12 @@ async def main(out):
     async with async_playwright() as pw:
         browser=await pw.chromium.launch(headless=True,args=["--disable-dev-shm-usage"])
         context=await browser.new_context(viewport={"width":1280,"height":920},locale="cs-CZ",timezone_id="Europe/Prague",service_workers="block")
+        bridge=Path('_radar-data-bridge.js').read_text(encoding='utf-8')
         async def route(r):
             if r.request.url==COLLECTOR:
                 await r.fulfill(status=200,content_type="text/html; charset=utf-8",body="<!doctype html><meta charset=utf-8><title>Regional overview collector</title><style>body{margin:0}</style><body></body>")
+            elif urllib.parse.urlsplit(r.request.url).netloc=="9s5s79bmjc-star.github.io" and urllib.parse.urlsplit(r.request.url).path=="/matej/_radar-data-bridge.js":
+                await r.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=bridge)
             elif r.request.resource_type=="image":
                 await r.abort()
             else:await r.continue_()

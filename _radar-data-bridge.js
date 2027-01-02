@@ -79,18 +79,28 @@ function kind(value){
  if(/cable|lanovk/.test(s))return 'other';
  return '';
 }
+function gtfsKind(n){if(n==null||n==='')return '';n=Number(n);if(n===0||n===900||n>=900&&n<1000)return 'tram';if(n===1||n>=400&&n<500)return 'metro';if(n===2||n>=100&&n<200)return 'rail';if(n===3||n===11||n>=200&&n<300||n>=700&&n<800)return 'bus';if(n===4||n===1000||n>=1000&&n<1100)return 'ferry';return ''}
 function classify(m){
  const opt=m.options||{},radius=Number(opt.radius||0);
- const d=m.record||m.current||m.trip||m.vehicle||m.data||m.row||m.v||m.item||null;
- let title='',mode='',delay=null,speed=null,platform='',positionKind='',gps=/^gps(?:Pane)?$/i.test(opt.pane||'');
+ const paneName=String(opt.pane||'');
+ // The booking layer has fixed station pins and distinct moving estimates. Never count the former as vehicles.
+ if(paneName==='publicBookingPins'&&!(m.record&&!Array.isArray(m.record)&&m.record.tz&&m.record.arrivalTz&&!m.record.fixedOnly))return null;
+ const d=m.record||m.current||m.trip||m.vehicle||m.data||m.row||m.v||m.item||m._x||m._trip||null;
+ let title='',mode='',operator='',booking='',delay=null,speed=null,platform='',positionKind='',gps=/^gps(?:Pane)?$/i.test(opt.pane||'');
  if(Array.isArray(d)){if(typeof d[5]==='string'&&typeof d[3]==='number'&&typeof d[4]==='number'){mode=kind(d[5]);title=[plain(d[6]),plain(d[7])].filter(Boolean).join(' · ')}}
  else if(d&&typeof d==='object'){
-  title=[plain(d.label||d.name||d.route||d.line||d.number||d.headsign||d.id),plain(d.destination||d.head||d.toName)].filter(Boolean).join(' · ');
+  title=[plain(d.label||d.name||d.route||d.line||d.rlabel||d.number||d.headsign||d.id),plain(d.destination||d.head||d.toName)].filter(Boolean).join(' · ');
+  operator=plain(d.operator||d.agency||d.carrier);
+  booking=plain(d.booking||d.bookingUrl||d.reservationUrl);
   mode=kind(d.mode||d.kind||d.type||d.cat||d.k||d.vehicleType);
+  if(!mode&&m._x===d)mode=gtfsKind(d.mode);
+  if(m._trip===d&&m._feed&&Array.isArray(d.p)){const route=m._feed.routes?.[d.p[0]];if(route){mode=gtfsKind(route[2]);operator=plain(route[3]);title=[plain(route[0]||route[1]),plain(d.p[1])].filter(Boolean).join(' · ');positionKind='Odhad podle jízdního řádu · nikoli GPS'}}
+  if(d.t&&typeof d.t==='object'&&!Array.isArray(d.t)){mode=mode||kind(d.t.mode);operator=operator||plain(d.t.operator);title=plain(d.t.name||d.t.number||d.t.id)||title;booking=booking||plain(d.t.booking||d.t.bookingUrl);}
+  if(paneName==='publicBookingPins'){mode=kind(d.kind||d.mode);title=[operator,plain(d.number),plain(d.from)+' → '+plain(d.to)].filter(Boolean).join(' · ');booking=plain(d.url);positionKind='Odhad z nabídky / jízdního řádu · nikoli GPS';}
   gps=gps||d.gps===true||d.isGPS===true;
   if(Number.isFinite(d.delay))delay=d.delay;
   if(Number.isFinite(d.speed))speed=d.speed;
-  platform=plain(d.platform||d.track);positionKind=plain(d.positionKind);
+  platform=plain(d.platform||d.track);positionKind=positionKind||plain(d.positionKind)||(m._x===d||m._trip===d||d.t&&!Array.isArray(d.t)?'Odhad podle jízdního řádu · nikoli GPS':'');
  }
  let tip='';try{let v=m.getTooltip()?.getContent();if(typeof v==='string')tip=new DOMParser().parseFromString(v,'text/html').body.textContent?.trim().slice(0,180)||''}catch{}
  const cls=String(opt.className||opt.icon?.options?.className||'');
@@ -114,22 +124,26 @@ function classify(m){
  if(isMarker&&!d&&!mode&&!gps&&!/vehicle|train|bus|tram|metro|ferry|vlak|moving|coach/i.test(cls))return null;
  if(isCircle&&radius<=3&&!d&&!gps&&!mode)return null;
  if(!gps&&!mode&&/stanice|zastávka|station|stop|terminal/i.test(tip)&&!d)return null;
- return {title:title||tip,mode:mode||'other',gps,delay,speed,platform,positionKind,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
+ return {title:title||tip,mode:mode||'other',operator,booking,gps,delay,speed,platform,positionKind,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
 }
 function queueSend(){if(!sendTimer)sendTimer=setTimeout(()=>{sendTimer=null;send()},150)}
 function send(){
  if(!map||!map._loaded)return;
- let rows=[],next=new Map();
+ let rows=[],bookings=[],next=new Map();
  map.eachLayer(m=>{
-  if(rows.length>=6500)return;
+  if(rows.length>=6500&&bookings.length>=1000)return;
   const p=points(m);
   if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lng)||Math.abs(p.lat)>90||Math.abs(p.lng)>180)return;
+  if(m.options?.pane==='publicBookingPins'&&Array.isArray(m.record)&&m.record.length){
+   if(bookings.length>=1000)return;const k='booking:'+String(Lref.stamp(m));next.set(k,m);bookings.push({k,lat:p.lat,lng:p.lng,count:m.record.length});return;
+  }
+  if(rows.length>=6500)return;
   let info;try{info=classify(m)}catch{return}if(!info)return;
   const key=m.worldRadarKey;const k=key!=null?'record:'+String(key):String(Lref.stamp(m));next.set(k,m);rows.push({k,lat:p.lat,lng:p.lng,...info});
  });
  marks=next;
  const status=document.querySelector('#status,#detailstatus,.status,[role=status]')?.textContent?.trim().slice(0,240)||'';
- post('snapshot',{rows,status,seq:++seq,at:Date.now()});
+ post('snapshot',{rows,bookings,status,seq:++seq,at:Date.now()});
 }
 function applyView(){
  if(!map||!map._loaded||!frameView)return;
@@ -138,6 +152,7 @@ function applyView(){
 function detail(m){
  if(!map)return;
  let layer=marks.get(m.k);
+ if(!layer&&String(m.k).startsWith('booking:'))return;
  if(!layer){
   let nearest=Infinity;for(let x of marks.values()){let p=points(x);if(!p)continue;let d=Math.hypot(p.lat-m.lat,p.lng-m.lng);if(d<nearest&&d<.025){nearest=d;layer=x}}
  }
