@@ -26,18 +26,36 @@ D.expectedTotal=D.services.length;D.xmasDec19={added,matched,evidence,rows:rows.
 /* Additional date-specific rail and bus evidence. */
 
 
-/* January rail timetable: distinct from dated booking evidence. */
+/* January railway timetable checked against the LCR Ticket app snapshot of 2 January. */
 (()=>{"use strict";const D=window.INDOCHINA_DATA;if(!D||!D.city)return;
-const src="laJanRail2027",rows=[{"id":"D88","mode":"rail","calls":[["Vientiane",480,480],["Vang Vieng",535,535],["Luang Prabang",586,590],["Muang Xai",644,644],["Boten",675,727],["Mohan",739,791],["Kunming South",1054,1054]],"international":true,"operator":"Laos–China Railway"},{"id":"V160","mode":"rail","calls":[["Vientiane",505,505],["Vang Vieng",589,589],["Luang Prabang",669,675],["Muang Xai",748,748],["Boten",804,804]],"international":false,"operator":"Laos–China Railway"},{"id":"C92","mode":"rail","calls":[["Vientiane",560,560],["Vang Vieng",616,616],["Luang Prabang",698,698]],"international":false,"operator":"Laos–China Railway"},{"id":"D84","mode":"rail","calls":[["Vientiane",685,685],["Vang Vieng",740,740],["Luang Prabang",791,795],["Boten",871,925],["Mohan",937,989],["Kunming South",1244,1244],["Kunming",1268,1268]],"international":true,"operator":"Laos–China Railway"},{"id":"C96","mode":"rail","calls":[["Vientiane",845,845],["Vang Vieng",915,915],["Luang Prabang",1008,1008],["Muang Xai",1073,1073],["Boten",1115,1115]],"international":false,"operator":"Laos–China Railway"},{"id":"C86","mode":"rail","calls":[["Vientiane",915,915],["Vang Vieng",990,990],["Luang Prabang",1046,1046]],"international":false,"operator":"Laos–China Railway"},{"id":"C95","mode":"rail","calls":[["Boten",480,480],["Muang Xai",528,528],["Luang Prabang",575,588],["Vang Vieng",646,646],["Vientiane",707,707]],"international":false,"operator":"Laos–China Railway"},{"id":"C91","mode":"rail","calls":[["Luang Prabang",748,748],["Vang Vieng",818,818],["Vientiane",871,871]],"international":false,"operator":"Laos–China Railway"},{"id":"D87","mode":"rail","calls":[["Kunming South",428,428],["Mohan",691,743],["Boten",755,807],["Muang Xai",844,844],["Luang Prabang",894,898],["Vang Vieng",952,952],["Vientiane",1004,1004]],"international":true,"operator":"Laos–China Railway"},{"id":"V159","mode":"rail","calls":[["Boten",850,850],["Muang Xai",913,913],["Luang Prabang",984,991],["Vang Vieng",1086,1086],["Vientiane",1165,1165]],"international":false,"operator":"Laos–China Railway"},{"id":"D83","mode":"rail","calls":[["Kunming",595,595],["Kunming South",620,620],["Mohan",890,942],["Boten",954,1004],["Muang Xai",1038,1038],["Luang Prabang",1087,1091],["Vang Vieng",1146,1146],["Vientiane",1199,1199]],"international":true,"operator":"Laos–China Railway"},{"id":"C85","mode":"rail","calls":[["Luang Prabang",1115,1115],["Vang Vieng",1175,1175],["Vientiane",1228,1228]],"international":false,"operator":"Laos–China Railway"},{"id":"133","mode":"sleeperRail","calls":[["Bangkok",1285,1285],["Don Muang",1302,1302],["Ayutthaya",1350,1350],["Nong Khai",1915,1955],["Vientiane Khamsavath",1985,1985]],"international":true,"operator":"State Railway of Thailand"},{"id":"134","mode":"sleeperRail","calls":[["Vientiane Khamsavath",1105,1105],["Nong Khai",1135,1215],["Ayutthaya",1813,1813],["Don Muang",1863,1863],["Bangkok",1880,1880]],"international":true,"operator":"State Railway of Thailand"},{"id":"147","mode":"rail","calls":[["Nong Khai",1045,1045],["Vientiane Khamsavath",1075,1075]],"international":true,"operator":"State Railway of Thailand"},{"id":"148","mode":"rail","calls":[["Vientiane Khamsavath",575,575],["Nong Khai",605,605]],"international":true,"operator":"State Railway of Thailand"}];
-D.sourceCatalog[src]=["Seat61 – jízdní řád Laos–China Railway 2027 / Thailand connections","https://www.seat61.com/Laos.htm"];
-
+const rows=[{"id":"D888","mode":"rail","calls":[["Vientiane",480,480],["Vang Vieng",532,535],["Luang Prabang",586,590],["Muang Xai",641,644],["Boten",675,727],["Mohan",739,791],["Xishuangbanna",850,856],["Pu’er",896,900],["Yuxi",1012,1015],["Kunming South",1054,1054]],"international":true,"operator":"Laos–China Railway"},{"id":"V160","mode":"rail","calls":[["Vientiane",505,505],["Phonhong",544,548],["Vang Vieng",584,589],["Kasi",616,624],["Luang Prabang",669,675],["Muang Nga",712,715],["Muang Xai",743,748],["Namor",774,777],["Nateuy",790,793],["Boten",804,804]],"international":false,"operator":"Laos–China Railway"},{"id":"C92","mode":"rail","calls":[["Vientiane",560,560],["Vang Vieng",612,616],["Luang Prabang",698,698]],"international":false,"operator":"Laos–China Railway"},{"id":"D884","mode":"rail","calls":[["Vientiane",685,685],["Vang Vieng",737,740],["Luang Prabang",791,795],["Boten",871,925],["Mohan",937,989],["Xishuangbanna",1048,1054],["Pu’er",1095,1099],["Kunming South",1244,1248],["Kunming",1268,1268]],"international":true,"operator":"Laos–China Railway"},{"id":"C96","mode":"rail","calls":[["Vientiane",845,845],["Vang Vieng",908,915],["Luang Prabang",1008,1012],["Muang Xai",1070,1073],["Nateuy",1100,1105],["Boten",1115,1115]],"international":false,"operator":"Laos–China Railway"},{"id":"C86","mode":"rail","calls":[["Vientiane",915,915],["Phonhong",944,947],["Vang Vieng",986,990],["Luang Prabang",1046,1046]],"international":false,"operator":"Laos–China Railway"},{"id":"C95","mode":"rail","calls":[["Boten",480,480],["Nateuy",489,494],["Muang Xai",521,528],["Luang Prabang",575,588],["Vang Vieng",642,646],["Vientiane",707,707]],"international":false,"operator":"Laos–China Railway"},{"id":"C91","mode":"rail","calls":[["Luang Prabang",748,748],["Vang Vieng",814,818],["Vientiane",871,871]],"international":false,"operator":"Laos–China Railway"},{"id":"D887","mode":"rail","calls":[["Kunming South",428,428],["Yuxi",465,469],["Pu’er",578,582],["Xishuangbanna",624,630],["Mohan",691,743],["Boten",755,807],["Muang Xai",838,844],["Luang Prabang",894,898],["Vang Vieng",949,952],["Vientiane",1004,1004]],"international":true,"operator":"Laos–China Railway"},{"id":"V159","mode":"rail","calls":[["Boten",850,850],["Nateuy",861,866],["Namor",879,882],["Muang Xai",908,913],["Muang Nga",942,948],["Luang Prabang",984,991],["Kasi",1049,1053],["Vang Vieng",1080,1086],["Phonhong",1122,1126],["Vientiane",1165,1165]],"international":false,"operator":"Laos–China Railway"},{"id":"D883","mode":"rail","calls":[["Kunming",595,595],["Kunming South",614,620],["Pu’er",762,766],["Xishuangbanna",810,816],["Mohan",890,942],["Boten",954,1004],["Muang Xai",1035,1038],["Luang Prabang",1087,1091],["Vang Vieng",1142,1146],["Vientiane",1199,1199]],"international":true,"operator":"Laos–China Railway"},{"id":"C85","mode":"rail","calls":[["Luang Prabang",1115,1115],["Vang Vieng",1171,1175],["Vientiane",1228,1228]],"international":false,"operator":"Laos–China Railway"},{"id":"133","mode":"sleeperRail","calls":[["Bangkok",1285,1285],["Don Muang",1302,1302],["Ayutthaya",1350,1350],["Nong Khai",1915,1955],["Vientiane Khamsavath",1985,1985]],"international":true,"operator":"State Railway of Thailand"},{"id":"134","mode":"sleeperRail","calls":[["Vientiane Khamsavath",1105,1105],["Nong Khai",1135,1215],["Ayutthaya",1813,1813],["Don Muang",1863,1863],["Bangkok",1880,1880]],"international":true,"operator":"State Railway of Thailand"},{"id":"147","mode":"rail","calls":[["Nong Khai",1045,1045],["Vientiane Khamsavath",1075,1075]],"international":true,"operator":"State Railway of Thailand"},{"id":"148","mode":"rail","calls":[["Vientiane Khamsavath",575,575],["Nong Khai",605,605]],"international":true,"operator":"State Railway of Thailand"}];
+const src="laJanRail2027",thai="laJanThaiRail2027";
+D.sourceCatalog[src]=["Laos Bus Tickets – přehled LCR Ticket, kontrola 2.1.2027, 2.–8.1.","https://laosbustickets.com/train-tickets-laos/"];
+D.sourceCatalog.thaiJanRail=[ "Seat61 – jízdní řád Thailand connections 2027","https://www.seat61.com/Laos.htm"];
+D.sourceCatalog[thai]=D.sourceCatalog.thaiJanRail;
+const forward="https://www.baolau.com/en/s/vientiane/luang-prabang/train/";
+const reverse="https://www.baolau.com/en/s/luang-prabang/vientiane/train/";
+D.sourceCatalog.laJanRailForward=["Rezervační partner LCR – Vientiane → Luang Prabang",forward];
+D.sourceCatalog.laJanRailReverse=["Rezervační partner LCR – Luang Prabang → Vientiane",reverse];
 let made=0;for(const row of rows){if(!row.calls.every(c=>D.city[c[0]]))continue;
-const same=D.services.filter(x=>x.id===row.id||String(x.id).split("/")[0]===row.id).filter(x=>x.mode==="rail"||x.mode==="sleeperRail");
-const model={...row,src,quality:"timetable",from:"2027-01-01",to:"2027-01-31",offers:[],notes:["Pravidelný jízdní řád jako lednový výhled, nikoli potvrzení provozu v konkrétní den nebo dostupnosti místa. Pohyb je odhad, ne GPS.","Časy na přechodných zastávkách jsou plánované, některé mezilehlé zastávky zdroj neuvádí."],extraSources:[],approxCity:false,approxArrival:false,january2027:true};
-if(row.id==="C96")model.notes.push("Čas Luang Prabang podle datovaného výpisu Baolau (16:48); jiné publikované časy jsou rozporné.");
-for(const x of same){if(x.from<"2027-01-01"&&x.to>="2027-01-01")x.to="2026-12-31";}
-if(!same.some(x=>x.from>="2027-01-01"&&x.from<="2027-01-31")){D.services.push(model);made++;}}
+const thaiRail=/^\d+$/.test(row.id),limited=/^V1(?:59|60)$/.test(row.id);
+const source=thaiRail?thai:src;
+const common={...row,src:source,quality:"timetable",offers:[],notes:["Pohyb je odhad podle zveřejněného jízdního řádu, nikoli GPS. Dostupnost místa není potvrzena.",...(row.international&&!thaiRail?["Časy v Číně jsou převedeny na UTC+7, tedy o hodinu méně než místní čínský čas."]:[])],extraSources:thaiRail?[]:[row.calls[0][0]==="Vientiane"?"laJanRailForward":"laJanRailReverse"],approxCity:false,approxArrival:false,january2027:true};
+if(thaiRail){if(!D.services.some(x=>x.id===row.id&&x.from>="2027-01-01"&&x.to<="2027-01-31")){D.services.push({...common,from:"2027-01-01",to:"2027-01-31",notes:[...common.notes,"Pravidelný jízdní řád, datum ověřte u dopravce."]});made++;}continue;}
+const verified={...common,from:"2027-01-01",to:limited?"2027-01-05":"2027-01-08",notes:[...common.notes,limited?"V159/V160 byly v přehledu LCR Ticket ověřeny pro 1.–5.1.; 6.–8.1. nebyly na prodej, další dny proto nejsou automaticky modelovány.":"Přehled LCR Ticket: pravidelný denní provoz ověřen 1.–8.1.2027."]};
+if(!D.services.some(x=>x.id===row.id&&x.from===verified.from&&x.to===verified.to)){D.services.push(verified);made++;}
+if(!limited&&!D.services.some(x=>x.id===row.id&&x.from==="2027-01-09"&&x.to==="2027-01-31")){D.services.push({...common,from:"2027-01-09",to:"2027-01-31",offers:[],extraSources:[...common.extraSources],notes:[...common.notes,"Pravidelný zveřejněný denní jízdní řád – lednový výhled mimo ověřené období 1.–8.1.; konkrétní den nepotvrzen."]});made++;}}
 D.expectedTotal=D.services.length;D.januaryRailModels=made;if(made&&D.coverage&&D.coverage.to<"2027-01-31")D.coverage.to="2027-01-31";
+})();
+
+/* Chitpasong's published direct schedule. No connecting itineraries as extra vehicles. */
+(()=>{"use strict";const D=window.INDOCHINA_DATA;if(!D||!D.city)return;
+const rows=[["Vientiane","Pakse",1200,1800,"sleeperBus","vientiane-pakse",450000],["Pakse","Vientiane",1200,1800,"sleeperBus","pakse-vientiane",450000],["Vientiane","Savannakhet",1200,1800,"sleeperBus","vientiane-savannakhet",320000],["Vientiane","Attapeu",1200,1800,"nightBus","vientiane-attapeu",550000],["Vientiane","Sepon",1140,1800,"nightBus","vientiane-sepon",460000],["Vientiane","Thakhek",780,1140,"bus","vientiane-thakhek",250000]];
+for(const [a,b,dep,arr,mode,slug,fare] of rows){if(!D.city[a]||!D.city[b])continue;
+const src="cps2027-"+slug;D.sourceCatalog[src]=["Chitpasong CPS – zveřejněný denní jízdní řád","https://buscps.com/en/routes/"+slug];
+const model={id:"CPS "+a+"–"+b+" "+String(Math.floor(dep/60)).padStart(2,"0")+":"+String(dep%60).padStart(2,"0"),operator:"Chitpasong Bus",mode,calls:[[a,dep,dep],[b,arr,arr]],src,quality:"timetable",from:"2027-01-02",to:"2027-01-31",offers:[],notes:["Dopravce zveřejňuje denní přímý spoj; konkrétní provoz a dostupnost ověřte. Lednový technický horizont. Příjezd přibližný.","Poloha odhadovaná mezi městy, nikoli GPS; souřadnice zastávek nejsou pro tento model přesné."],extraSources:[],approxArrival:true,approxCity:true,international:false,cps2027:true,price:fare.toLocaleString("cs-CZ")+" LAK"};
+D.services.push(model);}
+D.expectedTotal=D.services.length;
 })();
 
 (function applyDatedIndochina(rows){
@@ -46,6 +64,8 @@ const D=window.INDOCHINA_DATA;if(!D||!Array.isArray(D.services)||!D.city)return;
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[^a-z0-9]/g,"");
 const rail=x=>/rail/i.test(x.mode);
 const alias={"ppshv":"ppesih","shvpp":"sihppe","pppoi":"ppebat","poipp":"batppe"};
+const lcrRenamed={D88:"D888",D84:"D884",D85:"D884",D885:"D884",D87:"D887",D83:"D883",D86:"D883",D886:"D883"};
+const normOp=s=>["chitpasongbus","chitpasong","chitprasong","chitprasongbus","chitpasongcps"].includes(norm(s))?"chitpasong":norm(s);
 const cityIndex=new Map(Object.keys(D.city).map(k=>[norm(k),k]));
 const pick=a=>D.city[a]?a:cityIndex.get(norm(a));
 const eligible=(x,d)=>!x.suspended&&x.from<=d&&d<=x.to&&!x.skipDates?.includes(d);
@@ -58,18 +78,21 @@ const segments=(x,r)=>{
 };
 const codeMatch=(x,r)=>{let a=norm(x.id),b=norm(r.code);return b&&(a===b||a===alias[b]||String(x.id).split(/\s/)[0]===r.code);};
 const groups=new Map();
-for(const r of rows){
+for(const raw of rows){
+ const r=raw.date>="2027-01-01"&&lcrRenamed[raw.code]?{...raw,code:lcrRenamed[raw.code]}:raw;
+ // A train on which sale has not opened is not an extra dated V-train movement.
+ if(r.date>"2027-01-05"&&/^V1(?:59|60)$/.test(r.code)&&r.status==="not-open")continue;
  if(!/^20\d\d-\d\d-\d\d$/.test(r.date)||!Number.isInteger(r.dep)||!Number.isInteger(r.arr)||r.dep<0||r.dep>=1440||r.arr<=r.dep||r.arr-r.dep>4320||!pick(r.a)||!pick(r.b))continue;
- const key=[r.date,norm(r.a),norm(r.b),rail(r)?norm(r.code):norm(r.op),r.dep,rail(r)?"rail":r.mode,r.arr].join("|");
+ const key=[r.date,norm(r.a),norm(r.b),rail(r)?norm(r.code):normOp(r.op),r.dep,rail(r)?"rail":r.mode,r.arr].join("|");
  if(!groups.has(key))groups.set(key,[]);groups.get(key).push(r);
 }
 let added=0,matched=0,evidence=0,maxDate=D.coverage?.to||"";
-const byCode=new Map(),byBus=new Map();for(const x of D.services){if(rail(x)){const key=norm(x.id);if(!byCode.has(key))byCode.set(key,[]);byCode.get(key).push(x);}else{const k=norm(x.operator);if(!byBus.has(k))byBus.set(k,[]);byBus.get(k).push(x);}}
+const byCode=new Map(),byBus=new Map();for(const x of D.services){if(rail(x)){const key=norm(x.id);if(!byCode.has(key))byCode.set(key,[]);byCode.get(key).push(x);}else{const k=normOp(x.operator);if(!byBus.has(k))byBus.set(k,[]);byBus.get(k).push(x);}}
 for(const [key,rs] of groups){
  const r=rs[0],isRail=rail(r),date=r.date,src="dated-2027-"+r.date+"-"+norm(r.a)+"-"+norm(r.b);
  const label="Baolau – veřejný datovaný výpis "+date+" (ověřený čas, nikoli rezervace cestujícího)";
  D.sourceCatalog[src]=[label,r.url];
- const candidates=(isRail?[...(byCode.get(norm(r.code))||[]),...(byCode.get(alias[norm(r.code)])||[])]:byBus.get(norm(r.op))||[]).filter(x=>eligible(x,date)&&(!isRail||codeMatch(x,r))).map(x=>({x,s:segments(x,r)})).filter(t=>t.s&&t.s.delta===0&&t.s.arrival<=5).sort((a,b)=>a.s.arrival-b.s.arrival);
+ const candidates=(isRail?[...(byCode.get(norm(r.code))||[]),...(byCode.get(alias[norm(r.code)])||[])]:byBus.get(normOp(r.op))||[]).filter(x=>eligible(x,date)&&(!isRail||codeMatch(x,r))).map(x=>({x,s:segments(x,r)})).filter(t=>t.s&&t.s.delta===0&&(t.s.arrival<=5||!isRail&&t.x.cps2027&&t.s.arrival<=60)).sort((a,b)=>a.s.arrival-b.s.arrival);
  let result=candidates[0],x=result?.x;
  if(!x&&isRail){
   const model=[...(byCode.get(norm(r.code))||[]),...(byCode.get(alias[norm(r.code)])||[])].filter(x=>x.january2027&&eligible(x,date)).map(x=>({x,s:segments(x,r)})).find(t=>t.s&&t.s.delta<=30);
