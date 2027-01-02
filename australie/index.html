@@ -1,6 +1,6 @@
 <!doctype html><html lang="cs"><head><script src="/matej/_radar-data-bridge.js"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>🇦🇺 Austrálie – dopravní radar</title><meta name="radar-version" content="2027-01-01-smooth-v4">
+<title>🇦🇺 Austrálie – dopravní radar</title><meta name="radar-version" content="2027-01-02-xpt-trackwork-v5">
 <link rel="stylesheet" href="/matej/vendor/leaflet-1.9.4/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 *{box-sizing:border-box}html,body,#map{height:100%;height:100dvh;width:100%;margin:0}body{font:14px system-ui,-apple-system,sans-serif;color:#142336;background:#b8d7e3}#map{position:fixed;inset:0}.floating{position:fixed;z-index:1000;left:12px;right:12px;background:rgba(255,255,255,.97);border:1px solid #e1e9ed;border-radius:14px;box-shadow:0 2px 8px #183e5020;padding:12px 14px}header{top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;gap:8px}header strong{font-size:20px;white-space:nowrap}#status{font-size:12px;color:#516477;text-align:right}#notice{top:calc(max(12px,env(safe-area-inset-top)) + 58px);background:#fff8df;border-color:#e9d8a1;font-size:12px;padding:9px 12px;line-height:1.35}footer{bottom:calc(22px + env(safe-area-inset-bottom));display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;font-size:12px;padding:10px 12px}i.dot{width:12px;height:12px;border:3px solid;border-radius:50%;display:inline-block;vertical-align:-2px;margin-right:3px;background:#fff}.caption{font-size:11px;color:#667686}.leaflet-popup-content{max-height:min(65vh,460px);overflow:auto;margin:15px 16px;min-width:190px;color:#25364a}.leaflet-popup-content strong{font-size:15px}.table .clock{white-space:nowrap;font-variant-numeric:tabular-nums}.table .date{display:block;color:#617283;font-size:10px;font-weight:400}.table td:nth-child(2),.table td:nth-child(3){width:25%;text-align:right}.table th:nth-child(2),.table th:nth-child(3){text-align:right}.table td:first-child{overflow-wrap:anywhere}.trip-progress{margin-top:8px;padding:7px 8px;border-radius:7px;background:#eef4fa;font-size:12px}.table-note{font-size:10px;color:#617283}.popup-inner{padding-bottom:4px}@media(max-width:500px){.leaflet-popup-content{max-height:min(53dvh,420px);margin:13px 12px;min-width:0}.table{font-size:11px}.table td,.table th{padding:4px 3px}footer{gap:4px 9px;padding:7px 10px}#notice{font-size:11px;padding:6px 10px}}.leaflet-popup-content a{color:#1767bd}.details{margin-top:7px;font-size:12px;color:#597080}.table{width:100%;border-collapse:collapse;font-size:12px;margin:9px 0}.table th,.table td{padding:5px 4px;border-bottom:1px solid #e9edf0;text-align:left}.table th{color:#5d7186;font-weight:600}.table td:first-child{max-width:170px}.table .next{font-weight:bold;background:#eaf3ff}.legend-link{color:#5e7386;text-decoration:underline;cursor:pointer}#sources{display:none;position:fixed;z-index:1200;left:12px;right:12px;top:80px;bottom:80px;border-radius:14px;background:white;box-shadow:0 10px 30px #132f4d45;padding:20px;overflow:auto;line-height:1.5}#sources h2{margin:0 0 8px}#sources .close{float:right;border:0;background:#eef3f8;border-radius:8px;padding:8px 13px;font-size:15px}.leaflet-control-attribution{font-size:10px!important}@media(min-width:700px){header,#notice,footer{max-width:620px}#sources{max-width:550px;bottom:auto;max-height:80vh}}
@@ -302,21 +302,50 @@ function tourModels(now){
  }
  return out;
 }
+// Published NSW TrainLink North Coast trackwork takes priority over stale nominal GTFS rail rows.
+const nswNorthTrackworkPDF='https://transportnsw.info/document/9203/Regional-Trackwork-Poster-January-2027.pdf';
+function nswXptNumber(t){return String(t.line||'').trim().match(/^(?:XPT\s*)?(?:ST|NT)?\s*(31|32|33|34|35|36|621|622|623|624)$/i)?.[1]}
+function nswRailXpt(t){return ['sleeper','rail','nighttrain'].includes(t.mode)&&(/^nsw/.test(t.region||'')||/^NSW TrainLink$/i.test(t.operator||''))&&nswXptNumber(t)}
+function nswServiceDay(t){if(/^\d{4}-\d{2}-\d{2}$/.test(t.serviceDate||''))return t.serviceDate;const s=t.stops?.[0],ms=s?.dep??s?.arr;return Number.isFinite(ms)&&s?.tz?localDate(ms,s.tz):''}
+function nswXptTrackwork(t){
+ const no=nswRailXpt(t);if(!no)return null;const d=nswServiceDay(t);
+ if(!/^2027-01-\d{2}$/.test(d))return null;
+ const n=Number(d.slice(-2));
+ if(n>=29&&n<=31&&['31','33','34'].includes(no)||n>=30&&n<=31&&['32','35','36'].includes(no))return {no,d,action:'cancel'};
+ if(no==='31'&&(n===3||n===4||n>=9&&n<=25))return {no,d,action:'end',url:n<=4?'https://transportnsw.info/alerts/details/ems-82471':'https://transportnsw.info/alerts/details/ems-83708',note:'Výluka: vlak končí v Casino; dál do Brisbane jede náhradní autobus. Časy autobusu nejsou potvrzené, proto jeho polohu neodhadujeme. Časy železničního úseku se mohou změnit.'};
+ if(no==='32'&&n>=10&&n<=26)return {no,d,action:'start',url:nswNorthTrackworkPDF,note:'Výluka: z Brisbane do Casino náhradní autobus; vlak odjíždí až z Casino. Časy autobusu nejsou potvrzené. Časy železničního úseku se mohou změnit.'};
+ return null;
+}
+function applyNswXptTrackwork(t,p=nswXptTrackwork(t)){
+ if(!p)return t;
+ if(p.action==='cancel')return null;
+ const i=t.stops.findIndex(s=>/^Casino(?:\s|,|$)/i.test(s.name));
+ if(i<0)return null;
+ const stops=(p.action==='end'?t.stops.slice(0,i+1):t.stops.slice(i)).map(s=>({...s}));
+ if(stops.length<2)return null;
+ if(p.action==='end'){const s=stops.at(-1);s.arr=s.arr??s.dep;s.dep=null;}
+ else {const s=stops[0];s.dep=s.dep??s.arr;s.arr=null;}
+ return {...t,serviceDate:p.d,head:stops.at(-1).name,stops,_points:null,trackwork:p.url,note:[t.trackwork?null:t.note,p.note].filter(Boolean).join(' '),booking:'https://transportnsw.info/regional-travel/booking-information/ways-to-book-your-ticket'};
+}
+
 let mergedCache=null;
 function merged(){
  const now=Date.now();if(mergedCache&&mergedCache.samples===samples&&mergedCache.length===samples.length&&mergedCache.manual===manualRuns&&mergedCache.live===live&&mergedCache.manifest===manifest&&mergedCache.feeds===loadedFeeds.size&&now-mergedCache.at<30000)return mergedCache.result;
  const unique=new Map();
  const primaryId='nsw-tr-3431f95d3c',nswPrimary=manifest?.sources?.find(s=>s.id===primaryId);
  const nswReady=t=>loadedFeeds.has(primaryId)&&Number(nswPrimary?.source_calendar?.daily_trip_templates?.[t.serviceDate])>0;
- const xptNumber=t=>String(t.line).match(/^(?:XPT\s*)?(?:ST|NT)?\s*(31|32|33|34|35|36|621|622|623|624)$/i)?.[1];
- for(const t of samples){
-  if(t.region!==primaryId&&/^nsw/.test(t.region)&&['sleeper','rail','nighttrain'].includes(t.mode)&&xptNumber(t)&&nswReady(t))continue;
-  const key=t.tripId?family(t.region)+'|'+t.tripId+'|'+(t.stops[0]?.dep??t.stops[0]?.arr):t.id;const old=unique.get(key);if(!old||t.stops.length>old.stops.length)unique.set(key,t);
+ const xptNumber=nswXptNumber;
+ for(const original of samples){
+  const policy=nswXptTrackwork(original),t=applyNswXptTrackwork(original,policy);if(!t)continue;
+  if(!policy&&t.region!==primaryId&&/^nsw/.test(t.region)&&['sleeper','rail','nighttrain'].includes(t.mode)&&xptNumber(t)&&nswReady(t))continue;
+  const key=policy?'nsw-trackwork|'+policy.no+'|'+policy.d:t.tripId?family(t.region)+'|'+t.tripId+'|'+(t.stops[0]?.dep??t.stops[0]?.arr):t.id;
+  const old=unique.get(key);if(!old||(policy?(t.region===primaryId&&old.region!==primaryId||t.region===old.region&&t.stops.length>old.stops.length):t.stops.length>old.stops.length))unique.set(key,t);
  }
  const regional=[...unique.values()];
  const codes=new Set(regional.filter(t=>/^nsw/.test(t.region)&&['sleeper','rail','nighttrain'].includes(t.mode)).map(t=>xptNumber(t)+'|'+t.serviceDate).filter(x=>!x.startsWith('undefined|')));
  const hasOverland=regional.some(t=>t.mode==='rail'&&/\boverland\b/i.test(t.line+' '+t.operator)&&pos(t,now));
- const list=[...regional,...manualRuns.filter(t=>!(t.operator==='NSW TrainLink'&&(nswReady(t)||codes.has(xptNumber(t)+'|'+t.serviceDate)))&&!(t.line==='The Overland'&&hasOverland))];
+ const correctedManual=manualRuns.map(t=>{const policy=nswXptTrackwork(t);if(policy&&codes.has(policy.no+'|'+policy.d))return null;return applyNswXptTrackwork(t,policy)}).filter(Boolean);
+ const list=[...regional,...correctedManual.filter(t=>!(t.operator==='NSW TrainLink'&&!nswXptTrackwork(t)&&(nswReady(t)||codes.has(xptNumber(t)+'|'+t.serviceDate)))&&!(t.line==='The Overland'&&hasOverland))];
  let sched=new Map();for(const t of regional)if(t.tripId)sched.set(tripKey(t),t);
  const gpsKeys=new Set(),g=live.filter(t=>t.timestamp>now-8*60000).map(t=>{const match=sched.get(tripKey(t));if(match&&t.tripId){gpsKeys.add(tripKey(t));return {...match,...t,stops:match.stops,line:match.line,head:match.head,mode:((['rail','bus','other'].includes(t.mode)&&['sleeper','railbed','nighttrain','nightbus'].includes(match.mode))||t.mode==='other')?match.mode:t.mode}}return t});
  const result=[...list.filter(t=>!t.tripId||!gpsKeys.has(tripKey(t))),...g];mergedCache={samples,length:samples.length,manual:manualRuns,live,manifest,feeds:loadedFeeds.size,at:now,result};return result;
