@@ -55,7 +55,7 @@
 if(typeof window==='undefined'||window===parent||!window.name.startsWith('matej-world:'))return;
 try{if(parent.location.origin!==location.origin)return}catch{return}
 const id=window.name.slice('matej-world:'.length),tag='matej-world-v1';
-let Lref,map,frameView,nativeView,marks=new Map(),seq=0,detailSeq=0;
+let Lref,map,frameView,nativeView,marks=new Map(),seq=0,detailSeq=0,sendTimer=null;
 const plain=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,200):'';
 const post=(type,v={})=>parent.postMessage({tag,id,type,...v},location.origin);
 const points=(m)=>{try{return m.getLatLng()}catch{return null}};
@@ -64,7 +64,7 @@ function captureLeaflet(L){
  Lref=L;
  // Hidden source maps never need background tiles. The transport data still loads.
  if(L.TileLayer)L.TileLayer.prototype.getTileUrl=function(){return 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='};
- L.Map.addInitHook(function(){const m=this;if(map)return;map=m;m.whenReady(()=>{nativeView={center:m.getCenter(),zoom:m.getZoom()};post('ready');setTimeout(applyView,900);setTimeout(send,1400)})});
+ L.Map.addInitHook(function(){const m=this;if(map)return;map=m;m.on('layeradd layerremove',queueSend);m.whenReady(()=>{nativeView={center:m.getCenter(),zoom:m.getZoom()};post('ready');setTimeout(applyView,100);queueSend()})});
 }
 if(window.L?.Map)captureLeaflet(window.L);
 else {let value=window.L;try{Object.defineProperty(window,'L',{configurable:true,get(){return value},set(v){value=v;captureLeaflet(v)}})}catch{}}
@@ -74,7 +74,7 @@ function kind(value){
  if(/train|vlak|rail|železnic|^ice$|^ic$|^ec$/.test(s))return 'rail';
  if(/tram|streetcar/.test(s))return 'tram';
  if(/metro|subway|underground/.test(s))return 'metro';
- if(/ferry|ship|boat|trajekt|loď|lodě/.test(s))return 'ferry';
+ if(/ferry|ship|boat|trajekt|loď|lodě|^lod$/.test(s))return 'ferry';
  if(/bus|coach|autobus|trolej|trolley/.test(s))return 'bus';
  if(/cable|lanovk/.test(s))return 'other';
  return '';
@@ -116,6 +116,7 @@ function classify(m){
  if(!gps&&!mode&&/stanice|zastávka|station|stop|terminal/i.test(tip)&&!d)return null;
  return {title:title||tip,mode:mode||'other',gps,delay,speed,platform,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
 }
+function queueSend(){if(!sendTimer)sendTimer=setTimeout(()=>{sendTimer=null;send()},150)}
 function send(){
  if(!map||!map._loaded)return;
  let rows=[],next=new Map();
@@ -124,7 +125,7 @@ function send(){
   const p=points(m);
   if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lng)||Math.abs(p.lat)>90||Math.abs(p.lng)>180)return;
   let info;try{info=classify(m)}catch{return}if(!info)return;
-  const k=String(Lref.stamp(m));next.set(k,m);rows.push({k,lat:p.lat,lng:p.lng,...info});
+  const key=m.worldRadarKey;const k=key!=null?'record:'+String(key):String(Lref.stamp(m));next.set(k,m);rows.push({k,lat:p.lat,lng:p.lng,...info});
  });
  marks=next;
  const status=document.querySelector('#status,#detailstatus,.status,[role=status]')?.textContent?.trim().slice(0,240)||'';
@@ -132,7 +133,7 @@ function send(){
 }
 function applyView(){
  if(!map||!map._loaded||!frameView)return;
- try{map.invalidateSize({pan:false});if(frameView.zoom>=5)map.setView(frameView.center,Math.min(15,Math.max(5,frameView.zoom)),{animate:false});else if(nativeView)map.setView(nativeView.center,nativeView.zoom,{animate:false});send()}catch{}
+ try{map.invalidateSize({pan:false});if(frameView.zoom>=5)map.setView(frameView.center,Math.min(15,Math.max(5,frameView.zoom)),{animate:false});else if(nativeView)map.setView(nativeView.center,nativeView.zoom,{animate:false});queueSend()}catch{}
 }
 function detail(m){
  if(!map)return;
@@ -156,7 +157,7 @@ window.addEventListener('message',e=>{
  if(e.source!==parent||e.origin!==location.origin||e.data?.tag!==tag||e.data.id!==id)return;
  if(e.data.type==='view'){frameView=e.data;applyView()}else if(e.data.type==='detailRequest')detail(e.data);
 });
-setInterval(send,1800);
+setInterval(queueSend,1800);
 setTimeout(()=>{if(!map&&window.L?.Map)captureLeaflet(window.L);if(!map)post('waiting',{status:'Čekám na kompatibilní mapu zdroje'})},12000);
 })();
 
