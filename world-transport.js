@@ -10,6 +10,54 @@ const map=L.map('map',{preferCanvas:true,zoomControl:false,zoomSnap:.25,zoomDelt
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,noWrap:true,attribution:'© OpenStreetMap contributors'}).addTo(map);
 map.fitBounds([[-58,-170],[74,175]],{padding:[6,6]});
 const plotted=L.layerGroup().addTo(map),bookingLayer=L.layerGroup().addTo(map),bookingDrawn=new Map(),canvas=L.canvas({padding:.15,tolerance:7});
+map.createPane('worldReservations');map.getPane('worldReservations').style.zIndex=450;
+const bookingRenderer=L.svg({pane:'worldReservations'});
+const bookingCacheRoot='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/world-booking-cache-v1/';
+let bookingIndex=null,bookingIndexBusy=false,bookingIndexStatus='načítám';
+const bookingDetails=new Map();
+async function loadBookingIndex(){
+ if(bookingIndexBusy)return;bookingIndexBusy=true;
+ try{const r=await fetch(bookingCacheRoot+'index.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(d.version!==1||!Array.isArray(d.places)||!Number.isFinite(d.generated))throw Error('Formát');
+  if(bookingIndex?.generated!==d.generated)bookingDetails.clear();
+  bookingIndex=d;bookingIndexStatus='načteny';
+ }catch{bookingIndexStatus='čeká na zdroj'}finally{bookingIndexBusy=false;scheduleDraw()}
+}
+async function bookingDetail(key){
+ if(!/^[0123456789bcdefghjkmnpqrstuvwxyz]{4,5}$/.test(key))throw Error('Místo');
+ if(bookingDetails.has(key))return bookingDetails.get(key);
+ const promise=fetch(bookingCacheRoot+'places/'+key+'.json',{cache:'no-cache',signal:AbortSignal.timeout(12000)}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(d.version!==1||d.id!==key||!Array.isArray(d.rows))throw Error('Formát');return d.rows});
+ bookingDetails.set(key,promise);try{return await promise}catch(e){bookingDetails.delete(key);throw e}
+}
+function bookingLocalDay(zone){try{return new Intl.DateTimeFormat('sv-SE',{timeZone:zone||'UTC',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch{return new Date().toISOString().slice(0,10)}}
+function bookingDates(r){return (r.dates||[]).filter(d=>typeof d==='string'&&d>=bookingLocalDay(r.tz))}
+function dateCz(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)?d.slice(8)+'. '+d.slice(5,7)+'. '+d.slice(0,4):d}
+function sourceHost(url){try{return new URL(url).hostname.replace(/^www\./,'')}catch{return 'prodejce'}}
+function bookingCard(r){
+ const dates=bookingDates(r),url=safeURL(r.url);if(!url||(!r.search&&!dates.length))return '';
+ const dest=[r.origin,r.destination].filter(Boolean).join(' → ')||r.label||'Vyhledat spoj';
+ const type=r.kind==='train'||r.kind==='rail'?'Vlak':r.kind==='ferry'?'Loď':r.kind==='bus'?'Autobus':'Spoj';
+ const caption=[type,r.operator,r.number].filter(Boolean).join(' · ');
+ const times=[r.dep,r.arr].filter(Boolean).join(' → ')+(r.arrivalDay?' (+'+r.arrivalDay+' d.)':'');
+ const note=r.search?'Trasa k vyhledání · žádný konkrétní odjezd nepotvrzen.':r.evidence==='published-recurring'?'Zveřejněný pravidelný rozpis · datum a dostupnost ověřte.':'Datovaný odjezd ze zdroje · místo není potvrzené.';
+ const dateList=dates.slice(0,5).map(dateCz).join(', ');
+ const more=dates.length>5?'<details><summary>Dalších '+(dates.length-5)+' termínů</summary>'+esc(dates.slice(5).map(dateCz).join(', '))+'</details>':'';
+ let price='';if(typeof r.price==='number'&&Number.isFinite(r.price)&&typeof r.currency==='string')price='<div>Uvedená cena: '+esc(r.price)+' '+esc(r.currency)+'</div>';
+ return '<div class="booking-card"><strong>'+esc(dest)+'</strong><div class="muted">'+esc(caption)+(r.nightService?' · noční spoj':'')+'</div>'+(times?'<div class="booking-times">'+esc(times)+' · místní čas</div>':'')+(dateList?'<div>'+esc(dateList)+'</div>':'')+more+price+'<div class="muted">'+esc(note)+'</div><a class="reservation-link" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+(r.search?'Vyhledat odjezdy':'Ověřit jízdenku a rezervaci')+' · '+esc(sourceHost(url))+'</a></div>';
+}
+async function openBookingPlace(r){
+ const req=++serial;
+ L.popup({maxWidth:350,maxHeight:410,autoPan:true}).setLatLng([r.lat,r.lng]).setContent('<div class="trip-title">Odjezdy a rezervace</div><div class="mode-note">Pevné místo odjezdu · nikoli vozidlo. Volná místa a ceny potvrzuje prodejce.</div><div id="booking-details-'+req+'" class="remote muted">Načítám odjezdy…</div>').openOn(map);
+ try{
+  const records=(await Promise.all(r.keys.map(bookingDetail))).flat();
+  const valid=records.filter(x=>x.search||bookingDates(x).length).sort((a,b)=>Number(!!a.search)-Number(!!b.search)||(bookingDates(a)[0]||'').localeCompare(bookingDates(b)[0]||'')||txt(a.dep).localeCompare(txt(b.dep)));
+  const node=$('booking-details-'+req);if(!node)return;
+  const primary=valid.slice(0,35).map(bookingCard).join('');
+  const extra=valid.slice(35).map(bookingCard).join('');
+  node.className='booking-results';node.innerHTML='<div class="muted">Dostupné záznamy: '+valid.length+' · údaje mohou být starší, ověřte datum v prodeji.</div>'+(primary||'<p>Žádný další datovaný odjezd ani vyhledávací odkaz.</p>')+(extra?'<details><summary>Zobrazit dalších '+(valid.length-35)+' záznamů</summary>'+extra+'</details>':'');
+  map._popup?.update();
+ }catch{const node=$('booking-details-'+req);if(node)node.textContent='Přehled se nepodařilo načíst. Zkuste značku otevřít znovu.'}
+}
+
 const sourceFrames=new Map(),drawn=new Map(),direct=new Map(),publishedRows=[];
 const directFiles=[
  ['brazilie','Brazílie','America/Sao_Paulo'],['chile','Chile','America/Santiago'],['egypt','Egypt','Africa/Cairo'],['jar','Jihoafrická republika','Africa/Johannesburg'],['kena','Keňa','Africa/Nairobi'],['kolumbie','Kolumbie','America/Bogota'],['maroko','Maroko','Africa/Casablanca'],['paraguay','Paraguay','America/Asuncion'],['peru','Peru','America/Lima'],['uruguay','Uruguay','America/Montevideo'],['north-africa-extra-egypt','Egypt – doplněk','Africa/Cairo']
@@ -177,7 +225,7 @@ function sync(){
   let f=sourceFrames.get(s.id);
   if(!f){
    const frame=document.createElement('iframe');frame.name=(s.global?'matej-flixbus:':'matej-world:')+s.id;frame.title='Datový zdroj '+s.name;frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.loading='eager';
-   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');if(!s.global)u.searchParams.set('v','20270102-booking3');frame.src=u.href;
+   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');if(!s.global)u.searchParams.set('v','20270102-booking4');frame.src=u.href;
    f={source:s,frame,rows:[],bookings:[],loaded:false,status:'Načítám',started:Date.now()};
    sourceFrames.set(s.id,f);frame.addEventListener('load',()=>sendView(f));$('sources').append(frame);
   }else sendView(f);
@@ -208,7 +256,10 @@ function popup(r,request){
  let title=esc(r.title||labels[r.mode]||'Spoj'),type=esc(labels[r.mode]||labels.other);
  let mode=r.gps?'GPS dle zdrojového radaru':r.positionKind||((r.schedule||r.estimated)?'Odhad podle jízdního řádu · nikoli GPS':'Poloha ze zdrojového radaru · GPS nepotvrzena');
  let s='<div class="trip-title">'+title+'</div><div class="trip-kind">'+type+' · zdroj: '+esc(r.source)+'</div><div class="mode-note">'+esc(mode)+'</div>';
- if(!r.schedule&&(Number.isFinite(r.delay)||r.platform))s+='<div class="muted">'+(Number.isFinite(r.delay)?'Zpoždění: '+esc(r.delay)+' min<br>':'')+(r.platform?'Nástupiště / kolej: '+esc(r.platform):'')+'</div>';
+ if(!r.schedule&&(Number.isFinite(r.delay)||r.platform||Number.isFinite(r.speed)||r.from||r.to||r.operator)){
+  const tripTime=(v,tz)=>{try{return new Date(v).toLocaleTimeString('cs-CZ',{timeZone:tz||'UTC',hour:'2-digit',minute:'2-digit'})}catch{return ''}};
+  s+='<div class="muted">'+(r.operator?esc(r.operator)+'<br>':'')+(r.from||r.to?esc(r.from||'—')+' → '+esc(r.to||'—')+'<br>':'')+(r.dep&&r.arr?'Časy: '+esc(tripTime(r.dep,r.depZone))+' → '+esc(tripTime(r.arr,r.arrZone))+' (místní)<br>':'')+(Number.isFinite(r.delay)?'Zpoždění: '+esc(r.delay)+' min<br>':'')+(Number.isFinite(r.speed)&&r.gps?'Hlášená rychlost: '+esc(r.speed)+' km/h<br>':'')+(r.platform?'Nástupiště / kolej: '+esc(r.platform):'')+'</div>';
+ }
  if(r.schedule){let t=r.schedule;s+='<div class="muted">'+esc(r.day)+' · zpoždění neznámé</div><table class="times">'+(t.stops||[]).map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+esc(x[4]||fmtTime(x[3]))+'</td></tr>').join('')+'</table>';
   if(t.note)s+='<p class="muted">'+esc(t.note)+'</p>';const url=safeURL(t.source);if(url)s+='<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Zdroj jízdního řádu / nabídky</a>';
  }else{s+='<div id="remote-detail-'+request+'" class="remote muted">Načítám dostupné podrobnosti spoje…</div>'}
@@ -237,14 +288,35 @@ function rows(){
  return out;
 }
 function renderBookings(){
- const keep=new Set(),places=new Map(),b=worldBounds(),z=map.getZoom();
- if(z>=7)for(const f of sourceFrames.values())if(f.loaded&&Date.now()-f.at<25000)for(const r of f.bookings||[]){
-  if(!visible(r,b))continue;const key=Math.round(r.lat*1000)+'|'+Math.round(r.lng*1000);let prev=places.get(key);if(!prev||r.count>prev.count)places.set(key,r);
+ const keep=new Set(),places=new Map(),b=worldBounds(),z=map.getZoom(),buckets=new Map();
+ const hasCache=bookingIndex&&Array.isArray(bookingIndex.places);
+ if(hasCache)for(const v of bookingIndex.places){
+  const [id,lat,lng,dated,searches]=v;
+  if(!/^[0123456789bcdefghjkmnpqrstuvwxyz]{4,5}$/.test(id)||!Number.isFinite(lat)||!Number.isFinite(lng)||!visible({lat,lng},b)||!Number.isSafeInteger(dated)||!Number.isSafeInteger(searches)||dated+searches<1)continue;
+  const pt=map.project([lat,lng],z),size=z<4?39:z<7?28:1;
+  const key=z<7?'booking-cluster:'+Math.floor(pt.x/size)+':'+Math.floor(pt.y/size):'booking-place:'+id;
+  let v0=buckets.get(key);if(!v0)buckets.set(key,v0={key,keys:[],lat:0,lng:0,dated:0,searches:0,count:0,globalBooking:true});
+  v0.keys.push(id);v0.lat+=lat;v0.lng+=lng;v0.dated+=dated;v0.searches+=searches;v0.count++;
  }
- const c=map.getCenter(),nearest=[...places.values()].sort((a,b)=>Math.hypot(a.lat-c.lat,a.lng-c.lng)-Math.hypot(b.lat-c.lat,b.lng-c.lng)).slice(0,200);
- for(const r of nearest){let m=bookingDrawn.get(r.key);if(!m){m=L.circleMarker([r.lat,r.lng],{radius:8,color:'#793cba',weight:2.5,fillColor:'#ffffff',fillOpacity:.9,bubblingMouseEvents:false}).addTo(bookingLayer);m.bindTooltip('Odjezdy a rezervace · zastávka');m.on('click',()=>openTrip(m.record));bookingDrawn.set(r.key,m)}m.record=r;m.setLatLng([r.lat,r.lng]);keep.add(r.key)}
+ for(const v of buckets.values()){v.lat/=v.count;v.lng/=v.count;places.set(v.key,v)}
+ // Local source markers supplement areas absent from the dedicated global index,
+ // but not near a cached station, and never inflate the vehicle count.
+ if(z>=8)for(const f of sourceFrames.values())if(f.loaded&&Date.now()-f.at<25000)for(const r of f.bookings||[]){
+  if(!visible(r,b)||[...buckets.values()].some(p=>Math.hypot((p.lat-r.lat)*111,(p.lng-r.lng)*111*Math.cos(r.lat*Math.PI/180))<5))continue;
+  const key='local:'+Math.round(r.lat*1000)+'|'+Math.round(r.lng*1000),prev=places.get(key);
+  if(!prev||r.count>prev.count)places.set(key,{...r,key,localKey:r.key});
+ }
+ const c=map.getCenter(),nearest=[...places.values()].sort((a,b)=>Math.hypot(a.lat-c.lat,a.lng-c.lng)-Math.hypot(b.lat-c.lat,b.lng-c.lng)).slice(0,350);
+ for(const r of nearest){
+  let m=bookingDrawn.get(r.key);const cluster=r.globalBooking&&r.count>1;
+  if(!m){m=L.circleMarker([r.lat,r.lng],{pane:'worldReservations',renderer:bookingRenderer,radius:8,color:'#793cba',weight:2.6,fillColor:'#ffffff',fillOpacity:.96,bubblingMouseEvents:false}).addTo(bookingLayer);m.on('click',()=>{let x=m.record;if(x.globalBooking){if(x.count>1&&map.getZoom()<7)map.setView([x.lat,x.lng],Math.min(8,map.getZoom()+2),{animate:true});else openBookingPlace(x)}else openTrip(x)});bookingDrawn.set(r.key,m)}
+  m.record=r;m.setLatLng([r.lat,r.lng]);m.setRadius(cluster?Math.min(16,8+Math.log2(r.count)*1.5):8);
+  if(cluster){if(!m.getTooltip())m.bindTooltip(String(r.count),{permanent:true,direction:'center',className:'booking-label',opacity:1,interactive:false});else m.setTooltipContent(String(r.count))}
+  else if(m.getTooltip())m.unbindTooltip();
+  keep.add(r.key);
+ }
  for(const [key,m] of bookingDrawn)if(!keep.has(key)){bookingLayer.removeLayer(m);bookingDrawn.delete(key)}
- return nearest.length;
+ return nearest.reduce((n,r)=>n+(r.globalBooking?r.count:1),0);
 }
 function render(){
  drawTimer=null;const list=rows(),z=map.getZoom(),buckets=new Map(),keep=new Set(),cluster=z<8||list.length>3500,cell=z<4?30:z<8?20:12;
@@ -271,11 +343,11 @@ function render(){
  const loading=frames.some(f=>!f.loaded||/načít|čekám|loading/i.test(f.status))||relevant.some(m=>!direct.get(m[0])?.fetched);
  const count=list.reduce((n,r)=>n+(r.weight||1),0),overviewCountries=new Set(list.filter(r=>r.overview&&!r.snapshot).map(r=>r.country)).size,snapshotCountries=new Set(list.filter(r=>r.snapshot).map(r=>r.country)).size,flixCount=list.filter(r=>r.sourceId===globalFlix.id).length;
  $('count').textContent=count.toLocaleString('cs-CZ')+(count===1?' poloha':count>=2&&count<=4?' polohy':' poloh');
- $('status').textContent=(withRows+'/'+regional.length+' oblastních radarů')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+(z<5?' · světové JŘ: '+(overviewCountries?overviewCountries+' oblastí':overviewBusy?'načítám':overviewStatus)+' · snímky: '+(snapshotCountries|| (regionalBusy?'načítám':regionalStatus)):'')+' · FlixBus: '+(flixReady?flixCount.toLocaleString('cs-CZ'):'načítám')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS':'')+(reservationPoints?' · '+reservationPoints+' bodů rezervací':'');
+ $('status').textContent=(withRows+'/'+regional.length+' oblastních radarů')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+(z<5?' · světové JŘ: '+(overviewCountries?overviewCountries+' oblastí':overviewBusy?'načítám':overviewStatus)+' · snímky: '+(snapshotCountries|| (regionalBusy?'načítám':regionalStatus)):'')+' · FlixBus: '+(flixReady?flixCount.toLocaleString('cs-CZ'):'načítám')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS':'')+(reservationPoints?' · '+reservationPoints+' míst odjezdů / rezervací':!bookingIndex?' · rezervace: '+bookingIndexStatus:'');
  $('note').textContent=(z<2.8?(snapshotCountries?'JŘ po 5 min · poslední snímky do 40 min · součet zdrojů.':overviewCountries?'JŘ po 5 min · součet zdrojů · přibližte pro jednotlivé spoje.':'Světový přehled je zatím částečný · přibližte oblast.'):loading?'Načítám další zdroje této oblasti…':'Počet pouze v zobrazené oblasti · pokrytí není úplné.')+' · '+localTime();
  if(!list.length&&loaded+directOK>0&&!loading)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy.';
 }
 function scheduleDraw(){if(!drawTimer)drawTimer=setTimeout(render,100)}
 map.on('moveend zoomend',()=>{clearTimeout(viewTimer);viewTimer=setTimeout(sync,160);scheduleDraw()});
 map.on('popupclose',()=>{selected=null});
-sync();setInterval(fetchOverview,120000);setInterval(fetchRegionalOverview,120000);setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);
+sync();loadBookingIndex();setInterval(loadBookingIndex,300000);setInterval(fetchOverview,120000);setInterval(fetchRegionalOverview,120000);setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);

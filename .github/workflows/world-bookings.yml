@@ -1,0 +1,52 @@
+name: Refresh worldwide reservation map
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'booking-data/catalog.json'
+      - 'booking-data/rows.json'
+      - 'booking-data/calendar-rows.json'
+      - 'scripts/world_booking_map.py'
+      - '.github/workflows/world-bookings.yml'
+permissions:
+  contents: write
+concurrency:
+  group: world-booking-map-v1
+  cancel-in-progress: false
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            booking-data/catalog.json
+            booking-data/rows.json
+            booking-data/calendar-rows.json
+            scripts/world_booking_map.py
+          sparse-checkout-cone-mode: false
+      - name: Build dated departure index
+        run: |
+          python3 scripts/world_booking_map.py "$RUNNER_TEMP/booking-map"
+      - name: Publish only derived booking data
+        run: |
+          git config user.name "World booking cache"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=refs/heads/world-booking-cache-v1
+          old=$(git ls-remote --heads origin "$branch" | cut -f1)
+          export GIT_INDEX_FILE="$RUNNER_TEMP/world-booking-index"
+          git read-tree --empty
+          cd "$RUNNER_TEMP/booking-map"
+          find . -type f -print0 | while IFS= read -r -d '' f; do
+            blob=$(git --git-dir="$GITHUB_WORKSPACE/.git" hash-object -w "$f")
+            git --git-dir="$GITHUB_WORKSPACE/.git" update-index --add --cacheinfo "100644,$blob,${f#./}"
+          done
+          cd "$GITHUB_WORKSPACE"
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -m "Generated worldwide booking index")
+          git push --force-with-lease="$branch:$old" origin "$commit:$branch"

@@ -85,7 +85,7 @@ function classify(m){
  const paneName=String(opt.pane||'');
  // The booking layer has fixed station pins and distinct moving estimates. Never count the former as vehicles.
  if(paneName==='publicBookingPins'&&!(m.record&&!Array.isArray(m.record)&&m.record.tz&&m.record.arrivalTz&&!m.record.fixedOnly))return null;
- const d=m.record||m.current||m.trip||m.vehicle||m.data||m.row||m.v||m.item||m._x||m._trip||null;
+ const d=m.worldRadarRecord||m.record||m.current||m.trip||m.vehicle||m.data||m.row||m.v||m.item||m._x||m._trip||null;
  let title='',mode='',operator='',booking='',delay=null,speed=null,platform='',positionKind='',gps=/^gps(?:Pane)?$/i.test(opt.pane||'');
  if(Array.isArray(d)){if(typeof d[5]==='string'&&typeof d[3]==='number'&&typeof d[4]==='number'){mode=kind(d[5]);title=[plain(d[6]),plain(d[7])].filter(Boolean).join(' · ')}}
  else if(d&&typeof d==='object'){
@@ -124,7 +124,8 @@ function classify(m){
  if(isMarker&&!d&&!mode&&!gps&&!/vehicle|train|bus|tram|metro|ferry|vlak|moving|coach/i.test(cls))return null;
  if(isCircle&&radius<=3&&!d&&!gps&&!mode)return null;
  if(!gps&&!mode&&/stanice|zastávka|station|stop|terminal/i.test(tip)&&!d)return null;
- return {title:title||tip,mode:mode||'other',operator,booking,gps,delay,speed,platform,positionKind,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
+ const route=m.worldRadarRecord?{from:plain(d.from),to:plain(d.to),dep:plain(d.dep),arr:plain(d.arr),depZone:plain(d.depZone),arrZone:plain(d.arrZone),gpsTs:Number.isFinite(d.gpsTs)?d.gpsTs:null}:{};
+ return {title:title||tip,mode:mode||'other',operator,booking,gps,delay,speed,platform,positionKind,...route,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
 }
 function queueSend(){if(!sendTimer)sendTimer=setTimeout(()=>{sendTimer=null;send()},150)}
 function send(){
