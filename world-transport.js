@@ -37,24 +37,31 @@ function bookingCard(r){
  const dest=[r.origin,r.destination].filter(Boolean).join(' → ')||r.label||'Vyhledat spoj';
  const type=r.kind==='train'||r.kind==='rail'?'Vlak':r.kind==='ferry'?'Loď':r.kind==='bus'?'Autobus':'Spoj';
  const caption=[type,r.operator,r.number].filter(Boolean).join(' · ');
- const times=[r.dep,r.arr].filter(Boolean).join(' → ')+(r.arrivalDay?' (+'+r.arrivalDay+' d.)':'');
- const note=r.search?'Trasa k vyhledání · žádný konkrétní odjezd nepotvrzen.':r.evidence==='published-recurring'?'Zveřejněný pravidelný rozpis · datum a dostupnost ověřte.':'Datovaný odjezd ze zdroje · místo není potvrzené.';
+ const times=[r.dep,r.arr].filter(Boolean).join(' → ')+(r.arrivalDay?' ('+(r.arrivalDay>0?'+':'')+r.arrivalDay+' d.)':'');
+ const note=r.search?'Trasa k vyhledání · žádný konkrétní odjezd nepotvrzen.':r.evidence==='gtfs-schedule'?(r.stopRole==='intermediate'?'Datovaný čas na mezilehlé zastávce · nástup a rezervaci dopravce nepotvrdil.':'Datovaný jízdní řád dopravce · dostupnost rezervace a volná místa nejsou ověřeny.'):r.evidence==='published-recurring'?'Zveřejněný pravidelný rozpis · datum a dostupnost ověřte.':'Datovaný odjezd ze zdroje · místo není potvrzené.';
  const dateList=dates.slice(0,5).map(dateCz).join(', ');
  const more=dates.length>5?'<details><summary>Dalších '+(dates.length-5)+' termínů</summary>'+esc(dates.slice(5).map(dateCz).join(', '))+'</details>':'';
  let price='';if(typeof r.price==='number'&&Number.isFinite(r.price)&&typeof r.currency==='string')price='<div>Uvedená cena: '+esc(r.price)+' '+esc(r.currency)+'</div>';
- return '<div class="booking-card"><strong>'+esc(dest)+'</strong><div class="muted">'+esc(caption)+(r.nightService?' · noční spoj':'')+'</div>'+(times?'<div class="booking-times">'+esc(times)+' · místní čas</div>':'')+(dateList?'<div>'+esc(dateList)+'</div>':'')+more+price+'<div class="muted">'+esc(note)+'</div><a class="reservation-link" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+(r.search?'Vyhledat odjezdy':'Ověřit jízdenku a rezervaci')+' · '+esc(sourceHost(url))+'</a></div>';
+ return '<div class="booking-card"><strong>'+esc(dest)+'</strong><div class="muted">'+esc(caption)+(r.nightService?' · noční spoj':'')+'</div>'+(times?'<div class="booking-times">'+esc(times)+' · místní čas</div>':'')+(dateList?'<div>'+esc(dateList)+'</div>':'')+more+price+'<div class="muted">'+esc(note)+'</div><a class="reservation-link" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+(r.search?'Vyhledat odjezdy':r.evidence==='gtfs-schedule'?'Informace dopravce':'Ověřit rezervaci')+' · '+esc(sourceHost(url))+'</a></div>';
 }
 async function openBookingPlace(r){
  const req=++serial;
- L.popup({maxWidth:350,maxHeight:410,autoPan:true}).setLatLng([r.lat,r.lng]).setContent('<div class="trip-title">Odjezdy a rezervace</div><div class="mode-note">Pevné místo odjezdu · nikoli vozidlo. Volná místa a ceny potvrzuje prodejce.</div><div id="booking-details-'+req+'" class="remote muted">Načítám odjezdy…</div>').openOn(map);
+ L.popup({maxWidth:350,maxHeight:410,autoPan:true}).setLatLng([r.lat,r.lng]).setContent('<div class="trip-title">Odjezdy a rezervace</div><div class="mode-note">Pevné místo odjezdu · nikoli vozidlo. Zobrazené termíny nejsou potvrzením volných míst.</div><div id="booking-details-'+req+'" class="remote muted">Načítám odjezdy…</div>').openOn(map);
  try{
   const records=(await Promise.all(r.keys.map(bookingDetail))).flat();
   const valid=records.filter(x=>x.search||bookingDates(x).length).sort((a,b)=>Number(!!a.search)-Number(!!b.search)||(bookingDates(a)[0]||'').localeCompare(bookingDates(b)[0]||'')||txt(a.dep).localeCompare(txt(b.dep)));
   const node=$('booking-details-'+req);if(!node)return;
-  const primary=valid.slice(0,35).map(bookingCard).join('');
-  const extra=valid.slice(35).map(bookingCard).join('');
-  node.className='booking-results';node.innerHTML='<div class="muted">Dostupné záznamy: '+valid.length+' · údaje mohou být starší, ověřte datum v prodeji.</div>'+(primary||'<p>Žádný další datovaný odjezd ani vyhledávací odkaz.</p>')+(extra?'<details><summary>Zobrazit dalších '+(valid.length-35)+' záznamů</summary>'+extra+'</details>':'');
-  map._popup?.update();
+  node.className='booking-results';node.innerHTML='<div class="muted">Dostupné záznamy: '+valid.length+' · dostupnost rezervace není potvrzena.</div>';
+  if(!valid.length)node.insertAdjacentHTML('beforeend','<p>Žádný další datovaný odjezd ani vyhledávací odkaz.</p>');
+  function appendPage(container,start){
+   const end=Math.min(start+35,valid.length);
+   container.insertAdjacentHTML('beforeend',valid.slice(start,end).map(bookingCard).join(''));
+   if(end<valid.length){
+    const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Další odjezdy ('+(valid.length-end)+')';details.append(summary);container.append(details);
+    details.addEventListener('toggle',()=>{if(details.open&&!details.dataset.loaded){details.dataset.loaded='1';appendPage(details,end);map._popup?.update()}})
+   }
+  }
+  appendPage(node,0);map._popup?.update();
  }catch{const node=$('booking-details-'+req);if(node)node.textContent='Přehled se nepodařilo načíst. Zkuste značku otevřít znovu.'}
 }
 
@@ -320,7 +327,7 @@ function renderBookings(){
   const key='local:'+Math.round(r.lat*1000)+'|'+Math.round(r.lng*1000),prev=places.get(key);
   if(!prev||r.count>prev.count)places.set(key,{...r,key,localKey:r.key});
  }
- const c=map.getCenter(),nearest=[...places.values()].sort((a,b)=>Math.hypot(a.lat-c.lat,a.lng-c.lng)-Math.hypot(b.lat-c.lat,b.lng-c.lng)).slice(0,350);
+ const c=map.getCenter(),nearest=[...places.values()].sort((a,b)=>Math.hypot(a.lat-c.lat,a.lng-c.lng)-Math.hypot(b.lat-c.lat,b.lng-c.lng)).slice(0,z<7?900:1200);
  for(const r of nearest){
   let m=bookingDrawn.get(r.key);const cluster=r.globalBooking&&r.count>1;
   if(!m){m=L.circleMarker([r.lat,r.lng],{pane:'worldReservations',renderer:bookingRenderer,radius:8,color:'#793cba',weight:2.6,fillColor:'#ffffff',fillOpacity:.96,bubblingMouseEvents:false}).addTo(bookingLayer);m.on('click',()=>{let x=m.record;if(x.globalBooking){if(x.count>1&&map.getZoom()<7)map.setView([x.lat,x.lng],Math.min(8,map.getZoom()+2),{animate:true});else openBookingPlace(x)}else openTrip(x)});bookingDrawn.set(r.key,m)}

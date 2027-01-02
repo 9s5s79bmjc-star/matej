@@ -10,6 +10,9 @@ on:
       - 'booking-data/rows.json'
       - 'booking-data/calendar-rows.json'
       - 'scripts/world_booking_map.py'
+      - 'flixbus/data-*.js'
+      - 'usa-data/mdb-11.json.gz'
+      - 'kanada-radar/data/static-gtfs.json'
       - '.github/workflows/world-bookings.yml'
 permissions:
   contents: write
@@ -19,7 +22,7 @@ concurrency:
 jobs:
   index:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,6 +32,9 @@ jobs:
             booking-data/rows.json
             booking-data/calendar-rows.json
             scripts/world_booking_map.py
+            flixbus/data-*.js
+            usa-data/mdb-11.json.gz
+            kanada-radar/data/static-gtfs.json
           sparse-checkout-cone-mode: false
       - name: Build dated departure index
         run: |
