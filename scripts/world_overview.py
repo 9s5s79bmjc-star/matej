@@ -64,10 +64,15 @@ def time_windows(zone, timestamps):
             out.append((day, [x[0] for x in pairs], [x[1] for x in pairs]))
     return out
 
+def lookup(seq,key):
+    if isinstance(seq,dict):return seq.get(key,seq.get(str(key)))
+    return seq[key] if isinstance(key,int) and 0<=key<len(seq) else None
+
 def point(st, stops, n):
     for j in range(len(st)-1):
         a,b = st[j],st[j+1]
-        A,B = stops[a[0]],stops[b[0]]
+        A,B = lookup(stops,a[0]),lookup(stops,b[0])
+        if A is None or B is None:return None
         if n <= a[2]: return A[1],A[2]
         if n < b[1]:
             f=(n-a[2])/max(1,b[1]-a[2])
@@ -302,6 +307,69 @@ def other_formats(countries,timestamps):
         except Exception as e:failed+=1;print("viden",id,"skipped:",e,flush=True)
     if ok:append_country(countries,"at","Rakousko a Vídeň",frames,ok,failed)
 
+# Direct regional timetable formats with geocoded stops and explicit times. They
+# eliminate the browser snapshot dependency at coarse zoom. These remain JŘ
+# estimates, never GPS or new departures.
+def baltic_overview(countries,timestamps):
+    frames=empty_frames(timestamps);ok=failed=0
+    try:
+        folder=Path("pobalti-data")
+        m=tracked_json(folder/"manifest.json")
+        generated=dt.datetime.fromisoformat(m["generated"].replace("Z","+00:00")).timestamp()
+        if timestamps[0]-generated>72*3600 or generated>timestamps[0]+300:raise ValueError("Baltic source is stale")
+        for source in m.get("sources",[]):
+            if source.get("status")!="ok" or source.get("id")=="flix":continue
+            for file in source.get("files") or [source.get("file")]:
+                if not file:continue
+                try:
+                    d=tracked_json(folder/file);stops=d["stops"];routes=d["routes"]
+                    for t in d["trips"]:
+                        if len(t)<4 or len(t[3])<2:continue
+                        r=lookup(routes,t[0])
+                        if r is None:continue
+                        if "flixbus" in " ".join(map(str,r)).lower():continue
+                        k=label_mode(r[1])
+                        if k=="other":continue
+                        seq=t[3];base=t[2]
+                        if base+seq[-1][1]<=timestamps[0] or base+seq[0][2]>timestamps[-1]:continue
+                        if not all(lookup(stops,v[0]) is not None for v in seq):continue
+                        emit(frames,list(range(len(timestamps))),timestamps,seq,stops,k,base)
+                    ok+=1
+                except Exception as e:failed+=1;print("pobalti",file,"skipped:",e,flush=True)
+    except Exception as e:print("pobalti manifest unavailable:",e,flush=True)
+    if ok:append_country(countries,"baltic","Pobaltí",frames,ok,failed)
+
+def ireland_overview(countries,timestamps):
+    frames=empty_frames(timestamps);ok=failed=0
+    folder=Path("dublin-data")
+    try:
+        index=tracked_json(folder/"index.json")
+        files=set(index["files"]);groups=defaultdict(list)
+        for i,t in enumerate(timestamps):
+            v=dt.datetime.fromtimestamp(t,ZoneInfo("Europe/Dublin"))
+            key=v.date().isoformat()+"-"+str(v.hour//3)+".json"
+            if key+".gz" in files:key+=".gz"
+            if key in files:groups[key].append((i,v.replace(tzinfo=None)))
+        for file,samples in groups.items():
+            try:
+                d=tracked_json(folder/file);stops=d["stops"]
+                for t in d["trips"]:
+                    if len(t)<5 or len(t[4])<2:continue
+                    day,name,mode_name,agency,seq=t[:5]
+                    if "flixbus" in str(agency).lower():continue
+                    k=label_mode(mode_name)
+                    if mode_name=="dart":k="rail"
+                    if k=="other":continue
+                    base=dt.datetime.fromisoformat(day)
+                    if not all(lookup(stops,v[0]) is not None for v in seq):continue
+                    for i,v in samples:
+                        n=(v-base).total_seconds()
+                        if seq[0][2]<=n<seq[-1][1]:add_pos(frames[i],point(seq,stops,n),k)
+                ok+=1
+            except Exception as e:failed+=1;print("ireland",file,"skipped:",e,flush=True)
+    except Exception as e:print("ireland index unavailable:",e,flush=True)
+    if ok:append_country(countries,"ie","Irsko",frames,ok,failed)
+
 def main(out):
     start=int(time.time())//STEP*STEP
     timestamps=[start+i*STEP for i in range(N)]
@@ -342,6 +410,8 @@ def main(out):
             print(f"{code}: {ok} sources, {sum(x[3] for x in compact[0])} scheduled positions")
     hourly(countries,timestamps)
     other_formats(countries,timestamps)
+    baltic_overview(countries,timestamps)
+    ireland_overview(countries,timestamps)
     if not countries or not any(c["frames"][0] for c in countries): raise RuntimeError("No current schedule positions")
     payload={"version":1,"generated":int(time.time()),"start":start,"step":STEP,"countries":countries}
     with gzip.open(out,"wt",encoding="utf-8",compresslevel=5) as f: json.dump(payload,f,ensure_ascii=False,separators=(",",":"))
