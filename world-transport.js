@@ -108,21 +108,23 @@ async function fetchRegionalOverview(){
 }
 function regionalRows(scheduled){
  if(map.getZoom()>=8||!regionalOverview)return [];
- const now=Date.now()/1000,b=worldBounds(),covered=new Set(scheduled.map(r=>r.country));
+ const now=Date.now()/1000,b=worldBounds(),covered=new Set(scheduled.filter(r=>!r.partialMode).map(r=>r.country)),partial=new Map();
+ for(const r of scheduled)if(r.partialMode){if(!partial.has(r.country))partial.set(r.country,new Set());partial.get(r.country).add(r.mode)}
  for(const r of publishedRows)if(visible(r,b))covered.add(r.source);
  const local=new Map();
  for(const f of sourceFrames.values())if(f.loaded&&!f.source.global&&Date.now()-f.at<25000){
-  const rs=f.rows.filter(r=>visible(r,b));local.set(f.source.name,{n:rs.length,gps:rs.some(r=>r.gps)});
+  const rs=f.rows.filter(r=>visible(r,b));local.set(f.source.name,rs);
  }
  const result=[];
  for(const c of regionalOverview.regions){
   if(covered.has(c.name)||covered.has(c.parent)||!Number.isFinite(c.captured)||now<c.captured-60||now-c.captured>2400||!Array.isArray(c.rows))continue;
-  const rows=c.rows.filter(r=>Number.isFinite(r[0])&&Number.isFinite(r[1])&&Number.isSafeInteger(r[3])&&r[3]>0&&visible({lat:r[0],lng:r[1]},b));
-  const n=rows.reduce((sum,r)=>sum+r[3],0),current=local.get(c.name)||local.get(c.parent);
-  if(!n||current?.gps||current?.n>=n)continue;
+  const excluded=partial.get(c.name)||partial.get(c.parent);
+  const rows=c.rows.filter(r=>Number.isFinite(r[0])&&Number.isFinite(r[1])&&Number.isSafeInteger(r[3])&&r[3]>0&&visible({lat:r[0],lng:r[1]},b)&&(!excluded||colors[r[2]]&&r[2]!=='other'&&!excluded.has(r[2])));
+  const n=rows.reduce((sum,r)=>sum+r[3],0),current=(local.get(c.name)||local.get(c.parent)||[]).filter(r=>!excluded||r.mode!=='other'&&!excluded.has(r.mode));
+  if(!n||current.some(r=>r.gps)||current.length>=n)continue;
   for(let j=0;j<rows.length;j++){
    const [lat,lng,mode,n]=rows[j];
-   result.push({key:'regional:'+c.id+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,snapshot:true,country:c.name,source:c.name,parent:c.parent,title:'Poslední snímek oblasti',captured:c.captured});
+   result.push({key:'regional:'+c.id+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,snapshot:true,partialMode:!!excluded,country:c.name,source:c.name,parent:c.parent,title:'Poslední snímek oblasti',captured:c.captured});
   }
  }
  return result;
@@ -143,16 +145,18 @@ function overviewRows(){
  if(map.getZoom()>=8||!overview)return [];
  const i=Math.floor((Date.now()/1000-overview.start)/overview.step);
  if(i<0)return [];
- const b=worldBounds();const local=new Map([...sourceFrames.values()].filter(f=>!f.source.global&&f.loaded&&Date.now()-f.at<25000&&f.rows.length).map(f=>[f.source.name,f.rows.filter(r=>visible(r,b)).length]));
+ const b=worldBounds();const local=new Map([...sourceFrames.values()].filter(f=>!f.source.global&&f.loaded&&Date.now()-f.at<25000&&f.rows.length).map(f=>[f.source.name,f.rows.filter(r=>visible(r,b))]));
  const result=[];
  for(const c of overview.countries){
   if(!Array.isArray(c.frames?.[i]))continue;
   const total=c.frames[i].reduce((n,r)=>n+(Number.isSafeInteger(r[3])&&visible({lat:r[0],lng:r[1]},b)?r[3]:0),0);
-  if((local.get(c.name)||0)>=total)continue;
+  const partialMode=Array.isArray(c.partialModes)&&c.partialModes.length>0;
+  const localRows=local.get(c.name)||[];
+  if((partialMode?localRows.filter(r=>c.partialModes.includes(r.mode)).length:localRows.length)>=total)continue;
   for(let j=0;j<c.frames[i].length;j++){
    const [lat,lng,mode,n]=c.frames[i][j];
    if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isSafeInteger(n)||n<1||Math.abs(lat)>90||Math.abs(lng)>180)continue;
-   result.push({key:'overview:'+c.code+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,country:c.name,source:c.name,title:'Souhrn jízdních řádů'});
+   result.push({key:'overview:'+c.code+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,partialMode,country:c.name,source:c.name,title:'Souhrn jízdních řádů'});
   }
  }
  return result;
@@ -286,8 +290,12 @@ function flixIdentity(r){
  const m=txt(r.title).match(/^cz-flix(?:-gb)?\|(.+)\|(\d+)$/);return m?m[1]+'|'+m[2]:'';
 }
 function rows(){
- const now=Date.now(),b=worldBounds(),scheduled=overviewRows(),snapshots=regionalRows(scheduled),suppressed=new Set([...scheduled,...snapshots].flatMap(r=>[r.country,r.parent].filter(Boolean))),all=publishedRows.concat(scheduled,snapshots);
- for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000&&!suppressed.has(f.source.name))all.push(...f.rows);
+ const now=Date.now(),b=worldBounds(),scheduled=overviewRows(),snapshots=regionalRows(scheduled),fallback=scheduled.concat(snapshots),suppressed=new Set(fallback.filter(r=>!r.partialMode).flatMap(r=>[r.country,r.parent].filter(Boolean))),all=publishedRows.concat(fallback),partial=new Map();
+ for(const r of fallback)if(r.partialMode)for(const name of [r.country,r.parent].filter(Boolean)){if(!partial.has(name))partial.set(name,new Set());partial.get(name).add(r.mode)}
+ for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000&&!suppressed.has(f.source.name)){
+  const modes=partial.get(f.source.name);
+  all.push(...f.rows.filter(r=>!modes||r.mode!=='other'&&!modes.has(r.mode)));
+ }
  const seen=new Set(),flixSeen=new Set(),out=[];
  all.sort((a,b)=>Number(b.gps)-Number(a.gps)||Number(b.sourceId===globalFlix.id)-Number(a.sourceId===globalFlix.id));
  for(const r of all){if(!visible(r,b))continue;const fx=flixIdentity(r);let key=r.overview||r.sourceId===globalFlix.id?r.key:r.title?Math.round(r.lat*2000)+'|'+Math.round(r.lng*2000)+'|'+tidy(r.title):r.key;if(seen.has(key)||(fx&&flixSeen.has(fx)))continue;seen.add(key);if(fx)flixSeen.add(fx);out.push(r)}

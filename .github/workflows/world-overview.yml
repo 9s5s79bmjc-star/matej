@@ -27,6 +27,9 @@ jobs:
             italie-data
             spain-data
             usa-data
+            uk-complete-data
+            kanada-radar/data/static-gtfs.json
+            kanada-radar/data/static-city.json
             chorvatsko-data
             slovinsko-data
             viden-data

@@ -436,6 +436,81 @@ def usa_overview(countries,timestamps):
     except Exception as e:print("usa index unavailable:",e,flush=True)
     if ok:append_country(countries,"us","USA",frames,ok,failed)
 
+
+def uk_rail_overview(countries,timestamps):
+    # National Rail's explicitly dated timetable, not live train tracking.
+    frames=empty_frames(timestamps)
+    folder=Path("uk-complete-data")
+    try:
+        d=tracked_json(folder/"rail-core.json")
+        seqs=[v for i in range(2) for v in tracked_json(folder/("rail-seqs-%d.json"%i))]
+        trips=[v for i in range(3) for v in tracked_json(folder/("rail-trips-%d.json"%i))]
+        timings=[v for i in range(7) for v in tracked_json(folder/("rail-timings-%d.json"%i))]
+        if len(trips)%4:raise ValueError("Incomplete rail trip data")
+        origin=dt.date.fromisoformat(d["validFrom"])
+        stops=[[v[0],v[2],v[1]] for v in d["stops"]]
+        windows=[((day-origin).days,clocks,indices) for day,clocks,indices in time_windows("Europe/London",timestamps) if 0<=(day-origin).days<d["days"]]
+        cache={}
+        for i in range(0,len(trips),4):
+            tid,mid,start,_=trips[i:i+4]
+            base=start*60;mask=d["masks"][mid]
+            active=[(clocks,indices) for day,clocks,indices in windows if day<len(mask) and mask[day]=="1" and base<=clocks[-1]]
+            if not active:continue
+            if tid not in cache:
+                tm=timings[tid];ids=seqs[tm[0]][0]
+                seq=[];n=0
+                for j,stop in enumerate(ids):
+                    n+=tm[1][j]
+                    a=n*60
+                    if j:n+=tm[2][j]
+                    seq.append([stop,a,n*60])
+                cache[tid]=seq
+            seq=cache[tid]
+            if len(seq)<2:continue
+            for clocks,indices in active:
+                if base+seq[-1][1]>clocks[0]:
+                    emit(frames,indices,clocks,seq,stops,"rail",base)
+        append_country(countries,"gb-rail","Velká Británie",frames,1,0)
+        # This is rail-only; retain independent bus, ferry and urban transit layers.
+        countries[-1]["partialModes"]=["rail"]
+    except Exception as e:print("uk rail unavailable:",e,flush=True)
+
+def canada_frames(d,timestamps,city=False):
+    frames=empty_frames(timestamps);origin=dt.date.fromisoformat(d["base"])
+    windows={};feeds={f["id"]:f for f in d["feeds"]}
+    if city:
+        trips=({"f":d["routes"][t[4]][0],"p":t[0],"sv":d["svs"][t[1]],"t":d["tpl"][t[2]],"o":t[3],"op":d["routes"][t[4]][1],"k":d["routes"][t[4]][4]} for t in d["rows"])
+    else:trips=d["trips"]
+    for t in trips:
+        f=feeds.get(t["f"]);service=d["services"].get(t["sv"])
+        if not f or not service or "flixbus" in str(t.get("op","")).lower():continue
+        zone=f["tz"]
+        if zone not in windows:windows[zone]=time_windows(zone,timestamps)
+        pat=d["patterns"][t["p"]]["s"];times=t["t"]
+        if len(pat)<2 or len(times)!=2*len(pat) or any(v is None for v in times):continue
+        k=label_mode(t["k"]);base=t.get("o",0) or 0
+        if k=="other" or any(v not in d["stops"] for v in pat):continue
+        start,end=f["start"],f["end"]
+        for day,clocks,indices in windows[zone]:
+            date=day.strftime("%Y%m%d")
+            if not start<=date<=end or base+times[-2]<=clocks[0] or base+times[1]>clocks[-1]:continue
+            n=(day-origin).days;weekday=(day.weekday()+1)%7
+            if n in service["x"]:continue
+            if n not in service["a"] and not (service["s"]<=n<=service["e"] and service["d"][weekday]=="1"):continue
+            seq=[[sid,times[i*2],times[i*2+1]] for i,sid in enumerate(pat)]
+            if any(x[2]<x[1] or i and x[1]<seq[i-1][2] for i,x in enumerate(seq)):continue
+            emit(frames,indices,clocks,seq,d["stops"],k,base)
+    return frames
+
+def canada_overview(countries,timestamps):
+    frames=empty_frames(timestamps);ok=failed=0
+    for name in ("static-gtfs.json","static-city.json"):
+        try:
+            d=tracked_json(Path("kanada-radar/data")/name)
+            merge_frames(frames,canada_frames(d,timestamps,name=="static-city.json"));ok+=1
+        except Exception as e:failed+=1;print("canada",name,"skipped:",e,flush=True)
+    if ok:append_country(countries,"ca","Kanada",frames,ok,failed)
+
 def main(out):
     start=int(time.time())//STEP*STEP
     timestamps=[start+i*STEP for i in range(N)]
@@ -479,6 +554,8 @@ def main(out):
     baltic_overview(countries,timestamps)
     ireland_overview(countries,timestamps)
     usa_overview(countries,timestamps)
+    uk_rail_overview(countries,timestamps)
+    canada_overview(countries,timestamps)
     if not countries or not any(c["frames"][0] for c in countries): raise RuntimeError("No current schedule positions")
     payload={"version":1,"generated":int(time.time()),"start":start,"step":STEP,"countries":countries}
     with gzip.open(out,"wt",encoding="utf-8",compresslevel=5) as f: json.dump(payload,f,ensure_ascii=False,separators=(",",":"))
