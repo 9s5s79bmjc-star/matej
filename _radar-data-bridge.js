@@ -55,7 +55,7 @@
 if(typeof window==='undefined'||window===parent||!window.name.startsWith('matej-world:'))return;
 try{if(parent.location.origin!==location.origin)return}catch{return}
 const id=window.name.slice('matej-world:'.length),tag='matej-world-v1';
-let Lref,map,frameView,nativeView,marks=new Map(),seq=0,detailSeq=0,sendTimer=null;
+let Lref,map,frameView,nativeView,marks=new Map(),seq=0,detailSeq=0,sendTimer=null,lastSent=0,worldPaused=false;
 const plain=v=>typeof v==='string'||typeof v==='number'?String(v).slice(0,200):'';
 const post=(type,v={})=>parent.postMessage({tag,id,type,...v},location.origin);
 const points=(m)=>{try{return m.getLatLng()}catch{return null}};
@@ -127,10 +127,10 @@ function classify(m){
  const route=m.worldRadarRecord?{from:plain(d.from),to:plain(d.to),dep:plain(d.dep),arr:plain(d.arr),depZone:plain(d.depZone),arrZone:plain(d.arrZone),gpsTs:Number.isFinite(d.gpsTs)?d.gpsTs:null}:{};
  return {title:title||tip,mode:mode||'other',operator,booking,gps,delay,speed,platform,positionKind,...route,color:/^#[0-9a-f]{6}$/.test(color)?color:''};
 }
-function queueSend(){if(!sendTimer)sendTimer=setTimeout(()=>{sendTimer=null;send()},150)}
+function queueSend(){if(worldPaused||sendTimer)return;sendTimer=setTimeout(()=>{sendTimer=null;if(!worldPaused)send()},Math.max(150,4000-(Date.now()-lastSent)))}
 function send(){
- if(!map||!map._loaded)return;
- let rows=[],bookings=[],next=new Map();
+ if(worldPaused||!map||!map._loaded)return;
+ lastSent=Date.now();let rows=[],bookings=[],next=new Map();
  map.eachLayer(m=>{
   if(rows.length>=6500&&bookings.length>=1000)return;
   const p=points(m);
@@ -171,9 +171,9 @@ function detail(m){
 }
 window.addEventListener('message',e=>{
  if(e.source!==parent||e.origin!==location.origin||e.data?.tag!==tag||e.data.id!==id)return;
- if(e.data.type==='view'){frameView=e.data;applyView()}else if(e.data.type==='detailRequest')detail(e.data);
+ if(e.data.type==='view'){frameView=e.data;applyView()}else if(e.data.type==='pause'){worldPaused=!!e.data.paused;if(!worldPaused)queueSend()}else if(e.data.type==='detailRequest')detail(e.data);
 });
-setInterval(queueSend,1800);
+setInterval(queueSend,4000);
 setTimeout(()=>{if(!map&&window.L?.Map)captureLeaflet(window.L);if(!map)post('waiting',{status:'Čekám na kompatibilní mapu zdroje'})},12000);
 })();
 

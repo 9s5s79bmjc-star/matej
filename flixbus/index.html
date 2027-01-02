@@ -337,7 +337,9 @@ function popup(v,p){
  return '<li><span class="stopname">'+esc(a[0])+platform+'</span><div class="stoptimes">'+events+'</div></li>';
  }).join('')+'</ul>'+(meta?.note?'<p><small>'+esc(meta.note)+'</small></p>':'')+(meta?.via?.length?'<p><b>Další zastávky (bez ověřených časů):</b> '+esc(meta.via.join(', '))+'</p>':'')+'<p><small>'+(meta?(meta.kind==='published schedule'?'Zveřejněný pravidelný jízdní řád; jednotlivé odjezdy a svátky nejsou vždy potvrzené. ':'Datovaný výpis jízdních řádů z prodeje; pouze ověřené zastávky. ')+'Zdroj: '+esc((meta.source||'').replace(/^https?:\/\//,'').split('/')[0]):'Zdroj: veřejný jízdní řád GTFS.')+'</small></p>';
 }
+let worldPaused=false;
 function draw(){
+ if(worldMode&&worldPaused)return;
  geoBounds=worldMode?(worldView?L.latLngBounds([worldView.bounds.s,worldView.bounds.w],[worldView.bounds.n,worldView.bounds.e]):L.latLngBounds([-85,-180],[85,180])):map.getBounds();geoZoom=worldMode?(worldView?.zoom??0):map.getZoom();
  const worldRows=[];
  const now=Date.now()/1000,bounds=geoBounds.pad(.1),keep=new Set(), count=active.reduce((a,v)=>{
@@ -374,6 +376,7 @@ if(worldMode){
  window.addEventListener('message',e=>{
   const m=e.data;if(e.source!==parent||e.origin!==location.origin||m?.tag!==worldTag||m.id!==worldId)return;
   if(m.type==='view'&&m.bounds&&['s','w','n','e'].every(k=>Number.isFinite(m.bounds[k]))&&m.bounds.s<=m.bounds.n&&m.bounds.w<=m.bounds.e){worldView=m;draw();}
+  if(m.type==='pause'){worldPaused=!!m.paused;if(!worldPaused)draw()}
   if(m.type==='detailRequest'){
    const v=active.find(x=>x.key===m.k),p=v&&position(v,Date.now()/1000);if(!p)return;
    const doc=new DOMParser().parseFromString(popup(v,p),'text/html');
@@ -388,7 +391,7 @@ if(worldMode){
 refreshSchedules(true);refreshRT();refreshGPS();
 setInterval(refreshGPS,60000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshGPS();});
-setInterval(rebuild,15000);setInterval(draw,2000);setInterval(refreshRT,60000);
+setInterval(rebuild,15000);setInterval(draw,worldMode?5000:2000);setInterval(refreshRT,60000);
 setInterval(()=>refreshSchedules(false),180000);
 setInterval(()=>refreshSchedules(true),1800000);
 window.addEventListener('online',()=>{refreshSchedules(true);refreshRT();refreshGPS();});
