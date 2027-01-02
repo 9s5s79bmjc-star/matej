@@ -1,0 +1,42 @@
+name: Refresh compact world timetable overview
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/world_overview.py'
+      - '.github/workflows/world-overview.yml'
+permissions:
+  contents: write
+concurrency:
+  group: world-overview-cache-v1
+  cancel-in-progress: false
+jobs:
+  overview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            nove-radary
+            scripts/world_overview.py
+          sparse-checkout-cone-mode: false
+      - name: Compute two-hour overview from valid source calendars
+        run: |
+          python3 -m py_compile scripts/world_overview.py
+          python3 scripts/world_overview.py "$RUNNER_TEMP/world-overview.json.gz"
+          ls -lh "$RUNNER_TEMP/world-overview.json.gz"
+      - name: Publish only the disposable generated cache branch
+        run: |
+          git config user.name "World overview cache"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch=refs/heads/world-overview-cache-v1
+          old=$(git ls-remote --heads origin "$branch" | cut -f1)
+          blob=$(git hash-object -w "$RUNNER_TEMP/world-overview.json.gz")
+          tree=$(printf '100644 blob %s\tworld-overview.json.gz\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Generated world timetable overview")
+          git push --force-with-lease="$branch:$old" origin "$commit:$branch"

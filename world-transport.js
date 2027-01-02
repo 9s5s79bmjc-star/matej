@@ -21,6 +21,35 @@ const fmtTime=n=>Number.isFinite(n)?String(Math.floor(n/60)%24).padStart(2,'0')+
 const localTime=()=>new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const dayShift=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
 let selected=null,drawTimer=null,viewTimer=null,serial=0,lastShown=[], directTimer=null;
+let overview=null,overviewBusy=false,overviewStatus='čeká';
+const overviewURL='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/world-overview-cache-v1/world-overview.json.gz';
+async function fetchOverview(){
+ if(map.getZoom()>=5||overviewBusy)return;
+ overviewBusy=true;
+ try{
+  const r=await fetch(overviewURL,{cache:'no-cache',signal:AbortSignal.timeout(25000)});
+  if(!r.ok||!globalThis.DecompressionStream)throw Error('Přehled zatím nedostupný');
+  const next=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
+  if(next.version!==1||!Number.isFinite(next.start)||next.step!==300||!Array.isArray(next.countries))throw Error('Formát přehledu');
+  overview=next;overviewStatus='načten';
+ }catch{overviewStatus='zatím nedostupný'}finally{overviewBusy=false;scheduleDraw()}
+}
+function overviewRows(){
+ if(map.getZoom()>=5||!overview)return [];
+ const i=Math.floor((Date.now()/1000-overview.start)/overview.step);
+ if(i<0)return [];
+ const local=new Set([...sourceFrames.values()].filter(f=>!f.source.global&&f.loaded&&Date.now()-f.at<25000&&f.rows.length).map(f=>f.source.name));
+ const result=[];
+ for(const c of overview.countries){
+  if(local.has(c.name)||!Array.isArray(c.frames?.[i]))continue;
+  for(let j=0;j<c.frames[i].length;j++){
+   const [lat,lng,mode,n]=c.frames[i][j];
+   if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isSafeInteger(n)||n<1||Math.abs(lat)>90||Math.abs(lng)>180)continue;
+   result.push({key:'overview:'+c.code+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,country:c.name,source:c.name,title:'Souhrn jízdních řádů'});
+  }
+ }
+ return result;
+}
 function clock(zone){
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
  return {date:p.year+'-'+p.month+'-'+p.day,minute:+p.hour*60+ +p.minute+ +p.second/60};
@@ -100,7 +129,7 @@ function sync(){
    sourceFrames.set(s.id,f);frame.addEventListener('load',()=>sendView(f));$('sources').append(frame);
   }else sendView(f);
  }
- queueDirect();scheduleDraw();
+ queueDirect();if(map.getZoom()<5&&!overview)fetchOverview();scheduleDraw();
 }
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.data?.tag!==tag)return;
@@ -144,11 +173,11 @@ function flixIdentity(r){
  const m=txt(r.title).match(/^cz-flix(?:-gb)?\|(.+)\|(\d+)$/);return m?m[1]+'|'+m[2]:'';
 }
 function rows(){
- const now=Date.now(),b=worldBounds(),all=publishedRows.slice();
+ const now=Date.now(),b=worldBounds(),all=publishedRows.concat(overviewRows());
  for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000)all.push(...f.rows);
  const seen=new Set(),flixSeen=new Set(),out=[];
  all.sort((a,b)=>Number(b.gps)-Number(a.gps)||Number(b.sourceId===globalFlix.id)-Number(a.sourceId===globalFlix.id));
- for(const r of all){if(!visible(r,b))continue;const fx=flixIdentity(r);let key=r.sourceId===globalFlix.id?r.key:r.title?Math.round(r.lat*2000)+'|'+Math.round(r.lng*2000)+'|'+tidy(r.title):r.key;if(seen.has(key)||(fx&&flixSeen.has(fx)))continue;seen.add(key);if(fx)flixSeen.add(fx);out.push(r)}
+ for(const r of all){if(!visible(r,b))continue;const fx=flixIdentity(r);let key=r.overview||r.sourceId===globalFlix.id?r.key:r.title?Math.round(r.lat*2000)+'|'+Math.round(r.lng*2000)+'|'+tidy(r.title):r.key;if(seen.has(key)||(fx&&flixSeen.has(fx)))continue;seen.add(key);if(fx)flixSeen.add(fx);out.push(r)}
  return out;
 }
 function render(){
@@ -156,15 +185,15 @@ function render(){
  lastShown=list;
  for(let r of list){
   let key=r.key;if(cluster){let p=map.project([r.lat,r.lng],z);key='c:'+Math.floor(p.x/cell)+':'+Math.floor(p.y/cell)}
-  let bucket=buckets.get(key);if(!bucket)buckets.set(key,bucket={key,rows:[],lat:0,lng:0});bucket.rows.push(r);bucket.lat+=r.lat;bucket.lng+=r.lng;
+  let bucket=buckets.get(key);if(!bucket)buckets.set(key,bucket={key,rows:[],lat:0,lng:0,n:0});const n=r.weight||1;bucket.rows.push(r);bucket.lat+=r.lat*n;bucket.lng+=r.lng*n;bucket.n+=n;
  }
  for(const v of buckets.values()){
-  const n=v.rows.length,r=v.rows[0],pos=[v.lat/n,v.lng/n],key=v.key;
-  const isCluster=n>1,mode=isCluster?v.rows.every(x=>x.mode===r.mode)?r.mode:'other':r.mode;
+  const n=v.n,r=v.rows[0],pos=[v.lat/n,v.lng/n],key=v.key;
+  const isCluster=n>1||v.rows.some(x=>x.overview),mode=isCluster?v.rows.every(x=>x.mode===r.mode)?r.mode:'other':r.mode;
   const radius=isCluster?Math.min(15,6+Math.log2(n)*1.35):z>=12?7:z>=8?5.8:4.7;
   const col=colors[mode]||colors.other;
   let m=drawn.get(key);
-  if(!m){m=L.circleMarker(pos,{renderer:canvas,radius,color:'#fff',weight:1.3,fillColor:col,fillOpacity:.9,bubblingMouseEvents:false}).addTo(plotted);m.on('click',()=>{let x=m.bucket;if(x.rows.length>1){map.setView([x.lat/x.rows.length,x.lng/x.rows.length],Math.min(18,map.getZoom()+2),{animate:true})}else openTrip(x.rows[0])});drawn.set(key,m)}
+  if(!m){m=L.circleMarker(pos,{renderer:canvas,radius,color:'#fff',weight:1.3,fillColor:col,fillOpacity:.9,bubblingMouseEvents:false}).addTo(plotted);m.on('click',()=>{let x=m.bucket;if(x.n>1||x.rows.some(r=>r.overview)){map.setView([x.lat/x.n,x.lng/x.n],Math.min(18,map.getZoom()+2),{animate:true})}else openTrip(x.rows[0])});drawn.set(key,m)}
   m.bucket=v;m.setLatLng(pos);m.setRadius(radius);m.setStyle({fillColor:col,weight:r.gps?2.3:1.1,color:r.gps?'#147650':'#fff',fillOpacity:.92});
   if(isCluster){if(!m.getTooltip())m.bindTooltip(String(n),{permanent:true,direction:'center',className:'count-label',interactive:false,opacity:1});else m.setTooltipContent(String(n));
   }else if(m.getTooltip())m.unbindTooltip();
@@ -173,12 +202,13 @@ function render(){
  for(let [key,m] of drawn)if(!keep.has(key)){plotted.removeLayer(m);drawn.delete(key)}
  const gps=list.filter(r=>r.gps).length,frames=[...sourceFrames.values()],regional=frames.filter(f=>!f.source.global),loaded=frames.filter(f=>f.loaded&&Date.now()-f.at<25000).length,withRows=regional.filter(f=>f.loaded&&Date.now()-f.at<25000&&f.rows.length).length,relevant=relevantDirect(),directOK=relevant.filter(m=>direct.get(m[0])?.data).length,flix=sourceFrames.get(globalFlix.id),flixReady=flix?.loaded&&Date.now()-flix.at<25000;
  const loading=frames.some(f=>!f.loaded||/načít|čekám|loading/i.test(f.status))||relevant.some(m=>!direct.get(m[0])?.fetched);
- $('count').textContent=list.length.toLocaleString('cs-CZ')+(list.length===1?' poloha':list.length>=2&&list.length<=4?' polohy':' poloh');
- $('status').textContent=(withRows+'/'+regional.length+' oblastních zdrojů s polohami')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+' · '+(flixReady?flix.status||'FlixBus načten':'FlixBus se načítá')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS dle zdrojů':'');
- $('note').textContent=(z<2.8?'Světový přehled – přibližte oblast pro podrobnější pokrytí.':loading?'Načítám další zdroje této oblasti…':'Počet pouze v zobrazené oblasti · pokrytí není úplné.')+' · '+localTime();
+ const count=list.reduce((n,r)=>n+(r.weight||1),0),overviewCountries=new Set(list.filter(r=>r.overview).map(r=>r.country)).size,flixCount=list.filter(r=>r.sourceId===globalFlix.id).length;
+ $('count').textContent=count.toLocaleString('cs-CZ')+(count===1?' poloha':count>=2&&count<=4?' polohy':' poloh');
+ $('status').textContent=(withRows+'/'+regional.length+' oblastních radarů')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+(z<5?' · světové JŘ: '+(overviewCountries?overviewCountries+' zemí':overviewBusy?'načítám':overviewStatus):'')+' · FlixBus: '+(flixReady?flixCount.toLocaleString('cs-CZ'):'načítám')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS':'');
+ $('note').textContent=(z<2.8?(overviewCountries?'Souhrny jízdních řádů po 5 min · přibližte pro jednotlivé spoje.':'Světový přehled je zatím částečný · přibližte oblast.'):loading?'Načítám další zdroje této oblasti…':'Počet pouze v zobrazené oblasti · pokrytí není úplné.')+' · '+localTime();
  if(!list.length&&loaded+directOK>0&&!loading)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy.';
 }
 function scheduleDraw(){if(!drawTimer)drawTimer=setTimeout(render,100)}
 map.on('moveend zoomend',()=>{clearTimeout(viewTimer);viewTimer=setTimeout(sync,160);scheduleDraw()});
 map.on('popupclose',()=>{selected=null});
-sync();setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);
+sync();setInterval(fetchOverview,120000);setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);
