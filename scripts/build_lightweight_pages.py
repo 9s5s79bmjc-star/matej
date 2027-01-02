@@ -13,7 +13,8 @@ HELPERS = ("scripts/build_lightweight_pages.py", "scripts/pages-data-bridge.js",
 BRIDGE = '<script src="/matej/_radar-data-bridge.js"></script>'
 WORLD_SOURCES = json.loads(Path(__file__).with_name("world-source-map.json").read_text(encoding="utf-8"))
 WORLD_ALIAS_PATHS = set(WORLD_SOURCES.values())
-RETIRED_PORTALS = {"radary-lovable.html", "nove-radary/index.html"}
+RETIRED_PORTALS = {"radary-lovable.html", "nove-radary/index.html",
+                   "coach-world-radar/README.md"}  # Jekyll readme-index must not recreate retired index.html
 
 def public_path(p):
     return WORLD_SOURCES.get(p, p)

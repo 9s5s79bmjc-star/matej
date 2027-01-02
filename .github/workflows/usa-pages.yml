@@ -40,15 +40,16 @@ jobs:
               "Refresh FlixBus radar data": ("flixbus/index.html", "", "flix", "Europe/Prague"),
           }
           def get(url, limit=None):
-              for attempt in range(3):
+              attempts = 12 if url.startswith(root) else 3
+              for attempt in range(attempts):
                   try:
                       req = urllib.request.Request(url, headers={"User-Agent":"Matej public radar verifier", "Cache-Control":"no-cache"})
                       with urllib.request.urlopen(req, timeout=25) as response:
                           return response.read() if limit is None else response.read(limit)
                   except Exception:
-                      if attempt == 2:
+                      if attempt == attempts - 1:
                           raise
-                      time.sleep(2 * (attempt + 1))
+                      time.sleep(10 if url.startswith(root) else 2 * (attempt + 1))
           def today(zone):
               return now.astimezone(ZoneInfo(zone)).date().isoformat()
           def verify(name):

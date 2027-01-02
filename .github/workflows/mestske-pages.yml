@@ -31,15 +31,16 @@ jobs:
           raw = "https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/mestske-data/"
           today = datetime.now(ZoneInfo("Europe/Rome")).date().isoformat()
           def get(url):
-              for attempt in range(3):
+              attempts = 12 if url.startswith(root) else 3
+              for attempt in range(attempts):
                   try:
                       req=urllib.request.Request(url+"?audit="+str(time.time_ns()),headers={"Cache-Control":"no-cache","User-Agent":"Matěj radar feed audit".encode("ascii","ignore").decode()})
                       with urllib.request.urlopen(req,timeout=35) as res:
                           if res.status != 200: raise RuntimeError(f"HTTP {res.status}")
                           return res.read()
                   except Exception:
-                      if attempt==2: raise
-                      time.sleep(2*(attempt+1))
+                      if attempt==attempts-1: raise
+                      time.sleep(10 if url.startswith(root) else 2*(attempt+1))
           catalog=json.loads(get(raw+"index.json"))
           cities=("monaco","pisa","bologna")
           for city in cities:

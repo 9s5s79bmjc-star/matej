@@ -19,20 +19,30 @@ jobs:
           python3 - <<'PY'
           import datetime as dt, gzip, json, re, urllib.request, time
           base = 'https://9s5s79bmjc-star.github.io/matej/'
-          def fetch(path):
-              req = urllib.request.Request(base + path, headers={'User-Agent':'Matej radar source check','Cache-Control':'no-cache'})
-              with urllib.request.urlopen(req, timeout=60) as response:
-                  assert response.status == 200, (path, response.status)
-                  return response.read()
+          raw = 'https://raw.githubusercontent.com/9s5s79bmjc-star/matej/main/'
+          def fetch(path, data=False):
+              # Match the runtime data bridge: current large data files live in the source repository.
+              origin = raw if data else base
+              attempts = 3 if data else 12
+              for attempt in range(attempts):
+                  try:
+                      req = urllib.request.Request(origin + path + '?audit=' + str(time.time_ns()), headers={'User-Agent':'Matej radar source check','Cache-Control':'no-cache'})
+                      with urllib.request.urlopen(req, timeout=30) as response:
+                          assert response.status == 200, (path, response.status)
+                          return response.read()
+                  except Exception as exc:
+                      if attempt == attempts - 1:
+                          raise RuntimeError(f'{origin}{path}: {exc}') from exc
+                      time.sleep(2 if data else 10)
           html = fetch('world-source-nizozemsko-radar.html').decode()
           assert 'nizozemsko-novy-worker.js' in html, 'Published Netherlands page is not using the current worker'
           worker = fetch('nizozemsko-novy-worker.js')
           assert len(worker) > 100, 'Worker unavailable'
-          manifest = json.loads(fetch('nizozemsko-data/manifest.json'))
+          manifest = json.loads(fetch('nizozemsko-data/manifest.json', data=True))
           key = dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H')
           file = manifest['hours'].get(key)
           assert isinstance(file,str) and re.fullmatch(r'\d{8}-\d{2}\.jsonl\.gz',file), f'No published hourly timetable for {key}'
-          packed = fetch('nizozemsko-data/' + file)
+          packed = fetch('nizozemsko-data/' + file, data=True)
           records = [json.loads(line) for line in gzip.decompress(packed).splitlines() if line.strip()]
           assert records and all(isinstance(r,dict) and all(isinstance(r.get(k),list) for k in ('stops','routes','trips')) for r in records), 'Invalid current hour packet'
           assert sum(len(r['trips']) for r in records)>0, 'No timetable trips in current hour'
