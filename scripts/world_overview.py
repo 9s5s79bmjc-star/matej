@@ -119,16 +119,22 @@ def main(out):
     timestamps=[start+i*STEP for i in range(N)]
     legacy=read(ROOT/"legacy-coverage.json")
     countries=[]
+    used_files=set()
     for code,name in COUNTRIES.items():
         folder=ROOT/code
         if not (folder/"manifest.json").is_file(): continue
         manifest=read(folder/"manifest.json")
         sources=manifest.get("sources",[])
+        if not isinstance(sources,list):
+            print(f"{code}: different timetable format; use detailed radar")
+            continue
         sources=sources+[s for s in legacy.get(code,[]) if not s.get("replaces") or not any(v.get("id")==s["replaces"] and v.get("file") for v in sources)]
         frames=[defaultdict(lambda:[0,0.0,0.0]) for _ in timestamps]
         ok=failed=0
         for source in sources:
             if not source.get("file"): continue
+            path=(folder/source["file"]).resolve()
+            if path in used_files: continue
             try:
                 d=load_data(folder,source)
                 results=collect(d,timestamps)
@@ -137,6 +143,7 @@ def main(out):
                         g=dst[key]
                         for i in range(3): g[i]+=v[i]
                 ok+=1
+                used_files.add(path)
                 del d,results
             except Exception as e:
                 failed+=1
