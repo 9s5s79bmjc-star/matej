@@ -53,8 +53,8 @@ SCRIPT=r"""async (s)=>{
  document.body.append(frame);
  return await new Promise(resolve=>{
    const t=setInterval(()=>{
-     const elapsed=performance.now()-start;
-     if(elapsed>=35000||(elapsed>=12000&&latest?.rows.length&&performance.now()-lastChange>=3500&&!/načít|čekám|loading/i.test(latest.status))){
+     const elapsed=performance.now()-start,slow=['Austrálie','Austrálie GPS','Kanada','USA','Nový Zéland','Indie','Ázerbájdžán','Švédsko a Stockholm'].includes(s.name);
+     if(elapsed>=(slow?60000:35000)||(elapsed>=12000&&latest?.rows.length&&performance.now()-lastChange>=3500&&!/načít|čekám|loading/i.test(latest.status))){
        clearInterval(t);window.removeEventListener('message',onmsg);
        resolve(latest||{rows:[],status:'Bez odpovědi',at:Date.now()});
      }
@@ -99,11 +99,16 @@ async def main(out):
         browser=await pw.chromium.launch(headless=True,args=["--disable-dev-shm-usage"])
         context=await browser.new_context(viewport={"width":1280,"height":920},locale="cs-CZ",timezone_id="Europe/Prague",service_workers="block")
         bridge=Path('_radar-data-bridge.js').read_text(encoding='utf-8')
+        patched_paths=["world-source-pobalti-radar.html","world-source-dublin-radar.html","world-source-finsko-radar.html","stockholm-radar.js","norsko-radar.js","novy-zeland/world-source.html","nove-radary/radar.js"]
+        patched={('/matej/'+p):Path(p).read_text(encoding='utf-8') for p in patched_paths if Path(p).is_file()}
         async def route(r):
             if r.request.url==COLLECTOR:
                 await r.fulfill(status=200,content_type="text/html; charset=utf-8",body="<!doctype html><meta charset=utf-8><title>Regional overview collector</title><style>body{margin:0}</style><body></body>")
             elif urllib.parse.urlsplit(r.request.url).netloc=="9s5s79bmjc-star.github.io" and urllib.parse.urlsplit(r.request.url).path=="/matej/_radar-data-bridge.js":
                 await r.fulfill(status=200,content_type="application/javascript; charset=utf-8",body=bridge)
+            elif urllib.parse.urlsplit(r.request.url).netloc=="9s5s79bmjc-star.github.io" and urllib.parse.urlsplit(r.request.url).path in patched:
+                path=urllib.parse.urlsplit(r.request.url).path
+                await r.fulfill(status=200,content_type=("application/javascript" if path.endswith(".js") else "text/html")+"; charset=utf-8",body=patched[path])
             elif r.request.resource_type=="image":
                 await r.abort()
             else:await r.continue_()
@@ -114,7 +119,7 @@ async def main(out):
                 page=await context.new_page()
                 try:
                     await page.goto(COLLECTOR,wait_until="domcontentloaded",timeout=12000)
-                    snap=await asyncio.wait_for(page.evaluate(SCRIPT,src),timeout=45)
+                    snap=await asyncio.wait_for(page.evaluate(SCRIPT,src),timeout=75)
                     data=aggregate(src,snap)
                     count=sum(v[3] for v in data)
                     record={"id":src["id"],"name":src["name"],"parent":PARENT.get(src["name"]),"captured":int(snap["at"]/1000),"rows":data,"status":snap["status"][:180],"limited":len(snap["rows"])>=6500}

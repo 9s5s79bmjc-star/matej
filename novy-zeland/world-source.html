@@ -166,6 +166,7 @@ function tick(){
    marker=L.circleMarker(p,{renderer,radius:t[1]==='rail'||t[1]==='ferry'?7:5.5,color:col,weight:3,fillColor:'#ffffff',fillOpacity:.92,opacity:.95}).addTo(vehicleLayer);
    marker.bindPopup(()=>vehiclePopup(t),{maxWidth:310,autoPanPaddingTopLeft:[10,90],autoPanPaddingBottomRight:[10,85]});active.set(id,marker);
   }else marker.setLatLng(p);
+  marker.worldRadarKey=id;marker.worldRadarRecord={mode:t[1],operator:t[2],name:t[3],head:t[4],positionKind:'Odhad podle jízdního řádu · nikoli GPS'};
  }
  for(const [id,m] of active)if(!seen.has(id)){vehicleLayer.removeLayer(m);active.delete(id)}
  status.textContent=c.hh+' NZ · odhad';

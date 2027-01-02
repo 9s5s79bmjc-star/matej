@@ -26,6 +26,13 @@ jobs:
             world-transport.js
             _radar-data-bridge.js
             scripts/world_regional_cache.py
+            world-source-pobalti-radar.html
+            world-source-dublin-radar.html
+            world-source-finsko-radar.html
+            stockholm-radar.js
+            norsko-radar.js
+            novy-zeland/world-source.html
+            nove-radary/radar.js
           sparse-checkout-cone-mode: false
       - name: Install browser for existing source views
         run: |

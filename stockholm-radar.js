@@ -75,7 +75,7 @@ function draw(){if(!data)return;const clock=getClock();if(!data.dates.includes(c
 for(const v of active){const p=position(v,clock.sec);if(!p||!local(p.lat,p.lon)||!bounds.contains([p.lat,p.lon]))continue;keep.add(v.id);const stored=delays.get(v.id),late=stored&&Date.now()-stored.at<120000&&stored.value>0;let m=dots.get(v.id);
 if(!m){m=L.circleMarker([p.lat,p.lon],{renderer:vr,radius:r,weight:late?3:1.75,color:late?"#c31c32":"#fff",fillColor:colors[v.mode],fillOpacity:.9}).on("click",()=>openTrip(v)).addTo(veh);dots.set(v.id,m)}
 else{m.setLatLng([p.lat,p.lon]);m.setRadius(r);m.setStyle({color:late?"#c31c32":"#fff",weight:late?3:1.75})}
-if(selected===v.id&&selection)selection.setLatLng([p.lat,p.lon])}
+m.worldRadarKey=v.id;m.worldRadarRecord={mode:({suburban:"rail",high:"rail",night:"rail",coach:"bus"})[v.mode]||(v.mode==="airport"?((+v.r[2]===2||+v.r[2]>=100&&+v.r[2]<200||/arlanda express/i.test(v.r.join(" ")))?"rail":"bus"):v.mode),name:routeTitle(v),operator:v.r[3],head:v.t[3],positionKind:"Odhad podle jízdního řádu · nikoli GPS"};if(selected===v.id&&selection)selection.setLatLng([p.lat,p.lon])}
 for(const [id,m] of dots){if(!keep.has(id)){veh.removeLayer(m);dots.delete(id)}}}
 function scheduledBoard(stop,site){if(!data)return [];const clock=getClock(),hits=new Set();for(const [id,s] of Object.entries(data.stops)){if(stop&&s===stop||site&&norm(s[0])===norm(site.name)&&map.distance([s[1],s[2]],[site.lat,site.lon])<900)hits.add(id)}if(!hits.size)return [];
 let items=[];for(const v of active){for(const stop of v.ss){if(hits.has(stop[0])){const delta=stop[2]+v.shift-clock.sec;if(delta>=-60&&delta<=7200)items.push({v,stop,delta})}}}return items.sort((a,b)=>a.delta-b.delta)}

@@ -96,7 +96,7 @@ let selected=null,drawTimer=null,viewTimer=null,serial=0,lastShown=[], directTim
 let overview=null,overviewBusy=false,overviewStatus='čeká',regionalOverview=null,regionalBusy=false,regionalStatus='čeká';
 const regionalURL='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/world-regional-cache-v1/regional.json.gz';
 async function fetchRegionalOverview(){
- if(map.getZoom()>=5||regionalBusy)return;
+ if(map.getZoom()>=8||regionalBusy)return;
  regionalBusy=true;
  try{
   const r=await fetch(regionalURL,{cache:'no-cache',signal:AbortSignal.timeout(25000)});
@@ -107,23 +107,29 @@ async function fetchRegionalOverview(){
  }catch{regionalStatus='zatím nedostupné'}finally{regionalBusy=false;scheduleDraw()}
 }
 function regionalRows(scheduled){
- if(map.getZoom()>=5||!regionalOverview)return [];
- const now=Date.now()/1000,covered=new Set(scheduled.map(r=>r.country));
- for(const f of sourceFrames.values())if(f.loaded&&Date.now()-f.at<25000&&f.rows.length)covered.add(f.source.name);
- for(const r of publishedRows)covered.add(r.source);
+ if(map.getZoom()>=8||!regionalOverview)return [];
+ const now=Date.now()/1000,b=worldBounds(),covered=new Set(scheduled.map(r=>r.country));
+ for(const r of publishedRows)if(visible(r,b))covered.add(r.source);
+ const local=new Map();
+ for(const f of sourceFrames.values())if(f.loaded&&!f.source.global&&Date.now()-f.at<25000){
+  const rs=f.rows.filter(r=>visible(r,b));local.set(f.source.name,{n:rs.length,gps:rs.some(r=>r.gps)});
+ }
  const result=[];
  for(const c of regionalOverview.regions){
   if(covered.has(c.name)||covered.has(c.parent)||!Number.isFinite(c.captured)||now<c.captured-60||now-c.captured>2400||!Array.isArray(c.rows))continue;
-  for(let j=0;j<c.rows.length;j++){
-   const [lat,lng,mode,n]=c.rows[j];if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isSafeInteger(n)||n<1||Math.abs(lat)>90||Math.abs(lng)>180)continue;
-   result.push({key:'regional:'+c.id+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,snapshot:true,country:c.name,source:c.name,title:'Poslední snímek oblasti',captured:c.captured});
+  const rows=c.rows.filter(r=>Number.isFinite(r[0])&&Number.isFinite(r[1])&&Number.isSafeInteger(r[3])&&r[3]>0&&visible({lat:r[0],lng:r[1]},b));
+  const n=rows.reduce((sum,r)=>sum+r[3],0),current=local.get(c.name)||local.get(c.parent);
+  if(!n||current?.gps||current?.n>=n)continue;
+  for(let j=0;j<rows.length;j++){
+   const [lat,lng,mode,n]=rows[j];
+   result.push({key:'regional:'+c.id+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,snapshot:true,country:c.name,source:c.name,parent:c.parent,title:'Poslední snímek oblasti',captured:c.captured});
   }
  }
  return result;
 }
 const overviewURL='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/world-overview-cache-v1/world-overview.json.gz';
 async function fetchOverview(){
- if(map.getZoom()>=5||overviewBusy)return;
+ if(map.getZoom()>=8||overviewBusy)return;
  overviewBusy=true;
  try{
   const r=await fetch(overviewURL,{cache:'no-cache',signal:AbortSignal.timeout(25000)});
@@ -134,14 +140,14 @@ async function fetchOverview(){
  }catch{overviewStatus='zatím nedostupný'}finally{overviewBusy=false;scheduleDraw()}
 }
 function overviewRows(){
- if(map.getZoom()>=5||!overview)return [];
+ if(map.getZoom()>=8||!overview)return [];
  const i=Math.floor((Date.now()/1000-overview.start)/overview.step);
  if(i<0)return [];
- const local=new Map([...sourceFrames.values()].filter(f=>!f.source.global&&f.loaded&&Date.now()-f.at<25000&&f.rows.length).map(f=>[f.source.name,f.rows.length]));
+ const b=worldBounds();const local=new Map([...sourceFrames.values()].filter(f=>!f.source.global&&f.loaded&&Date.now()-f.at<25000&&f.rows.length).map(f=>[f.source.name,f.rows.filter(r=>visible(r,b)).length]));
  const result=[];
  for(const c of overview.countries){
   if(!Array.isArray(c.frames?.[i]))continue;
-  const total=c.frames[i].reduce((n,r)=>n+(Number.isSafeInteger(r[3])?r[3]:0),0);
+  const total=c.frames[i].reduce((n,r)=>n+(Number.isSafeInteger(r[3])&&visible({lat:r[0],lng:r[1]},b)?r[3]:0),0);
   if((local.get(c.name)||0)>=total)continue;
   for(let j=0;j<c.frames[i].length;j++){
    const [lat,lng,mode,n]=c.frames[i][j];
@@ -225,12 +231,12 @@ function sync(){
   let f=sourceFrames.get(s.id);
   if(!f){
    const frame=document.createElement('iframe');frame.name=(s.global?'matej-flixbus:':'matej-world:')+s.id;frame.title='Datový zdroj '+s.name;frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.loading='eager';
-   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');if(!s.global)u.searchParams.set('v','20270102-booking4');frame.src=u.href;
+   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');if(!s.global)u.searchParams.set('v','20270102-positions5');frame.src=u.href;
    f={source:s,frame,rows:[],bookings:[],loaded:false,status:'Načítám',started:Date.now()};
    sourceFrames.set(s.id,f);frame.addEventListener('load',()=>sendView(f));$('sources').append(frame);
   }else sendView(f);
  }
- queueDirect();if(map.getZoom()<5){if(!overview)fetchOverview();if(!regionalOverview)fetchRegionalOverview()}scheduleDraw();
+ queueDirect();if(map.getZoom()<8){if(!overview)fetchOverview();if(!regionalOverview)fetchRegionalOverview()}scheduleDraw();
 }
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.data?.tag!==tag)return;
@@ -280,7 +286,7 @@ function flixIdentity(r){
  const m=txt(r.title).match(/^cz-flix(?:-gb)?\|(.+)\|(\d+)$/);return m?m[1]+'|'+m[2]:'';
 }
 function rows(){
- const now=Date.now(),b=worldBounds(),scheduled=overviewRows(),suppressed=new Set(scheduled.map(r=>r.country)),all=publishedRows.concat(scheduled,regionalRows(scheduled));
+ const now=Date.now(),b=worldBounds(),scheduled=overviewRows(),snapshots=regionalRows(scheduled),suppressed=new Set([...scheduled,...snapshots].flatMap(r=>[r.country,r.parent].filter(Boolean))),all=publishedRows.concat(scheduled,snapshots);
  for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000&&!suppressed.has(f.source.name))all.push(...f.rows);
  const seen=new Set(),flixSeen=new Set(),out=[];
  all.sort((a,b)=>Number(b.gps)-Number(a.gps)||Number(b.sourceId===globalFlix.id)-Number(a.sourceId===globalFlix.id));
@@ -310,7 +316,7 @@ function renderBookings(){
  for(const r of nearest){
   let m=bookingDrawn.get(r.key);const cluster=r.globalBooking&&r.count>1;
   if(!m){m=L.circleMarker([r.lat,r.lng],{pane:'worldReservations',renderer:bookingRenderer,radius:8,color:'#793cba',weight:2.6,fillColor:'#ffffff',fillOpacity:.96,bubblingMouseEvents:false}).addTo(bookingLayer);m.on('click',()=>{let x=m.record;if(x.globalBooking){if(x.count>1&&map.getZoom()<7)map.setView([x.lat,x.lng],Math.min(8,map.getZoom()+2),{animate:true});else openBookingPlace(x)}else openTrip(x)});bookingDrawn.set(r.key,m)}
-  m.record=r;m.setLatLng([r.lat,r.lng]);m.setRadius(cluster?Math.min(16,8+Math.log2(r.count)*1.5):8);
+  m.record=r;let pos=[r.lat,r.lng];if(z<5&&r.globalBooking){const p=map.project(pos,z);pos=map.unproject([p.x+12,p.y-12],z)}m.setLatLng(pos);m.setRadius(z<5?Math.min(10,6+Math.log2(Math.max(1,r.count))*.9):cluster?Math.min(13,7+Math.log2(r.count)*1.1):8);
   if(cluster){if(!m.getTooltip())m.bindTooltip(String(r.count),{permanent:true,direction:'center',className:'booking-label',opacity:1,interactive:false});else m.setTooltipContent(String(r.count))}
   else if(m.getTooltip())m.unbindTooltip();
   keep.add(r.key);
@@ -319,7 +325,7 @@ function renderBookings(){
  return nearest.reduce((n,r)=>n+(r.globalBooking?r.count:1),0);
 }
 function render(){
- drawTimer=null;const list=rows(),z=map.getZoom(),buckets=new Map(),keep=new Set(),cluster=z<8||list.length>3500,cell=z<4?30:z<8?20:12;
+ drawTimer=null;const list=rows(),z=map.getZoom(),buckets=new Map(),keep=new Set(),cluster=z<8||list.length>3500,cell=z<4?22:z<8?15:10;
  lastShown=list;
  for(let r of list){
   let key=r.key;if(cluster){let p=map.project([r.lat,r.lng],z);key='c:'+Math.floor(p.x/cell)+':'+Math.floor(p.y/cell)}
@@ -328,7 +334,7 @@ function render(){
  for(const v of buckets.values()){
   const n=v.n,r=v.rows[0],pos=[v.lat/n,v.lng/n],key=v.key;
   const isCluster=n>1||v.rows.some(x=>x.overview),mode=isCluster?v.rows.every(x=>x.mode===r.mode)?r.mode:'other':r.mode;
-  const radius=isCluster?Math.min(15,6+Math.log2(n)*1.35):z>=12?7:z>=8?5.8:4.7;
+  const radius=isCluster?Math.min(12,5+Math.log2(n)*1.0):z>=12?7:z>=8?5.8:4.7;
   const col=colors[mode]||colors.other;
   let m=drawn.get(key);
   if(!m){m=L.circleMarker(pos,{renderer:canvas,radius,color:'#fff',weight:1.3,fillColor:col,fillOpacity:.9,bubblingMouseEvents:false}).addTo(plotted);m.on('click',()=>{let x=m.bucket;if(x.n>1||x.rows.some(r=>r.overview)){map.setView([x.lat/x.n,x.lng/x.n],Math.min(18,map.getZoom()+2),{animate:true})}else openTrip(x.rows[0])});drawn.set(key,m)}
@@ -343,8 +349,8 @@ function render(){
  const loading=frames.some(f=>!f.loaded||/načít|čekám|loading/i.test(f.status))||relevant.some(m=>!direct.get(m[0])?.fetched);
  const count=list.reduce((n,r)=>n+(r.weight||1),0),overviewCountries=new Set(list.filter(r=>r.overview&&!r.snapshot).map(r=>r.country)).size,snapshotCountries=new Set(list.filter(r=>r.snapshot).map(r=>r.country)).size,flixCount=list.filter(r=>r.sourceId===globalFlix.id).length;
  $('count').textContent=count.toLocaleString('cs-CZ')+(count===1?' poloha':count>=2&&count<=4?' polohy':' poloh');
- $('status').textContent=(withRows+'/'+regional.length+' oblastních radarů')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+(z<5?' · světové JŘ: '+(overviewCountries?overviewCountries+' oblastí':overviewBusy?'načítám':overviewStatus)+' · snímky: '+(snapshotCountries|| (regionalBusy?'načítám':regionalStatus)):'')+' · FlixBus: '+(flixReady?flixCount.toLocaleString('cs-CZ'):'načítám')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS':'')+(reservationPoints?' · '+reservationPoints+' míst odjezdů / rezervací':!bookingIndex?' · rezervace: '+bookingIndexStatus:'');
- $('note').textContent=(z<2.8?(snapshotCountries?'JŘ po 5 min · poslední snímky do 40 min · součet zdrojů.':overviewCountries?'JŘ po 5 min · součet zdrojů · přibližte pro jednotlivé spoje.':'Světový přehled je zatím částečný · přibližte oblast.'):loading?'Načítám další zdroje této oblasti…':'Počet pouze v zobrazené oblasti · pokrytí není úplné.')+' · '+localTime();
+ $('status').textContent=(withRows+'/'+regional.length+' oblastních radarů')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+(z<8?' · světové JŘ: '+(overviewCountries?overviewCountries+' oblastí':overviewBusy?'načítám':overviewStatus)+' · snímky: '+(snapshotCountries|| (regionalBusy?'načítám':regionalStatus)):'')+' · FlixBus: '+(flixReady?flixCount.toLocaleString('cs-CZ'):'načítám')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS':'')+(reservationPoints?' · '+reservationPoints+' míst odjezdů / rezervací':!bookingIndex?' · rezervace: '+bookingIndexStatus:'');
+ $('note').textContent=(z<8&&(snapshotCountries||overviewCountries)?(snapshotCountries?'JŘ po 5 min · poslední snímky do 40 min · součet zdrojů.':overviewCountries?'JŘ po 5 min · součet zdrojů · přibližte pro jednotlivé spoje.':'Světový přehled je zatím částečný · přibližte oblast.'):loading?'Načítám další zdroje této oblasti…':'Počet pouze v zobrazené oblasti · pokrytí není úplné.')+' · '+localTime();
  if(!list.length&&loaded+directOK>0&&!loading)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy.';
 }
 function scheduleDraw(){if(!drawTimer)drawTimer=setTimeout(render,100)}

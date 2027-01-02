@@ -70,7 +70,7 @@ if(window.L?.Map)captureLeaflet(window.L);
 else {let value=window.L;try{Object.defineProperty(window,'L',{configurable:true,get(){return value},set(v){value=v;captureLeaflet(v)}})}catch{}}
 function kind(value){
  let s=String(value??'').toLowerCase();
- if(/sleeper|nighttrain|railbed|lůžkov/.test(s))return 'rail';
+ if(/sleeper|nighttrain|railbed|lůžkov|^dart$|^suburban$/.test(s))return 'rail';
  if(/train|vlak|rail|železnic|^ice$|^ic$|^ec$/.test(s))return 'rail';
  if(/tram|streetcar/.test(s))return 'tram';
  if(/metro|subway|underground/.test(s))return 'metro';
@@ -85,7 +85,7 @@ function classify(m){
  const paneName=String(opt.pane||'');
  // The booking layer has fixed station pins and distinct moving estimates. Never count the former as vehicles.
  if(paneName==='publicBookingPins'&&!(m.record&&!Array.isArray(m.record)&&m.record.tz&&m.record.arrivalTz&&!m.record.fixedOnly))return null;
- const d=m.worldRadarRecord||m.record||m.current||m.trip||m.vehicle||m.data||m.row||m.v||m.item||m._x||m._trip||null;
+ const d=m.worldRadarRecord||m.record||m.current||m.trip||m.vehicle||m.data||m.row||m.v||m.item||m._x||m._trip||m.__trip||null;
  let title='',mode='',operator='',booking='',delay=null,speed=null,platform='',positionKind='',gps=/^gps(?:Pane)?$/i.test(opt.pane||'');
  if(Array.isArray(d)){if(typeof d[5]==='string'&&typeof d[3]==='number'&&typeof d[4]==='number'){mode=kind(d[5]);title=[plain(d[6]),plain(d[7])].filter(Boolean).join(' · ')}}
  else if(d&&typeof d==='object'){
@@ -100,7 +100,7 @@ function classify(m){
   gps=gps||d.gps===true||d.isGPS===true;
   if(Number.isFinite(d.delay))delay=d.delay;
   if(Number.isFinite(d.speed))speed=d.speed;
-  platform=plain(d.platform||d.track);positionKind=positionKind||plain(d.positionKind)||(m._x===d||m._trip===d||d.t&&!Array.isArray(d.t)?'Odhad podle jízdního řádu · nikoli GPS':'');
+  platform=plain(d.platform||d.track);positionKind=positionKind||plain(d.positionKind)||(m._x===d||m._trip===d||m.__trip===d&&!d.gps||d.t&&!Array.isArray(d.t)?'Odhad podle jízdního řádu · nikoli GPS':'');
  }
  let tip='';try{let v=m.getTooltip()?.getContent();if(typeof v==='string')tip=new DOMParser().parseFromString(v,'text/html').body.textContent?.trim().slice(0,180)||''}catch{}
  const cls=String(opt.className||opt.icon?.options?.className||'');
