@@ -20,7 +20,7 @@ function safeURL(s){try{let u=new URL(s);return u.protocol==='https:'?u.href:''}
 const fmtTime=n=>Number.isFinite(n)?String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0')+(n>=1440?' +'+Math.floor(n/1440)+' d.':''):'—';
 const localTime=()=>new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const dayShift=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
-let selected=null,drawTimer=null,viewTimer=null,serial=0, lastShown=[];
+let selected=null,drawTimer=null,viewTimer=null,serial=0,lastShown=[], directTimer=null;
 function clock(zone){
  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
  return {date:p.year+'-'+p.month+'-'+p.day,minute:+p.hour*60+ +p.minute+ +p.second/60};
@@ -48,8 +48,10 @@ function serviceRows(cfg,meta,clocks){
  return out;
 }
 function tickDirect(){publishedRows.length=0;const clocks=new Map();for(let state of direct.values())if(state.data)publishedRows.push(...serviceRows(state.data,state.meta,clocks));scheduleDraw()}
-async function fetchDirect(meta){let st=direct.get(meta[0])||{meta};direct.set(meta[0],st);try{const r=await fetch('./published-radar-data/'+meta[0]+'.json',{cache:'no-cache',signal:AbortSignal.timeout(25000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!Array.isArray(d.services))throw Error('neznámý formát');st.data=d;st.error=false}catch{st.error=true;st.data=null}tickDirect()}
-async function loadDirect(){for(let i=0;i<directFiles.length;i+=3)await Promise.all(directFiles.slice(i,i+3).map(fetchDirect))}
+async function fetchDirect(meta){let st=direct.get(meta[0])||{meta};direct.set(meta[0],st);if(st.loading||Date.now()-(st.fetched||0)<300000)return;st.loading=true;try{const r=await fetch('./published-radar-data/'+meta[0]+'.json',{cache:'no-cache',signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(!Array.isArray(d.services))throw Error('neznámý formát');st.data=d;st.error=false}catch{st.error=true}finally{st.fetched=Date.now();st.loading=false;tickDirect()}}
+function relevantDirect(){const b=worldBounds();return directFiles.filter(meta=>{const s=catalog.find(c=>c.name===meta[1].split(' – ')[0]);return !s||overlap(s,b)>0})}
+async function loadDirect(){const files=relevantDirect();let i=0;await Promise.all(Array.from({length:Math.min(4,files.length)},async()=>{while(i<files.length){const f=files[i++];if(relevantDirect().includes(f))await fetchDirect(f)}}))}
+function queueDirect(){clearTimeout(directTimer);directTimer=setTimeout(loadDirect,map.getZoom()<2.8?800:150)}
 function overlap(s,b){const x=Math.max(0,Math.min(s.e,b.e)-Math.max(s.w,b.w)),y=Math.max(0,Math.min(s.n,b.n)-Math.max(s.s,b.s));return x*y}
 function worldBounds(){const b=map.getBounds();return {w:Math.max(-180,b.getWest()),e:Math.min(180,b.getEast()),s:Math.max(-85,b.getSouth()),n:Math.min(85,b.getNorth())}}
 function wanted(){
@@ -67,7 +69,12 @@ function wanted(){
   const first=picks.map(n=>candidates.find(s=>s.name===n)).filter(Boolean);
   return [...first,...candidates.filter(s=>!first.includes(s)).sort((a,b)=>score(a)-score(b))].slice(0,limit);
  }
- return candidates.sort((a,b)=>score(a)-score(b)).slice(0,limit);
+ const ranked=candidates.sort((a,b)=>score(a)-score(b));
+ // The Czech rail/PID and regional MHD feeds are complementary. Keep both
+ // when the viewport is centred on Czechia; don't replace them with neighbours.
+ const cz=catalog[0],nearCZ=c.lat>=cz.s-.6&&c.lat<=cz.n+.6&&c.lng>=cz.w-.6&&c.lng<=cz.e+.6;
+ const local=nearCZ?ranked.filter(s=>s===catalog[0]||s===catalog[1]):[];
+ return [...local,...ranked.filter(s=>!local.includes(s))].slice(0,limit);
 }
 function sendView(f){
  if(!f.frame.contentWindow)return;
@@ -82,13 +89,13 @@ function sync(){
  for(const s of list){
   let f=sourceFrames.get(s.id);
   if(!f){
-   const frame=document.createElement('iframe');frame.name=(s.global?'matej-flixbus:':'matej-world:')+s.id;frame.title='Datový zdroj '+s.name;frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
-   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');frame.src=u.href;
+   const frame=document.createElement('iframe');frame.name=(s.global?'matej-flixbus:':'matej-world:')+s.id;frame.title='Datový zdroj '+s.name;frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;frame.loading='eager';
+   let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');if(!s.global)u.searchParams.set('v','20270102-fast1');frame.src=u.href;
    f={source:s,frame,rows:[],loaded:false,status:'Načítám',started:Date.now()};
    sourceFrames.set(s.id,f);frame.addEventListener('load',()=>sendView(f));$('sources').append(frame);
   }else sendView(f);
  }
- scheduleDraw();
+ queueDirect();scheduleDraw();
 }
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.data?.tag!==tag)return;
@@ -158,14 +165,14 @@ function render(){
   keep.add(key);
  }
  for(let [key,m] of drawn)if(!keep.has(key)){plotted.removeLayer(m);drawn.delete(key)}
- const gps=list.filter(r=>r.gps).length,loaded=[...sourceFrames.values()].filter(f=>f.loaded&&Date.now()-f.at<25000).length, directOK=[...direct.values()].filter(d=>d.data).length;
+ const gps=list.filter(r=>r.gps).length,frames=[...sourceFrames.values()],regional=frames.filter(f=>!f.source.global),loaded=frames.filter(f=>f.loaded&&Date.now()-f.at<25000).length,withRows=regional.filter(f=>f.loaded&&Date.now()-f.at<25000&&f.rows.length).length,relevant=relevantDirect(),directOK=relevant.filter(m=>direct.get(m[0])?.data).length,flix=sourceFrames.get(globalFlix.id),flixReady=flix?.loaded&&Date.now()-flix.at<25000;
+ const loading=frames.some(f=>!f.loaded||/načít|čekám|loading/i.test(f.status))||relevant.some(m=>!direct.get(m[0])?.fetched);
  $('count').textContent=list.length.toLocaleString('cs-CZ')+' poloh';
- const flix=sourceFrames.get(globalFlix.id),flixReady=flix?.loaded&&Date.now()-flix.at<25000;
- $('status').textContent=((loaded-Number(!!flixReady))+'/'+(sourceFrames.size-1)+' oblastních radarů · '+directOK+'/'+directFiles.length+' souborů JŘ · '+(flixReady?flix.status||'FlixBus načten':'FlixBus se načítá'))+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS dle zdrojů':'');
- $('note').textContent=(z<2.8?'Světový přehled – přibližte oblast pro podrobnější pokrytí.':loaded<sourceFrames.size?'Načítám další zdroje této oblasti…':'Zobrazeny dostupné zdrojové polohy; pokrytí není úplné.')+' · '+localTime();
- if(!list.length&&loaded+directOK>0)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy nebo se ještě načítají další zdroje.';
+ $('status').textContent=(withRows+'/'+regional.length+' oblastních zdrojů s polohami')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+' · '+(flixReady?flix.status||'FlixBus načten':'FlixBus se načítá')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS dle zdrojů':'');
+ $('note').textContent=(z<2.8?'Světový přehled – přibližte oblast pro podrobnější pokrytí.':loading?'Načítám další zdroje této oblasti…':'Dostupné polohy; pokrytí není úplné.')+' · '+localTime();
+ if(!list.length&&loaded+directOK>0&&!loading)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy.';
 }
-function scheduleDraw(){if(!drawTimer)drawTimer=setTimeout(render,300)}
-map.on('moveend zoomend',()=>{clearTimeout(viewTimer);viewTimer=setTimeout(sync,500);scheduleDraw()});
+function scheduleDraw(){if(!drawTimer)drawTimer=setTimeout(render,100)}
+map.on('moveend zoomend',()=>{clearTimeout(viewTimer);viewTimer=setTimeout(sync,160);scheduleDraw()});
 map.on('popupclose',()=>{selected=null});
-sync();loadDirect();setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);
+sync();setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);
