@@ -12,7 +12,7 @@ BASE="0123456789bcdefghjkmnpqrstuvwxyz"
 HOSTS=set("""www.busbud.com busbud.com 12go.asia www.baolau.com www.bookaway.com
 ticket.ady.az stcgh.com seatreservation.railway.gov.lk www.ouigo.com ticket.rzd.ru
 bilet.railways.kz giavere.dsvn.vn webventas.sofse.gob.ar www.greyhound.com.au
-giantibis.com www.plataforma10.com.py www.intercape.co.za avtovagzal.az
+giantibis.com buscambodia.com www.plataforma10.com.py www.intercape.co.za avtovagzal.az
 www.queenslandrailtravel.com.au dticket.railway.co.th chicagowatertaxi.com
 www.curreriviaggi.it futabus.vn www.alkhanjryonline.com puffingbillyrailway.org.au
 events.q-tickets.com www.sncft.com.tn bookings.journeybeyondrail.com.au
@@ -415,6 +415,14 @@ def build(root,out,now=None):
     now=now or datetime.datetime.now(datetime.timezone.utc)
     get=lambda f:json.loads((root/f).read_text(encoding="utf-8"))
     catalog=get("catalog.json");rows=get("rows.json").get("rows",[]);cal=get("calendar-rows.json").get("services",[])
+    # Explicitly dated, independently verified regional schedules. Keep separate
+    # from automatic vendor crawls so their refresh cannot remove them.
+    for name in ("jordan-verified-202701.json", "cambodia-verified-202701.json"):
+        if (root/name).is_file():
+            extra=get(name).get("services",[])
+            if not isinstance(extra,list):
+                raise ValueError(f"Invalid supplemental services: {name}")
+            cal.extend(extra)
     # Catalog entries enrich dated offers but do not assert departures.
     pair={(x.get("a"),x.get("b")):x for x in catalog}
     names={}
