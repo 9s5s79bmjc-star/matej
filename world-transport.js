@@ -21,7 +21,34 @@ const fmtTime=n=>Number.isFinite(n)?String(Math.floor(n/60)%24).padStart(2,'0')+
 const localTime=()=>new Date().toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const dayShift=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
 let selected=null,drawTimer=null,viewTimer=null,serial=0,lastShown=[], directTimer=null;
-let overview=null,overviewBusy=false,overviewStatus='čeká';
+let overview=null,overviewBusy=false,overviewStatus='čeká',regionalOverview=null,regionalBusy=false,regionalStatus='čeká';
+const regionalURL='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/world-regional-cache-v1/regional.json.gz';
+async function fetchRegionalOverview(){
+ if(map.getZoom()>=5||regionalBusy)return;
+ regionalBusy=true;
+ try{
+  const r=await fetch(regionalURL,{cache:'no-cache',signal:AbortSignal.timeout(25000)});
+  if(!r.ok||!globalThis.DecompressionStream)throw Error('Snímky zatím nedostupné');
+  const next=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
+  if(next.version!==1||!Array.isArray(next.regions))throw Error('Formát snímků');
+  regionalOverview=next;regionalStatus='načteny';
+ }catch{regionalStatus='zatím nedostupné'}finally{regionalBusy=false;scheduleDraw()}
+}
+function regionalRows(scheduled){
+ if(map.getZoom()>=5||!regionalOverview)return [];
+ const now=Date.now()/1000,covered=new Set(scheduled.map(r=>r.country));
+ for(const f of sourceFrames.values())if(f.loaded&&Date.now()-f.at<25000&&f.rows.length)covered.add(f.source.name);
+ for(const r of publishedRows)covered.add(r.source);
+ const result=[];
+ for(const c of regionalOverview.regions){
+  if(covered.has(c.name)||covered.has(c.parent)||!Number.isFinite(c.captured)||now<c.captured-60||now-c.captured>2400||!Array.isArray(c.rows))continue;
+  for(let j=0;j<c.rows.length;j++){
+   const [lat,lng,mode,n]=c.rows[j];if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isSafeInteger(n)||n<1||Math.abs(lat)>90||Math.abs(lng)>180)continue;
+   result.push({key:'regional:'+c.id+':'+j,lat,lng,mode:colors[mode]?mode:'other',gps:false,weight:n,overview:true,snapshot:true,country:c.name,source:c.name,title:'Poslední snímek oblasti',captured:c.captured});
+  }
+ }
+ return result;
+}
 const overviewURL='https://raw.githubusercontent.com/9s5s79bmjc-star/matej/world-overview-cache-v1/world-overview.json.gz';
 async function fetchOverview(){
  if(map.getZoom()>=5||overviewBusy)return;
@@ -38,10 +65,12 @@ function overviewRows(){
  if(map.getZoom()>=5||!overview)return [];
  const i=Math.floor((Date.now()/1000-overview.start)/overview.step);
  if(i<0)return [];
- const local=new Set([...sourceFrames.values()].filter(f=>!f.source.global&&f.loaded&&Date.now()-f.at<25000&&f.rows.length).map(f=>f.source.name));
+ const local=new Map([...sourceFrames.values()].filter(f=>!f.source.global&&f.loaded&&Date.now()-f.at<25000&&f.rows.length).map(f=>[f.source.name,f.rows.length]));
  const result=[];
  for(const c of overview.countries){
-  if(local.has(c.name)||!Array.isArray(c.frames?.[i]))continue;
+  if(!Array.isArray(c.frames?.[i]))continue;
+  const total=c.frames[i].reduce((n,r)=>n+(Number.isSafeInteger(r[3])?r[3]:0),0);
+  if((local.get(c.name)||0)>=total)continue;
   for(let j=0;j<c.frames[i].length;j++){
    const [lat,lng,mode,n]=c.frames[i][j];
    if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isSafeInteger(n)||n<1||Math.abs(lat)>90||Math.abs(lng)>180)continue;
@@ -129,7 +158,7 @@ function sync(){
    sourceFrames.set(s.id,f);frame.addEventListener('load',()=>sendView(f));$('sources').append(frame);
   }else sendView(f);
  }
- queueDirect();if(map.getZoom()<5&&!overview)fetchOverview();scheduleDraw();
+ queueDirect();if(map.getZoom()<5){if(!overview)fetchOverview();if(!regionalOverview)fetchRegionalOverview()}scheduleDraw();
 }
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||e.data?.tag!==tag)return;
@@ -173,8 +202,8 @@ function flixIdentity(r){
  const m=txt(r.title).match(/^cz-flix(?:-gb)?\|(.+)\|(\d+)$/);return m?m[1]+'|'+m[2]:'';
 }
 function rows(){
- const now=Date.now(),b=worldBounds(),all=publishedRows.concat(overviewRows());
- for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000)all.push(...f.rows);
+ const now=Date.now(),b=worldBounds(),scheduled=overviewRows(),suppressed=new Set(scheduled.map(r=>r.country)),all=publishedRows.concat(scheduled,regionalRows(scheduled));
+ for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000&&!suppressed.has(f.source.name))all.push(...f.rows);
  const seen=new Set(),flixSeen=new Set(),out=[];
  all.sort((a,b)=>Number(b.gps)-Number(a.gps)||Number(b.sourceId===globalFlix.id)-Number(a.sourceId===globalFlix.id));
  for(const r of all){if(!visible(r,b))continue;const fx=flixIdentity(r);let key=r.overview||r.sourceId===globalFlix.id?r.key:r.title?Math.round(r.lat*2000)+'|'+Math.round(r.lng*2000)+'|'+tidy(r.title):r.key;if(seen.has(key)||(fx&&flixSeen.has(fx)))continue;seen.add(key);if(fx)flixSeen.add(fx);out.push(r)}
@@ -202,13 +231,13 @@ function render(){
  for(let [key,m] of drawn)if(!keep.has(key)){plotted.removeLayer(m);drawn.delete(key)}
  const gps=list.filter(r=>r.gps).length,frames=[...sourceFrames.values()],regional=frames.filter(f=>!f.source.global),loaded=frames.filter(f=>f.loaded&&Date.now()-f.at<25000).length,withRows=regional.filter(f=>f.loaded&&Date.now()-f.at<25000&&f.rows.length).length,relevant=relevantDirect(),directOK=relevant.filter(m=>direct.get(m[0])?.data).length,flix=sourceFrames.get(globalFlix.id),flixReady=flix?.loaded&&Date.now()-flix.at<25000;
  const loading=frames.some(f=>!f.loaded||/načít|čekám|loading/i.test(f.status))||relevant.some(m=>!direct.get(m[0])?.fetched);
- const count=list.reduce((n,r)=>n+(r.weight||1),0),overviewCountries=new Set(list.filter(r=>r.overview).map(r=>r.country)).size,flixCount=list.filter(r=>r.sourceId===globalFlix.id).length;
+ const count=list.reduce((n,r)=>n+(r.weight||1),0),overviewCountries=new Set(list.filter(r=>r.overview&&!r.snapshot).map(r=>r.country)).size,snapshotCountries=new Set(list.filter(r=>r.snapshot).map(r=>r.country)).size,flixCount=list.filter(r=>r.sourceId===globalFlix.id).length;
  $('count').textContent=count.toLocaleString('cs-CZ')+(count===1?' poloha':count>=2&&count<=4?' polohy':' poloh');
- $('status').textContent=(withRows+'/'+regional.length+' oblastních radarů')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+(z<5?' · světové JŘ: '+(overviewCountries?overviewCountries+' zemí':overviewBusy?'načítám':overviewStatus):'')+' · FlixBus: '+(flixReady?flixCount.toLocaleString('cs-CZ'):'načítám')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS':'');
- $('note').textContent=(z<2.8?(overviewCountries?'Souhrny jízdních řádů po 5 min · přibližte pro jednotlivé spoje.':'Světový přehled je zatím částečný · přibližte oblast.'):loading?'Načítám další zdroje této oblasti…':'Počet pouze v zobrazené oblasti · pokrytí není úplné.')+' · '+localTime();
+ $('status').textContent=(withRows+'/'+regional.length+' oblastních radarů')+(relevant.length?' · '+directOK+'/'+relevant.length+' JŘ':'')+(z<5?' · světové JŘ: '+(overviewCountries?overviewCountries+' oblastí':overviewBusy?'načítám':overviewStatus)+' · snímky: '+(snapshotCountries|| (regionalBusy?'načítám':regionalStatus)):'')+' · FlixBus: '+(flixReady?flixCount.toLocaleString('cs-CZ'):'načítám')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS':'');
+ $('note').textContent=(z<2.8?(snapshotCountries?'JŘ po 5 min · poslední snímky do 40 min · součet zdrojů.':overviewCountries?'JŘ po 5 min · součet zdrojů · přibližte pro jednotlivé spoje.':'Světový přehled je zatím částečný · přibližte oblast.'):loading?'Načítám další zdroje této oblasti…':'Počet pouze v zobrazené oblasti · pokrytí není úplné.')+' · '+localTime();
  if(!list.length&&loaded+directOK>0&&!loading)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy.';
 }
 function scheduleDraw(){if(!drawTimer)drawTimer=setTimeout(render,100)}
 map.on('moveend zoomend',()=>{clearTimeout(viewTimer);viewTimer=setTimeout(sync,160);scheduleDraw()});
 map.on('popupclose',()=>{selected=null});
-sync();setInterval(fetchOverview,120000);setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);
+sync();setInterval(fetchOverview,120000);setInterval(fetchRegionalOverview,120000);setInterval(tickDirect,5000);setInterval(loadDirect,300000);setInterval(scheduleDraw,5000);
