@@ -1,5 +1,5 @@
 {
-  "generated": "2027-01-01T04:11:30.895587+00:00",
+  "generated": "2027-01-02T04:02:11.710610+00:00",
   "sources": [
     {
       "id": "rome",
@@ -7,21 +7,20 @@
       "source": "https://romamobilita.it/sistemi-e-tecnologie/open-data/",
       "license": "CC BY 3.0; pouze pro podporu cestování",
       "download_url": "https://files.mobilitydatabase.org/mdb-1294/latest.zip",
-      "count": 76464,
-      "mapped": 76332,
+      "count": 71404,
+      "mapped": 71404,
       "files": [
-        "rome-ea87a0216cdb91b7.json.gz",
         "rome-2fc85a30cf225d1e.json.gz",
-        "rome-b0b5867c0193ed8a.json.gz"
+        "rome-b0b5867c0193ed8a.json.gz",
+        "rome-52e4ab1c2645d1c0.json.gz"
       ],
-      "file": "rome-ea87a0216cdb91b7.json.gz",
+      "file": "rome-2fc85a30cf225d1e.json.gz",
       "status": "ok",
       "source_calendar": {
         "scope": "published service dates for eligible GTFS trips; not stop-time validation or bookings",
-        "horizon": "2027-04-04",
+        "horizon": "2027-04-05",
         "active_through": "2027-02-03",
         "daily_trip_templates": {
-          "2027-01-01": 18838,
           "2027-01-02": 29846,
           "2027-01-03": 22720,
           "2027-01-04": 31107,
@@ -114,9 +113,10 @@
           "2027-04-01": 0,
           "2027-04-02": 0,
           "2027-04-03": 0,
-          "2027-04-04": 0
+          "2027-04-04": 0,
+          "2027-04-05": 0
         },
-        "templates": 177227
+        "templates": 158741
       }
     }
   ]
