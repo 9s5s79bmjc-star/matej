@@ -17,9 +17,13 @@
 <body><main id="map" aria-label="Mapa autobusů FlixBus"></main><div id="status" role="status">Načítám jízdní řády FlixBus…</div>
 <script src="/matej/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script>
+const worldMode=window!==parent&&window.name==='matej-flixbus:flixbus-global';
+const worldTag='matej-world-v1',worldId='flixbus-global';
+let worldView=null,worldSeq=0;
+const worldPost=(type,data={})=>{if(worldMode)parent.postMessage({tag:worldTag,id:worldId,type,...data},location.origin)};
 const zones={eu:'Evropa',gb:'Británie',us:'Severní Amerika',tr:'Turecko',br:'Brazílie',cl:'Chile',in:'Indie',mx:'Mexiko',au:'Austrálie',pe:'Peru',ca:'Kanada'};
 const map=L.map('map',{zoomControl:false,preferCanvas:true,worldCopyJump:true,minZoom:2,maxZoom:18}).setView([49.5,15],5);
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',maxZoom:19}).addTo(map);
+if(!worldMode)L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>',maxZoom:19}).addTo(map);
 const renderer=L.canvas({padding:.45,tolerance:4});
 const markers=new Map(), formatters=new Map(), stats=document.getElementById('status');
 let active=[], loaded=[], realtime=new Map(), rtFresh=0, rtStatus='živá data se načítají';
@@ -334,10 +338,15 @@ function popup(v,p){
  }).join('')+'</ul>'+(meta?.note?'<p><small>'+esc(meta.note)+'</small></p>':'')+(meta?.via?.length?'<p><b>Další zastávky (bez ověřených časů):</b> '+esc(meta.via.join(', '))+'</p>':'')+'<p><small>'+(meta?(meta.kind==='published schedule'?'Zveřejněný pravidelný jízdní řád; jednotlivé odjezdy a svátky nejsou vždy potvrzené. ':'Datovaný výpis jízdních řádů z prodeje; pouze ověřené zastávky. ')+'Zdroj: '+esc((meta.source||'').replace(/^https?:\/\//,'').split('/')[0]):'Zdroj: veřejný jízdní řád GTFS.')+'</small></p>';
 }
 function draw(){
- geoBounds=map.getBounds();geoZoom=map.getZoom();
+ geoBounds=worldMode?(worldView?L.latLngBounds([worldView.bounds.s,worldView.bounds.w],[worldView.bounds.n,worldView.bounds.e]):L.latLngBounds([-85,-180],[85,180])):map.getBounds();geoZoom=worldMode?(worldView?.zoom??0):map.getZoom();
+ const worldRows=[];
  const now=Date.now()/1000,bounds=geoBounds.pad(.1),keep=new Set(), count=active.reduce((a,v)=>{
   const p=position(v,now);if(!p)return a;
   if(!bounds.contains([p.lat,p.lon])&&v.key!==selected)return a+1;
+  if(worldMode){
+   worldRows.push({k:v.key,lat:p.lat,lng:p.lon,mode:'bus',title:'FlixBus '+String(v.label||'').replace(/^flixbus\s*/i,''),gps:!!p.gps,estimated:!p.gps,delay:p.delay,speed:p.speed,tripId:String(v.gpsOnly?v.tripId:v.t[0]),serviceEpoch:v.epoch});
+   return a+1;
+  }
   keep.add(v.key);
   let marker=markers.get(v.key),color=p.delay!==null&&p.delay>=300?'#d97706':'#279b35',outline=p.gps?'#00656d':p.atStop?'#235285':'#fff',weight=p.gps?2.8:p.atStop?2.5:1.2;
   if(!marker){marker=L.circleMarker([p.lat,p.lon],{renderer,radius:5,color:outline,weight,fillColor:color,fillOpacity:.95}).addTo(map);
@@ -354,11 +363,27 @@ function draw(){
  const missing=Object.keys(zones).filter(k=>triedRegions.has(k)&&!readingRegions.has(k)&&!(north&&(k==='ca'||k==='mx'))&&!good.some(f=>f.region===k)).map(k=>zones[k]);
  const loading=Object.keys(zones).some(k=>!triedRegions.has(k)||readingRegions.has(k));
  stats.innerHTML='<b>FlixBus · '+count.toLocaleString('cs-CZ')+' právě na mapě</b><small>'+official.length+' GTFS'+(partial.length?' · '+partial.length+' částečné jízdní řády':'')+' · '+esc(gpsStatus(now))+' · '+esc(rtStatus)+(navigator.onLine===false?' · offline':loading?' · další oblasti se načítají…':'')+(missing.length?' · chybí: '+esc(missing.join(', ')):'')+'</small>';
+ if(worldMode){worldPost('snapshot',{rows:worldRows,status:stats.textContent.slice(0,240),seq:++worldSeq,at:Date.now()});}
  if(selected&&selectedPopup){const v=active.find(x=>x.key===selected);const p=v&&position(v,now);if(p){selectedPopup.setLatLng([p.lat,p.lon]);const source=popupSignature(v,p);if(source!==selectedSource){selectedSource=source;const el=selectedPopup.getElement()?.querySelector('.stops'),scroll=el?.scrollTop||0;selectedPopup.setContent(popup(v,p));const next=selectedPopup.getElement()?.querySelector('.stops');if(next)next.scrollTop=scroll;}}else{map.closePopup(selectedPopup);selected=null;}}
 }
 map.on('popupclose',()=>{selected=null;selectedPopup=null;selectedSource=null;});
 map.on('moveend',()=>{if(map.getZoom()>=12)allowRoadView();draw();});
 map.on('zoomend',draw);
+// The unified map uses the same validated positions and details, without a second visible map.
+if(worldMode){
+ window.addEventListener('message',e=>{
+  const m=e.data;if(e.source!==parent||e.origin!==location.origin||m?.tag!==worldTag||m.id!==worldId)return;
+  if(m.type==='view'&&m.bounds&&['s','w','n','e'].every(k=>Number.isFinite(m.bounds[k]))&&m.bounds.s<=m.bounds.n&&m.bounds.w<=m.bounds.e){worldView=m;draw();}
+  if(m.type==='detailRequest'){
+   const v=active.find(x=>x.key===m.k),p=v&&position(v,Date.now()/1000);if(!p)return;
+   const doc=new DOMParser().parseFromString(popup(v,p),'text/html');
+   doc.querySelectorAll('br,h3,p,li').forEach(el=>el.after(doc.createTextNode('\n')));
+   const detail=doc.body.textContent.trim().slice(0,3500);
+   worldPost('detail',{request:m.request,text:detail,links:[{label:'Oficiální rezervace FlixBus',url:'https://www.flixbus.com/'}]});
+  }
+ });
+ worldPost('ready');
+}
 // Draw immediately and update each region independently.
 refreshSchedules(true);refreshRT();refreshGPS();
 setInterval(refreshGPS,60000);

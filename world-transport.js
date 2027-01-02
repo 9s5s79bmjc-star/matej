@@ -1,6 +1,7 @@
 
 'use strict';
 const catalog = [["Česko a Praha","world-source-radar-cesko-praha-jedna-mapa.html",48.4,12,51.2,19,1],["České kraje","world-source-cesko-regionalni-radar.html",48.4,12,51.2,19,4],["Slovensko","world-source-slovensko-radar.html",47.6,16.6,49.7,22.7],["Německo","world-source-nemecko-radar.html",47,5.5,55.2,15.2],["Rakousko a Vídeň","world-source-viden-radar.html",46.3,9.5,49.1,17.2],["Švýcarsko","world-source-svycarsko-radar.html",45.7,5.8,48,10.6],["Lichtenštejnsko","presun-2027/world-source-lichtenstejnsko.html",47,9.4,47.4,9.8],["Francie","nove-radary/fr/world-source.html",41,-5.3,51.4,10],["Belgie","nove-radary/be/world-source.html",49.4,2.4,51.7,6.6],["Nizozemsko","world-source-nizozemsko-novy-radar.html",50.7,3.2,53.8,7.3],["Dánsko","nove-radary/dk/world-source.html",54.4,7.8,58,15.5],["Polsko a Ukrajina","world-source-polsko-ukrajina-radar.html",44,14,55.2,40.5],["Gdańsk","radary-2027/gdansk/world-source.html",54.1,18,54.8,19.1,1],["Pobaltí","world-source-pobalti-radar.html",53.8,20.8,59.8,28.5],["Riga","radary-2027/riga/world-source.html",56.7,23.5,57.4,24.6],["Bělorusko","world-source-belorusko-radar.html",51.1,23,56.2,32.9],["Rusko","nove-radary/ru/world-source.html",41,27,81,180],["Norsko","world-source-norsko-radar.html",57.5,4,71.5,32],["Špicberky","world-source-norsko-radar.html?view=svalbard",76,10,81,33],["Švédsko a Stockholm","world-source-stockholm-radar.html",55,11,69.2,24.5],["Finsko","world-source-finsko-radar.html",59.5,19,70.2,32],["Velká Británie","world-source-britanie-coach-radar.html?full=1",49.8,-8.8,60.9,2,1],["Londýn","world-source-london-radar.html",51.1,-0.8,51.9,0.5],["Irsko","world-source-dublin-radar.html",51.3,-10.7,55.5,-5.3],["Itálie","world-source-italie-radar.html",35.4,6.5,47.3,18.8],["Milán","world-source-milan-radar.html",45,8.2,46,10],["Pisa","world-source-pisa-radar.html",43.3,10,44.1,11.3],["Bologna","world-source-bologna-radar.html",44,10.7,45,12.1],["Řím","world-source-rim-mhd-radar.html",41.5,12,42.2,13],["Monako","world-source-monaco-radar.html",43.55,7,44,7.8],["Andorra","world-source-andorra-radar.html",42,0.5,43,2.9],["Španělsko","world-source-spanelsko-radar.html",27.5,-18.5,44,4.7],["Toledo","world-source-toledo-radar.html",39.5,-4.5,40.1,-3.6],["Portugalsko","presun-2027/bg-ro-pt/world-source-portugalsko.html",36.8,-9.6,42.3,-6.1],["Maďarsko","nove-radary/hu/world-source.html",45.7,16,48.7,23],["Slovinsko","world-source-slovinsko-radar.html",45.3,13.2,46.9,16.8],["Chorvatsko","world-source-chorvatsko-radar.html",42.3,13.4,46.7,19.5],["Bosna a Hercegovina","world-source-bosna-radar.html",42.4,15.5,45.4,19.7],["Sarajevo","world-source-sarajevo-radar.html",43.6,18,44.2,18.9],["Rumunsko","world-source-rumunsko-radar.html",43.5,20,48.4,30],["Bulharsko","presun-2027/bg-ro-pt/world-source-bulharsko.html",41.1,22.2,44.4,28.7],["Řecko","radary-2027/recko/world-source.html",34.7,19.3,42.2,28.5],["Severní Makedonie","nove-radary/mk/world-source.html",40.8,20.3,42.5,23.1],["Albánie","nove-radary/al/world-source.html",39.5,19,42.7,21.2],["Kosovo","nove-radary/xk/world-source.html",41.8,20,43.3,21.9],["Turecko","world-source-turecko-radar.html",35.8,25.5,42.3,45],["Kypr","presun-2027/world-source-kypr.html",34.3,32,35.8,34.8],["Maroko","world-source-maroko-radar.html",27,-13.5,36,-0.9],["Alžírsko","nove-radary/dz/world-source.html",18.8,-9,37.3,12],["Tunisko","world-source-tunisko-radar.html",30,7.3,37.6,12],["Egypt","world-source-egypt-radar.html",21.7,24.5,31.8,36.9],["Ghana","world-source-ghana-radar.html",4.6,-3.3,11.3,1.3],["Keňa","world-source-kena-radar.html",-4.9,33.8,5.5,42.2],["Etiopie","world-source-etiopie-radar.html",3.1,32.5,15,48],["Jihoafrická republika","world-source-jihoafricka-republika-radar.html",-35,16,-22,33],["Gruzie","nove-radary/ge/world-source.html",41,39.8,43.8,46.9],["Arménie","nove-radary/am/world-source.html",38.7,43.4,41.4,46.8],["Ázerbájdžán","nove-radary/az/world-source.html",38.2,44.6,42,51],["Izrael","nove-radary/il/world-source.html",29.2,34,33.5,36],["Jordánsko","nove-radary/jo/world-source.html",29,34.8,33.6,39.5],["Saúdská Arábie","world-source-saudska-arabie-radar.html",16,34.4,32.3,56],["Kuvajt","radary-2027/kuvajt/world-source.html",28.4,46.4,30.2,49],["Katar","nove-radary/qa/world-source.html",24.3,50.5,26.3,52],["SAE","nove-radary/ae/world-source.html",22.5,51.4,26.3,56.5],["Omán","nove-radary/om/world-source.html",16.5,51.6,26.5,60],["Kazachstán","nove-radary/kz/world-source.html",40,46,55.5,88],["Indie","presun-2027/indie/world-source.html",6.5,68,35.8,98],["Srí Lanka","presun-2027/sri-lanka/world-source.html",5.5,79,10.2,82],["Čína","nove-radary/cn/world-source.html",18,73,54,135],["Japonsko","world-source-japonsko-radar.html",24,123,46.5,146,1],["Jižní Korea","nove-radary/kr/world-source.html",32.8,124.5,39,132],["Tchaj-wan","nove-radary/tw/world-source.html",21.7,118,25.5,122.4],["Vietnam","world-source-vietnam-radar.html",8,102,24,110],["Laos","world-source-laos-radar.html",13.8,100,23,108],["Kambodža","world-source-cambodia-radar.html",9.5,102,15,108],["Thajsko","world-source-thajsko-radar.html",5.5,97,21,106],["Malajsie","nove-radary/my/world-source.html",0.7,99,7.6,120],["Indonésie","nove-radary/id/world-source.html",-11,94,6,141,1],["Filipíny","nove-radary/ph/world-source.html",4.5,116,21.5,127],["Austrálie","australie/world-source.html",-44,112,-10,154,1],["Austrálie GPS","australie-live/world-source.html",-44,112,-10,154,3],["Nový Zéland","novy-zeland/world-source.html",-48,165,-33,179],["Kanada","kanada-radar/world-source.html",41,-141,83,-52],["USA","world-source-usa-radar.html",18,-170,72,-65,1],["Mexiko","nove-radary/mx/world-source.html",14,-118,33,-86],["Kuba","nove-radary/cu/world-source.html",19.6,-85.5,23.5,-73.8],["Kolumbie","world-source-kolumbie-radar.html",-4.5,-79,13,-66],["Peru","world-source-peru-radar.html",-19,-82,0.2,-68],["Bolívie","nove-radary/bo/world-source.html",-23,-70,-9.5,-57],["Brazílie","world-source-brazilie-novy-radar.html",-34,-74,5.5,-34],["Chile","world-source-chile-radar.html",-56,-76,-17,-66],["Paraguay","world-source-paraguay-radar.html",-28,-63,-19,-54],["Uruguay","world-source-uruguay-radar.html",-35.2,-59,-30,-53],["Argentina","nove-radary/ar/world-source.html",-56,-74,-21,-53],["RegioJet a FlixBus","world-source-regiojet-flixbus-cz-radar.html",40,-7,61,34,5],["Mezinárodní autobusy","coach-world-radar/world-source.html",35,-11,63,41,5],["Noční vlaky a busy","coach-world-radar/world-source.html?night=1",35,-11,63,41,6],["RegioJet","world-source-regiojet-radar.html",42,8,56,25,5],["National Express","world-source-national-express-radar-live.html",49.7,-8.5,59,2,5]].map((r,i)=>({id:'s'+i,name:r[0],path:r[1],s:r[2],w:r[3],n:r[4],e:r[5],priority:r[6]||2}));
+const globalFlix={id:'flixbus-global',name:'FlixBus – svět',path:'flixbus/index.html?v=world-20270102-1',s:-85,w:-180,n:85,e:180,global:true};
 const $=id=>document.getElementById(id);
 const tag='matej-world-v1';
 const colors={rail:'#c52d4c',bus:'#1e73c4',tram:'#a05ac9',metro:'#e28b21',ferry:'#058f83',other:'#66788a'};
@@ -73,15 +74,15 @@ function sendView(f){
  const b=worldBounds(),s=f.source,z=map.getZoom(),c=map.getCenter();
  let lat=Math.max(s.s,Math.min(s.n,c.lat)),lng=Math.max(s.w,Math.min(s.e,c.lng));
  // The child starts with its native country view at world scale.
- f.frame.contentWindow.postMessage({tag,id:s.id,type:'view',center:[lat,lng],zoom:z},location.origin);
+ f.frame.contentWindow.postMessage({tag,id:s.id,type:'view',center:[lat,lng],zoom:z,bounds:b},location.origin);
 }
 function sync(){
- const list=wanted(),set=new Set(list.map(s=>s.id));
+ const list=[...wanted(),globalFlix],set=new Set(list.map(s=>s.id));
  for(const [id,f] of sourceFrames)if(!set.has(id)){f.frame.remove();sourceFrames.delete(id)}
  for(const s of list){
   let f=sourceFrames.get(s.id);
   if(!f){
-   const frame=document.createElement('iframe');frame.name='matej-world:'+s.id;frame.title='Datový zdroj '+s.name;frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
+   const frame=document.createElement('iframe');frame.name=(s.global?'matej-flixbus:':'matej-world:')+s.id;frame.title='Datový zdroj '+s.name;frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
    let u=new URL(s.path,location.href);u.searchParams.set('worldRadar','1');frame.src=u.href;
    f={source:s,frame,rows:[],loaded:false,status:'Načítám',started:Date.now()};
    sourceFrames.set(s.id,f);frame.addEventListener('load',()=>sendView(f));$('sources').append(frame);
@@ -108,7 +109,7 @@ window.addEventListener('message',e=>{
 });
 function popup(r,request){
  let title=esc(r.title||labels[r.mode]||'Spoj'),type=esc(labels[r.mode]||labels.other);
- let mode=r.gps?'GPS dle zdrojového radaru':r.schedule?'Odhad podle jízdního řádu · nikoli GPS':'Poloha ze zdrojového radaru · GPS nepotvrzena';
+ let mode=r.gps?'GPS dle zdrojového radaru':(r.schedule||r.estimated)?'Odhad podle jízdního řádu · nikoli GPS':'Poloha ze zdrojového radaru · GPS nepotvrzena';
  let s='<div class="trip-title">'+title+'</div><div class="trip-kind">'+type+' · '+esc(r.source)+'</div><div class="mode-note">'+esc(mode)+'</div>';
  if(r.schedule){let t=r.schedule;s+='<div class="muted">'+esc(r.day)+' · zpoždění neznámé</div><table class="times">'+(t.stops||[]).map(x=>'<tr><td>'+esc(x[0])+'</td><td>'+esc(x[4]||fmtTime(x[3]))+'</td></tr>').join('')+'</table>';
   if(t.note)s+='<p class="muted">'+esc(t.note)+'</p>';const url=safeURL(t.source);if(url)s+='<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Zdroj časů / rezervace</a>';
@@ -123,12 +124,18 @@ function openTrip(r){
 }
 function visible(p,b){return p.lat>=b.s&&p.lat<=b.n&&p.lng>=b.w&&p.lng<=b.e}
 function tidy(s){return txt(s).toLowerCase().replace(/[\s·→–—-]+/g,' ').trim()}
+// Match the exact FlixBus GTFS trip and service-day epoch in the legacy European feed.
+// Do not discard other buses by proximity alone, or suppress working fallback sources.
+function flixIdentity(r){
+ if(r.sourceId===globalFlix.id&&r.tripId&&Number.isFinite(r.serviceEpoch))return r.tripId+'|'+r.serviceEpoch;
+ const m=txt(r.title).match(/^cz-flix(?:-gb)?\|(.+)\|(\d+)$/);return m?m[1]+'|'+m[2]:'';
+}
 function rows(){
  const now=Date.now(),b=worldBounds(),all=publishedRows.slice();
  for(let f of sourceFrames.values())if(f.loaded&&now-f.at<25000)all.push(...f.rows);
- const seen=new Set(),out=[];
- all.sort((a,b)=>Number(b.gps)-Number(a.gps));
- for(const r of all){if(!visible(r,b))continue;let key=r.title?Math.round(r.lat*2000)+'|'+Math.round(r.lng*2000)+'|'+tidy(r.title):r.key;if(seen.has(key))continue;seen.add(key);out.push(r)}
+ const seen=new Set(),flixSeen=new Set(),out=[];
+ all.sort((a,b)=>Number(b.gps)-Number(a.gps)||Number(b.sourceId===globalFlix.id)-Number(a.sourceId===globalFlix.id));
+ for(const r of all){if(!visible(r,b))continue;const fx=flixIdentity(r);let key=r.sourceId===globalFlix.id?r.key:r.title?Math.round(r.lat*2000)+'|'+Math.round(r.lng*2000)+'|'+tidy(r.title):r.key;if(seen.has(key)||(fx&&flixSeen.has(fx)))continue;seen.add(key);if(fx)flixSeen.add(fx);out.push(r)}
  return out;
 }
 function render(){
@@ -153,7 +160,8 @@ function render(){
  for(let [key,m] of drawn)if(!keep.has(key)){plotted.removeLayer(m);drawn.delete(key)}
  const gps=list.filter(r=>r.gps).length,loaded=[...sourceFrames.values()].filter(f=>f.loaded&&Date.now()-f.at<25000).length, directOK=[...direct.values()].filter(d=>d.data).length;
  $('count').textContent=list.length.toLocaleString('cs-CZ')+' poloh';
- $('status').textContent=(loaded+'/'+sourceFrames.size+' oblastních radarů · '+directOK+'/'+directFiles.length+' souborů JŘ')+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS dle zdrojů':'');
+ const flix=sourceFrames.get(globalFlix.id),flixReady=flix?.loaded&&Date.now()-flix.at<25000;
+ $('status').textContent=((loaded-Number(!!flixReady))+'/'+(sourceFrames.size-1)+' oblastních radarů · '+directOK+'/'+directFiles.length+' souborů JŘ · '+(flixReady?flix.status||'FlixBus načten':'FlixBus se načítá'))+(gps?' · '+gps.toLocaleString('cs-CZ')+' GPS dle zdrojů':'');
  $('note').textContent=(z<2.8?'Světový přehled – přibližte oblast pro podrobnější pokrytí.':loaded<sourceFrames.size?'Načítám další zdroje této oblasti…':'Zobrazeny dostupné zdrojové polohy; pokrytí není úplné.')+' · '+localTime();
  if(!list.length&&loaded+directOK>0)$('note').textContent='V tomto výřezu nyní nejsou doložené polohy nebo se ještě načítají další zdroje.';
 }
