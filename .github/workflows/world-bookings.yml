@@ -11,6 +11,7 @@ on:
       - 'booking-data/calendar-rows.json'
       - 'booking-data/jordan-verified-202701.json'
       - 'booking-data/cambodia-verified-202701.json'
+      - 'booking-data/laos-boats-verified-202701.json'
       - 'scripts/world_booking_map.py'
       - 'flixbus/data-*.js'
       - 'usa-data/mdb-11.json.gz'
@@ -37,6 +38,7 @@ jobs:
             booking-data/calendar-rows.json
             booking-data/jordan-verified-202701.json
             booking-data/cambodia-verified-202701.json
+            booking-data/laos-boats-verified-202701.json
             scripts/world_booking_map.py
             flixbus/data-*.js
             usa-data/mdb-11.json.gz
